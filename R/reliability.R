@@ -700,8 +700,12 @@ reliability <- function(data, ..., weights = NULL, na.rm = TRUE) {
   # A label cut to a few characters tells nothing; the item list above the
   # tables has the full labels
   if (avail < 20) return(var_names)
+  # Knitted HTML has no width limit (avail = Inf): nothing is too long, and
+  # substr() must not see Inf (it warns when coercing it to an integer)
   too_long <- nchar(lab, type = "width") > avail
-  lab[too_long] <- paste0(substr(lab[too_long], 1, avail - 3), "...")
+  if (any(too_long)) {
+    lab[too_long] <- paste0(substr(lab[too_long], 1, avail - 3), "...")
+  }
   out <- paste0(vapply(var_names, pad_utf8, character(1), wn), "  ", lab)
   # Pad to one display width: table helpers that pad with sprintf() count
   # bytes, so umlauts in labels would otherwise shift the columns

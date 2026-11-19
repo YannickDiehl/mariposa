@@ -7,6 +7,11 @@
   character vectors; before, `unlabel()` stopped with "Can't convert
   `vec_data(x)` <character> to <double>".
 
+* `summary()` of `reliability()` and `efa()` results no longer warns "NAs
+  introduced by coercion to integer range" when it is printed in a knitted
+  HTML document (R Markdown, Quarto) and the items have variable labels.
+  The labels are shown in full there.
+
 # mariposa 0.7.4
 
 This release brings many more results in line with IBM SPSS Statistics 29,

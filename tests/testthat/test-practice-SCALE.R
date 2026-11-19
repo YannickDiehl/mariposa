@@ -550,3 +550,28 @@ test_that("SCALE-14: unlabelled items keep the compact name list", {
   s <- capture.output(print(summary(r)))
   expect_true(any(grepl("- Items: a, b, c", s, fixed = TRUE)))
 })
+
+test_that("SCALE-14: long labels in knitted HTML print in full without a warning", {
+  # Knitted HTML has no width limit (.output_width() is Inf); the label
+  # shortening called substr(..., Inf - 3) and warned "NAs introduced by
+  # coercion to integer range" for every scale summary with labels.
+  skip_if_not_installed("knitr")
+  d <- survey_data[, c("trust_government", "trust_media", "trust_science")]
+  long <- paste("A very long English item label that describes in great",
+                "detail how much the respondent trusts this institution:")
+  for (v in names(d)) attr(d[[v]], "label") <- paste(long, v)
+  withr::local_options(knitr.in.progress = TRUE)
+  old <- knitr::opts_knit$get("rmarkdown.pandoc.to")
+  knitr::opts_knit$set(rmarkdown.pandoc.to = "html")
+  withr::defer(knitr::opts_knit$set(rmarkdown.pandoc.to = old))
+  expect_identical(mariposa:::.output_width(), Inf)
+
+  r <- reliability(d, trust_government, trust_media, trust_science)
+  expect_no_warning(s <- capture.output(print(summary(r))))
+  it <- section(s, "Item Statistics")
+  expect_true(any(grepl(paste(long, "trust_media"), it, fixed = TRUE)))
+  expect_false(any(grepl("...", it, fixed = TRUE)))
+
+  e <- efa(d, trust_government, trust_media, trust_science, n_factors = 1)
+  expect_no_warning(capture.output(print(summary(e))))
+})
