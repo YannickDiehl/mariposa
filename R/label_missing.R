@@ -387,9 +387,11 @@ unlabel <- function(data, ...) {
     attr(x, a) <- NULL
   }
 
-  # Strip haven_labelled class, convert to base type
+  # Strip haven_labelled class, convert to base type. SPSS string
+  # variables are character haven_labelled(_spss); as.double() errors
+  # on them, so they become plain character.
   if (inherits(x, "haven_labelled")) {
-    x <- as.double(x)
+    x <- if (is.character(x)) as.character(unclass(x)) else as.double(x)
   }
 
   x

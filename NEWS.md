@@ -1,3 +1,12 @@
+# mariposa (development version)
+
+## Bug fixes
+
+* `unlabel()` works on data with labelled SPSS string variables, which
+  `read_spss()` imports as labelled character vectors. They become plain
+  character vectors; before, `unlabel()` stopped with "Can't convert
+  `vec_data(x)` <character> to <double>".
+
 # mariposa 0.7.4
 
 This release brings many more results in line with IBM SPSS Statistics 29,

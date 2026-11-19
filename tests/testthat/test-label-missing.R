@@ -205,6 +205,38 @@ test_that("unlabel() with specific columns only strips those", {
   expect_equal(attr(result$y, "label"), "Y var")
 })
 
+test_that("unlabel() turns labelled character vectors into plain character", {
+  skip_if_not_installed("haven")
+
+  # read_spss() imports SPSS string variables with value labels as
+  # character haven_labelled_spss; as.double() errored on them
+  x <- haven::labelled_spss(
+    c("de", "en", ""),
+    labels = c("Deutsch" = "de", "English" = "en"),
+    na_values = "",
+    label = "Language"
+  )
+  attr(x, "format.spss") <- "A20"
+
+  result <- unlabel(x)
+
+  expect_identical(result, c("de", "en", ""))
+})
+
+test_that("unlabel() on a data frame with labelled character columns", {
+  skip_if_not_installed("haven")
+
+  df <- tibble::tibble(
+    num = haven::labelled_spss(c(1, 2), labels = c("A" = 1, "B" = 2)),
+    chr = haven::labelled_spss(c("x", "y"), labels = c("X" = "x"))
+  )
+
+  result <- unlabel(df)
+
+  expect_identical(result$num, c(1, 2))
+  expect_identical(result$chr, c("x", "y"))
+})
+
 test_that("unlabel() removes format attributes", {
   skip_if_not_installed("haven")
 
