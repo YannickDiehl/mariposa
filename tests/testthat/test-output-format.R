@@ -30,20 +30,23 @@ short <- survey_data[1:600, ] %>%
          sci = as.integer(trust_science >= 4))
 by_region <- group_by(short, region)
 
-long <- short %>%
-  transmute(
-    region, w, high,
-    Zufriedenheit_mit_dem_Leben_insgesamt = life_satisfaction,
-    Alter_in_Jahren = age,
-    Monatliches_Haushaltsnettoeinkommen = income,
-    Vertrauen_in_die_Bundesregierung = trust_government,
-    `Vertrauen_in_öffentliche_Medien` = trust_media,
-    Vertrauen_in_die_Wissenschaft = trust_science,
-    Geschlecht_der_befragten_Person = factor(gender, labels = c("Männlich", "Weiblich")),
-    `Größe_des_Wohnorts` = factor(education, labels = c(
-      "Überwiegend ländliche Gegend", "Kleinstadt (bis 20.000 Einwohner:innen)",
-      "Großstädtischer Raum", "Äußerst große Metropole"))
-  )
+make_long <- function() {
+  short %>%
+    transmute(
+      region, w, high,
+      Zufriedenheit_mit_dem_Leben_insgesamt = life_satisfaction,
+      Alter_in_Jahren = age,
+      Monatliches_Haushaltsnettoeinkommen = income,
+      Vertrauen_in_die_Bundesregierung = trust_government,
+      `Vertrauen_in_öffentliche_Medien` = trust_media,
+      Vertrauen_in_die_Wissenschaft = trust_science,
+      Geschlecht_der_befragten_Person = factor(gender, labels = c("Männlich", "Weiblich")),
+      `Größe_des_Wohnorts` = factor(education, labels = c(
+        "Überwiegend ländliche Gegend", "Kleinstadt (bis 20.000 Einwohner:innen)",
+        "Großstädtischer Raum", "Äußerst große Metropole"))
+    )
+}
+if (identical(Sys.getenv("NOT_CRAN"), "true")) long <- make_long()
 
 cases <- rlang::exprs(
   describe(short, age, income, show = "all", weights = w),
@@ -162,6 +165,9 @@ cases <- rlang::exprs(
   w_mean(long, Zufriedenheit_mit_dem_Leben_insgesamt, weights = w)
 )
 
+# Not on CRAN: the cases take time and use umlauts in names, which some of
+# CRAN's check machines (Latin-1 locale) cannot represent
+if (!identical(Sys.getenv("NOT_CRAN"), "true")) cases <- list()
 results <- lapply(cases, function(e) {
   suppressWarnings(suppressMessages(eval(e)))
 })
@@ -233,6 +239,7 @@ test_that("summaries are well formatted with each section switched off", {
 })
 
 test_that("every class with a print() method is covered", {
+  skip_on_cran()
   s3 <- getNamespaceInfo(asNamespace("mariposa"), "S3methods")
   classes <- unique(s3[s3[, 1] == "print" & !startsWith(s3[, 2], "summary."), 2])
   covered <- unique(unlist(lapply(results, class)))

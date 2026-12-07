@@ -20,7 +20,7 @@ output of IBM SPSS Statistics 29. This article lists, for each function,
 how many SPSS values its tests compare and which results are not compared
 with SPSS.
 
-*mariposa 0.7.4, status of 2026-12-07.*
+*mariposa 0.7.5, status of 2026-12-07.*
 
 ## Summary
 

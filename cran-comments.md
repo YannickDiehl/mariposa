@@ -1,27 +1,16 @@
-## Resubmission
-
-This is a resubmission. In this version I have:
-
-* replaced the relative link to CONTRIBUTING.md in README.md, a file that is
-  not part of the package, with its URL;
-* corrected the package version shown by `citation("mariposa")` and added
-  the DOI of the CRAN package;
-* made the package compatible with the upcoming haven release, which
-  stores the tags of tagged missing values in lower case (contributed by
-  the haven maintainers); the tests pass with the CRAN and the development
-  version of haven.
-
 ## Update submission
 
-This is an update of mariposa from 0.7.3 to 0.7.4. It brings more results
-in line with IBM SPSS Statistics, adds `as.data.frame()`, `broom::tidy()`
-and `write_xlsx()` support for all result objects, and improves output and
-error messages. Details are in NEWS.md.
+This is an update of mariposa from 0.7.4 to 0.7.5. Details are in NEWS.md.
 
-The update follows 0.7.3 after three weeks because it corrects results of
-several functions, for example the marginal effects of transformed
-predictors in `marginal_effects()` and the standard errors of weighted
-post-hoc tests, and a failing default call of `read_sas()`.
+* The weighted non-parametric tests and rank correlations follow IBM SPSS
+  Statistics: each case weight is rounded to a whole number. This corrects
+  p-values of the weighted `kendall_tau()` and `dunn_test()`.
+* `phi()`, `cramers_v()` and `goodman_gamma()` print a complete result.
+* Printed tables fit the console width. This also corrects broken tables in
+  the HTML vignettes.
+
+One test is adapted to R-devel, where `wilcox.test()` ranks zero differences
+of paired data.
 
 ## R CMD check results
 
@@ -29,9 +18,8 @@ post-hoc tests, and a failing default call of `read_sas()`.
 
 ## Test environments
 
-* local macOS (Apple Silicon), R 4.5.3: `R CMD check --as-cran`, including
-  the PDF manual and the URL checks, with the CRAN and the development
-  version of haven
+* local macOS (Apple Silicon), R 4.6.2: `R CMD check --as-cran`, including
+  the PDF manual and the URL checks
 * win-builder, R-devel
 * GitHub Actions (`R CMD check --as-cran`): ubuntu-latest (R release,
   devel and oldrel-1), macOS-latest (R release), windows-latest (R release)
@@ -41,8 +29,8 @@ post-hoc tests, and a failing default call of `read_sas()`.
 The comparisons with IBM SPSS Statistics reference output are skipped on
 CRAN with `skip_on_cran()`, because their tight numeric tolerances could
 fail on other BLAS implementations; they run in continuous integration on
-every change. All other tests run on CRAN and take about one minute
-locally (about four minutes on win-builder).
+every change. The tests of the printed layout are skipped as well. All other
+tests run on CRAN and take about one and a half minutes locally.
 Suggested packages are used conditionally in code, examples and tests;
 examples write only to `tempfile()`.
 
