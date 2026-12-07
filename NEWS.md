@@ -22,6 +22,15 @@ say so in a warning and in their output.
   category, so weighted results change slightly and now agree with SPSS and
   with `binomial_test()`.
 
+## Other output changes
+
+* `phi()`, `cramers_v()` and `goodman_gamma()` print their result with title,
+  variables, p-value and N, and have a `summary()`. The result is still a
+  number and can be used in calculations; `as.numeric()` removes the extra
+  information, `as.data.frame()` and `write_xlsx()` export it as a table.
+  `goodman_gamma()` no longer warns about small expected counts, which do not
+  affect it.
+
 ## Bug fixes
 
 * `summary()` of `chi_square()` labels Gamma with the same words and limits as

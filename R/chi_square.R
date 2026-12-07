@@ -263,7 +263,10 @@ chi_square <- function(data, ..., weights = NULL, correct = FALSE) {
   n_low <- sum(exp_tbl < 5)
   if (n_low > 0) {
     pct_low <- round(100 * n_low / length(exp_tbl), 1)
-    cli_warn("{n_low} cell{?s} ({pct_low}%){where} ha{?s/ve} expected count < 5. Chi-squared approximation may be unreliable.")
+    cli_warn(
+      "{n_low} cell{?s} ({pct_low}%){where} ha{?s/ve} expected count < 5. Chi-squared approximation may be unreliable.",
+      class = "mariposa_low_expected"
+    )
   }
 
   gam <- .goodman_gamma_stats(tbl)
@@ -695,49 +698,53 @@ print.summary.chi_square <- function(x, ...) {
   print(out, quote = FALSE, right = TRUE)
 }
 
-# Extract a single effect-size column from a chi_square result as a plain
-# numeric vector, named by the group values for grouped input.
-.extract_chi_effect_size <- function(res, column) {
-  df <- res$results
-  out <- df[[column]]
-  if (isTRUE(res$is_grouped) && length(res$groups) > 0 && nrow(df) > 1) {
-    label_cols <- intersect(res$groups, names(df))
-    if (length(label_cols) > 0) {
-      names(out) <- apply(df[label_cols], 1, paste, collapse = ":")
-    }
-  }
-  out
-}
+# ---- phi(), cramers_v(), goodman_gamma() -------------------------------------
 
 #' Effect Sizes for Contingency Tables
 #'
 #' @description
-#' Convenience helpers that run \code{\link{chi_square}} and return just the
-#' requested effect size as a numeric value (named by group for grouped
-#' data): \code{phi()} (sqrt(chi-squared / N); in a 2x2 table signed like
-#' SPSS's Phi, negative when the first row goes with the second column;
-#' bounded by 1 only in 2x2 tables), \code{cramers_v()} (normalized to 0-1
-#' for any table size), and
-#' \code{goodman_gamma()} for two ordinal variables. As in SPSS, Phi and
-#' Cramer's V are computed for any table size.
-#'
-#' For the full test output (chi-square statistic, p-value, all effect
-#' sizes), call \code{\link{chi_square}} directly.
+#' How strong is the relationship between two categorical variables?
+#' \itemize{
+#'   \item \code{phi()}: sqrt(chi-squared / N). In a 2x2 table signed like
+#'     SPSS's Phi, negative when the first row goes with the second column;
+#'     bounded by 1 only in 2x2 tables.
+#'   \item \code{cramers_v()}: normalized to 0-1 for any table size.
+#'   \item \code{goodman_gamma()}: for two ordinal variables, from -1 to +1.
+#' }
+#' As in SPSS, Phi and Cramer's V are computed for any table size. For the
+#' full test output (chi-square statistic, frequencies, all effect sizes),
+#' use \code{\link{chi_square}}.
 #'
 #' @param data Your survey data (a data frame or tibble)
 #' @param ... Exactly two categorical variables, as in \code{chi_square()}
+#'   (not used by \code{print()} and \code{summary()})
 #' @param weights Optional survey weights. Give a column name (unquoted or as
 #'   a string), an expression such as \code{sampling_weight * 2}, or a numeric
 #'   vector with one weight per row.
 #'
-#' @return A numeric vector with the effect size (one element per group for
-#'   grouped data).
+#' @return The effect size as a number (one named element per group for
+#'   grouped data). It prints with its p-value and N, \code{summary()} shows
+#'   the details, and in calculations it is a plain number.
+#'
+#' @details
+#' ## Understanding the Results
+#'
+#' The absolute value is labelled as negligible (below 0.1), small (below
+#' 0.3), medium (below 0.5) or large. Phi gets a label in 2x2 tables only.
+#'
+#' The p-value of Phi and Cramer's V is that of the Pearson chi-squared test;
+#' a warning appears when expected counts below 5 make it unreliable. Gamma
+#' has its own test, reported by SPSS as "Approximate Significance".
 #'
 #' @examples
 #' data(survey_data)
 #' phi(survey_data, gender, region)
 #' cramers_v(survey_data, education, region)
-#' goodman_gamma(survey_data, education, life_satisfaction)
+#'
+#' result <- goodman_gamma(survey_data, education, life_satisfaction)
+#' result              # value, p-value and N
+#' summary(result)     # detailed output
+#' round(result, 2)    # a plain number in calculations
 #'
 #' @seealso \code{\link{chi_square}}
 #' @family effect_sizes
@@ -746,7 +753,7 @@ phi <- function(data, ..., weights = NULL) {
   .check_required("data")
   .check_dot_names(names(rlang::enquos(...)))
   res <- chi_square(data, ..., weights = {{ weights }})
-  .extract_chi_effect_size(res, "phi")
+  .chi_effect_size(res, "phi")
 }
 
 #' @rdname phi
@@ -755,7 +762,7 @@ cramers_v <- function(data, ..., weights = NULL) {
   .check_required("data")
   .check_dot_names(names(rlang::enquos(...)))
   res <- chi_square(data, ..., weights = {{ weights }})
-  .extract_chi_effect_size(res, "cramers_v")
+  .chi_effect_size(res, "cramers_v")
 }
 
 #' @rdname phi
@@ -763,6 +770,218 @@ cramers_v <- function(data, ..., weights = NULL) {
 goodman_gamma <- function(data, ..., weights = NULL) {
   .check_required("data")
   .check_dot_names(names(rlang::enquos(...)))
-  res <- chi_square(data, ..., weights = {{ weights }})
-  .extract_chi_effect_size(res, "gamma")
+  # Neither Gamma nor its p-value uses the chi-squared approximation
+  res <- withCallingHandlers(
+    chi_square(data, ..., weights = {{ weights }}),
+    mariposa_low_expected = function(w) invokeRestart("muffleWarning")
+  )
+  .chi_effect_size(res, "gamma")
+}
+
+#' Effect size of a chi_square() result as a printable number
+#'
+#' A double (named by the group values for grouped input) that carries the
+#' p-value, N and variables for its print() and summary() methods. Anything
+#' computed from it is a plain number again: the p-value and N belong to the
+#' original value only.
+#'
+#' @param res A chi_square result
+#' @param measure "phi", "cramers_v" or "gamma"
+#' @return Double of class "chi_effect_size"; attribute "result" is the list
+#'   behind summary()
+#' @noRd
+.chi_effect_size <- function(res, measure) {
+  df <- res$results
+  out <- df[[measure]]
+  if (isTRUE(res$is_grouped) && length(res$groups) > 0 && nrow(df) > 1) {
+    label_cols <- intersect(res$groups, names(df))
+    if (length(label_cols) > 0) {
+      names(out) <- apply(df[label_cols], 1, paste, collapse = ":")
+    }
+  }
+  results <- cbind(
+    df[res$groups],
+    data.frame(
+      var1 = res$variables[1],
+      var2 = res$variables[2],
+      measure = .chi_effect_spec(measure)$label,
+      value = df[[measure]],
+      p_value = df[[paste0(measure, "_p_value")]],
+      n = df$n,
+      table_rows = df$table_rows,
+      table_cols = df$table_cols,
+      reason = df$reason,
+      stringsAsFactors = FALSE
+    )
+  )
+  structure(out, class = "chi_effect_size", result = list(
+    results = results,
+    measure = measure,
+    variables = res$variables,
+    weights = res$weights,
+    is_grouped = res$is_grouped,
+    groups = res$groups,
+    ordinal = res$ordinal
+  ))
+}
+
+#' Names and labels of the three measures
+#' @noRd
+.chi_effect_spec <- function(measure) {
+  switch(measure,
+    phi = list(title = "Phi", label = "Phi", symbol = "phi",
+               test = "Pearson chi-square test"),
+    cramers_v = list(title = "Cramer's V", label = "Cramer's V", symbol = "V",
+                     test = "Pearson chi-square test"),
+    gamma = list(title = "Goodman-Kruskal Gamma", label = "Gamma",
+                 symbol = "gamma", test = "asymptotic test of Gamma")
+  )
+}
+
+#' Verbal label of one effect size ("" for Phi beyond 2x2, where it can
+#' exceed 1)
+#' @noRd
+.chi_effect_label <- function(measure, results, i) {
+  if (measure == "phi" &&
+      !(results$table_rows[i] == 2 && results$table_cols[i] == 2)) {
+    return("")
+  }
+  .interpret_cramers_v(results$value[i])
+}
+
+#' The bare number behind a chi_effect_size (names kept)
+#' @noRd
+.plain_effect_size <- function(x) {
+  nm <- names(x)
+  attributes(x) <- NULL
+  names(x) <- nm
+  x
+}
+
+#' @export
+Ops.chi_effect_size <- function(e1, e2) {
+  f <- get(.Generic, mode = "function")
+  if (inherits(e1, "chi_effect_size")) e1 <- .plain_effect_size(e1)
+  if (missing(e2)) return(f(e1))
+  if (inherits(e2, "chi_effect_size")) e2 <- .plain_effect_size(e2)
+  f(e1, e2)
+}
+
+#' @export
+Math.chi_effect_size <- function(x, ...) {
+  get(.Generic, mode = "function")(.plain_effect_size(x), ...)
+}
+
+#' @export
+`[.chi_effect_size` <- function(x, i) {
+  .plain_effect_size(x)[i]
+}
+
+# dplyr combines the values of summarise() and bind_rows() with vctrs; the
+# result is a plain double (registered in R/zzz.R)
+.effect_size_ptype2 <- function(x, y, ...) double()
+.effect_size_cast <- function(x, to, ...) as.double(x)
+
+#' Print one effect size in the compact format
+#' @noRd
+.print_chi_effect_compact <- function(x, i, digits) {
+  spec <- .chi_effect_spec(x$measure)
+  r <- x$results
+  cat(sprintf("%s: %s%s\n", spec$title, paste(x$variables, collapse = " x "),
+              .weights_tag(x)))
+  if (is.na(r$value[i])) {
+    cat(sprintf("  not computed (%s)\n", .np_reason(r, i)))
+    return(invisible(NULL))
+  }
+  label <- .chi_effect_label(x$measure, r, i)
+  cat(sprintf("  %s = %s%s, %s, N = %s\n", spec$symbol,
+              fmt_num(r$value[i], digits),
+              if (nzchar(label)) sprintf(" (%s)", tolower(label)) else "",
+              format_p_stars(r$p_value[i], digits), fmt_int(r$n[i])))
+}
+
+#' @rdname phi
+#' @param x,object An effect size returned by \code{phi()},
+#'   \code{cramers_v()} or \code{goodman_gamma()}
+#' @param digits Number of decimal places to display (Default: 3)
+#' @export
+#' @method print chi_effect_size
+print.chi_effect_size <- function(x, digits = 3, ...) {
+  res <- attr(x, "result")
+  # A column of a data frame, recycled to its rows: plain numbers
+  if (is.null(res) || length(x) != nrow(res$results)) {
+    print(.plain_effect_size(x))
+    return(invisible(x))
+  }
+  for (i in seq_along(x)) {
+    if (isTRUE(res$is_grouped)) {
+      cat(sprintf("[%s]\n", .format_group_label(
+        res$results[i, res$groups, drop = FALSE])))
+    }
+    .print_chi_effect_compact(res, i, digits)
+  }
+  print_summary_hint()
+  invisible(x)
+}
+
+#' @rdname phi
+#' @export
+#' @method summary chi_effect_size
+summary.chi_effect_size <- function(object, digits = 3, ...) {
+  build_summary_object(attr(object, "result"), show = list(), digits = digits,
+                       class_name = "summary.chi_effect_size")
+}
+
+#' @export
+#' @method print summary.chi_effect_size
+print.summary.chi_effect_size <- function(x, ...) {
+  spec <- .chi_effect_spec(x$measure)
+  r <- x$results
+  print_header(get_standard_title(spec$title, x$weights, ""))
+  cat("\n")
+  print_info_section(list(
+    "Variables" = paste(x$variables, collapse = " x "),
+    "Grouped by" = if (isTRUE(x$is_grouped)) paste(x$groups, collapse = ", "),
+    "Weights variable" = x$weights,
+    "Significance" = spec$test
+  ))
+
+  labels <- vapply(seq_len(nrow(r)), function(i) {
+    .chi_effect_label(x$measure, r, i)
+  }, character(1))
+  for (i in seq_len(nrow(r))) {
+    if (isTRUE(x$is_grouped)) {
+      print_group_header(r[i, x$groups, drop = FALSE])
+    }
+    cat("\n")
+    if (is.na(r$value[i])) {
+      cat(sprintf("Not computed (%s).\n", .np_reason(r, i)))
+      next
+    }
+    tab <- data.frame(
+      Measure = spec$label,
+      Value = r$value[i],
+      p = r$p_value[i],
+      stars = add_significance_stars(r$p_value[i]),
+      N = fmt_int(r$n[i]),
+      stringsAsFactors = FALSE
+    )
+    if (nzchar(labels[i])) tab$Interpretation <- labels[i]
+    print_stat_table(tab, digits = x$digits, indent = 0,
+                     col_types = c(Value = "num", N = "char"),
+                     col_labels = c(p = "p value", stars = ""))
+    cat(sprintf("Table size: %d x %d\n", as.integer(r$table_rows[i]),
+                as.integer(r$table_cols[i])))
+  }
+
+  if (any(nzchar(labels))) {
+    cat("\nInterpretation (absolute value): below 0.1 negligible, below 0.3 small,\n")
+    cat("below 0.5 medium, from 0.5 large.\n")
+  }
+  if (x$measure == "gamma" && isFALSE(x$ordinal)) {
+    cat("\nNote: Gamma is meant for two ordinal variables; for nominal variables its\n")
+    cat("      sign and size depend on the order of the categories.\n")
+  }
+  print_significance_legend()
+  invisible(x)
 }

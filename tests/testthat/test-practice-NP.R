@@ -84,10 +84,10 @@ test_that("NP-06 chi_square and effect sizes ignore empty factor levels", {
   r <- chi_square(d, gender3, region)
   expect_equal(r$results$chi_squared, ref$results$chi_squared)
   expect_equal(r$results$df, 1)
-  expect_equal(unname(cramers_v(d, gender3, region)),
-               unname(cramers_v(survey_data, gender, region)))
-  expect_equal(unname(goodman_gamma(d, gender3, region)),
-               unname(goodman_gamma(survey_data, gender, region)))
+  expect_equal(as.numeric(cramers_v(d, gender3, region)),
+               as.numeric(cramers_v(survey_data, gender, region)))
+  expect_equal(as.numeric(goodman_gamma(d, gender3, region)),
+               as.numeric(goodman_gamma(survey_data, gender, region)))
 
   # EDGE-03: the same after filter()
   f <- dplyr::filter(survey_data, education != "University")
@@ -174,8 +174,8 @@ test_that("NP-05 chi_square(correct = TRUE): Phi/V from the Pearson chi-square",
   # (0.011876 instead of SPSS/phi() 0.012888); the compact print did not
   # say that a continuity correction was applied.
   r <- chi_square(survey_data, gender, region, correct = TRUE)
-  expect_equal(r$results$phi, unname(phi(survey_data, gender, region)))
-  expect_equal(r$results$cramers_v, unname(cramers_v(survey_data, gender, region)))
+  expect_equal(r$results$phi, as.numeric(phi(survey_data, gender, region)))
+  expect_equal(r$results$cramers_v, as.numeric(cramers_v(survey_data, gender, region)))
   out <- capture.output(print(r))
   expect_true(any(grepl("continuity", out, ignore.case = TRUE)))
 
@@ -237,11 +237,13 @@ test_that("known note: small expected counts warn once, in English", {
     })
     msgs
   }
-  for (f in list(chi_square, cramers_v, goodman_gamma, phi)) {
+  for (f in list(chi_square, cramers_v, phi)) {
     msgs <- collect(f(small, a, b))
     expect_length(msgs, 1)
     expect_match(msgs, "expected count")
   }
+  # Gamma and its p-value do not use the chi-squared approximation
+  expect_length(collect(goodman_gamma(small, a, b)), 0)
   expect_length(collect(chi_square(small, a, b, correct = TRUE)), 1)
 })
 

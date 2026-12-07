@@ -4,6 +4,7 @@
 \alias{as.data.frame.mariposa}
 \alias{as.data.frame.ancova}
 \alias{as.data.frame.binomial_test}
+\alias{as.data.frame.chi_effect_size}
 \alias{as.data.frame.chi_square}
 \alias{as.data.frame.chisq_gof}
 \alias{as.data.frame.codebook}
@@ -51,6 +52,8 @@
 \method{as.data.frame}{ancova}(x, row.names = NULL, optional = FALSE, ...)
 
 \method{as.data.frame}{binomial_test}(x, row.names = NULL, optional = FALSE, ...)
+
+\method{as.data.frame}{chi_effect_size}(x, row.names = NULL, optional = FALSE, ...)
 
 \method{as.data.frame}{chi_square}(x, row.names = NULL, optional = FALSE, ...)
 

@@ -31,7 +31,8 @@
 #' Result classes that can be exported (as.data.frame, write_xlsx, tidy)
 #' @noRd
 .xp_result_classes <- c(
-  "ancova", "binomial_test", "chi_square", "chisq_gof", "codebook",
+  "ancova", "binomial_test", "chi_effect_size", "chi_square", "chisq_gof",
+  "codebook",
   "crosstab", "describe", "dunn_test", "efa", "factorial_anova",
   "fisher_test", "frequency", "friedman_test", "kendall_tau",
   "kruskal_wallis", "levene_test", "linear_regression",
@@ -59,12 +60,23 @@
   if (length(hit) == 0L) NA_character_ else hit[1]
 }
 
+#' The list behind a result object
+#'
+#' phi(), cramers_v() and goodman_gamma() return a number that carries its
+#' result list as an attribute; every other result is a list itself.
+#' @noRd
+.xp_list <- function(x) {
+  if (!inherits(x, "chi_effect_size")) return(x)
+  structure(attr(x, "result"), class = "chi_effect_size")
+}
+
 #' Display title of a result class (main table, Excel sheet)
 #' @noRd
 .xp_title <- function(cls) {
   switch(cls,
     ancova              = "ANCOVA",
     binomial_test       = "Binomial Test",
+    chi_effect_size     = "Effect Size",
     chi_square          = "Chi-Square Test",
     chisq_gof           = "Chi-Square Goodness of Fit",
     codebook            = "Codebook",
@@ -127,6 +139,7 @@
       "i" = "Table export works for the results of mariposa's analysis functions."
     ), call = call)
   }
+  x <- .xp_list(x)
   tabs <- switch(cls,
     ancova              = .xp_ancova(x),
     chi_square          = .xp_chi_square(x),
@@ -828,6 +841,8 @@
                  parameter = "n_total", p.value = "p_value",
                  conf.low = "ci_lower", conf.high = "ci_upper"),
       method = "Exact binomial test", alternative = alt),
+    chi_effect_size = list(
+      rename = c(estimate = "value", p.value = "p_value")),
     chi_square = list(
       rename = c(statistic = "chi_squared", parameter = "df",
                  p.value = "p_value"),
@@ -914,7 +929,7 @@
   if (identical(cls, "normality_test")) {
     df <- .xp_tidy_normality(df)
   } else {
-    spec <- .xp_tidy_spec(x, cls)
+    spec <- .xp_tidy_spec(.xp_list(x), cls)
     ren <- spec$rename
     ren <- ren[ren %in% names(df)]
     names(df)[match(ren, names(df))] <- names(ren)
@@ -1016,6 +1031,18 @@ as.data.frame.ancova <- function(x, row.names = NULL, optional = FALSE, ...) .xp
 #' @rdname as.data.frame.mariposa
 #' @export
 as.data.frame.binomial_test <- function(x, row.names = NULL, optional = FALSE, ...) .xp_main(x)
+
+#' @rdname as.data.frame.mariposa
+#' @export
+as.data.frame.chi_effect_size <- function(x, row.names = NULL, optional = FALSE, ...) {
+  # data.frame(v = phi(...)) calls this with optional = TRUE and wants a
+  # plain column; so does a column recycled to the rows of a data frame
+  if (optional || length(x) != NROW(attr(x, "result")$results)) {
+    return(as.data.frame(.plain_effect_size(x), row.names = row.names,
+                         optional = optional, ...))
+  }
+  .xp_main(x)
+}
 
 #' @rdname as.data.frame.mariposa
 #' @export

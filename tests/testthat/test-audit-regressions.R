@@ -178,11 +178,11 @@ test_that("phi/cramers_v/goodman_gamma return the effect size, not a test object
   # Audit finding: the three helpers were bare aliases of chi_square().
   data(survey_data)
   full <- chi_square(survey_data, gender, region)
-  expect_equal(unname(phi(survey_data, gender, region)),
+  expect_equal(as.numeric(phi(survey_data, gender, region)),
                full$results$phi[1])
-  expect_equal(unname(cramers_v(survey_data, gender, region)),
+  expect_equal(as.numeric(cramers_v(survey_data, gender, region)),
                full$results$cramers_v[1])
-  expect_equal(unname(goodman_gamma(survey_data, gender, region)),
+  expect_equal(as.numeric(goodman_gamma(survey_data, gender, region)),
                full$results$gamma[1])
 })
 

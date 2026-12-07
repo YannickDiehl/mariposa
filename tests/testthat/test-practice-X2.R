@@ -45,6 +45,7 @@ x2_results <- function() {
   suppressWarnings(list(
     ancova = ancova(d, dv = income, between = c(gender), covariate = c(age)),
     binomial_test = binomial_test(d, gender),
+    chi_effect_size = cramers_v(d, gender, region),
     chi_square = chi_square(d, gender, region),
     chisq_gof = chisq_gof(d, region),
     codebook = codebook(d, age, gender, view = FALSE),

@@ -33,6 +33,16 @@
     s3_register("broom::tidy", cls, method = .xp_tidy)
   }
 
+  # dplyr (through vctrs) turns the effect sizes of phi(), cramers_v() and
+  # goodman_gamma() into plain numbers when it combines them
+  for (cls in c("chi_effect_size.chi_effect_size", "chi_effect_size.double",
+                "double.chi_effect_size", "chi_effect_size.integer",
+                "integer.chi_effect_size")) {
+    s3_register("vctrs::vec_ptype2", cls, method = .effect_size_ptype2)
+  }
+  s3_register("vctrs::vec_cast", "double.chi_effect_size",
+              method = .effect_size_cast)
+
   # knitr: embed the HTML codebook in R Markdown / Quarto documents
   # (R/codebook.R); knitr is only suggested
   s3_register("knitr::knit_print", "codebook")
