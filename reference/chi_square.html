@@ -128,8 +128,8 @@ Use <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">su
 <li><p>p &lt; 0.05: Moderate evidence of relationship</p></li>
 <li><p>p &gt;= 0.05: No significant relationship found</p></li>
 </ul><p><strong>Effect Sizes</strong> (How strong is the relationship?):</p><ul><li><p><strong>Cramer's V</strong>: Works for any table size (0 = no relationship, 1 = perfect relationship)</p><ul><li><p>&lt; 0.1: Negligible relationship</p></li>
-<li><p>0.1-0.3: Small relationship</p></li>
-<li><p>0.3-0.5: Medium relationship</p></li>
+<li><p>0.1 to &lt; 0.3: Small relationship</p></li>
+<li><p>0.3 to &lt; 0.5: Medium relationship</p></li>
 <li><p>0.5 or higher: Large relationship</p></li>
 </ul></li>
 <li><p><strong>Phi</strong>: sqrt(chi-squared / N). Reported for every table, as SPSS
@@ -139,7 +139,8 @@ exceed 1 (use Cramer's V there)</p></li>
 the relationship). Shown by <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> only when both variables
 are ordered factors or numeric; for nominal variables its sign depends
 on the arbitrary category order. <code><a href="phi.html">goodman_gamma()</a></code> always
-computes it.</p></li>
+computes it. Its absolute value is labelled with the same limits as
+Cramer's V.</p></li>
 </ul></div>
 
 <div class="section">

@@ -109,17 +109,14 @@ Use Dunn test when:
   [`kruskal_wallis()`](https://YannickDiehl.github.io/mariposa/reference/kruskal_wallis.md),
   just like Tukey follows ANOVA
 
+- Uses ranks instead of raw values, making it robust to outliers
+
 ### Weighted analyses
 
 When the
 [`kruskal_wallis()`](https://YannickDiehl.github.io/mariposa/reference/kruskal_wallis.md)
-result is weighted, the pairwise z statistics use the same
-frequency-weighted midranks. With all weights equal to 1 they reproduce
-the unweighted comparisons exactly. Weighted results are not compared
-with SPSS output; see
-[`vignette("spss-compatibility")`](https://YannickDiehl.github.io/mariposa/articles/spss-compatibility.md).
-
-- Uses ranks instead of raw values, making it robust to outliers
+result is weighted, the comparisons use the same weights: each case
+weight is rounded to a whole number and the case counts that many times.
 
 ## References
 
@@ -172,10 +169,10 @@ kw_result %>% dunn_test(p_adjust = "BH")
 #>   life_satisfaction: 6 comparisons, 6 significant (p < .05)
 #> Use summary() for the full comparison table.
 
-# With weights
+# With weights (here the number of respondents per combination)
 kw_weighted <- survey_data %>%
-  kruskal_wallis(life_satisfaction, group = education,
-                 weights = sampling_weight)
+  count(education, life_satisfaction) %>%
+  kruskal_wallis(life_satisfaction, group = education, weights = n)
 
 kw_weighted %>% dunn_test()
 #> Dunn Post-Hoc Test (Bonferroni) by education [Weighted]

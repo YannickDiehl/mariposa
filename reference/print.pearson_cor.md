@@ -45,10 +45,10 @@ summary(result)     # full correlation matrices
 #> Pearson Correlation
 #> -------------------
 #> 
+#> - Variables: age, life_satisfaction
 #> - Missing data handling: pairwise deletion
 #> - Confidence level: 95.0%
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #>   Correlation: r = -0.029
 #>   p-value (2-tailed): p = 0.158

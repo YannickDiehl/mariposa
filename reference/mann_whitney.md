@@ -52,9 +52,10 @@ mann_whitney(
 
 - weights:
 
-  Optional survey weights for population-representative results. Give a
-  column name (unquoted or as a string), an expression such as
-  `sampling_weight * 2`, or a numeric vector with one weight per row.
+  Optional survey weights, rounded to whole numbers as in SPSS (see
+  "Weighted analyses"). Give a column name (unquoted or as a string), an
+  expression such as `sampling_weight * 2`, or a numeric vector with one
+  weight per row.
 
 - mu:
 
@@ -62,8 +63,7 @@ mann_whitney(
   0, meaning no difference; this is the SPSS test). As in
   [`wilcox.test()`](https://rdrr.io/r/stats/wilcox.test.html), group-1
   values are shifted by `mu` before ranking, so U, W, Z, r and p all
-  refer to the same hypothesis. Only `mu = 0` is available with
-  `weights`.
+  refer to the same hypothesis.
 
 - alternative:
 
@@ -167,16 +167,16 @@ Use Mann-Whitney test when:
 
 - Consider plotting the data to see the pattern
 
+- Use this for Likert scales and rating data
+
 ### Weighted analyses
 
-The weighted test is the design-based Lumley-Scott (2013) rank test
-(Horvitz-Thompson midranks with a sandwich variance) and agrees with
+As SPSS `NPAR TESTS` does, `mann_whitney()` rounds each case weight to a
+whole number and counts the case that many times. A weight that rounds
+to 0 removes the case. Design weights close to 1 often all round to 1;
+the result then equals the unweighted test, and a warning and the output
+say so. For a design-based test with unrounded weights use
 [`survey::svyranktest()`](https://rdrr.io/pkg/survey/man/svyranktest.html).
-Its U and W are design-based rank quantities; Z and the p-value are the
-test result. Weighted results are not compared with SPSS output; see
-[`vignette("spss-compatibility")`](https://YannickDiehl.github.io/mariposa/articles/spss-compatibility.md).
-
-- Use this for Likert scales and rating data
 
 ## References
 
@@ -186,9 +186,6 @@ Mathematical Statistics, 18(1), 50-60.
 
 Wilcoxon, F. (1945). Individual comparisons by ranking methods.
 Biometrics Bulletin, 1(6), 80-83.
-
-Lumley, T., & Scott, A. (2013). Two-sample rank tests under complex
-sampling. Biometrika, 100(4), 831-842.
 
 ## See also
 
@@ -254,11 +251,12 @@ survey_data %>%
 #>   U = 697309, Z = -1.234, p = 0.217, r = 0.025 (negligible), N = 2398
 #> Use summary() for detailed output.
 
-# Weighted analysis
+# Weights: here the number of respondents per combination of answers
 survey_data %>%
-  mann_whitney(income, group = region, weights = sampling_weight)
-#> Mann-Whitney U Test: income by region [Weighted]
-#>   U = 386321.2, Z = -0.536, p = 0.592, r = 0.011 (negligible), N = 2201
+  count(gender, life_satisfaction) %>%
+  mann_whitney(life_satisfaction, group = gender, weights = n)
+#> Mann-Whitney U Test: life_satisfaction by gender [Weighted]
+#>   U = 714347, Z = -0.989, p = 0.323, r = 0.020 (negligible), N = 2421
 #> Use summary() for detailed output.
 
 # Grouped analysis (separate tests for each education level)
@@ -288,36 +286,30 @@ survey_data %>%
 
 # --- Three-layer output ---
 result <- survey_data %>%
-  mann_whitney(income, group = gender, weights = sampling_weight)
+  mann_whitney(income, group = gender)
 result              # compact one-line overview
-#> Mann-Whitney U Test: income by gender [Weighted]
-#>   U = 592273.4, Z = -0.755, p = 0.450, r = 0.016 (negligible), N = 2201
+#> Mann-Whitney U Test: income by gender
+#>   U = 585963, Z = -0.696, p = 0.486, r = 0.015 (negligible), N = 2186
 #> Use summary() for detailed output.
 summary(result)     # full detailed output with all sections
-#> Weighted Mann-Whitney U Test Results
-#> ------------------------------------
+#> Mann-Whitney U Test Results
+#> ---------------------------
 #> 
 #> - Grouping variable: gender
 #> - Groups compared: Male vs. Female
-#> - Weights variable: sampling_weight
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #> --- income ---
 #> 
-#>   Male:    rank mean = 1111.32, n = 1048
-#>   Female:  rank mean = 1090.68, n = 1153
+#>   Male:    rank mean = 1103.31, n = 1046
+#>   Female:  rank mean = 1084.50, n = 1140
 #> 
-#> Weighted Mann-Whitney U Test Results:
-#> ---------------------------------------------------------------------
-#>                          U            W       Z  p value  Effect r   
-#> ---------------------------------------------------------------------
-#> Mann-Whitney U  592273.432  1257619.327  -0.755     .450     0.016   
-#> ---------------------------------------------------------------------
-#> 
-#> 
-#> Note: Weighted analysis uses design-based rank test (Lumley & Scott, 2013).
-#> U and W are descriptive statistics derived from weighted ranks.
+#> Mann-Whitney U Test Results:
+#> -------------------------------------------------------------
+#>                      U        W       Z  p value  Effect r   
+#> -------------------------------------------------------------
+#> Mann-Whitney U  585963  1236333  -0.696     .486     0.015   
+#> -------------------------------------------------------------
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 #> 
@@ -327,30 +319,24 @@ summary(result)     # full detailed output with all sections
 #> - Medium: 0.3 <= |r| < 0.5
 #> - Large: |r| >= 0.5
 summary(result, effect_sizes = FALSE)  # hide effect sizes
-#> Weighted Mann-Whitney U Test Results
-#> ------------------------------------
+#> Mann-Whitney U Test Results
+#> ---------------------------
 #> 
 #> - Grouping variable: gender
 #> - Groups compared: Male vs. Female
-#> - Weights variable: sampling_weight
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #> --- income ---
 #> 
-#>   Male:    rank mean = 1111.32, n = 1048
-#>   Female:  rank mean = 1090.68, n = 1153
+#>   Male:    rank mean = 1103.31, n = 1046
+#>   Female:  rank mean = 1084.50, n = 1140
 #> 
-#> Weighted Mann-Whitney U Test Results:
-#> ---------------------------------------------------------------------
-#>                          U            W       Z  p value  Effect r   
-#> ---------------------------------------------------------------------
-#> Mann-Whitney U  592273.432  1257619.327  -0.755     .450     0.016   
-#> ---------------------------------------------------------------------
-#> 
-#> 
-#> Note: Weighted analysis uses design-based rank test (Lumley & Scott, 2013).
-#> U and W are descriptive statistics derived from weighted ranks.
+#> Mann-Whitney U Test Results:
+#> -------------------------------------------------------------
+#>                      U        W       Z  p value  Effect r   
+#> -------------------------------------------------------------
+#> Mann-Whitney U  585963  1236333  -0.696     .486     0.015   
+#> -------------------------------------------------------------
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 ```

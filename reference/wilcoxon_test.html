@@ -116,9 +116,10 @@ The difference is computed as <code>y - x</code></p></dd>
 
 
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
-<dd><p>Optional survey weights for population-representative
-results. Give a column name (unquoted or as a string), an expression such
-as <code>sampling_weight * 2</code>, or a numeric vector with one weight per row.</p></dd>
+<dd><p>Optional survey weights, rounded to whole numbers as in
+SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+string), an expression such as <code>sampling_weight * 2</code>, or a numeric
+vector with one weight per row.</p></dd>
 
 
 <dt id="arg-conf-level">conf.level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a></dt>
@@ -173,16 +174,19 @@ means that increases (y &gt; x) dominate.</p>
 
 <ul><li><p>For normally distributed paired data: Use paired t-test instead</p></li>
 <li><p>For independent groups: Use <code><a href="mann_whitney.html">mann_whitney()</a></code> instead</p></li>
+<li><p>For 3+ related measurements: Use <code><a href="friedman_test.html">friedman_test()</a></code> instead</p></li>
 </ul></div>
 
 <div class="section">
 <h3 id="weighted-analyses">Weighted analyses<a class="anchor" aria-label="anchor" href="#weighted-analyses"></a></h3>
 
 
-<p>Weights are treated as frequency weights. With all weights equal to 1 the
-weighted test reproduces the unweighted one exactly. Weighted results are
-not compared with SPSS output; see <code><a href="../articles/spss-compatibility.html">vignette("spss-compatibility")</a></code>.</p><ul><li><p>For 3+ related measurements: Use <code><a href="friedman_test.html">friedman_test()</a></code> instead</p></li>
-</ul></div>
+<p>As SPSS <code>NPAR TESTS</code> does, <code>wilcoxon_test()</code> rounds each case
+weight to a whole number and counts the case that many times. A weight
+that rounds to 0 removes the case. Design weights close to 1 often all
+round to 1; the result then equals the unweighted test, and a warning and
+the output say so.</p>
+</div>
 
     </div>
     <div class="section level2">
@@ -225,12 +229,12 @@ Psychology: General, 141(1), 2.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Z = -5.097, p &lt; 0.001 ***, r = 0.123 (small), N = 2227</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Weighted analysis</span></span></span>
+<span class="r-in"><span><span class="co"># Weights: here the number of respondents per combination of answers</span></span></span>
 <span class="r-in"><span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
-<span class="r-in"><span>  <span class="fu">wilcoxon_test</span><span class="op">(</span>x <span class="op">=</span> <span class="va">trust_government</span>, y <span class="op">=</span> <span class="va">trust_media</span>,</span></span>
-<span class="r-in"><span>                weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">trust_government</span>, <span class="va">trust_media</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
+<span class="r-in"><span>  <span class="fu">wilcoxon_test</span><span class="op">(</span>x <span class="op">=</span> <span class="va">trust_government</span>, y <span class="op">=</span> <span class="va">trust_media</span>, weights <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Wilcoxon Signed-Rank Test: trust_media - trust_government [Weighted]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Z = -5.035, p &lt; 0.001 ***, r = 0.121 (small), N = 2242</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Z = -5.097, p &lt; 0.001 ***, r = 0.123 (small), N = 2227</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Grouped analysis (separate test per region)</span></span></span>

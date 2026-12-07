@@ -132,19 +132,16 @@ Use pairwise Wilcoxon when:
   follows
   [`kruskal_wallis()`](https://YannickDiehl.github.io/mariposa/reference/kruskal_wallis.md)
 
+- Each pairwise comparison uses
+  [`wilcoxon_test()`](https://YannickDiehl.github.io/mariposa/reference/wilcoxon_test.md)
+  logic internally
+
 ### Weighted analyses
 
 When the
 [`friedman_test()`](https://YannickDiehl.github.io/mariposa/reference/friedman_test.md)
-result is weighted, each pairwise test uses the same frequency-weighted
-signed-rank formulas. With all weights equal to 1 they reproduce the
-unweighted tests exactly. Weighted results are not compared with SPSS
-output; see
-[`vignette("spss-compatibility")`](https://YannickDiehl.github.io/mariposa/articles/spss-compatibility.md).
-
-- Each pairwise comparison uses
-  [`wilcoxon_test()`](https://YannickDiehl.github.io/mariposa/reference/wilcoxon_test.md)
-  logic internally
+result is weighted, the comparisons use the same weights: each case
+weight is rounded to a whole number and the case counts that many times.
 
 ## References
 
@@ -197,10 +194,10 @@ friedman_result %>% pairwise_wilcoxon(p_adjust = "BH")
 #>   3 comparisons, 3 significant (p < .05)
 #> Use summary() for the full comparison table.
 
-# With weights
+# With weights (here the number of respondents per combination)
 fw_weighted <- survey_data %>%
-  friedman_test(trust_government, trust_media, trust_science,
-                weights = sampling_weight)
+  count(trust_government, trust_media, trust_science) %>%
+  friedman_test(trust_government, trust_media, trust_science, weights = n)
 
 fw_weighted %>% pairwise_wilcoxon()
 #> Pairwise Wilcoxon Post-Hoc Test (Bonferroni) [Weighted]

@@ -44,7 +44,8 @@ summary(result)                # all sections
 #> ---------------------------
 #> 
 #> - Grouping variable: education
-#> - Groups: Basic Secondary, Intermediate Secondary, Academic Secondary, University
+#> - Groups: Basic Secondary, Intermediate Secondary, Academic Secondary,
+#>   University
 #> 
 #> life_satisfaction
 #> -----------------
@@ -66,7 +67,6 @@ summary(result)                # all sections
 #>            171.178   3    <.001            0.071  ***
 #>   ---------------------------------------------------
 #> 
-#> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 #> 
 #> Effect Size Interpretation (Epsilon-squared):
@@ -79,7 +79,8 @@ summary(result, ranks = FALSE) # hide rank tables
 #> ---------------------------
 #> 
 #> - Grouping variable: education
-#> - Groups: Basic Secondary, Intermediate Secondary, Academic Secondary, University
+#> - Groups: Basic Secondary, Intermediate Secondary, Academic Secondary,
+#>   University
 #> 
 #> life_satisfaction
 #> -----------------
@@ -89,7 +90,6 @@ summary(result, ranks = FALSE) # hide rank tables
 #>   ---------------------------------------------------
 #>            171.178   3    <.001            0.071  ***
 #>   ---------------------------------------------------
-#> 
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 #> 

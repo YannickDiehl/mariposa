@@ -76,9 +76,9 @@ independent)
 
   - \< 0.1: Negligible relationship
 
-  - 0.1-0.3: Small relationship
+  - 0.1 to \< 0.3: Small relationship
 
-  - 0.3-0.5: Medium relationship
+  - 0.3 to \< 0.5: Medium relationship
 
   - 0.5 or higher: Large relationship
 
@@ -92,7 +92,8 @@ independent)
   variables are ordered factors or numeric; for nominal variables its
   sign depends on the arbitrary category order.
   [`goodman_gamma()`](https://YannickDiehl.github.io/mariposa/reference/phi.md)
-  always computes it.
+  always computes it. Its absolute value is labelled with the same
+  limits as Cramer's V.
 
 ### When to Use This
 

@@ -64,7 +64,6 @@ summary(result)     # full detailed output
 #>   2135    1009.035   2    <.001        0.236  ***
 #>   -----------------------------------------------
 #> 
-#> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 #> 
 #> Effect Size Interpretation (Kendall's W):

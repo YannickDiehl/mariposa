@@ -68,7 +68,6 @@ summary(result)                       # all sections
 #> Academic Secondary      University               -2.886       .004     .023    *
 #> --------------------------------------------------------------------------------
 #> 
-#> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 #> 
 #> Interpretation:
@@ -82,7 +81,6 @@ summary(result, comparisons = FALSE)  # hide comparison tables
 #> - Dependent variable: life_satisfaction
 #> - Grouping variable: education
 #> - P-value adjustment: Bonferroni
-#> 
 #> 
 #> Interpretation:
 #> - Positive Z: First group has higher mean rank

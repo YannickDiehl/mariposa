@@ -60,7 +60,6 @@ summary(result)                          # all sections
 #> gender         5.018   1     .025  2500  *
 #> ------------------------------------------
 #> 
-#> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 summary(result, frequency_table = FALSE) # hide frequency tables
 #> Chi-Square Goodness-of-Fit Test Results
@@ -74,7 +73,6 @@ summary(result, frequency_table = FALSE) # hide frequency tables
 #> ------------------------------------------
 #> gender         5.018   1     .025  2500  *
 #> ------------------------------------------
-#> 
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 ```

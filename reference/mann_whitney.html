@@ -124,17 +124,17 @@ treatment/control). Must have exactly two groups.</p></dd>
 
 
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
-<dd><p>Optional survey weights for population-representative
-results. Give a column name (unquoted or as a string), an expression such
-as <code>sampling_weight * 2</code>, or a numeric vector with one weight per row.</p></dd>
+<dd><p>Optional survey weights, rounded to whole numbers as in
+SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+string), an expression such as <code>sampling_weight * 2</code>, or a numeric
+vector with one weight per row.</p></dd>
 
 
 <dt id="arg-mu">mu<a class="anchor" aria-label="anchor" href="#arg-mu"></a></dt>
 <dd><p>The hypothesized location shift of group 1 against group 2
 (Default: 0, meaning no difference; this is the SPSS test). As in
 <code><a href="https://rdrr.io/r/stats/wilcox.test.html" class="external-link">wilcox.test()</a></code>, group-1 values are shifted by <code>mu</code> before
-ranking, so U, W, Z, r and p all refer to the same hypothesis. Only
-<code>mu = 0</code> is available with <code>weights</code>.</p></dd>
+ranking, so U, W, Z, r and p all refer to the same hypothesis.</p></dd>
 
 
 <dt id="arg-alternative">alternative<a class="anchor" aria-label="anchor" href="#arg-alternative"></a></dt>
@@ -207,18 +207,20 @@ Use <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">su
 <li><p>The test compares distributions, not just means</p></li>
 <li><p>Look at both p-values and effect sizes</p></li>
 <li><p>Consider plotting the data to see the pattern</p></li>
+<li><p>Use this for Likert scales and rating data</p></li>
 </ul></div>
 
 <div class="section">
 <h3 id="weighted-analyses">Weighted analyses<a class="anchor" aria-label="anchor" href="#weighted-analyses"></a></h3>
 
 
-<p>The weighted test is the design-based Lumley-Scott (2013) rank test
-(Horvitz-Thompson midranks with a sandwich variance) and agrees with
-<code><a href="https://rdrr.io/pkg/survey/man/svyranktest.html" class="external-link">survey::svyranktest()</a></code>. Its U and W are design-based rank
-quantities; Z and the p-value are the test result. Weighted results are
-not compared with SPSS output; see <code><a href="../articles/spss-compatibility.html">vignette("spss-compatibility")</a></code>.</p><ul><li><p>Use this for Likert scales and rating data</p></li>
-</ul></div>
+<p>As SPSS <code>NPAR TESTS</code> does, <code>mann_whitney()</code> rounds each case
+weight to a whole number and counts the case that many times. A weight
+that rounds to 0 removes the case. Design weights close to 1 often all
+round to 1; the result then equals the unweighted test, and a warning and
+the output say so. For a design-based test with unrounded weights use
+<code><a href="https://rdrr.io/pkg/survey/man/svyranktest.html" class="external-link">survey::svyranktest()</a></code>.</p>
+</div>
 
     </div>
     <div class="section level2">
@@ -228,8 +230,6 @@ variables is stochastically larger than the other. The Annals of Mathematical
 Statistics, 18(1), 50-60.</p>
 <p>Wilcoxon, F. (1945). Individual comparisons by ranking methods. Biometrics
 Bulletin, 1(6), 80-83.</p>
-<p>Lumley, T., &amp; Scott, A. (2013). Two-sample rank tests under complex sampling.
-Biometrika, 100(4), 831-842.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -287,11 +287,12 @@ Biometrika, 100(4), 831-842.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   U = 697309, Z = -1.234, p = 0.217, r = 0.025 (negligible), N = 2398</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Weighted analysis</span></span></span>
+<span class="r-in"><span><span class="co"># Weights: here the number of respondents per combination of answers</span></span></span>
 <span class="r-in"><span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
-<span class="r-in"><span>  <span class="fu">mann_whitney</span><span class="op">(</span><span class="va">income</span>, group <span class="op">=</span> <span class="va">region</span>, weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Mann-Whitney U Test: income by region [Weighted]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   U = 386321.2, Z = -0.536, p = 0.592, r = 0.011 (negligible), N = 2201</span>
+<span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">gender</span>, <span class="va">life_satisfaction</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
+<span class="r-in"><span>  <span class="fu">mann_whitney</span><span class="op">(</span><span class="va">life_satisfaction</span>, group <span class="op">=</span> <span class="va">gender</span>, weights <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Mann-Whitney U Test: life_satisfaction by gender [Weighted]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   U = 714347, Z = -0.989, p = 0.323, r = 0.020 (negligible), N = 2421</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Grouped analysis (separate tests for each education level)</span></span></span>
@@ -321,36 +322,30 @@ Biometrika, 100(4), 831-842.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># --- Three-layer output ---</span></span></span>
 <span class="r-in"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
-<span class="r-in"><span>  <span class="fu">mann_whitney</span><span class="op">(</span><span class="va">income</span>, group <span class="op">=</span> <span class="va">gender</span>, weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu">mann_whitney</span><span class="op">(</span><span class="va">income</span>, group <span class="op">=</span> <span class="va">gender</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">result</span>              <span class="co"># compact one-line overview</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Mann-Whitney U Test: income by gender [Weighted]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   U = 592273.4, Z = -0.755, p = 0.450, r = 0.016 (negligible), N = 2201</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Mann-Whitney U Test: income by gender</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   U = 585963, Z = -0.696, p = 0.486, r = 0.015 (negligible), N = 2186</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span>     <span class="co"># full detailed output with all sections</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Weighted Mann-Whitney U Test Results</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Mann-Whitney U Test Results</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ---------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Grouping variable: gender</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Groups compared: Male vs. Female</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> - Weights variable: sampling_weight</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Alternative hypothesis: two.sided</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> --- income ---</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Male:    rank mean = 1111.32, n = 1048</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Female:  rank mean = 1090.68, n = 1153</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Male:    rank mean = 1103.31, n = 1046</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Female:  rank mean = 1084.50, n = 1140</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Weighted Mann-Whitney U Test Results:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ---------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                          U            W       Z  p value  Effect r   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ---------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Mann-Whitney U  592273.432  1257619.327  -0.755     .450     0.016   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ---------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Note: Weighted analysis uses design-based rank test (Lumley &amp; Scott, 2013).</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> U and W are descriptive statistics derived from weighted ranks.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Mann-Whitney U Test Results:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                      U        W       Z  p value  Effect r   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Mann-Whitney U  585963  1236333  -0.696     .486     0.015   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -------------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -360,30 +355,24 @@ Biometrika, 100(4), 831-842.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Medium: 0.3 &lt;= |r| &lt; 0.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Large: |r| &gt;= 0.5</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">result</span>, effect_sizes <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>  <span class="co"># hide effect sizes</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Weighted Mann-Whitney U Test Results</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Mann-Whitney U Test Results</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ---------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Grouping variable: gender</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Groups compared: Male vs. Female</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> - Weights variable: sampling_weight</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Alternative hypothesis: two.sided</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> --- income ---</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Male:    rank mean = 1111.32, n = 1048</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Female:  rank mean = 1090.68, n = 1153</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Male:    rank mean = 1103.31, n = 1046</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Female:  rank mean = 1084.50, n = 1140</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Weighted Mann-Whitney U Test Results:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ---------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                          U            W       Z  p value  Effect r   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ---------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Mann-Whitney U  592273.432  1257619.327  -0.755     .450     0.016   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ---------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Note: Weighted analysis uses design-based rank test (Lumley &amp; Scott, 2013).</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> U and W are descriptive statistics derived from weighted ranks.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Mann-Whitney U Test Results:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                      U        W       Z  p value  Effect r   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Mann-Whitney U  585963  1236333  -0.696     .486     0.015   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -------------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05</span>
 <span class="r-in"><span></span></span>

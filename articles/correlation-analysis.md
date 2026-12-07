@@ -19,9 +19,12 @@ three methods for different situations:
 | Kendall’s \tau | [`kendall_tau()`](https://YannickDiehl.github.io/mariposa/reference/kendall_tau.md) | Ordinal data, small samples, or many tied values |
 
 All three support multiple variables (correlation matrices), grouped
-analysis, and a `weights` argument. Pearson and Kendall compute weighted
-coefficients; for Spearman, weights only select cases (a weight \<= 0 or
-missing excludes the case) and rho itself is unweighted.
+analysis, and a `weights` argument. Pearson uses the weights as they
+are. Spearman and Kendall round each case weight to a whole number, as
+SPSS does; with design weights close to 1 the result is therefore often
+the unweighted one (see
+[`vignette("survey-weights")`](https://YannickDiehl.github.io/mariposa/articles/survey-weights.md)).
+The examples for these two are unweighted.
 
 ## Pearson Correlation
 
@@ -82,11 +85,11 @@ summary(result)
 #> Weighted Pearson Correlation
 #> ----------------------------
 #> 
+#> - Variables: age, income
 #> - Weights variable: sampling_weight
 #> - Missing data handling: pairwise deletion
 #> - Confidence level: 95.0%
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #>   Correlation: r = -0.005
 #>   p-value (2-tailed): p = 0.828
@@ -122,8 +125,7 @@ outliers:
 ``` r
 
 survey_data %>%
-  spearman_rho(political_orientation, environmental_concern,
-               weights = sampling_weight)
+  spearman_rho(political_orientation, environmental_concern)
 #> Spearman Correlation: political_orientation x environmental_concern
 #>   rho = -0.576, p < 0.001 ***, N = 2207
 #> Use summary() for detailed output.
@@ -135,8 +137,7 @@ survey_data %>%
 
 survey_data %>%
   spearman_rho(political_orientation, environmental_concern,
-               life_satisfaction, trust_government,
-               weights = sampling_weight)
+               life_satisfaction, trust_government)
 #> Spearman Correlation: 4 variables
 #>   political_orientation x environmental_concern: rho = -0.576, p < 0.001 ***
 #>   political_orientation x life_satisfaction:     rho = -0.004, p = 0.833
@@ -157,10 +158,9 @@ produces smaller absolute values:
 ``` r
 
 survey_data %>%
-  kendall_tau(political_orientation, life_satisfaction,
-              weights = sampling_weight)
-#> Kendall's Tau: political_orientation x life_satisfaction [Weighted]
-#>   tau = -0.005, p = 0.747, N = 2241
+  kendall_tau(political_orientation, life_satisfaction)
+#> Kendall's Tau: political_orientation x life_satisfaction
+#>   tau = -0.004, p = 0.832, N = 2228
 #> Use summary() for detailed output.
 ```
 
@@ -249,13 +249,13 @@ may be non-linear:
 ``` r
 
 pearson_result <- survey_data %>%
-  pearson_cor(life_satisfaction, income, weights = sampling_weight)
+  pearson_cor(life_satisfaction, income)
 
 spearman_result <- survey_data %>%
-  spearman_rho(life_satisfaction, income, weights = sampling_weight)
+  spearman_rho(life_satisfaction, income)
 
 kendall_result <- survey_data %>%
-  kendall_tau(life_satisfaction, income, weights = sampling_weight)
+  kendall_tau(life_satisfaction, income)
 
 comparison <- data.frame(
   Method = c("Pearson", "Spearman", "Kendall"),
@@ -268,9 +268,9 @@ comparison <- data.frame(
 )
 print(comparison)
 #>     Method Correlation       P_Value
-#> 1  Pearson   0.4501535 8.997507e-107
+#> 1  Pearson   0.4481850 5.042295e-105
 #> 2 Spearman   0.4639317 2.322944e-113
-#> 3  Kendall   0.3532949 6.963954e-132
+#> 3  Kendall   0.3529833 1.266800e-103
 ```
 
 ### Correlation Does Not Imply Causation
@@ -364,8 +364,8 @@ sample size:
 3.  **Kendall** is the most robust choice for ordinal data and small
     samples
 4.  All three support **correlation matrices** and **group_by()**;
-    Pearson and Kendall are weighted, Spearman uses weights as a case
-    filter only
+    Spearman and Kendall round case weights to whole numbers, as SPSS
+    does
 5.  Correlation does **not** imply causation
 
 ## Next Steps

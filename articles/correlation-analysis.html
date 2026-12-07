@@ -128,9 +128,11 @@ provides three methods for different situations:</p>
 </tbody>
 </table>
 <p>All three support multiple variables (correlation matrices), grouped
-analysis, and a <code>weights</code> argument. Pearson and Kendall
-compute weighted coefficients; for Spearman, weights only select cases
-(a weight &lt;= 0 or missing excludes the case) and rho itself is
+analysis, and a <code>weights</code> argument. Pearson uses the weights
+as they are. Spearman and Kendall round each case weight to a whole
+number, as SPSS does; with design weights close to 1 the result is
+therefore often the unweighted one (see
+<code><a href="../articles/survey-weights.html">vignette("survey-weights")</a></code>). The examples for these two are
 unweighted.</p>
 </div>
 <div class="section level2">
@@ -194,11 +196,11 @@ correlation</li>
 <span><span class="co">#&gt; Weighted Pearson Correlation</span></span>
 <span><span class="co">#&gt; ----------------------------</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; - Variables: age, income</span></span>
 <span><span class="co">#&gt; - Weights variable: sampling_weight</span></span>
 <span><span class="co">#&gt; - Missing data handling: pairwise deletion</span></span>
 <span><span class="co">#&gt; - Confidence level: 95.0%</span></span>
 <span><span class="co">#&gt; - Alternative hypothesis: two.sided</span></span>
-<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Correlation: r = -0.005</span></span>
 <span><span class="co">#&gt;   p-value (2-tailed): p = 0.828</span></span>
@@ -232,8 +234,7 @@ relationship is monotonic but not necessarily linear, or when working
 with ordinal data or data with outliers:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/spearman_rho.html">spearman_rho</a></span><span class="op">(</span><span class="va">political_orientation</span>, <span class="va">environmental_concern</span>,</span>
-<span>               weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="../reference/spearman_rho.html">spearman_rho</a></span><span class="op">(</span><span class="va">political_orientation</span>, <span class="va">environmental_concern</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Spearman Correlation: political_orientation x environmental_concern</span></span>
 <span><span class="co">#&gt;   rho = -0.576, p &lt; 0.001 ***, N = 2207</span></span>
 <span><span class="co">#&gt; Use summary() for detailed output.</span></span></code></pre></div>
@@ -243,8 +244,7 @@ with ordinal data or data with outliers:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/spearman_rho.html">spearman_rho</a></span><span class="op">(</span><span class="va">political_orientation</span>, <span class="va">environmental_concern</span>,</span>
-<span>               <span class="va">life_satisfaction</span>, <span class="va">trust_government</span>,</span>
-<span>               weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span>
+<span>               <span class="va">life_satisfaction</span>, <span class="va">trust_government</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Spearman Correlation: 4 variables</span></span>
 <span><span class="co">#&gt;   political_orientation x environmental_concern: rho = -0.576, p &lt; 0.001 ***</span></span>
 <span><span class="co">#&gt;   political_orientation x life_satisfaction:     rho = -0.004, p = 0.833</span></span>
@@ -265,10 +265,9 @@ many tied values. It is more robust than Spearman but typically produces
 smaller absolute values:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/kendall_tau.html">kendall_tau</a></span><span class="op">(</span><span class="va">political_orientation</span>, <span class="va">life_satisfaction</span>,</span>
-<span>              weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Kendall's Tau: political_orientation x life_satisfaction [Weighted]</span></span>
-<span><span class="co">#&gt;   tau = -0.005, p = 0.747, N = 2241</span></span>
+<span>  <span class="fu"><a href="../reference/kendall_tau.html">kendall_tau</a></span><span class="op">(</span><span class="va">political_orientation</span>, <span class="va">life_satisfaction</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Kendall's Tau: political_orientation x life_satisfaction</span></span>
+<span><span class="co">#&gt;   tau = -0.004, p = 0.832, N = 2228</span></span>
 <span><span class="co">#&gt; Use summary() for detailed output.</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -373,13 +372,13 @@ Kendall</li>
 may be non-linear:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pearson_result</span> <span class="op">&lt;-</span> <span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/pearson_cor.html">pearson_cor</a></span><span class="op">(</span><span class="va">life_satisfaction</span>, <span class="va">income</span>, weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="../reference/pearson_cor.html">pearson_cor</a></span><span class="op">(</span><span class="va">life_satisfaction</span>, <span class="va">income</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">spearman_result</span> <span class="op">&lt;-</span> <span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/spearman_rho.html">spearman_rho</a></span><span class="op">(</span><span class="va">life_satisfaction</span>, <span class="va">income</span>, weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="../reference/spearman_rho.html">spearman_rho</a></span><span class="op">(</span><span class="va">life_satisfaction</span>, <span class="va">income</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">kendall_result</span> <span class="op">&lt;-</span> <span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/kendall_tau.html">kendall_tau</a></span><span class="op">(</span><span class="va">life_satisfaction</span>, <span class="va">income</span>, weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="../reference/kendall_tau.html">kendall_tau</a></span><span class="op">(</span><span class="va">life_satisfaction</span>, <span class="va">income</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">comparison</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  Method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Pearson"</span>, <span class="st">"Spearman"</span>, <span class="st">"Kendall"</span><span class="op">)</span>,</span>
@@ -392,9 +391,9 @@ may be non-linear:</p>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">comparison</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     Method Correlation       P_Value</span></span>
-<span><span class="co">#&gt; 1  Pearson   0.4501535 8.997507e-107</span></span>
+<span><span class="co">#&gt; 1  Pearson   0.4481850 5.042295e-105</span></span>
 <span><span class="co">#&gt; 2 Spearman   0.4639317 2.322944e-113</span></span>
-<span><span class="co">#&gt; 3  Kendall   0.3532949 6.963954e-132</span></span></code></pre></div>
+<span><span class="co">#&gt; 3  Kendall   0.3529833 1.266800e-103</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="correlation-does-not-imply-causation">Correlation Does Not Imply Causation<a class="anchor" aria-label="anchor" href="#correlation-does-not-imply-causation"></a>
@@ -501,8 +500,8 @@ with ordinal data</li>
 <strong>Kendall</strong> is the most robust choice for ordinal data
 and small samples</li>
 <li>All three support <strong>correlation matrices</strong> and
-<strong>group_by()</strong>; Pearson and Kendall are weighted, Spearman
-uses weights as a case filter only</li>
+<strong>group_by()</strong>; Spearman and Kendall round case weights to
+whole numbers, as SPSS does</li>
 <li>Correlation does <strong>not</strong> imply causation</li>
 </ol>
 </div>

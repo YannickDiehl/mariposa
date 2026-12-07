@@ -62,10 +62,10 @@ summary(result)
 #> Pearson Correlation
 #> -------------------
 #> 
+#> - Variables: trust_government, trust_media
 #> - Missing data handling: pairwise deletion
 #> - Confidence level: 95.0%
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #>   Correlation: r = 0.009
 #>   p-value (2-tailed): p = 0.674
@@ -79,10 +79,10 @@ summary(result, pvalue_matrix = FALSE)
 #> Pearson Correlation
 #> -------------------
 #> 
+#> - Variables: trust_government, trust_media
 #> - Missing data handling: pairwise deletion
 #> - Confidence level: 95.0%
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #>   Correlation: r = 0.009
 #>   N = 2227

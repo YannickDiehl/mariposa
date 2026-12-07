@@ -41,9 +41,10 @@ friedman_test(data, ..., weights = NULL, conf.level = 0.95)
 
 - weights:
 
-  Optional survey weights for population-representative results. Give a
-  column name (unquoted or as a string), an expression such as
-  `sampling_weight * 2`, or a numeric vector with one weight per row.
+  Optional survey weights, rounded to whole numbers as in SPSS (see
+  "Weighted analyses"). Give a column name (unquoted or as a string), an
+  expression such as `sampling_weight * 2`, or a numeric vector with one
+  weight per row.
 
 - conf.level:
 
@@ -120,16 +121,17 @@ Use the Friedman test when:
 - For normally distributed repeated measures: Use repeated-measures
   ANOVA
 
-### Weighted analyses
-
-Weights are treated as frequency weights. With all weights equal to 1
-the weighted test reproduces the unweighted one exactly. Weighted
-results are not compared with SPSS output; see
-[`vignette("spss-compatibility")`](https://YannickDiehl.github.io/mariposa/articles/spss-compatibility.md).
-
 - For independent groups: Use
   [`kruskal_wallis()`](https://YannickDiehl.github.io/mariposa/reference/kruskal_wallis.md)
   instead
+
+### Weighted analyses
+
+As SPSS `NPAR TESTS` does, `friedman_test()` rounds each case weight to
+a whole number and counts the case that many times. A weight that rounds
+to 0 removes the case. Design weights close to 1 often all round to 1;
+the result then equals the unweighted test, and a warning and the output
+say so.
 
 ## References
 
@@ -186,12 +188,12 @@ survey_data %>%
 #>   chi2(2) = 1009.035, p < 0.001 ***, Kendall's W = 0.236 (weak), N = 2135
 #> Use summary() for detailed output.
 
-# Weighted analysis
+# Weights: here the number of respondents per combination of answers
 survey_data %>%
-  friedman_test(trust_government, trust_media, trust_science,
-                weights = sampling_weight)
+  count(trust_government, trust_media, trust_science) %>%
+  friedman_test(trust_government, trust_media, trust_science, weights = n)
 #> Friedman Test: trust_government, trust_media, trust_science [Weighted]
-#>   chi2(2) = 1012.084, p < 0.001 ***, Kendall's W = 0.235 (weak), N = 2150
+#>   chi2(2) = 1009.035, p < 0.001 ***, Kendall's W = 0.236 (weak), N = 2135
 #> Use summary() for detailed output.
 
 # Grouped analysis (separate test per region)

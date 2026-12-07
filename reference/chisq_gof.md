@@ -52,9 +52,10 @@ chisq_gof(data, ..., expected = NULL, weights = NULL)
 
 - weights:
 
-  Optional survey weights for population-representative results. Give a
-  column name (unquoted or as a string), an expression such as
-  `sampling_weight * 2`, or a numeric vector with one weight per row.
+  Optional survey weights, rounded to whole numbers as in SPSS (see
+  "Weighted analyses"). Give a column name (unquoted or as a string), an
+  expression such as `sampling_weight * 2`, or a numeric vector with one
+  weight per row.
 
 ## Value
 
@@ -123,6 +124,16 @@ Degrees of freedom = number of categories - 1.
   [`fisher_test()`](https://YannickDiehl.github.io/mariposa/reference/fisher_test.md)
   instead
 
+### Weighted analyses
+
+As SPSS `NPAR TESTS` does, `chisq_gof()` rounds each case weight to a
+whole number and counts the case that many times. A weight that rounds
+to 0 removes the case. Design weights close to 1 often all round to 1;
+the result then equals the unweighted test, and a warning and the output
+say so.
+[`frequency()`](https://YannickDiehl.github.io/mariposa/reference/frequency.md)
+shows the distribution with unrounded weights.
+
 ### SPSS Equivalent
 
 SPSS: `NPAR TESTS /CHISQUARE=variable /EXPECTED=EQUAL` or:
@@ -189,11 +200,12 @@ survey_data %>%
 #>   chi2(2) = 95.413, p < 0.001 ***, N = 2500
 #> Use summary() for detailed output.
 
-# With weights
+# Weights: here the number of respondents per category
 survey_data %>%
-  chisq_gof(gender, weights = sampling_weight)
-#> Chi-Square Goodness-of-Fit Test: gender [Weighted]
-#>   chi2(1) = 6.310, p = 0.012 *, N = 2516
+  count(education) %>%
+  chisq_gof(education, weights = n)
+#> Chi-Square Goodness-of-Fit Test: education [Weighted]
+#>   chi2(3) = 156.454, p < 0.001 ***, N = 2500
 #> Use summary() for detailed output.
 
 # Grouped analysis

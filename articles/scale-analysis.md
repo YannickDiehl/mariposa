@@ -272,7 +272,7 @@ summary(efa_result)
 #> Extraction Method: Principal Component Analysis.
 #> 
 #> Component Matrix (unrotated)
-#> ----------------------------------------
+#> ---------------------------------------- 
 #>                                                                            PC1
 #> political_orientation  Political orientation (1=left, 5=right)          -0.885
 #> environmental_concern  Environmental concern (1=low, 5=high)             0.885
@@ -297,7 +297,7 @@ summary(efa_result)
 #> Extraction Method: Principal Component Analysis.
 #> 
 #> Rotated Component Matrix
-#> ----------------------------------------
+#> ---------------------------------------- 
 #>                                                                            PC1
 #> political_orientation  Political orientation (1=left, 5=right)          -0.887
 #> environmental_concern  Environmental concern (1=low, 5=high)             0.884

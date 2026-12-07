@@ -362,6 +362,59 @@ survey_data %>%
 #> Use summary() for detailed output.
 ```
 
+### Tests That Round the Weights
+
+In its procedures `NPAR TESTS` and `NONPAR CORR`, SPSS rounds each case
+weight to a whole number and counts the case that many times. These
+functions do the same:
+
+- [`binomial_test()`](https://YannickDiehl.github.io/mariposa/reference/binomial_test.md)
+  and
+  [`chisq_gof()`](https://YannickDiehl.github.io/mariposa/reference/chisq_gof.md)
+- [`spearman_rho()`](https://YannickDiehl.github.io/mariposa/reference/spearman_rho.md)
+  and
+  [`kendall_tau()`](https://YannickDiehl.github.io/mariposa/reference/kendall_tau.md)
+- [`mann_whitney()`](https://YannickDiehl.github.io/mariposa/reference/mann_whitney.md),
+  [`kruskal_wallis()`](https://YannickDiehl.github.io/mariposa/reference/kruskal_wallis.md),
+  [`wilcoxon_test()`](https://YannickDiehl.github.io/mariposa/reference/wilcoxon_test.md)
+  and
+  [`friedman_test()`](https://YannickDiehl.github.io/mariposa/reference/friedman_test.md),
+  with the post-hoc tests
+  [`dunn_test()`](https://YannickDiehl.github.io/mariposa/reference/dunn_test.md)
+  and
+  [`pairwise_wilcoxon()`](https://YannickDiehl.github.io/mariposa/reference/pairwise_wilcoxon.md)
+
+Design weights are often close to 1. If all of them round to 1, they
+have no effect: the result is the unweighted one. mariposa then gives a
+warning and says so in the output:
+
+``` r
+
+survey_data %>%
+  binomial_test(gender, weights = sampling_weight)
+#> Warning: The weights have no effect: all weights of `sampling_weight` round to 1.
+#> ℹ As in SPSS, this procedure rounds each case weight to a whole number, so the
+#>   result is the unweighted one.
+#> Binomial Test: gender [Unweighted: all weights round to 1]
+#>   Group 1 (Female): prop = 0.522 vs 0.500, p = 0.026 *, N = 2500
+#> Use summary() for detailed output.
+```
+
+For weighted proportions use
+[`frequency()`](https://YannickDiehl.github.io/mariposa/reference/frequency.md),
+for weighted associations
+[`crosstab()`](https://YannickDiehl.github.io/mariposa/reference/crosstab.md),
+[`chi_square()`](https://YannickDiehl.github.io/mariposa/reference/chi_square.md)
+or
+[`pearson_cor()`](https://YannickDiehl.github.io/mariposa/reference/pearson_cor.md),
+and for weighted group means
+[`t_test()`](https://YannickDiehl.github.io/mariposa/reference/t_test.md)
+or
+[`oneway_anova()`](https://YannickDiehl.github.io/mariposa/reference/oneway_anova.md).
+Do not multiply the weights to avoid the rounding: the test would treat
+the sample as that many times larger, and the p-values would be too
+small.
+
 ## Grouped Weighted Analysis
 
 All functions work seamlessly with

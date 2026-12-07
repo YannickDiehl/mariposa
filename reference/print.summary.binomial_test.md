@@ -64,7 +64,6 @@ summary(result)                     # all sections
 #>        0.500          .026     0.503     0.542  *
 #>   -----------------------------------------------
 #> 
-#> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 summary(result, categories = FALSE) # hide category tables
 #> Binomial Test Results
@@ -81,7 +80,6 @@ summary(result, categories = FALSE) # hide category tables
 #>   -----------------------------------------------
 #>        0.500          .026     0.503     0.542  *
 #>   -----------------------------------------------
-#> 
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 ```

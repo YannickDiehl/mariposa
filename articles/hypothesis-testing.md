@@ -335,12 +335,15 @@ The non-parametric alternative to the independent t-test:
 ``` r
 
 survey_data %>%
-  mann_whitney(political_orientation, group = region,
-               weights = sampling_weight)
-#> Mann-Whitney U Test: political_orientation by region [Weighted]
-#>   U = 426032.8, Z = -0.207, p = 0.836, r = 0.004 (negligible), N = 2312
+  mann_whitney(political_orientation, group = region)
+#> Mann-Whitney U Test: political_orientation by region
+#>   U = 409007.5, Z = -0.173, p = 0.862, r = 0.004 (negligible), N = 2299
 #> Use summary() for detailed output.
 ```
+
+As in SPSS, the non-parametric tests round case weights to whole
+numbers, so design weights close to 1 often have no effect (see
+[`vignette("survey-weights")`](https://YannickDiehl.github.io/mariposa/articles/survey-weights.md)).
 
 ### Kruskal-Wallis H Test
 
@@ -446,9 +449,9 @@ The helpers
 [`cramers_v()`](https://YannickDiehl.github.io/mariposa/reference/phi.md),
 and
 [`goodman_gamma()`](https://YannickDiehl.github.io/mariposa/reference/phi.md)
-run the chi-square analysis internally and return just the requested
-effect size as a number (per group for grouped data). For the full test
-output, call
+report a single effect size with its p-value and N (per group for
+grouped data). The result is a number, so you can also calculate with
+it. For the full test output, call
 [`chi_square()`](https://YannickDiehl.github.io/mariposa/reference/chi_square.md)
 directly.
 
@@ -456,8 +459,10 @@ directly.
 
 # Phi coefficient (2x2 tables)
 survey_data %>%
-  phi(gender, employment, weights = sampling_weight)
-#> [1] 0.05519227
+  phi(gender, region, weights = sampling_weight)
+#> Phi: gender x region [Weighted]
+#>   phi = 0.015 (negligible), p = 0.459, N = 2516
+#> Use summary() for detailed output.
 ```
 
 ``` r
@@ -465,7 +470,9 @@ survey_data %>%
 # Cramer's V (larger tables)
 survey_data %>%
   cramers_v(education, employment, weights = sampling_weight)
-#> [1] 0.1315356
+#> Cramer's V: education x employment [Weighted]
+#>   V = 0.132 (small), p < 0.001 ***, N = 2518
+#> Use summary() for detailed output.
 ```
 
 ### Fisher’s Exact Test

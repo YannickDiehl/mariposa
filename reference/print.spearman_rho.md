@@ -50,7 +50,6 @@ summary(result)     # full correlation matrices
 #> - Missing data handling: pairwise deletion
 #> - Alternative hypothesis: two.sided
 #> 
-#> 
 #>   Spearman's rho: rho = -0.024
 #>   p-value (2-tailed): p = 0.238
 #>   N = 2421

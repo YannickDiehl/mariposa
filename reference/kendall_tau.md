@@ -7,8 +7,7 @@ SPSS-compatible output formatting.
 
 The function computes tau-b, which is adjusted for ties and is
 particularly suitable for ordinal data or when the assumptions of
-Pearson correlation are not met. For weighted correlations, it uses
-survey-weighted rank calculations.
+Pearson correlation are not met.
 
 ## Usage
 
@@ -38,9 +37,10 @@ kendall_tau(
 
 - weights:
 
-  Optional survey weights for population-representative results. Give a
-  column name (unquoted or as a string), an expression such as
-  `sampling_weight * 2`, or a numeric vector with one weight per row.
+  Optional survey weights, rounded to whole numbers as in SPSS (see
+  "Weighted analyses"). Give a column name (unquoted or as a string), an
+  expression such as `sampling_weight * 2`, or a numeric vector with one
+  weight per row.
 
 - alternative:
 
@@ -120,15 +120,15 @@ Choose Kendall's tau when:
 
 - Your data has outliers that might affect Pearson correlation
 
+- You want a more conservative measure than Spearman's rho
+
 ### Weighted analyses
 
-The weighted tau-b is an exact frequency-weighted computation and
-reproduces the unweighted tau when all weights equal 1; its z statistic
-and p-value use a normal approximation without tie correction. Weighted
-results are not compared with SPSS output; see
-[`vignette("spss-compatibility")`](https://YannickDiehl.github.io/mariposa/articles/spss-compatibility.md).
-
-- You want a more conservative measure than Spearman's rho
+As SPSS `NONPAR CORR` does, `kendall_tau()` rounds each case weight to a
+whole number and counts the case that many times. A weight that rounds
+to 0 removes the case. Design weights close to 1 often all round to 1;
+the result then equals the unweighted correlation, and a warning and the
+output say so.
 
 ## References
 
@@ -188,11 +188,12 @@ mini_survey %>%
 #>   0/3 pairs significant (p < .05), N = 257-274
 #> Use summary() for detailed output.
 
-# Weighted correlations
-mini_survey %>%
-  kendall_tau(age, income, weights = sampling_weight)
-#> Kendall's Tau: age x income [Weighted]
-#>   tau = -0.036, p = 0.374, N = 271
+# Weights: here the number of respondents per combination of answers
+survey_data %>%
+  count(life_satisfaction, trust_media) %>%
+  kendall_tau(life_satisfaction, trust_media, weights = n)
+#> Kendall's Tau: life_satisfaction x trust_media [Weighted]
+#>   tau = 0.023, p = 0.176, N = 2291
 #> Use summary() for detailed output.
 
 # Listwise deletion for missing data
@@ -230,102 +231,99 @@ mini_survey %>%
 
 # Using tidyselect helpers for ordinal variables
 mini_survey %>%
-  kendall_tau(starts_with("trust"), weights = sampling_weight)
-#> Kendall's Tau: 3 variables [Weighted]
-#>   trust_government x trust_media:   tau = 0.084, p = 0.037 *
-#>   trust_government x trust_science: tau = -0.028, p = 0.493
-#>   trust_media x trust_science:      tau = 0.007, p = 0.870
-#>   1/3 pairs significant (p < .05), N = 267-274
+  kendall_tau(starts_with("trust"))
+#> Kendall's Tau: 3 variables
+#>   trust_government x trust_media:   tau = 0.083, p = 0.098
+#>   trust_government x trust_science: tau = -0.029, p = 0.576
+#>   trust_media x trust_science:      tau = 0.001, p = 0.977
+#>   0/3 pairs significant (p < .05), N = 264-270
 #> Use summary() for detailed output.
 
 # --- Three-layer output ---
 result <- mini_survey %>%
-  kendall_tau(life_satisfaction, political_orientation, trust_media,
-              weights = sampling_weight)
+  kendall_tau(life_satisfaction, political_orientation, trust_media)
 result              # compact one-line overview
-#> Kendall's Tau: 3 variables [Weighted]
-#>   life_satisfaction x political_orientation: tau = -0.026, p = 0.535
-#>   life_satisfaction x trust_media:           tau = 0.025, p = 0.534
-#>   political_orientation x trust_media:       tau = -0.039, p = 0.350
-#>   0/3 pairs significant (p < .05), N = 259-277
+#> Kendall's Tau: 3 variables
+#>   life_satisfaction x political_orientation: tau = -0.028, p = 0.582
+#>   life_satisfaction x trust_media:           tau = 0.026, p = 0.608
+#>   political_orientation x trust_media:       tau = -0.037, p = 0.471
+#>   0/3 pairs significant (p < .05), N = 257-274
 #> Use summary() for detailed output.
 summary(result)     # full correlation, p-value, and N matrices
 #> 
-#> Weighted Kendall's Tau-b Correlation
-#> ------------------------------------
+#> Kendall's Tau-b Correlation
+#> ---------------------------
 #> 
-#> - Weights variable: sampling_weight
+#> - Variables: life_satisfaction, political_orientation, trust_media
 #> - Missing data handling: pairwise deletion
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #> Kendall's Tau-b Matrix:
 #> -----------------------
 #>                        life_satisfaction  political_orientation  trust_media
-#> life_satisfaction                      1                 -0.026        0.025
-#> political_orientation             -0.026                      1       -0.039
-#> trust_media                        0.025                 -0.039            1
+#> life_satisfaction                      1                 -0.028        0.026
+#> political_orientation             -0.028                      1       -0.037
+#> trust_media                        0.026                 -0.037            1
 #> -----------------------
 #> 
 #> Significance Matrix (p-values, 2-tailed):
 #> -----------------------------------------
 #>                        life_satisfaction  political_orientation  trust_media
-#> life_satisfaction                                          .535         .534
-#> political_orientation               .535                                .350
-#> trust_media                         .534                   .350             
+#> life_satisfaction                                          .582         .608
+#> political_orientation               .582                                .471
+#> trust_media                         .608                   .471             
 #> -----------------------------------------
 #> 
 #> Sample Size Matrix:
 #> -------------------
 #>                        life_satisfaction  political_orientation  trust_media
-#> life_satisfaction                    290                    262          277
-#> political_orientation                262                    272          259
-#> trust_media                          277                    259          289
+#> life_satisfaction                    287                    260          274
+#> political_orientation                260                    270          257
+#> trust_media                          274                    257          286
 #> -------------------
 #> 
 #> Pairwise Results:
 #>   -----------------------------------------------------------------------
 #>   Pair                                        tau-b       z     p    N   
 #>   -----------------------------------------------------------------------
-#>   life_satisfaction x political_orientation  -0.026  -0.621  .535  262   
-#>   life_satisfaction x trust_media             0.025   0.621  .534  277   
-#>   political_orientation x trust_media        -0.039  -0.935  .350  259   
+#>   life_satisfaction x political_orientation  -0.028  -0.550  .582  260   
+#>   life_satisfaction x trust_media             0.026   0.513  .608  274   
+#>   political_orientation x trust_media        -0.037  -0.720  .471  257   
 #>   -----------------------------------------------------------------------
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 summary(result, pvalue_matrix = FALSE)  # hide p-values
 #> 
-#> Weighted Kendall's Tau-b Correlation
-#> ------------------------------------
+#> Kendall's Tau-b Correlation
+#> ---------------------------
 #> 
-#> - Weights variable: sampling_weight
+#> - Variables: life_satisfaction, political_orientation, trust_media
 #> - Missing data handling: pairwise deletion
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #> Kendall's Tau-b Matrix:
 #> -----------------------
 #>                        life_satisfaction  political_orientation  trust_media
-#> life_satisfaction                      1                 -0.026        0.025
-#> political_orientation             -0.026                      1       -0.039
-#> trust_media                        0.025                 -0.039            1
+#> life_satisfaction                      1                 -0.028        0.026
+#> political_orientation             -0.028                      1       -0.037
+#> trust_media                        0.026                 -0.037            1
 #> -----------------------
 #> 
 #> Sample Size Matrix:
 #> -------------------
 #>                        life_satisfaction  political_orientation  trust_media
-#> life_satisfaction                    290                    262          277
-#> political_orientation                262                    272          259
-#> trust_media                          277                    259          289
+#> life_satisfaction                    287                    260          274
+#> political_orientation                260                    270          257
+#> trust_media                          274                    257          286
 #> -------------------
 #> 
 #> Pairwise Results:
 #>   -----------------------------------------------------------------------
 #>   Pair                                        tau-b       z     p    N   
 #>   -----------------------------------------------------------------------
-#>   life_satisfaction x political_orientation  -0.026  -0.621  .535  262   
-#>   life_satisfaction x trust_media             0.025   0.621  .534  277   
-#>   political_orientation x trust_media        -0.039  -0.935  .350  259   
+#>   life_satisfaction x political_orientation  -0.028  -0.550  .582  260   
+#>   life_satisfaction x trust_media             0.026   0.513  .608  274   
+#>   political_orientation x trust_media        -0.037  -0.720  .471  257   
 #>   -----------------------------------------------------------------------
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05

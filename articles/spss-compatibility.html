@@ -90,14 +90,14 @@
 against reference output of IBM SPSS Statistics 29. This article lists,
 for each function, how many SPSS values its tests compare and which
 results are not compared with SPSS.</p>
-<p><em>mariposa 0.7.4, status of 2026-10-19.</em></p>
+<p><em>mariposa 0.7.4, status of 2026-12-07.</em></p>
 <div class="section level2">
 <h2 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
 </h2>
 <ul>
 <li>
 <strong>42</strong> of 53 statistical functions are compared with
-SPSS output, with <strong>14,622</strong> SPSS values in total.</li>
+SPSS output, with <strong>15,353</strong> SPSS values in total.</li>
 <li>
 <strong>2</strong> documented algorithmic differences (see
 below).</li>
@@ -131,12 +131,14 @@ part of the source repository (<a href="https://github.com/YannickDiehl/mariposa
 </h2>
 <p>The <code>w_*()</code> functions share one set of SPSS references;
 each row shows that total. The last column lists results that are not
-compared with SPSS output. They are verified by other means: the
-weighted results of the rank-based tests reproduce the unweighted
-results exactly when all weights equal 1 (the weighted Mann-Whitney test
-also agrees with <code><a href="https://rdrr.io/pkg/survey/man/svyranktest.html" class="external-link">survey::svyranktest()</a></code>), and the remaining
-results are checked against published formulas or independent
-implementations.</p>
+compared with SPSS output. They are checked against published formulas
+or independent implementations.</p>
+<p>The non-parametric tests, <code><a href="../reference/chisq_gof.html">chisq_gof()</a></code>,
+<code><a href="../reference/spearman_rho.html">spearman_rho()</a></code> and <code><a href="../reference/kendall_tau.html">kendall_tau()</a></code> round each
+case weight to a whole number, as SPSS documents it for
+<code>NPAR TESTS</code> and <code>NONPAR CORR</code>. The weights of the
+SPSS reference runs all round to 1; other weights are checked against
+the same analysis of replicated cases.</p>
 <table class="table">
 <colgroup>
 <col width="13%">
@@ -165,11 +167,11 @@ implementations.</p>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/binomial_test.html">binomial_test()</a></code></td>
-<td align="right">58</td>
-<td align="right">24</td>
-<td align="right">34</td>
+<td align="right">98</td>
+<td align="right">42</td>
+<td align="right">56</td>
 <td align="right">0</td>
-<td>weighted results</td>
+<td>—</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/chi_square.html">chi_square()</a></code></td>
@@ -181,9 +183,9 @@ implementations.</p>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/chisq_gof.html">chisq_gof()</a></code></td>
-<td align="right">133</td>
-<td align="right">51</td>
-<td align="right">82</td>
+<td align="right">204</td>
+<td align="right">78</td>
+<td align="right">126</td>
 <td align="right">0</td>
 <td>—</td>
 </tr>
@@ -209,7 +211,7 @@ implementations.</p>
 <td align="right">0</td>
 <td align="right">6</td>
 <td align="right">0</td>
-<td>weighted results</td>
+<td>all results (checked against independent implementations)</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/efa.html">efa()</a></code></td>
@@ -245,27 +247,27 @@ implementations.</p>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/friedman_test.html">friedman_test()</a></code></td>
-<td align="right">56</td>
-<td align="right">18</td>
-<td align="right">38</td>
+<td align="right">80</td>
+<td align="right">22</td>
+<td align="right">58</td>
 <td align="right">0</td>
-<td>weighted results</td>
+<td>—</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/kendall_tau.html">kendall_tau()</a></code></td>
-<td align="right">202</td>
-<td align="right">100</td>
-<td align="right">102</td>
+<td align="right">382</td>
+<td align="right">188</td>
+<td align="right">194</td>
 <td align="right">0</td>
-<td>weighted results</td>
+<td>—</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/kruskal_wallis.html">kruskal_wallis()</a></code></td>
-<td align="right">97</td>
-<td align="right">52</td>
-<td align="right">45</td>
+<td align="right">181</td>
+<td align="right">91</td>
+<td align="right">90</td>
 <td align="right">0</td>
-<td>weighted results</td>
+<td>—</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/levene_test.html">levene_test()</a></code></td>
@@ -294,11 +296,11 @@ algorithm)</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/mann_whitney.html">mann_whitney()</a></code></td>
-<td align="right">93</td>
-<td align="right">19</td>
-<td align="right">74</td>
+<td align="right">181</td>
+<td align="right">37</td>
+<td align="right">144</td>
 <td align="right">0</td>
-<td>weighted results</td>
+<td>—</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/mcnemar_test.html">mcnemar_test()</a></code></td>
@@ -334,11 +336,11 @@ algorithm)</td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/pairwise_wilcoxon.html">pairwise_wilcoxon()</a></code></td>
-<td align="right">242</td>
-<td align="right">106</td>
-<td align="right">136</td>
+<td align="right">285</td>
+<td align="right">123</td>
+<td align="right">162</td>
 <td align="right">0</td>
-<td>weighted results</td>
+<td>—</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/partial_cor.html">partial_cor()</a></code></td>
@@ -375,9 +377,9 @@ computation)</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/spearman_rho.html">spearman_rho()</a></code></td>
-<td align="right">238</td>
-<td align="right">118</td>
-<td align="right">120</td>
+<td align="right">382</td>
+<td align="right">188</td>
+<td align="right">194</td>
 <td align="right">0</td>
 <td>—</td>
 </tr>
@@ -487,11 +489,11 @@ computation)</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/wilcoxon_test.html">wilcoxon_test()</a></code></td>
-<td align="right">114</td>
-<td align="right">48</td>
-<td align="right">66</td>
+<td align="right">171</td>
+<td align="right">69</td>
+<td align="right">102</td>
 <td align="right">0</td>
-<td>weighted results</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -515,14 +517,15 @@ computation)</td>
 <tbody>
 <tr class="odd">
 <td><code><a href="../reference/efa.html">efa()</a></code></td>
-<td>ML loadings, sums of squares, % of variance</td>
+<td>ML loadings, sums of squared loadings, % of variance</td>
 <td align="right">0.002</td>
 <td>SPSS stops the ML iteration at its convergence criterion (.001);
 mariposa iterates to the optimum.</td>
 </tr>
 <tr class="even">
 <td><code><a href="../reference/efa.html">efa()</a></code></td>
-<td>ML communalities / SS where SPSS did not converge</td>
+<td>ML communalities and sums of squared loadings where SPSS does not
+converge</td>
 <td align="right">0.05</td>
 <td>The SPSS reference runs end without convergence (3 factors from 6
 items, df = 0, Heywood cases).</td>

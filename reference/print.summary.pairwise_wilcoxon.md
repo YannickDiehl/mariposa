@@ -84,7 +84,6 @@ summary(result, comparisons = FALSE)  # hide comparison tables
 #> - P-value adjustment: Bonferroni
 #> - Number of comparisons: 3
 #> 
-#> 
 #> Interpretation:
 #> - Z is based on second minus first variable and, as in SPSS, on the
 #>   smaller rank sum (so it is never positive)

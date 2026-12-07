@@ -1,6 +1,109 @@
 # Changelog
 
+## mariposa (development version)
+
+### Weighted tests that round case weights, as in SPSS
+
+SPSS rounds each case weight to a whole number in `NPAR TESTS` and
+`NONPAR CORR`. Design weights close to 1 often all round to 1, so that
+the weighted result is the unweighted one. The functions below follow
+SPSS and say so in a warning and in their output. Unweighted results do
+not change.
+
+- [`binomial_test()`](https://YannickDiehl.github.io/mariposa/reference/binomial_test.md):
+  the output is no longer labelled “Weighted” when all weights round
+  to 1. Cases whose weight rounds to 0 are reported and cannot determine
+  Group 1, and weights that all round to 0 are an error.
+
+- [`spearman_rho()`](https://YannickDiehl.github.io/mariposa/reference/spearman_rho.md)
+  uses the rounded weights; before, weights only selected cases. Results
+  change when weights round to other values than 1.
+
+- [`kendall_tau()`](https://YannickDiehl.github.io/mariposa/reference/kendall_tau.md)
+  uses the rounded weights, and its weighted z and p-value include the
+  correction for ties. Before, weighted p-values were too small for
+  variables with many ties, such as rating scales.
+
+- [`chisq_gof()`](https://YannickDiehl.github.io/mariposa/reference/chisq_gof.md)
+  rounds each case weight instead of the weighted count of each
+  category, so weighted results change slightly and now agree with SPSS
+  and with
+  [`binomial_test()`](https://YannickDiehl.github.io/mariposa/reference/binomial_test.md).
+
+- [`mann_whitney()`](https://YannickDiehl.github.io/mariposa/reference/mann_whitney.md)
+  with weights is the SPSS test with rounded weights instead of a
+  design-based rank test, so U, W, Z and p change. `mu` can be used
+  together with `weights`. For a design-based test use
+  [`survey::svyranktest()`](https://rdrr.io/pkg/survey/man/svyranktest.html).
+
+- [`kruskal_wallis()`](https://YannickDiehl.github.io/mariposa/reference/kruskal_wallis.md)
+  and
+  [`dunn_test()`](https://YannickDiehl.github.io/mariposa/reference/dunn_test.md)
+  use the rounded weights. The weighted
+  [`dunn_test()`](https://YannickDiehl.github.io/mariposa/reference/dunn_test.md)
+  includes the correction for ties; before, its p-values were too large
+  for variables with many ties. A group whose weights all round to 0 is
+  left out.
+
+- [`wilcoxon_test()`](https://YannickDiehl.github.io/mariposa/reference/wilcoxon_test.md),
+  [`friedman_test()`](https://YannickDiehl.github.io/mariposa/reference/friedman_test.md)
+  and
+  [`pairwise_wilcoxon()`](https://YannickDiehl.github.io/mariposa/reference/pairwise_wilcoxon.md)
+  use the rounded weights.
+
+### Other output changes
+
+- [`phi()`](https://YannickDiehl.github.io/mariposa/reference/phi.md),
+  [`cramers_v()`](https://YannickDiehl.github.io/mariposa/reference/phi.md)
+  and
+  [`goodman_gamma()`](https://YannickDiehl.github.io/mariposa/reference/phi.md)
+  print their result with title, variables, p-value and N, and have a
+  [`summary()`](https://rdrr.io/r/base/summary.html). The result is
+  still a number and can be used in calculations;
+  [`as.numeric()`](https://rdrr.io/r/base/numeric.html) removes the
+  extra information,
+  [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) and
+  [`write_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/write_xlsx.md)
+  export it as a table.
+  [`goodman_gamma()`](https://YannickDiehl.github.io/mariposa/reference/phi.md)
+  no longer warns about small expected counts, which do not affect it.
+
+- [`summary()`](https://rdrr.io/r/base/summary.html) of
+  [`pearson_cor()`](https://YannickDiehl.github.io/mariposa/reference/pearson_cor.md)
+  and
+  [`kendall_tau()`](https://YannickDiehl.github.io/mariposa/reference/kendall_tau.md)
+  names the variables, also for a single pair. The summaries of the
+  correlations and the non-parametric tests no longer contain double
+  blank lines, and the footnotes of the
+  [`wilcoxon_test()`](https://YannickDiehl.github.io/mariposa/reference/wilcoxon_test.md)
+  rank table have their marks.
+
+### Bug fixes
+
+- [`summary()`](https://rdrr.io/r/base/summary.html) of
+  [`chi_square()`](https://YannickDiehl.github.io/mariposa/reference/chi_square.md)
+  labels Gamma with the same words and limits as Phi and Cramér’s V
+  (from 0.1 small, 0.3 medium, 0.5 large).
+
+- [`unlabel()`](https://YannickDiehl.github.io/mariposa/reference/unlabel.md)
+  works on data with labelled SPSS string variables, which
+  [`read_spss()`](https://YannickDiehl.github.io/mariposa/reference/read_spss.md)
+  imports as labelled character vectors. They become plain character
+  vectors; before,
+  [`unlabel()`](https://YannickDiehl.github.io/mariposa/reference/unlabel.md)
+  stopped with “Can’t convert `vec_data(x)` to ”.
+
+- [`summary()`](https://rdrr.io/r/base/summary.html) of
+  [`reliability()`](https://YannickDiehl.github.io/mariposa/reference/reliability.md)
+  and
+  [`efa()`](https://YannickDiehl.github.io/mariposa/reference/efa.md)
+  results no longer warns “NAs introduced by coercion to integer range”
+  when it is printed in a knitted HTML document (R Markdown, Quarto) and
+  the items have variable labels. The labels are shown in full there.
+
 ## mariposa 0.7.4
+
+CRAN release: 2026-10-22
 
 This release brings many more results in line with IBM SPSS Statistics
 29, makes every analysis result exportable, and improves output and

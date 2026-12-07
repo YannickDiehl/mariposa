@@ -24,6 +24,9 @@ as.data.frame(x, row.names = NULL, optional = FALSE, ...)
 # S3 method for class 'binomial_test'
 as.data.frame(x, row.names = NULL, optional = FALSE, ...)
 
+# S3 method for class 'chi_effect_size'
+as.data.frame(x, row.names = NULL, optional = FALSE, ...)
+
 # S3 method for class 'chi_square'
 as.data.frame(x, row.names = NULL, optional = FALSE, ...)
 

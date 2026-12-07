@@ -3,8 +3,6 @@
 Calculates Spearman's rank correlation coefficients (rho) between
 variables with support for grouped data and multiple variable pairs.
 Provides significance testing and SPSS-compatible output formatting.
-Survey weights only select cases (see `weights`); the coefficient itself
-is unweighted.
 
 Spearman's rho is a non-parametric measure of rank correlation that
 assesses monotonic relationships between variables. It is particularly
@@ -39,14 +37,10 @@ spearman_rho(
 
 - weights:
 
-  Optional survey weights. They are used only to select cases (rows with
-  a weight \<= 0 or NA are left out); the rank correlation itself is
-  computed unweighted on the remaining sample. For design-based weighted
-  Spearman use
-  [`survey::svyolr()`](https://rdrr.io/pkg/survey/man/svyolr.html) or
-  `wCorr::weightedCorr(method = "Spearman")`. Give a column name
-  (unquoted or as a string), an expression such as
-  `sampling_weight * 2`, or a numeric vector with one weight per row.
+  Optional survey weights, rounded to whole numbers as in SPSS (see
+  "Weighted analyses"). Give a column name (unquoted or as a string), an
+  expression such as `sampling_weight * 2`, or a numeric vector with one
+  weight per row.
 
 - alternative:
 
@@ -142,6 +136,14 @@ Choose Spearman's rho when:
 
 - **Spearman's rho** is more commonly reported in research
 
+### Weighted analyses
+
+As SPSS `NONPAR CORR` does, `spearman_rho()` rounds each case weight to
+a whole number and counts the case that many times. A weight that rounds
+to 0 removes the case. Design weights close to 1 often all round to 1;
+the result then equals the unweighted correlation, and a warning and the
+output say so.
+
 ## References
 
 Spearman, C. (1904). The proof and measurement of association between
@@ -193,12 +195,12 @@ survey_data %>%
 #>   0/3 pairs significant (p < .05), N = 2177-2291
 #> Use summary() for detailed output.
 
-# Weights only select cases (weight <= 0 or NA left out); rho itself is
-# unweighted
+# Weights: here the number of respondents per combination of answers
 survey_data %>%
-  spearman_rho(age, income, weights = sampling_weight)
-#> Spearman Correlation: age x income
-#>   rho = 0.003, p = 0.870, N = 2186
+  count(life_satisfaction, trust_media) %>%
+  spearman_rho(life_satisfaction, trust_media, weights = n)
+#> Spearman Correlation: life_satisfaction x trust_media [Weighted]
+#>   rho = 0.028, p = 0.181, N = 2291
 #> Use summary() for detailed output.
 
 # Grouped correlations
@@ -221,7 +223,7 @@ survey_data %>%
 
 # Using tidyselect helpers
 survey_data %>%
-  spearman_rho(starts_with("trust"), weights = sampling_weight)
+  spearman_rho(starts_with("trust"))
 #> Spearman Correlation: 3 variables
 #>   trust_government x trust_media:   rho = 0.008, p = 0.723
 #>   trust_government x trust_science: rho = 0.027, p = 0.207
@@ -261,7 +263,6 @@ summary(result)     # full correlation, p-value, and N matrices
 #> - Variables: age, income, life_satisfaction
 #> - Missing data handling: pairwise deletion
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #> Spearman's Rho Matrix:
 #> ----------------------
@@ -306,7 +307,6 @@ summary(result, pvalue_matrix = FALSE)  # hide p-values
 #> - Variables: age, income, life_satisfaction
 #> - Missing data handling: pairwise deletion
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #> Spearman's Rho Matrix:
 #> ----------------------

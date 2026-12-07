@@ -62,7 +62,6 @@ summary(result)     # full comparison tables
 #> Academic Secondary      University               -2.886       .004     .023    *
 #> --------------------------------------------------------------------------------
 #> 
-#> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 #> 
 #> Interpretation:

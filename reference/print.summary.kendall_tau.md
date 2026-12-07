@@ -44,9 +44,9 @@ summary(result)                             # all matrices
 #> Kendall's Tau-b Correlation
 #> ---------------------------
 #> 
+#> - Variables: age, life_satisfaction
 #> - Missing data handling: pairwise deletion
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #>   Kendall's tau-b: tau-b = -0.011
 #>   p-value (2-tailed): p = 0.806
@@ -59,9 +59,9 @@ summary(result, pvalue_matrix = FALSE)      # hide p-values
 #> Kendall's Tau-b Correlation
 #> ---------------------------
 #> 
+#> - Variables: age, life_satisfaction
 #> - Missing data handling: pairwise deletion
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #>   Kendall's tau-b: tau-b = -0.011
 #>   N = 287

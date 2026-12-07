@@ -126,9 +126,10 @@ rounding) is rescaled with a message.</p></dd>
 
 
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
-<dd><p>Optional survey weights for population-representative
-results. Give a column name (unquoted or as a string), an expression such
-as <code>sampling_weight * 2</code>, or a numeric vector with one weight per row.</p></dd>
+<dd><p>Optional survey weights, rounded to whole numbers as in
+SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+string), an expression such as <code>sampling_weight * 2</code>, or a numeric
+vector with one weight per row.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -186,6 +187,18 @@ Use <code><a href="binomial_test.html">binomial_test()</a></code> instead</p></l
 <li><p>For small samples where expected frequencies are below 5:
 Use <code><a href="fisher_test.html">fisher_test()</a></code> instead</p></li>
 </ul></div>
+
+<div class="section">
+<h3 id="weighted-analyses">Weighted analyses<a class="anchor" aria-label="anchor" href="#weighted-analyses"></a></h3>
+
+
+<p>As SPSS <code>NPAR TESTS</code> does, <code>chisq_gof()</code> rounds each case weight
+to a whole number and counts the case that many times. A weight that
+rounds to 0 removes the case. Design weights close to 1 often all round
+to 1; the result then equals the unweighted test, and a warning and the
+output say so. <code><a href="frequency.html">frequency()</a></code> shows the distribution with
+unrounded weights.</p>
+</div>
 
 <div class="section">
 <h3 id="spss-equivalent">SPSS Equivalent<a class="anchor" aria-label="anchor" href="#spss-equivalent"></a></h3>
@@ -253,11 +266,12 @@ can be reasonably supposed to have arisen from random sampling.
 <span class="r-out co"><span class="r-pr">#&gt;</span>   chi2(2) = 95.413, p &lt; 0.001 ***, N = 2500</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># With weights</span></span></span>
+<span class="r-in"><span><span class="co"># Weights: here the number of respondents per category</span></span></span>
 <span class="r-in"><span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
-<span class="r-in"><span>  <span class="fu">chisq_gof</span><span class="op">(</span><span class="va">gender</span>, weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Chi-Square Goodness-of-Fit Test: gender [Weighted]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   chi2(1) = 6.310, p = 0.012 *, N = 2516</span>
+<span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">education</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
+<span class="r-in"><span>  <span class="fu">chisq_gof</span><span class="op">(</span><span class="va">education</span>, weights <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Chi-Square Goodness-of-Fit Test: education [Weighted]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   chi2(3) = 156.454, p &lt; 0.001 ***, N = 2500</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Grouped analysis</span></span></span>

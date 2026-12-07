@@ -444,11 +444,13 @@ small samples.</p>
 <p>The non-parametric alternative to the independent t-test:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/mann_whitney.html">mann_whitney</a></span><span class="op">(</span><span class="va">political_orientation</span>, group <span class="op">=</span> <span class="va">region</span>,</span>
-<span>               weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Mann-Whitney U Test: political_orientation by region [Weighted]</span></span>
-<span><span class="co">#&gt;   U = 426032.8, Z = -0.207, p = 0.836, r = 0.004 (negligible), N = 2312</span></span>
+<span>  <span class="fu"><a href="../reference/mann_whitney.html">mann_whitney</a></span><span class="op">(</span><span class="va">political_orientation</span>, group <span class="op">=</span> <span class="va">region</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Mann-Whitney U Test: political_orientation by region</span></span>
+<span><span class="co">#&gt;   U = 409007.5, Z = -0.173, p = 0.862, r = 0.004 (negligible), N = 2299</span></span>
 <span><span class="co">#&gt; Use summary() for detailed output.</span></span></code></pre></div>
+<p>As in SPSS, the non-parametric tests round case weights to whole
+numbers, so design weights close to 1 often have no effect (see
+<code><a href="../articles/survey-weights.html">vignette("survey-weights")</a></code>).</p>
 </div>
 <div class="section level3">
 <h3 id="kruskal-wallis-h-test">Kruskal-Wallis H Test<a class="anchor" aria-label="anchor" href="#kruskal-wallis-h-test"></a>
@@ -536,20 +538,24 @@ knowing one tells you something about the other.</p>
 <h3 id="effect-sizes-for-categorical-data">Effect Sizes for Categorical Data<a class="anchor" aria-label="anchor" href="#effect-sizes-for-categorical-data"></a>
 </h3>
 <p>The helpers <code><a href="../reference/phi.html">phi()</a></code>, <code><a href="../reference/phi.html">cramers_v()</a></code>, and
-<code><a href="../reference/phi.html">goodman_gamma()</a></code> run the chi-square analysis internally and
-return just the requested effect size as a number (per group for grouped
-data). For the full test output, call <code><a href="../reference/chi_square.html">chi_square()</a></code>
-directly.</p>
+<code><a href="../reference/phi.html">goodman_gamma()</a></code> report a single effect size with its
+p-value and N (per group for grouped data). The result is a number, so
+you can also calculate with it. For the full test output, call
+<code><a href="../reference/chi_square.html">chi_square()</a></code> directly.</p>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Phi coefficient (2x2 tables)</span></span>
 <span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/phi.html">phi</a></span><span class="op">(</span><span class="va">gender</span>, <span class="va">employment</span>, weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.05519227</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/phi.html">phi</a></span><span class="op">(</span><span class="va">gender</span>, <span class="va">region</span>, weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Phi: gender x region [Weighted]</span></span>
+<span><span class="co">#&gt;   phi = 0.015 (negligible), p = 0.459, N = 2516</span></span>
+<span><span class="co">#&gt; Use summary() for detailed output.</span></span></code></pre></div>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Cramer's V (larger tables)</span></span>
 <span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/phi.html">cramers_v</a></span><span class="op">(</span><span class="va">education</span>, <span class="va">employment</span>, weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.1315356</span></span></code></pre></div>
+<span><span class="co">#&gt; Cramer's V: education x employment [Weighted]</span></span>
+<span><span class="co">#&gt;   V = 0.132 (small), p &lt; 0.001 ***, N = 2518</span></span>
+<span><span class="co">#&gt; Use summary() for detailed output.</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="fishers-exact-test">Fisher’s Exact Test<a class="anchor" aria-label="anchor" href="#fishers-exact-test"></a>

@@ -288,11 +288,11 @@ summary(result)     # full correlation, p-value, and N matrices
 #> Weighted Pearson Correlation
 #> ----------------------------
 #> 
+#> - Variables: age, income, life_satisfaction
 #> - Weights variable: sampling_weight
 #> - Missing data handling: pairwise deletion
 #> - Confidence level: 95.0%
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #> Correlation Matrix:
 #> -------------------
@@ -333,11 +333,11 @@ summary(result, pvalue_matrix = FALSE)  # hide p-values
 #> Weighted Pearson Correlation
 #> ----------------------------
 #> 
+#> - Variables: age, income, life_satisfaction
 #> - Weights variable: sampling_weight
 #> - Missing data handling: pairwise deletion
 #> - Confidence level: 95.0%
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #> Correlation Matrix:
 #> -------------------

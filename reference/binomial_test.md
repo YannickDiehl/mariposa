@@ -48,9 +48,10 @@ binomial_test(data, ..., p = 0.5, weights = NULL, conf.level = 0.95)
 
 - weights:
 
-  Optional survey weights for population-representative results. Give a
-  column name (unquoted or as a string), an expression such as
-  `sampling_weight * 2`, or a numeric vector with one weight per row.
+  Optional survey weights, rounded to whole numbers as in SPSS (see
+  "Weighted analyses"). Give a column name (unquoted or as a string), an
+  expression such as `sampling_weight * 2`, or a numeric vector with one
+  weight per row.
 
 - conf.level:
 
@@ -130,11 +131,13 @@ category, put a case of it first or use `1 - p`.
 
 ### Weighted analyses
 
-Each case weight is rounded to a whole number before the categories are
-counted. With all weights equal to 1 the weighted test reproduces the
-unweighted one exactly. Weighted results are not compared with SPSS
-output; see
-[`vignette("spss-compatibility")`](https://YannickDiehl.github.io/mariposa/articles/spss-compatibility.md).
+As SPSS `NPAR TESTS` does, `binomial_test()` rounds each case weight to
+a whole number and counts the case that many times. A weight that rounds
+to 0 removes the case. Design weights close to 1 often all round to 1;
+the result then equals the unweighted test, and a warning and the output
+say so.
+[`frequency()`](https://YannickDiehl.github.io/mariposa/reference/frequency.md)
+shows the proportions with unrounded weights.
 
 ## References
 
@@ -193,11 +196,12 @@ survey_data %>%
 #>   Group 1 (East): prop = 0.194 vs 0.500, p < 0.001 ***, N = 2500
 #> Use summary() for detailed output.
 
-# Weighted analysis
+# Weights: here the number of respondents per category
 survey_data %>%
-  binomial_test(gender, p = 0.50, weights = sampling_weight)
+  count(gender) %>%
+  binomial_test(gender, p = 0.50, weights = n)
 #> Binomial Test: gender [Weighted]
-#>   Group 1 (Female): prop = 0.522 vs 0.500, p = 0.026 *, N = 2500
+#>   Group 1 (Male): prop = 0.478 vs 0.500, p = 0.026 *, N = 2500
 #> Use summary() for detailed output.
 
 # Grouped analysis (separate test per region)

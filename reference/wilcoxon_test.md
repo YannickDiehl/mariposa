@@ -45,9 +45,10 @@ wilcoxon_test(data, x, y, weights = NULL, conf.level = 0.95)
 
 - weights:
 
-  Optional survey weights for population-representative results. Give a
-  column name (unquoted or as a string), an expression such as
-  `sampling_weight * 2`, or a numeric vector with one weight per row.
+  Optional survey weights, rounded to whole numbers as in SPSS (see
+  "Weighted analyses"). Give a column name (unquoted or as a string), an
+  expression such as `sampling_weight * 2`, or a numeric vector with one
+  weight per row.
 
 - conf.level:
 
@@ -126,16 +127,17 @@ Use Wilcoxon signed-rank test when:
   [`mann_whitney()`](https://YannickDiehl.github.io/mariposa/reference/mann_whitney.md)
   instead
 
-### Weighted analyses
-
-Weights are treated as frequency weights. With all weights equal to 1
-the weighted test reproduces the unweighted one exactly. Weighted
-results are not compared with SPSS output; see
-[`vignette("spss-compatibility")`](https://YannickDiehl.github.io/mariposa/articles/spss-compatibility.md).
-
 - For 3+ related measurements: Use
   [`friedman_test()`](https://YannickDiehl.github.io/mariposa/reference/friedman_test.md)
   instead
+
+### Weighted analyses
+
+As SPSS `NPAR TESTS` does, `wilcoxon_test()` rounds each case weight to
+a whole number and counts the case that many times. A weight that rounds
+to 0 removes the case. Design weights close to 1 often all round to 1;
+the result then equals the unweighted test, and a warning and the output
+say so.
 
 ## References
 
@@ -182,12 +184,12 @@ survey_data %>%
 #>   Z = -5.097, p < 0.001 ***, r = 0.123 (small), N = 2227
 #> Use summary() for detailed output.
 
-# Weighted analysis
+# Weights: here the number of respondents per combination of answers
 survey_data %>%
-  wilcoxon_test(x = trust_government, y = trust_media,
-                weights = sampling_weight)
+  count(trust_government, trust_media) %>%
+  wilcoxon_test(x = trust_government, y = trust_media, weights = n)
 #> Wilcoxon Signed-Rank Test: trust_media - trust_government [Weighted]
-#>   Z = -5.035, p < 0.001 ***, r = 0.121 (small), N = 2242
+#>   Z = -5.097, p < 0.001 ***, r = 0.123 (small), N = 2227
 #> Use summary() for detailed output.
 
 # Grouped analysis (separate test per region)

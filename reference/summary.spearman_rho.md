@@ -66,7 +66,6 @@ summary(result)
 #> - Missing data handling: pairwise deletion
 #> - Alternative hypothesis: two.sided
 #> 
-#> 
 #>   Spearman's rho: rho = 0.008
 #>   p-value (2-tailed): p = 0.723
 #>   N = 2227
@@ -82,7 +81,6 @@ summary(result, pvalue_matrix = FALSE)
 #> - Variables: trust_government, trust_media
 #> - Missing data handling: pairwise deletion
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #>   Spearman's rho: rho = 0.008
 #>   N = 2227

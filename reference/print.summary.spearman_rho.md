@@ -49,7 +49,6 @@ summary(result)                             # all matrices
 #> - Missing data handling: pairwise deletion
 #> - Alternative hypothesis: two.sided
 #> 
-#> 
 #>   Spearman's rho: rho = -0.024
 #>   p-value (2-tailed): p = 0.238
 #>   N = 2421
@@ -65,7 +64,6 @@ summary(result, pvalue_matrix = FALSE)      # hide p-values
 #> - Variables: age, life_satisfaction
 #> - Missing data handling: pairwise deletion
 #> - Alternative hypothesis: two.sided
-#> 
 #> 
 #>   Spearman's rho: rho = -0.024
 #>   N = 2421

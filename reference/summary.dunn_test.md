@@ -66,7 +66,6 @@ summary(result)
 #> Academic Secondary      University               -2.886       .004     .023    *
 #> --------------------------------------------------------------------------------
 #> 
-#> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 #> 
 #> Interpretation:
@@ -91,7 +90,6 @@ summary(result, interpretation = FALSE)
 #> Intermediate Secondary  University               -4.696      <.001    <.001  ***
 #> Academic Secondary      University               -2.886       .004     .023    *
 #> --------------------------------------------------------------------------------
-#> 
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 ```

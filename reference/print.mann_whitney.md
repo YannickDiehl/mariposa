@@ -49,7 +49,6 @@ summary(result)     # full detailed output
 #> - Groups compared: Male vs. Female
 #> - Alternative hypothesis: two.sided
 #> 
-#> 
 #> --- life_satisfaction ---
 #> 
 #>   Male:    rank mean = 1196.71, n = 1149
@@ -61,7 +60,6 @@ summary(result)     # full detailed output
 #> -------------------------------------------------------------
 #> Mann-Whitney U  714347  1375022  -0.989     .323     0.020   
 #> -------------------------------------------------------------
-#> 
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 #> 

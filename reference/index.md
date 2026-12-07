@@ -32,6 +32,7 @@ values
   : Export Data to Excel with Label Support
 - [`as.data.frame(`*`<ancova>`*`)`](https://YannickDiehl.github.io/mariposa/reference/as.data.frame.mariposa.md)
   [`as.data.frame(`*`<binomial_test>`*`)`](https://YannickDiehl.github.io/mariposa/reference/as.data.frame.mariposa.md)
+  [`as.data.frame(`*`<chi_effect_size>`*`)`](https://YannickDiehl.github.io/mariposa/reference/as.data.frame.mariposa.md)
   [`as.data.frame(`*`<chi_square>`*`)`](https://YannickDiehl.github.io/mariposa/reference/as.data.frame.mariposa.md)
   [`as.data.frame(`*`<chisq_gof>`*`)`](https://YannickDiehl.github.io/mariposa/reference/as.data.frame.mariposa.md)
   [`as.data.frame(`*`<codebook>`*`)`](https://YannickDiehl.github.io/mariposa/reference/as.data.frame.mariposa.md)
@@ -159,6 +160,8 @@ Compare groups and test for significant differences
 - [`phi()`](https://YannickDiehl.github.io/mariposa/reference/phi.md)
   [`cramers_v()`](https://YannickDiehl.github.io/mariposa/reference/phi.md)
   [`goodman_gamma()`](https://YannickDiehl.github.io/mariposa/reference/phi.md)
+  [`print(`*`<chi_effect_size>`*`)`](https://YannickDiehl.github.io/mariposa/reference/phi.md)
+  [`summary(`*`<chi_effect_size>`*`)`](https://YannickDiehl.github.io/mariposa/reference/phi.md)
   : Effect Sizes for Contingency Tables
 - [`fisher_test()`](https://YannickDiehl.github.io/mariposa/reference/fisher_test.md)
   : Fisher's Exact Test for Small Samples

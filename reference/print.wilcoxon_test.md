@@ -49,18 +49,18 @@ summary(result)     # full detailed output
 #> trust_media - trust_government
 #> ------------------------------
 #>   Ranks:
-#>   ---------------------------------------------
-#>                      N  Mean Rank  Sum of Ranks
-#>   ---------------------------------------------
-#>   Negative Ranks   955     887.53     847592.50
-#>   Positive Ranks   770     832.57     641082.50
-#>   Ties             502                         
-#>   Total           2227                         
-#>   ---------------------------------------------
+#>   -------------------------------------------------
+#>                          N  Mean Rank  Sum of Ranks
+#>   -------------------------------------------------
+#>   Negative Ranks (a)   955     887.53     847592.50
+#>   Positive Ranks (b)   770     832.57     641082.50
+#>   Ties (c)             502                         
+#>   Total               2227                         
+#>   -------------------------------------------------
 #> 
-#>   a trust_media < trust_government
-#>   b trust_media > trust_government
-#>   c trust_media = trust_government
+#>   (a) trust_media < trust_government
+#>   (b) trust_media > trust_government
+#>   (c) trust_media = trust_government
 #> 
 #>   Test Statistics:
 #>   ------------------------------
@@ -69,7 +69,6 @@ summary(result)     # full detailed output
 #>   -5.097    <.001     0.123  ***
 #>   ------------------------------
 #>   Z is based on positive ranks (the smaller rank sum), as in SPSS.
-#> 
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 #> 

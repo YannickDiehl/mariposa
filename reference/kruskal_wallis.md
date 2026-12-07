@@ -44,9 +44,10 @@ kruskal_wallis(data, ..., group, weights = NULL, conf.level = 0.95)
 
 - weights:
 
-  Optional survey weights for population-representative results. Give a
-  column name (unquoted or as a string), an expression such as
-  `sampling_weight * 2`, or a numeric vector with one weight per row.
+  Optional survey weights, rounded to whole numbers as in SPSS (see
+  "Weighted analyses"). Give a column name (unquoted or as a string), an
+  expression such as `sampling_weight * 2`, or a numeric vector with one
+  weight per row.
 
 - conf.level:
 
@@ -135,16 +136,17 @@ If the Kruskal-Wallis test is significant:
   [`oneway_anova()`](https://YannickDiehl.github.io/mariposa/reference/oneway_anova.md)
   instead
 
-### Weighted analyses
-
-Weights are treated as frequency weights. With all weights equal to 1
-the weighted test reproduces the unweighted one exactly. Weighted
-results are not compared with SPSS output; see
-[`vignette("spss-compatibility")`](https://YannickDiehl.github.io/mariposa/articles/spss-compatibility.md).
-
 - For repeated measures (same subjects): Use
   [`friedman_test()`](https://YannickDiehl.github.io/mariposa/reference/friedman_test.md)
   instead
+
+### Weighted analyses
+
+As SPSS `NPAR TESTS` does, `kruskal_wallis()` rounds each case weight to
+a whole number and counts the case that many times. A weight that rounds
+to 0 removes the case. Design weights close to 1 often all round to 1;
+the result then equals the unweighted test, and a warning and the output
+say so.
 
 ## References
 
@@ -218,12 +220,12 @@ survey_data %>%
 #>   H(3) = 3.047, p = 0.384, eps2 = 0.001 (negligible), N = 2398
 #> Use summary() for detailed output.
 
-# Weighted analysis
+# Weights: here the number of respondents per combination of answers
 survey_data %>%
-  kruskal_wallis(life_satisfaction, group = education,
-                 weights = sampling_weight)
+  count(education, life_satisfaction) %>%
+  kruskal_wallis(life_satisfaction, group = education, weights = n)
 #> Kruskal-Wallis Test: life_satisfaction by education [Weighted]
-#>   H(3) = 167.075, p < 0.001 ***, eps2 = 0.069 (medium), N = 2437
+#>   H(3) = 171.178, p < 0.001 ***, eps2 = 0.071 (medium), N = 2421
 #> Use summary() for detailed output.
 
 # Grouped analysis (separate test for each region)
