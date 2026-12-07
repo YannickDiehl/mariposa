@@ -47,13 +47,19 @@ unweighted results stay the same. `phi()`, `cramers_v()` and
 * Printed output fits the console. Tables that are too wide wrap their row
   labels or continue in a second block that repeats them, `crosstab()` splits
   variables with many categories, and long titles and result lines wrap
-  between the values. In knitted HTML documents tables stay in one block.
+  between the values. This also applies to R Markdown documents and
+  vignettes, where wide tables were broken in the middle of the numbers. In
+  Quarto HTML, which scrolls, tables stay in one block.
 
 * `mann_whitney()` accepts `mu` together with `weights`.
 
 * The non-parametric tests and rank correlations report how many cases are
   left out because their weight rounds to 0, and stop with an explanation
   when all weights round to 0.
+
+* `write_xlsx()` shows analysis results with three decimals, p-values below
+  .001 as "<.001" and columns of matching width. The cells still hold the
+  exact values.
 
 ## Bug fixes
 

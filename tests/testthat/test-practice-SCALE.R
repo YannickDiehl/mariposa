@@ -552,8 +552,8 @@ test_that("SCALE-14: unlabelled items keep the compact name list", {
   expect_true(any(grepl("- Items: a, b, c", s, fixed = TRUE)))
 })
 
-test_that("SCALE-14: long labels in knitted HTML print in full without a warning", {
-  # Knitted HTML has no width limit (.output_width() is Inf); the label
+test_that("SCALE-14: long labels in Quarto HTML print in full without a warning", {
+  # Quarto HTML has no width limit (.output_width() is Inf); the label
   # shortening called substr(..., Inf - 3) and warned "NAs introduced by
   # coercion to integer range" for every scale summary with labels.
   skip_if_not_installed("knitr")
@@ -565,6 +565,9 @@ test_that("SCALE-14: long labels in knitted HTML print in full without a warning
   old <- knitr::opts_knit$get("rmarkdown.pandoc.to")
   knitr::opts_knit$set(rmarkdown.pandoc.to = "html")
   withr::defer(knitr::opts_knit$set(rmarkdown.pandoc.to = old))
+  old_q <- knitr::opts_knit$get("quarto.version")
+  knitr::opts_knit$set(quarto.version = 1)
+  withr::defer(knitr::opts_knit$set(quarto.version = old_q))
   expect_identical(mariposa:::.output_width(), Inf)
 
   r <- reliability(d, trust_government, trust_media, trust_science)

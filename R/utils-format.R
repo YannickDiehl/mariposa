@@ -40,17 +40,21 @@ fmt_num <- function(x, digits = 3) {
 
 #' Width available for a printed table
 #'
-#' Tables print as one block like SPSS wherever that can be displayed. A
-#' knitted HTML page scrolls a wide block, so there is no limit there; in the
-#' console (and in PDF/Word output) a line wider than getOption("width")
-#' breaks, so the printers split columns into blocks or shorten labels.
+#' Tables print as one block like SPSS wherever that can be displayed:
+#' Quarto HTML and the pkgdown website scroll a wide block, so there is no
+#' limit there. Everywhere else a line wider than getOption("width") breaks:
+#' in the console, in PDF and Word, and in R Markdown HTML (html_document,
+#' html_vignette), whose style sheets wrap output lines. The printers then
+#' split columns into blocks or wrap labels.
 #'
-#' @return Number of characters (Inf in knitted HTML)
+#' @return Number of characters (Inf where wide blocks scroll)
 #' @noRd
 .output_width <- function() {
   if (isTRUE(getOption("knitr.in.progress")) &&
       requireNamespace("knitr", quietly = TRUE) &&
-      isTRUE(tryCatch(knitr::is_html_output(), error = function(e) FALSE))) {
+      isTRUE(tryCatch(knitr::is_html_output(), error = function(e) FALSE)) &&
+      (!is.null(knitr::opts_knit$get("quarto.version")) ||
+         identical(Sys.getenv("IN_PKGDOWN"), "true"))) {
     return(Inf)
   }
   getOption("width", 80L)
@@ -272,8 +276,10 @@ print_stat_table <- function(df, digits = 3, indent = 2,
     !nzchar(trimws(labels[j])) && all(grepl("^\\s*\\**\\s*$", cells[[j]]))
   }, logical(1))]
   p_col <- val[grepl("^(p|sig\\.?)([ .-]|$)", trimws(labels[val]), ignore.case = TRUE)]
-  if (length(stars) == 1L && length(p_col) > 0) {
-    others <- setdiff(val, stars)
+  others <- setdiff(val, stars)
+  if (length(stars) == 1L && all(!nzchar(trimws(cells[[stars]])))) {
+    val <- others  # nothing significant: no star column
+  } else if (length(stars) == 1L && length(p_col) > 0) {
     val <- append(others, stars, after = match(max(p_col), others))
   }
 

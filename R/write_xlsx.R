@@ -516,13 +516,13 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
                              format(round(var_stats$valid_n[1]), big.mark = "")))
   }
   if ("mean" %in% names(var_stats) && !is.na(var_stats$mean[1])) {
-    parts <- c(parts, paste0("Mean=", round(var_stats$mean[1], 2)))
+    parts <- c(parts, paste0("Mean=", fmt_num(var_stats$mean[1], 2)))
   }
   if ("sd" %in% names(var_stats) && !is.na(var_stats$sd[1])) {
-    parts <- c(parts, paste0("SD=", round(var_stats$sd[1], 2)))
+    parts <- c(parts, paste0("SD=", fmt_num(var_stats$sd[1], 2)))
   }
   if ("skewness" %in% names(var_stats) && !is.na(var_stats$skewness[1])) {
-    parts <- c(parts, paste0("Skewness=", round(var_stats$skewness[1], 2)))
+    parts <- c(parts, paste0("Skewness=", fmt_num(var_stats$skewness[1], 2)))
   }
 
   stats_text <- paste(parts, collapse = "    ")
@@ -766,6 +766,8 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
                 if (is.na(data_row$cum_prc)) "" else round(data_row$cum_prc, 2))
   }
 
+  .freq_format_percent(wb, sheet, row, col_headers)
+
   # NA rows: gray text to visually separate from valid data
   if (style == "tagged_na" || style == "na") {
     dims <- paste0(openxlsx2::int2col(1), row, ":",
@@ -820,6 +822,8 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
                 if (is.na(cum_prc)) "" else round(cum_prc, 2))
   }
 
+  .freq_format_percent(wb, sheet, row, col_headers)
+
   # Bold + top border
   dims <- paste0(openxlsx2::int2col(1), row, ":",
                  openxlsx2::int2col(ncols), row)
@@ -827,6 +831,16 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
   wb$add_border(sheet = sheet, dims = dims,
                 top_color = openxlsx2::wb_color("000000"),
                 top_border = "thin")
+}
+
+
+#' Show the percentages of a frequency row with two decimals
+#' @noRd
+.freq_format_percent <- function(wb, sheet, row, col_headers) {
+  for (j in grep("%", col_headers, fixed = TRUE)) {
+    wb$add_numfmt(sheet = sheet, dims = paste0(openxlsx2::int2col(j), row),
+                  numfmt = "0.00")
+  }
 }
 
 
@@ -1425,7 +1439,7 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
 #' @noRd
 .write_table_blocks <- function(wb, sheet, tables) {
   cur_row <- 1L
-  max_cols <- 1L
+  widths <- numeric(0)
   for (k in seq_along(tables)) {
     tbl <- tables[[k]]
     .write_block_title(wb, sheet, cur_row, names(tables)[k])
@@ -1438,13 +1452,57 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
       wb$add_data(sheet = sheet, x = tbl, dims = paste0("A", cur_row),
                   na.strings = "")
       .style_header_cells(wb, sheet, cur_row, ncol(tbl))
-      max_cols <- max(max_cols, ncol(tbl))
+      w <- .format_result_cells(wb, sheet, cur_row + 1L, tbl)
+      length(widths) <- max(length(widths), length(w))
+      widths[seq_along(w)] <- pmax(widths[seq_along(w)], w, na.rm = TRUE)
       cur_row <- cur_row + nrow(tbl) + 1L
     }
     cur_row <- cur_row + 2L
   }
-  wb$set_col_widths(sheet = sheet, cols = seq_len(max_cols), widths = "auto")
+  if (length(widths) > 0) {
+    wb$set_col_widths(sheet = sheet, cols = seq_along(widths), widths = widths)
+  }
   invisible(wb)
+}
+
+#' Number formats and column widths of an exported result table
+#'
+#' The cells keep the exact values; Excel shows three decimals, whole
+#' numbers without decimals, p-values below .001 as "<.001" and other values
+#' that would show as 0.000 in scientific notation.
+#'
+#' @param wb Workbook
+#' @param sheet Sheet name
+#' @param first_row Row of the first data row
+#' @param tbl The table
+#' @return Column widths that fit the displayed text
+#' @noRd
+.format_result_cells <- function(wb, sheet, first_row, tbl) {
+  vapply(seq_along(tbl), function(j) {
+    v <- tbl[[j]]
+    shown <- as.character(v)
+    if (is.numeric(v) && nrow(tbl) > 0) {
+      col <- openxlsx2::int2col(j)
+      dims <- paste0(col, first_row, ":", col, first_row + nrow(tbl) - 1L)
+      ok <- !is.na(v) & is.finite(v)
+      if (grepl("^p$|^p_|_p$|^p\\.|p_value|^Sig", names(tbl)[j])) {
+        wb$add_numfmt(sheet = sheet, dims = dims, numfmt = '[<0.001]"<.001";0.000')
+        shown <- fmt_p(v, 3)
+      } else if (all(v[ok] == round(v[ok]))) {
+        wb$add_numfmt(sheet = sheet, dims = dims, numfmt = "0")
+        shown <- fmt_int(v)
+      } else {
+        wb$add_numfmt(sheet = sheet, dims = dims, numfmt = "0.000")
+        shown <- fmt_num(v, 3)
+        for (i in which(ok & v != 0 & abs(v) < 0.0005)) {
+          wb$add_numfmt(sheet = sheet, dims = paste0(col, first_row + i - 1L),
+                        numfmt = "0.00E+00")
+        }
+      }
+    }
+    shown[is.na(shown)] <- ""
+    min(60, max(nchar(c(names(tbl)[j], shown), type = "width"), 6) + 3)
+  }, numeric(1))
 }
 
 #' Bold title row above a result table

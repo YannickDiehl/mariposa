@@ -367,10 +367,10 @@ test_that("fmt_num rounds halves up like SPSS, not to the even digit", {
 
 # --- Tables as one block wherever they can be shown so (maintainer decision) ------
 
-test_that("knitted HTML prints wide tables as one block, the console splits them", {
+test_that("wide tables are one block in Quarto HTML, blocks elsewhere", {
   # Rule (2026-09-30): tables stay one block like SPSS whenever that can be
-  # displayed. A knitted HTML page scrolls wide blocks, so the console
-  # width (80 in knitr) must not split describe() or correlation matrices.
+  # displayed. Quarto and pkgdown pages scroll wide blocks; R Markdown HTML
+  # (html_document, html_vignette) wraps them in the middle of the numbers.
   skip_if_not_installed("knitr")
   withr::local_options(width = 50)
   res <- describe(survey_data, age, income, show = "all")
@@ -381,7 +381,15 @@ test_that("knitted HTML prints wide tables as one block, the console splits them
   old <- knitr::opts_knit$get("rmarkdown.pandoc.to")
   knitr::opts_knit$set(rmarkdown.pandoc.to = "html")
   withr::defer(knitr::opts_knit$set(rmarkdown.pandoc.to = old))
-  expect_equal(n_headers(capture.output(print(res))), 1)  # HTML: one block
+  expect_gt(n_headers(capture.output(print(res))), 1)   # R Markdown: blocks
+
+  withr::with_envvar(c(IN_PKGDOWN = "true"), {
+    expect_equal(n_headers(capture.output(print(res))), 1)
+  })
+  old_q <- knitr::opts_knit$get("quarto.version")
+  knitr::opts_knit$set(quarto.version = 1)
+  withr::defer(knitr::opts_knit$set(quarto.version = old_q))
+  expect_equal(n_headers(capture.output(print(res))), 1)  # Quarto: one block
   cm <- capture.output(print(summary(pearson_cor(survey_data, age, income,
     life_satisfaction, trust_government, trust_media, trust_science))))
   expect_true(any(grepl(

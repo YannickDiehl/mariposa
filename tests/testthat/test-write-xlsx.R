@@ -772,3 +772,22 @@ test_that("write_xlsx.frequency validates file extension", {
   f <- frequency(survey_data, gender)
   expect_error(write_xlsx(f, "/tmp/test.csv"), "must end in")
 })
+
+test_that("exported results have readable number formats and exact values", {
+  # Cells showed 15 decimals (-0.22905908856289) in very wide columns
+  skip_if_not_installed("openxlsx2")
+  tmp <- tempfile(fileext = ".xlsx")
+  on.exit(unlink(tmp))
+  tt <- t_test(survey_data, age, income, group = gender)
+  write_xlsx(tt, tmp)
+  wb <- openxlsx2::wb_load(tmp)
+  back <- openxlsx2::wb_to_df(wb, start_row = 2)
+  expect_equal(back$t_stat[1:2], tt$results$t_stat)          # exact value
+  formats <- paste(wb$styles_mgr$styles$numFmts, collapse = " ")
+  expect_match(formats, "0.000", fixed = TRUE)
+  expect_match(formats, "<.001|&lt;.001")
+  # columns are sized to the formatted numbers
+  widths <- wb$worksheets[[1]]$cols_attr
+  w <- as.numeric(sub('.*width="([0-9.]+)".*', "\\1", widths))
+  expect_lt(max(w), 25)
+})
