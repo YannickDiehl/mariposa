@@ -379,10 +379,10 @@
     emit(x$results)
   }
   if (multiple_modes) {
-    cat("  (a) Multiple modes exist; the smallest value is shown.\n")
+    print_line("  (a) Multiple modes exist; the smallest value is shown.\n")
   }
   if (weighted && effective_n) {
-    cat("  N and Missing are sums of weights; Effective N = (sum w)^2 / sum w^2 (Kish).\n")
+    print_line("  N and Missing are sums of weights; Effective N = (sum w)^2 / sum w^2 (Kish).\n")
   }
   invisible(x)
 }

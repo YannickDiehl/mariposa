@@ -1565,7 +1565,7 @@ print.efa <- function(x, digits = 3, ...) {
     for (group_result in x$groups) {
       group_values <- group_result$group_values
       group_label <- .format_group_label(group_values)
-      cat(sprintf("[%s]\n", group_label))
+      print_line(sprintf("[%s]\n", group_label))
       .print_efa_compact(group_result, length(x$variables), extraction_label,
                          weighted_tag, digits)
     }
@@ -1599,8 +1599,8 @@ print.efa <- function(x, digits = 3, ...) {
 .print_efa_compact <- function(res, n_vars, extraction_label,
                                weighted_tag, digits) {
   if (!is.null(res$not_computed)) {
-    cat(sprintf("Exploratory Factor Analysis: %d items%s\n", n_vars, weighted_tag))
-    cat(sprintf("  not computed (%s)\n", res$not_computed))
+    print_line(sprintf("Exploratory Factor Analysis: %d items%s\n", n_vars, weighted_tag))
+    print_line(sprintf("  not computed (%s)\n", res$not_computed))
     return(invisible(NULL))
   }
 
@@ -1627,10 +1627,10 @@ print.efa <- function(x, digits = 3, ...) {
   )
 
   n_info <- .efa_n_info(res)
-  cat(sprintf("Exploratory Factor Analysis: %d items, %d %s (%s/%s)%s\n",
+  print_line(sprintf("Exploratory Factor Analysis: %d items, %d %s (%s/%s)%s\n",
               n_vars, n_factors, component_label,
               extraction_label, rotation_label, weighted_tag))
-  cat(sprintf("  %s, Variance explained: %s%%, N = %s (%s)\n",
+  print_line(sprintf("  %s, Variance explained: %s%%, N = %s (%s)\n",
               kmo_text, fmt_num(total_var_pct, 1), n_info$value, n_info$basis))
   note <- .efa_rotation_note(res)
   if (!is.null(note)) cat("  ", note, "\n", sep = "")
@@ -1802,7 +1802,7 @@ print.summary.efa <- function(x, ...) {
   names(info)[names(info) == "N of Factors"] <- paste0("N of ", matrix_label, "s")
   print_info_section(info)
   n_info <- .efa_n_info(x)
-  cat(sprintf("- N (%s): %s%s\n", n_info$basis, n_info$value,
+  print_line(sprintf("- N (%s): %s%s\n", n_info$basis, n_info$value,
               if (!is.null(x$weights)) " (weighted)" else ""))
 
   # Descriptive Statistics (SPSS /PRINT UNIVARIATE)
@@ -1824,27 +1824,27 @@ print.summary.efa <- function(x, ...) {
   if (show_kmo) {
     cat("\n")
     cat("KMO and Bartlett's Test\n")
-    cat(paste(rep("-", 40), collapse = ""), "\n")
+    cat(strrep("-", 40), "\n", sep = "")
     if (is.na(x$kmo$overall) && is.na(x$bartlett$chi_sq)) {
-      cat("  not computed (the correlation matrix is not positive definite)\n")
+      print_line("  not computed (the correlation matrix is not positive definite)\n")
     } else {
-      cat(sprintf("  Kaiser-Meyer-Olkin Measure:     %s\n",
+      print_line(sprintf("  Kaiser-Meyer-Olkin Measure:     %s\n",
                   fmt_num(x$kmo$overall, digits)))
-      cat(sprintf("  Bartlett's Chi-Square:          %s\n",
+      print_line(sprintf("  Bartlett's Chi-Square:          %s\n",
                   fmt_num(x$bartlett$chi_sq, digits)))
-      cat(sprintf("  df:                             %d\n", as.integer(x$bartlett$df)))
-      cat(sprintf("  Sig.:                           %s\n",
+      print_line(sprintf("  df:                             %d\n", as.integer(x$bartlett$df)))
+      print_line(sprintf("  Sig.:                           %s\n",
                   fmt_p(x$bartlett$p_value, digits)))
     }
 
     # Goodness-of-fit Test (ML only)
     if (!is.null(x$goodness_of_fit)) {
       cat("\nGoodness-of-fit Test\n")
-      cat(paste(rep("-", 40), collapse = ""), "\n")
-      cat(sprintf("  Chi-Square:                     %s\n",
+      cat(strrep("-", 40), "\n", sep = "")
+      print_line(sprintf("  Chi-Square:                     %s\n",
                   fmt_num(x$goodness_of_fit$chi_sq, digits)))
-      cat(sprintf("  df:                             %d\n", as.integer(x$goodness_of_fit$df)))
-      cat(sprintf("  Sig.:                           %s\n",
+      print_line(sprintf("  df:                             %d\n", as.integer(x$goodness_of_fit$df)))
+      print_line(sprintf("  Sig.:                           %s\n",
                   fmt_p(x$goodness_of_fit$p_value, digits)))
     }
   }
@@ -1873,7 +1873,7 @@ print.summary.efa <- function(x, ...) {
                      col_types = c(initial = "num", extraction = "num"),
                      col_labels = c(variable = "Variable", initial = "Initial",
                                     extraction = "Extraction"))
-    cat(sprintf("Extraction Method: %s.\n", extraction_full))
+    print_line(sprintf("Extraction Method: %s.\n", extraction_full))
   }
 
   # Total Variance Explained
@@ -1884,25 +1884,25 @@ print.summary.efa <- function(x, ...) {
 
   # Unrotated matrix
   if (show_unrotated) {
-    cat(sprintf("\n%s Matrix (unrotated)\n", matrix_label))
-    cat(paste(rep("-", 40), collapse = ""), "\n")
+    print_line(sprintf("\n%s Matrix (unrotated)\n", matrix_label))
+    cat(strrep("-", 40), "\n", sep = "")
     .print_loading_matrix(x$unrotated_loadings, blank, sort_loadings, digits, labels)
-    cat(sprintf("Extraction Method: %s.\n", extraction_full))
+    print_line(sprintf("Extraction Method: %s.\n", extraction_full))
   }
   if (!is.null(rotation_note) && show_rotated) {
-    cat(sprintf("\nRotated %s Matrix\n", matrix_label))
-    cat(paste(rep("-", 40), collapse = ""), "\n")
+    print_line(sprintf("\nRotated %s Matrix\n", matrix_label))
+    cat(strrep("-", 40), "\n", sep = "")
     cat(rotation_note, "\n", sep = "")
   }
 
   # Rotated loadings
   if (x$rotation == "varimax") {
     if (show_rotated) {
-      cat(sprintf("\nRotated %s Matrix\n", matrix_label))
-      cat(paste(rep("-", 40), collapse = ""), "\n")
+      print_line(sprintf("\nRotated %s Matrix\n", matrix_label))
+      cat(strrep("-", 40), "\n", sep = "")
       .print_loading_matrix(x$loadings, blank, sort_loadings, digits, labels)
-      cat(sprintf("Extraction Method: %s.\n", extraction_full))
-      cat("Rotation Method: Varimax with Kaiser Normalization.\n")
+      print_line(sprintf("Extraction Method: %s.\n", extraction_full))
+      print_line("Rotation Method: Varimax with Kaiser Normalization.\n")
       .print_rotation_convergence(x)
     }
 
@@ -1911,22 +1911,22 @@ print.summary.efa <- function(x, ...) {
 
     if (show_pattern) {
       cat("\nPattern Matrix\n")
-      cat(paste(rep("-", 40), collapse = ""), "\n")
+      cat(strrep("-", 40), "\n", sep = "")
       .print_loading_matrix(x$pattern_matrix, blank, sort_loadings, digits, labels)
-      cat(sprintf("Extraction Method: %s.\n", extraction_full))
-      cat(sprintf("Rotation Method: %s with Kaiser Normalization.\n", rot_label))
+      print_line(sprintf("Extraction Method: %s.\n", extraction_full))
+      print_line(sprintf("Rotation Method: %s with Kaiser Normalization.\n", rot_label))
       .print_rotation_convergence(x)
     }
 
     if (show_structure) {
       cat("\nStructure Matrix\n")
-      cat(paste(rep("-", 40), collapse = ""), "\n")
+      cat(strrep("-", 40), "\n", sep = "")
       .print_loading_matrix(x$structure_matrix, blank, sort_loadings, digits, labels)
     }
 
     if (show_factor_cor) {
-      cat(sprintf("\n%s Correlation Matrix\n", matrix_label))
-      cat(paste(rep("-", 40), collapse = ""), "\n")
+      print_line(sprintf("\n%s Correlation Matrix\n", matrix_label))
+      cat(strrep("-", 40), "\n", sep = "")
       fc <- round(x$factor_correlations, digits)
       print(fc, quote = FALSE)
     }
@@ -1940,9 +1940,9 @@ print.summary.efa <- function(x, ...) {
   it <- x$rotation_iterations
   if (is.null(it)) return(invisible(NULL))
   if (isTRUE(x$rotation_converged)) {
-    cat(sprintf("Rotation converged in %s iterations.\n", it))
+    print_line(sprintf("Rotation converged in %s iterations.\n", it))
   } else {
-    cat(sprintf("Rotation failed to converge in %s iterations.\n", it))
+    print_line(sprintf("Rotation failed to converge in %s iterations.\n", it))
   }
   invisible(NULL)
 }
@@ -1957,7 +1957,7 @@ print.summary.efa <- function(x, ...) {
     print_group_header(group_values)
 
     if (!is.null(group_result$not_computed)) {
-      cat(sprintf("  not computed (%s)\n", group_result$not_computed))
+      print_line(sprintf("  not computed (%s)\n", group_result$not_computed))
       for (r in group_result$reasons) cat("  - ", r, "\n", sep = "")
       next
     }
@@ -2054,9 +2054,9 @@ print.summary.efa <- function(x, ...) {
   }
   cat(border, "\n", sep = "")
   cat("Sums = sums of squared loadings.\n")
-  cat(sprintf("Extraction Method: %s.\n", extraction_full))
+  print_line(sprintf("Extraction Method: %s.\n", extraction_full))
   if (oblique) {
-    cat(sprintf("When %ss are correlated, sums of squared loadings cannot be added\n",
+    print_line(sprintf("When %ss are correlated, sums of squared loadings cannot be added\n",
                 tolower(unit_label)))
     cat("to obtain a total variance.\n")
   }

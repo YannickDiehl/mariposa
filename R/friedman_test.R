@@ -310,7 +310,7 @@ friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
                                   grouped = FALSE) {
   if (is.na(row_data$chi_squared)) {
     txt <- .np_not_computed(row_data, 1, grouped)
-    cat(sprintf("\n  %s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
+    print_line(sprintf("\n  %s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
     return(invisible(NULL))
   }
 
@@ -342,10 +342,10 @@ friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
       stringsAsFactors = FALSE
     )
     label <- if (!is.null(weights)) "Weighted Test Statistics:" else "Test Statistics:"
-    cat(sprintf("\n  %s\n", label))
+    print_line(sprintf("\n  %s\n", label))
     print_stat_table(test_df, digits = digits, indent = 2,
                      col_types = c(N = "char", chi = "num", df = "int",
-                                   W = "num"),
+                                   W = "num"), left = 0L,
                      col_labels = c(chi = "Chi-Square", p = "p value",
                                     W = "Kendall's W", stars = ""))
   }
@@ -355,12 +355,12 @@ friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
 #' @noRd
 .print_friedman_compact <- function(results, i, var_label, weighted_tag, digits,
                                     grouped = FALSE) {
-  cat(sprintf("Friedman Test: %s%s\n", var_label, weighted_tag))
+  print_line(sprintf("Friedman Test: %s%s\n", var_label, weighted_tag))
   if (is.na(results$chi_squared[i])) {
-    cat(sprintf("  %s\n", .np_not_computed(results, i, grouped)))
+    print_line(sprintf("  %s\n", .np_not_computed(results, i, grouped)))
     return(invisible(NULL))
   }
-  cat(sprintf("  chi2(%s) = %s, %s, Kendall's W = %s (%s), N = %s\n",
+  print_line(sprintf("  chi2(%s) = %s, %s, Kendall's W = %s (%s), N = %s\n",
               formatC(as.integer(results$df[i]), format = "d"),
               fmt_num(results$chi_squared[i], digits),
               format_p_stars(results$p_value[i], digits),
@@ -405,7 +405,7 @@ print.friedman_test <- function(x, digits = 3, ...) {
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       group_label <- .format_group_label(group_values)
-      cat(sprintf("[%s]\n", group_label))
+      print_line(sprintf("[%s]\n", group_label))
 
       group_results <- results
       for (g in names(group_values)) {

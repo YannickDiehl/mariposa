@@ -395,7 +395,7 @@ print.summary.multiple_response <- function(x, ...) {
   info <- list(
     "Set" = paste(x$variables, collapse = ", "),
     "Counted value" = x$counted,
-    "Weights Variable" = x$weights
+    "Weights variable" = x$weights
   )
   if (!is.null(x$by)) info[["By"]] <- x$by
   if (x$is_grouped) info[["Grouped by"]] <- paste(x$group_vars, collapse = ", ")
@@ -416,16 +416,16 @@ print.summary.multiple_response <- function(x, ...) {
     )
     .print_desc_table(df, digits = digits, count_cols = "Responses n",
                       footer_rows = 1L)
-    cat(sprintf("  Valid cases: %.0f | Total responses: %.0f | Excluded (all missing): %.0f\n",
+    print_line(sprintf("  Valid cases: %.0f | Total responses: %.0f | Excluded (all missing): %.0f\n",
                 n_cases, n_responses, n_missing))
-    cat("  % of Cases can sum above 100% (multiple mentions per case).\n")
+    print_line("  % of Cases can sum above 100% (multiple mentions per case).\n")
   }
 
   # SPSS MULT RESPONSE crosstab: count and % of the column's cases per
   # cell, a Total column (all valid cases) and a Total row with the number
   # of cases (respondents) per column
   emit_ct <- function(rows, total_rows, n_cases) {
-    cat(sprintf("\nCrosstab: set BY %s (%% of cases per column)\n", x$by))
+    print_line(sprintf("\nCrosstab: set BY %s (%% of cases per column)\n", x$by))
     levels <- unique(rows$by_level)
     options <- unique(rows$Label)
     cell <- function(n, p) sprintf("%.0f (%s%%)", n, pct_txt(p))
@@ -440,13 +440,12 @@ print.summary.multiple_response <- function(x, ...) {
     right <- stats::setNames(rep("right", length(levels) + 1L), c(levels, "Total"))
     .print_desc_table(wide, digits = digits, count_cols = character(0),
                       footer_rows = 1L, align = right)
-    cat("  Percentages and totals are based on cases (respondents).\n")
+    print_line("  Percentages and totals are based on cases (respondents).\n")
   }
 
   if (x$is_grouped) {
     groups <- unique(x$results[x$group_vars])
     for (gi in seq_len(nrow(groups))) {
-      cat("\n")
       print_group_header(groups[gi, , drop = FALSE])
       rows <- x$results
       for (g in names(groups)) rows <- rows[.group_match(rows[[g]], groups[[g]][gi]), ]

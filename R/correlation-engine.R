@@ -297,7 +297,7 @@
     for (gi in seq_len(nrow(groups))) {
       group_values <- groups[gi, , drop = FALSE]
       group_label <- .format_group_label(group_values)
-      cat(sprintf("[%s]\n", group_label))
+      print_line(sprintf("[%s]\n", group_label))
 
       group_corrs <- corrs
       for (g in names(group_values)) {
@@ -331,13 +331,13 @@
 
   if (n_vars == 2) {
     pair_label <- paste(x$variables[1], "x", x$variables[2])
-    cat(sprintf("%s: %s%s%s\n", spec$compact_title, pair_label, alt_tag,
+    print_line(sprintf("%s: %s%s%s\n", spec$compact_title, pair_label, alt_tag,
                 weighted_tag))
-    cat(sprintf("  %s, N = %s\n", texts[1], .fmt_n(n[1])))
+    print_line(sprintf("  %s, N = %s\n", texts[1], .fmt_n(n[1])))
   } else {
     n_sig <- sum(p < 0.05, na.rm = TRUE)
     n_pairs <- nrow(corrs)
-    cat(sprintf("%s: %d variables%s%s\n", spec$compact_title, n_vars,
+    print_line(sprintf("%s: %d variables%s%s\n", spec$compact_title, n_vars,
                 alt_tag, weighted_tag))
 
     labels <- paste0(corrs$var1, " x ", corrs$var2, ":")
@@ -348,17 +348,14 @@
       show <- utils::head(sig[order(-abs(stat[sig]))], 10L)
     }
     if (length(show) > 0) {
-      w <- max(nchar(labels[show], type = "width"))
-      for (i in show) {
-        cat("  ", pad_utf8(labels[i], w), " ", texts[i], "\n", sep = "")
-      }
+      print_labelled_lines(labels[show], texts[show])
     }
     if (limited) {
-      cat(sprintf("  (%s: the %d strongest significant pairs; summary() shows all %d)\n",
+      print_line(sprintf("  (%s: the %d strongest significant pairs; summary() shows all %d)\n",
                   if (length(show) > 0) "Shown" else "None shown",
                   length(show), n_pairs))
     }
-    cat(sprintf("  %d/%d pairs significant (p < .05), %s\n",
+    print_line(sprintf("  %d/%d pairs significant (p < .05), %s\n",
                 n_sig, n_pairs, .cor_n_range(n, stat)))
   }
 }
@@ -500,17 +497,17 @@
     n <- as.numeric(corrs$n[1])
     if (show_cor) {
       if (is.na(stat)) {
-        cat(sprintf("\n  %s: %s\n", spec$pair_stat_prefix,
+        print_line(sprintf("\n  %s: %s\n", spec$pair_stat_prefix,
                     .cor_stat_text("", stat, p, n, digits, spec$min_n)))
       } else {
-        cat(sprintf("\n  %s = %.*f\n", spec$pair_stat_prefix, digits, stat))
+        print_line(sprintf("\n  %s = %.*f\n", spec$pair_stat_prefix, digits, stat))
       }
     }
     if (show_p && !is.na(stat)) {
-      cat(sprintf("  p-value (%s): %s\n", tails, format_p_stars(p, digits)))
+      print_line(sprintf("  p-value (%s): %s\n", tails, format_p_stars(p, digits)))
     }
     if (show_n) {
-      cat(sprintf("  N = %s\n", .fmt_n(n)))
+      print_line(sprintf("  N = %s\n", .fmt_n(n)))
     }
     # Always-shown per-method extras (CI/r-squared, t-statistic, z-score);
     # the spec callback returns formatted lines so that all console output
@@ -543,7 +540,7 @@
                                                       names(tab)),
                      col_labels = attr(tab, "col_labels"))
     if (any(is.na(corrs[[spec$stat_col]]))) {
-      cat("  n.c. = not computed (no variance or too few valid cases)\n")
+      print_line("  n.c. = not computed (no variance or too few valid cases)\n")
     }
   }
 }
@@ -586,8 +583,14 @@
     }
   }
   sw <- max(nchar(star), 0L)
+  # Names too long to head a column next to the row names: number them
+  heads <- vars
+  if (2 * max(nchar(vars, type = "width")) + 2L + sw > .output_width()) {
+    heads <- paste0("(", seq_len(k), ")")
+    vars <- paste(heads, vars)
+  }
   col_w <- vapply(seq_len(k), function(j) {
-    max(nchar(vars[j], type = "width"), nchar(num[, j], type = "width"))
+    max(nchar(heads[j], type = "width"), nchar(num[, j], type = "width"))
   }, numeric(1))
   row_w <- max(nchar(vars, type = "width"))
 
@@ -608,23 +611,25 @@
   }
   blocks[[length(blocks) + 1]] <- current
 
-  border <- strrep("-", nchar(title, type = "width"))
-  cat("\n", title, "\n", border, "\n", sep = "")
+  # Lines of every block first: the border is as wide as the widest row
+  lines <- character(0)
   for (b in seq_along(blocks)) {
     cols <- blocks[[b]]
-    if (b > 1) cat("\n")
-    header <- paste0(vapply(cols, function(j) {
-      paste0("  ", pad_utf8(vars[j], col_w[j], align = "right"), strrep(" ", sw))
-    }, character(1)), collapse = "")
-    cat(strrep(" ", row_w), header, "\n", sep = "")
+    if (b > 1) lines <- c(lines, "")
+    lines <- c(lines, paste0(strrep(" ", row_w), paste0(vapply(cols, function(j) {
+      paste0("  ", pad_utf8(heads[j], col_w[j], align = "right"), strrep(" ", sw))
+    }, character(1)), collapse = "")))
     for (i in seq_len(k)) {
-      cells <- paste0(vapply(cols, function(j) {
-        paste0("  ", pad_utf8(num[i, j], col_w[j], align = "right"),
-               if (sw > 0) pad_utf8(star[i, j], sw) else "")
-      }, character(1)), collapse = "")
-      cat(pad_utf8(vars[i], row_w), cells, "\n", sep = "")
+      lines <- c(lines, paste0(pad_utf8(vars[i], row_w), paste0(
+        vapply(cols, function(j) {
+          paste0("  ", pad_utf8(num[i, j], col_w[j], align = "right"),
+                 if (sw > 0) pad_utf8(star[i, j], sw) else "")
+        }, character(1)), collapse = "")))
     }
   }
+  border <- strrep("-", max(nchar(c(title, lines), type = "width")))
+  cat("\n", title, "\n", border, "\n", sep = "")
+  cat(paste0(lines, "\n"), sep = "")
   cat(border, "\n", sep = "")
   invisible(NULL)
 }

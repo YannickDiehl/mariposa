@@ -349,8 +349,8 @@ print.mcnemar_test <- function(x, digits = 3, ...) {
   correct <- !isFALSE(x$correct)
 
   for_each_group(x$results, if (isTRUE(x$is_grouped)) x$groups, function(rows, key) {
-    if (!is.null(key)) cat(sprintf("[%s]\n", .format_group_label(key)))
-    cat(sprintf("McNemar Test: %s%s\n", pair_label, weighted_tag))
+    if (!is.null(key)) print_line(sprintf("[%s]\n", .format_group_label(key)))
+    print_line(sprintf("McNemar Test: %s%s\n", pair_label, weighted_tag))
     .print_mcnemar_compact(rows, 1, digits, correct,
                            grouped = isTRUE(x$is_grouped))
   }, header = FALSE)
@@ -363,17 +363,17 @@ print.mcnemar_test <- function(x, digits = 3, ...) {
 #' @noRd
 .print_mcnemar_compact <- function(results, i, digits, correct, grouped = FALSE) {
   if (is.na(results$exact_p[i])) {
-    cat(sprintf("  %s\n", .np_not_computed(results, i, grouped)))
+    print_line(sprintf("  %s\n", .np_not_computed(results, i, grouped)))
     return(invisible(NULL))
   }
   n_txt <- fmt_int(results$n[i])
   if (is.na(results$chi_squared[i])) {
-    cat(sprintf("  chi2 not computed (%s), %s (exact), N = %s\n",
+    print_line(sprintf("  chi2 not computed (%s), %s (exact), N = %s\n",
                 .np_reason(results, i), format_p_stars(results$exact_p[i], digits),
                 n_txt))
     return(invisible(NULL))
   }
-  cat(sprintf("  chi2(1) = %s%s, %s (asymptotic), %s (exact), N = %s\n",
+  print_line(sprintf("  chi2(1) = %s%s, %s (asymptotic), %s (exact), N = %s\n",
               fmt_num(results$chi_squared[i], digits),
               if (correct) " (cc)" else "",
               format_p_compact(results$p_value[i], digits),
@@ -496,7 +496,7 @@ print.summary.mcnemar_test <- function(x, ...) {
                                  grouped = FALSE) {
   if (is.na(results$exact_p[i])) {
     txt <- .np_not_computed(results, i, grouped)
-    cat(sprintf("\n%s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
+    print_line(sprintf("\n%s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
     return(invisible(NULL))
   }
 
@@ -524,13 +524,13 @@ print.summary.mcnemar_test <- function(x, ...) {
                                     p = "p (asymp)", p_exact = "p (exact)",
                                     stars = ""))
     if (is.na(results$chi_squared[i])) {
-      cat(sprintf("Chi-square not computed (%s); exact p = 1.\n",
+      print_line(sprintf("Chi-square not computed (%s); exact p = 1.\n",
                   .np_reason(results, i)))
     }
   }
 
   if (show_discordant) {
-    cat(sprintf("\nDiscordant pairs: b = %s, c = %s\n",
+    print_line(sprintf("\nDiscordant pairs: b = %s, c = %s\n",
                 fmt_int(results$b[i]),
                 fmt_int(results$c[i])))
   }

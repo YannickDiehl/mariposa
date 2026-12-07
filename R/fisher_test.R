@@ -281,8 +281,8 @@ print.fisher_test <- function(x, digits = 3, ...) {
   pair_label <- paste(x$row_var, "x", x$col_var)
 
   for_each_group(x$results, if (isTRUE(x$is_grouped)) x$groups, function(rows, key) {
-    if (!is.null(key)) cat(sprintf("[%s]\n", .format_group_label(key)))
-    cat(sprintf("Fisher's Exact Test: %s%s\n", pair_label, weighted_tag))
+    if (!is.null(key)) print_line(sprintf("[%s]\n", .format_group_label(key)))
+    print_line(sprintf("Fisher's Exact Test: %s%s\n", pair_label, weighted_tag))
     .print_fisher_compact(rows, 1, digits, grouped = isTRUE(x$is_grouped))
   }, header = FALSE)
 
@@ -295,7 +295,7 @@ print.fisher_test <- function(x, digits = 3, ...) {
 .print_fisher_compact <- function(results, i, digits, grouped = FALSE) {
   p_val <- results$p_value[i]
   if (is.na(p_val)) {
-    cat(sprintf("  %s\n", .np_not_computed(results, i, grouped)))
+    print_line(sprintf("  %s\n", .np_not_computed(results, i, grouped)))
     return(invisible(NULL))
   }
   mc <- if (!is.na(results$method[i]) && grepl("simulated", results$method[i]))
@@ -309,7 +309,7 @@ print.fisher_test <- function(x, digits = 3, ...) {
                          fmt_num(results$or_ci_upper[i], digits))
     }
   }
-  cat(sprintf("  %s%s%s, N = %s\n", format_p_stars(p_val, digits), mc, or_part,
+  print_line(sprintf("  %s%s%s, N = %s\n", format_p_stars(p_val, digits), mc, or_part,
               fmt_int(results$n[i])))
 }
 
@@ -412,7 +412,7 @@ print.summary.fisher_test <- function(x, ...) {
                                 show_results, grouped = FALSE) {
   if (is.na(results$p_value[i])) {
     txt <- .np_not_computed(results, i, grouped)
-    cat(sprintf("\n%s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
+    print_line(sprintf("\n%s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
     return(invisible(NULL))
   }
 

@@ -789,10 +789,10 @@ print.ancova <- function(x, digits = 3, ...) {
   cov_str <- paste(info$covariates, collapse = ", ")
 
   if (isTRUE(x$is_grouped)) {
-    cat(sprintf("ANCOVA: %s by %s, covariate: %s%s\n",
+    print_line(sprintf("ANCOVA: %s by %s, covariate: %s%s\n",
                 info$dv, factor_str, cov_str, weighted_tag))
     .print_grouped_fits(x, function(fit, label) {
-      cat(sprintf("[%s] N = %s\n", label,
+      print_line(sprintf("[%s] N = %s\n", label,
                   fmt_int(fit$call_info$n_total)))
       .print_effect_lines(fit$anova_table, digits, covariates = info$covariates)
     })
@@ -801,7 +801,7 @@ print.ancova <- function(x, digits = 3, ...) {
   }
 
   # N once in the title (it was appended to the last effect line only)
-  cat(sprintf("ANCOVA: %s by %s, covariate: %s%s, N = %s\n",
+  print_line(sprintf("ANCOVA: %s by %s, covariate: %s%s, N = %s\n",
               info$dv, factor_str, cov_str, weighted_tag,
               fmt_int(info$n_total)))
   .print_effect_lines(x$anova_table, digits, covariates = info$covariates)
@@ -912,7 +912,6 @@ print.summary.ancova <- function(x, ...) {
     "Missing" = if (!grouped) as.character(info$n_missing)
   )
   print_info_section(test_info)
-  cat("\n")
 
   # Resolve show toggles
   show_between <- if (!is.null(x$show)) isTRUE(x$show$between_subjects) else TRUE
@@ -941,8 +940,8 @@ print.summary.ancova <- function(x, ...) {
       ), col_labels = c(SE = "Std. Error", Lower = "95% CI Lower",
                         Upper = "95% CI Upper", Eta = "Partial Eta Squared"))
       if (any(redundant)) {
-        cat("(a) This parameter is set to zero because it is redundant (SPSS coding: the\n")
-        cat("    last category of each factor is the reference).\n")
+        print_line("(a) This parameter is set to zero because it is redundant (SPSS coding: the\n")
+        print_line("    last category of each factor is the reference).\n")
       }
     }
 
@@ -965,11 +964,11 @@ print.summary.ancova <- function(x, ...) {
       }
       # Main effects first (SPSS /EMMEANS=TABLES(factor)), then the cells
       for (f in names(fit$emm_main_effects)) {
-        cat(sprintf("\n%s\n", f))
+        print_line(sprintf("\n%s\n", f))
         emm_table(fit$emm_main_effects[[f]], f)
       }
       if (length(info$factors) > 1) {
-        cat(sprintf("\n%s\n", paste(info$factors, collapse = " * ")))
+        print_line(sprintf("\n%s\n", paste(info$factors, collapse = " * ")))
       }
       emm_table(fit$estimated_marginal_means, info$factors)
     }
@@ -978,7 +977,7 @@ print.summary.ancova <- function(x, ...) {
   }
   if (grouped) {
     .print_grouped_fits(x, function(fit, label) {
-      cat(sprintf("N (complete cases): %s, Missing: %s\n\n",
+      print_line(sprintf("N (complete cases): %s, Missing: %s\n",
                   fit$call_info$n_total, fit$call_info$n_missing))
       sections(fit)
     }, style = "header")

@@ -562,13 +562,13 @@ print.summary.pairwise_wilcoxon <- function(x, ...) {
     fr_n <- if (!is_grouped_data && !is.null(x$friedman_results)) {
       x$friedman_results$results$n[1]
     }
-    cat("\nNote: Each pair uses all cases with values on both variables\n")
-    cat("(pairwise deletion, as SPSS NPAR TESTS /WILCOXON), so N can exceed\n")
+    print_line("\nNote: Each pair uses all cases with values on both variables\n")
+    print_line("(pairwise deletion, as SPSS NPAR TESTS /WILCOXON), so N can exceed\n")
     if (!is.null(fr_n) && !is.na(fr_n)) {
-      cat(sprintf("the Friedman test's N = %s (cases complete on all variables).\n",
+      print_line(sprintf("the Friedman test's N = %s (cases complete on all variables).\n",
                   fmt_int(fr_n)))
     } else {
-      cat("the Friedman test's N (cases complete on all variables).\n")
+      print_line("the Friedman test's N (cases complete on all variables).\n")
     }
 
     print_rounded_weights_note(x)
@@ -577,10 +577,10 @@ print.summary.pairwise_wilcoxon <- function(x, ...) {
 
   if (show_interpretation) {
     cat("\nInterpretation:\n")
-    cat("- Z is based on second minus first variable and, as in SPSS, on the\n")
+    print_line("- Z is based on second minus first variable and, as in SPSS, on the\n")
     cat("  smaller rank sum (so it is never positive)\n")
-    cat("- Based on negative ranks: the second variable tends to be higher\n")
-    cat("- Based on positive ranks: the first variable tends to be higher\n")
+    print_line("- Based on negative ranks: the second variable tends to be higher\n")
+    print_line("- Based on positive ranks: the first variable tends to be higher\n")
     cat("- p-values are adjusted for multiple comparisons\n")
   }
 

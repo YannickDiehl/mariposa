@@ -386,13 +386,13 @@ chisq_gof <- function(data, ..., expected = NULL, weights = NULL) {
 # Internal: compact one-line summary for a single GoF test row
 #' @noRd
 .print_gof_compact <- function(results, i, weighted_tag, digits) {
-  cat(sprintf("Chi-Square Goodness-of-Fit Test: %s%s\n",
+  print_line(sprintf("Chi-Square Goodness-of-Fit Test: %s%s\n",
               results$Variable[i], weighted_tag))
   if (is.na(results$chi_squared[i])) {
     cat("  not computed (see warning)\n")
     return(invisible(NULL))
   }
-  cat(sprintf("  chi2(%s) = %s, %s, N = %s\n",
+  print_line(sprintf("  chi2(%s) = %s, %s, N = %s\n",
               formatC(as.integer(results$df[i]), format = "d"),
               fmt_num(results$chi_squared[i], digits),
               format_p_stars(results$p_value[i], digits),
@@ -429,7 +429,7 @@ print.chisq_gof <- function(x, digits = 3, ...) {
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       group_label <- .format_group_label(group_values)
-      cat(sprintf("[%s]\n", group_label))
+      print_line(sprintf("[%s]\n", group_label))
 
       group_results <- x$results
       for (g in names(group_values)) {
@@ -549,7 +549,7 @@ print.summary.chisq_gof <- function(x, ...) {
         for (vn in x$variables) {
           freq <- group_freq[group_freq$Variable == vn, , drop = FALSE]
           if (nrow(freq) > 0) {
-            cat(sprintf("\n  %s - Frequency Table:\n", vn))
+            print_line(sprintf("\n  %s - Frequency Table:\n", vn))
             .print_gof_frequencies(freq)
           }
         }
@@ -570,7 +570,7 @@ print.summary.chisq_gof <- function(x, ...) {
       for (vn in x$variables) {
         freq <- freqs[[vn]]
         if (!is.null(freq)) {
-          cat(sprintf("\n  %s - Frequency Table:\n", vn))
+          print_line(sprintf("\n  %s - Frequency Table:\n", vn))
           .print_gof_frequencies(freq)
         }
       }

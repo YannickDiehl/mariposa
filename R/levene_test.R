@@ -532,8 +532,8 @@ perform_single_levene_test <- function(data, var_name, group_name, weight_name =
 
   if (is.na(F_val)) {
     note <- if ("note" %in% names(rows)) rows$note[i] else NA_character_
-    cat(sprintf("Levene's Test: %s%s%s\n", rows$Variable[i], group_tag, weighted_tag))
-    cat(sprintf("  not computed (%s)\n", if (!is.na(note)) note else "see warning"))
+    print_line(sprintf("Levene's Test: %s%s%s\n", rows$Variable[i], group_tag, weighted_tag))
+    print_line(sprintf("  not computed (%s)\n", if (!is.na(note)) note else "see warning"))
     return(invisible(NULL))
   }
 
@@ -551,8 +551,8 @@ perform_single_levene_test <- function(data, var_name, group_name, weight_name =
     ""
   }
 
-  cat(sprintf("Levene's Test: %s%s%s\n", rows$Variable[i], group_tag, weighted_tag))
-  cat(sprintf("  F(%s, %s) = %s, %s%s\n",
+  print_line(sprintf("Levene's Test: %s%s%s\n", rows$Variable[i], group_tag, weighted_tag))
+  print_line(sprintf("  F(%s, %s) = %s, %s%s\n",
               formatC(as.integer(df1), format = "d"), df2_str,
               fmt_num(F_val, digits),
               format_p_stars(p_val, digits),
@@ -590,7 +590,7 @@ print.levene_test <- function(x, digits = 3, ...) {
   if (isTRUE(x$is_grouped) && "Group" %in% names(results)) {
     # Direct grouped analysis: Group column like "region = East"
     for (i in seq_len(nrow(results))) {
-      cat(sprintf("[%s]\n", results$Group[i]))
+      print_line(sprintf("[%s]\n", results$Group[i]))
       .print_levene_compact(results, i, group_tag, weighted_tag, digits)
     }
   } else if (isTRUE(x$is_grouped) && !is.null(x$groups) && length(x$groups) > 0 &&
@@ -601,7 +601,7 @@ print.levene_test <- function(x, digits = 3, ...) {
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       group_label <- .format_group_label(group_values)
-      cat(sprintf("[%s]\n", group_label))
+      print_line(sprintf("[%s]\n", group_label))
 
       group_results <- results
       for (g in names(group_values)) {
@@ -724,7 +724,7 @@ print.summary.levene_test <- function(x, ...) {
     concl <- ifelse(is.na(f),
                     paste0("not computed (", ifelse(is.na(note), "see warning", note), ")"),
                     rows$conclusion)
-    cat(sprintf("\n%s:\n", results_title))
+    print_line(sprintf("\n%s:\n", results_title))
     .print_table_utf8(data.frame(
       Variable = rows$Variable,
       `Levene Statistic` = fmt_num(f, digits),
@@ -741,7 +741,7 @@ print.summary.levene_test <- function(x, ...) {
     if (isTRUE(x$is_grouped) && "Group" %in% names(x$results)) {
       # Objects created before 0.7.4: one "Group" label column
       for (label in unique(x$results$Group)) {
-        cat(sprintf("\nGroup: %s\n", label))
+        print_line(sprintf("\nGroup: %s\n", label))
         print_table(x$results[x$results$Group == label, , drop = FALSE])
       }
     } else if (isTRUE(x$is_grouped) && length(x$groups) > 0 &&
@@ -757,15 +757,15 @@ print.summary.levene_test <- function(x, ...) {
 
   if (show_interpretation) {
     cat("\nInterpretation:\n")
-    cat("- p > 0.05: Variances are homogeneous (equal variances assumed)\n")
-    cat("- p <= 0.05: Variances are heterogeneous (equal variances NOT assumed)\n")
+    print_line("- p > 0.05: Variances are homogeneous (equal variances assumed)\n")
+    print_line("- p <= 0.05: Variances are heterogeneous (equal variances NOT assumed)\n")
   }
 
   if (show_recommendation) {
     lines <- .levene_recommendation(x)
     if (length(lines) > 0) {
       cat("\nRecommendation based on Levene test:\n")
-      cat(paste0("- ", lines, "\n"), sep = "")
+      for (l in lines) print_line(paste0("- ", l, "\n"))
     }
   }
 

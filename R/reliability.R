@@ -719,14 +719,14 @@ reliability <- function(data, ..., weights = NULL, na.rm = TRUE) {
   lab <- if (is.null(labels)) rep(NA_character_, length(var_names)) else
     unname(labels[var_names])
   if (all(is.na(lab))) {
-    cat("- ", title, ": ", paste(var_names, collapse = ", "), "\n", sep = "")
+    print_line(paste0("- ", title, ": ", paste(var_names, collapse = ", "), "\n"))
     return(invisible(NULL))
   }
   cat("- ", title, ":\n", sep = "")
   wn <- max(nchar(var_names, type = "width"))
   for (i in seq_along(var_names)) {
-    cat(sub(" +$", "", paste0("    ", pad_utf8(var_names[i], wn), "  ",
-                              if (is.na(lab[i])) "" else lab[i])), "\n", sep = "")
+    print_line(paste0(sub(" +$", "", paste0(
+      "    ", pad_utf8(var_names[i], wn), "  ", if (is.na(lab[i])) "" else lab[i])), "\n"))
   }
   invisible(NULL)
 }
@@ -781,7 +781,7 @@ print.reliability <- function(x, digits = 3, ...) {
     for (group_result in x$groups) {
       group_values <- group_result$group_values
       group_label <- .format_group_label(group_values)
-      cat(sprintf("[%s]\n", group_label))
+      print_line(sprintf("[%s]\n", group_label))
       .print_reliability_compact(group_result, x$n_items, weighted_tag, digits)
     }
   } else {
@@ -796,8 +796,8 @@ print.reliability <- function(x, digits = 3, ...) {
 #' @noRd
 .print_reliability_compact <- function(res, n_items, weighted_tag, digits) {
   if (!is.null(res$not_computed)) {
-    cat(sprintf("Reliability Analysis: %d items%s\n", n_items, weighted_tag))
-    cat(sprintf("  not computed (%s)\n", res$not_computed))
+    print_line(sprintf("Reliability Analysis: %d items%s\n", n_items, weighted_tag))
+    print_line(sprintf("  not computed (%s)\n", res$not_computed))
     return(invisible(NULL))
   }
   alpha <- res$alpha
@@ -811,8 +811,8 @@ print.reliability <- function(x, digits = 3, ...) {
   omega_text <- if (is.na(omega)) "not computed" else fmt_num(omega, digits)
   n_items <- res$n_items %||% n_items
 
-  cat(sprintf("Reliability Analysis: %d items%s\n", n_items, weighted_tag))
-  cat(sprintf("  Cronbach's Alpha = %s (%s), McDonald's Omega = %s, N = %s\n",
+  print_line(sprintf("Reliability Analysis: %d items%s\n", n_items, weighted_tag))
+  print_line(sprintf("  Cronbach's Alpha = %s (%s), McDonald's Omega = %s, N = %s\n",
               fmt_num(alpha, digits), interp, omega_text, n_display))
 }
 
@@ -918,7 +918,7 @@ print.summary.reliability <- function(x, ...) {
   ))
 
   if (!is.null(x$not_computed)) {
-    cat(sprintf("\n  not computed (%s)\n", x$not_computed))
+    print_line(sprintf("\n  not computed (%s)\n", x$not_computed))
     return(invisible(NULL))
   }
 
@@ -926,26 +926,26 @@ print.summary.reliability <- function(x, ...) {
   if (show_reliability_stats) {
     cat("\n")
     cat("Reliability Statistics\n")
-    cat(paste(rep("-", 40), collapse = ""), "\n")
+    cat(strrep("-", 40), "\n", sep = "")
 
     omega_na <- sprintf("not computed (%s)", x$omega_note %||% "see warning")
     show_value <- function(v, na_text) if (is.na(v)) na_text else fmt_num(v, digits)
-    cat(sprintf("  Cronbach's Alpha:              %s\n",
+    print_line(sprintf("  Cronbach's Alpha:              %s\n",
                 show_value(x$alpha, "not computed")))
-    cat(sprintf("  Alpha (standardized):          %s\n",
+    print_line(sprintf("  Alpha (standardized):          %s\n",
                 show_value(x$alpha_standardized, "not computed")))
-    cat(sprintf("  McDonald's Omega:              %s\n",
+    print_line(sprintf("  McDonald's Omega:              %s\n",
                 show_value(x$omega %||% NA_real_, omega_na)))
-    cat(sprintf("  Omega (standardized):          %s\n",
+    print_line(sprintf("  Omega (standardized):          %s\n",
                 show_value(x$omega_std %||% NA_real_, omega_na)))
-    cat(sprintf("  N of Items:                    %d\n", x$n_items))
+    print_line(sprintf("  N of Items:                    %d\n", x$n_items))
 
     n_label <- if (!is.null(x$weighted_n)) {
       sprintf("%.2f (weighted)", x$weighted_n)
     } else {
       as.character(x$n)
     }
-    cat(sprintf("  N (listwise):                  %s\n", n_label))
+    print_line(sprintf("  N (listwise):                  %s\n", n_label))
     if (isTRUE(x$negative_alpha)) .print_negative_alpha_note(x$negative_items)
   }
 
@@ -994,10 +994,10 @@ print.summary.reliability <- function(x, ...) {
     # is not identified - explain the empty column instead of leaving it bare.
     if (!is.null(omega_del) && all(is.na(omega_del))) {
       if (length(omega_del) == 3) {
-        cat("Note: Omega if item deleted requires at least 4 items\n")
-        cat("(a one-factor model on the remaining 2 items is not identified).\n")
+        print_line("Note: Omega if item deleted requires at least 4 items\n")
+        print_line("(a one-factor model on the remaining 2 items is not identified).\n")
       } else if (!is.null(x$omega_note)) {
-        cat(sprintf("Note: Omega if item deleted is not computed (%s).\n",
+        print_line(sprintf("Note: Omega if item deleted is not computed (%s).\n",
                     x$omega_note))
       }
     }
@@ -1019,6 +1019,7 @@ print.summary.reliability <- function(x, ...) {
   cells <- lapply(cols, function(cl) fmt_num(cl$v, digits))
   widths <- mapply(function(cl, ce) max(nchar(cl$h1), nchar(cl$h2), nchar(ce)),
                    cols, cells)
+  w0 <- max(12L, min(w0, .output_width() - 2L - sum(widths + 2L)))
   total <- w0 + sum(widths + 2L)
   border <- paste0("  ", strrep("-", total))
   line <- function(first, parts) {
@@ -1030,7 +1031,9 @@ print.summary.reliability <- function(x, ...) {
   cat(line(label_head, vapply(cols, `[[`, "", "h2")), "\n", sep = "")
   cat(border, "\n", sep = "")
   for (i in seq_along(labels)) {
-    cat(line(labels[i], vapply(cells, `[`, "", i)), "\n", sep = "")
+    lab <- .ct_wrap(sub(" +$", "", labels[i]), w0)
+    cat(line(lab[1], vapply(cells, `[`, "", i)), "\n", sep = "")
+    for (extra in lab[-1]) cat("  ", extra, "\n", sep = "")
   }
   cat(border, "\n", sep = "")
   invisible(NULL)
@@ -1053,6 +1056,7 @@ print.summary.reliability <- function(x, ...) {
   per_block <- max(1L, floor((.output_width() - 2 - w0) / (wc + 2)))
   blocks <- split(seq_len(k), ceiling(seq_len(k) / per_block))
   for (b in blocks) {
+    if (b[1] > 1L) cat("\n")
     border <- paste0("  ", strrep("-", w0 + length(b) * (wc + 2)))
     cat(border, "\n", sep = "")
     cat("  ", strrep(" ", w0),
@@ -1072,11 +1076,11 @@ print.summary.reliability <- function(x, ...) {
 #' SPSS's footnote for a negative alpha, plus the items to check
 #' @noRd
 .print_negative_alpha_note <- function(negative_items) {
-  cat("Note: The value is negative due to a negative average covariance among\n")
-  cat("items. This violates reliability model assumptions. You may want to\n")
+  print_line("Note: The value is negative due to a negative average covariance among\n")
+  print_line("items. This violates reliability model assumptions. You may want to\n")
   cat("check item codings.\n")
   if (length(negative_items)) {
-    cat(sprintf("Negative corrected item-total correlation: %s\n",
+    print_line(sprintf("Negative corrected item-total correlation: %s\n",
                 paste(negative_items, collapse = ", ")))
   }
   invisible(NULL)

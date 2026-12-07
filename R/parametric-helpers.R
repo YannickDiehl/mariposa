@@ -142,20 +142,8 @@
 #' @param left Number of leading (label) columns to left-align
 #' @noRd
 .print_table_utf8 <- function(df, col_labels = NULL, left = 1L) {
-  labels <- stats::setNames(names(df), names(df))
-  if (!is.null(col_labels)) labels[names(col_labels)] <- col_labels
-  for (j in seq_along(df)) {
-    nm <- names(df)[j]
-    vals <- as.character(df[[j]])
-    vals[is.na(vals)] <- ""
-    w <- max(nchar(c(labels[[nm]], vals), type = "width"), 1L)
-    align <- if (j <= left) "left" else "right"
-    df[[j]] <- vapply(vals, pad_utf8, character(1), width = w, align = align,
-                      USE.NAMES = FALSE)
-    labels[[nm]] <- pad_utf8(labels[[nm]], w, align)
-  }
   print_stat_table(df, col_types = stats::setNames(rep("char", ncol(df)), names(df)),
-                   col_labels = labels)
+                   col_labels = col_labels, left = left)
 }
 
 #' Coefficients for display: fixed decimals, tiny values in e-notation
@@ -296,8 +284,8 @@
     if (style == "header") print_group_header(keys)
     if (is.null(fit)) {
       note <- x$group_notes[i]
-      if (style == "compact") cat(sprintf("[%s]\n", label))
-      cat(sprintf("  not computed (%s)\n",
+      if (style == "compact") print_line(sprintf("[%s]\n", label))
+      print_line(sprintf("  not computed (%s)\n",
                   if (!is.na(note)) note else "see warning"))
       next
     }

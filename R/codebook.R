@@ -1025,21 +1025,21 @@ print.codebook <- function(x, ...) {
     paste0(types[t], " ", t)
   }, character(1))
 
-  cat(sprintf("\nCodebook: %s\n", info$name))
+  print_line(sprintf("\nCodebook: %s\n", info$name))
   # Counts without thousands separators, as in every other table (SPSS
   # default output)
-  cat(sprintf("%s variable%s | %s observation%s",
+  print_line(sprintf("%s variable%s | %s observation%s",
               info$n_selected,
               if (info$n_selected == 1) "" else "s",
               info$nrow,
               if (info$nrow == 1) "" else "s"))
-  if (info$n_labelled > 0) cat(sprintf(" | %s labelled", info$n_labelled))
+  if (info$n_labelled > 0) print_line(sprintf(" | %s labelled", info$n_labelled))
   cat("\n")
-  cat(sprintf("Types: %s\n", paste(type_parts, collapse = ", ")))
+  print_line(sprintf("Types: %s\n", paste(type_parts, collapse = ", ")))
   if (isTRUE(x$viewed)) {
-    cat("-- Open HTML viewer for full codebook with values and frequencies\n")
+    print_line("-- Open HTML viewer for full codebook with values and frequencies\n")
   } else {
-    cat("-- Use summary() for details or codebook(..., view = TRUE) for the HTML viewer\n")
+    print_line("-- Use summary() for details or codebook(..., view = TRUE) for the HTML viewer\n")
   }
 
   invisible(x)
@@ -1195,45 +1195,45 @@ print.summary.codebook <- function(x, ...) {
 
   # Overview section
   if (isTRUE(x$show$overview)) {
-    cat(sprintf("  Dataset: %s\n", info$name))
-    cat(sprintf("  Observations: %s\n", info$nrow))
-    cat(sprintf("  Variables: %d (%d numeric, %d factor, %d character)\n",
+    print_line(sprintf("  Dataset: %s\n", info$name))
+    print_line(sprintf("  Observations: %s\n", info$nrow))
+    print_line(sprintf("  Variables: %d (%d numeric, %d factor, %d character)\n",
                 info$n_selected, info$n_numeric, info$n_factors, info$n_character))
-    cat(sprintf("  Variables with labels: %d\n", info$n_labelled))
+    print_line(sprintf("  Variables with labels: %d\n", info$n_labelled))
     if (info$n_missing_any > 0) {
-      cat(sprintf("  Variables with missing data: %d\n", info$n_missing_any))
+      print_line(sprintf("  Variables with missing data: %d\n", info$n_missing_any))
     }
     if (!is.null(info$groups)) {
-      cat(sprintf("  Grouped by: %s\n", paste(info$groups, collapse = ", ")))
+      print_line(sprintf("  Grouped by: %s\n", paste(info$groups, collapse = ", ")))
     }
     if (!is.null(x$weights)) {
-      cat(sprintf("  Weights: %s\n", x$weights))
+      print_line(sprintf("  Weights: %s\n", x$weights))
     }
   }
 
   # Variable details
   if (isTRUE(x$show$variable_details)) {
     cat("\nVariable Details:\n")
-    cat(paste(rep("-", 50), collapse = ""), "\n")
+    cat(strrep("-", 50), "\n", sep = "")
 
     for (i in seq_len(nrow(cb))) {
-      cat(sprintf("\n[%d] %s (%s)\n", cb$position[i], cb$name[i], cb$type[i]))
+      print_line(sprintf("\n[%d] %s (%s)\n", cb$position[i], cb$name[i], cb$type[i]))
 
       if (!is.na(cb$label[i])) {
-        cat(sprintf("    Label: %s\n",
+        print_line(sprintf("    Label: %s\n",
                     .truncate_labels(cb$label[i], opts$max_len)))
       }
 
       # Empirical values
       emp_vals <- cb$empirical_values[[i]]
       if (cb$is_range[i]) {
-        cat(sprintf("    Values: %s\n", emp_vals))
+        print_line(sprintf("    Values: %s\n", emp_vals))
       } else {
         vals_str <- paste(emp_vals, collapse = ", ")
         if (nchar(vals_str) > 70) {
           vals_str <- paste0(substr(vals_str, 1, 67), "...")
         }
-        cat(sprintf("    Values: %s\n", vals_str))
+        print_line(sprintf("    Values: %s\n", vals_str))
       }
 
       # Value labels
@@ -1243,10 +1243,10 @@ print.summary.codebook <- function(x, ...) {
           cat("    Value labels:\n")
           for (j in seq_along(val_labels)) {
             lbl <- .truncate_labels(unname(val_labels[j]), opts$max_len)
-            cat(sprintf("      %s = %s\n", names(val_labels)[j], lbl))
+            print_line(sprintf("      %s = %s\n", names(val_labels)[j], lbl))
           }
           if (cb$truncated[i]) {
-            cat(sprintf("      ... (%d more)\n",
+            print_line(sprintf("      ... (%d more)\n",
                         cb$n_labels[i] - opts$max_values))
           }
         }
@@ -1276,10 +1276,10 @@ print.summary.codebook <- function(x, ...) {
                 cnt <- sprintf(" (n = %s)", round(na_row$freq[1]))
               }
             }
-            cat(sprintf("      %s = %s%s\n", nav, na_lbl, cnt))
+            print_line(sprintf("      %s = %s%s\n", nav, na_lbl, cnt))
           }
           if (n_sys_na > 0) {
-            cat(sprintf("      NA = (system missing) (n = %d)\n", n_sys_na))
+            print_line(sprintf("      NA = (system missing) (n = %d)\n", n_sys_na))
           }
         }
       }

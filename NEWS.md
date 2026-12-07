@@ -1,68 +1,84 @@
-# mariposa (development version)
+# mariposa 0.7.5
 
-## Weighted tests that round case weights, as in SPSS
+This release brings the weighted non-parametric tests and rank correlations
+in line with IBM SPSS Statistics. Weighted results of these functions change;
+unweighted results stay the same. `phi()`, `cramers_v()` and
+`goodman_gamma()` now print a complete result.
 
-SPSS rounds each case weight to a whole number in `NPAR TESTS` and
-`NONPAR CORR`. Design weights close to 1 often all round to 1, so that the
-weighted result is the unweighted one. The functions below follow SPSS and
-say so in a warning and in their output. Unweighted results do not change.
+## Breaking changes
 
-* `binomial_test()`: the output is no longer labelled "Weighted" when all
-  weights round to 1. Cases whose weight rounds to 0 are reported and cannot
-  determine Group 1, and weights that all round to 0 are an error.
+* The non-parametric tests, `chisq_gof()`, `spearman_rho()` and
+  `kendall_tau()` round each case weight to a whole number and count the case
+  that many times, as SPSS does in `NPAR TESTS` and `NONPAR CORR`. A weight
+  that rounds to 0 removes the case. This applies to `binomial_test()`,
+  `mann_whitney()`, `kruskal_wallis()`, `dunn_test()`, `wilcoxon_test()`,
+  `friedman_test()` and `pairwise_wilcoxon()`.
 
-* `spearman_rho()` uses the rounded weights; before, weights only selected
-  cases. Results change when weights round to other values than 1.
+  Design weights close to 1 often all round to 1. They then have no effect,
+  which a warning and the output now say:
 
-* `kendall_tau()` uses the rounded weights, and its weighted z and p-value
-  include the correction for ties. Before, weighted p-values were too small
-  for variables with many ties, such as rating scales.
+  ```r
+  binomial_test(survey_data, gender, weights = sampling_weight)
+  # 0.7.4: Binomial Test: gender [Weighted]
+  # 0.7.5: Binomial Test: gender [Unweighted: all weights round to 1]
+  ```
 
-* `chisq_gof()` rounds each case weight instead of the weighted count of each
-  category, so weighted results change slightly and now agree with SPSS and
-  with `binomial_test()`.
+  What was different before:
+  * `mann_whitney()` used a design-based rank test for weighted data. That
+    test is available as `survey::svyranktest()`.
+  * `spearman_rho()` used weights only to select cases.
+  * `chisq_gof()` rounded the weighted count of each category.
+  * `binomial_test()` already rounded the weights, but could take Group 1
+    from a case whose weight rounds to 0.
+  * The other functions used the unrounded weights.
 
-* `mann_whitney()` with weights is the SPSS test with rounded weights instead
-  of a design-based rank test, so U, W, Z and p change. `mu` can be used
-  together with `weights`. For a design-based test use
-  `survey::svyranktest()`.
+* `phi()`, `cramers_v()` and `goodman_gamma()` return a number with
+  additional information for printing. Calculations, `summarise()` and
+  `bind_rows()` give plain numbers as before; use `as.numeric()` where the
+  bare value is needed, for example with `identical()`.
 
-* `kruskal_wallis()` and `dunn_test()` use the rounded weights. The weighted
-  `dunn_test()` includes the correction for ties; before, its p-values were
-  too large for variables with many ties. A group whose weights all round to
-  0 is left out.
+## New features
 
-* `wilcoxon_test()`, `friedman_test()` and `pairwise_wilcoxon()` use the
-  rounded weights.
+* `phi()`, `cramers_v()` and `goodman_gamma()` print the variables, the
+  effect size with its interpretation, the p-value and N. `summary()` shows
+  the details; `as.data.frame()`, `broom::tidy()` and `write_xlsx()` export
+  the result.
 
-## Other output changes
+* Printed output fits the console. Tables that are too wide wrap their row
+  labels or continue in a second block that repeats them, `crosstab()` splits
+  variables with many categories, and long titles and result lines wrap
+  between the values. In knitted HTML documents tables stay in one block.
 
-* `phi()`, `cramers_v()` and `goodman_gamma()` print their result with title,
-  variables, p-value and N, and have a `summary()`. The result is still a
-  number and can be used in calculations; `as.numeric()` removes the extra
-  information, `as.data.frame()` and `write_xlsx()` export it as a table.
-  `goodman_gamma()` no longer warns about small expected counts, which do not
-  affect it.
+* `mann_whitney()` accepts `mu` together with `weights`.
 
-* `summary()` of `pearson_cor()` and `kendall_tau()` names the variables, also
-  for a single pair. The summaries of the correlations and the non-parametric
-  tests no longer contain double blank lines, and the footnotes of the
-  `wilcoxon_test()` rank table have their marks.
+* The non-parametric tests and rank correlations report how many cases are
+  left out because their weight rounds to 0, and stop with an explanation
+  when all weights round to 0.
 
 ## Bug fixes
 
-* `summary()` of `chi_square()` labels Gamma with the same words and limits as
-  Phi and Cramér's V (from 0.1 small, 0.3 medium, 0.5 large).
+* Weighted `kendall_tau()` and `dunn_test()` correct their p-values for ties.
+  For variables with many ties, such as rating scales, the weighted p-values
+  of `kendall_tau()` were too small and those of `dunn_test()` too large.
 
-* `unlabel()` works on data with labelled SPSS string variables, which
-  `read_spss()` imports as labelled character vectors. They become plain
-  character vectors; before, `unlabel()` stopped with "Can't convert
-  `vec_data(x)` <character> to <double>".
+* `summary()` of `chi_square()` labels Gamma with the same words and limits
+  as Phi and Cramér's V: small from 0.1, medium from 0.3, large from 0.5.
 
-* `summary()` of `reliability()` and `efa()` results no longer warns "NAs
-  introduced by coercion to integer range" when it is printed in a knitted
-  HTML document (R Markdown, Quarto) and the items have variable labels.
-  The labels are shown in full there.
+* `goodman_gamma()` no longer warns about small expected counts, which do not
+  affect it.
+
+* `summary()` of `pearson_cor()` and `kendall_tau()` names the variables.
+
+* `summary()` of `wilcoxon_test()` marks the rows its footnotes refer to.
+
+* Printed output no longer contains double blank lines, and the borders of
+  correlation matrices are as wide as the matrix.
+
+* `unlabel()` works on labelled SPSS string variables and turns them into
+  plain character vectors.
+
+* `summary()` of `reliability()` and `efa()` no longer warns about integer
+  coercion in knitted HTML documents when the items have variable labels.
 
 # mariposa 0.7.4
 

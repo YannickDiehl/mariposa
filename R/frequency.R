@@ -886,7 +886,7 @@ print.summary.frequency <- function(x, ...) {
 
   for (var in x$variables) {
     var_label <- x$labels[var]
-    cat(sprintf("\n%s\n", format_variable_name(var, var_label)))
+    print_line(sprintf("\n%s\n", format_variable_name(var, var_label)))
     is_text <- .fre_is_text(x, var)
 
     if (x$is_grouped) {
@@ -910,11 +910,10 @@ print.summary.frequency <- function(x, ...) {
 
         print_group_header(group_values)
         if (show_summary_stats) {
-          cat(.fre_stats_line(stats, stat_digits), "\n\n", sep = "")
-        } else {
-          cat("\n")
+          cat(.fre_stats_line(stats, stat_digits), "\n", sep = "")
         }
         if (show_frequency_table) {
+          cat("\n")
           .print_fre_table(group_results, x$options, digits = digits, is_text = is_text)
         }
       }
@@ -923,9 +922,10 @@ print.summary.frequency <- function(x, ...) {
       stats <- x$stats[x$stats$Variable == var, ]
 
       if (show_summary_stats) {
-        cat(.fre_stats_line(stats, stat_digits), "\n\n", sep = "")
+        cat(.fre_stats_line(stats, stat_digits), "\n", sep = "")
       }
       if (show_frequency_table) {
+        cat("\n")
         .print_fre_table(var_results, x$options, digits = digits, is_text = is_text)
       }
     }
@@ -993,7 +993,8 @@ print.summary.frequency <- function(x, ...) {
 #' table. Cells that have no value stay empty (they used to read "NA").
 #' Every column is sized to its content (N was a fixed 8 characters and
 #' cut large weighted counts), labels are left-aligned and never cut; when
-#' the table is wider than the console, long labels wrap onto extra lines.
+#' the table is wider than the console, long labels (or the categories of a
+#' text variable) wrap onto extra lines.
 #'
 #' @param results Frequency rows of one variable (and group)
 #' @param options The frequency object's options
@@ -1102,6 +1103,9 @@ print.summary.frequency <- function(x, ...) {
     need <- max(dw(vapply(sum_rows, function(r) r$value, character(1))))
     if (need > span_w()) widths["label"] <- widths[["label"]] + (need - span_w())
   }
+  if (is_text && total_w > width) {
+    widths["value"] <- max(10L, need, widths[["value"]] - (total_w - width))
+  }
 
   text_col <- c(value = is_text, label = TRUE, n = FALSE, raw = FALSE,
                 valid = FALSE, cum = FALSE)
@@ -1120,10 +1124,12 @@ print.summary.frequency <- function(x, ...) {
       first <- NULL
       rest <- cols
     }
-    lab_lines <- if (show_lab && r$kind == "cat") .fre_wrap(r$label, widths[["label"]]) else ""
-    for (k in seq_along(lab_lines)) {
+    # The column that wraps: the label, or the text of a category
+    wrap_col <- if (r$kind != "cat") "" else if (show_lab) "label" else if (is_text) "value" else ""
+    wrapped <- if (nzchar(wrap_col)) .fre_wrap(r[[wrap_col]], widths[[wrap_col]]) else ""
+    for (k in seq_along(wrapped)) {
       cells <- vapply(rest, function(cl) {
-        s <- if (cl == "label") lab_lines[k] else if (k == 1L) r[[cl]] else ""
+        s <- if (cl == wrap_col) wrapped[k] else if (k == 1L) r[[cl]] else ""
         cell(s, widths[[cl]], text_col[[cl]])
       }, character(1))
       cat("|", paste(c(first, cells), collapse = "|"), "|\n", sep = "")
@@ -1143,7 +1149,6 @@ print.summary.frequency <- function(x, ...) {
     prev <- r$kind
   }
   rule()
-  cat("\n")
   invisible(NULL)
 }
 

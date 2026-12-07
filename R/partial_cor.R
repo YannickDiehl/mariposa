@@ -327,15 +327,13 @@ partial_cor <- function(data, ..., controls, weights = NULL) {
 #' @method print partial_cor
 print.partial_cor <- function(x, digits = 3, ...) {
   weighted_tag <- if (!is.null(x$weights)) " [Weighted]" else ""
-  cat(sprintf("Partial Correlation: %s | controlling for %s%s\n",
+  print_line(sprintf("Partial Correlation: %s | controlling for %s%s\n",
               paste(x$variables, collapse = ", "),
               paste(x$controls, collapse = ", "),
               weighted_tag))
 
-  print_rows <- function(corrs, indent = "  ") {
-    labels <- paste0(corrs$var1, " x ", corrs$var2, ":")
-    w <- max(nchar(labels, type = "width"))
-    for (i in seq_len(nrow(corrs))) {
+  print_rows <- function(corrs) {
+    texts <- vapply(seq_len(nrow(corrs)), function(i) {
       r <- corrs[i, ]
       stat <- if (is.na(r$partial_r)) {
         "partial r not computed (no variance or too few cases)"
@@ -344,16 +342,16 @@ print.partial_cor <- function(x, digits = 3, ...) {
                 digits, r$partial_r, format_p_stars(r$p_value, digits),
                 digits, r$zero_order_r)
       }
-      cat(indent, pad_utf8(labels[i], w), " ", stat, ", N = ", .fmt_n(r$n),
-          "\n", sep = "")
-    }
+      paste0(stat, ", N = ", .fmt_n(r$n))
+    }, character(1))
+    print_labelled_lines(paste0(corrs$var1, " x ", corrs$var2, ":"), texts)
   }
 
   if (x$is_grouped) {
     groups <- unique(x$correlations[x$group_vars])
     for (gi in seq_len(nrow(groups))) {
       gv <- groups[gi, , drop = FALSE]
-      cat(sprintf("[%s]\n", .format_group_label(gv)))
+      print_line(sprintf("[%s]\n", .format_group_label(gv)))
       corrs <- x$correlations
       for (g in names(gv)) corrs <- corrs[.group_match(corrs[[g]], gv[[g]]), ]
       print_rows(corrs)
@@ -436,9 +434,9 @@ print.summary.partial_cor <- function(x, ...) {
   print_header(get_standard_title("Partial Correlation", x$weights, "Results"))
 
   info <- list(
-    "Variables" = paste(x$variables, collapse = ", "),
+    "Variables" = .info_list("Variables", x$variables),
     "Controlling for" = paste(x$controls, collapse = ", "),
-    "Weights Variable" = x$weights,
+    "Weights variable" = x$weights,
     "Missing" = "Listwise deletion"
   )
   if (x$is_grouped) {
@@ -450,7 +448,7 @@ print.summary.partial_cor <- function(x, ...) {
                  "t_stat", "p_value", "n")
   labels <- c(var1 = "Variable 1", var2 = "Variable 2",
               partial_r = "Partial r", zero_order_r = "Zero-order r",
-              t_stat = "t", p_value = "p")
+              t_stat = "t", p_value = "p", n = "N", sig = "")
 
   print_block <- function(corrs, matrix_idx) {
     if (show_matrix) {
@@ -477,7 +475,6 @@ print.summary.partial_cor <- function(x, ...) {
   if (x$is_grouped) {
     groups <- unique(x$correlations[x$group_vars])
     for (gi in seq_len(nrow(groups))) {
-      cat("\n")
       print_group_header(groups[gi, , drop = FALSE])
       corrs <- x$correlations
       for (g in names(groups)) corrs <- corrs[.group_match(corrs[[g]], groups[[g]][gi]), ]

@@ -302,14 +302,14 @@ normality_test <- function(data, ...) {
 #' @method print normality_test
 print.normality_test <- function(x, digits = 3, ...) {
   grouped <- isTRUE(x$is_grouped)
-  cat(sprintf("Normality Tests: %s%s\n", paste(x$variables, collapse = ", "),
+  print_line(sprintf("Normality Tests: %s%s\n", paste(x$variables, collapse = ", "),
               if (grouped) sprintf(" [Grouped: %s]",
                                    paste(x$group_vars, collapse = ", ")) else ""))
 
   # One line per variable; grouped results under a "[group]" line, as in
   # the other compact prints (it showed only the number of groups)
   for_each_group(x$results, if (grouped) x$group_vars, function(rows, key) {
-    if (!is.null(key)) cat(sprintf("[%s]\n", .format_group_label(key)))
+    if (!is.null(key)) print_line(sprintf("[%s]\n", .format_group_label(key)))
     .print_normality_lines(rows, digits)
   }, header = FALSE)
 
@@ -323,7 +323,7 @@ print.normality_test <- function(x, digits = 3, ...) {
   for (i in seq_len(nrow(rows))) {
     r <- rows[i, ]
     if ("note" %in% names(r) && !is.na(r$note)) {
-      cat(sprintf("  %s: not computed (%s)\n", r$Variable, r$note))
+      print_line(sprintf("  %s: not computed (%s)\n", r$Variable, r$note))
       next
     }
     sw_str <- if (is.na(r$shapiro_w)) {
@@ -338,7 +338,7 @@ print.normality_test <- function(x, digits = 3, ...) {
       sprintf("KS = %s, %s", fmt_num(r$ks_statistic, digits),
               format_p_compact(r$ks_p, digits))
     }
-    cat(sprintf("  %s: %s; %s (n = %s)\n", r$Variable, ks_str, sw_str,
+    print_line(sprintf("  %s: %s; %s (n = %s)\n", r$Variable, ks_str, sw_str,
                 fmt_int(r$n)))
   }
   invisible(NULL)
@@ -434,9 +434,9 @@ print.summary.normality_test <- function(x, ...) {
       table_for(x$results)
     }
 
-    cat("\nKS = Kolmogorov-Smirnov statistic with Lilliefors significance correction.\n")
-    cat("W = Shapiro-Wilk statistic (computed for 3 <= n <= 5000, as in SPSS).\n")
-    cat("p < 0.05 indicates a significant deviation from normality.\n")
+    print_line("\nKS = Kolmogorov-Smirnov statistic with Lilliefors significance correction.\n")
+    print_line("W = Shapiro-Wilk statistic (computed for 3 <= n <= 5000, as in SPSS).\n")
+    print_line("p < 0.05 indicates a significant deviation from normality.\n")
   }
 
   invisible(x)

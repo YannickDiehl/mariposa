@@ -16,6 +16,7 @@ data(survey_data)
 # compact title was printed twice and summary() aborted in
 # print_info_section() ("'length = 2' in coercion to 'logical(1)'").
 test_that("REG-01: long formulas print on one line in every regression output", {
+  withr::local_options(width = 130)  # the table in one block
   f <- life_satisfaction ~ age + income + trust_government + trust_media + trust_science
   m <- linear_regression(survey_data, f)
   out <- capture.output(print(m))
@@ -529,6 +530,7 @@ test_that("REG-22: weighted pairwise regression uses the unrounded N", {
 # 1.001], AME 0.000, adj.R2 -0.000); huge values (separation) in fixed
 # notation broke the tables.
 test_that("REG-17: regression output honours digits and shows small/huge values", {
+  withr::local_options(width = 130)  # the table in one block
   m <- linear_regression(survey_data, life_satisfaction ~ age + income)
   out <- capture.output(print(summary(m)))
   inc <- .table_row(out, "income")

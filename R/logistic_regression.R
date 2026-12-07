@@ -804,17 +804,17 @@ print.logistic_regression <- function(x, digits = 3, ...) {
 
   if (isTRUE(x$is_grouped)) {
     grouped_tag <- sprintf(" [Grouped: %s]", paste(x$group_vars, collapse = ", "))
-    cat(sprintf("Logistic Regression: %s%s%s%s\n", formula_str, outcome_tag,
+    print_line(sprintf("Logistic Regression: %s%s%s%s\n", formula_str, outcome_tag,
                 weighted_tag, grouped_tag))
     for (grp in x$groups) {
-      cat(sprintf("[%s]\n  %s\n", .format_group_label(grp$group_values),
+      print_line(sprintf("[%s]\n  %s\n", .format_group_label(grp$group_values),
                   fit_line(grp)))
     }
     .print_skipped_groups(x$skipped_groups)
   } else {
-    cat(sprintf("Logistic Regression: %s%s%s\n", formula_str, outcome_tag,
+    print_line(sprintf("Logistic Regression: %s%s%s\n", formula_str, outcome_tag,
                 weighted_tag))
-    cat(sprintf("  %s\n", fit_line(x)))
+    print_line(sprintf("  %s\n", fit_line(x)))
   }
 
   print_summary_hint()
@@ -996,10 +996,9 @@ print.summary.logistic_regression <- function(x, ...) {
   .print_dv_encoding(x$dv_encoding)
 
   for (grp in x$groups) {
-    cat("\n")
     print_group_header(grp$group_values)
 
-    cat(sprintf("  N: %s\n", .fmt_n(grp$n)))
+    print_line(sprintf("  N: %s\n", .fmt_n(grp$n)))
 
     if (show_omnibus) {
       cat("\n")
@@ -1101,7 +1100,7 @@ print.summary.logistic_regression <- function(x, ...) {
 #' levels) instead of the internal 0/1 codes.
 #' @noRd
 .print_classification_table <- function(cls, labels = c("0", "1")) {
-  cat(sprintf(
+  print_line(sprintf(
     "  Classification Table (cutoff = %.2f; rows: observed, columns: predicted)\n",
     cls$cutoff))
   labels <- labels %||% c("0", "1")

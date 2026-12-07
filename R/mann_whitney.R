@@ -376,13 +376,13 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
                                      show_ranks = TRUE, show_results = TRUE,
                                      show_effect_sizes = TRUE,
                                      grouped = FALSE) {
-  cat(sprintf("\n--- %s ---\n", var_name))
+  print_line(sprintf("\n--- %s ---\n", var_name))
   cat("\n")
 
   # Skipped at computation time (warned there): no NA tables
   if (is.na(row_data$U)) {
     txt <- .np_not_computed(row_data, 1, grouped)
-    cat(sprintf("  %s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
+    print_line(sprintf("  %s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
     return(invisible(NULL))
   }
 
@@ -393,7 +393,7 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
     names_w <- max(nchar(vapply(grp, function(s) as.character(s$name), ""),
                          type = "width"))
     for (gs in grp) {
-      cat(sprintf("  %s  rank mean = %s, n = %s\n",
+      print_line(sprintf("  %s  rank mean = %s, n = %s\n",
                   pad_utf8(paste0(gs$name, ":"), names_w + 1),
                   fmt_num(gs$rank_mean, 2), .np_count(gs$n)))
     }
@@ -414,7 +414,7 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
     )
 
     label <- if (!is.null(weights)) "Weighted Mann-Whitney U Test Results" else "Mann-Whitney U Test Results"
-    cat(sprintf("%s:\n", label))
+    print_line(sprintf("%s:\n", label))
     print_stat_table(results_df, digits = digits, indent = 0,
                      col_types = c(Z = "num", r = "num"),
                      col_labels = c(Test = "", p = "p value", r = "Effect r",
@@ -426,7 +426,7 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
     # Stand-alone effect size when results table is hidden
     r_val <- row_data$r_effect
     if (!is.na(r_val)) {
-      cat(sprintf("  Effect size: r = %s (%s)\n", fmt_num(r_val, digits),
+      print_line(sprintf("  Effect size: r = %s (%s)\n", fmt_num(r_val, digits),
                   .interpret_r_effect(r_val)))
     }
   }
@@ -442,10 +442,10 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
   p_val    <- as.numeric(results$p_value[i])
   r_val    <- results$r_effect[i]
 
-  cat(sprintf("Mann-Whitney U Test: %s%s%s\n", var_name, group_tag, weighted_tag))
+  print_line(sprintf("Mann-Whitney U Test: %s%s%s\n", var_name, group_tag, weighted_tag))
 
   if (is.na(U_val)) {
-    cat(sprintf("  %s\n", .np_not_computed(results, i, grouped)))
+    print_line(sprintf("  %s\n", .np_not_computed(results, i, grouped)))
     return(invisible(NULL))
   }
 
@@ -463,7 +463,7 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
   } else {
     fmt_num(U_val, 1)
   }
-  cat(sprintf("  U = %s, Z = %s, %s%s%s\n",
+  print_line(sprintf("  U = %s, Z = %s, %s%s%s\n",
               u_txt,
               fmt_num(Z_val, digits),
               format_p_stars(p_val, digits), r_part, n_part))
@@ -505,7 +505,7 @@ print.mann_whitney <- function(x, digits = 3, ...) {
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       group_label <- .format_group_label(group_values)
-      cat(sprintf("[%s]\n", group_label))
+      print_line(sprintf("[%s]\n", group_label))
 
       group_results <- results
       for (g in names(group_values)) {

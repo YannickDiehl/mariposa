@@ -496,7 +496,6 @@ print.summary.crosstab <- function(x, ...) {
     # Print grouped results using standardized header
     title <- get_standard_title("Grouped Crosstabulation", x$weights_var, "")
     print_header(title)
-    cat("\n")
 
     for (i in seq_along(x$results)) {
       result <- x$results[[i]]
@@ -510,7 +509,6 @@ print.summary.crosstab <- function(x, ...) {
                              show_table = show_table,
                              show_percentages = show_percentages,
                              show_residuals = show_residuals)
-      cat("\n")
     }
   } else {
     # Print single crosstab
@@ -539,8 +537,7 @@ print.summary.crosstab <- function(x, ...) {
 
   # Header
   title <- paste0("Crosstabulation: ", row_lab, " x ", col_lab)
-  cat("\n", title, "\n", sep = "")
-  cat(strrep("-", nchar(title, type = "width")), "\n", sep = "")
+  print_header(title)
 
   # Info section ("Counts only" when summary(percentages = FALSE) hides
   # the percentage sub-rows)
@@ -563,9 +560,9 @@ print.summary.crosstab <- function(x, ...) {
     }
   )
   print_info_section(test_info)
-  cat("\n")
 
   if (!show_table) return(invisible(NULL))
+  cat("\n")
 
   # Full category labels (they used to be cut at 20 characters, so eight
   # ALLBUS ISCO rows all read "FUEHRUNGSKRAEFTE,...")
@@ -602,7 +599,7 @@ print.summary.crosstab <- function(x, ...) {
     if (show_residuals) {
       res <- x$adj_residuals[i, ]
       lines[[length(lines) + 1]] <- list(label = "  adj.res.", main = FALSE,
-                                         cells = c(ifelse(is.na(res), "", sprintf("%.1f", res)), ""))
+                                         cells = c(fmt_num(res, 1), ""))
     }
     blocks[[i]] <- lines
   }
@@ -652,86 +649,113 @@ print.summary.crosstab <- function(x, ...) {
     first_w <- max(first_min, 12L, min(first_w, avail))
   }
 
-  # --- Header: spanner (column variable label) + column headings ---------
-  head_lines <- lapply(seq_len(n_cells), function(j) .ct_wrap(col_heads[j], head_w[j]))
-  n_head <- max(lengths(head_lines))
-  span_inner <- sum(head_w + 2L) + (n_cells - 1L)
-  span_lines <- .ct_wrap(col_lab, span_inner - 2L)
-  row_head <- .ct_wrap(row_lab, first_w)
-  n_top <- max(length(span_lines), length(row_head) - n_head)
-  first_lines <- c(rep("", n_top + n_head - length(row_head)), row_head)
+  # Still too wide (many categories): several tables that repeat the row
+  # labels; the Total column ends the last one
+  groups <- list(seq_len(n_cells))
+  if (table_width(first_w, head_w) > width) {
+    groups <- list()
+    current <- integer(0)
+    for (j in seq_len(n_cells)) {
+      if (length(current) > 0 && table_width(first_w, head_w[c(current, j)]) > width) {
+        groups[[length(groups) + 1L]] <- current
+        current <- integer(0)
+      }
+      current <- c(current, j)
+    }
+    groups[[length(groups) + 1L]] <- current
+  }
 
   cell <- function(s, w, left = FALSE) {
     paste0(" ", pad_utf8(s, w, align = if (left) "left" else "right"), " ")
   }
-  rule <- function(ch = "-") {
-    cat("+", strrep(ch, first_w + 2L), "+",
-        paste(strrep(ch, head_w + 2L), collapse = "+"), "+\n", sep = "")
-  }
-  emit <- function(label, cells) {
-    cat("|", cell(label, first_w, left = TRUE), "|",
-        paste(vapply(seq_len(n_cells), function(j) cell(cells[j], head_w[j]),
-                     character(1)), collapse = "|"),
-        "|\n", sep = "")
-  }
 
-  rule()
-  for (k in seq_len(n_top)) {
-    txt <- if (k <= length(span_lines)) span_lines[k] else ""
-    left_pad <- max(0L, (span_inner - dw(txt)) %/% 2L)
-    cat("|", cell(first_lines[k], first_w, left = TRUE), "|",
-        pad_utf8(paste0(strrep(" ", left_pad), txt), span_inner), "|\n", sep = "")
-  }
-  for (k in seq_len(n_head)) {
-    heads <- vapply(head_lines, function(h) {
-      c(rep("", n_head - length(h)), h)[k]
-    }, character(1))
-    emit(first_lines[n_top + k], heads)
-  }
-  rule()
+  print_part <- function(js) {
+    hw <- head_w[js]
+    n_js <- length(js)
 
-  # --- Body: long row labels wrap onto continuation lines ----------------
-  emit_block <- function(lines) {
-    for (l in lines) {
-      lab <- if (l$main) .ct_wrap(l$label, first_w) else l$label
-      emit(lab[1], l$cells)
-      for (extra in lab[-1]) emit(extra, rep("", n_cells))
+    # --- Header: spanner (column variable label) + column headings -------
+    head_lines <- lapply(js, function(j) .ct_wrap(col_heads[j], head_w[j]))
+    n_head <- max(lengths(head_lines))
+    span_inner <- sum(hw + 2L) + (n_js - 1L)
+    span_lines <- .ct_wrap(col_lab, span_inner - 2L)
+    row_head <- .ct_wrap(row_lab, first_w)
+    n_top <- max(length(span_lines), length(row_head) - n_head)
+    first_lines <- c(rep("", n_top + n_head - length(row_head)), row_head)
+
+    rule <- function(ch = "-") {
+      cat("+", strrep(ch, first_w + 2L), "+",
+          paste(strrep(ch, hw + 2L), collapse = "+"), "+\n", sep = "")
     }
+    emit <- function(label, cells) {
+      cat("|", cell(label, first_w, left = TRUE), "|",
+          paste(vapply(seq_len(n_js), function(k) cell(cells[k], hw[k]),
+                       character(1)), collapse = "|"),
+          "|\n", sep = "")
+    }
+
+    rule()
+    for (k in seq_len(n_top)) {
+      txt <- if (k <= length(span_lines)) span_lines[k] else ""
+      left_pad <- max(0L, (span_inner - dw(txt)) %/% 2L)
+      cat("|", cell(first_lines[k], first_w, left = TRUE), "|",
+          pad_utf8(paste0(strrep(" ", left_pad), txt), span_inner), "|\n", sep = "")
+    }
+    for (k in seq_len(n_head)) {
+      heads <- vapply(head_lines, function(h) {
+        c(rep("", n_head - length(h)), h)[k]
+      }, character(1))
+      emit(first_lines[n_top + k], heads)
+    }
+    rule()
+
+    # --- Body: long row labels wrap onto continuation lines --------------
+    emit_block <- function(lines) {
+      for (l in lines) {
+        lab <- if (l$main) .ct_wrap(l$label, first_w) else l$label
+        emit(lab[1], l$cells[js])
+        for (extra in lab[-1]) emit(extra, rep("", n_js))
+      }
+    }
+    for (i in seq_len(n_rows)) {
+      emit_block(blocks[[i]])
+      if (i < n_rows) rule()
+    }
+    rule("=")
+    emit_block(total_lines)
+    rule()
   }
-  for (i in seq_len(n_rows)) {
-    emit_block(blocks[[i]])
-    if (i < n_rows) rule()
+  for (g in seq_along(groups)) {
+    if (g > 1L) cat("\n")
+    print_part(groups[[g]])
   }
-  rule("=")
-  emit_block(total_lines)
-  rule()
 
   if (show_residuals) {
-    cat("adj.res. = adjusted standardized residual; |adj.res.| > 2 marks cells\n")
-    cat("deviating from independence (use chi_square() for the overall test).\n")
+    print_line("adj.res. = adjusted standardized residual; |adj.res.| > 2 marks cells\n")
+    print_line("deviating from independence (use chi_square() for the overall test).\n")
   }
   invisible(NULL)
 }
 
-#' Break a label into pieces at spaces, hyphens, commas and slashes
+#' Break a label into pieces at spaces, hyphens, commas, slashes and
+#' underscores
 #' @noRd
 .ct_words <- function(text) {
   if (is.na(text)) return("NA")
-  w <- regmatches(text, gregexpr("[^ ,/-]*[,/-]*", text))[[1]]
+  w <- regmatches(text, gregexpr("[^ ,/_-]*[,/_-]*", text))[[1]]
   w <- trimws(w)
   w[nzchar(w)]
 }
 
 #' Wrap a crosstab label to a display width
 #'
-#' Breaks after spaces, hyphens, commas and slashes ("VOLKS-," /
+#' Breaks after spaces, hyphens, commas, slashes and underscores ("VOLKS-," /
 #' "HAUPTSCHULE"); a piece longer than the width is split hard.
 #' @noRd
 .ct_wrap <- function(text, width) {
   if (is.na(text)) text <- "NA"
   width <- max(1L, width)
   if (nchar(text, type = "width") <= width) return(text)
-  pieces <- regmatches(text, gregexpr("[^ ,/-]*[ ,/-]*", text))[[1]]
+  pieces <- regmatches(text, gregexpr("[^ ,/_-]*[ ,/_-]*", text))[[1]]
   pieces <- pieces[nzchar(pieces)]
   lines <- character(0)
   cur <- ""

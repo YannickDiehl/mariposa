@@ -279,6 +279,7 @@ test_that("PAR-06: one-sample mean difference and CI are relative to mu (SPSS)",
 }
 
 test_that("PAR-15: summary stars come from the exact p, not the rounded one", {
+  withr::local_options(width = 130)  # the table in one block
   # p = 0.0008 was rounded to 0.001 first and got "**" (compact print: ***);
   # p = 0.0497 printed as "0.05" without a star.
   r <- t_test(.p_data(0.7777), y, group = g)
@@ -293,6 +294,7 @@ test_that("PAR-15: summary stars come from the exact p, not the rounded one", {
 })
 
 test_that("PAR-21/PAR-26: t_test() summary tables: SPSS formats, Group Statistics, digits", {
+  withr::local_options(width = 130)  # the table in one block
   # p printed as a bare 0, df column mixing 2419 / 2384.147 / 2419.000,
   # weighted n "1149.0", digits ignored; no SD / SE of the mean per group.
   r <- t_test(.p_data(2), y, group = g)
@@ -320,6 +322,7 @@ test_that("PAR-21/PAR-26: t_test() summary tables: SPSS formats, Group Statistic
 # --- PAR-19 / PAR-21: oneway_anova() summary and conf.level --------------------
 
 test_that("PAR-21: weighted t-test df displayed as SPSS does", {
+  withr::local_options(width = 130)  # the table in one block
   # SPSS T-TEST with WEIGHT BY prints the Student / one-sample df as whole
   # numbers (sum(w) - 2 = 2434.609 -> 2435) and the Welch df with 3
   # decimals (t_test_output.txt:97, 99 and 82); the computed values stay
@@ -510,6 +513,7 @@ test_that("PAR-11: Tukey/Scheffe rows follow SPSS (I) - (J) on every path", {
 })
 
 test_that("PAR-22: post-hoc tables stay aligned with umlaut labels", {
+  withr::local_options(width = 130)  # the table in one block
   # print_stat_table() padded with sprintf() (bytes): every umlaut shifted
   # the rest of its row one column to the left.
   d <- survey_data
@@ -526,6 +530,7 @@ test_that("PAR-22: post-hoc tables stay aligned with umlaut labels", {
 # --- PAR-20: factorial_anova() / ancova() output ------------------------------
 
 test_that("PAR-20: factorial/ancova summaries: one block, fixed decimals, SS type, digits", {
+  withr::local_options(width = 130)  # the table in one block
   # print(data.frame) wrapped the effect table at 80 columns, sums of squares
   # printed as 1.754652e+09, "Type III Sum of Squares: Type 3", Levene
   # "p = <.001", N only on the last compact line, descriptives ignored digits.

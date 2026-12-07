@@ -1089,15 +1089,15 @@ print.linear_regression <- function(x, digits = 3, ...) {
 
   if (isTRUE(x$is_grouped)) {
     grouped_tag <- sprintf(" [Grouped: %s]", paste(x$group_vars, collapse = ", "))
-    cat(sprintf("Linear Regression: %s%s%s\n", formula_str, weighted_tag, grouped_tag))
+    print_line(sprintf("Linear Regression: %s%s%s\n", formula_str, weighted_tag, grouped_tag))
     for (grp in x$groups) {
-      cat(sprintf("[%s]\n  %s\n", .format_group_label(grp$group_values),
+      print_line(sprintf("[%s]\n  %s\n", .format_group_label(grp$group_values),
                   fit_line(grp)))
     }
     .print_skipped_groups(x$skipped_groups)
   } else {
-    cat(sprintf("Linear Regression: %s%s\n", formula_str, weighted_tag))
-    cat(sprintf("  %s\n", fit_line(x)))
+    print_line(sprintf("Linear Regression: %s%s\n", formula_str, weighted_tag))
+    print_line(sprintf("  %s\n", fit_line(x)))
   }
 
   print_summary_hint()
@@ -1290,10 +1290,9 @@ print.summary.linear_regression <- function(x, ...) {
   show_desc  <- if (!is.null(x$show)) isTRUE(x$show$descriptives) else TRUE
 
   for (grp in x$groups) {
-    cat("\n")
     print_group_header(grp$group_values)
 
-    cat(sprintf("  N: %s\n", .fmt_n(grp$n)))
+    print_line(sprintf("  N: %s\n", .fmt_n(grp$n)))
 
     if (show_desc) {
       cat("\n")
@@ -1445,7 +1444,7 @@ print.summary.linear_regression <- function(x, ...) {
     stringsAsFactors = FALSE
   )
   print_stat_table(tab, col_labels = c(tol = "Tolerance", vif = "VIF"))
-  cat("  VIF > 10 (Tolerance < 0.1) indicates problematic collinearity.\n")
+  print_line("  VIF > 10 (Tolerance < 0.1) indicates problematic collinearity.\n")
 }
 
 
@@ -2001,7 +2000,7 @@ df.residual.linear_regression <- function(object, ...) {
 #' @noRd
 .print_labelled_note <- function(vars, procedure = "REGRESSION") {
   if (length(vars) == 0) return(invisible(NULL))
-  cat(sprintf(
+  print_line(sprintf(
     "- Note: labelled predictor%s %s entered with %s numeric codes, as SPSS %s does.\n  Use to_label() first to enter %s as dummy-coded categories.\n",
     if (length(vars) > 1) "s" else "",
     paste(vars, collapse = ", "),
@@ -2104,9 +2103,9 @@ df.residual.linear_regression <- function(object, ...) {
     if (verbose) {
       cat("\n")
       print_group_header(s$group_values)
-      cat(sprintf("  Model not computed: %s\n", s$reason))
+      print_line(sprintf("  Model not computed: %s\n", s$reason))
     } else {
-      cat(sprintf("[%s]\n  not computed (%s)\n",
+      print_line(sprintf("[%s]\n  not computed (%s)\n",
                   .format_group_label(s$group_values), s$reason))
     }
   }

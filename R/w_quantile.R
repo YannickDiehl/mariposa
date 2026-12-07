@@ -245,7 +245,7 @@ print.summary.w_quantile <- function(x, ...) {
     emit(x$results)
   }
   if (weighted && effective_n) {
-    cat("  N and Missing are sums of weights; Effective N = (sum w)^2 / sum w^2 (Kish).\n")
+    print_line("  N and Missing are sums of weights; Effective N = (sum w)^2 / sum w^2 (Kish).\n")
   }
   invisible(x)
 }

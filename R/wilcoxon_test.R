@@ -391,7 +391,7 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
 
   if (is.na(row_data$Z)) {
     txt <- .np_not_computed(row_data, 1, grouped)
-    cat(sprintf("  %s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
+    print_line(sprintf("  %s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
     return(invisible(NULL))
   }
 
@@ -415,9 +415,9 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
     cat("\n")
 
     # Direction note
-    cat(sprintf("  (a) %s < %s\n", y_name, x_name))
-    cat(sprintf("  (b) %s > %s\n", y_name, x_name))
-    cat(sprintf("  (c) %s = %s\n", y_name, x_name))
+    print_line(sprintf("  (a) %s < %s\n", y_name, x_name))
+    print_line(sprintf("  (b) %s > %s\n", y_name, x_name))
+    print_line(sprintf("  (c) %s = %s\n", y_name, x_name))
     if (show_results) cat("\n")
   }
 
@@ -431,13 +431,13 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
       stringsAsFactors = FALSE
     )
     label <- if (!is.null(weights)) "Weighted Test Statistics:" else "Test Statistics:"
-    cat(sprintf("  %s\n", label))
+    print_line(sprintf("  %s\n", label))
     print_stat_table(test_df, digits = digits, indent = 2,
                      col_types = c(Z = "num", r = "num"),
                      col_labels = c(p = "p value", r = "Effect r", stars = ""))
     based_on <- row_data[["z_based_on"]]
     if (!is.null(based_on) && !is.na(based_on)) {
-      cat(sprintf("  Z is based on %s (the smaller rank sum), as in SPSS.\n", based_on))
+      print_line(sprintf("  Z is based on %s (the smaller rank sum), as in SPSS.\n", based_on))
     }
   }
 }
@@ -450,13 +450,13 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
   p_val <- as.numeric(results$p_value[i])
   r_val <- results$r_effect[i]
 
-  cat(sprintf("Wilcoxon Signed-Rank Test: %s%s\n", pair_label, weighted_tag))
+  print_line(sprintf("Wilcoxon Signed-Rank Test: %s%s\n", pair_label, weighted_tag))
   if (is.na(Z_val)) {
-    cat(sprintf("  %s\n", .np_not_computed(results, i, grouped)))
+    print_line(sprintf("  %s\n", .np_not_computed(results, i, grouped)))
     return(invisible(NULL))
   }
 
-  cat(sprintf("  Z = %s, %s, r = %s (%s), N = %s\n",
+  print_line(sprintf("  Z = %s, %s, r = %s (%s), N = %s\n",
               fmt_num(Z_val, digits),
               format_p_stars(p_val, digits),
               fmt_num(r_val, digits), .interpret_r_effect(r_val),
@@ -498,7 +498,7 @@ print.wilcoxon_test <- function(x, digits = 3, ...) {
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       group_label <- .format_group_label(group_values)
-      cat(sprintf("[%s]\n", group_label))
+      print_line(sprintf("[%s]\n", group_label))
 
       group_results <- results
       for (g in names(group_values)) {

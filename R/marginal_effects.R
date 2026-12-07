@@ -374,14 +374,14 @@ marginal_effects.logistic_regression <- function(model, conf.level = 0.95, ...) 
 #' @method print marginal_effects
 print.marginal_effects <- function(x, digits = 3, ...) {
   weighted_tag <- if (isTRUE(x$weighted)) " [Weighted]" else ""
-  cat(sprintf("Average Marginal Effects: %s%s\n", .formula_label(x$formula), weighted_tag))
+  print_line(sprintf("Average Marginal Effects: %s%s\n", .formula_label(x$formula), weighted_tag))
 
   print_rows <- function(rows, indent = "  ") {
     for (i in seq_len(nrow(rows))) {
       r <- rows[i, ]
       # .fmt_est: a per-unit effect (e.g. per EUR income) is shown in
       # scientific notation instead of "0.000"
-      cat(sprintf("%s%s: AME = %s, %s\n",
+      print_line(sprintf("%s%s: AME = %s, %s\n",
                   indent, r$Term, .fmt_est(r$AME, digits),
                   format_p_stars(r$p_value, digits)))
     }
@@ -391,7 +391,7 @@ print.marginal_effects <- function(x, digits = 3, ...) {
     groups <- unique(x$results[x$group_vars])
     for (gi in seq_len(nrow(groups))) {
       gv <- groups[gi, , drop = FALSE]
-      cat(sprintf("[%s]\n", .format_group_label(gv)))
+      print_line(sprintf("[%s]\n", .format_group_label(gv)))
       rows <- x$results
       for (g in names(gv)) rows <- rows[.group_match(rows[[g]], gv[[g]]), ]
       print_rows(rows)
@@ -400,7 +400,8 @@ print.marginal_effects <- function(x, digits = 3, ...) {
     print_rows(x$results)
   }
 
-  cat("AME = average change in predicted probability. Use summary() for detailed output.\n")
+  cat("AME = average change in predicted probability.\n")
+  print_summary_hint()
   invisible(x)
 }
 
@@ -512,7 +513,7 @@ print.summary.marginal_effects <- function(x, ...) {
       emit(x$results)
     }
 
-    cat("\nFactor rows show the average discrete change vs. the reference level.\n")
+    print_line("\nFactor rows show the average discrete change vs. the reference level.\n")
     print_significance_legend(TRUE)
   }
 

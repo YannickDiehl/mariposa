@@ -722,10 +722,10 @@ print.factorial_anova <- function(x, digits = 3, ...) {
   factor_str <- paste(info$factors, collapse = ", ")
 
   if (isTRUE(x$is_grouped)) {
-    cat(sprintf("Factorial ANOVA (%d-Way): %s by %s%s\n",
+    print_line(sprintf("Factorial ANOVA (%d-Way): %s by %s%s\n",
                 n_factors, info$dv, factor_str, weighted_tag))
     .print_grouped_fits(x, function(fit, label) {
-      cat(sprintf("[%s] N = %s\n", label,
+      print_line(sprintf("[%s] N = %s\n", label,
                   fmt_int(fit$call_info$n_total)))
       .print_effect_lines(fit$anova_table, digits)
     })
@@ -734,7 +734,7 @@ print.factorial_anova <- function(x, digits = 3, ...) {
   }
 
   # N once in the title (it was appended to the last effect line only)
-  cat(sprintf("Factorial ANOVA (%d-Way): %s by %s%s, N = %s\n",
+  print_line(sprintf("Factorial ANOVA (%d-Way): %s by %s%s, N = %s\n",
               n_factors, info$dv, factor_str, weighted_tag,
               fmt_int(info$n_total)))
   .print_effect_lines(x$anova_table, digits)
@@ -763,23 +763,18 @@ print.factorial_anova <- function(x, digits = 3, ...) {
   labels <- ifelse(at$source[effect_idx] %in% covariates,
                    paste0(labels, " (covariate)"), labels)
   labels <- paste0(labels, ":")
-  width <- max(nchar(labels, type = "width"))
   df_error <- at$df[at$source == "Error"]
-  for (k in seq_along(effect_idx)) {
-    i <- effect_idx[k]
+  texts <- vapply(effect_idx, function(i) {
     if (is.na(at$f[i])) {
       note <- if ("note" %in% names(at)) at$note[i] else NA_character_
-      cat(sprintf("  %s not computed (%s)\n", pad_utf8(labels[k], width),
-                  if (!is.na(note)) note else "see summary()"))
-      next
+      return(sprintf("not computed (%s)", if (!is.na(note)) note else "see summary()"))
     }
-    cat(sprintf("  %s F(%s, %s) = %.*f, %s, eta2p = %.*f\n",
-                pad_utf8(labels[k], width),
-                .fmt_df(at$df[i], digits), .fmt_df(df_error, digits),
-                digits, at$f[i],
-                format_p_stars(at$p[i], digits),
-                digits, at$partial_eta_sq[i]))
-  }
+    sprintf("F(%s, %s) = %.*f, %s, eta2p = %.*f",
+            .fmt_df(at$df[i], digits), .fmt_df(df_error, digits),
+            digits, at$f[i], format_p_stars(at$p[i], digits),
+            digits, at$partial_eta_sq[i])
+  }, character(1))
+  print_labelled_lines(labels, texts)
   invisible(NULL)
 }
 
@@ -791,7 +786,7 @@ print.factorial_anova <- function(x, digits = 3, ...) {
 #' @noRd
 .print_between_subjects <- function(x, digits) {
   at <- x$anova_table
-  cat("Tests of Between-Subjects Effects\n")
+  cat("\nTests of Between-Subjects Effects\n")
   .print_table_utf8(data.frame(
     Source = at$source,
     SS = fmt_num(at$ss, digits),
@@ -804,12 +799,12 @@ print.factorial_anova <- function(x, digits = 3, ...) {
     stringsAsFactors = FALSE
   ), col_labels = c(SS = "Type III Sum of Squares", MS = "Mean Square",
                     Eta = "Partial Eta Squared", sig = ""))
-  cat(sprintf("R Squared = %s (Adjusted R Squared = %s)\n",
+  print_line(sprintf("R Squared = %s (Adjusted R Squared = %s)\n",
               fmt_num(x$r_squared[["r_squared"]], digits),
               fmt_num(x$r_squared[["adj_r_squared"]], digits)))
   if ("note" %in% names(at) && any(!is.na(at$note))) {
     untested <- at$source[!is.na(at$note)]
-    cat(sprintf("Not computed: %s (%s)\n", paste(untested, collapse = ", "),
+    print_line(sprintf("Not computed: %s (%s)\n", paste(untested, collapse = ", "),
                 at$note[!is.na(at$note)][1]))
   }
   invisible(NULL)
@@ -837,7 +832,7 @@ print.factorial_anova <- function(x, digits = 3, ...) {
     cat("  not computed\n")
     return(invisible(NULL))
   }
-  cat(sprintf("  F(%s, %s) = %s, %s\n",
+  print_line(sprintf("  F(%s, %s) = %s, %s\n",
               .fmt_df(lev$df1[1], digits), .fmt_df(lev$df2[1], digits),
               fmt_num(lev$f[1], digits),
               format_p_stars(lev$p[1], digits)))
@@ -936,7 +931,6 @@ print.summary.factorial_anova <- function(x, ...) {
     "Missing" = if (!grouped) as.character(info$n_missing)
   )
   print_info_section(test_info)
-  cat("\n")
 
   # Resolve show toggles
   show_between <- if (!is.null(x$show)) isTRUE(x$show$between_subjects) else TRUE
@@ -953,7 +947,7 @@ print.summary.factorial_anova <- function(x, ...) {
   }
   if (grouped) {
     .print_grouped_fits(x, function(fit, label) {
-      cat(sprintf("N (complete cases): %s, Missing: %s\n\n",
+      print_line(sprintf("N (complete cases): %s, Missing: %s\n",
                   fit$call_info$n_total, fit$call_info$n_missing))
       sections(fit)
     }, style = "header")

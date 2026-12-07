@@ -19,8 +19,9 @@
 #' @noRd
 print_header <- function(title, newline_before = TRUE) {
   if (newline_before) cat("\n")
-  cat(title, "\n", sep = "")
-  cat(strrep("-", nchar(title, type = "width")), "\n", sep = "")
+  title <- .wrap_line(title)
+  cat(paste0(title, "\n"), sep = "")
+  cat(strrep("-", max(nchar(title, type = "width"))), "\n", sep = "")
 }
 
 #' Print test information section
@@ -32,7 +33,7 @@ print_info_section <- function(info, indent = 0) {
   for (name in names(info)) {
     value <- info[[name]]
     if (!is.null(value) && !is.na(value) && value != "") {
-      cat(prefix, "- ", name, ": ", value, "\n", sep = "")
+      print_line(paste0(prefix, "- ", name, ": ", value, "\n"))
     }
   }
 }
@@ -100,9 +101,7 @@ print_significance_legend <- function(show = TRUE) {
 #' @return invisible(NULL)
 #' @noRd
 print_group_label <- function(label, prefix = "Group") {
-  header_text <- paste0(prefix, ": ", label)
-  cat("\n", header_text, "\n",
-      strrep("-", nchar(header_text, type = "width")), "\n", sep = "")
+  print_header(paste0(prefix, ": ", label))
   invisible(NULL)
 }
 
@@ -229,9 +228,9 @@ get_standard_title <- function(test_name, weights = NULL, suffix = "Results") {
 #' @noRd
 print_rounded_weights_note <- function(x) {
   if (is.null(x$weights)) return(invisible(NULL))
-  cat("\nNote: As in SPSS, each case weight is rounded to a whole number.\n")
+  print_line("\nNote: As in SPSS, each case weight is rounded to a whole number.\n")
   if (isTRUE(x$weights_no_effect)) {
-    cat("      All weights round to 1, so the results are unweighted.\n")
+    print_line("      All weights round to 1, so the results are unweighted.\n")
   }
   invisible(NULL)
 }

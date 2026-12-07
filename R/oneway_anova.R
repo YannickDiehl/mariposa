@@ -706,7 +706,7 @@ print.oneway_anova <- function(x, digits = 3, ...) {
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       group_label <- .format_group_label(group_values)
-      cat(sprintf("[%s]\n", group_label))
+      print_line(sprintf("[%s]\n", group_label))
 
       group_results <- results
       for (g in names(group_values)) {
@@ -738,7 +738,7 @@ print.oneway_anova <- function(x, digits = 3, ...) {
   p_val    <- as.numeric(results$p_value[i])
   eta_val  <- results$eta_squared[i]
 
-  cat(sprintf("One-Way ANOVA: %s%s%s\n", var_name, group_tag, weighted_tag))
+  print_line(sprintf("One-Way ANOVA: %s%s%s\n", var_name, group_tag, weighted_tag))
 
   if (!is.na(f_val)) {
     eta_interp <- if (abs(eta_val) < 0.01) "negligible"
@@ -758,14 +758,14 @@ print.oneway_anova <- function(x, digits = 3, ...) {
       n_total <- df1_val + df2_val + 1
     }
 
-    cat(sprintf("  F(%s, %s) = %.*f, %s, eta2 = %.*f (%s), N = %s\n",
+    print_line(sprintf("  F(%s, %s) = %.*f, %s, eta2 = %.*f (%s), N = %s\n",
                 .fmt_df(df1_val, 1), .fmt_df(df2_val, 1), digits, f_val,
                 format_p_stars(p_val, digits),
                 digits, eta_val, eta_interp,
                 formatC(round(n_total), format = "f", digits = 0)))
   } else {
     note <- if ("note" %in% names(results)) results$note[i] else NA_character_
-    cat(sprintf("  not computed (%s)\n",
+    print_line(sprintf("  not computed (%s)\n",
                 if (!is.na(note)) note else "see warning"))
   }
 }
@@ -790,9 +790,8 @@ print.oneway_anova <- function(x, digits = 3, ...) {
     conf.level = x$conf.level
   )
   print_test_parameters(test_params)
-  cat(sprintf("  Null hypothesis: All group means are equal%s\n", multi_var_suffix))
-  cat(sprintf("  Alternative hypothesis: At least one group mean differs%s\n", multi_var_suffix))
-  cat("\n")
+  print_line(sprintf("- Null hypothesis: All group means are equal%s\n", multi_var_suffix))
+  print_line(sprintf("- Alternative hypothesis: At least one group mean differs%s\n", multi_var_suffix))
 
   # Add significance stars
   p_values <- x$results$p_value
@@ -818,12 +817,12 @@ print.oneway_anova <- function(x, digits = 3, ...) {
     anova_table <- var_results$anova_table[[idx]]
     welch_result <- var_results$welch_result[[idx]]
 
-    cat(sprintf("\n--- %s ---\n\n", var))
+    print_line(sprintf("\n--- %s ---\n", var))
 
     # Descriptive statistics (gated): SPSS ONEWAY "Descriptives" with the
     # confidence interval for each group mean at `conf.level`
     if (show_descriptives && !is.null(stats)) {
-      cat(sprintf("%sDescriptive Statistics:\n", if (is_weighted) "Weighted " else ""))
+      print_line(sprintf("\n%sDescriptive Statistics:\n", if (is_weighted) "Weighted " else ""))
       num <- function(field) vapply(stats, function(st) {
         as.numeric(st[[field]] %||% NA_real_)
       }, numeric(1))
@@ -845,7 +844,7 @@ print.oneway_anova <- function(x, digits = 3, ...) {
     # ANOVA table (gated)
     if (show_anova_table) {
       if (!is.null(anova_table)) {
-        cat(sprintf("\n%s:\n", ifelse(is_weighted, "Weighted ANOVA Results", "ANOVA Results")))
+        print_line(sprintf("\n%s:\n", ifelse(is_weighted, "Weighted ANOVA Results", "ANOVA Results")))
         at_num <- function(col) suppressWarnings(as.numeric(anova_table[[col]]))
         f_p <- at_num("p_value")
         .print_table_utf8(data.frame(
@@ -866,7 +865,7 @@ print.oneway_anova <- function(x, digits = 3, ...) {
       if (!is.null(welch_result)) {
         cat("\nRobust Tests of Equality of Means:\n")
         if (!is.null(welch_result$note) || is.na(welch_result$statistic)) {
-          cat(sprintf("  Welch: not computed (%s)\n",
+          print_line(sprintf("  Welch: not computed (%s)\n",
                       welch_result$note %||% "see warning"))
         } else {
           welch_p <- as.numeric(welch_result$p.value)
@@ -886,7 +885,7 @@ print.oneway_anova <- function(x, digits = 3, ...) {
     # Not computed (constant DV, ...): say why instead of NA tables
     if (is.na(var_results$F_statistic[idx]) && (show_anova_table || show_effect_sizes)) {
       note <- if ("note" %in% names(var_results)) var_results$note[idx] else NA_character_
-      cat(sprintf("\nANOVA not computed (%s).\n",
+      print_line(sprintf("\nANOVA not computed (%s).\n",
                   if (!is.na(note)) note else "see warning"))
     }
 
@@ -912,7 +911,6 @@ print.oneway_anova <- function(x, digits = 3, ...) {
         ))
       }
     }
-    cat("\n")
   }
 
   # Template Standard: Dual grouped data detection
@@ -951,17 +949,19 @@ print.oneway_anova <- function(x, digits = 3, ...) {
 
   if (show_effect_sizes) {
     cat("\nEffect Size Interpretation:\n")
-    cat("- Eta-squared: Proportion of variance explained (biased upward)\n")
+    print_line("- Eta-squared: Proportion of variance explained (biased upward)\n")
     cat("- Epsilon-squared: Less biased than eta-squared\n")
-    cat("- Omega-squared: Unbiased estimate (preferred for publication)\n")
-    cat("- Small effect: eta-squared ~ 0.01, Medium effect: eta-squared ~ 0.06, Large effect: eta-squared ~ 0.14\n")
+    print_line("- Omega-squared: Unbiased estimate (preferred for publication)\n")
+    cat("- Small effect: eta-squared ~ 0.01\n")
+    cat("- Medium effect: eta-squared ~ 0.06\n")
+    cat("- Large effect: eta-squared ~ 0.14\n")
   }
 
   # Post-hoc note (always shown)
   if (x$is_grouped) {
-    cat("\nPost-hoc tests: Use tukey_test() for pairwise comparisons on each variable within each group\n")
+    print_line("\nPost-hoc tests: Use tukey_test() for pairwise comparisons on each variable within each group\n")
   } else {
-    cat(sprintf("\nPost-hoc tests: Use tukey_test() for pairwise comparisons%s\n",
+    print_line(sprintf("\nPost-hoc tests: Use tukey_test() for pairwise comparisons%s\n",
                 ifelse(length(x$variables) > 1, " on each variable", "")))
   }
 }

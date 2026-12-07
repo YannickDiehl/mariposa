@@ -308,7 +308,7 @@ binomial_test <- function(data, ..., p = 0.50, weights = NULL,
   print_header(var_name)
 
   if (is.na(row_data$p_value)) {
-    cat(sprintf("  Not computed (%s).\n", .np_reason(row_data, 1)))
+    print_line(sprintf("  Not computed (%s).\n", .np_reason(row_data, 1)))
     return(invisible(NULL))
   }
 
@@ -341,7 +341,7 @@ binomial_test <- function(data, ..., p = 0.50, weights = NULL,
     )
     one_tailed <- .bt_one_tailed(row_data, 1)
     label <- if (!is.null(weights)) "Weighted Test Statistics:" else "Test Statistics:"
-    cat(sprintf("%s  %s\n", if (show_categories) "\n" else "", label))
+    print_line(sprintf("%s  %s\n", if (show_categories) "\n" else "", label))
     print_stat_table(test_df, digits = digits, indent = 2,
                      col_types = c(test_prop = "num", ci_lower = "num",
                                    ci_upper = "num"),
@@ -350,7 +350,7 @@ binomial_test <- function(data, ..., p = 0.50, weights = NULL,
                                     ci_lower = "CI lower", ci_upper = "CI upper",
                                     stars = ""))
     if (one_tailed) {
-      cat(sprintf("  H1: the proportion of Group 1 is %s %s (one-tailed, as SPSS tests\n  a proportion other than 0.5).\n",
+      print_line(sprintf("  H1: the proportion of Group 1 is %s %s (one-tailed, as SPSS tests\n  a proportion other than 0.5).\n",
                   if (row_data$alternative == "less") "<" else ">",
                   fmt_num(row_data$test_prop, digits)))
     }
@@ -360,14 +360,14 @@ binomial_test <- function(data, ..., p = 0.50, weights = NULL,
 # Internal: compact one-line summary for a single binomial test variable
 #' @noRd
 .print_bt_compact <- function(results, i, weighted_tag, digits) {
-  cat(sprintf("Binomial Test: %s%s\n", results$Variable[i], weighted_tag))
+  print_line(sprintf("Binomial Test: %s%s\n", results$Variable[i], weighted_tag))
   if (is.na(results$p_value[i])) {
-    cat(sprintf("  not computed (%s)\n", .np_reason(results, i)))
+    print_line(sprintf("  not computed (%s)\n", .np_reason(results, i)))
     return(invisible(NULL))
   }
   p_text <- format_p_stars(results$p_value[i], digits)
   if (.bt_one_tailed(results, i)) p_text <- sub("^p", "p (1-tailed)", p_text)
-  cat(sprintf("  Group 1 (%s): prop = %s vs %s, %s, N = %s\n",
+  print_line(sprintf("  Group 1 (%s): prop = %s vs %s, %s, N = %s\n",
               results$cat1_name[i],
               fmt_num(results$obs_prop1[i], digits),
               fmt_num(results$test_prop[i], digits),
@@ -409,7 +409,7 @@ print.binomial_test <- function(x, digits = 3, ...) {
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       group_label <- .format_group_label(group_values)
-      cat(sprintf("[%s]\n", group_label))
+      print_line(sprintf("[%s]\n", group_label))
 
       group_results <- results
       for (g in names(group_values)) {

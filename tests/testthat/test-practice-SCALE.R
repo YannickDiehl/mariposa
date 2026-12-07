@@ -238,6 +238,7 @@ test_that("SCALE-04: fewer cases than variables are flagged", {
 # --- SCALE-13: sample size -----------------------------------------------------
 
 test_that("SCALE-13: efa() shows N in print() and summary()", {
+  withr::local_options(width = 130)  # the table in one block
   # e$n existed but was never printed; with pairwise deletion the smallest
   # pairwise N was invisible.
   e <- efa(survey_data, political_orientation, environmental_concern,

@@ -835,12 +835,12 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
     var_name <- row_results$Variable[idx]
     stats <- row_results$group_stats[[idx]]
 
-    cat(sprintf("\n--- %s ---\n", var_name))
+    print_line(sprintf("\n--- %s ---\n", var_name))
 
     # Variable/group skipped at computation time (warned there): no NA tables
     if (is.na(row_results$t_stat[idx]) && is.null(stats)) {
       note <- if ("note" %in% names(row_results)) row_results$note[idx] else NA_character_
-      cat(sprintf("\n  Not computed%s: %s.\n",
+      print_line(sprintf("\n  Not computed%s: %s.\n",
                   if (is_grouped_data) " for this group" else "",
                   if (!is.na(note)) note else "see warning"))
       return(invisible(NULL))
@@ -852,7 +852,7 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
     if (show_descriptives && show_group_means && !is.null(stats) && !is.null(stats$group1)) {
       gs <- list(stats$group1, stats$group2)
       gs_num <- function(field) vapply(gs, function(s) as.numeric(s[[field]] %||% NA_real_), numeric(1))
-      cat(sprintf("\n%sGroup Statistics:\n", weighted_prefix))
+      print_line(sprintf("\n%sGroup Statistics:\n", weighted_prefix))
       .print_table_utf8(data.frame(
         Group = vapply(gs, function(s) as.character(s$name), character(1)),
         N = fmt_int(gs_num("n")),
@@ -896,13 +896,13 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
           sig = add_significance_stars(p_vals),
           check.names = FALSE, stringsAsFactors = FALSE
         )
-        cat(sprintf("\n%sIndependent Samples Test:\n", weighted_prefix))
+        print_line(sprintf("\n%sIndependent Samples Test:\n", weighted_prefix))
         .print_table_utf8(tbl, col_labels = c(Assumption = "",
                                               Lower = paste(ci_label, "Lower"),
                                               Upper = paste(ci_label, "Upper"),
                                               sig = ""))
         for (t in tests) {
-          if (!is.null(t$note)) cat(sprintf("  Not computed: %s.\n", t$note))
+          if (!is.null(t$note)) print_line(sprintf("  Not computed: %s.\n", t$note))
         }
       } else {
         .print_t_test_one_sample(row_results, idx, x, digits,
@@ -967,7 +967,7 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
     cat("\nEffect Size Interpretation:\n")
     cat("- Cohen's d: pooled standard deviation (classic)\n")
     cat("- Hedges' g: bias-corrected Cohen's d (preferred)\n")
-    cat("- Glass' Delta: control group standard deviation only\n")
+    print_line("- Glass' Delta: control group standard deviation only\n")
     cat("- Small effect: |effect| ~ 0.2\n")
     cat("- Medium effect: |effect| ~ 0.5\n")
     cat("- Large effect: |effect| ~ 0.8\n")
@@ -985,14 +985,14 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
   stats <- row_results$group_stats[[idx]]
   weighted <- !is.null(x$weights)
   if (show_descriptives && !is.null(stats)) {
-    cat(sprintf("\n%sOne-Sample Statistics:\n", if (weighted) "Weighted " else ""))
+    print_line(sprintf("\n%sOne-Sample Statistics:\n", if (weighted) "Weighted " else ""))
     .print_table_utf8(data.frame(
       N = fmt_int(stats$n),
       Mean = fmt_num(stats$means, digits),
       `Std. Deviation` = fmt_num(stats$sd %||% NA_real_, digits),
       `Std. Error Mean` = fmt_num(stats$se %||% NA_real_, digits),
       check.names = FALSE, stringsAsFactors = FALSE
-    ))
+    ), left = 0L)
   }
   p_val <- as.numeric(row_results$p_value[idx])
   ci_label <- paste0(format(100 * x$conf.level), "% CI")
@@ -1007,11 +1007,11 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
     sig = add_significance_stars(p_val),
     check.names = FALSE, stringsAsFactors = FALSE
   )
-  cat(sprintf("\n%sOne-Sample Test (test value = %s):\n",
+  print_line(sprintf("\n%sOne-Sample Test (test value = %s):\n",
               if (weighted) "Weighted " else "", format(x$mu)))
   .print_table_utf8(tbl, col_labels = c(Lower = paste(ci_label, "Lower"),
                                         Upper = paste(ci_label, "Upper"),
-                                        sig = ""))
+                                        sig = ""), left = 0L)
   invisible(NULL)
 }
 
@@ -1048,7 +1048,7 @@ print.t_test <- function(x, digits = 3, ...) {
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       group_label <- .format_group_label(group_values)
-      cat(sprintf("[%s]\n", group_label))
+      print_line(sprintf("[%s]\n", group_label))
 
       group_results <- results
       for (g in names(group_values)) {
@@ -1079,11 +1079,11 @@ print.t_test <- function(x, digits = 3, ...) {
   p_val    <- as.numeric(results$p_value[i])
   g_val    <- if ("hedges_g" %in% names(results)) results$hedges_g[i] else results$cohens_d[i]
 
-  cat(sprintf("t-Test: %s%s%s\n", var_name, group_tag, weighted_tag))
+  print_line(sprintf("t-Test: %s%s%s\n", var_name, group_tag, weighted_tag))
 
   if (is.na(t_val)) {
     note <- if ("note" %in% names(results)) results$note[i] else NA_character_
-    cat(sprintf("  not computed (%s)\n",
+    print_line(sprintf("  not computed (%s)\n",
                 if (!is.na(note)) note else "see warning"))
   } else if (!is.na(g_val)) {
     g_interp <- if (abs(g_val) < 0.2) "negligible"
@@ -1096,7 +1096,7 @@ print.t_test <- function(x, digits = 3, ...) {
       round(stats$group1$n + stats$group2$n)
     } else NA_real_
 
-    cat(sprintf("  t(%s) = %.*f, %s, g = %.*f (%s), N = %s\n",
+    print_line(sprintf("  t(%s) = %.*f, %s, g = %.*f (%s), N = %s\n",
                 .fmt_df(df_val, 1), digits, t_val,
                 format_p_stars(p_val, digits),
                 digits, g_val, g_interp,
@@ -1106,7 +1106,7 @@ print.t_test <- function(x, digits = 3, ...) {
     n_str <- if (!is.null(stats$n)) {
       paste0(", N = ", formatC(round(stats$n), format = "f", digits = 0))
     } else ""
-    cat(sprintf("  t(%s) = %.*f, %s%s\n",
+    print_line(sprintf("  t(%s) = %.*f, %s%s\n",
                 .fmt_df(df_val, 1), digits, t_val,
                 format_p_stars(p_val, digits), n_str))
   }

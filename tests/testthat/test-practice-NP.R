@@ -697,6 +697,7 @@ test_that("NP-20 Mann-Whitney and Wilcoxon share one r interpretation", {
 })
 
 test_that("NP-19 dunn_test summary does not wrap long labels", {
+  withr::local_options(width = 130)  # the table in one block
   # Was: print(data.frame) wrapped the comparison table at 80 characters.
   set.seed(9)
   labs <- paste("A rather long education category name", 1:5)

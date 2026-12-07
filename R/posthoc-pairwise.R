@@ -468,7 +468,7 @@
 
   line_for <- function(label, rows) {
     n_comp <- nrow(rows)
-    cat(sprintf("  %s%d comparison%s, %d significant (p < .05)\n",
+    print_line(sprintf("  %s%d comparison%s, %d significant (p < .05)\n",
                 if (nzchar(label)) paste0(label, ": ") else "",
                 n_comp, if (n_comp == 1) "" else "s",
                 sum(rows$.sig05)))
@@ -490,7 +490,7 @@
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       group_label <- .format_group_label(group_values)
-      cat(sprintf("[%s]\n", group_label))
+      print_line(sprintf("[%s]\n", group_label))
       rows <- results
       for (g in names(group_values)) {
         rows <- rows[.group_match(rows[[g]], group_values[[g]]), , drop = FALSE]
@@ -583,19 +583,18 @@
 
   print_method_notes <- function() {
     for (note in method_notes) {
-      cat(sprintf("  %s\n", note))
+      print_line(sprintf("- %s\n", note))
     }
-    cat("\n")
   }
 
   print_interpretation <- function() {
     cat("\nInterpretation:\n")
-    cat("- (I) - (J): mean of the first group (I) minus mean of the second (J)\n")
-    cat("- Positive differences: First group > Second group\n")
-    cat("- Negative differences: First group < Second group\n")
-    cat("- Confidence intervals not containing 0 indicate significant differences\n")
+    print_line("- (I) - (J): mean of the first group (I) minus mean of the second (J)\n")
+    print_line("- Positive differences: First group > Second group\n")
+    print_line("- Negative differences: First group < Second group\n")
+    print_line("- Confidence intervals not containing 0 indicate significant differences\n")
     for (line in interpretation_notes) {
-      cat(sprintf("%s\n", line))
+      print_line(sprintf("%s\n", line))
     }
   }
 
@@ -612,8 +611,6 @@
       test_params <- list(conf.level = x$conf.level)
       print_test_parameters(test_params)
       print_method_notes()
-    } else {
-      cat("\n")
     }
 
     x$results$sig <- sapply(x$results$p_adjusted, add_significance_stars)
@@ -621,7 +618,8 @@
     if (show_comparisons) {
       factor_tables <- function(rows) {
         for (fct in unique(rows$Factor)) {
-          cat(sprintf("\n--- Factor: %s ---\n\n", fct))
+          print_line(sprintf("\n--- Factor: %s ---\n", fct))
+          cat("\n")
           .print_posthoc_table(rows[rows$Factor == fct, ], digits)
         }
       }
@@ -652,12 +650,10 @@
     test_params <- list(conf.level = x$conf.level)
     print_test_parameters(test_params)
     print_method_notes()
-  } else {
-    cat("\n")
   }
 
   if (nrow(x$results) == 0) {
-    cat("No post-hoc comparisons available.\n")
+    cat("\nNo post-hoc comparisons available.\n")
     cat("This may occur when:\n")
     cat("- ANOVA was not significant\n")
     cat("- Groups have insufficient sample sizes\n")
@@ -674,14 +670,13 @@
       var_results <- rows[rows$Variable == var, , drop = FALSE]
       if (nrow(var_results) == 0) next
 
-      cat(sprintf("\n--- %s ---\n", var))
+      print_line(sprintf("\n--- %s ---\n", var))
       cat("\n")  # Add blank line after variable name
 
-      cat(sprintf("%s:\n", ifelse(!is.null(x$weights),
+      print_line(sprintf("%s:\n", ifelse(!is.null(x$weights),
                                   paste("Weighted", results_label, "Results"),
                                   paste(results_label, "Results"))))
       .print_posthoc_table(var_results, digits)
-      cat("\n")
     }
   }
 

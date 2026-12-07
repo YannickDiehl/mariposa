@@ -533,7 +533,7 @@ print.summary.dunn_test <- function(x, ...) {
           var_results <- group_results[group_results$Variable == var, ]
           if (nrow(var_results) == 0) next
 
-          cat(sprintf("\n--- %s ---\n", var))
+          print_line(sprintf("\n--- %s ---\n", var))
 
           .print_dunn_table(var_results, digits)
         }
@@ -545,7 +545,7 @@ print.summary.dunn_test <- function(x, ...) {
         if (nrow(var_results) == 0) next
 
         if (length(x$variables) > 1) {
-          cat(sprintf("\n--- %s ---\n", var))
+          print_line(sprintf("\n--- %s ---\n", var))
         }
 
         .print_dunn_table(var_results, digits)

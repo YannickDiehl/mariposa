@@ -427,10 +427,10 @@ chi_square <- function(data, ..., weights = NULL, correct = FALSE) {
   print_stat_table(effect_table, digits = digits, indent = 0,
                    col_types = c(Value = "num"),
                    col_labels = c(p = "p value", stars = ""))
-  cat(sprintf("Table size: %d x %d | N = %s\n", as.integer(rows),
+  print_line(sprintf("Table size: %d x %d | N = %s\n", as.integer(rows),
               as.integer(cols), fmt_int(n)))
   if (!show_gamma) {
-    cat("Note: Gamma is shown for two ordinal variables (ordered factor or numeric) only.\n")
+    print_line("Note: Gamma is shown for two ordinal variables (ordered factor or numeric) only.\n")
   }
 }
 
@@ -480,7 +480,7 @@ print.chi_square <- function(x, digits = 3, ...) {
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       group_label <- .format_group_label(group_values)
-      cat(sprintf("[%s]\n", group_label))
+      print_line(sprintf("[%s]\n", group_label))
 
       # Find row matching this group
       group_row <- x$results
@@ -515,11 +515,11 @@ print.chi_square <- function(x, digits = 3, ...) {
   v_val   <- results$cramers_v[i]
   n_val   <- results$n[i]
 
-  cat(sprintf("Chi-Squared Test: %s%s\n", var_label, weighted_tag))
+  print_line(sprintf("Chi-Squared Test: %s%s\n", var_label, weighted_tag))
 
   if (is.na(chi_val)) {
     reason <- results$reason[i]
-    cat(sprintf("  not computed (%s)\n",
+    print_line(sprintf("  not computed (%s)\n",
                 if (is.null(reason) || is.na(reason)) "see warning" else reason))
     return(invisible(NULL))
   }
@@ -529,7 +529,7 @@ print.chi_square <- function(x, digits = 3, ...) {
     sprintf(", V = %s (%s)", fmt_num(v_val, digits),
             tolower(.interpret_cramers_v(v_val)))
   } else ""
-  cat(sprintf("  chi2(%s) = %s%s, %s%s, N = %s\n",
+  print_line(sprintf("  chi2(%s) = %s%s, %s%s, N = %s\n",
               formatC(as.integer(df_val), format = "d"),
               fmt_num(chi_val, digits), cc_tag,
               format_p_stars(p_val, digits), v_part,
@@ -653,7 +653,7 @@ print.summary.chi_square <- function(x, ...) {
 
   if (is.na(results$chi_squared[i])) {
     reason <- results$reason[i]
-    cat(sprintf("\nChi-squared test not computed (%s).\n",
+    print_line(sprintf("\nChi-squared test not computed (%s).\n",
                 if (is.null(reason) || is.na(reason)) "see warning" else reason))
     return(invisible(NULL))
   }
@@ -887,14 +887,14 @@ Math.chi_effect_size <- function(x, ...) {
 .print_chi_effect_compact <- function(x, i, digits) {
   spec <- .chi_effect_spec(x$measure)
   r <- x$results
-  cat(sprintf("%s: %s%s\n", spec$title, paste(x$variables, collapse = " x "),
+  print_line(sprintf("%s: %s%s\n", spec$title, paste(x$variables, collapse = " x "),
               .weights_tag(x)))
   if (is.na(r$value[i])) {
-    cat(sprintf("  not computed (%s)\n", .np_reason(r, i)))
+    print_line(sprintf("  not computed (%s)\n", .np_reason(r, i)))
     return(invisible(NULL))
   }
   label <- .chi_effect_label(x$measure, r, i)
-  cat(sprintf("  %s = %s%s, %s, N = %s\n", spec$symbol,
+  print_line(sprintf("  %s = %s%s, %s, N = %s\n", spec$symbol,
               fmt_num(r$value[i], digits),
               if (nzchar(label)) sprintf(" (%s)", tolower(label)) else "",
               format_p_stars(r$p_value[i], digits), fmt_int(r$n[i])))
@@ -915,7 +915,7 @@ print.chi_effect_size <- function(x, digits = 3, ...) {
   }
   for (i in seq_along(x)) {
     if (isTRUE(res$is_grouped)) {
-      cat(sprintf("[%s]\n", .format_group_label(
+      print_line(sprintf("[%s]\n", .format_group_label(
         res$results[i, res$groups, drop = FALSE])))
     }
     .print_chi_effect_compact(res, i, digits)
@@ -955,7 +955,7 @@ print.summary.chi_effect_size <- function(x, ...) {
     }
     cat("\n")
     if (is.na(r$value[i])) {
-      cat(sprintf("Not computed (%s).\n", .np_reason(r, i)))
+      print_line(sprintf("Not computed (%s).\n", .np_reason(r, i)))
       next
     }
     tab <- data.frame(
@@ -970,17 +970,17 @@ print.summary.chi_effect_size <- function(x, ...) {
     print_stat_table(tab, digits = x$digits, indent = 0,
                      col_types = c(Value = "num", N = "char"),
                      col_labels = c(p = "p value", stars = ""))
-    cat(sprintf("Table size: %d x %d\n", as.integer(r$table_rows[i]),
+    print_line(sprintf("Table size: %d x %d\n", as.integer(r$table_rows[i]),
                 as.integer(r$table_cols[i])))
   }
 
   if (any(nzchar(labels))) {
-    cat("\nInterpretation (absolute value): below 0.1 negligible, below 0.3 small,\n")
+    print_line("\nInterpretation (absolute value): below 0.1 negligible, below 0.3 small,\n")
     cat("below 0.5 medium, from 0.5 large.\n")
   }
   if (x$measure == "gamma" && isFALSE(x$ordinal)) {
-    cat("\nNote: Gamma is meant for two ordinal variables; for nominal variables its\n")
-    cat("      sign and size depend on the order of the categories.\n")
+    print_line("\nNote: Gamma is meant for two ordinal variables; for nominal variables its\n")
+    print_line("      sign and size depend on the order of the categories.\n")
   }
   print_significance_legend()
   invisible(x)

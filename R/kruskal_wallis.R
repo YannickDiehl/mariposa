@@ -387,7 +387,7 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
   # Skipped at computation time (warned there): no NA tables
   if (is.na(row_data$H)) {
     txt <- .np_not_computed(row_data, 1, grouped)
-    cat(sprintf("  %s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
+    print_line(sprintf("  %s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
     return(invisible(NULL))
   }
 
@@ -419,7 +419,7 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
       stringsAsFactors = FALSE
     )
     label <- if (!is.null(weights)) "Weighted Test Statistics:" else "Test Statistics:"
-    cat(sprintf("  %s\n", label))
+    print_line(sprintf("  %s\n", label))
     print_stat_table(test_df, digits = digits, indent = 2,
                      col_types = c(H = "num", df = "int", eps2 = "num"),
                      col_labels = c(H = "Kruskal-Wallis H", p = "p value",
@@ -431,13 +431,13 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
 #' @noRd
 .print_kw_compact <- function(results, i, group_tag, weighted_tag, digits,
                               grouped = FALSE) {
-  cat(sprintf("Kruskal-Wallis Test: %s%s%s\n",
+  print_line(sprintf("Kruskal-Wallis Test: %s%s%s\n",
               results$Variable[i], group_tag, weighted_tag))
   if (is.na(results$H[i])) {
-    cat(sprintf("  %s\n", .np_not_computed(results, i, grouped)))
+    print_line(sprintf("  %s\n", .np_not_computed(results, i, grouped)))
     return(invisible(NULL))
   }
-  cat(sprintf("  H(%s) = %s, %s, eps2 = %s (%s), N = %s\n",
+  print_line(sprintf("  H(%s) = %s, %s, eps2 = %s (%s), N = %s\n",
               formatC(as.integer(results$df[i]), format = "d"),
               fmt_num(results$H[i], digits),
               format_p_stars(results$p_value[i], digits),
@@ -481,7 +481,7 @@ print.kruskal_wallis <- function(x, digits = 3, ...) {
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       group_label <- .format_group_label(group_values)
-      cat(sprintf("[%s]\n", group_label))
+      print_line(sprintf("[%s]\n", group_label))
 
       group_results <- results
       for (g in names(group_values)) {
