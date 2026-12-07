@@ -537,9 +537,10 @@
 # ============================================================================
 # SPSS applies WEIGHT BY to counts in two ways, kept here so that every
 # function uses the same rule: CROSSTABS rounds the sum of the weights per
-# cell (/COUNT ROUND CELL, the default), the binomial test rounds each case
-# weight. Which rule the other NPAR TESTS procedures follow awaits the
-# WEIGHT BY reference run (.claude/spss-syntax-0.7.4-references.sps).
+# cell (/COUNT ROUND CELL, the default), NPAR TESTS and NONPAR CORR round
+# each case weight (IBM SPSS Statistics Algorithms: a case is replicated "as
+# many times as indicated by the weight value rounded to the nearest
+# integer"). How SPSS rounds weights of exactly .5 is not documented.
 
 #' Weighted cell counts, rounded per cell (SPSS /COUNT ROUND CELL)
 #'
@@ -557,7 +558,7 @@
   as.table(round(tbl))
 }
 
-#' Case weights rounded to whole numbers (SPSS binomial test)
+#' Case weights rounded to whole numbers (SPSS NPAR TESTS, NONPAR CORR)
 #'
 #' @param w Weights
 #' @return Numeric vector of rounded weights (NA stays NA)

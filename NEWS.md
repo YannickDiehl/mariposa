@@ -18,6 +18,10 @@ say so in a warning and in their output.
   include the correction for ties. Before, weighted p-values were too small
   for variables with many ties, such as rating scales.
 
+* `chisq_gof()` rounds each case weight instead of the weighted count of each
+  category, so weighted results change slightly and now agree with SPSS and
+  with `binomial_test()`.
+
 ## Bug fixes
 
 * `unlabel()` works on data with labelled SPSS string variables, which

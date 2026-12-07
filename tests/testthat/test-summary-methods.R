@@ -1723,7 +1723,7 @@ test_that("compact print.chisq_gof works", {
 })
 
 test_that("compact print.chisq_gof: weighted", {
-  result <- chisq_gof(survey_data, gender, weights = sampling_weight)
+  result <- chisq_gof(survey_data, gender, weights = sampling_weight * 10)
   output <- expect_compact_print(result, "Goodness-of-Fit")
   expect_true(any(grepl("[Weighted]", output, fixed = TRUE)))
 })

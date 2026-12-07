@@ -22,9 +22,10 @@ frequencies: they are divided by their sum. Proportions (all values
 below 1) must sum to 1; a sum within 0.01 of 1 (e.g. 0.995 from
 rounding) is rescaled with a message.}
 
-\item{weights}{Optional survey weights for population-representative
-results. Give a column name (unquoted or as a string), an expression such
-as \code{sampling_weight * 2}, or a numeric vector with one weight per row.}
+\item{weights}{Optional survey weights, rounded to whole numbers as in
+SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+string), an expression such as \code{sampling_weight * 2}, or a numeric
+vector with one weight per row.}
 }
 \value{
 Test results showing whether observed frequencies match expected,
@@ -105,6 +106,16 @@ Use \code{\link{fisher_test}()} instead
 }
 }
 
+\subsection{Weighted analyses}{
+
+As SPSS \code{NPAR TESTS} does, \code{chisq_gof()} rounds each case weight
+to a whole number and counts the case that many times. A weight that
+rounds to 0 removes the case. Design weights close to 1 often all round
+to 1; the result then equals the unweighted test, and a warning and the
+output say so. \code{\link{frequency}()} shows the distribution with
+unrounded weights.
+}
+
 \subsection{SPSS Equivalent}{
 
 SPSS: \code{NPAR TESTS /CHISQUARE=variable /EXPECTED=EQUAL}
@@ -128,9 +139,10 @@ survey_data \%>\%
 survey_data \%>\%
   chisq_gof(interview_mode, expected = c(0.5, 0.3, 0.2))
 
-# With weights
+# Weights: here the number of respondents per category
 survey_data \%>\%
-  chisq_gof(gender, weights = sampling_weight)
+  count(education) \%>\%
+  chisq_gof(education, weights = n)
 
 # Grouped analysis
 survey_data \%>\%

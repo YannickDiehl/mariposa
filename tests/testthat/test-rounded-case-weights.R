@@ -163,3 +163,40 @@ test_that("kendall_tau says whether the weights are used", {
   expect_true(any(grepl("Weighted Kendall", s, fixed = TRUE)))
   expect_true(any(grepl("rounded to a whole number", s)))
 })
+
+# ---- chisq_gof ---------------------------------------------------------------
+
+test_that("chisq_gof equals the test on replicated cases", {
+  rw <- suppressWarnings(chisq_gof(wide, education, gender, weights = w))
+  ru <- chisq_gof(expanded, education, gender)
+  expect_equal(rw$results, ru$results)
+  expect_equal(rw$frequencies, ru$frequencies)
+
+  rw <- suppressWarnings(chisq_gof(wide, interview_mode, weights = w,
+                                   expected = c(5, 3, 2)))
+  ru <- chisq_gof(expanded, interview_mode, expected = c(5, 3, 2))
+  expect_equal(rw$results, ru$results)
+
+  rw <- suppressWarnings(chisq_gof(group_by(wide, region), education, weights = w))
+  ru <- chisq_gof(group_by(expanded, region), education)
+  expect_equal(rw$results, ru$results)
+})
+
+test_that("chisq_gof and binomial_test count the same cases", {
+  g <- suppressWarnings(chisq_gof(wide, gender, weights = w))
+  b <- suppressWarnings(binomial_test(wide, gender, weights = w))
+  expect_equal(g$results$n, b$results$n_total)
+  expect_setequal(g$frequencies$observed, c(b$results$n1, b$results$n2))
+})
+
+test_that("chisq_gof says whether the weights are used", {
+  expect_warning(r <- chisq_gof(near_one, gender, weights = w), "no effect")
+  expect_true(any(grepl(no_effect_tag, out_of(r), fixed = TRUE)))
+  s <- out_of(summary(r))
+  expect_false(any(grepl("Weighted", s, fixed = TRUE)))
+  expect_true(any(grepl("w (all weights round to 1)", s, fixed = TRUE)))
+
+  r <- suppressWarnings(chisq_gof(wide, gender, weights = w))
+  expect_true(any(grepl("[Weighted]", out_of(r), fixed = TRUE)))
+  expect_true(any(grepl("rounded to a whole number", out_of(summary(r)))))
+})

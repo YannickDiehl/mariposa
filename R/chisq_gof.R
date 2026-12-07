@@ -29,9 +29,10 @@
 #'   frequencies: they are divided by their sum. Proportions (all values
 #'   below 1) must sum to 1; a sum within 0.01 of 1 (e.g. 0.995 from
 #'   rounding) is rescaled with a message.
-#' @param weights Optional survey weights for population-representative
-#'   results. Give a column name (unquoted or as a string), an expression such
-#'   as \code{sampling_weight * 2}, or a numeric vector with one weight per row.
+#' @param weights Optional survey weights, rounded to whole numbers as in
+#'   SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+#'   string), an expression such as \code{sampling_weight * 2}, or a numeric
+#'   vector with one weight per row.
 #'
 #' @return Test results showing whether observed frequencies match expected,
 #'   including:
@@ -80,6 +81,15 @@
 #' - For small samples where expected frequencies are below 5:
 #'   Use \code{\link{fisher_test}()} instead
 #'
+#' ## Weighted analyses
+#'
+#' As SPSS \code{NPAR TESTS} does, \code{chisq_gof()} rounds each case weight
+#' to a whole number and counts the case that many times. A weight that
+#' rounds to 0 removes the case. Design weights close to 1 often all round
+#' to 1; the result then equals the unweighted test, and a warning and the
+#' output say so. \code{\link{frequency}()} shows the distribution with
+#' unrounded weights.
+#'
 #' ## SPSS Equivalent
 #'
 #' SPSS: \code{NPAR TESTS /CHISQUARE=variable /EXPECTED=EQUAL}
@@ -113,9 +123,10 @@
 #' survey_data %>%
 #'   chisq_gof(interview_mode, expected = c(0.5, 0.3, 0.2))
 #'
-#' # With weights
+#' # Weights: here the number of respondents per category
 #' survey_data %>%
-#'   chisq_gof(gender, weights = sampling_weight)
+#'   count(education) %>%
+#'   chisq_gof(education, weights = n)
 #'
 #' # Grouped analysis
 #' survey_data %>%
@@ -143,10 +154,10 @@ chisq_gof <- function(data, ..., expected = NULL, weights = NULL) {
   # Validate and normalise expected proportions (SPSS /EXPECTED semantics)
   expected <- .gof_normalize_expected(expected)
 
-  # Process weights
-  weights_info <- .process_weights(data, rlang::enquo(weights))
+  # Case weights are rounded to whole numbers (SPSS NPAR TESTS)
+  weights_info <- .process_rounded_weights(data, rlang::enquo(weights))
   data <- weights_info$data
-  w_name <- weights_info$name
+  w_col <- weights_info$column
 
   # Validate all variables are categorical (before any computation)
   for (vn in var_names) {
@@ -169,8 +180,8 @@ chisq_gof <- function(data, ..., expected = NULL, weights = NULL) {
 
     # Remove NAs
     valid <- !is.na(vals)
-    if (!is.null(w_name)) {
-      w <- data_slice[[w_name]]
+    if (!is.null(w_col)) {
+      w <- data_slice[[w_col]]
       valid <- valid & !is.na(w)
       w <- w[valid]
     }
@@ -178,12 +189,12 @@ chisq_gof <- function(data, ..., expected = NULL, weights = NULL) {
     # Observed categories only (SPSS): no phantom empty factor levels
     vals <- .np_factor(raw)
 
-    if (!is.null(w_name)) {
+    if (!is.null(w_col)) {
       freq_tbl <- .w_cell_counts(w, vals = vals)
     } else {
       freq_tbl <- table(vals)
     }
-    # A category whose rounded weighted count is 0 is not observed either
+    # A category whose weights all round to 0 is not observed either
     keep <- as.numeric(freq_tbl) > 0
     codes <- .np_codes(raw, names(freq_tbl))
     freq_tbl <- freq_tbl[keep]
@@ -311,7 +322,8 @@ chisq_gof <- function(data, ..., expected = NULL, weights = NULL) {
     result <- list(
       results = results_df,
       variables = var_names,
-      weights = w_name,
+      weights = weights_info$name,
+      weights_no_effect = weights_info$no_effect,
       is_grouped = TRUE,
       groups = grp_vars,
       expected = expected,
@@ -358,7 +370,8 @@ chisq_gof <- function(data, ..., expected = NULL, weights = NULL) {
     result <- list(
       results = results_df,
       variables = var_names,
-      weights = w_name,
+      weights = weights_info$name,
+      weights_no_effect = weights_info$no_effect,
       is_grouped = FALSE,
       groups = NULL,
       expected = expected,
@@ -408,7 +421,7 @@ chisq_gof <- function(data, ..., expected = NULL, weights = NULL) {
 #'
 #' @export
 print.chisq_gof <- function(x, digits = 3, ...) {
-  weighted_tag <- if (!is.null(x$weights)) " [Weighted]" else ""
+  weighted_tag <- .weights_tag(x)
 
   if (isTRUE(x$is_grouped)) {
     groups <- unique(x$results[x$groups])
@@ -494,9 +507,8 @@ summary.chisq_gof <- function(object, frequency_table = TRUE, results = TRUE,
 #' @method print summary.chisq_gof
 print.summary.chisq_gof <- function(x, ...) {
   digits <- x$digits
-  weights_name <- x$weights
   test_type <- get_standard_title("Chi-Square Goodness-of-Fit Test",
-                                  weights_name, "Results")
+                                  .weights_title(x), "Results")
   print_header(test_type, newline_before = FALSE)
 
   # Resolve show toggles
@@ -513,7 +525,7 @@ print.summary.chisq_gof <- function(x, ...) {
       }
       paste(shown, collapse = ", ")
     },
-    "Weights variable" = x$weights
+    "Weights variable" = .weights_info(x)
   )
   print_info_section(test_info)
   cat("\n")
@@ -572,6 +584,9 @@ print.summary.chisq_gof <- function(x, ...) {
     }
   }
 
+  if (show_freq || show_results) {
+    print_rounded_weights_note(x)
+  }
   if (show_results) {
     print_significance_legend()
   }

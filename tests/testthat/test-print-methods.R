@@ -315,7 +315,7 @@ test_that("print.chisq_gof: grouped", {
 })
 
 test_that("print.chisq_gof: weighted", {
-  result <- chisq_gof(survey_data, gender, weights = sampling_weight)
+  result <- chisq_gof(survey_data, gender, weights = sampling_weight * 10)
   expect_prints(result, "Goodness-of-Fit")
 })
 

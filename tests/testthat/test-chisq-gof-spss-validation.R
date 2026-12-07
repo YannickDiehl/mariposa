@@ -4,11 +4,12 @@
 # Purpose: Validate mariposa::chisq_gof() against SPSS v29 NPAR /CHISQUARE.
 # Reference output: tests/spss_reference/outputs/chisq_gof_output.txt
 #
-# NPAR TESTS family — the weighted chi-square GOF (NPAR with WEIGHT BY) is
-# pending an SPSS WEIGHT BY reference run and is not asserted here. Covered:
-# unweighted ungrouped (Tests 1a-1e, 1f with /EXPECTED=5 3 2) and unweighted
-# SPLIT FILE region (Test 3). The weighted-grouped scenario is pending for the
-# same reason.
+# WEIGHT BY: NPAR TESTS replicates each case as many times as its rounded
+# weight indicates (IBM SPSS Statistics Algorithms). sampling_weight
+# (0.70-1.40) always rounds to 1, so the weighted tables 2a-2c and 4
+# (chisq_gof_output.txt:249, 285, 324, 450) repeat 1a, 1b, 1f and 3 value by
+# value. Weights other than 1 are covered by
+# tests/testthat/test-rounded-case-weights.R (replicated cases).
 #
 # Frequencies table: chisq_gof() returns Observed N / Expected N / Residual
 # ($frequencies) for ungrouped and (since 0.7.4) grouped calls; expected
@@ -216,4 +217,33 @@ test_that("Test 3 grouped: chisq_gof gender by region — matches SPSS", {
   r <- survey_data |> group_by(region) |> chisq_gof(gender)
   compare_gof_grouped(r, spss_values$grouped_gender, "gender by region",
                       spss_values$grouped_freq_gender)
+})
+
+weighted_gof <- function(data, ...) {
+  expect_warning(r <- chisq_gof(data, ..., weights = sampling_weight),
+                 "no effect")
+  r
+}
+
+test_that("Tests 2a-2c: weighted chisq_gof — matches SPSS", {
+  r <- weighted_gof(survey_data, gender)
+  compare_gof(r$results, spss_values$test_gender, "2a: weighted gender")
+  compare_gof_frequencies(r$frequencies, spss_values$freq_gender,
+                          "2a: weighted gender")
+  r <- weighted_gof(survey_data, education)
+  compare_gof(r$results, spss_values$test_education, "2b: weighted education")
+  compare_gof_frequencies(r$frequencies, spss_values$freq_education,
+                          "2b: weighted education")
+  r <- weighted_gof(survey_data, interview_mode, expected = c(5, 3, 2))
+  compare_gof(r$results, spss_values$test_interview_532,
+              "2c: weighted interview_mode 5:3:2")
+  compare_gof_frequencies(r$frequencies, spss_values$freq_interview_532,
+                          "2c: weighted interview_mode 5:3:2")
+})
+
+test_that("Test 4: weighted chisq_gof education by region — matches SPSS", {
+  r <- weighted_gof(group_by(survey_data, region), education)
+  compare_gof_grouped(r, spss_values$grouped_education,
+                      "4: weighted education by region",
+                      spss_values$grouped_freq_education)
 })
