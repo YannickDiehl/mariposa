@@ -556,7 +556,7 @@ test_that("friedman_test grouped + weighted produces output", {
   result <- survey_data %>%
     group_by(region) %>%
     friedman_test(trust_government, trust_media, trust_science,
-                  weights = sampling_weight)
+                  weights = sampling_weight * 10)
   expect_s3_class(result, "friedman_test")
   output <- capture.output(print(result))
   expect_true(length(output) > 0)

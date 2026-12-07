@@ -111,19 +111,15 @@ Use pairwise Wilcoxon when:
 independent groups)
 \item Follow-up to \code{\link{friedman_test}()}, like \code{\link{dunn_test}()}
 follows \code{\link{kruskal_wallis}()}
+\item Each pairwise comparison uses \code{\link{wilcoxon_test}()} logic internally
 }
 }
 
 \subsection{Weighted analyses}{
 
-When the \code{\link{friedman_test}()} result is weighted, each pairwise
-test uses the same frequency-weighted signed-rank formulas. With all
-weights equal to 1 they reproduce the unweighted tests exactly. Weighted
-results are not compared with SPSS output; see
-\code{vignette("spss-compatibility")}.
-\itemize{
-\item Each pairwise comparison uses \code{\link{wilcoxon_test}()} logic internally
-}
+When the \code{\link{friedman_test}()} result is weighted, the comparisons
+use the same weights: each case weight is rounded to a whole number and the
+case counts that many times.
 }
 }
 \examples{
@@ -144,10 +140,10 @@ friedman_result \%>\% pairwise_wilcoxon(p_adjust = "holm")
 # With Benjamini-Hochberg (controls false discovery rate)
 friedman_result \%>\% pairwise_wilcoxon(p_adjust = "BH")
 
-# With weights
+# With weights (here the number of respondents per combination)
 fw_weighted <- survey_data \%>\%
-  friedman_test(trust_government, trust_media, trust_science,
-                weights = sampling_weight)
+  count(trust_government, trust_media, trust_science) \%>\%
+  friedman_test(trust_government, trust_media, trust_science, weights = n)
 
 fw_weighted \%>\% pairwise_wilcoxon()
 

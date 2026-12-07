@@ -1489,7 +1489,7 @@ test_that("compact print.friedman_test works", {
 
 test_that("compact print.friedman_test: weighted", {
   result <- friedman_test(survey_data, trust_government, trust_media,
-                          trust_science, weights = sampling_weight)
+                          trust_science, weights = sampling_weight * 10)
   output <- expect_compact_print(result, "Friedman")
   expect_true(any(grepl("[Weighted]", output, fixed = TRUE)))
 })
@@ -2367,7 +2367,7 @@ test_that("compact print.pairwise_wilcoxon works", {
 
 test_that("compact print.pairwise_wilcoxon: weighted", {
   result <- friedman_test(survey_data, trust_government, trust_media,
-                          trust_science, weights = sampling_weight) %>%
+                          trust_science, weights = sampling_weight * 10) %>%
     pairwise_wilcoxon()
   output <- expect_compact_print(result, "Pairwise Wilcoxon")
   expect_true(any(grepl("[Weighted]", output, fixed = TRUE)))

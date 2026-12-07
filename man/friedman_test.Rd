@@ -13,9 +13,10 @@ with one row per subject and each measurement in a separate column}
 \item{...}{The measurement variables to compare (at least 3). You can list
 them individually or use helpers like \code{starts_with("trust_")}}
 
-\item{weights}{Optional survey weights for population-representative
-results. Give a column name (unquoted or as a string), an expression such
-as \code{sampling_weight * 2}, or a numeric vector with one weight per row.}
+\item{weights}{Optional survey weights, rounded to whole numbers as in
+SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+string), an expression such as \code{sampling_weight * 2}, or a numeric
+vector with one weight per row.}
 
 \item{conf.level}{Not used. Rank tests report no confidence interval (SPSS
 \code{NPAR TESTS} neither); kept for backward compatibility.}
@@ -92,17 +93,17 @@ Use the Friedman test when:
 \itemize{
 \item For 2 related measurements: Use \code{\link{wilcoxon_test}()} instead
 \item For normally distributed repeated measures: Use repeated-measures ANOVA
+\item For independent groups: Use \code{\link{kruskal_wallis}()} instead
 }
 }
 
 \subsection{Weighted analyses}{
 
-Weights are treated as frequency weights. With all weights equal to 1 the
-weighted test reproduces the unweighted one exactly. Weighted results are
-not compared with SPSS output; see \code{vignette("spss-compatibility")}.
-\itemize{
-\item For independent groups: Use \code{\link{kruskal_wallis}()} instead
-}
+As SPSS \code{NPAR TESTS} does, \code{friedman_test()} rounds each case
+weight to a whole number and counts the case that many times. A weight
+that rounds to 0 removes the case. Design weights close to 1 often all
+round to 1; the result then equals the unweighted test, and a warning and
+the output say so.
 }
 }
 \examples{
@@ -118,10 +119,10 @@ survey_data \%>\%
 survey_data \%>\%
   friedman_test(starts_with("trust_"))
 
-# Weighted analysis
+# Weights: here the number of respondents per combination of answers
 survey_data \%>\%
-  friedman_test(trust_government, trust_media, trust_science,
-                weights = sampling_weight)
+  count(trust_government, trust_media, trust_science) \%>\%
+  friedman_test(trust_government, trust_media, trust_science, weights = n)
 
 # Grouped analysis (separate test per region)
 survey_data \%>\%

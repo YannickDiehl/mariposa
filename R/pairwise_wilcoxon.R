@@ -82,15 +82,13 @@
 #'   independent groups)
 #' - Follow-up to \code{\link{friedman_test}()}, like \code{\link{dunn_test}()}
 #'   follows \code{\link{kruskal_wallis}()}
+#' - Each pairwise comparison uses \code{\link{wilcoxon_test}()} logic internally
+#'
 #' ## Weighted analyses
 #'
-#' When the \code{\link{friedman_test}()} result is weighted, each pairwise
-#' test uses the same frequency-weighted signed-rank formulas. With all
-#' weights equal to 1 they reproduce the unweighted tests exactly. Weighted
-#' results are not compared with SPSS output; see
-#' \code{vignette("spss-compatibility")}.
-#'
-#' - Each pairwise comparison uses \code{\link{wilcoxon_test}()} logic internally
+#' When the \code{\link{friedman_test}()} result is weighted, the comparisons
+#' use the same weights: each case weight is rounded to a whole number and the
+#' case counts that many times.
 #'
 #' @seealso
 #' \code{\link{friedman_test}} for performing Friedman tests.
@@ -121,10 +119,10 @@
 #' # With Benjamini-Hochberg (controls false discovery rate)
 #' friedman_result %>% pairwise_wilcoxon(p_adjust = "BH")
 #'
-#' # With weights
+#' # With weights (here the number of respondents per combination)
 #' fw_weighted <- survey_data %>%
-#'   friedman_test(trust_government, trust_media, trust_science,
-#'                 weights = sampling_weight)
+#'   count(trust_government, trust_media, trust_science) %>%
+#'   friedman_test(trust_government, trust_media, trust_science, weights = n)
 #'
 #' fw_weighted %>% pairwise_wilcoxon()
 #'
@@ -176,14 +174,16 @@ pairwise_wilcoxon.friedman_test <- function(x, p_adjust = "bonferroni", ...) {
     # Remove NA values (pairwise deletion)
     valid_indices <- !is.na(x_vals) & !is.na(y_vals)
     if (!is.null(weight_name)) {
-      w <- data[[weight_name]]
-      valid_indices <- valid_indices & !is.na(w)
+      # rounded to whole numbers as in friedman_test(); a case whose weight
+      # rounds to 0 does not exist for SPSS
+      w <- .w_round_case_weights(data[[weight_name]])
+      valid_indices <- valid_indices & !is.na(w) & w > 0
       w <- w[valid_indices]
     }
     x_vals <- x_vals[valid_indices]
     y_vals <- y_vals[valid_indices]
     # N of the pair (pairwise deletion, as SPSS NPAR TESTS /WILCOXON)
-    n_pair <- if (is.null(weight_name)) length(x_vals) else round(sum(w))
+    n_pair <- if (is.null(weight_name)) length(x_vals) else sum(w)
 
     # Compute differences (y - x, matching SPSS convention)
     d <- y_vals - x_vals
@@ -379,6 +379,7 @@ pairwise_wilcoxon.friedman_test <- function(x, p_adjust = "bonferroni", ...) {
       results = results_df,
       variables = x$variables,
       weights = x$weights,
+      weights_no_effect = x$weights_no_effect,
       groups = if (x$is_grouped) dplyr::group_vars(x$data) else NULL,
       is_grouped = x$is_grouped,
       p_adjust_method = p_adjust,
@@ -416,7 +417,7 @@ pairwise_wilcoxon.friedman_test <- function(x, p_adjust = "bonferroni", ...) {
 #' @export
 #' @method print pairwise_wilcoxon
 print.pairwise_wilcoxon <- function(x, digits = 3, ...) {
-  weighted_tag <- if (!is.null(x$weights)) " [Weighted]" else ""
+  weighted_tag <- .weights_tag(x)
   adjust_label <- .p_adjust_label(x$p_adjust_method)
   title <- sprintf("Pairwise Wilcoxon Post-Hoc Test (%s)%s",
                    adjust_label, weighted_tag)
@@ -506,7 +507,7 @@ print.summary.pairwise_wilcoxon <- function(x, ...) {
   show_interpretation <- isTRUE(x$show$interpretation)
 
   # Determine test type using standardized helper
-  weights_name <- x$weights
+  weights_name <- .weights_title(x)
   adjust_label <- .p_adjust_label(x$p_adjust_method)
 
   title_name <- paste0("Pairwise Wilcoxon Post-Hoc Test (", adjust_label, ")")
@@ -516,16 +517,15 @@ print.summary.pairwise_wilcoxon <- function(x, ...) {
   # Print basic info using standardized helpers
   cat("\n")
   test_info <- list(
-    "Variables" = paste(x$variables, collapse = ", "),
-    "Weights variable" = x$weights,
+    "Variables" = .info_list("Variables", x$variables),
+    "Weights variable" = .weights_info(x),
     "P-value adjustment" = adjust_label,
     "Number of comparisons" = as.character(x$n_comparisons)
   )
   print_info_section(test_info)
-  cat("\n")
 
   if (nrow(x$comparisons) == 0) {
-    cat("No post-hoc comparisons available.\n")
+    cat("\nNo post-hoc comparisons available.\n")
     return(invisible(x))
   }
 
@@ -562,7 +562,7 @@ print.summary.pairwise_wilcoxon <- function(x, ...) {
     fr_n <- if (!is_grouped_data && !is.null(x$friedman_results)) {
       x$friedman_results$results$n[1]
     }
-    cat("Note: Each pair uses all cases with values on both variables\n")
+    cat("\nNote: Each pair uses all cases with values on both variables\n")
     cat("(pairwise deletion, as SPSS NPAR TESTS /WILCOXON), so N can exceed\n")
     if (!is.null(fr_n) && !is.na(fr_n)) {
       cat(sprintf("the Friedman test's N = %s (cases complete on all variables).\n",
@@ -571,6 +571,7 @@ print.summary.pairwise_wilcoxon <- function(x, ...) {
       cat("the Friedman test's N (cases complete on all variables).\n")
     }
 
+    print_rounded_weights_note(x)
     print_significance_legend()
   }
 
@@ -606,6 +607,7 @@ print.summary.pairwise_wilcoxon <- function(x, ...) {
     stringsAsFactors = FALSE
   )
   if (all(is.na(display_table$n))) display_table$n <- NULL
+  cat("\n")
   print_stat_table(
     display_table, digits = digits, indent = 0,
     col_types = c(z = "num", n = "int"),
@@ -613,5 +615,4 @@ print.summary.pairwise_wilcoxon <- function(x, ...) {
                    based_on = "Based on", p = "p (unadj)",
                    p_adj = "p (adj)", stars = "")
   )
-  cat("\n")
 }

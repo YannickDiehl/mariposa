@@ -6,12 +6,10 @@
 #
 # Charter reference: .claude/VALIDATION_CHARTER.md
 #
-# Fourth NPAR-TESTS data point confirming WEIGHT-BY ignored quirk:
-# Weighted runs (Tests 2a-b, 4) produce IDENTICAL chi-sq and Sig. as
-# unweighted (Tests 1a-b, 3). Pattern confirmed across 4 NPAR procedures.
-#
-# Source audit (R/friedman_test.R): no round(sum(w)) bug; uses sum(w)
-# unrounded throughout the weighted path (line 186 w_total <- sum(w)).
+# WEIGHT BY: NPAR TESTS replicates each case as many times as its rounded
+# weight indicates (IBM SPSS Statistics Algorithms). Weights other than 1
+# are covered by tests/testthat/test-rounded-case-weights.R (replicated
+# cases).
 # =============================================================================
 
 library(testthat)
@@ -214,54 +212,35 @@ test_that("Test 5b: Friedman longitudinal, grouped by treatment group — matche
 
 
 # =============================================================================
-# WEIGHTED SCENARIOS — TIER 4 (R-only baselines)
+# SCENARIOS 2 AND 4 — WEIGHTED (WEIGHT BY sampling_weight)
 # =============================================================================
-# SPSS NPAR TESTS /FRIEDMAN does not honor WEIGHT BY. mariposa's weighted
-# Friedman is a frequency-weighted approximation: substitutes sum(w) for n
-# in the standard chi-squared formula, with tie correction applied
-# consistently with stats::friedman.test (the unweighted reference).
-# NOT a design-based estimator. Baselines captured 2026-05-19 from
-# R/friedman_test.R.
-# =============================================================================
+# SPSS rounds each case weight; sampling_weight (0.70-1.40) always rounds to
+# 1, so the weighted tables 2a, 2b and 4 (friedman_test_output.txt:79-156,
+# 203-248) repeat 1a, 1b and 3 value by value.
 
-r_only_baselines <- list(
-  trust     = list(chi_squared = 1012.0840, df = 2L, p_value = 0.0000000, n = 2150L),
-  lifestyle = list(chi_squared =  551.7114, df = 2L, p_value = 0.0000000, n = 2152L)
-)
-
-compare_weighted_baseline <- function(row, baseline, scenario) {
-  for (field in names(baseline)) {
-    expected <- baseline[[field]]
-    actual   <- as.numeric(row[[field]][1])
-    if (field %in% c("df", "n")) {
-      assert_spss_count(actual, as.integer(expected),
-                        label = sprintf("[%s] %s (R-only Tier-4)", scenario, field))
-    } else {
-      tolerance <- max(1e-4, abs(expected) * 1e-6)
-      testthat::expect_lte(
-        abs(actual - expected), tolerance,
-        label = sprintf("[%s] %s: actual=%s, baseline=%s (R-only Tier-4)",
-                        scenario, field, format(actual, digits = 8),
-                        format(expected, digits = 8))
-      )
-    }
-  }
+weighted_fr <- function(data, ...) {
+  expect_warning(r <- friedman_test(data, ..., weights = sampling_weight),
+                 "no effect")
+  r
 }
 
-test_that("Scenario 2a: weighted trust — R-only baseline", {
-  r <- survey_data |>
-    friedman_test(trust_government, trust_media, trust_science,
-                  weights = sampling_weight)
-  compare_weighted_baseline(r$results, r_only_baselines$trust,
-                            "2a: weighted trust")
+test_that("Tests 2a-2b: weighted Friedman — matches SPSS", {
+  r <- weighted_fr(survey_data, trust_government, trust_media, trust_science)
+  compare_friedman(r$results, spss_values$test_1a_trust, "2a: weighted trust")
+  r <- weighted_fr(survey_data, life_satisfaction, environmental_concern,
+                   political_orientation)
+  compare_friedman(r$results, spss_values$test_1b_lifestyle,
+                   "2b: weighted life_sat/env/political")
 })
 
-test_that("Scenario 2b: weighted lifestyle — R-only baseline", {
-  r <- survey_data |>
-    friedman_test(life_satisfaction, environmental_concern, political_orientation,
-                  weights = sampling_weight)
-  compare_weighted_baseline(r$results, r_only_baselines$lifestyle,
-                            "2b: weighted lifestyle")
+test_that("Test 4: weighted Friedman, grouped by region — matches SPSS", {
+  r <- weighted_fr(group_by(survey_data, region), trust_government, trust_media,
+                   trust_science)
+  for (rg in c("East", "West")) {
+    compare_friedman(extract_grouped_row(r, rg),
+                     spss_values$test_3a_trust_grouped[[rg]],
+                     sprintf("4: weighted trust [%s]", rg))
+  }
 })
 
 

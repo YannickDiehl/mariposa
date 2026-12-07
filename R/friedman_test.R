@@ -20,9 +20,10 @@
 #'   with one row per subject and each measurement in a separate column
 #' @param ... The measurement variables to compare (at least 3). You can list
 #'   them individually or use helpers like \code{starts_with("trust_")}
-#' @param weights Optional survey weights for population-representative
-#'   results. Give a column name (unquoted or as a string), an expression such
-#'   as \code{sampling_weight * 2}, or a numeric vector with one weight per row.
+#' @param weights Optional survey weights, rounded to whole numbers as in
+#'   SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+#'   string), an expression such as \code{sampling_weight * 2}, or a numeric
+#'   vector with one weight per row.
 #' @param conf.level Not used. Rank tests report no confidence interval (SPSS
 #'   \code{NPAR TESTS} neither); kept for backward compatibility.
 #'
@@ -66,13 +67,15 @@
 #'
 #' - For 2 related measurements: Use \code{\link{wilcoxon_test}()} instead
 #' - For normally distributed repeated measures: Use repeated-measures ANOVA
+#' - For independent groups: Use \code{\link{kruskal_wallis}()} instead
+#'
 #' ## Weighted analyses
 #'
-#' Weights are treated as frequency weights. With all weights equal to 1 the
-#' weighted test reproduces the unweighted one exactly. Weighted results are
-#' not compared with SPSS output; see \code{vignette("spss-compatibility")}.
-#'
-#' - For independent groups: Use \code{\link{kruskal_wallis}()} instead
+#' As SPSS \code{NPAR TESTS} does, \code{friedman_test()} rounds each case
+#' weight to a whole number and counts the case that many times. A weight
+#' that rounds to 0 removes the case. Design weights close to 1 often all
+#' round to 1; the result then equals the unweighted test, and a warning and
+#' the output say so.
 #'
 #' @seealso
 #' \code{\link[stats]{friedman.test}} for the base R Friedman test.
@@ -102,10 +105,10 @@
 #' survey_data %>%
 #'   friedman_test(starts_with("trust_"))
 #'
-#' # Weighted analysis
+#' # Weights: here the number of respondents per combination of answers
 #' survey_data %>%
-#'   friedman_test(trust_government, trust_media, trust_science,
-#'                 weights = sampling_weight)
+#'   count(trust_government, trust_media, trust_science) %>%
+#'   friedman_test(trust_government, trust_media, trust_science, weights = n)
 #'
 #' # Grouped analysis (separate test per region)
 #' survey_data %>%
@@ -140,10 +143,11 @@ friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
     ))
   }
 
-  # Process weights using centralized helper
-  weights_info <- .process_weights(data, rlang::enquo(weights))
+  # Case weights are rounded to whole numbers (SPSS NPAR TESTS)
+  weights_info <- .process_rounded_weights(data, rlang::enquo(weights))
   data <- weights_info$data
   w_name <- weights_info$name
+  w_col <- weights_info$column
 
   # Helper function to perform Friedman test
   perform_single_friedman <- function(data, var_names, weight_name = NULL) {
@@ -156,15 +160,16 @@ friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
 
     # Remove rows with any NA (listwise deletion, matching SPSS)
     if (!is.null(weight_name)) {
+      # a case whose weight rounds to 0 does not exist for SPSS
       w <- data[[weight_name]]
-      valid_rows <- complete.cases(mat) & !is.na(w)
+      valid_rows <- complete.cases(mat) & !is.na(w) & w > 0
       w <- w[valid_rows]
     } else {
       valid_rows <- complete.cases(mat)
     }
     mat <- mat[valid_rows, , drop = FALSE]
 
-    n <- nrow(mat)
+    n <- if (is.null(weight_name)) nrow(mat) else sum(w)
     k <- ncol(mat)
 
     if (n < 2) {
@@ -189,25 +194,22 @@ friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
 
     } else {
       # ----------------------------------------------------------------
-      # Weighted Friedman Test (frequency-weighted approximation)
+      # Weighted Friedman Test
       # ----------------------------------------------------------------
-      # NOTE: NOT a design-based estimator. Substitutes sum(w) for n in
-      # the standard Friedman formula. For sampling weights differing
-      # meaningfully from 1.0 the variance is not survey-design corrected.
-      # With sampling_weight ≈ 1.0 results closely match the unweighted
-      # branch.
+      # Weights are whole numbers (rounded case weights): each case counts
+      # w times, so the result equals friedman.test() on the replicated
+      # cases.
 
       # Rank within each subject (row)
       rank_mat <- t(apply(mat, 1, rank))
 
       # Weighted mean ranks
-      w_total <- sum(w)
-      mean_ranks <- colSums(w * rank_mat) / w_total
+      mean_ranks <- colSums(w * rank_mat) / n
 
       # Weighted Friedman chi-squared with tie correction
       # (matches stats::friedman.test handling of ties within subjects)
       expected_rank <- (k + 1) / 2
-      chi_sq_raw <- (12 * w_total) / (k * (k + 1)) *
+      chi_sq_raw <- (12 * n) / (k * (k + 1)) *
         sum((mean_ranks - expected_rank)^2)
 
       # Tie correction: sum over subjects of sum_g(t_g^3 - t_g) where t_g
@@ -217,13 +219,11 @@ friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
         sum(tab^3 - tab)
       })
       tie_term <- sum(w * ties_per_subject)
-      tie_corr <- 1 - tie_term / (w_total * (k^3 - k))
+      tie_corr <- 1 - tie_term / (n * (k^3 - k))
       chi_sq <- chi_sq_raw / tie_corr
 
       df <- k - 1
       p_value <- pchisq(chi_sq, df = df, lower.tail = FALSE)
-
-      n <- round(w_total)
     }
 
     # Effect size: Kendall's W = Chi^2 / (N * (k - 1))
@@ -247,7 +247,7 @@ friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
   # Main computation function
   compute_results <- function(data, key = NULL) {
     tryCatch({
-      result <- perform_single_friedman(data, var_names, w_name)
+      result <- perform_single_friedman(data, var_names, w_col)
 
       tibble(
         chi_squared = result$chi_sq,
@@ -292,6 +292,7 @@ friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
     results = results,
     variables = var_names,
     weights = w_name,
+    weights_no_effect = weights_info$no_effect,
     is_grouped = is_grouped,
     groups = grp_vars,
     conf.level = conf.level,
@@ -309,13 +310,13 @@ friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
                                   grouped = FALSE) {
   if (is.na(row_data$chi_squared)) {
     txt <- .np_not_computed(row_data, 1, grouped)
-    cat(sprintf("  %s%s.\n\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
+    cat(sprintf("\n  %s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
     return(invisible(NULL))
   }
 
   # Print rank table (gated by ranks toggle): mean ranks with 2 decimals
   if (show_ranks) {
-    cat("  Ranks:\n")
+    cat("\n  Ranks:\n")
     mean_ranks <- row_data$mean_ranks[[1]]
     rank_df <- data.frame(
       Variable = var_names,
@@ -327,7 +328,6 @@ friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
     print_stat_table(rank_df, digits = 2, indent = 2,
                      col_types = c(mean_rank = "num"),
                      col_labels = c(mean_rank = "Mean Rank"))
-    cat("\n")
   }
 
   # Print test statistics table (gated by results toggle)
@@ -342,13 +342,12 @@ friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
       stringsAsFactors = FALSE
     )
     label <- if (!is.null(weights)) "Weighted Test Statistics:" else "Test Statistics:"
-    cat(sprintf("  %s\n", label))
+    cat(sprintf("\n  %s\n", label))
     print_stat_table(test_df, digits = digits, indent = 2,
                      col_types = c(N = "char", chi = "num", df = "int",
                                    W = "num"),
                      col_labels = c(chi = "Chi-Square", p = "p value",
                                     W = "Kendall's W", stars = ""))
-    cat("\n")
   }
 }
 
@@ -394,7 +393,7 @@ friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
 #' @export
 #' @method print friedman_test
 print.friedman_test <- function(x, digits = 3, ...) {
-  weighted_tag <- if (!is.null(x$weights)) " [Weighted]" else ""
+  weighted_tag <- .weights_tag(x)
   var_label <- paste(x$variables, collapse = ", ")
   results <- x$results
   results$p_value <- as.numeric(results$p_value)
@@ -485,7 +484,7 @@ print.summary.friedman_test <- function(x, ...) {
   digits <- x$digits
 
   # Determine test type using standardized helper
-  weights_name <- x$weights
+  weights_name <- .weights_title(x)
   test_type <- get_standard_title("Friedman Test", weights_name, "Results")
   print_header(test_type, newline_before = FALSE)
 
@@ -504,12 +503,11 @@ print.summary.friedman_test <- function(x, ...) {
   # Print info section
   cat("\n")
   test_info <- list(
-    "Variables" = paste(x$variables, collapse = ", "),
+    "Variables" = .info_list("Variables", x$variables),
     "Number of conditions" = length(x$variables),
-    "Weights variable" = weights_name
+    "Weights variable" = .weights_info(x)
   )
   print_info_section(test_info)
-  cat("\n")
 
   if (is_grouped_data) {
     # Get unique groups
@@ -519,7 +517,6 @@ print.summary.friedman_test <- function(x, ...) {
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       print_group_header(group_values)
-      cat("\n")
 
       # Filter results for current group
       group_results <- x$results
@@ -531,7 +528,7 @@ print.summary.friedman_test <- function(x, ...) {
       .print_friedman_block(
         row_data = group_results[1, ],
         var_names = x$variables,
-        weights = x$weights,
+        weights = weights_name,
         digits = digits,
         show_ranks = show_ranks,
         show_results = show_results,
@@ -542,15 +539,15 @@ print.summary.friedman_test <- function(x, ...) {
     .print_friedman_block(
       row_data = x$results[1, ],
       var_names = x$variables,
-      weights = x$weights,
+      weights = weights_name,
       digits = digits,
       show_ranks = show_ranks,
       show_results = show_results
     )
   }
 
-  if (!is.null(x$weights) && (show_ranks || show_results)) {
-    cat("Note: Weighted analysis uses frequency-weighted ranks.\n")
+  if (show_ranks || show_results) {
+    print_rounded_weights_note(x)
   }
 
   if (show_results) {

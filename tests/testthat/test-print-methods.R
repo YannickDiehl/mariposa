@@ -543,7 +543,7 @@ test_that("print.friedman_test: ungrouped, unweighted (compact)", {
 
 test_that("print.friedman_test: ungrouped, weighted", {
   result <- friedman_test(survey_data, trust_government, trust_media,
-                          trust_science, weights = sampling_weight)
+                          trust_science, weights = sampling_weight * 10)
   expect_prints(result, "Weighted")
 })
 
@@ -748,7 +748,7 @@ test_that("print.pairwise_wilcoxon: grouped", {
 
 test_that("print.pairwise_wilcoxon: weighted", {
   result <- friedman_test(survey_data, trust_government, trust_media,
-                          trust_science, weights = sampling_weight) %>%
+                          trust_science, weights = sampling_weight * 10) %>%
     pairwise_wilcoxon()
   expect_prints(result, "Pairwise Wilcoxon")
 })

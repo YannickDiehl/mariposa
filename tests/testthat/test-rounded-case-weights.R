@@ -335,6 +335,47 @@ test_that("the footnotes of the wilcoxon_test rank table have their marks", {
   }
 })
 
+# ---- friedman_test, pairwise_wilcoxon ----------------------------------------
+
+test_that("friedman_test equals the test on replicated cases", {
+  expect_same_result(
+    suppressWarnings(friedman_test(wide, trust_government, trust_media,
+                                   trust_science, weights = w)),
+    friedman_test(expanded, trust_government, trust_media, trust_science))
+  expect_same_result(
+    suppressWarnings(friedman_test(group_by(wide, region), trust_government,
+                                   trust_media, trust_science, weights = w)),
+    friedman_test(group_by(expanded, region), trust_government, trust_media,
+                  trust_science))
+  ref <- stats::friedman.test(as.matrix(stats::na.omit(
+    expanded[c("trust_government", "trust_media", "trust_science")])))
+  r <- suppressWarnings(friedman_test(wide, trust_government, trust_media,
+                                      trust_science, weights = w))$results
+  expect_equal(c(r$chi_squared, r$p_value), c(unname(ref$statistic), ref$p.value))
+})
+
+test_that("pairwise_wilcoxon equals the comparisons of replicated cases", {
+  pw <- pairwise_wilcoxon(suppressWarnings(friedman_test(
+    wide, trust_government, trust_media, trust_science, weights = w)))
+  pu <- pairwise_wilcoxon(friedman_test(expanded, trust_government, trust_media,
+                                        trust_science))
+  expect_equal(pw$comparisons, pu$comparisons)
+  pw <- pairwise_wilcoxon(suppressWarnings(friedman_test(
+    group_by(wide, region), trust_government, trust_media, trust_science,
+    weights = w)))
+  pu <- pairwise_wilcoxon(friedman_test(
+    group_by(expanded, region), trust_government, trust_media, trust_science))
+  expect_equal(pw$comparisons, pu$comparisons)
+})
+
+test_that("friedman_test and pairwise_wilcoxon say whether the weights are used", {
+  fr <- function(d) {
+    friedman_test(d, trust_government, trust_media, trust_science, weights = w)
+  }
+  expect_weights_stated(fr)
+  expect_weights_stated(function(d) pairwise_wilcoxon(fr(d)))
+})
+
 # ---- layout ------------------------------------------------------------------
 
 test_that("the summaries name the variables and have no double blank lines", {
@@ -348,6 +389,17 @@ test_that("the summaries name the variables and have no double blank lines", {
     spearman_rho(wide, age, income, weights = w),
     spearman_rho(grouped, age, income, trust_media),
     kendall_tau(wide, age, income), kendall_tau(grouped, age, income, weights = w),
+    mann_whitney(wide, age, income, group = gender),
+    mann_whitney(grouped, age, group = gender, weights = w),
+    kruskal_wallis(wide, age, income, group = education),
+    kruskal_wallis(grouped, age, group = education, weights = w),
+    dunn_test(kruskal_wallis(wide, age, income, group = employment)),
+    dunn_test(kruskal_wallis(grouped, age, group = employment, weights = w)),
+    wilcoxon_test(wide, trust_media, trust_science),
+    wilcoxon_test(grouped, trust_media, trust_science, weights = w),
+    friedman_test(wide, trust_government, trust_media, trust_science),
+    friedman_test(grouped, trust_government, trust_media, trust_science,
+                  weights = w),
     cramers_v(wide, gender, region),
     goodman_gamma(grouped, education, life_satisfaction, weights = w)
   ))

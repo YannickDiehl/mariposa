@@ -17,10 +17,10 @@
 #   Test 1a trust triplet (unweighted): only the Friedman table (:1-34) was
 #     captured, so the pairs are cited from wilcoxon_test_output.txt (1a-1c)
 #   Test 1b lifestyle triplet (:71-150)          — asserted
-#   Test 2a trust triplet, WEIGHTED (:152-231)   — not asserted (weighted
-#     NPAR TESTS pending the SPSS WEIGHT BY run)
+#   Test 2a trust triplet, WEIGHTED (:152-231)   — asserted (sampling_weight
+#     always rounds to 1, so the values are those of wilcoxon Tests 1a-1c)
 #   Test 3 trust triplet split by region (:233-330) — asserted
-#   Test 4 same, WEIGHTED (:332-429)             — not asserted (pending)
+#   Test 4 same, WEIGHTED (:332-429)             — asserted (values of Test 3)
 #   Test 5a longitudinal, 6 pairs (:468-610)     — asserted
 #   Test 5b longitudinal split by group (:612-790) — asserted
 # =============================================================================
@@ -298,6 +298,26 @@ test_that("Test 3: pairwise_wilcoxon trust triplet, grouped by region — matche
   expect_equal(nrow(r$comparisons), 6L)  # 3 pairs x 2 regions
   for (pair_ref in spss_values$region) {
     check_pair(r$comparisons, grouped, pair_ref, "3", by = "region")
+  }
+})
+
+
+test_that("Tests 2a and 4: weighted pairwise_wilcoxon — matches SPSS", {
+  weighted_pw <- function(data) {
+    expect_warning(
+      fr <- friedman_test(data, trust_government, trust_media, trust_science,
+                          weights = sampling_weight),
+      "no effect")
+    pairwise_wilcoxon(fr)$comparisons
+  }
+  comparisons <- weighted_pw(survey_data)
+  for (pair_ref in spss_values$trust_pairs) {
+    check_pair(comparisons, survey_data, pair_ref, "2a")
+  }
+  grouped <- survey_data |> group_by(region)
+  comparisons <- weighted_pw(grouped)
+  for (pair_ref in spss_values$region) {
+    check_pair(comparisons, grouped, pair_ref, "4", by = "region")
   }
 })
 

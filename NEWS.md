@@ -32,7 +32,8 @@ say so in a warning and in their output.
   too large for variables with many ties. A group whose weights all round to
   0 is left out.
 
-* `wilcoxon_test()` uses the rounded weights.
+* `wilcoxon_test()`, `friedman_test()` and `pairwise_wilcoxon()` use the
+  rounded weights.
 
 ## Other output changes
 
