@@ -310,8 +310,10 @@ test_that("wilcoxon_test equals the test on replicated cases", {
     suppressWarnings(wilcoxon_test(group_by(wide, region), trust_media,
                                    trust_science, weights = w)),
     wilcoxon_test(group_by(expanded, region), trust_media, trust_science))
-  ref <- stats::wilcox.test(expanded$trust_media, expanded$trust_government,
-                            paired = TRUE, exact = FALSE, correct = FALSE)
+  # SPSS ranks the nonzero differences only. Drop the zeros here:
+  # wilcox.test() does so itself up to R 4.6 and ranks them from R 4.7 on
+  d <- expanded$trust_media - expanded$trust_government
+  ref <- stats::wilcox.test(d[!is.na(d) & d != 0], exact = FALSE, correct = FALSE)
   r <- suppressWarnings(
     wilcoxon_test(wide, trust_government, trust_media, weights = w))$results
   expect_equal(c(r$V, r$p_value), c(unname(ref$statistic), ref$p.value))
