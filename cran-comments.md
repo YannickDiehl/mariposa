@@ -14,7 +14,11 @@ of paired data.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes
+0 errors | 0 warnings | 0 notes (win-builder, R-devel: Status OK)
+
+The local check on macOS shows one NOTE that concerns only that machine: the
+HTML validation is skipped because of an outdated HTML Tidy. The HTML manual
+is checked without remarks on win-builder.
 
 ## Test environments
 
@@ -30,7 +34,8 @@ The comparisons with IBM SPSS Statistics reference output are skipped on
 CRAN with `skip_on_cran()`, because their tight numeric tolerances could
 fail on other BLAS implementations; they run in continuous integration on
 every change. The tests of the printed layout are skipped as well. All other
-tests run on CRAN and take about one and a half minutes locally.
+tests run on CRAN and take about one minute locally and three minutes on
+win-builder.
 Suggested packages are used conditionally in code, examples and tests;
 examples write only to `tempfile()`.
 
