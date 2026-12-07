@@ -110,10 +110,12 @@ other category, put a case of it first or use \code{1 - p}.
 
 \subsection{Weighted analyses}{
 
-Each case weight is rounded to a whole number before the categories are
-counted. With all weights equal to 1 the weighted test reproduces the
-unweighted one exactly. Weighted results are not compared with SPSS
-output; see \code{vignette("spss-compatibility")}.
+As SPSS \code{NPAR TESTS} does, \code{binomial_test()} rounds each case
+weight to a whole number and counts the case that many times. A weight
+that rounds to 0 removes the case. Design weights close to 1 often all
+round to 1; the result then equals the unweighted test, and a warning and
+the output say so. \code{\link{frequency}()} shows the proportions with
+unrounded weights.
 }
 }
 \examples{

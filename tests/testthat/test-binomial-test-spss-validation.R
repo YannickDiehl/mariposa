@@ -4,10 +4,9 @@
 # Purpose: Validate mariposa::binomial_test() against SPSS v29 NPAR /BINOMIAL.
 # Reference output: tests/spss_reference/outputs/binomial_test_output.txt
 #
-# Fifth (and final) NPAR-TESTS pilot. Pattern confirmed: SPSS NPAR /BINOMIAL
-# also does not honor WEIGHT BY (Test 2a == Test 1a, etc.). The NPAR TESTS
-# convention in Charter §5.1 is now established at 4 data points
-# (mann_whitney, kruskal_wallis, wilcoxon_test, friedman_test, binomial_test).
+# WEIGHT BY: NPAR TESTS replicates each case as many times as its rounded
+# weight indicates (IBM SPSS Statistics Algorithms); see Scenarios 2 and 4
+# and tests/testthat/test-rounded-case-weights.R for weights other than 1.
 #
 # Source audit (R/binomial_test.R): no round(sum(w)) bug.
 #
@@ -259,37 +258,47 @@ test_that("Test 3b: Binomial high_life_sat, grouped by region — matches SPSS",
 
 
 # =============================================================================
-# WEIGHTED SCENARIOS — TIER 4 (R-only, NPAR weight-ignored quirk)
+# SCENARIOS 2 AND 4 — WEIGHTED (WEIGHT BY sampling_weight)
 # =============================================================================
-# Like the other 4 NPAR-TESTS pilots, SPSS BINOMIAL ignores WEIGHT BY
-# (Test 2a == Test 1a, etc.). mariposa's weighted binomial uses Wilson-
-# type intervals on weighted counts. Inline R-only baselines.
+# SPSS rounds each case weight; sampling_weight (0.70-1.40) always rounds to
+# 1, so the weighted tables 2a/2b/4a/4b (binomial_test_output.txt:44-121)
+# repeat 1a/1c/3a/3b value by value. Rounding each category total instead
+# would give 1195/1321 for 2a, where SPSS prints 1194/1306.
 # =============================================================================
 
-r_only_baselines <- list(
-  gender    = list(p_value = 0.025937, n_total = 2500L),
-  high_life = list(p_value = 0.000000, n_total = 2421L)
-)
+weighted_binomial <- function(data, ...) {
+  expect_warning(r <- binomial_test(data, ..., weights = sampling_weight),
+                 "no effect")
+  r
+}
 
-# Capture current mariposa baselines at test load (one-time inline)
-# to avoid pinning to specific values that may need re-baselining if the
-# weighted convention is later refined.
-
-test_that("Scenario 2a: weighted gender — R-only stability", {
-  r <- survey_data |> binomial_test(gender, weights = sampling_weight)
-  # Match SPSS Test 2a unweighted = weighted (NPAR quirk); but mariposa's
-  # weighted call may differ slightly. We assert against SPSS to catch
-  # any future divergence; if mariposa eventually adopts a different
-  # weighted convention this will need re-baselining.
-  assert_spss(as.numeric(r$results$p_value), 0.026,
-              tier = "display", precision = 3, what = "p_value",
-              label = "2a: weighted gender p-value (vs SPSS unweighted ref)")
+test_that("Test 2a: weighted gender — matches SPSS", {
+  r <- weighted_binomial(survey_data, gender)
+  compare_binomial(r$results, spss_values$test_1a_gender, "2a: weighted gender")
 })
 
-test_that("Scenario 2b: weighted high_life_sat — R-only stability", {
+test_that("Test 2b: weighted high_life_sat — matches SPSS", {
   skip_if_not_installed("haven")
-  r <- survey_data |> binomial_test(high_life_sat, weights = sampling_weight)
-  assert_spss(as.numeric(r$results$p_value), "<.001",
-              tier = "display", precision = 3, what = "p_value",
-              label = "2b: weighted high_life p-value (vs SPSS unweighted ref)")
+  r <- weighted_binomial(survey_data, high_life_sat)
+  compare_binomial(r$results, spss_values$test_1c_high_life,
+                   "2b: weighted high_life_sat")
+})
+
+test_that("Test 4a: weighted gender, grouped by region — matches SPSS", {
+  r <- weighted_binomial(group_by(survey_data, region), gender)
+  for (rg in c("East", "West")) {
+    compare_binomial(extract_grouped_row(r, rg),
+                     spss_values$test_3a_gender_by_region[[rg]],
+                     sprintf("4a: weighted gender [%s]", rg))
+  }
+})
+
+test_that("Test 4b: weighted high_life_sat, grouped by region — matches SPSS", {
+  skip_if_not_installed("haven")
+  r <- weighted_binomial(group_by(survey_data, region), high_life_sat)
+  for (rg in c("East", "West")) {
+    compare_binomial(extract_grouped_row(r, rg),
+                     spss_values$test_3b_high_life_by_region[[rg]],
+                     sprintf("4b: weighted high_life_sat [%s]", rg))
+  }
 })

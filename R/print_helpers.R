@@ -177,6 +177,52 @@ get_standard_title <- function(test_name, weights = NULL, suffix = "Results") {
   else paste0(prefix, test_name)
 }
 
+#' Weights labels of the procedures that round case weights
+#'
+#' binomial_test(), chisq_gof(), spearman_rho() and kendall_tau() round each
+#' case weight (see .process_rounded_weights()). When all weights round to 1
+#' the result is the unweighted one and must not be labelled "Weighted".
+#'
+#' @param x Result object with `weights` and `weights_no_effect`
+#' @return .weights_tag(): tag for the compact title; .weights_title():
+#'   `weights` argument for get_standard_title(); .weights_info(): value of
+#'   the "Weights variable" info line
+#' @noRd
+.weights_tag <- function(x) {
+  if (is.null(x$weights)) return("")
+  if (isTRUE(x$weights_no_effect)) {
+    " [Unweighted: all weights round to 1]"
+  } else {
+    " [Weighted]"
+  }
+}
+
+#' @noRd
+.weights_title <- function(x) {
+  if (isTRUE(x$weights_no_effect)) NULL else x$weights
+}
+
+#' @noRd
+.weights_info <- function(x) {
+  if (is.null(x$weights)) return(NULL)
+  if (isTRUE(x$weights_no_effect)) {
+    paste(x$weights, "(all weights round to 1)")
+  } else {
+    x$weights
+  }
+}
+
+#' Footnote on rounded case weights
+#' @noRd
+print_rounded_weights_note <- function(x) {
+  if (is.null(x$weights)) return(invisible(NULL))
+  cat("Note: As in SPSS, each case weight is rounded to a whole number.\n")
+  if (isTRUE(x$weights_no_effect)) {
+    cat("      All weights round to 1, so the results are unweighted.\n")
+  }
+  invisible(NULL)
+}
+
 #' Print standard test parameters
 #' @param params List of parameters (conf.level, alternative, etc.)
 #' @noRd

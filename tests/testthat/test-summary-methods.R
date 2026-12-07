@@ -1570,7 +1570,7 @@ test_that("compact print.binomial_test works", {
 
 test_that("compact print.binomial_test: weighted", {
   result <- binomial_test(survey_data, gender, p = 0.50,
-                          weights = sampling_weight)
+                          weights = sampling_weight * 10)
   output <- expect_compact_print(result, "Binomial")
   expect_true(any(grepl("[Weighted]", output, fixed = TRUE)))
 })

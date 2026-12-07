@@ -581,7 +581,7 @@ test_that("kruskal_wallis grouped + weighted produces output", {
 test_that("binomial_test grouped + weighted produces output", {
   result <- survey_data %>%
     group_by(region) %>%
-    binomial_test(gender, p = 0.5, weights = sampling_weight)
+    binomial_test(gender, p = 0.5, weights = sampling_weight * 10)
   expect_s3_class(result, "binomial_test")
   output <- capture.output(print(result))
   expect_true(length(output) > 0)

@@ -252,6 +252,61 @@ NULL
   list(vector = weights_vec, name = weights_name, data = data)
 }
 
+#' Process weights for the procedures that round case weights (SPSS)
+#'
+#' SPSS NPAR TESTS and NONPAR CORR replicate each case as many times as its
+#' weight, rounded to the nearest integer, indicates. The rounded weights go
+#' into an extra column: rounding the weights column in place would change
+#' the values of that variable when it is analysed as well (everything()).
+#'
+#' Design weights near 1 all round to 1, so the result is the unweighted
+#' one; that, and cases lost because their weight rounds to 0, is said in
+#' a warning (`no_effect` lets the print methods repeat it).
+#'
+#' @inheritParams .process_weights
+#' @return list: name (weights variable, NULL without weights), column (name
+#'   of the column with the rounded weights, or NULL), data, no_effect
+#' @noRd
+.process_rounded_weights <- function(data, weights_quo,
+                                     call = rlang::caller_env()) {
+  info <- .process_weights(data, weights_quo, call = call)
+  if (is.null(info$name)) {
+    return(list(name = NULL, column = NULL, data = info$data,
+                no_effect = FALSE))
+  }
+  w_name <- info$name
+  rounded <- .w_round_case_weights(info$vector)
+  positive <- !is.na(info$vector) & info$vector > 0
+  n_lost <- sum(rounded[positive] == 0)
+
+  if (any(positive) && n_lost == sum(positive)) {
+    cli_abort(c(
+      "All weights of {.var {w_name}} round to 0, so no case is left.",
+      "i" = "As in SPSS, this procedure rounds each case weight to a whole number.",
+      "i" = "Rescale the weights to a mean of 1, e.g. {.code w / mean(w)}."
+    ), call = call)
+  }
+
+  no_effect <- any(positive) && all(rounded[positive] == 1) &&
+    any(info$vector[positive] != 1)
+  if (no_effect) {
+    cli_warn(c(
+      "The weights have no effect: all weights of {.var {w_name}} round to 1.",
+      "i" = "As in SPSS, this procedure rounds each case weight to a whole number, so the result is the unweighted one."
+    ))
+  } else if (n_lost > 0) {
+    cli_warn(c(
+      "{n_lost} case{?s} {?is/are} left out: {?its/their} weight in {.var {w_name}} rounds to 0.",
+      "i" = "As in SPSS, this procedure rounds each case weight to a whole number."
+    ))
+  }
+
+  column <- ".rounded_case_weight"
+  info$data[[column]] <- rounded
+  list(name = w_name, column = column, data = info$data,
+       no_effect = no_effect)
+}
+
 #' Calculate effective sample size for weighted data
 #' @param weights Numeric vector of weights
 #' @return Effective sample size

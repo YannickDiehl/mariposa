@@ -1,5 +1,16 @@
 # mariposa (development version)
 
+## Weighted tests that round case weights, as in SPSS
+
+SPSS rounds each case weight to a whole number in `NPAR TESTS` and
+`NONPAR CORR`. Design weights close to 1 often all round to 1, so that the
+weighted result is the unweighted one. The functions below follow SPSS and
+say so in a warning and in their output.
+
+* `binomial_test()`: the output is no longer labelled "Weighted" when all
+  weights round to 1. Cases whose weight rounds to 0 are reported and cannot
+  determine Group 1, and weights that all round to 0 are an error.
+
 ## Bug fixes
 
 * `unlabel()` works on data with labelled SPSS string variables, which

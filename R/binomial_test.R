@@ -84,10 +84,12 @@
 #'
 #' ## Weighted analyses
 #'
-#' Each case weight is rounded to a whole number before the categories are
-#' counted. With all weights equal to 1 the weighted test reproduces the
-#' unweighted one exactly. Weighted results are not compared with SPSS
-#' output; see \code{vignette("spss-compatibility")}.
+#' As SPSS \code{NPAR TESTS} does, \code{binomial_test()} rounds each case
+#' weight to a whole number and counts the case that many times. A weight
+#' that rounds to 0 removes the case. Design weights close to 1 often all
+#' round to 1; the result then equals the unweighted test, and a warning and
+#' the output say so. \code{\link{frequency}()} shows the proportions with
+#' unrounded weights.
 #'
 #' @seealso
 #' \code{\link[stats]{binom.test}} for the base R exact binomial test.
@@ -148,29 +150,21 @@ binomial_test <- function(data, ..., p = 0.50, weights = NULL,
   vars <- .process_variables(data, ...)
   var_names <- names(vars)
 
-  # Process weights using centralized helper
-  weights_info <- .process_weights(data, rlang::enquo(weights))
+  # Case weights are rounded to whole numbers (SPSS NPAR TESTS)
+  weights_info <- .process_rounded_weights(data, rlang::enquo(weights))
   data <- weights_info$data
-  w_name <- weights_info$name
+  w_col <- weights_info$column
 
   # Helper function to perform binomial test for a single variable
   perform_single_binomial <- function(data, var_name, weight_name = NULL,
                                        test_prop = 0.50, conf_level = 0.95) {
     x <- data[[var_name]]
 
-    # Handle weights
-    if (!is.null(weight_name)) {
-      w <- data[[weight_name]]
-      valid_idx <- !is.na(x) & !is.na(w)
-      x <- x[valid_idx]
-      w <- w[valid_idx]
-      first <- which(w > 0)[1]
-    } else {
-      first <- 1L
-      valid_idx <- !is.na(x)
-      x <- x[valid_idx]
-    }
-    if (is.na(first)) first <- 1L
+    # Valid cases; a case whose weight rounds to 0 does not exist for SPSS
+    w <- if (is.null(weight_name)) rep(1, length(x)) else data[[weight_name]]
+    valid_idx <- !is.na(x) & !is.na(w) & w > 0
+    x <- x[valid_idx]
+    w <- w[valid_idx]
 
     # Observed categories in SPSS order (by code), with value labels
     x <- .np_factor(x)
@@ -185,22 +179,12 @@ binomial_test <- function(data, ..., p = 0.50, weights = NULL,
 
     # Group 1 = category of the first valid case, as SPSS defines it ("the
     # first value encountered in the data"); the test proportion refers to it
-    cat1 <- as.character(x[first])
+    cat1 <- as.character(x[1])
     cat2 <- setdiff(cats, cat1)
 
-    if (is.null(weight_name)) {
-      # Unweighted
-      n1 <- sum(x == cat1)
-      n2 <- sum(x == cat2)
-      n_total <- n1 + n2
-    } else {
-      # Weighted: SPSS rounds individual weights to integers first,
-      # then sums as frequency weights
-      w_rounded <- .w_round_case_weights(w)
-      n1 <- sum(w_rounded[x == cat1])
-      n2 <- sum(w_rounded[x == cat2])
-      n_total <- n1 + n2
-    }
+    n1 <- sum(w[x == cat1])
+    n2 <- sum(w[x == cat2])
+    n_total <- n1 + n2
 
     # Observed proportion of Group 1
     obs_prop1 <- n1 / n_total
@@ -272,11 +256,11 @@ binomial_test <- function(data, ..., p = 0.50, weights = NULL,
     rows <- lapply(var_names, function(var_name) {
       if (strict) {
         return(result_row(var_name, perform_single_binomial(
-          data, var_name, w_name, p, conf.level)))
+          data, var_name, w_col, p, conf.level)))
       }
       tryCatch(
         result_row(var_name, perform_single_binomial(
-          data, var_name, w_name, p, conf.level)),
+          data, var_name, w_col, p, conf.level)),
         error = function(e) {
           where <- .np_where(key)
           reason <- .np_error_reason(e)
@@ -304,7 +288,8 @@ binomial_test <- function(data, ..., p = 0.50, weights = NULL,
     results = results,
     variables = var_names,
     p = p,
-    weights = w_name,
+    weights = weights_info$name,
+    weights_no_effect = weights_info$no_effect,
     is_grouped = is_grouped,
     groups = grp_vars,
     conf.level = conf.level
@@ -413,7 +398,7 @@ binomial_test <- function(data, ..., p = 0.50, weights = NULL,
 #' @export
 #' @method print binomial_test
 print.binomial_test <- function(x, digits = 3, ...) {
-  weighted_tag <- if (!is.null(x$weights)) " [Weighted]" else ""
+  weighted_tag <- .weights_tag(x)
   results <- x$results
   results$p_value <- as.numeric(results$p_value)
 
@@ -506,7 +491,7 @@ print.summary.binomial_test <- function(x, ...) {
   digits <- x$digits
 
   # Determine test type using standardized helper
-  weights_name <- x$weights
+  weights_name <- .weights_title(x)
   test_type <- get_standard_title("Binomial Test", weights_name, "Results")
   print_header(test_type, newline_before = FALSE)
 
@@ -527,7 +512,7 @@ print.summary.binomial_test <- function(x, ...) {
   test_info <- list(
     "Test proportion" = x$p,
     "Confidence level" = sprintf("%.1f%%", x$conf.level * 100),
-    "Weights variable" = weights_name
+    "Weights variable" = .weights_info(x)
   )
   print_info_section(test_info)
   cat("\n")
@@ -554,7 +539,7 @@ print.summary.binomial_test <- function(x, ...) {
         .print_bt_block(
           var_name = group_results$Variable[j],
           row_data = group_results[j, ],
-          weights = x$weights,
+          weights = weights_name,
           digits = digits,
           show_categories = show_categories,
           show_results = show_results
@@ -568,7 +553,7 @@ print.summary.binomial_test <- function(x, ...) {
       .print_bt_block(
         var_name = valid_results$Variable[i],
         row_data = valid_results[i, ],
-        weights = x$weights,
+        weights = weights_name,
         digits = digits,
         show_categories = show_categories,
         show_results = show_results
@@ -576,8 +561,8 @@ print.summary.binomial_test <- function(x, ...) {
     }
   }
 
-  if (!is.null(x$weights) && (show_categories || show_results)) {
-    cat("Note: Weighted analysis uses rounded frequency weights.\n")
+  if (show_categories || show_results) {
+    print_rounded_weights_note(x)
   }
 
   if (show_results) {

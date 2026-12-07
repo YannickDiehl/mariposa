@@ -1,0 +1,81 @@
+# =============================================================================
+# SPSS case-weight rounding (NPAR TESTS, NONPAR CORR)
+# =============================================================================
+# SPSS replicates each case "as many times as indicated by the weight value
+# rounded to the nearest integer" in NPAR TESTS and NONPAR CORR (IBM SPSS
+# Statistics Algorithms). The oracle of this file is therefore the data set
+# with every case repeated round(weight) times, analysed without weights.
+#
+# Design weights near 1 (ALLBUS wghtpew: 0.50-1.25) all round to 1. The
+# result is then the unweighted one, which the output has to say.
+# =============================================================================
+
+library(testthat)
+library(dplyr)
+library(mariposa)
+
+data(survey_data, envir = environment())
+
+set.seed(20261207)
+wide <- survey_data
+wide$w <- round(exp(rnorm(nrow(wide), 0, 0.8)), 2)
+wide$w[wide$w %% 1 == 0.5] <- 1           # halves are not the subject here
+wide$w_int <- pmax(1, round(wide$w))
+expanded <- wide[rep(seq_len(nrow(wide)), round(wide$w)), ]
+
+near_one <- mutate(survey_data, w = sampling_weight)   # 0.70-1.40
+no_effect_tag <- "[Unweighted: all weights round to 1]"
+
+out_of <- function(x) capture.output(print(x))
+
+# ---- binomial_test -----------------------------------------------------------
+
+test_that("binomial_test equals the test on replicated cases", {
+  # Group 1 is the first case that is still there after rounding: the first
+  # case of `wide` may have a weight that rounds to 0
+  for (p in c(0.5, 0.45)) {
+    rw <- suppressWarnings(binomial_test(wide, gender, p = p, weights = w))
+    ru <- binomial_test(expanded, gender, p = p)
+    expect_equal(as.data.frame(rw), as.data.frame(ru))
+  }
+  first_dropped <- data.frame(x = c(0, 1, 1, 1, 0, 0), w = c(0.2, 1, 1, 1, 1, 1))
+  r <- suppressWarnings(binomial_test(first_dropped, x, weights = w))
+  expect_identical(r$results$cat1_name, "1")
+})
+
+test_that("binomial_test says when the weights have no effect", {
+  expect_warning(r <- binomial_test(near_one, gender, weights = w),
+                 "no effect")
+  expect_true(any(grepl(no_effect_tag, out_of(r), fixed = TRUE)))
+  s <- out_of(summary(r))
+  expect_false(any(grepl("Weighted", s, fixed = TRUE)))
+  expect_true(any(grepl("w (all weights round to 1)", s, fixed = TRUE)))
+  # weights that change the counts keep the label
+  r <- suppressWarnings(binomial_test(wide, gender, weights = w))
+  expect_true(any(grepl("[Weighted]", out_of(r), fixed = TRUE)))
+  expect_true(any(grepl("rounded to a whole number", out_of(summary(r)))))
+})
+
+test_that("whole-number weights are used without a warning", {
+  expect_no_warning(r <- binomial_test(wide, gender, weights = w_int))
+  expect_true(any(grepl("[Weighted]", out_of(r), fixed = TRUE)))
+  ones <- mutate(survey_data, w = 1)
+  expect_no_warning(r <- binomial_test(ones, gender, weights = w))
+})
+
+test_that("cases whose weight rounds to 0 are reported", {
+  d <- mutate(survey_data, w = ifelse(row_number() <= 10, 0.3, 2))
+  expect_warning(r <- binomial_test(d, gender, weights = w), "10 cases")
+  expect_equal(r$results$n_total, 2 * (nrow(d) - 10))
+})
+
+test_that("weights that all round to 0 are an error, not p = 1 with N = 0", {
+  d <- mutate(survey_data, w = sampling_weight / sum(sampling_weight))
+  expect_error(binomial_test(d, gender, weights = w), "round to 0")
+})
+
+test_that("the weights variable itself stays unrounded as a test variable", {
+  d <- data.frame(x = rep(c(1.2, 0.8), c(30, 20)))
+  r <- suppressWarnings(binomial_test(d, x, weights = x))
+  expect_setequal(c(r$results$cat1_name, r$results$cat2_name), c("0.8", "1.2"))
+})
