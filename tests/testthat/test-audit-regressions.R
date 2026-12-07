@@ -740,7 +740,7 @@ test_that("kendall_tau pair counts match a brute-force pair loop (weighted and u
     tot <- num <- tx <- ty <- 0
     n <- length(x)
     for (i in 1:(n - 1)) for (j in (i + 1):n) {
-      pw <- sqrt(w[i] * w[j]); dx <- sign(x[i] - x[j]); dy <- sign(y[i] - y[j])
+      pw <- w[i] * w[j]; dx <- sign(x[i] - x[j]); dy <- sign(y[i] - y[j])
       tot <- tot + pw; num <- num + pw * dx * dy
       if (dx == 0) tx <- tx + pw
       if (dy == 0) ty <- ty + pw
@@ -756,8 +756,9 @@ test_that("kendall_tau pair counts match a brute-force pair loop (weighted and u
 
   expect_equal(kendall_tau(d, x, y)$correlations$tau[1],
                brute(x, y, rep(1, n)), tolerance = 1e-12)
-  expect_equal(kendall_tau(d, x, y, weights = w)$correlations$tau[1],
-               brute(x, y, w), tolerance = 1e-12)
+  # each case counts round(w) times (SPSS NONPAR CORR)
+  tau_w <- suppressWarnings(kendall_tau(d, x, y, weights = w))$correlations$tau[1]
+  expect_equal(tau_w, brute(x, y, round(w)), tolerance = 1e-12)
   # continuous data (no ties) as well
   z <- rnorm(n)
   expect_equal(kendall_tau(dplyr::tibble(z = z, y = y), z, y)$correlations$tau[1],

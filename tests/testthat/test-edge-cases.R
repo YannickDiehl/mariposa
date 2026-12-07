@@ -395,7 +395,7 @@ test_that("spearman_rho matrix with 4+ vars", {
 })
 
 test_that("kendall_tau weighted single pair", {
-  result <- kendall_tau(survey_data, age, income, weights = sampling_weight)
+  result <- kendall_tau(survey_data, age, income, weights = sampling_weight * 10)
   expect_s3_class(result, "kendall_tau")
 })
 

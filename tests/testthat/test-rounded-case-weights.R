@@ -126,3 +126,40 @@ test_that("a weights variable in the selection is correlated unrounded", {
   ru <- spearman_rho(near_one, age, w)
   expect_equal(rw$correlations$rho, ru$correlations$rho)
 })
+
+# ---- kendall_tau -------------------------------------------------------------
+
+test_that("kendall_tau equals tau-b, z and p of replicated cases", {
+  for (use in c("pairwise", "listwise")) {
+    for (alt in c("two.sided", "less")) {
+      rw <- suppressWarnings(kendall_tau(
+        wide, life_satisfaction, income, trust_media, weights = w,
+        use = use, alternative = alt))
+      ru <- kendall_tau(expanded, life_satisfaction, income, trust_media,
+                        use = use, alternative = alt)
+      expect_equal(cor_table(rw), cor_table(ru))
+      expect_equal(rw$matrices[[1]]$n_obs, ru$matrices[[1]]$n_obs)
+    }
+  }
+  # against stats::cor.test() as an independent implementation
+  ref <- suppressWarnings(stats::cor.test(
+    expanded$life_satisfaction, expanded$trust_media, method = "kendall",
+    exact = FALSE))
+  r <- suppressWarnings(
+    kendall_tau(wide, life_satisfaction, trust_media, weights = w))$correlations
+  expect_equal(c(r$tau, r$z_score, r$p_value),
+               unname(c(ref$estimate, ref$statistic, ref$p.value)))
+})
+
+test_that("kendall_tau says whether the weights are used", {
+  expect_warning(r <- kendall_tau(near_one, age, income, weights = w),
+                 "no effect")
+  expect_true(any(grepl(no_effect_tag, out_of(r), fixed = TRUE)))
+  expect_false(any(grepl("Weighted", out_of(summary(r)), fixed = TRUE)))
+
+  r <- suppressWarnings(kendall_tau(wide, age, income, weights = w))
+  expect_true(any(grepl("[Weighted]", out_of(r), fixed = TRUE)))
+  s <- out_of(summary(r))
+  expect_true(any(grepl("Weighted Kendall", s, fixed = TRUE)))
+  expect_true(any(grepl("rounded to a whole number", s)))
+})

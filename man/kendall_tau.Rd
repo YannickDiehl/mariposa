@@ -21,9 +21,10 @@ correlation or more for a correlation matrix. You can use helpers like
 \code{starts_with("trust")}. Numeric variables or ordered factors
 (ranked by their level order).}
 
-\item{weights}{Optional survey weights for population-representative
-results. Give a column name (unquoted or as a string), an expression such
-as \code{sampling_weight * 2}, or a numeric vector with one weight per row.}
+\item{weights}{Optional survey weights, rounded to whole numbers as in
+SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+string), an expression such as \code{sampling_weight * 2}, or a numeric
+vector with one weight per row.}
 
 \item{alternative}{Direction of the test:
 \itemize{
@@ -53,8 +54,7 @@ for weighted correlations, grouped data, and multiple variable pairs. Provides
 significance testing and SPSS-compatible output formatting.
 
 The function computes tau-b, which is adjusted for ties and is particularly suitable
-for ordinal data or when the assumptions of Pearson correlation are not met. For weighted
-correlations, it uses survey-weighted rank calculations.
+for ordinal data or when the assumptions of Pearson correlation are not met.
 }
 \details{
 \subsection{Understanding the Results}{
@@ -88,19 +88,17 @@ Choose Kendall's tau when:
 \item Your data is ordinal (ranked categories)
 \item You have a small sample size (< 30 observations)
 \item Your data has outliers that might affect Pearson correlation
+\item You want a more conservative measure than Spearman's rho
 }
 }
 
 \subsection{Weighted analyses}{
 
-The weighted tau-b is an exact frequency-weighted computation and
-reproduces the unweighted tau when all weights equal 1; its z statistic
-and p-value use a normal approximation without tie correction. Weighted
-results are not compared with SPSS output; see
-\code{vignette("spss-compatibility")}.
-\itemize{
-\item You want a more conservative measure than Spearman's rho
-}
+As SPSS \code{NONPAR CORR} does, \code{kendall_tau()} rounds each case
+weight to a whole number and counts the case that many times. A weight
+that rounds to 0 removes the case. Design weights close to 1 often all
+round to 1; the result then equals the unweighted correlation, and a
+warning and the output say so.
 }
 }
 \examples{
@@ -120,9 +118,10 @@ mini_survey \%>\%
 mini_survey \%>\%
   kendall_tau(life_satisfaction, political_orientation, trust_media)
 
-# Weighted correlations
-mini_survey \%>\%
-  kendall_tau(age, income, weights = sampling_weight)
+# Weights: here the number of respondents per combination of answers
+survey_data \%>\%
+  count(life_satisfaction, trust_media) \%>\%
+  kendall_tau(life_satisfaction, trust_media, weights = n)
 
 # Listwise deletion for missing data
 mini_survey \%>\%
@@ -140,12 +139,11 @@ mini_survey \%>\%
 
 # Using tidyselect helpers for ordinal variables
 mini_survey \%>\%
-  kendall_tau(starts_with("trust"), weights = sampling_weight)
+  kendall_tau(starts_with("trust"))
 
 # --- Three-layer output ---
 result <- mini_survey \%>\%
-  kendall_tau(life_satisfaction, political_orientation, trust_media,
-              weights = sampling_weight)
+  kendall_tau(life_satisfaction, political_orientation, trust_media)
 result              # compact one-line overview
 summary(result)     # full correlation, p-value, and N matrices
 summary(result, pvalue_matrix = FALSE)  # hide p-values

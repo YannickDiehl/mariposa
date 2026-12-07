@@ -220,16 +220,16 @@ test_that("spearman_rho: weights == 1 reproduces unweighted rho/p", {
   expect_equal(rw$p_value, ru$p_value, tolerance = TOL)
 })
 
-test_that("kendall_tau: weights == 1 reproduces unweighted tau (tau ONLY)", {
+test_that("kendall_tau: weights == 1 reproduces unweighted tau/z/p", {
   # This is the exact reduction that Bug 1 (double-tied pairs missing from
   # the tau-b denominator) violated - ord1/ord2 are heavily double-tied
-  # 4-level ordinals precisely to exercise the ties_both term.
-  # NOTE: only tau is asserted exactly. The weighted z/p use a documented
-  # no-ties approximation (see R/kendall_tau.R) and intentionally do NOT
-  # reduce to the tie-corrected unweighted z/p at w == 1.
+  # 4-level ordinals precisely to exercise the ties_both term. The weighted
+  # z/p once omitted the tie correction: 14% false positives at p < .05.
   rw <- kendall_tau(inv_data, ord1, ord2, weights = w1)$correlations
   ru <- kendall_tau(inv_data, ord1, ord2)$correlations
-  expect_equal(rw$tau, ru$tau, tolerance = TOL)
+  expect_equal(rw$tau,     ru$tau,     tolerance = TOL)
+  expect_equal(rw$z_score, ru$z_score, tolerance = TOL)
+  expect_equal(rw$p_value, ru$p_value, tolerance = TOL)
 })
 
 

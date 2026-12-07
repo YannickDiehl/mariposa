@@ -137,44 +137,41 @@
 
 #' Kendall pair sums for tau-b (weighted or unweighted)
 #'
-#' Every pair (i, j) carries weight s_i * s_j with s = sqrt(w) (s = 1
-#' unweighted) - the sqrt(w_i * w_j) pair weighting of the weighted tau-b.
-#' Because that weight is separable, all pair sums follow from per-cell
-#' masses of the (x, y) cross-classification instead of an O(n^2) loop over
-#' pairs: O(n log n + k_x * k_y) time and O(k_y) extra memory, where k is
-#' the number of distinct values. Unweighted results are exact integer
-#' counts (P - Q, n0, Tx + Txy, ...).
+#' Each case counts w times (w = 1 unweighted), so the sums are those of the
+#' data set with replicated cases; copies of one case are tied pairs. All
+#' pair sums follow from the counts of the (x, y) cross-classification
+#' instead of an O(n^2) loop over pairs: O(n log n + k_x * k_y) time and
+#' O(k_y) extra memory, where k is the number of distinct values.
 #'
 #' @param x,y Numeric vectors without NAs (bare numbers, see .plain_numeric)
-#' @param w Positive weights without NAs, or NULL for unweighted
-#' @return list: n0 = total pair weight, S = concordant - discordant,
-#'   untied_x = pair weight not tied on x (n0 - Tx - Txy), untied_y
-#'   likewise for y; untied_* is exactly 0 for a constant variable
+#' @param w Positive whole-number weights without NAs, or NULL for unweighted
+#' @return list: n0 = number of pairs, S = concordant - discordant,
+#'   untied_x = pairs not tied on x (n0 - Tx - Txy), untied_y likewise for
+#'   y; untied_* is exactly 0 for a constant variable
 #' @noRd
 .kendall_pair_counts <- function(x, y, w = NULL) {
-  s <- if (is.null(w)) rep(1, length(x)) else sqrt(w)
+  if (is.null(w)) w <- rep(1, length(x))
   xr <- match(x, sort(unique(x)))
   yr <- match(y, sort(unique(y)))
   kx <- max(xr)
   ky <- max(yr)
 
-  # Mass (sum s) and sum s^2 per occupied cell; cells ordered by x, then y
+  # Cases per occupied cell; cells ordered by x, then y
   key <- (xr - 1) * ky + yr
   ukey <- sort(unique(key))
-  cells <- rowsum(cbind(s, s^2), key)
+  m <- as.numeric(rowsum(w, key))
   cx <- (ukey - 1) %/% ky + 1
   cy <- (ukey - 1) %% ky + 1
-  m <- cells[, 1]
 
-  # Pairs within a set of observations: ((sum s)^2 - sum s^2) / 2
-  pair_mass <- function(mass) sum(mass[, 1]^2 - mass[, 2]) / 2
-  n0 <- (sum(s)^2 - sum(s^2)) / 2
-  untied_x <- if (kx == 1) 0 else n0 - pair_mass(rowsum(cells, cx))
-  untied_y <- if (ky == 1) 0 else n0 - pair_mass(rowsum(cells, cy))
+  # Pairs within groups of n cases: n (n - 1) / 2 each
+  n_pairs <- function(n) sum(n * (n - 1)) / 2
+  n0 <- n_pairs(sum(m))
+  untied_x <- if (kx == 1) 0 else n0 - n_pairs(rowsum(m, cx))
+  untied_y <- if (ky == 1) 0 else n0 - n_pairs(rowsum(m, cy))
 
-  # S: sweep x upwards; `cnt` holds the mass of already-swept (smaller-x)
-  # cells per y rank, so a cell pairs concordantly with the swept mass
-  # below its y and discordantly with the mass above it.
+  # S: sweep x upwards; `cnt` holds the cases of already-swept (smaller-x)
+  # cells per y rank, so a cell pairs concordantly with the swept cases
+  # below its y and discordantly with those above it.
   cnt <- numeric(ky)
   S <- 0
   for (idx in split(seq_along(ukey), cx)) {

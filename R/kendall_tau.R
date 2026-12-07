@@ -6,17 +6,17 @@
 #' significance testing and SPSS-compatible output formatting.
 #'
 #' The function computes tau-b, which is adjusted for ties and is particularly suitable
-#' for ordinal data or when the assumptions of Pearson correlation are not met. For weighted
-#' correlations, it uses survey-weighted rank calculations.
+#' for ordinal data or when the assumptions of Pearson correlation are not met.
 #'
 #' @param data Your survey data (a data frame or tibble)
 #' @param ... The variables you want to correlate. List two for a single
 #'   correlation or more for a correlation matrix. You can use helpers like
 #'   \code{starts_with("trust")}. Numeric variables or ordered factors
 #'   (ranked by their level order).
-#' @param weights Optional survey weights for population-representative
-#'   results. Give a column name (unquoted or as a string), an expression such
-#'   as \code{sampling_weight * 2}, or a numeric vector with one weight per row.
+#' @param weights Optional survey weights, rounded to whole numbers as in
+#'   SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+#'   string), an expression such as \code{sampling_weight * 2}, or a numeric
+#'   vector with one weight per row.
 #' @param alternative Direction of the test:
 #'   \itemize{
 #'     \item \code{"two.sided"} (default): Two-tailed test
@@ -62,15 +62,15 @@
 #' - Your data is ordinal (ranked categories)
 #' - You have a small sample size (< 30 observations)
 #' - Your data has outliers that might affect Pearson correlation
+#' - You want a more conservative measure than Spearman's rho
+#'
 #' ## Weighted analyses
 #'
-#' The weighted tau-b is an exact frequency-weighted computation and
-#' reproduces the unweighted tau when all weights equal 1; its z statistic
-#' and p-value use a normal approximation without tie correction. Weighted
-#' results are not compared with SPSS output; see
-#' \code{vignette("spss-compatibility")}.
-#'
-#' - You want a more conservative measure than Spearman's rho
+#' As SPSS \code{NONPAR CORR} does, \code{kendall_tau()} rounds each case
+#' weight to a whole number and counts the case that many times. A weight
+#' that rounds to 0 removes the case. Design weights close to 1 often all
+#' round to 1; the result then equals the unweighted correlation, and a
+#' warning and the output say so.
 #'
 #' @examples
 #' # Load required packages and data
@@ -89,9 +89,10 @@
 #' mini_survey %>%
 #'   kendall_tau(life_satisfaction, political_orientation, trust_media)
 #'
-#' # Weighted correlations
-#' mini_survey %>%
-#'   kendall_tau(age, income, weights = sampling_weight)
+#' # Weights: here the number of respondents per combination of answers
+#' survey_data %>%
+#'   count(life_satisfaction, trust_media) %>%
+#'   kendall_tau(life_satisfaction, trust_media, weights = n)
 #'
 #' # Listwise deletion for missing data
 #' mini_survey %>%
@@ -109,12 +110,11 @@
 #'
 #' # Using tidyselect helpers for ordinal variables
 #' mini_survey %>%
-#'   kendall_tau(starts_with("trust"), weights = sampling_weight)
+#'   kendall_tau(starts_with("trust"))
 #'
 #' # --- Three-layer output ---
 #' result <- mini_survey %>%
-#'   kendall_tau(life_satisfaction, political_orientation, trust_media,
-#'               weights = sampling_weight)
+#'   kendall_tau(life_satisfaction, political_orientation, trust_media)
 #' result              # compact one-line overview
 #' summary(result)     # full correlation, p-value, and N matrices
 #' summary(result, pvalue_matrix = FALSE)  # hide p-values
@@ -157,7 +157,10 @@ kendall_tau <- function(data, ..., weights = NULL,
   )
 }
 
-#' Calculate one weighted/unweighted Kendall's tau-b pair
+#' Calculate one Kendall's tau-b pair (SPSS NONPAR CORR convention)
+#'
+#' Weights are whole numbers (rounded case weights): each case counts w
+#' times, in the pair counts as well as in the tie corrections.
 #' @noRd
 .kendall_pair <- function(x, y, w = NULL, alternative = "two.sided") {
   # Remove missing values (and zero weights, which contribute no pairs)
@@ -165,9 +168,9 @@ kendall_tau <- function(data, ..., weights = NULL,
   if (!is.null(w)) valid <- valid & !is.na(w) & w > 0
   x <- x[valid]
   y <- y[valid]
-  if (!is.null(w)) w <- w[valid]
+  w <- w[valid]
 
-  n <- length(x)
+  n <- if (is.null(w)) length(x) else sum(w)
   if (n < 2) {
     return(list(
       tau = NA_real_,
@@ -177,80 +180,53 @@ kendall_tau <- function(data, ..., weights = NULL,
     ))
   }
 
-  # Concordance sums over all pairs (pair weight sqrt(w_i * w_j) when
-  # weighted, exact integer counts otherwise) - see .kendall_pair_counts()
-  # in kernels-weighted.R. Tau-b excludes pairs tied on x (resp. y),
-  # including pairs tied on both, from each denominator factor:
-  # sqrt((n0 - Tx - Txy) * (n0 - Ty - Txy)). With weights == 1 the weighted
-  # tau reduces exactly to the unweighted tau-b.
+  # Concordant minus discordant pairs, see .kendall_pair_counts() in
+  # kernels-weighted.R. Tau-b excludes pairs tied on x (resp. y), including
+  # pairs tied on both, from each denominator factor:
+  # sqrt((n0 - Tx - Txy) * (n0 - Ty - Txy)).
   cnt <- .kendall_pair_counts(x, y, w)
   denominator <- sqrt(cnt$untied_x * cnt$untied_y)
 
+  # Undefined coefficient (a variable with no untied pairs): NA, not 0
   if (denominator == 0) {
-    # Undefined coefficient (a variable with no untied pairs); NA, not 0
-    tau <- NA_real_
-  } else {
-    tau <- cnt$S / denominator
-  }
-
-  # Weighted: SPSS frequency-weight N; unweighted: actual sample size
-  n_eff <- if (!is.null(w)) sum(w) else n
-
-  # Undefined coefficient (e.g. constant variable): return NA row
-  if (is.na(tau)) {
     return(list(
       tau = NA_real_,
       p_value = NA_real_,
       z_score = NA_real_,
-      n = n_eff
+      n = n
     ))
   }
 
   # Ensure tau is within valid range
-  tau <- max(-1, min(1, tau))
+  tau <- max(-1, min(1, cnt$S / denominator))
 
-  # Calculate z-score for significance test using SPSS-compatible method
-  if (!is.null(w)) {
-    # Weighted: simplified no-ties approximation with n_eff = sum(w).
-    # (The former small/large-n branch was algebraically identical:
-    # 2*(2n+5) == 4n+10.)
-    # NOTE: the weighted tau itself is exact (tie-corrected tau-b), but this
-    # z score and the resulting p-value are APPROXIMATE - the variance omits
-    # tie corrections and treats sum(w) as a sample size. Do not expect the
-    # weighted z/p to equal the unweighted values at weights == 1.
-    se_tau <- sqrt((4 * n_eff + 10) / (9 * n_eff * (n_eff - 1)))
+  # Variance of tau for the significance test
+  if (n < 10) {
+    # Small sample - use simpler approximation
+    var_tau <- (4 * n + 10) / (9 * n * (n - 1))
   } else {
-    # For unweighted, use SPSS-compatible variance calculation with tie corrections
-    # Get frequency tables for tie corrections
-    x_freq <- table(x)
-    y_freq <- table(y)
+    # Large sample with tie correction: Var(S) per Kendall & Gibbons (1990),
+    # eq. 4.12 (same formula as SPSS and stats::cor.test), t and u = cases
+    # per tied value of x and y:
+    #   Var(S) = [n(n-1)(2n+5) - sum t(t-1)(2t+5) - sum u(u-1)(2u+5)] / 18
+    #          + [sum t(t-1)(t-2) * sum u(u-1)(u-2)] / [9n(n-1)(n-2)]
+    #          + [sum t(t-1) * sum u(u-1)] / [2n(n-1)]
+    ones <- if (is.null(w)) rep(1, length(x)) else w
+    x_freq <- as.numeric(rowsum(ones, x))
+    y_freq <- as.numeric(rowsum(ones, y))
+    var0 <- n * (n - 1) * (2 * n + 5) / 18
+    var1 <- sum(x_freq * (x_freq - 1) * (2 * x_freq + 5)) / 18
+    var2 <- sum(y_freq * (y_freq - 1) * (2 * y_freq + 5)) / 18
+    var3 <- sum(x_freq * (x_freq - 1) * (x_freq - 2)) *
+      sum(y_freq * (y_freq - 1) * (y_freq - 2)) /
+      (9 * n * (n - 1) * (n - 2))
+    var4 <- sum(x_freq * (x_freq - 1)) * sum(y_freq * (y_freq - 1)) /
+      (2 * n * (n - 1))
 
-    # Variance formula from Kendall & Gibbons (1990) - SPSS method
-    if (n < 10) {
-      # Small sample - use simpler approximation
-      var_tau <- (4 * n + 10) / (9 * n * (n - 1))
-    } else {
-      # Large sample with tie correction
-      # Var(S) per Kendall & Gibbons (1990), eq. 4.12 (same formula as
-      # SPSS and stats::cor.test):
-      #   Var(S) = [n(n-1)(2n+5) - sum t(t-1)(2t+5) - sum u(u-1)(2u+5)] / 18
-      #          + [sum t(t-1)(t-2) * sum u(u-1)(u-2)] / [9n(n-1)(n-2)]
-      #          + [sum t(t-1) * sum u(u-1)] / [2n(n-1)]
-      var0 <- n * (n - 1) * (2 * n + 5) / 18
-      var1 <- sum(x_freq * (x_freq - 1) * (2 * x_freq + 5)) / 18
-      var2 <- sum(y_freq * (y_freq - 1) * (2 * y_freq + 5)) / 18
-      var3 <- sum(x_freq * (x_freq - 1) * (x_freq - 2)) *
-        sum(y_freq * (y_freq - 1) * (y_freq - 2)) /
-        (9 * n * (n - 1) * (n - 2))
-      var4 <- sum(x_freq * (x_freq - 1)) * sum(y_freq * (y_freq - 1)) /
-        (2 * n * (n - 1))
-
-      var_tau <- (var0 - var1 - var2) + var3 + var4
-      var_tau <- var_tau / (cnt$untied_x * cnt$untied_y)
-    }
-
-    se_tau <- sqrt(var_tau)
+    var_tau <- (var0 - var1 - var2) + var3 + var4
+    var_tau <- var_tau / (cnt$untied_x * cnt$untied_y)
   }
+  se_tau <- sqrt(var_tau)
 
   if (!is.na(se_tau) && se_tau > 0) {
     z_score <- tau / se_tau
@@ -267,15 +243,11 @@ kendall_tau <- function(data, ..., weights = NULL,
     p_value <- pnorm(z_score)
   }
 
-  # For weighted correlations, report sum of weights as N (SPSS compatibility)
-  # For unweighted, report actual sample size
-  n_report <- if (!is.null(w)) round(n_eff) else n
-
   return(list(
     tau = tau,
     p_value = p_value,
     z_score = z_score,
-    n = n_report
+    n = n
   ))
 }
 
@@ -284,8 +256,10 @@ kendall_tau <- function(data, ..., weights = NULL,
 .kendall_tau_spec <- list(
   class_name = "kendall_tau",
   ordinal_ok = TRUE,
+  round_weights = TRUE,
   result_names = c("correlations", "n_obs", "matrices", "variables", "weights",
-                   "alternative", "use", "is_grouped", "groups", "group_keys"),
+                   "weights_no_effect", "alternative", "use", "is_grouped",
+                   "groups", "group_keys"),
   matrices = list(
     tau      = list(init = NA_real_,    diag = 1),
     p_values = list(init = NA_real_,    diag = 0),
@@ -314,7 +288,7 @@ kendall_tau <- function(data, ..., weights = NULL,
   verbose_title = "Kendall's Tau-b Correlation",
   info = function(x) {
     list(
-      "Weights variable" = x$weights,
+      "Weights variable" = .weights_info(x),
       "Missing data handling" = paste(x$use, "deletion"),
       "Alternative hypothesis" = x$alternative
     )

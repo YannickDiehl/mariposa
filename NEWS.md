@@ -14,6 +14,10 @@ say so in a warning and in their output.
 * `spearman_rho()` uses the rounded weights; before, weights only selected
   cases. Results change when weights round to other values than 1.
 
+* `kendall_tau()` uses the rounded weights, and its weighted z and p-value
+  include the correction for ties. Before, weighted p-values were too small
+  for variables with many ties, such as rating scales.
+
 ## Bug fixes
 
 * `unlabel()` works on data with labelled SPSS string variables, which

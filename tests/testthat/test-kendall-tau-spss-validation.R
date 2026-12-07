@@ -11,12 +11,11 @@
 #   Test  5a     single pair, 5b listwise deletion (Listwise N),
 #         5c     one-tailed (alternative = "greater")
 #
-# Weighted scenarios (Tests 2a, 4a) are R-only Tier-4 baselines, not SPSS
-# parity: mariposa's kendall_tau honours weights, while the weighted NONPAR
-# CORR semantics are pending an SPSS WEIGHT BY reference run.
-#
-# Source audit: kendall_tau.R has no round(sum(w)) bug.
-# Output uses $tau (matrix) not $correlations.
+# WEIGHT BY: NONPAR CORR replicates each case as many times as its rounded
+# weight indicates (IBM SPSS Statistics Algorithms). sampling_weight
+# (0.70-1.40) always rounds to 1, so the weighted tables 2a-2f and 4a-4d
+# repeat 1a-1f and 3a-3d value by value. Weights other than 1 are covered by
+# tests/testthat/test-rounded-case-weights.R (replicated cases).
 # =============================================================================
 
 library(testthat)
@@ -368,42 +367,38 @@ test_that("Test 1f: Kendall 5x5 comprehensive set — matches SPSS", {
 
 
 # =============================================================================
-# SCENARIO 2 — WEIGHTED / UNGROUPED (R-only Tier-4 baseline)
+# SCENARIO 2 — WEIGHTED / UNGROUPED (WEIGHT BY sampling_weight)
 # =============================================================================
 
-test_that("Test 2a: Kendall weighted ungrouped — R-only Tier-4 baseline", {
-  # mariposa kendall_tau DOES honor weights (different from spearman_rho
-  # behaviour), but SPSS NONPAR CORR /KENDALL ignores WEIGHT BY. The two
-  # implementations diverge meaningfully here. mariposa's weighted output
-  # is a separate Tier-4 baseline.
-  #
-  # Re-captured 2026-07: the weighted tau-b denominator previously omitted
-  # double-tied pairs (ties_both) from both factors, deflating |tau|. Fixed
-  # to mirror the unweighted (n0 - Tx - Txy)(n0 - Ty - Txy) formula; the
-  # weights == 1 reduction to unweighted tau is now guarded by the
-  # invariance suite in test-weights-invariance.R. Weighted p remains a
-  # documented no-ties approximation.
-  r <- survey_data |>
-    kendall_tau(life_satisfaction, political_orientation, trust_media,
-                weights = sampling_weight)
-  m <- r$matrices[[1]]
-  baseline <- list(
-    life_political_tau  = -0.004541,  life_political_p  = 0.7473,  life_political_n  = 2241L,
-    life_trust_tau      = 0.022552,   life_trust_p      = 0.1046,  life_trust_n      = 2305L,
-    political_trust_tau = 0.003664,   political_trust_p = 0.7972,  political_trust_n = 2190L,
-    diag_n_life = 2437L, diag_n_pol = 2312L, diag_n_tm = 2382L
-  )
-  # Tier 4 (R-only regression baselines, no SPSS value): plain expects so
-  # the compatibility vignette does not count them as SPSS assertions.
-  # Weighted NONPAR CORR semantics are pending an SPSS WEIGHT BY run.
-  expect_equal(round(m$tau["life_satisfaction","political_orientation"], 3),
-               round(baseline$life_political_tau, 3))
-  expect_equal(round(m$tau["life_satisfaction","trust_media"], 3),
-               round(baseline$life_trust_tau, 3))
-  expect_equal(round(m$tau["political_orientation","trust_media"], 3),
-               round(baseline$political_trust_tau, 3))
-  expect_equal(m$n_obs["life_satisfaction","political_orientation"],
-               baseline$life_political_n)
+weighted_kendall <- function(data, ...) {
+  expect_warning(r <- kendall_tau(data, ..., weights = sampling_weight),
+                 "no effect")
+  r
+}
+
+test_that("Tests 2a-2f: Kendall weighted ungrouped — matches SPSS", {
+  compare_kendall(
+    weighted_kendall(survey_data, life_satisfaction, political_orientation,
+                      trust_media)$matrices[[1]],
+    spss_values$test_1a, "2a: weighted")
+  compare_kendall(
+    weighted_kendall(survey_data, income, age, life_satisfaction)$matrices[[1]],
+    spss_values$test_1b, "2b: weighted")
+  compare_kendall(
+    weighted_kendall(survey_data, trust_government, trust_media,
+                      trust_science)$matrices[[1]],
+    spss_values$test_1c, "2c: weighted")
+  compare_kendall(
+    weighted_kendall(survey_data, political_orientation, trust_government,
+                      trust_media, trust_science)$matrices[[1]],
+    spss_values$test_1d, "2d: weighted")
+  compare_kendall(
+    weighted_kendall(survey_data, income, age)$matrices[[1]],
+    spss_values$test_1e, "2e: weighted")
+  compare_kendall(
+    weighted_kendall(survey_data, life_satisfaction, income, age,
+                      political_orientation, environmental_concern)$matrices[[1]],
+    spss_values$test_1f, "2f: weighted")
 })
 
 
@@ -441,33 +436,23 @@ test_that("Test 3d: Kendall income/age by region — matches SPSS", {
 
 
 # =============================================================================
-# SCENARIO 4 — WEIGHTED / GROUPED by region (R-only Tier-4 baselines)
+# SCENARIO 4 — WEIGHTED / GROUPED by region
 # =============================================================================
 
-test_that("Test 4a: Kendall weighted grouped by region — R-only Tier-4 baselines", {
-  r <- survey_data |>
-    group_by(region) |>
-    kendall_tau(life_satisfaction, political_orientation, trust_media,
-                weights = sampling_weight)
-  regions_in_order <- unique(r$correlations$region)
-
-  # Region-ordered baselines, captured 2026-05-19; re-captured 2026-07
-  # after the weighted tau-b double-tie denominator fix (see Test 2a).
-  baselines <- list(
-    East = list(life_political_tau = 0.005992, n_diag_life = 488L),
-    West = list(life_political_tau = -0.007363, n_diag_life = 1949L)
-  )
-
-  for (i in seq_along(r$matrices)) {
-    rg <- as.character(regions_in_order[i])
-    m  <- r$matrices[[i]]
-    b  <- baselines[[rg]]
-    # Tier 4 (R-only baselines, see Test 2a)
-    expect_equal(round(m$tau["life_satisfaction","political_orientation"], 3),
-                 round(b$life_political_tau, 3))
-    expect_equal(m$n_obs["life_satisfaction","life_satisfaction"],
-                 b$n_diag_life)
-  }
+test_that("Tests 4a-4d: Kendall weighted grouped by region — matches SPSS", {
+  d <- group_by(survey_data, region)
+  compare_kendall_grouped(
+    weighted_kendall(d, life_satisfaction, political_orientation, trust_media),
+    spss_values$test_3a, "4a: weighted")
+  compare_kendall_grouped(
+    weighted_kendall(d, income, age, life_satisfaction),
+    spss_values$test_3b, "4b: weighted")
+  compare_kendall_grouped(
+    weighted_kendall(d, trust_government, trust_media, trust_science),
+    spss_values$test_3c, "4c: weighted")
+  compare_kendall_grouped(
+    weighted_kendall(d, income, age),
+    spss_values$test_3d, "4d: weighted")
 })
 
 

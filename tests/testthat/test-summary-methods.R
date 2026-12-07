@@ -545,7 +545,7 @@ test_that("compact print.kendall_tau: 3+ variables", {
 })
 
 test_that("compact print.kendall_tau: weighted", {
-  result <- kendall_tau(survey_data, age, income, weights = sampling_weight)
+  result <- kendall_tau(survey_data, age, income, weights = sampling_weight * 10)
   output <- expect_compact_print(result, "Kendall's Tau")
   expect_true(any(grepl("Weighted", output, fixed = TRUE)))
 })
