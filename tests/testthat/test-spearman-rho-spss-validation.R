@@ -11,16 +11,11 @@
 #   Test  5a     single pair, 5b listwise deletion (Listwise N),
 #         5c     one-tailed (alternative = "greater")
 #
-# NONPAR CORR family (Spearman) does NOT honor WEIGHT BY — same quirk as
-# NPAR TESTS. SPSS Tests 2a (weighted) produce identical rho/p/N as Tests
-# 1a (unweighted). mariposa's spearman_rho likewise does not produce
-# different weighted output (verified empirically). Tests 2a/4a therefore
-# compare the weighted call against the unweighted 1a/3a reference; no
-# further weighted sections are asserted while the weighted NONPAR CORR
-# semantics are pending an SPSS WEIGHT BY reference run.
-#
-# Source audit (R/spearman_rho.R): n_eff <- n (line 201) for unweighted;
-# weighted path also uses sum(w) appropriately. No round(sum(w)) bug.
+# WEIGHT BY: NONPAR CORR replicates each case as many times as its rounded
+# weight indicates (IBM SPSS Statistics Algorithms). sampling_weight
+# (0.70-1.40) always rounds to 1, so the weighted tables 2a-2f and 4a-4d
+# repeat 1a-1f and 3a-3d value by value. Weights other than 1 are covered by
+# tests/testthat/test-rounded-case-weights.R (replicated cases).
 # =============================================================================
 
 library(testthat)
@@ -374,16 +369,38 @@ test_that("Test 1f: Spearman 5x5 comprehensive set — matches SPSS", {
 
 
 # =============================================================================
-# SCENARIO 2 — WEIGHTED / UNGROUPED (identical to 1a due to NONPAR quirk)
+# SCENARIO 2 — WEIGHTED / UNGROUPED (WEIGHT BY sampling_weight)
 # =============================================================================
 
-test_that("Test 2a: Spearman weighted ungrouped — matches SPSS (NPAR quirk)", {
-  r <- survey_data |>
-    spearman_rho(life_satisfaction, political_orientation, trust_media,
-                 weights = sampling_weight)
-  # SPSS NONPAR CORR ignores WEIGHT BY; reference == unweighted Test 1a.
-  compare_spearman(r$matrices[[1]], spss_values$test_1a,
-                   "2a: weighted ungrouped (SPSS treats as unweighted)")
+weighted_spearman <- function(data, ...) {
+  expect_warning(r <- spearman_rho(data, ..., weights = sampling_weight),
+                 "no effect")
+  r
+}
+
+test_that("Tests 2a-2f: Spearman weighted ungrouped — matches SPSS", {
+  compare_spearman(
+    weighted_spearman(survey_data, life_satisfaction, political_orientation,
+                      trust_media)$matrices[[1]],
+    spss_values$test_1a, "2a: weighted")
+  compare_spearman(
+    weighted_spearman(survey_data, income, age, life_satisfaction)$matrices[[1]],
+    spss_values$test_1b, "2b: weighted")
+  compare_spearman(
+    weighted_spearman(survey_data, trust_government, trust_media,
+                      trust_science)$matrices[[1]],
+    spss_values$test_1c, "2c: weighted")
+  compare_spearman(
+    weighted_spearman(survey_data, political_orientation, trust_government,
+                      trust_media, trust_science)$matrices[[1]],
+    spss_values$test_1d, "2d: weighted")
+  compare_spearman(
+    weighted_spearman(survey_data, income, age)$matrices[[1]],
+    spss_values$test_1e, "2e: weighted")
+  compare_spearman(
+    weighted_spearman(survey_data, life_satisfaction, income, age,
+                      political_orientation, environmental_concern)$matrices[[1]],
+    spss_values$test_1f, "2f: weighted")
 })
 
 
@@ -421,15 +438,23 @@ test_that("Test 3d: Spearman income/age by region — matches SPSS", {
 
 
 # =============================================================================
-# SCENARIO 4 — WEIGHTED / GROUPED by region (identical to 3a)
+# SCENARIO 4 — WEIGHTED / GROUPED by region
 # =============================================================================
 
-test_that("Test 4a: Spearman weighted grouped by region — matches SPSS (NPAR quirk)", {
-  r <- survey_data |>
-    group_by(region) |>
-    spearman_rho(life_satisfaction, political_orientation, trust_media,
-                 weights = sampling_weight)
-  compare_spearman_grouped(r, spss_values$test_3a, "4a: weighted grouped")
+test_that("Tests 4a-4d: Spearman weighted grouped by region — matches SPSS", {
+  d <- group_by(survey_data, region)
+  compare_spearman_grouped(
+    weighted_spearman(d, life_satisfaction, political_orientation, trust_media),
+    spss_values$test_3a, "4a: weighted")
+  compare_spearman_grouped(
+    weighted_spearman(d, income, age, life_satisfaction),
+    spss_values$test_3b, "4b: weighted")
+  compare_spearman_grouped(
+    weighted_spearman(d, trust_government, trust_media, trust_science),
+    spss_values$test_3c, "4c: weighted")
+  compare_spearman_grouped(
+    weighted_spearman(d, income, age),
+    spss_values$test_3d, "4d: weighted")
 })
 
 

@@ -443,10 +443,9 @@ test_that("compact print.spearman_rho: 3+ variables", {
 })
 
 test_that("compact print.spearman_rho: weighted", {
-  result <- spearman_rho(survey_data, age, income, weights = sampling_weight)
+  result <- spearman_rho(survey_data, age, income, weights = sampling_weight * 10)
   output <- expect_compact_print(result, "Spearman Correlation")
-  # weights only filter cases (SPSS NONPAR CORR): no "Weighted" label (0.7.4)
-  expect_false(any(grepl("Weighted", output, fixed = TRUE)))
+  expect_true(any(grepl("[Weighted]", output, fixed = TRUE)))
 })
 
 test_that("compact print.spearman_rho: grouped", {

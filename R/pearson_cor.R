@@ -318,7 +318,6 @@ pearson_cor <- function(data, ..., weights = NULL, conf.level = 0.95,
     list(correlations = res$correlation, p_values = res$p_value,
          n_obs = res$n, ci_lower = res$conf_int[1], ci_upper = res$conf_int[2])
   },
-  diag_n = "weight_sum",
   df_source = "matrices",
   df_cols = c(correlation = "correlations", p_value = "p_values",
               conf_int_lower = "ci_lower", conf_int_upper = "ci_upper",

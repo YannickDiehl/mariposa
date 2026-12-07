@@ -79,3 +79,50 @@ test_that("the weights variable itself stays unrounded as a test variable", {
   r <- suppressWarnings(binomial_test(d, x, weights = x))
   expect_setequal(c(r$results$cat1_name, r$results$cat2_name), c("0.8", "1.2"))
 })
+
+# ---- spearman_rho ------------------------------------------------------------
+
+cor_table <- function(r) {
+  out <- as.data.frame(r)
+  out$n <- as.numeric(out$n)
+  out
+}
+
+test_that("spearman_rho equals the correlation of replicated cases", {
+  for (use in c("pairwise", "listwise")) {
+    for (alt in c("two.sided", "greater")) {
+      rw <- suppressWarnings(spearman_rho(
+        wide, life_satisfaction, income, trust_media, weights = w,
+        use = use, alternative = alt))
+      ru <- spearman_rho(expanded, life_satisfaction, income, trust_media,
+                         use = use, alternative = alt)
+      expect_equal(cor_table(rw), cor_table(ru))
+      expect_equal(rw$matrices[[1]]$n_obs, ru$matrices[[1]]$n_obs)
+    }
+  }
+  rw <- suppressWarnings(
+    spearman_rho(group_by(wide, region), life_satisfaction, income, weights = w))
+  ru <- spearman_rho(group_by(expanded, region), life_satisfaction, income)
+  expect_equal(cor_table(rw), cor_table(ru))
+})
+
+test_that("spearman_rho says whether the weights are used", {
+  expect_warning(r <- spearman_rho(near_one, age, income, weights = w),
+                 "no effect")
+  expect_true(any(grepl(no_effect_tag, out_of(r), fixed = TRUE)))
+  s <- out_of(summary(r))
+  expect_false(any(grepl("Weighted", s, fixed = TRUE)))
+  expect_true(any(grepl("w (all weights round to 1)", s, fixed = TRUE)))
+
+  r <- suppressWarnings(spearman_rho(wide, age, income, weights = w))
+  expect_true(any(grepl("[Weighted]", out_of(r), fixed = TRUE)))
+  s <- out_of(summary(r))
+  expect_true(any(grepl("Weighted Spearman", s, fixed = TRUE)))
+  expect_true(any(grepl("rounded to a whole number", s)))
+})
+
+test_that("a weights variable in the selection is correlated unrounded", {
+  rw <- suppressWarnings(spearman_rho(near_one, age, w, weights = w))
+  ru <- spearman_rho(near_one, age, w)
+  expect_equal(rw$correlations$rho, ru$correlations$rho)
+})

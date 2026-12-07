@@ -3,8 +3,7 @@
 #' @description
 #' Calculates Spearman's rank correlation coefficients (rho) between variables with support
 #' for grouped data and multiple variable pairs. Provides significance testing and
-#' SPSS-compatible output formatting. Survey weights only select cases (see
-#' \code{weights}); the coefficient itself is unweighted.
+#' SPSS-compatible output formatting.
 #'
 #' Spearman's rho is a non-parametric measure of rank correlation that assesses monotonic
 #' relationships between variables. It is particularly suitable for ordinal data or when
@@ -15,13 +14,10 @@
 #'   correlation or more for a correlation matrix. You can use helpers like
 #'   \code{starts_with("trust")}. Numeric variables or ordered factors
 #'   (ranked by their level order).
-#' @param weights Optional survey weights. They are used only to select
-#'   cases (rows with a weight <= 0 or NA are left out); the rank correlation
-#'   itself is computed unweighted on the
-#'   remaining sample. For design-based weighted Spearman use
-#'   \code{survey::svyolr()} or \code{wCorr::weightedCorr(method = "Spearman")}.
-#'   Give a column name (unquoted or as a string), an expression such as
-#'   \code{sampling_weight * 2}, or a numeric vector with one weight per row.
+#' @param weights Optional survey weights, rounded to whole numbers as in
+#'   SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+#'   string), an expression such as \code{sampling_weight * 2}, or a numeric
+#'   vector with one weight per row.
 #' @param alternative Direction of the test:
 #'   \itemize{
 #'     \item \code{"two.sided"} (default): Two-tailed test
@@ -78,6 +74,14 @@
 #' - **Kendall's tau** is more robust and has better statistical properties
 #' - **Spearman's rho** is more commonly reported in research
 #'
+#' ## Weighted analyses
+#'
+#' As SPSS \code{NONPAR CORR} does, \code{spearman_rho()} rounds each case
+#' weight to a whole number and counts the case that many times. A weight
+#' that rounds to 0 removes the case. Design weights close to 1 often all
+#' round to 1; the result then equals the unweighted correlation, and a
+#' warning and the output say so.
+#'
 #' @examples
 #' # Load required packages and data
 #' library(dplyr)
@@ -91,10 +95,10 @@
 #' survey_data %>%
 #'   spearman_rho(life_satisfaction, political_orientation, trust_media)
 #'
-#' # Weights only select cases (weight <= 0 or NA left out); rho itself is
-#' # unweighted
+#' # Weights: here the number of respondents per combination of answers
 #' survey_data %>%
-#'   spearman_rho(age, income, weights = sampling_weight)
+#'   count(life_satisfaction, trust_media) %>%
+#'   spearman_rho(life_satisfaction, trust_media, weights = n)
 #'
 #' # Grouped correlations
 #' survey_data %>%
@@ -103,7 +107,7 @@
 #'
 #' # Using tidyselect helpers
 #' survey_data %>%
-#'   spearman_rho(starts_with("trust"), weights = sampling_weight)
+#'   spearman_rho(starts_with("trust"))
 #'
 #' # Listwise deletion for missing data
 #' survey_data %>%
@@ -154,68 +158,39 @@ spearman_rho <- function(data, ..., weights = NULL,
 }
 
 #' Calculate one Spearman's rho pair (SPSS NONPAR CORR convention)
+#'
+#' Weights are whole numbers (rounded case weights): each case counts w
+#' times, which the weighted mid-ranks and the frequency-weighted Pearson
+#' correlation of the ranks reproduce without expanding the data.
 #' @noRd
 .spearman_pair <- function(x, y, w = NULL, alternative = "two.sided") {
-  if (!is.null(w)) {
-    # SPSS-compatible Spearman's rho: ignore weights entirely
-    # This matches SPSS NONPAR CORR behavior
-    valid <- !is.na(x) & !is.na(y) & !is.na(w) & w > 0
-    x <- x[valid]
-    y <- y[valid]
-    # Note: weights are used only for filtering, not for calculation
+  valid <- !is.na(x) & !is.na(y)
+  if (!is.null(w)) valid <- valid & !is.na(w) & w > 0
+  x <- x[valid]
+  y <- y[valid]
+  w <- w[valid]
 
-    n <- length(x)
-    if (n < 3) {
-      return(list(
-        rho = NA_real_,
-        p_value = NA_real_,
-        t_stat = NA_real_,
-        n = n
-      ))
-    }
-
-    # Calculate unweighted ranks
-    rank_x <- rank(x, na.last = "keep", ties.method = "average")
-    rank_y <- rank(y, na.last = "keep", ties.method = "average")
-
-    # Calculate unweighted Pearson correlation of ranks (NA for a constant
-    # variable, without cor()'s base warning)
-    rho <- if (length(unique(x)) < 2L || length(unique(y)) < 2L) {
-      NA_real_
-    } else {
-      cor(rank_x, rank_y, use = "complete.obs", method = "pearson")
-    }
-    n_eff <- n
-
-  } else {
-    # Unweighted Spearman's rho
-    valid <- !is.na(x) & !is.na(y)
-    x <- x[valid]
-    y <- y[valid]
-
-    n <- length(x)
-    if (n < 3) {
-      return(list(
-        rho = NA_real_,
-        p_value = NA_real_,
-        t_stat = NA_real_,
-        n = n
-      ))
-    }
-
-    # Calculate ranks (ties get average rank)
-    rank_x <- rank(x, na.last = "keep", ties.method = "average")
-    rank_y <- rank(y, na.last = "keep", ties.method = "average")
-
-    # Calculate Pearson correlation of ranks (NA for a constant variable,
-    # without cor()'s base warning)
-    rho <- if (length(unique(x)) < 2L || length(unique(y)) < 2L) {
-      NA_real_
-    } else {
-      cor(rank_x, rank_y, use = "complete.obs", method = "pearson")
-    }
-    n_eff <- n
+  n <- if (is.null(w)) length(x) else sum(w)
+  if (n < 3) {
+    return(list(
+      rho = NA_real_,
+      p_value = NA_real_,
+      t_stat = NA_real_,
+      n = n
+    ))
   }
+
+  # Pearson correlation of the ranks, ties get the average rank (NA for a
+  # constant variable, without cor()'s base warning)
+  rho <- if (length(unique(x)) < 2L || length(unique(y)) < 2L) {
+    NA_real_
+  } else if (is.null(w)) {
+    cor(rank(x), rank(y))
+  } else {
+    .weighted_cor_vec(.weighted_midranks(x, w), .weighted_midranks(y, w), w)
+  }
+  # A perfect correlation may miss 1 by rounding error in the weighted sums
+  if (!is.na(rho) && 1 - abs(rho) < 1e-14) rho <- sign(rho)
 
   # Undefined correlation (zero variance, e.g. a constant variable):
   # return NA instead of crashing on the abs(rho) check below.
@@ -234,8 +209,8 @@ spearman_rho <- function(data, ..., weights = NULL,
     t_stat <- sign(rho) * Inf
     p_value <- 0
   } else {
-    t_stat <- rho * sqrt((n_eff - 2) / (1 - rho^2))
-    df <- n_eff - 2
+    t_stat <- rho * sqrt((n - 2) / (1 - rho^2))
+    df <- n - 2
 
     # Calculate p-value based on alternative hypothesis
     if (alternative == "two.sided") {
@@ -260,9 +235,9 @@ spearman_rho <- function(data, ..., weights = NULL,
 .spearman_rho_spec <- list(
   class_name = "spearman_rho",
   ordinal_ok = TRUE,
-  weights_filter_only = TRUE,
+  round_weights = TRUE,
   result_names = c("correlations", "matrices", "variables", "weights",
-                   "alternative", "use", "is_grouped", "groups", "n_obs"),
+                   "weights_no_effect", "alternative", "use", "is_grouped", "groups", "n_obs"),
   matrices = list(
     rho      = list(init = NA, diag = 1),
     p_values = list(init = NA, diag = 0),
@@ -271,7 +246,6 @@ spearman_rho <- function(data, ..., weights = NULL,
   extract = function(res) {
     list(rho = res$rho, p_values = res$p_value, n_obs = res$n)
   },
-  diag_n = "count",
   df_source = "pairs",
   df_cols = list(
     rho     = function(res) res$rho,
@@ -294,9 +268,7 @@ spearman_rho <- function(data, ..., weights = NULL,
     list(
       "Method" = "Spearman's rho (rank correlation)",
       "Variables" = paste(x$variables, collapse = ", "),
-      "Weights variable" = if (!is.null(x$weights)) {
-        paste0(x$weights, " (case filter only: weight <= 0 or NA excluded)")
-      },
+      "Weights variable" = .weights_info(x),
       "Missing data handling" = paste(if ("use" %in% names(x)) x$use else "pairwise", "deletion")
     )
   },

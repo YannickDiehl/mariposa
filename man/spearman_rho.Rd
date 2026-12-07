@@ -21,13 +21,10 @@ correlation or more for a correlation matrix. You can use helpers like
 \code{starts_with("trust")}. Numeric variables or ordered factors
 (ranked by their level order).}
 
-\item{weights}{Optional survey weights. They are used only to select
-cases (rows with a weight <= 0 or NA are left out); the rank correlation
-itself is computed unweighted on the
-remaining sample. For design-based weighted Spearman use
-\code{survey::svyolr()} or \code{wCorr::weightedCorr(method = "Spearman")}.
-Give a column name (unquoted or as a string), an expression such as
-\code{sampling_weight * 2}, or a numeric vector with one weight per row.}
+\item{weights}{Optional survey weights, rounded to whole numbers as in
+SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+string), an expression such as \code{sampling_weight * 2}, or a numeric
+vector with one weight per row.}
 
 \item{alternative}{Direction of the test:
 \itemize{
@@ -54,8 +51,7 @@ Use \code{summary()} for the full SPSS-style output with toggleable sections.
 \description{
 Calculates Spearman's rank correlation coefficients (rho) between variables with support
 for grouped data and multiple variable pairs. Provides significance testing and
-SPSS-compatible output formatting. Survey weights only select cases (see
-\code{weights}); the coefficient itself is unweighted.
+SPSS-compatible output formatting.
 
 Spearman's rho is a non-parametric measure of rank correlation that assesses monotonic
 relationships between variables. It is particularly suitable for ordinal data or when
@@ -107,6 +103,15 @@ Choose Spearman's rho when:
 \item \strong{Spearman's rho} is more commonly reported in research
 }
 }
+
+\subsection{Weighted analyses}{
+
+As SPSS \code{NONPAR CORR} does, \code{spearman_rho()} rounds each case
+weight to a whole number and counts the case that many times. A weight
+that rounds to 0 removes the case. Design weights close to 1 often all
+round to 1; the result then equals the unweighted correlation, and a
+warning and the output say so.
+}
 }
 \examples{
 # Load required packages and data
@@ -121,10 +126,10 @@ survey_data \%>\%
 survey_data \%>\%
   spearman_rho(life_satisfaction, political_orientation, trust_media)
 
-# Weights only select cases (weight <= 0 or NA left out); rho itself is
-# unweighted
+# Weights: here the number of respondents per combination of answers
 survey_data \%>\%
-  spearman_rho(age, income, weights = sampling_weight)
+  count(life_satisfaction, trust_media) \%>\%
+  spearman_rho(life_satisfaction, trust_media, weights = n)
 
 # Grouped correlations
 survey_data \%>\%
@@ -133,7 +138,7 @@ survey_data \%>\%
 
 # Using tidyselect helpers
 survey_data \%>\%
-  spearman_rho(starts_with("trust"), weights = sampling_weight)
+  spearman_rho(starts_with("trust"))
 
 # Listwise deletion for missing data
 survey_data \%>\%

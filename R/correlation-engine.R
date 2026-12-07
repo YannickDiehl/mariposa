@@ -17,13 +17,9 @@
 #     result_names  top-level element names (and order) of the result
 #     matrices      named list: matrix name -> list(init =, diag =); diag
 #                   is the fixed diagonal value, or "n" for the sample-size
-#                   diagonal (see diag_n)
+#                   diagonal (rounded sum of weights over valid cases)
 #     extract       function(res) -> named list matrix name -> value, used
 #                   to fill the off-diagonal cells from a pair result
-#     diag_n        "weight_sum": SPSS CORRELATIONS convention, rounded sum
-#                   of weights over valid cases (pearson/kendall);
-#                   "count": SPSS NONPAR CORR convention, count of valid
-#                   cases with weight > 0 (spearman)
 #     df_source     "matrices": long table read back from the assembled
 #                   matrices (pearson/kendall); "pairs": long table built
 #                   directly from the pair results (spearman, whose t_stat
@@ -41,10 +37,8 @@
 #                   after the pair columns (spearman)
 #     finalize_df   optional function(df) applied to the combined long
 #                   table (significance stars, r_squared, ...)
-#     weights_filter_only
-#                   TRUE when weights only select cases and never enter
-#                   the statistic (spearman, SPSS NONPAR CORR): the output
-#                   then carries no "Weighted" label
+#     round_weights TRUE when each case weight is rounded to a whole number
+#                   first (SPSS NONPAR CORR); see .process_rounded_weights()
 #
 #   Print / summary display
 #     compact_title, stat_col, stat_label          compact print()
@@ -123,8 +117,14 @@
     }
   }
 
-  # Process weights using centralized helper
-  weights_info <- .process_weights(data, weights, call = call)
+  # Process weights using centralized helper; w_col holds the weights used
+  if (isTRUE(spec$round_weights)) {
+    weights_info <- .process_rounded_weights(data, weights, call = call)
+    w_col <- weights_info$column
+  } else {
+    weights_info <- .process_weights(data, weights, call = call)
+    w_col <- weights_info$name
+  }
   data <- weights_info$data
   w_name <- weights_info$name
 
@@ -133,7 +133,7 @@
 
   # Compute matrices + long-format rows for one group (or the whole data)
   run_group <- function(group_data, group_label = NULL) {
-    weights_vec <- if (!is.null(w_name)) group_data[[w_name]] else NULL
+    weights_vec <- if (!is.null(w_col)) group_data[[w_col]] else NULL
 
     # Pair computations run on bare numbers: labelled vectors would send
     # every element access through vctrs dispatch (see .plain_numeric)
@@ -156,21 +156,14 @@
       matrix(m$init, n_vars, n_vars, dimnames = list(var_names, var_names))
     })
 
-    # Diagonal: perfect correlation with self; N follows the per-method
-    # SPSS convention (see spec$diag_n)
+    # Diagonal: perfect correlation with self; N is the sum of the weights
     for (i in seq_len(n_vars)) {
       for (m in m_names) {
         d <- spec$matrices[[m]]$diag
         if (identical(d, "n")) {
           if (!is.null(weights_vec)) {
-            if (identical(spec$diag_n, "weight_sum")) {
-              valid_idx <- !is.na(group_data[[var_names[i]]]) & !is.na(weights_vec)
-              mats[[m]][i, i] <- round(sum(weights_vec[valid_idx]))
-            } else {
-              valid <- !is.na(group_data[[var_names[i]]]) &
-                       !is.na(weights_vec) & weights_vec > 0
-              mats[[m]][i, i] <- sum(valid)
-            }
+            valid_idx <- !is.na(group_data[[var_names[i]]]) & !is.na(weights_vec)
+            mats[[m]][i, i] <- round(sum(weights_vec[valid_idx]))
           } else {
             mats[[m]][i, i] <- sum(!is.na(group_data[[var_names[i]]]))
           }
@@ -276,6 +269,7 @@
     matrices = matrices_list,
     variables = var_names,
     weights = w_name,
+    weights_no_effect = isTRUE(weights_info$no_effect),
     conf.level = conf.level,
     use = use,
     alternative = alternative,
@@ -295,9 +289,7 @@
 #' Compact print driver shared by the three correlation classes
 #' @noRd
 .print_cor_result <- function(x, spec, digits = 3) {
-  weighted_tag <- if (!is.null(x$weights) && !isTRUE(spec$weights_filter_only)) {
-    " [Weighted]"
-  } else ""
+  weighted_tag <- .weights_tag(x)
   corrs <- x$correlations
 
   if (isTRUE(x$is_grouped)) {
@@ -455,10 +447,7 @@
   show_n   <- if (!is.null(x$show)) isTRUE(x$show$n_matrix) else TRUE
 
   # Header
-  title <- get_standard_title(
-    spec$verbose_title,
-    if (isTRUE(spec$weights_filter_only)) NULL else x$weights, ""
-  )
+  title <- get_standard_title(spec$verbose_title, .weights_title(x), "")
   print_header(title)
 
   # Info section
@@ -487,6 +476,10 @@
   }
 
   # Footer
+  if (isTRUE(spec$round_weights) && !is.null(x$weights)) {
+    cat("\n")
+    print_rounded_weights_note(x)
+  }
   print_significance_legend()
   invisible(x)
 }

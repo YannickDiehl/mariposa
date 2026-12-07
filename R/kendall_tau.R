@@ -296,7 +296,6 @@ kendall_tau <- function(data, ..., weights = NULL,
     list(tau = res$tau, p_values = res$p_value, n_obs = res$n,
          z_scores = res$z_score)
   },
-  diag_n = "weight_sum",
   df_source = "matrices",
   df_cols = c(tau = "tau", p_value = "p_values", z_score = "z_scores",
               n = "n_obs"),

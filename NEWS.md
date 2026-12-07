@@ -11,6 +11,9 @@ say so in a warning and in their output.
   weights round to 1. Cases whose weight rounds to 0 are reported and cannot
   determine Group 1, and weights that all round to 0 are an error.
 
+* `spearman_rho()` uses the rounded weights; before, weights only selected
+  cases. Results change when weights round to other values than 1.
+
 ## Bug fixes
 
 * `unlabel()` works on data with labelled SPSS string variables, which
