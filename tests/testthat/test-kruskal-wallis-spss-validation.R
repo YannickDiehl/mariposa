@@ -6,36 +6,16 @@
 #
 # Charter reference: .claude/VALIDATION_CHARTER.md
 #
-# Validated scenarios (SPSS-comparable):
+# Validated scenarios:
 #   Scenario 1 — Unweighted / Ungrouped         (Tests 1a-c)
+#   Scenario 2 — Weighted / Ungrouped           (Tests 2a-c)
 #   Scenario 3 — Unweighted / Grouped by region (Tests 3a-b, East/West)
+#   Scenario 4 — Weighted / Grouped by region   (Tests 4a-b, East/West)
 #
-# NOT validated against SPSS (Tier-4, R-only):
-#   Scenario 2 — Weighted / Ungrouped
-#   Scenario 4 — Weighted / Grouped
-#
-# RATIONALE for Tier-4 weighted scenarios:
-# This is the SECOND data point confirming the NPAR-TESTS WEIGHT BY quirk
-# first documented during the mann_whitney migration (2026-05-19). SPSS
-# NPAR TESTS /K-W produces IDENTICAL H, df, and Sig. values for weighted
-# runs (Tests 2a-c, 4a-b) as for the corresponding unweighted runs (Tests
-# 1a-c, 3a-b). Verified across all 10 weighted+unweighted comparisons:
-#
-#   Test 1a unweighted life_sat by education: H = 171.178 (line 37)
-#   Test 2a   weighted life_sat by education: H = 171.178 (line 164)  IDENTICAL
-#
-#   Test 3a East unweighted: H = 17.105 (line 296)
-#   Test 4a East   weighted: H = 17.105 (line 398)  IDENTICAL
-#
-# This generalises the SPSS NPAR TESTS finding from Charter §5.1: the
-# WHOLE family (mann_whitney + kruskal_wallis confirmed; wilcoxon_test +
-# friedman_test + binomial_test predicted) does not honor WEIGHT BY in
-# any way that affects rank-test statistics.
-#
-# mariposa's weighted kruskal_wallis uses sum(w)-weighted Horvitz-Thompson
-# midranks (R/kruskal_wallis.R, no round(sum(w)) bug; verified via grep).
-# Tier-4 inline baselines below capture R-only stability without claiming
-# SPSS equivalence.
+# WEIGHT BY: NPAR TESTS replicates each case as many times as its rounded
+# weight indicates (IBM SPSS Statistics Algorithms). Weights other than 1
+# are covered by tests/testthat/test-rounded-case-weights.R (replicated
+# cases).
 #
 # Tier assignments for SPSS-validated scenarios:
 #   N           — Spec (count)
@@ -289,94 +269,44 @@ test_that("Test 3b: KW income by employment, grouped by region — matches SPSS"
 
 
 # =============================================================================
-# WEIGHTED SCENARIOS — TIER 4 (R-only baselines, no SPSS comparison)
+# SCENARIOS 2 AND 4 — WEIGHTED (WEIGHT BY sampling_weight)
 # =============================================================================
-# SPSS NPAR TESTS /K-W does not honor WEIGHT BY (verified at 10 reference
-# comparisons in kruskal_wallis_output.txt). See header note for details.
-#
-# The baselines below are mariposa-only weighted KW values from
-# R/kruskal_wallis.R. The weighted implementation is a frequency-weighted
-# approximation (substitutes sum(w) for n in the standard H formula) — NOT
-# design-based / Lumley-Scott. They guard against R-side algorithmic
-# regressions, not SPSS equivalence and not survey-design correctness.
-# For sampling weights far from 1.0 prefer survey::svyranktest().
-#
-# Re-captured 2026-07-01 (0.6.4): weighted mid-ranks switched to the
-# frequency-expansion convention (.weighted_midranks) shared with
-# wilcoxon_test/dunn_test; for integer weights this equals the mid-ranks
-# of the expanded data set (SPSS WEIGHT BY convention). The effect size
-# was also renamed eta_squared -> epsilon_squared (H/(N-1) is Tomczak &
-# Tomczak's epsilon-squared; the old name mislabeled it).
-#
-# Re-captured 2026-07 (grand-mean fix): the weighted H formula previously
-# hard-coded grand_mean_rank = N/2, a leftover of the pre-0.6.4 rank
-# convention; under the frequency-expansion mid-ranks the grand mean is
-# (N+1)/2, now derived from the data as sum(w * rank) / N. The previous
-# baselines froze the slightly inflated H values. With weights == 1 the
-# weighted H now reduces exactly to stats::kruskal.test(); that reduction
-# is guarded by the invariance suite in test-weights-invariance.R.
-# =============================================================================
+# SPSS rounds each case weight; sampling_weight (0.70-1.40) always rounds to
+# 1, so the weighted tables 2a-2c and 4a-4b (kruskal_wallis_output.txt:128-254,
+# 357-458) repeat 1a-1c and 3a-3b value by value.
 
-r_only_baselines <- list(
-  life_satisfaction_x_education = list(
-    H = 167.075475, df = 3L, p_value = 0.000000, epsilon_squared = 0.0685860,
-    n_total = 2437L
-  ),
-  income_x_employment = list(
-    H = 30.352737, df = 4L, p_value = 0.0000041, epsilon_squared = 0.0137967,
-    n_total = 2201L
-  ),
-  trust_government_x_education = list(
-    H = 1.180577, df = 3L, p_value = 0.7576664, epsilon_squared = 0.0004981,
-    n_total = 2371L
-  )
-)
-
-compare_weighted_baseline <- function(row, baseline, scenario) {
-  for (field in names(baseline)) {
-    expected <- baseline[[field]]
-    actual   <- as.numeric(row[[field]][1])
-    # Integer fields use Spec; numeric fields use Display(3) + IEEE floor
-    if (field %in% c("df", "n_total")) {
-      assert_spss_count(actual, as.integer(expected),
-                        label = sprintf("[%s] %s (R-only Tier-4)",
-                                        scenario, field))
-    } else {
-      tolerance <- max(1e-4, abs(expected) * 1e-6)
-      diff <- abs(actual - expected)
-      testthat::expect_lte(
-        diff, tolerance,
-        label = sprintf("[%s] %s: actual=%s, baseline=%s (R-only Tier-4)",
-                        scenario, field,
-                        format(actual, digits = 8),
-                        format(expected, digits = 8))
-      )
-    }
-  }
+weighted_kw <- function(data, ...) {
+  expect_warning(r <- kruskal_wallis(data, ..., weights = sampling_weight),
+                 "no effect")
+  r
 }
 
-test_that("Scenario 2a (weighted life_sat by education) — R-only baseline stable", {
-  r <- survey_data |>
-    kruskal_wallis(life_satisfaction, group = education, weights = sampling_weight)
-  compare_weighted_baseline(r$results,
-                             r_only_baselines$life_satisfaction_x_education,
-                             "2a: R-only weighted life_sat by education")
+test_that("Tests 2a-2c: weighted KW — matches SPSS", {
+  s <- extract_single(weighted_kw(survey_data, life_satisfaction, group = education))
+  compare_kw(s$row, s$gs, spss_values$test_1a_life_by_education,
+             "2a: weighted life_sat by education")
+  s <- extract_single(weighted_kw(survey_data, income, group = employment))
+  compare_kw(s$row, s$gs, spss_values$test_1b_income_by_employment,
+             "2b: weighted income by employment")
+  s <- extract_single(weighted_kw(survey_data, trust_government, group = education))
+  compare_kw(s$row, s$gs, spss_values$test_1c_trust_gov_by_education,
+             "2c: weighted trust_gov by education")
 })
 
-test_that("Scenario 2b (weighted income by employment) — R-only baseline stable", {
-  r <- survey_data |>
-    kruskal_wallis(income, group = employment, weights = sampling_weight)
-  compare_weighted_baseline(r$results,
-                             r_only_baselines$income_x_employment,
-                             "2b: R-only weighted income by employment")
-})
-
-test_that("Scenario 2c (weighted trust_gov by education) — R-only baseline stable", {
-  r <- survey_data |>
-    kruskal_wallis(trust_government, group = education, weights = sampling_weight)
-  compare_weighted_baseline(r$results,
-                             r_only_baselines$trust_government_x_education,
-                             "2c: R-only weighted trust_gov by education")
+test_that("Tests 4a-4b: weighted KW, grouped by region — matches SPSS", {
+  d <- group_by(survey_data, region)
+  a <- weighted_kw(d, life_satisfaction, group = education)
+  b <- weighted_kw(d, income, group = employment)
+  for (rg in c("East", "West")) {
+    cell <- extract_grouped_cell(a, rg)
+    compare_kw(cell$row, cell$gs,
+               spss_values$test_3a_life_by_education_grouped[[rg]],
+               sprintf("4a: weighted life_sat by education [%s]", rg))
+    cell <- extract_grouped_cell(b, rg)
+    compare_kw(cell$row, cell$gs,
+               spss_values$test_3b_income_by_employment_grouped[[rg]],
+               sprintf("4b: weighted income by employment [%s]", rg))
+  }
 })
 
 
@@ -402,20 +332,3 @@ test_that("Edge case: missing values reduce total N exactly by the NAs", {
   assert_spss_count(red$results$n_total, base$results$n_total - 10L,
                     label = "missing-value edge case: total N reduction by 10")
 })
-
-
-# =============================================================================
-# NOTE — SPSS NPAR TESTS WEIGHT QUIRK (second data point)
-# =============================================================================
-# This file confirms (at the second data point after mann_whitney) that the
-# SPSS NPAR TESTS family does not honor WEIGHT BY. The Charter §5.1
-# convention catalogue can now categorically state:
-#
-#   NPAR TESTS family: WEIGHT BY effectively IGNORED; mariposa weighted
-#                       outputs are R-only (Tier-4) and not validatable
-#                       against SPSS.
-#
-# This applies to: mann_whitney (confirmed), kruskal_wallis (confirmed),
-# wilcoxon_test (predicted), friedman_test (predicted), binomial_test
-# (predicted). Future pilots should confirm or refute these predictions.
-# =============================================================================

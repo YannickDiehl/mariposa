@@ -37,6 +37,19 @@ print_info_section <- function(info, indent = 0) {
   }
 }
 
+#' Comma-separated values of a print_info_section() line, wrapped to the
+#' console
+#' @param label Name of the line ("Variables")
+#' @param values Values to list
+#' @return Character scalar
+#' @noRd
+.info_list <- function(label, values) {
+  start <- paste0("- ", label, ": ")
+  lines <- strwrap(paste0(start, paste(values, collapse = ", ")),
+                   width = .output_width(), exdent = 2)
+  substring(paste(lines, collapse = "\n"), nchar(start) + 1)
+}
+
 #' Format p-value with significance stars
 #' @param p_value Numeric p-value
 #' @param breaks Cut points for significance levels

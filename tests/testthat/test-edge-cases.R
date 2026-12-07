@@ -569,7 +569,7 @@ test_that("kruskal_wallis grouped + weighted produces output", {
   result <- survey_data %>%
     group_by(region) %>%
     kruskal_wallis(life_satisfaction, group = education,
-                   weights = sampling_weight)
+                   weights = sampling_weight * 10)
   expect_s3_class(result, "kruskal_wallis")
   output <- capture.output(print(result))
   expect_true(length(output) > 0)

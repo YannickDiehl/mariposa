@@ -93,18 +93,15 @@ Use Dunn test when:
 \item Non-parametric equivalent of \code{\link{tukey_test}()} and
 \code{\link{scheffe_test}()}
 \item Follow-up to \code{\link{kruskal_wallis}()}, just like Tukey follows ANOVA
+\item Uses ranks instead of raw values, making it robust to outliers
 }
 }
 
 \subsection{Weighted analyses}{
 
-When the \code{\link{kruskal_wallis}()} result is weighted, the pairwise z
-statistics use the same frequency-weighted midranks. With all weights equal
-to 1 they reproduce the unweighted comparisons exactly. Weighted results are
-not compared with SPSS output; see \code{vignette("spss-compatibility")}.
-\itemize{
-\item Uses ranks instead of raw values, making it robust to outliers
-}
+When the \code{\link{kruskal_wallis}()} result is weighted, the comparisons
+use the same weights: each case weight is rounded to a whole number and the
+case counts that many times.
 }
 }
 \examples{
@@ -125,10 +122,10 @@ kw_result \%>\% dunn_test(p_adjust = "holm")
 # With Benjamini-Hochberg (controls false discovery rate)
 kw_result \%>\% dunn_test(p_adjust = "BH")
 
-# With weights
+# With weights (here the number of respondents per combination)
 kw_weighted <- survey_data \%>\%
-  kruskal_wallis(life_satisfaction, group = education,
-                 weights = sampling_weight)
+  count(education, life_satisfaction) \%>\%
+  kruskal_wallis(life_satisfaction, group = education, weights = n)
 
 kw_weighted \%>\% dunn_test()
 

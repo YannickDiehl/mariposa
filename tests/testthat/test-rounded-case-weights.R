@@ -253,6 +253,53 @@ test_that("mann_whitney says whether the weights are used", {
   expect_weights_stated(function(d) mann_whitney(d, age, group = gender, weights = w))
 })
 
+# ---- kruskal_wallis, dunn_test -----------------------------------------------
+
+test_that("kruskal_wallis equals the test on replicated cases", {
+  expect_same_result(
+    suppressWarnings(kruskal_wallis(wide, life_satisfaction, income,
+                                    group = education, weights = w)),
+    kruskal_wallis(expanded, life_satisfaction, income, group = education))
+  expect_same_result(
+    suppressWarnings(kruskal_wallis(group_by(wide, region), trust_media,
+                                    group = employment, weights = w)),
+    kruskal_wallis(group_by(expanded, region), trust_media, group = employment))
+  ref <- stats::kruskal.test(life_satisfaction ~ education, data = expanded)
+  r <- suppressWarnings(kruskal_wallis(wide, life_satisfaction, group = education,
+                                       weights = w))$results
+  expect_equal(c(r$H, r$p_value), c(unname(ref$statistic), ref$p.value))
+})
+
+test_that("a group whose weights all round to 0 is no group", {
+  d <- mutate(survey_data, w = ifelse(education == "University", 0.2, 2))
+  r <- suppressWarnings(kruskal_wallis(d, age, group = education, weights = w))
+  expect_equal(r$results$df, 2)
+  expect_false(any(grepl("University", out_of(summary(r)))))
+  expect_equal(nrow(dunn_test(r)$comparisons), 3)
+})
+
+test_that("dunn_test equals the comparisons of replicated cases", {
+  # heavily tied data: the weighted variance once omitted the tie correction
+  for (adj in c("bonferroni", "holm")) {
+    dw <- dunn_test(suppressWarnings(kruskal_wallis(
+      wide, life_satisfaction, age, group = education, weights = w)), p_adjust = adj)
+    du <- dunn_test(kruskal_wallis(expanded, life_satisfaction, age,
+                                   group = education), p_adjust = adj)
+    expect_equal(dw$comparisons, du$comparisons)
+  }
+  dw <- dunn_test(suppressWarnings(kruskal_wallis(
+    group_by(wide, region), life_satisfaction, group = education, weights = w)))
+  du <- dunn_test(kruskal_wallis(group_by(expanded, region), life_satisfaction,
+                                 group = education))
+  expect_equal(dw$comparisons, du$comparisons)
+})
+
+test_that("kruskal_wallis and dunn_test say whether the weights are used", {
+  kw <- function(d) kruskal_wallis(d, age, group = education, weights = w)
+  expect_weights_stated(kw)
+  expect_weights_stated(function(d) dunn_test(kw(d)))
+})
+
 # ---- layout ------------------------------------------------------------------
 
 test_that("the summaries name the variables and have no double blank lines", {

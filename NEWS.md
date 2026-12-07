@@ -27,6 +27,11 @@ say so in a warning and in their output.
   together with `weights`. For a design-based test use
   `survey::svyranktest()`.
 
+* `kruskal_wallis()` and `dunn_test()` use the rounded weights. The weighted
+  `dunn_test()` includes the correction for ties; before, its p-values were
+  too large for variables with many ties. A group whose weights all round to
+  0 is left out.
+
 ## Other output changes
 
 * `phi()`, `cramers_v()` and `goodman_gamma()` print their result with title,

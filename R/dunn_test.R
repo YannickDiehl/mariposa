@@ -67,14 +67,13 @@
 #' - Non-parametric equivalent of \code{\link{tukey_test}()} and
 #'   \code{\link{scheffe_test}()}
 #' - Follow-up to \code{\link{kruskal_wallis}()}, just like Tukey follows ANOVA
+#' - Uses ranks instead of raw values, making it robust to outliers
+#'
 #' ## Weighted analyses
 #'
-#' When the \code{\link{kruskal_wallis}()} result is weighted, the pairwise z
-#' statistics use the same frequency-weighted midranks. With all weights equal
-#' to 1 they reproduce the unweighted comparisons exactly. Weighted results are
-#' not compared with SPSS output; see \code{vignette("spss-compatibility")}.
-#'
-#' - Uses ranks instead of raw values, making it robust to outliers
+#' When the \code{\link{kruskal_wallis}()} result is weighted, the comparisons
+#' use the same weights: each case weight is rounded to a whole number and the
+#' case counts that many times.
 #'
 #' @seealso
 #' \code{\link{kruskal_wallis}} for performing Kruskal-Wallis tests.
@@ -105,10 +104,10 @@
 #' # With Benjamini-Hochberg (controls false discovery rate)
 #' kw_result %>% dunn_test(p_adjust = "BH")
 #'
-#' # With weights
+#' # With weights (here the number of respondents per combination)
 #' kw_weighted <- survey_data %>%
-#'   kruskal_wallis(life_satisfaction, group = education,
-#'                  weights = sampling_weight)
+#'   count(education, life_satisfaction) %>%
+#'   kruskal_wallis(life_satisfaction, group = education, weights = n)
 #'
 #' kw_weighted %>% dunn_test()
 #'
@@ -165,15 +164,17 @@ dunn_test.kruskal_wallis <- function(x, p_adjust = "bonferroni", ...) {
     # SPSS order (by code) and value labels instead of codes
     g <- .group_factor(data[[group_name]])
 
-    # Remove NA values
-    valid_indices <- !is.na(y) & !is.na(g)
-    if (!is.null(weight_name)) {
-      w <- data[[weight_name]]
-      valid_indices <- valid_indices & !is.na(w) & w > 0
-      w <- w[valid_indices]
+    # Valid cases; weights are rounded to whole numbers as in
+    # kruskal_wallis(), so each case counts w times (w = 1 unweighted)
+    w <- if (is.null(weight_name)) {
+      rep(1, length(y))
+    } else {
+      .w_round_case_weights(data[[weight_name]])
     }
+    valid_indices <- !is.na(y) & !is.na(g) & !is.na(w) & w > 0
     y <- y[valid_indices]
     g <- g[valid_indices]
+    w <- w[valid_indices]
 
     # Get group levels
     group_levels <- levels(droplevels(g))
@@ -182,64 +183,21 @@ dunn_test.kruskal_wallis <- function(x, p_adjust = "bonferroni", ...) {
       cli_abort("{length(group_levels)} group{?s} with valid values; pairwise comparisons need at least 2")
     }
 
-    g <- as.character(g)
+    N <- sum(w)
+    ranks <- if (is.null(weight_name)) rank(y) else .weighted_midranks(y, w)
 
-    if (is.null(weight_name)) {
-      # ------------------------------------------------------------------
-      # Unweighted Dunn test
-      # ------------------------------------------------------------------
-      N <- length(y)
-      all_ranks <- rank(y, ties.method = "average")
+    # Tie correction (Dunn 1964; Conover 1999, §5.2.3):
+    #   T = sum over tied groups of (t_k^3 - t_k);
+    #   sigma^2 = (N(N+1)/12 - T / (12*(N-1))) * (1/n_i + 1/n_j)
+    # Singletons contribute 0; if no ties, T = 0 and formula reduces to
+    # the no-correction form.
+    ties <- as.numeric(tapply(w, factor(y), sum))
+    tie_correct <- sum(ties^3 - ties) / (12 * (N - 1))
 
-      # Tie correction (Dunn 1964; Conover 1999, §5.2.3):
-      #   T = sum over tied groups of (t_k^3 - t_k);
-      #   sigma^2 = (N(N+1)/12 - T / (12*(N-1))) * (1/n_i + 1/n_j)
-      # Singletons contribute 0; if no ties, T = 0 and formula reduces to
-      # the no-correction form.
-      tie_table   <- table(y)
-      tie_sum     <- sum(tie_table^3 - tie_table)
-      tie_correct <- tie_sum / (12 * (N - 1))
-
-      # Group-level statistics
-      group_n <- numeric(length(group_levels))
-      group_mean_rank <- numeric(length(group_levels))
-      names(group_n) <- group_levels
-      names(group_mean_rank) <- group_levels
-
-      for (k in seq_along(group_levels)) {
-        idx <- g == group_levels[k]
-        group_n[k] <- sum(idx)
-        group_mean_rank[k] <- mean(all_ranks[idx])
-      }
-
-    } else {
-      # ------------------------------------------------------------------
-      # Weighted Dunn test (matching kruskal_wallis.R weighted mid-ranks)
-      #
-      # Tie correction in the weighted case has no universally accepted
-      # convention (PMCMRplus does not accept weights). We omit it here;
-      # users who need exact tie correction should use the unweighted
-      # form. With near-uniform survey weights the effect is small.
-      # ------------------------------------------------------------------
-      N <- sum(w)
-      tie_correct <- 0
-
-      # Weighted mid-ranks (frequency-expansion convention, shared helper)
-      rankhat <- .weighted_midranks(y, w)
-
-      # Group-level statistics (weighted)
-      group_n <- numeric(length(group_levels))
-      group_mean_rank <- numeric(length(group_levels))
-      names(group_n) <- group_levels
-      names(group_mean_rank) <- group_levels
-
-      for (k in seq_along(group_levels)) {
-        idx <- g == group_levels[k]
-        w_grp <- w[idx]
-        group_n[k] <- sum(w_grp)
-        group_mean_rank[k] <- sum(w_grp * rankhat[idx]) / sum(w_grp)
-      }
-    }
+    # Group-level statistics
+    g <- factor(g, levels = group_levels)
+    group_n <- tapply(w, g, sum)
+    group_mean_rank <- tapply(w * ranks, g, sum) / group_n
 
     # Generate all pairwise comparisons
     pairs <- combn(seq_along(group_levels), 2)
@@ -252,9 +210,9 @@ dunn_test.kruskal_wallis <- function(x, p_adjust = "bonferroni", ...) {
       j <- pairs[2, idx]
 
       # Z-statistic with tie-corrected variance
-      diff <- group_mean_rank[i] - group_mean_rank[j]
+      diff <- group_mean_rank[[i]] - group_mean_rank[[j]]
       se <- sqrt((N * (N + 1) / 12 - tie_correct) *
-                 (1 / group_n[i] + 1 / group_n[j]))
+                 (1 / group_n[[i]] + 1 / group_n[[j]]))
       z <- diff / se
 
       # Unadjusted p-value (two-sided)
@@ -375,6 +333,7 @@ dunn_test.kruskal_wallis <- function(x, p_adjust = "bonferroni", ...) {
       variables = x$variables,
       group = x$group,
       weights = x$weights,
+      weights_no_effect = x$weights_no_effect,
       groups = if (x$is_grouped) dplyr::group_vars(x$data) else NULL,
       is_grouped = x$is_grouped,
       p_adjust_method = p_adjust,
@@ -427,7 +386,7 @@ dunn_test.kruskal_wallis <- function(x, p_adjust = "bonferroni", ...) {
 #' @export
 #' @method print dunn_test
 print.dunn_test <- function(x, digits = 3, ...) {
-  weighted_tag <- if (!is.null(x$weights)) " [Weighted]" else ""
+  weighted_tag <- .weights_tag(x)
   group_tag <- if (!is.null(x$group)) paste0(" by ", x$group) else ""
   adjust_label <- .p_adjust_label(x$p_adjust_method)
   title <- sprintf("Dunn Post-Hoc Test (%s)%s%s",
@@ -518,7 +477,7 @@ print.summary.dunn_test <- function(x, ...) {
   show_interpretation <- isTRUE(x$show$interpretation)
 
   # Determine test type using standardized helper
-  weights_name <- x$weights
+  weights_name <- .weights_title(x)
   adjust_label <- .p_adjust_label(x$p_adjust_method)
 
   title_name <- paste0("Dunn Post-Hoc Test (", adjust_label, ")")
@@ -534,14 +493,13 @@ print.summary.dunn_test <- function(x, ...) {
       NULL
     },
     "Grouping variable" = x$group,
-    "Weights variable" = x$weights,
+    "Weights variable" = .weights_info(x),
     "P-value adjustment" = adjust_label
   )
   print_info_section(test_info)
-  cat("\n")
 
   if (nrow(x$comparisons) == 0) {
-    cat("No post-hoc comparisons available.\n")
+    cat("\nNo post-hoc comparisons available.\n")
     return(invisible(x))
   }
 
@@ -575,7 +533,7 @@ print.summary.dunn_test <- function(x, ...) {
           var_results <- group_results[group_results$Variable == var, ]
           if (nrow(var_results) == 0) next
 
-          cat(sprintf("\n--- %s ---\n\n", var))
+          cat(sprintf("\n--- %s ---\n", var))
 
           .print_dunn_table(var_results, digits)
         }
@@ -587,13 +545,14 @@ print.summary.dunn_test <- function(x, ...) {
         if (nrow(var_results) == 0) next
 
         if (length(x$variables) > 1) {
-          cat(sprintf("\n--- %s ---\n\n", var))
+          cat(sprintf("\n--- %s ---\n", var))
         }
 
         .print_dunn_table(var_results, digits)
       }
     }
 
+    print_rounded_weights_note(x)
     print_significance_legend()
   }
 
@@ -622,10 +581,10 @@ print.summary.dunn_test <- function(x, ...) {
     stringsAsFactors = FALSE
   )
   # cat()-based table: never wrapped at the console width
+  cat("\n")
   print_stat_table(display_table, digits = digits, indent = 0,
                    col_types = c(group2 = "char", z = "num"),
                    col_labels = c(group1 = "Group 1", group2 = "Group 2",
                                   z = "Z", p = "p (unadj)", p_adj = "p (adj)",
                                   stars = ""))
-  cat("\n")
 }

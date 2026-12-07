@@ -21,9 +21,10 @@
 #'   multiple variables or use helpers like \code{starts_with("satisfaction")}
 #' @param group The categorical variable that defines your groups (e.g., education,
 #'   employment). Must have at least 2 groups (3+ for meaningful use).
-#' @param weights Optional survey weights for population-representative
-#'   results. Give a column name (unquoted or as a string), an expression such
-#'   as \code{sampling_weight * 2}, or a numeric vector with one weight per row.
+#' @param weights Optional survey weights, rounded to whole numbers as in
+#'   SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+#'   string), an expression such as \code{sampling_weight * 2}, or a numeric
+#'   vector with one weight per row.
 #' @param conf.level Not used. Rank tests report no confidence interval (SPSS
 #'   \code{NPAR TESTS} neither); kept for backward compatibility.
 #'
@@ -75,13 +76,15 @@
 #'
 #' - For 2 groups: Use \code{\link{mann_whitney}()} instead
 #' - For normally distributed data: Use \code{\link{oneway_anova}()} instead
+#' - For repeated measures (same subjects): Use \code{friedman_test()} instead
+#'
 #' ## Weighted analyses
 #'
-#' Weights are treated as frequency weights. With all weights equal to 1 the
-#' weighted test reproduces the unweighted one exactly. Weighted results are
-#' not compared with SPSS output; see \code{vignette("spss-compatibility")}.
-#'
-#' - For repeated measures (same subjects): Use \code{friedman_test()} instead
+#' As SPSS \code{NPAR TESTS} does, \code{kruskal_wallis()} rounds each case
+#' weight to a whole number and counts the case that many times. A weight
+#' that rounds to 0 removes the case. Design weights close to 1 often all
+#' round to 1; the result then equals the unweighted test, and a warning and
+#' the output say so.
 #'
 #' @seealso
 #' \code{\link[stats]{kruskal.test}} for the base R Kruskal-Wallis test.
@@ -117,10 +120,10 @@
 #' survey_data %>%
 #'   kruskal_wallis(starts_with("trust_"), group = education)
 #'
-#' # Weighted analysis
+#' # Weights: here the number of respondents per combination of answers
 #' survey_data %>%
-#'   kruskal_wallis(life_satisfaction, group = education,
-#'                  weights = sampling_weight)
+#'   count(education, life_satisfaction) %>%
+#'   kruskal_wallis(life_satisfaction, group = education, weights = n)
 #'
 #' # Grouped analysis (separate test for each region)
 #' survey_data %>%
@@ -162,10 +165,11 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
 
   g_name <- .select_group(data, group_quo)
 
-  # Process weights using centralized helper
-  weights_info <- .process_weights(data, rlang::enquo(weights))
+  # Case weights are rounded to whole numbers (SPSS NPAR TESTS)
+  weights_info <- .process_rounded_weights(data, rlang::enquo(weights))
   data <- weights_info$data
   w_name <- weights_info$name
+  w_col <- weights_info$column
 
   # Helper function to perform Kruskal-Wallis test for a single variable
   perform_single_kw <- function(data, var_name, group_name, weight_name = NULL) {
@@ -177,8 +181,9 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
     # Remove NA values
     valid_indices <- !is.na(x) & !is.na(g)
     if (!is.null(weight_name)) {
+      # a case whose weight rounds to 0 does not exist for SPSS
       w <- data[[weight_name]]
-      valid_indices <- valid_indices & !is.na(w)
+      valid_indices <- valid_indices & !is.na(w) & w > 0
       w <- w[valid_indices]
     }
     x <- x[valid_indices]
@@ -224,21 +229,15 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
 
     } else {
       # ------------------------------------------------------------------
-      # Weighted Kruskal-Wallis (frequency-weighted approximation)
+      # Weighted Kruskal-Wallis
       # ------------------------------------------------------------------
-      # NOTE: This is NOT a design-based / Lumley-Scott implementation.
-      # It substitutes sum(w) for n in the standard H formula and
-      # computes mid-ranks from cumulative weights. Matches SPSS WEIGHT BY
-      # behaviour when weights are frequency weights. For sampling weights
-      # that differ meaningfully from 1.0, use survey::svyranktest()
-      # instead.
+      # Weights are whole numbers (rounded case weights): each case counts
+      # w times, so H equals kruskal.test() on the replicated cases.
       # ------------------------------------------------------------------
 
       N_pop <- sum(w)
 
-      # Weighted mid-ranks (frequency-expansion convention, shared helper).
-      # H is invariant to the former rank offset; the displayed rank means
-      # now match SPSS's expanded-data mid-ranks.
+      # Mid-ranks of the replicated cases
       rankhat <- .weighted_midranks(x, w)
 
       # Group-level statistics
@@ -247,19 +246,13 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
         w_grp <- w[idx]
         n_grp <- sum(w_grp)
         rank_mean <- if (n_grp > 0) sum(w_grp * rankhat[idx]) / n_grp else NA_real_
-        list(name = lvl, n = round(n_grp, 1), rank_mean = rank_mean)
+        list(name = lvl, n = n_grp, rank_mean = rank_mean)
       })
       names(group_stats) <- g_levels
 
       # Weighted H statistic
       # H = (12 / (N*(N+1))) * sum(n_j * (Rbar_j - Rbar)^2)
-      # Grand mean rank derived from the data: Rbar = sum(w * rank) / N.
-      # Invariant: under the frequency-expansion mid-rank convention
-      # (.weighted_midranks) this equals the closed form (N_pop + 1) / 2,
-      # and it stays correct even if the rank convention changes again
-      # (the former hard-coded N_pop / 2 belonged to the pre-0.6.4
-      # convention and inflated H).
-      grand_mean_rank <- sum(w * rankhat) / N_pop
+      grand_mean_rank <- (N_pop + 1) / 2
       H_numerator <- 0
       for (lvl in g_levels) {
         idx <- g == lvl
@@ -281,7 +274,7 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
       df <- length(g_levels) - 1
       p_value <- pchisq(H, df = df, lower.tail = FALSE)
 
-      n_total <- round(N_pop)
+      n_total <- N_pop
     }
 
     # Effect size: Epsilon-squared = H / (N - 1)
@@ -303,7 +296,7 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
 
     for (var_name in var_names) {
       results_list[[var_name]] <- tryCatch({
-        result <- perform_single_kw(data, var_name, g_name, w_name)
+        result <- perform_single_kw(data, var_name, g_name, w_col)
 
         tibble(
           Variable = var_name,
@@ -341,9 +334,14 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
     bind_rows(results_list)
   }
 
+  # Groups with cases (a group whose weights all round to 0 has none)
+  g_used <- .group_factor(data[[g_name]])
+  if (!is.null(w_col)) g_used <- g_used[which(data[[w_col]] > 0)]
+  group_levels <- levels(droplevels(g_used))
+
   # Validate group levels upfront (before entering the loop)
   if (!is_grouped) {
-    n_groups <- nlevels(droplevels(.group_factor(data[[g_name]])))
+    n_groups <- length(group_levels)
     if (n_groups < 2) {
       cli_abort(c(
         "Kruskal-Wallis test requires at least 2 groups.",
@@ -361,15 +359,13 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
     results <- compute_results(data)
   }
 
-  # Get group levels for output
-  group_levels <- levels(droplevels(.group_factor(data[[g_name]])))
-
   # Create result object
   result <- list(
     results = results,
     variables = var_names,
     group = g_name,
     weights = w_name,
+    weights_no_effect = weights_info$no_effect,
     group_levels = group_levels,
     is_grouped = is_grouped,
     groups = grp_vars,
@@ -386,12 +382,12 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
 .print_kw_variable_block <- function(var_name, row_data, stats, weights, digits,
                                      show_ranks = TRUE, show_results = TRUE,
                                      grouped = FALSE) {
-  print_header(var_name, newline_before = FALSE)
+  print_header(var_name)
 
   # Skipped at computation time (warned there): no NA tables
   if (is.na(row_data$H)) {
     txt <- .np_not_computed(row_data, 1, grouped)
-    cat(sprintf("  %s%s.\n\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
+    cat(sprintf("  %s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
     return(invisible(NULL))
   }
 
@@ -409,7 +405,7 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
     print_stat_table(rank_df, digits = 2, indent = 2,
                      col_types = c(N = "char", mean_rank = "num"),
                      col_labels = c(mean_rank = "Mean Rank"))
-    cat("\n")
+    if (show_results) cat("\n")
   }
 
   # Print test statistics table (gated by results toggle)
@@ -428,7 +424,6 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
                      col_types = c(H = "num", df = "int", eps2 = "num"),
                      col_labels = c(H = "Kruskal-Wallis H", p = "p value",
                                     eps2 = "Epsilon-squared", stars = ""))
-    cat("\n")
   }
 }
 
@@ -474,7 +469,7 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
 #' @export
 #' @method print kruskal_wallis
 print.kruskal_wallis <- function(x, digits = 3, ...) {
-  weighted_tag <- if (!is.null(x$weights)) " [Weighted]" else ""
+  weighted_tag <- .weights_tag(x)
   group_tag <- if (!is.null(x$group)) paste0(" by ", x$group) else ""
   results <- x$results
   results$p_value <- as.numeric(results$p_value)
@@ -568,7 +563,7 @@ print.summary.kruskal_wallis <- function(x, ...) {
   digits <- x$digits
 
   # Determine test type using standardized helper
-  weights_name <- x$weights
+  weights_name <- .weights_title(x)
   test_type <- get_standard_title("Kruskal-Wallis Test", weights_name, "Results")
   print_header(test_type, newline_before = FALSE)
 
@@ -588,11 +583,10 @@ print.summary.kruskal_wallis <- function(x, ...) {
   cat("\n")
   test_info <- list(
     "Grouping variable" = x$group,
-    "Groups" = paste(x$group_levels, collapse = ", "),
-    "Weights variable" = weights_name
+    "Groups" = .info_list("Groups", x$group_levels),
+    "Weights variable" = .weights_info(x)
   )
   print_info_section(test_info)
-  cat("\n")
 
   if (is_grouped_data) {
     # Get unique groups
@@ -602,7 +596,6 @@ print.summary.kruskal_wallis <- function(x, ...) {
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       print_group_header(group_values)
-      cat("\n")
 
       # Filter results for current group
       group_results <- x$results
@@ -617,7 +610,7 @@ print.summary.kruskal_wallis <- function(x, ...) {
           var_name = group_results$Variable[j],
           row_data = group_results[j, ],
           stats    = group_results$group_stats[[j]],
-          weights  = x$weights,
+          weights  = weights_name,
           digits   = digits,
           show_ranks   = show_ranks,
           show_results = show_results,
@@ -633,7 +626,7 @@ print.summary.kruskal_wallis <- function(x, ...) {
         var_name = valid_results$Variable[i],
         row_data = valid_results[i, ],
         stats    = valid_results$group_stats[[i]],
-        weights  = x$weights,
+        weights  = weights_name,
         digits   = digits,
         show_ranks   = show_ranks,
         show_results = show_results
@@ -641,8 +634,8 @@ print.summary.kruskal_wallis <- function(x, ...) {
     }
   }
 
-  if (!is.null(x$weights) && (show_ranks || show_results)) {
-    cat("Note: Weighted analysis uses frequency-weighted ranks.\n")
+  if (show_ranks || show_results) {
+    print_rounded_weights_note(x)
   }
 
   if (show_results) {

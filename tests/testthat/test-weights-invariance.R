@@ -140,14 +140,14 @@ test_that("kruskal_wallis: weights == 1 reproduces kruskal.test H/p", {
   expect_equal(rw$H, ru$H, tolerance = TOL)
 })
 
-test_that("dunn_test: weights == 1 reproduces unweighted z", {
-  # Tie-free continuous data: the weighted dunn branch documents an omitted
-  # tie correction, so ties would be a known (documented) divergence.
-  cw <- dunn_test(kruskal_wallis(inv_data, y, group = g3,
-                                 weights = w1))$comparisons
-  cu <- dunn_test(kruskal_wallis(inv_data, y, group = g3))$comparisons
-  expect_identical(paste(cw$group1, cw$group2), paste(cu$group1, cu$group2))
-  expect_equal(cw$z, cu$z, tolerance = TOL)
+test_that("dunn_test: weights == 1 reproduces unweighted z/p", {
+  # ord1 is heavily tied: the weighted variance once omitted the tie correction
+  for (v in c("y", "ord1")) {
+    cw <- dunn_test(kruskal_wallis(inv_data, all_of(v), group = g3,
+                                   weights = w1))$comparisons
+    cu <- dunn_test(kruskal_wallis(inv_data, all_of(v), group = g3))$comparisons
+    expect_equal(cw, cu, tolerance = TOL)
+  }
 })
 
 test_that("wilcoxon_test: weights == 1 reproduces unweighted Z/p", {

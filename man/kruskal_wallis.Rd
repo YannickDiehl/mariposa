@@ -15,9 +15,10 @@ multiple variables or use helpers like \code{starts_with("satisfaction")}}
 \item{group}{The categorical variable that defines your groups (e.g., education,
 employment). Must have at least 2 groups (3+ for meaningful use).}
 
-\item{weights}{Optional survey weights for population-representative
-results. Give a column name (unquoted or as a string), an expression such
-as \code{sampling_weight * 2}, or a numeric vector with one weight per row.}
+\item{weights}{Optional survey weights, rounded to whole numbers as in
+SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+string), an expression such as \code{sampling_weight * 2}, or a numeric
+vector with one weight per row.}
 
 \item{conf.level}{Not used. Rank tests report no confidence interval (SPSS
 \code{NPAR TESTS} neither); kept for backward compatibility.}
@@ -105,17 +106,17 @@ which specific groups differ
 \itemize{
 \item For 2 groups: Use \code{\link{mann_whitney}()} instead
 \item For normally distributed data: Use \code{\link{oneway_anova}()} instead
+\item For repeated measures (same subjects): Use \code{friedman_test()} instead
 }
 }
 
 \subsection{Weighted analyses}{
 
-Weights are treated as frequency weights. With all weights equal to 1 the
-weighted test reproduces the unweighted one exactly. Weighted results are
-not compared with SPSS output; see \code{vignette("spss-compatibility")}.
-\itemize{
-\item For repeated measures (same subjects): Use \code{friedman_test()} instead
-}
+As SPSS \code{NPAR TESTS} does, \code{kruskal_wallis()} rounds each case
+weight to a whole number and counts the case that many times. A weight
+that rounds to 0 removes the case. Design weights close to 1 often all
+round to 1; the result then equals the unweighted test, and a warning and
+the output say so.
 }
 }
 \examples{
@@ -136,10 +137,10 @@ survey_data \%>\%
 survey_data \%>\%
   kruskal_wallis(starts_with("trust_"), group = education)
 
-# Weighted analysis
+# Weights: here the number of respondents per combination of answers
 survey_data \%>\%
-  kruskal_wallis(life_satisfaction, group = education,
-                 weights = sampling_weight)
+  count(education, life_satisfaction) \%>\%
+  kruskal_wallis(life_satisfaction, group = education, weights = n)
 
 # Grouped analysis (separate test for each region)
 survey_data \%>\%

@@ -1316,16 +1316,16 @@ test_that("compact print.kruskal_wallis works", {
 
 test_that("compact print.kruskal_wallis: weighted", {
   result <- kruskal_wallis(survey_data, life_satisfaction, group = education,
-                           weights = sampling_weight)
+                           weights = sampling_weight * 10)
   output <- expect_compact_print(result, "Kruskal-Wallis")
   expect_true(any(grepl("[Weighted]", output, fixed = TRUE)))
 })
 
 test_that("summary.kruskal_wallis: weighted shows note", {
   result <- kruskal_wallis(survey_data, life_satisfaction, group = education,
-                           weights = sampling_weight)
+                           weights = sampling_weight * 10)
   output <- expect_summary_prints(summary(result), "Weighted")
-  expect_true(any(grepl("frequency-weighted ranks", output, fixed = TRUE)))
+  expect_true(any(grepl("rounded to a whole number", output, fixed = TRUE)))
 })
 
 test_that("summary.kruskal_wallis: grouped produces output", {
@@ -2270,7 +2270,7 @@ test_that("compact print.dunn_test works", {
 
 test_that("compact print.dunn_test: weighted", {
   result <- kruskal_wallis(survey_data, life_satisfaction, group = education,
-                           weights = sampling_weight) %>%
+                           weights = sampling_weight * 10) %>%
     dunn_test()
   output <- expect_compact_print(result, "Dunn")
   expect_true(any(grepl("[Weighted]", output, fixed = TRUE)))

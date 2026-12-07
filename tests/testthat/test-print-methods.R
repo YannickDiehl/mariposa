@@ -490,7 +490,7 @@ test_that("print.kruskal_wallis: ungrouped, unweighted (compact)", {
 
 test_that("print.kruskal_wallis: ungrouped, weighted", {
   result <- kruskal_wallis(survey_data, life_satisfaction, group = education,
-                           weights = sampling_weight)
+                           weights = sampling_weight * 10)
   expect_prints(result, "Weighted")
 })
 
@@ -721,7 +721,7 @@ test_that("print.dunn_test: grouped", {
 
 test_that("print.dunn_test: weighted", {
   result <- kruskal_wallis(survey_data, life_satisfaction, group = education,
-                           weights = sampling_weight) %>%
+                           weights = sampling_weight * 10) %>%
     dunn_test()
   expect_prints(result, "Dunn")
 })
