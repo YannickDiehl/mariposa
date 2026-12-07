@@ -461,7 +461,7 @@ test_that("print.mann_whitney: ungrouped, unweighted", {
 
 test_that("print.mann_whitney: ungrouped, weighted", {
   result <- mann_whitney(survey_data, life_satisfaction, group = gender,
-                         weights = sampling_weight)
+                         weights = sampling_weight * 10)
   expect_prints(result, "Mann-Whitney")
 })
 

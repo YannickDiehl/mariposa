@@ -530,7 +530,7 @@ test_that("mann_whitney grouped + weighted produces output", {
   result <- survey_data %>%
     group_by(education) %>%
     mann_whitney(life_satisfaction, group = gender,
-                weights = sampling_weight)
+                weights = sampling_weight * 10)
   expect_s3_class(result, "mann_whitney")
   output <- capture.output(print(result))
   expect_true(length(output) > 0)

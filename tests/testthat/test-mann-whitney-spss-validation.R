@@ -9,28 +9,14 @@
 #
 # Validated scenarios:
 #   Scenario 1 — Unweighted / Ungrouped         (Tests 1a-c)
+#   Scenario 2 — Weighted / Ungrouped           (Tests 2a-c)
 #   Scenario 3 — Unweighted / Grouped by region (Tests 3a-c, East/West)
+#   Scenario 4 — Weighted / Grouped by region   (Tests 4a-c, East/West)
 #
-# NOT validated against SPSS (Tier-4, R-only):
-#   Scenario 2 — Weighted / Ungrouped
-#   Scenario 4 — Weighted / Grouped
-#
-# RATIONALE for Tier-4 weighted scenarios:
-# SPSS NPAR TESTS does not meaningfully honor WEIGHT BY for Mann-Whitney.
-# The reference output reproduces IDENTICAL U, W, Z, and Sig. values for
-# weighted runs (Tests 2a-c, 4a-c) as for the corresponding unweighted runs
-# (Tests 1a-c, 3a-c), even though the "Notes" header shows
-# `Weight = Weighting factor`. This is a documented SPSS NPAR TESTS quirk:
-# the procedure cannot validate WEIGHT BY in any way relevant for fractional
-# survey weights (0.7-1.4 in survey_data).
-#
-# mariposa's weighted Mann-Whitney uses the Lumley & Scott (2013) design-
-# based rank test (Horvitz-Thompson midranks + WLS + sandwich variance),
-# explicitly validated against survey::svyranktest() — a completely different
-# algorithm than what SPSS attempts. Comparing the two would be misleading.
-#
-# Per Charter §4 Tier-4: weighted scenarios use testthat::expect_snapshot_value()
-# for regression stability only. The first run establishes the snapshot.
+# WEIGHT BY: NPAR TESTS replicates each case as many times as its rounded
+# weight indicates (IBM SPSS Statistics Algorithms). Weights other than 1
+# are covered by tests/testthat/test-rounded-case-weights.R (replicated
+# cases).
 #
 # Tier assignments for SPSS-validated scenarios:
 #   N           — Spec (count)
@@ -314,76 +300,42 @@ test_that("Test 3c: Mann-Whitney age by gender, grouped by region — matches SP
 
 
 # =============================================================================
-# WEIGHTED SCENARIOS — TIER 4 (R-only baselines, no SPSS comparison)
+# SCENARIOS 2 AND 4 — WEIGHTED (WEIGHT BY sampling_weight)
 # =============================================================================
-# SPSS NPAR TESTS does not honor WEIGHT BY for Mann-Whitney (the reference
-# output reproduces identical values for weighted vs unweighted runs).
-# mariposa uses a Lumley & Scott design-based rank test that produces
-# genuinely different (and statistically meaningful) values when weights
-# are applied. The two cannot be compared.
-#
-# Per Charter §4 Tier-4: the values below are mariposa-only baselines,
-# captured 2026-05-19 from the Lumley-Scott implementation in
-# R/mann_whitney.R:271-345 (validated by package authors against
-# survey::svyranktest()). They guard against algorithmic regressions in the
-# R code, not against SPSS equivalence (which does not exist).
-#
-# Baselines should be regenerated and re-committed only after a deliberate
-# algorithm change with documented rationale.
-# =============================================================================
+# SPSS rounds each case weight; sampling_weight (0.70-1.40) always rounds to
+# 1, so the weighted tables 2a-2c and 4a-4c (mann_whitney_output.txt:121-240,
+# 382-522) repeat 1a-1c and 3a-3c value by value.
 
-# R-only mariposa baselines (NOT from SPSS; see header note above).
-# 0.7.4: two-sided Z carries SPSS's sign convention (Z <= 0).
-r_only_baselines <- list(
-  life_satisfaction = list(U = 722281.0998, W = 1383240.4633,
-                            Z = -1.0201, p_value = 0.307792,
-                            r_effect = 0.020736),
-  income            = list(U = 592273.4323, W = 1257619.3267,
-                            Z = -0.7552, p_value = 0.450199,
-                            r_effect = 0.016158),
-  age               = list(U = 784976.7372, W = 1658760.4203,
-                            Z = -0.2023, p_value = 0.839703,
-                            r_effect = 0.004047)
-)
-
-compare_weighted_baseline <- function(row, baseline, scenario) {
-  # Tolerance choice: r-only baselines come from a deterministic R algorithm.
-  # 1e-4 absolute on raw values catches algorithmic drift but absorbs any
-  # IEEE-754 FP reordering during refactors.
-  for (field in names(baseline)) {
-    expected <- baseline[[field]]
-    actual   <- as.numeric(row[[field]][1])
-    tolerance <- max(1e-4, abs(expected) * 1e-6)
-    diff <- abs(actual - expected)
-    testthat::expect_lte(
-      diff, tolerance,
-      label = sprintf("[%s] %s: actual=%s, baseline=%s (R-only Tier-4)",
-                      scenario, field,
-                      format(actual, digits = 8),
-                      format(expected, digits = 8))
-    )
-  }
+weighted_mw <- function(data, ...) {
+  expect_warning(
+    r <- mann_whitney(data, ..., group = gender, weights = sampling_weight),
+    "no effect")
+  r
 }
 
-test_that("Scenario 2a (weighted life_sat) — R-only baseline stable", {
-  r <- survey_data |>
-    mann_whitney(life_satisfaction, group = gender, weights = sampling_weight)
-  compare_weighted_baseline(r$results, r_only_baselines$life_satisfaction,
-                            "2a: R-only weighted life_sat")
+test_that("Tests 2a-2c: weighted Mann-Whitney — matches SPSS", {
+  r <- weighted_mw(survey_data, life_satisfaction, income, age)
+  refs <- list(life_satisfaction = spss_values$test_1a_life_by_gender,
+               income = spss_values$test_1b_income_by_gender,
+               age = spss_values$test_1c_age_by_gender)
+  for (v in names(refs)) {
+    s <- extract_single(r, v)
+    compare_mann_whitney(s$row, s$gs, refs[[v]], sprintf("2: weighted %s", v))
+  }
 })
 
-test_that("Scenario 2b (weighted income) — R-only baseline stable", {
-  r <- survey_data |>
-    mann_whitney(income, group = gender, weights = sampling_weight)
-  compare_weighted_baseline(r$results, r_only_baselines$income,
-                            "2b: R-only weighted income")
-})
-
-test_that("Scenario 2c (weighted age) — R-only baseline stable", {
-  r <- survey_data |>
-    mann_whitney(age, group = gender, weights = sampling_weight)
-  compare_weighted_baseline(r$results, r_only_baselines$age,
-                            "2c: R-only weighted age")
+test_that("Tests 4a-4c: weighted Mann-Whitney, grouped by region — matches SPSS", {
+  r <- weighted_mw(group_by(survey_data, region), life_satisfaction, income, age)
+  refs <- list(life_satisfaction = spss_values$test_3a_life_by_gender_grouped,
+               income = spss_values$test_3b_income_by_gender_grouped,
+               age = spss_values$test_3c_age_by_gender_grouped)
+  for (v in names(refs)) {
+    for (rg in spss_split_order) {
+      cell <- extract_grouped_cell(r, rg, v)
+      compare_mann_whitney(cell$row, cell$gs, refs[[v]][[rg]],
+                           sprintf("4: weighted %s [%s]", v, rg))
+    }
+  }
 })
 
 
@@ -411,49 +363,3 @@ test_that("Edge case: missing values reduce N exactly by the NAs", {
   assert_spss_count(red_n, base_n - 10L,
                     label = "missing-value edge case: N reduction by 10")
 })
-
-
-# =============================================================================
-# NOTE — DOCUMENTED SPSS QUIRK
-# =============================================================================
-# SPSS NPAR TESTS /M-W does not honor WEIGHT BY: the same procedure with
-# and without WEIGHT BY produces identical U/W/Z/Sig output (verified in
-# mann_whitney_output.txt at lines 33-38 vs 152-157, etc.). This is a
-# SPSS-side limitation, not a mariposa issue. mariposa's weighted Mann-
-# Whitney uses Lumley & Scott (2013) and produces meaningful weighted
-# statistics; those are validated against survey::svyranktest() by the
-# test below (when the survey package is available).
-#
-# This is the first SPSS-NPAR-TESTS finding for the Charter §5.1
-# convention catalogue. Of the related NPAR procedures, only
-# mann_whitney implements true design-based ranks; kruskal_wallis,
-# wilcoxon_test, and friedman_test use frequency-weighted approximations
-# (substitute sum(w) for n) — see their respective source comments.
-# =============================================================================
-
-
-# =============================================================================
-# DESIGN-BASED VALIDATION — vs survey::svyranktest (Lumley-Scott reference)
-# =============================================================================
-# Verifies that mariposa's weighted Mann-Whitney matches the canonical
-# design-based rank test from the survey package (Lumley & Scott 2013).
-# Skipped when survey is not installed.
-
-test_that("mann_whitney weighted matches survey::svyranktest (Lumley-Scott)", {
-  skip_if_not_installed("survey")
-
-  des <- survey::svydesign(~1, weights = ~sampling_weight, data = survey_data)
-  ref <- survey::svyranktest(life_satisfaction ~ gender, design = des,
-                             test = "wilcoxon")
-  r   <- mann_whitney(survey_data, life_satisfaction, group = gender,
-                      weights = sampling_weight)
-
-  # |Z| (or |t|) should match svyranktest to machine precision (~1e-5)
-  assert_spss(abs(as.numeric(r$results$Z[1])), abs(as.numeric(ref$statistic)),
-              tier = "display", precision = 4,
-              label = "|Z| vs survey::svyranktest")
-  assert_spss(as.numeric(r$results$p_value[1]), as.numeric(ref$p.value),
-              tier = "display", precision = 4,
-              label = "p-value vs survey::svyranktest")
-})
-# =============================================================================

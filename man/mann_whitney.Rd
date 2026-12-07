@@ -23,15 +23,15 @@ multiple variables or use helpers like \code{starts_with("satisfaction")}}
 \item{group}{The categorical variable that defines your two groups (e.g., gender,
 treatment/control). Must have exactly two groups.}
 
-\item{weights}{Optional survey weights for population-representative
-results. Give a column name (unquoted or as a string), an expression such
-as \code{sampling_weight * 2}, or a numeric vector with one weight per row.}
+\item{weights}{Optional survey weights, rounded to whole numbers as in
+SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+string), an expression such as \code{sampling_weight * 2}, or a numeric
+vector with one weight per row.}
 
 \item{mu}{The hypothesized location shift of group 1 against group 2
 (Default: 0, meaning no difference; this is the SPSS test). As in
 \code{wilcox.test()}, group-1 values are shifted by \code{mu} before
-ranking, so U, W, Z, r and p all refer to the same hypothesis. Only
-\code{mu = 0} is available with \code{weights}.}
+ranking, so U, W, Z, r and p all refer to the same hypothesis.}
 
 \item{alternative}{Direction of the test:
 \itemize{
@@ -130,19 +130,18 @@ Use Mann-Whitney test when:
 \item The test compares distributions, not just means
 \item Look at both p-values and effect sizes
 \item Consider plotting the data to see the pattern
+\item Use this for Likert scales and rating data
 }
 }
 
 \subsection{Weighted analyses}{
 
-The weighted test is the design-based Lumley-Scott (2013) rank test
-(Horvitz-Thompson midranks with a sandwich variance) and agrees with
-\code{survey::svyranktest()}. Its U and W are design-based rank
-quantities; Z and the p-value are the test result. Weighted results are
-not compared with SPSS output; see \code{vignette("spss-compatibility")}.
-\itemize{
-\item Use this for Likert scales and rating data
-}
+As SPSS \code{NPAR TESTS} does, \code{mann_whitney()} rounds each case
+weight to a whole number and counts the case that many times. A weight
+that rounds to 0 removes the case. Design weights close to 1 often all
+round to 1; the result then equals the unweighted test, and a warning and
+the output say so. For a design-based test with unrounded weights use
+\code{survey::svyranktest()}.
 }
 }
 \examples{
@@ -162,9 +161,10 @@ survey_data \%>\%
 survey_data \%>\%
   mann_whitney(starts_with("trust_"), group = gender)
 
-# Weighted analysis
+# Weights: here the number of respondents per combination of answers
 survey_data \%>\%
-  mann_whitney(income, group = region, weights = sampling_weight)
+  count(gender, life_satisfaction) \%>\%
+  mann_whitney(life_satisfaction, group = gender, weights = n)
 
 # Grouped analysis (separate tests for each education level)
 survey_data \%>\%
@@ -177,7 +177,7 @@ survey_data \%>\%
 
 # --- Three-layer output ---
 result <- survey_data \%>\%
-  mann_whitney(income, group = gender, weights = sampling_weight)
+  mann_whitney(income, group = gender)
 result              # compact one-line overview
 summary(result)     # full detailed output with all sections
 summary(result, effect_sizes = FALSE)  # hide effect sizes
@@ -190,9 +190,6 @@ Statistics, 18(1), 50-60.
 
 Wilcoxon, F. (1945). Individual comparisons by ranking methods. Biometrics
 Bulletin, 1(6), 80-83.
-
-Lumley, T., & Scott, A. (2013). Two-sample rank tests under complex sampling.
-Biometrika, 100(4), 831-842.
 }
 \seealso{
 \code{\link[stats]{wilcox.test}} for the base R Wilcoxon test function.

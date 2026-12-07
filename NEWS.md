@@ -22,6 +22,11 @@ say so in a warning and in their output.
   category, so weighted results change slightly and now agree with SPSS and
   with `binomial_test()`.
 
+* `mann_whitney()` with weights is the SPSS test with rounded weights instead
+  of a design-based rank test, so U, W, Z and p change. `mu` can be used
+  together with `weights`. For a design-based test use
+  `survey::svyranktest()`.
+
 ## Other output changes
 
 * `phi()`, `cramers_v()` and `goodman_gamma()` print their result with title,

@@ -58,7 +58,9 @@ test_that("EDGE-17: sums of weights beyond 2^31 print as whole numbers everywher
                                               weights = big_w))))
   ))
   expect_false(any(grepl("\\bNA\\b", out)))
-  expect_true(any(grepl("N = 2516092404", out, fixed = TRUE)))
+  # each case weight is rounded first (SPSS NPAR TESTS)
+  n <- format(sum(round(d$big_w)), scientific = FALSE)
+  expect_true(any(grepl(paste("N =", n), out, fixed = TRUE)))
 })
 
 test_that("FMT-SPACE: print_stat_table() lines carry no trailing blank", {

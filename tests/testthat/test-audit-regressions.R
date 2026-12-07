@@ -344,28 +344,6 @@ test_that("significance stars follow the symnum boundary convention", {
   expect_type(stars(c(0.001, 0.2)), "character")
 })
 
-test_that("weighted mann_whitney stays equivalent to the design-based svyranktest convention", {
-  # The weighted MW path is a design-based Lumley-Scott estimator and uses
-  # Horvitz-Thompson mid-ranks (cumsum(w) - w/2) on purpose - NOT the
-  # frequency-expansion mid-ranks of the frequency-weighted tests. This
-  # test pins the w == 1 behavior: HT ranks with unit weights are the
-  # classical mid-ranks - 1/2, and the WLS t statistic must equal the
-  # unweighted Z-based test asymptotically. We assert the internal
-  # consistency contract instead: rank_mean difference and Z direction
-  # agree between weighted and unweighted runs on the same data.
-  set.seed(11)
-  d <- dplyr::tibble(
-    v = rnorm(400, mean = rep(c(0, 0.3), each = 200)),
-    g = factor(rep(c("A", "B"), each = 200)),
-    w1 = rep(1, 400)
-  )
-  uw <- mann_whitney(d, v, group = g)$results
-  ww <- mann_whitney(d, v, group = g, weights = w1)$results
-  # |Z| only: the unweighted path reports Z from the min-U convention
-  # (always <= 0, as SPSS does), the design-based path keeps the natural sign.
-  expect_lt(abs(abs(ww$Z[1]) - abs(uw$Z[1])), 0.05)
-})
-
 # --- Stage 4: API renames ------------------------------------------------------
 # The sjmisc-heritage dot-case argument names were renamed to snake_case in
 # 0.6.8 with a one-release soft-deprecation bridge (VERSIONING_POLICY.md,

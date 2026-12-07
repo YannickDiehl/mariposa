@@ -20,8 +20,7 @@
 # CONTRIBUTOR RULE: every NEW weighted statistic added to the package MUST
 # get a test_that block in this file asserting its w == 1 reduction on the
 # headline statistics. If the reduction is intentionally approximate,
-# document the reason in a comment and use a bounded assertion (see the
-# mann_whitney block at the bottom for the pattern).
+# document the reason in a comment and use a bounded assertion.
 #
 # STRICTNESS:
 #   - Default: exact reduction, tolerance 1e-10 (relative, via expect_equal).
@@ -173,22 +172,11 @@ test_that("pairwise_wilcoxon: weights == 1 reproduces unweighted z", {
   expect_equal(cw$z, cu$z, tolerance = TOL)
 })
 
-test_that("mann_whitney: weights == 1 approximates unweighted Z (documented exception)", {
-  # DOCUMENTED EXCEPTION: mariposa's weighted mann_whitney is a design-based
-  # Lumley-Scott estimator. Its sandwich-type variance estimate does not
-  # algebraically collapse to the classical normal-approximation Z when all
-  # weights are 1 (the design-based SE differs from sqrt(n1*n2*(N+1)/12) by
-  # a finite-sample factor), so an exact 1e-10 reduction is NOT expected.
-  # We bound the divergence instead: |Z_w - Z_u| < 0.05 and rank means
-  # within 0.5 (the weighted mid-ranks use the frequency-expansion
-  # convention, which can shift rank means by up to half a rank).
-  rw <- mann_whitney(inv_data, y, group = g2, weights = w1)$results
-  ru <- mann_whitney(inv_data, y, group = g2)$results
-  expect_lt(abs(abs(rw$Z[1]) - abs(ru$Z[1])), 0.05)
-  gw <- rw$group_stats[[1]]
-  gu <- ru$group_stats[[1]]
-  for (k in seq_along(gw)) {
-    expect_lte(abs(gw[[k]]$rank_mean - gu[[k]]$rank_mean), 0.5 + 1e-9)
+test_that("mann_whitney: weights == 1 reproduces unweighted U/W/Z/p", {
+  for (v in c("y", "ord1")) {
+    rw <- mann_whitney(inv_data, all_of(v), group = g2, weights = w1)$results
+    ru <- mann_whitney(inv_data, all_of(v), group = g2)$results
+    expect_equal(rw, ru, tolerance = TOL)
   }
 })
 

@@ -21,14 +21,14 @@
 #'   multiple variables or use helpers like \code{starts_with("satisfaction")}
 #' @param group The categorical variable that defines your two groups (e.g., gender,
 #'   treatment/control). Must have exactly two groups.
-#' @param weights Optional survey weights for population-representative
-#'   results. Give a column name (unquoted or as a string), an expression such
-#'   as \code{sampling_weight * 2}, or a numeric vector with one weight per row.
+#' @param weights Optional survey weights, rounded to whole numbers as in
+#'   SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+#'   string), an expression such as \code{sampling_weight * 2}, or a numeric
+#'   vector with one weight per row.
 #' @param mu The hypothesized location shift of group 1 against group 2
 #'   (Default: 0, meaning no difference; this is the SPSS test). As in
 #'   \code{wilcox.test()}, group-1 values are shifted by \code{mu} before
-#'   ranking, so U, W, Z, r and p all refer to the same hypothesis. Only
-#'   \code{mu = 0} is available with \code{weights}.
+#'   ranking, so U, W, Z, r and p all refer to the same hypothesis.
 #' @param alternative Direction of the test:
 #'   \itemize{
 #'     \item \code{"two.sided"} (default): Test if groups are different.
@@ -91,15 +91,16 @@
 #' - The test compares distributions, not just means
 #' - Look at both p-values and effect sizes
 #' - Consider plotting the data to see the pattern
+#' - Use this for Likert scales and rating data
+#'
 #' ## Weighted analyses
 #'
-#' The weighted test is the design-based Lumley-Scott (2013) rank test
-#' (Horvitz-Thompson midranks with a sandwich variance) and agrees with
-#' \code{survey::svyranktest()}. Its U and W are design-based rank
-#' quantities; Z and the p-value are the test result. Weighted results are
-#' not compared with SPSS output; see \code{vignette("spss-compatibility")}.
-#'
-#' - Use this for Likert scales and rating data
+#' As SPSS \code{NPAR TESTS} does, \code{mann_whitney()} rounds each case
+#' weight to a whole number and counts the case that many times. A weight
+#' that rounds to 0 removes the case. Design weights close to 1 often all
+#' round to 1; the result then equals the unweighted test, and a warning and
+#' the output say so. For a design-based test with unrounded weights use
+#' \code{survey::svyranktest()}.
 #'
 #' @seealso
 #' \code{\link[stats]{wilcox.test}} for the base R Wilcoxon test function.
@@ -118,9 +119,6 @@
 #' Wilcoxon, F. (1945). Individual comparisons by ranking methods. Biometrics
 #' Bulletin, 1(6), 80-83.
 #'
-#' Lumley, T., & Scott, A. (2013). Two-sample rank tests under complex sampling.
-#' Biometrika, 100(4), 831-842.
-#'
 #' @examples
 #' # Load required packages and data
 #' library(dplyr)
@@ -138,9 +136,10 @@
 #' survey_data %>%
 #'   mann_whitney(starts_with("trust_"), group = gender)
 #' 
-#' # Weighted analysis
+#' # Weights: here the number of respondents per combination of answers
 #' survey_data %>%
-#'   mann_whitney(income, group = region, weights = sampling_weight)
+#'   count(gender, life_satisfaction) %>%
+#'   mann_whitney(life_satisfaction, group = gender, weights = n)
 #' 
 #' # Grouped analysis (separate tests for each education level)
 #' survey_data %>%
@@ -153,7 +152,7 @@
 #' 
 #' # --- Three-layer output ---
 #' result <- survey_data %>%
-#'   mann_whitney(income, group = gender, weights = sampling_weight)
+#'   mann_whitney(income, group = gender)
 #' result              # compact one-line overview
 #' summary(result)     # full detailed output with all sections
 #' summary(result, effect_sizes = FALSE)  # hide effect sizes
@@ -192,19 +191,14 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
 
   g_name <- .select_group(data, group_quo)
 
-  # Process weights using centralized helper
-  weights_info <- .process_weights(data, rlang::enquo(weights))
+  # Case weights are rounded to whole numbers (SPSS NPAR TESTS)
+  weights_info <- .process_rounded_weights(data, rlang::enquo(weights))
   data <- weights_info$data
   w_name <- weights_info$name
+  w_col <- weights_info$column
 
   if (!is.numeric(mu) || length(mu) != 1 || !is.finite(mu)) {
     cli_abort("{.arg mu} must be a single finite number.")
-  }
-  if (!is.null(w_name) && mu != 0) {
-    cli_abort(c(
-      "{.arg mu} is not supported for the weighted Mann-Whitney test.",
-      "i" = "The design-based weighted test only tests mu = 0; drop {.arg weights} or {.arg mu}."
-    ))
   }
 
   # Helper function to perform Mann-Whitney test for a single variable
@@ -214,20 +208,17 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
     # SPSS order (by code) and value labels instead of codes
     g <- .group_factor(data[[group_name]])
     
-    # Remove NA values
-    valid_indices <- !is.na(x) & !is.na(g)
-    if (!is.null(weight_name)) {
-      w <- data[[weight_name]]
-      valid_indices <- valid_indices & !is.na(w)
-      w <- w[valid_indices]
-    }
+    # Valid cases; a case whose weight rounds to 0 does not exist for SPSS
+    w <- if (is.null(weight_name)) rep(1, length(x)) else data[[weight_name]]
+    valid_indices <- !is.na(x) & !is.na(g) & !is.na(w) & w > 0
     x <- x[valid_indices]
     g <- g[valid_indices]
+    w <- w[valid_indices]
     .np_check_values(x, var_name)
 
     # Get unique levels preserving original order (SPSS convention)
     g_levels <- levels(droplevels(g))
-    
+
     if (length(g_levels) != 2) {
       n_g <- length(g_levels)
       cli_abort(c(
@@ -235,157 +226,56 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
         "i" = if (n_g > 2) "For more than 2 groups, use {.fn kruskal_wallis}."
       ))
     }
-    
-    # Split data by groups
-    x1 <- x[g == g_levels[1]]
-    x2 <- x[g == g_levels[2]]
-    w1 <- if (!is.null(weight_name)) w[g == g_levels[1]] else NULL
-    w2 <- if (!is.null(weight_name)) w[g == g_levels[2]] else NULL
-    
-    if (is.null(weight_name)) {
-      # Calculate sample sizes
-      n1 <- length(x1)
-      n2 <- length(x2)
 
-      # H0: the distribution of group 1 is shifted by `mu` against group 2
-      # (as in wilcox.test): rank group-1 values minus mu. U, W, Z, r and p
-      # therefore all refer to the same hypothesis; mu = 0 is SPSS's test.
-      all_values <- c(x1 - mu, x2)
-      all_ranks <- rank(all_values)
-      
-      # Calculate rank sums
-      R1 <- sum(all_ranks[1:n1])  # Rank sum of group 1
-      R2 <- sum(all_ranks[(n1+1):(n1+n2)])  # Rank sum of group 2
-      
-      # Rank means
-      rank_mean1 <- R1 / n1
-      rank_mean2 <- R2 / n2
-      
-      # Calculate U statistics
-      U1 <- R1 - n1 * (n1 + 1) / 2  # U for group 1
-      U2 <- R2 - n2 * (n2 + 1) / 2  # U for group 2
-      
-      # Use the smaller U as the Mann-Whitney U statistic (standard convention)
-      U <- min(U1, U2)
-      
-      # W is the rank sum of the group with smaller U (SPSS convention)
-      W_report <- if(U1 < U2) R1 else R2
-      
-      # Calculate Z statistic from U (no continuity correction, per SPSS)
-      expected_U <- n1 * n2 / 2
-      
-      # Check for ties and calculate corrected variance (SPSS method)
-      tie_groups <- table(all_values)
-      tie_correction <- sum(tie_groups^3 - tie_groups)
-      
-      # Variance with tie correction (matching SPSS calculation)
-      var_U <- n1 * n2 * ((n1 + n2 + 1) - tie_correction / ((n1 + n2) * (n1 + n2 - 1))) / 12
-      
-      # Calculate Z without continuity correction (to match SPSS exactly).
-      # Two-sided: SPSS reports Z from the smaller U (always <= 0).
-      # One-sided: Z is directional (from group 1's U: positive when group
-      # 1 tends to be larger), so that its sign matches the alternative.
-      if (alternative == "two.sided") {
-        Z <- (U - expected_U) / sqrt(var_U)
-        p_value <- 2 * stats::pnorm(-abs(Z))
-      } else {
-        Z <- (U1 - expected_U) / sqrt(var_U)
-        p_value <- stats::pnorm(Z, lower.tail = (alternative == "less"))
-      }
+    # Weights are whole numbers: each case counts w times (w = 1 unweighted)
+    in1 <- g == g_levels[1]
+    n1 <- sum(w[in1])
+    n2 <- sum(w[!in1])
+    N <- n1 + n2
 
-      # Effect size
-      r <- abs(Z) / sqrt(n1 + n2)
-      
-      group_stats <- list(
-        group1 = list(name = as.character(g_levels[1]), rank_mean = rank_mean1, n = n1),
-        group2 = list(name = as.character(g_levels[2]), rank_mean = rank_mean2, n = n2)
-      )
-      
+    # H0: the distribution of group 1 is shifted by `mu` against group 2
+    # (as in wilcox.test): rank group-1 values minus mu. U, W, Z, r and p
+    # therefore all refer to the same hypothesis; mu = 0 is SPSS's test.
+    values <- x
+    values[in1] <- x[in1] - mu
+    ranks <- if (is.null(weight_name)) rank(values) else .weighted_midranks(values, w)
+
+    # Rank sums and rank means
+    R1 <- sum((w * ranks)[in1])
+    R2 <- sum((w * ranks)[!in1])
+    rank_mean1 <- R1 / n1
+    rank_mean2 <- R2 / n2
+
+    # SPSS reports the smaller U and the rank sum of that group as W
+    U1 <- R1 - n1 * (n1 + 1) / 2
+    U2 <- R2 - n2 * (n2 + 1) / 2
+    U <- min(U1, U2)
+    W_report <- if (U1 < U2) R1 else R2
+
+    # Variance of U with tie correction, t = cases per tied value (SPSS)
+    ties <- as.numeric(tapply(w, factor(values), sum))
+    var_U <- n1 * n2 * ((N + 1) - sum(ties^3 - ties) / (N * (N - 1))) / 12
+
+    # Z without continuity correction (to match SPSS exactly).
+    # Two-sided: SPSS reports Z from the smaller U (always <= 0).
+    # One-sided: Z is directional (from group 1's U: positive when group
+    # 1 tends to be larger), so that its sign matches the alternative.
+    expected_U <- n1 * n2 / 2
+    if (alternative == "two.sided") {
+      Z <- (U - expected_U) / sqrt(var_U)
+      p_value <- 2 * stats::pnorm(-abs(Z))
     } else {
-      # ---------------------------------------------------------------
-      # Weighted: Lumley & Scott (2013) design-based rank test
-      # ---------------------------------------------------------------
-      # Uses Horvitz-Thompson midranks + WLS regression + sandwich
-      # variance. Validated against survey::svyranktest() to machine
-      # precision.
-      # ---------------------------------------------------------------
-
-      n <- length(x)
-
-      # 1. Weighted midranks (Horvitz-Thompson estimator).
-      # NOTE: deliberately cumsum(w) - w/2 and NOT .weighted_midranks().
-      # This is a design-based estimator (rankhat/N estimates F-hat at the
-      # midpoint), the exact convention survey::svyranktest() uses - the
-      # equivalence is validated to display precision in the test suite.
-      # The frequency-expansion mid-ranks used by the frequency-weighted
-      # tests (wilcoxon_test, kruskal_wallis, dunn_test) are a different
-      # estimator and would break that equivalence for fractional weights.
-      ii <- order(x)
-      N_pop <- sum(w)
-      rankhat <- numeric(n)
-      rankhat[ii] <- ave(cumsum(w[ii]) - w[ii] / 2, factor(x[ii]))
-      rankscore <- rankhat / N_pop
-
-      # 2. WLS regression: rankscore ~ group
-      g_numeric <- as.numeric(g == g_levels[2])
-      xmat <- cbind(1, g_numeric)
-      XtWX_inv <- solve(crossprod(xmat, w * xmat))
-      beta <- XtWX_inv %*% crossprod(xmat, w * rankscore)
-      residuals_vec <- as.vector(rankscore - xmat %*% beta)
-
-      # 3. Influence function + sandwich variance
-      infn <- (xmat * residuals_vec) %*% XtWX_inv
-      V <- n * var(w * infn)
-
-      # 4. t-test on the group coefficient
-      t_stat <- as.numeric(beta[2]) / sqrt(V[2, 2])
-      df_t <- n - 2
-
-      # 5. p-value respecting alternative hypothesis
-      if (alternative == "two.sided") {
-        p_value <- 2 * pt(-abs(t_stat), df = df_t)
-      } else if (alternative == "less") {
-        p_value <- pt(t_stat, df = df_t, lower.tail = FALSE)
-      } else {
-        p_value <- pt(t_stat, df = df_t)
-      }
-
-      # 6. Weighted group statistics
-      w1 <- w[g == g_levels[1]]
-      w2 <- w[g == g_levels[2]]
-      rankhat1 <- rankhat[g == g_levels[1]]
-      rankhat2 <- rankhat[g == g_levels[2]]
-
-      n1_weighted <- sum(w1)
-      n2_weighted <- sum(w2)
-      rank_mean1 <- sum(w1 * rankhat1) / n1_weighted
-      rank_mean2 <- sum(w2 * rankhat2) / n2_weighted
-
-      # 7. Descriptive U and W from weighted ranks
-      R1 <- sum(w1 * rankhat1)
-      R2 <- sum(w2 * rankhat2)
-      U1 <- R1 - n1_weighted * (n1_weighted + 1) / 2
-      U2 <- R2 - n2_weighted * (n2_weighted + 1) / 2
-      U <- min(U1, U2)
-      W_report <- if (U1 < U2) R1 else R2
-
-      # 8. Z = t-statistic (asymptotically equivalent). Two-sided: SPSS's
-      # sign convention (from the smaller U, Z <= 0) as in the unweighted
-      # path; one-sided: directional, so its sign matches the alternative
-      Z <- if (alternative == "two.sided") -abs(t_stat) else t_stat
-
-      # 9. Effect size: r = |t| / sqrt(t^2 + df)
-      r <- abs(t_stat) / sqrt(t_stat^2 + df_t)
-
-      group_stats <- list(
-        group1 = list(name = as.character(g_levels[1]),
-                      rank_mean = rank_mean1,
-                      n = round(n1_weighted, 1)),
-        group2 = list(name = as.character(g_levels[2]),
-                      rank_mean = rank_mean2,
-                      n = round(n2_weighted, 1))
-      )
+      Z <- (U1 - expected_U) / sqrt(var_U)
+      p_value <- stats::pnorm(Z, lower.tail = (alternative == "less"))
     }
+
+    # Effect size
+    r <- abs(Z) / sqrt(N)
+
+    group_stats <- list(
+      group1 = list(name = as.character(g_levels[1]), rank_mean = rank_mean1, n = n1),
+      group2 = list(name = as.character(g_levels[2]), rank_mean = rank_mean2, n = n2)
+    )
 
     return(list(
       U = U,
@@ -405,7 +295,7 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
     
     for (var_name in var_names) {
       results_list[[var_name]] <- tryCatch({
-        result <- perform_single_mann_whitney(data, var_name, g_name, w_name)
+        result <- perform_single_mann_whitney(data, var_name, g_name, w_col)
         
         tibble(
           Variable = var_name,
@@ -466,6 +356,7 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
     variables = var_names,
     group = g_name,
     weights = w_name,
+    weights_no_effect = weights_info$no_effect,
     group_levels = group_levels,
     is_grouped = is_grouped,
     groups = grp_vars,
@@ -491,7 +382,7 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
   # Skipped at computation time (warned there): no NA tables
   if (is.na(row_data$U)) {
     txt <- .np_not_computed(row_data, 1, grouped)
-    cat(sprintf("  %s%s.\n\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
+    cat(sprintf("  %s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
     return(invisible(NULL))
   }
 
@@ -506,7 +397,7 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
                   pad_utf8(paste0(gs$name, ":"), names_w + 1),
                   fmt_num(gs$rank_mean, 2), .np_count(gs$n)))
     }
-    cat("\n")
+    if (show_results) cat("\n")
   }
 
   # Build and print results table (gated by results toggle)
@@ -528,7 +419,6 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
                      col_types = c(Z = "num", r = "num"),
                      col_labels = c(Test = "", p = "p value", r = "Effect r",
                                     stars = ""))
-    cat("\n")
   }
 
   # Effect size detail (gated by effect_sizes toggle, only in summary output)
@@ -603,7 +493,7 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
 #' @export
 #' @method print mann_whitney
 print.mann_whitney <- function(x, digits = 3, ...) {
-  weighted_tag <- if (!is.null(x$weights)) " [Weighted]" else ""
+  weighted_tag <- .weights_tag(x)
   group_tag <- if (!is.null(x$group)) paste0(" by ", x$group) else ""
   results <- x$results
   results$p_value <- as.numeric(results$p_value)
@@ -698,7 +588,7 @@ summary.mann_whitney <- function(object, ranks = TRUE, results = TRUE,
 #' @method print summary.mann_whitney
 print.summary.mann_whitney <- function(x, ...) {
   digits <- x$digits
-  weights_name <- x$weights
+  weights_name <- .weights_title(x)
   title <- get_standard_title("Mann-Whitney U Test", weights_name, "Results")
   print_header(title, newline_before = FALSE)
 
@@ -725,7 +615,7 @@ print.summary.mann_whitney <- function(x, ...) {
         "Groups compared" = sprintf("%s vs. %s",
                                     as.character(group_levels[1]),
                                     as.character(group_levels[2])),
-        "Weights variable" = weights_name
+        "Weights variable" = .weights_info(x)
       )
       print_info_section(test_info)
       # No confidence interval is computed for rank tests, so no
@@ -734,7 +624,6 @@ print.summary.mann_whitney <- function(x, ...) {
         alternative = x$alternative,
         mu = if (!is.null(x$mu) && x$mu != 0) x$mu
       ))
-      cat("\n")
     }
   }
 
@@ -760,7 +649,7 @@ print.summary.mann_whitney <- function(x, ...) {
           var_name         = group_results$Variable[j],
           row_data         = group_results[j, ],
           stats            = group_results$group_stats[[j]],
-          weights          = x$weights,
+          weights          = weights_name,
           digits           = digits,
           show_ranks       = show_ranks,
           show_results     = show_results,
@@ -777,7 +666,7 @@ print.summary.mann_whitney <- function(x, ...) {
         var_name         = valid_results$Variable[i],
         row_data         = valid_results[i, ],
         stats            = valid_results$group_stats[[i]],
-        weights          = x$weights,
+        weights          = weights_name,
         digits           = digits,
         show_ranks       = show_ranks,
         show_results     = show_results,
@@ -787,9 +676,8 @@ print.summary.mann_whitney <- function(x, ...) {
   }
 
   # Weighted note (show when ranks or results are shown)
-  if (!is.null(x$weights) && (show_ranks || show_results)) {
-    cat("\nNote: Weighted analysis uses design-based rank test (Lumley & Scott, 2013).\n")
-    cat("U and W are descriptive statistics derived from weighted ranks.\n")
+  if (show_ranks || show_results) {
+    print_rounded_weights_note(x)
   }
 
   # Significance legend (show when results are shown)

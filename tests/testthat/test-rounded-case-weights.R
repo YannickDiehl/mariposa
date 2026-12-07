@@ -201,6 +201,58 @@ test_that("chisq_gof says whether the weights are used", {
   expect_true(any(grepl("rounded to a whole number", out_of(summary(r)))))
 })
 
+# ---- mann_whitney ------------------------------------------------------------
+
+# Every field of two results, including the statistics per group
+expect_same_result <- function(weighted, unweighted) {
+  expect_equal(as.data.frame(weighted), as.data.frame(unweighted))
+  expect_equal(weighted$results, unweighted$results)
+}
+
+# The output of a rank test names the state of the weights
+expect_weights_stated <- function(fun) {
+  expect_warning(r <- fun(near_one), "no effect")
+  expect_true(any(grepl(no_effect_tag, out_of(r), fixed = TRUE)))
+  s <- out_of(summary(r))
+  expect_false(any(grepl("Weighted", s, fixed = TRUE)))
+  expect_true(any(grepl("w (all weights round to 1)", s, fixed = TRUE)))
+  r <- suppressWarnings(fun(wide))
+  expect_true(any(grepl("[Weighted]", out_of(r), fixed = TRUE)))
+  s <- out_of(summary(r))
+  expect_true(any(grepl("^Weighted", s)))
+  expect_true(any(grepl("rounded to a whole number", s)))
+  ones <- mutate(survey_data, w = 1)
+  expect_no_warning(fun(ones))
+}
+
+test_that("mann_whitney equals the test on replicated cases", {
+  for (alt in c("two.sided", "less", "greater")) {
+    for (mu in c(0, 0.5)) {
+      expect_same_result(
+        suppressWarnings(mann_whitney(wide, age, life_satisfaction, group = gender,
+                                      weights = w, alternative = alt, mu = mu)),
+        mann_whitney(expanded, age, life_satisfaction, group = gender,
+                     alternative = alt, mu = mu))
+    }
+  }
+  expect_same_result(
+    suppressWarnings(mann_whitney(group_by(wide, region), income, group = gender,
+                                  weights = w)),
+    mann_whitney(group_by(expanded, region), income, group = gender))
+  # against stats::wilcox.test() as an independent implementation
+  ref <- stats::wilcox.test(life_satisfaction ~ gender, data = expanded,
+                            exact = FALSE, correct = FALSE)
+  r <- suppressWarnings(
+    mann_whitney(wide, life_satisfaction, group = gender, weights = w))$results
+  n <- table(expanded$gender[!is.na(expanded$life_satisfaction)])
+  expect_equal(r$U, min(ref$statistic, prod(n) - ref$statistic))
+  expect_equal(r$p_value, ref$p.value)
+})
+
+test_that("mann_whitney says whether the weights are used", {
+  expect_weights_stated(function(d) mann_whitney(d, age, group = gender, weights = w))
+})
+
 # ---- layout ------------------------------------------------------------------
 
 test_that("the summaries name the variables and have no double blank lines", {

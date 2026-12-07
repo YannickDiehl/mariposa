@@ -285,15 +285,6 @@ test_that("NP-03 one-sided mann_whitney: Z is directional and matches p", {
   expect_lte(two$Z, 0)
 })
 
-test_that("NP-03 weighted mann_whitney refuses mu != 0 instead of ignoring it", {
-  # Was: the weighted test ignored mu but printed "Null hypothesis (mu): 500".
-  expect_error(
-    mann_whitney(survey_data, income, group = gender, mu = 500,
-                 weights = sampling_weight),
-    "mu"
-  )
-})
-
 test_that("NP-21 no confidence level is advertised for rank tests", {
   # Was: summary() printed "Confidence level: 95.0%" although no interval
   # is shown, and wilcox.test(conf.int = TRUE) was computed and discarded
@@ -871,16 +862,13 @@ test_that("chisq_gof prints expected counts and residuals half up like SPSS", {
 })
 
 test_that("weighted two-sided mann_whitney Z follows SPSS's sign (Z <= 0)", {
-  # Was: the weighted (design-based) path reported the directional t as Z
-  # (+1.020 for life_satisfaction by gender, SPSS -.989), while the
-  # unweighted path already used SPSS's convention (smaller U, Z <= 0).
-  r <- mann_whitney(survey_data, life_satisfaction, group = gender,
-                    weights = sampling_weight)
+  d <- dplyr::mutate(survey_data, w = 1 + (seq_len(dplyr::n()) %% 3))
+  r <- mann_whitney(d, life_satisfaction, group = gender, weights = w)
   expect_lte(r$results$Z, 0)
   u <- mann_whitney(survey_data, life_satisfaction, group = gender)
   expect_lte(u$results$Z, 0)
   # One-sided tests keep the directional statistic their p refers to
-  g <- mann_whitney(survey_data, life_satisfaction, group = gender,
-                    weights = sampling_weight, alternative = "greater")
+  g <- mann_whitney(d, life_satisfaction, group = gender, weights = w,
+                    alternative = "greater")
   expect_equal(abs(g$results$Z), abs(r$results$Z))
 })
