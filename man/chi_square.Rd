@@ -59,8 +59,8 @@ The test tells you:
 \item \strong{Cramer's V}: Works for any table size (0 = no relationship, 1 = perfect relationship)
 \itemize{
 \item < 0.1: Negligible relationship
-\item 0.1-0.3: Small relationship
-\item 0.3-0.5: Medium relationship
+\item 0.1 to < 0.3: Small relationship
+\item 0.3 to < 0.5: Medium relationship
 \item 0.5 or higher: Large relationship
 }
 \item \strong{Phi}: sqrt(chi-squared / N). Reported for every table, as SPSS
@@ -70,7 +70,8 @@ exceed 1 (use Cramer's V there)
 the relationship). Shown by \code{summary()} only when both variables
 are ordered factors or numeric; for nominal variables its sign depends
 on the arbitrary category order. \code{goodman_gamma()} always
-computes it.
+computes it. Its absolute value is labelled with the same limits as
+Cramer's V.
 }
 }
 

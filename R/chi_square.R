@@ -41,8 +41,8 @@
 #' **Effect Sizes** (How strong is the relationship?):
 #' - **Cramer's V**: Works for any table size (0 = no relationship, 1 = perfect relationship)
 #'   - < 0.1: Negligible relationship
-#'   - 0.1-0.3: Small relationship
-#'   - 0.3-0.5: Medium relationship
+#'   - 0.1 to < 0.3: Small relationship
+#'   - 0.3 to < 0.5: Medium relationship
 #'   - 0.5 or higher: Large relationship
 #' - **Phi**: sqrt(chi-squared / N). Reported for every table, as SPSS
 #'   does; in a 2x2 table it equals Cramer's V, in larger tables it can
@@ -51,7 +51,8 @@
 #'   the relationship). Shown by \code{summary()} only when both variables
 #'   are ordered factors or numeric; for nominal variables its sign depends
 #'   on the arbitrary category order. \code{goodman_gamma()} always
-#'   computes it.
+#'   computes it. Its absolute value is labelled with the same limits as
+#'   Cramer's V.
 #'
 #' ## When to Use This
 #'
@@ -430,30 +431,19 @@ chi_square <- function(data, ..., weights = NULL, correct = FALSE) {
   }
 }
 
+# One set of thresholds for the three measures of one table: Gamma had its
+# own words and limits ("Moderate" from 0.1 on, below a "Small" Cramer's V)
 .interpret_cramers_v <- function(v) {
   if (is.na(v)) return("-")
+  v <- abs(v)
   if (v < 0.1) return("Negligible")
   if (v < 0.3) return("Small")
   if (v < 0.5) return("Medium")
   return("Large")
 }
 
-.interpret_phi <- function(phi) {
-  if (is.na(phi)) return("-")
-  abs_phi <- abs(phi)
-  if (abs_phi < 0.1) return("Negligible")
-  if (abs_phi < 0.3) return("Small")
-  if (abs_phi < 0.5) return("Medium")
-  return("Large")
-}
-
-.interpret_gamma <- function(g) {
-  if (is.na(g)) return("-")
-  abs_g <- abs(g)
-  if (abs_g < 0.1) return("Weak")
-  if (abs_g < 0.3) return("Moderate")
-  return("Strong")
-}
+.interpret_phi <- .interpret_cramers_v
+.interpret_gamma <- .interpret_cramers_v
 
 #' Print chi-squared test results (compact)
 #'

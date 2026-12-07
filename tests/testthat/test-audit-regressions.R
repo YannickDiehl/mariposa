@@ -1237,3 +1237,18 @@ test_that("more than 26 missing codes get tags that differ beyond case", {
   expect_true(distinct_tags(v))
   roundtrips(v)
 })
+
+# --- 2026-12: output of chi_square() and its effect-size helpers --------------
+
+test_that("summary(chi_square()) labels Gamma with the thresholds of Cramer's V", {
+  # Gamma 0.2 read "Moderate" below a Cramer's V of 0.2 "Small"
+  values <- c(0.05, 0.1, 0.29, -0.29, 0.3, 0.49, 0.5, -0.9)
+  expect_identical(
+    vapply(values, .interpret_gamma, character(1)),
+    vapply(abs(values), .interpret_cramers_v, character(1))
+  )
+  expect_identical(.interpret_gamma(NA_real_), "-")
+  s <- capture.output(print(summary(
+    chi_square(survey_data, life_satisfaction, trust_media))))
+  expect_match(grep("^Gamma", s, value = TRUE), "Negligible$")
+})

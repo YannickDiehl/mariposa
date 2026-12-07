@@ -24,6 +24,9 @@ say so in a warning and in their output.
 
 ## Bug fixes
 
+* `summary()` of `chi_square()` labels Gamma with the same words and limits as
+  Phi and Cramér's V (from 0.1 small, 0.3 medium, 0.5 large).
+
 * `unlabel()` works on data with labelled SPSS string variables, which
   `read_spss()` imports as labelled character vectors. They become plain
   character vectors; before, `unlabel()` stopped with "Can't convert
