@@ -78,14 +78,14 @@ if ("weighted_statistics" %in% validated_fns) {
   validated_fns <- c(validated_fns, w_funcs)
 }
 
-# Weighted variants that are R-only (Charter §4, Tier 4): SPSS NPAR TESTS and
-# NONPAR CORR ignore WEIGHT BY, so no SPSS reference exists for the weighted
-# paths of the rank-based family. Their weighted scenarios are covered by
-# internal regression tests and the weights == 1 invariance suite
-# (tests/testthat/test-weights-invariance.R), not by SPSS comparison.
+# Weighted variants that are R-only (Charter §4, Tier 4): SPSS NPAR TESTS
+# rounds each case weight, these functions use the unrounded weights. Their
+# weighted scenarios are covered by internal regression tests and the
+# weights == 1 invariance suite (tests/testthat/test-weights-invariance.R),
+# not by SPSS comparison. binomial_test(), chisq_gof(), spearman_rho() and
+# kendall_tau() round the weights and are compared with the SPSS output.
 tier4_weighted <- c("mann_whitney", "kruskal_wallis", "wilcoxon_test",
-                    "friedman_test", "binomial_test", "dunn_test",
-                    "pairwise_wilcoxon", "kendall_tau")
+                    "friedman_test", "dunn_test", "pairwise_wilcoxon")
 
 # R-only statistics inside otherwise SPSS-validated functions (Charter §4,
 # Tier 4), named per function. reliability()'s McDonald's omega (0.6.13) is
@@ -327,6 +327,12 @@ rmd_lines <- c(
   "weights equal 1 (the weighted Mann-Whitney test also agrees with",
   "`survey::svyranktest()`), and the remaining results are checked against",
   "published formulas or independent implementations.",
+  "",
+  "`binomial_test()`, `chisq_gof()`, `spearman_rho()` and `kendall_tau()`",
+  "round each case weight to a whole number, as SPSS documents it for",
+  "`NPAR TESTS` and `NONPAR CORR`. The weights of the SPSS reference runs all",
+  "round to 1; other weights are checked against the same analysis of",
+  "replicated cases.",
   "",
   "| Function | SPSS values | Exact | Printed precision | Documented difference | Not compared with SPSS |",
   "|---|---:|---:|---:|---:|---|"

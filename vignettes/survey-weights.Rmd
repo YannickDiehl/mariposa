@@ -182,6 +182,19 @@ survey_data %>%
                     weights = sampling_weight)
 ```
 
+### Tests That Round the Weights
+
+In its procedures `NPAR TESTS` and `NONPAR CORR`, SPSS rounds each case weight to a whole number and counts the case that many times. `binomial_test()`, `chisq_gof()`, `spearman_rho()` and `kendall_tau()` do the same. The rank tests for group differences, such as `mann_whitney()` and `kruskal_wallis()`, use the unrounded weights.
+
+Design weights are often close to 1. If all of them round to 1, they have no effect: the result is the unweighted one. mariposa then gives a warning and says so in the output:
+
+```{r, warning = TRUE}
+survey_data %>%
+  binomial_test(gender, weights = sampling_weight)
+```
+
+For weighted proportions use `frequency()`, for weighted associations `crosstab()`, `chi_square()` or `pearson_cor()`. Do not multiply the weights to avoid the rounding: the test would treat the sample as that many times larger, and the p-values would be too small.
+
 ## Grouped Weighted Analysis
 
 All functions work seamlessly with `group_by()`:

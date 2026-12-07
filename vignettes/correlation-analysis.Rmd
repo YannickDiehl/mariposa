@@ -32,7 +32,7 @@ Correlation measures how two variables move together. mariposa provides three me
 | Spearman's $\rho$ | `spearman_rho()` | Monotonic relationships, ordinal data, or data with outliers |
 | Kendall's $\tau$ | `kendall_tau()` | Ordinal data, small samples, or many tied values |
 
-All three support multiple variables (correlation matrices), grouped analysis, and a `weights` argument. Pearson and Kendall compute weighted coefficients; for Spearman, weights only select cases (a weight <= 0 or missing excludes the case) and rho itself is unweighted.
+All three support multiple variables (correlation matrices), grouped analysis, and a `weights` argument. Pearson uses the weights as they are. Spearman and Kendall round each case weight to a whole number, as SPSS does; with design weights close to 1 the result is therefore often the unweighted one (see `vignette("survey-weights")`). The examples for these two are unweighted.
 
 ## Pearson Correlation
 
@@ -89,8 +89,7 @@ Use Spearman's $\rho$ when the relationship is monotonic but not necessarily lin
 
 ```{r}
 survey_data %>%
-  spearman_rho(political_orientation, environmental_concern,
-               weights = sampling_weight)
+  spearman_rho(political_orientation, environmental_concern)
 ```
 
 ### Multiple Variables
@@ -98,8 +97,7 @@ survey_data %>%
 ```{r}
 survey_data %>%
   spearman_rho(political_orientation, environmental_concern,
-               life_satisfaction, trust_government,
-               weights = sampling_weight)
+               life_satisfaction, trust_government)
 ```
 
 ## Kendall's Tau
@@ -108,8 +106,7 @@ Use Kendall's $\tau$ for ordinal data, small samples ($n < 30$), or data with ma
 
 ```{r}
 survey_data %>%
-  kendall_tau(political_orientation, life_satisfaction,
-              weights = sampling_weight)
+  kendall_tau(political_orientation, life_satisfaction)
 ```
 
 ## Partial Correlation
@@ -161,13 +158,13 @@ If Pearson and Spearman give very different results, the relationship may be non
 
 ```{r}
 pearson_result <- survey_data %>%
-  pearson_cor(life_satisfaction, income, weights = sampling_weight)
+  pearson_cor(life_satisfaction, income)
 
 spearman_result <- survey_data %>%
-  spearman_rho(life_satisfaction, income, weights = sampling_weight)
+  spearman_rho(life_satisfaction, income)
 
 kendall_result <- survey_data %>%
-  kendall_tau(life_satisfaction, income, weights = sampling_weight)
+  kendall_tau(life_satisfaction, income)
 
 comparison <- data.frame(
   Method = c("Pearson", "Spearman", "Kendall"),
@@ -232,7 +229,7 @@ Include the correlation coefficient, confidence interval, p-value, and sample si
 1. **Pearson** measures linear relationships between continuous variables
 2. **Spearman** measures monotonic relationships and works with ordinal data
 3. **Kendall** is the most robust choice for ordinal data and small samples
-4. All three support **correlation matrices** and **group_by()**; Pearson and Kendall are weighted, Spearman uses weights as a case filter only
+4. All three support **correlation matrices** and **group_by()**; Spearman and Kendall round case weights to whole numbers, as SPSS does
 5. Correlation does **not** imply causation
 
 ## Next Steps
