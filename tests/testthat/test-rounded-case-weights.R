@@ -300,6 +300,41 @@ test_that("kruskal_wallis and dunn_test say whether the weights are used", {
   expect_weights_stated(function(d) dunn_test(kw(d)))
 })
 
+# ---- wilcoxon_test -----------------------------------------------------------
+
+test_that("wilcoxon_test equals the test on replicated cases", {
+  expect_same_result(
+    suppressWarnings(wilcoxon_test(wide, trust_government, trust_media, weights = w)),
+    wilcoxon_test(expanded, trust_government, trust_media))
+  expect_same_result(
+    suppressWarnings(wilcoxon_test(group_by(wide, region), trust_media,
+                                   trust_science, weights = w)),
+    wilcoxon_test(group_by(expanded, region), trust_media, trust_science))
+  ref <- stats::wilcox.test(expanded$trust_media, expanded$trust_government,
+                            paired = TRUE, exact = FALSE, correct = FALSE)
+  r <- suppressWarnings(
+    wilcoxon_test(wide, trust_government, trust_media, weights = w))$results
+  expect_equal(c(r$V, r$p_value), c(unname(ref$statistic), ref$p.value))
+  # all pairs tied
+  expect_same_result(
+    suppressWarnings(wilcoxon_test(mutate(wide, same = age), age, same, weights = w)),
+    wilcoxon_test(mutate(expanded, same = age), age, same))
+})
+
+test_that("wilcoxon_test says whether the weights are used", {
+  expect_weights_stated(function(d) {
+    wilcoxon_test(d, trust_government, trust_media, weights = w)
+  })
+})
+
+test_that("the footnotes of the wilcoxon_test rank table have their marks", {
+  s <- out_of(summary(wilcoxon_test(survey_data, trust_government, trust_media)))
+  for (mark in c("Negative Ranks (a)", "Positive Ranks (b)", "Ties (c)",
+                 "(a) trust_media < trust_government")) {
+    expect_true(any(grepl(mark, s, fixed = TRUE)), label = mark)
+  }
+})
+
 # ---- layout ------------------------------------------------------------------
 
 test_that("the summaries name the variables and have no double blank lines", {

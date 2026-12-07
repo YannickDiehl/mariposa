@@ -3,22 +3,18 @@
 # =============================================================================
 # Purpose: Validate mariposa::wilcoxon_test() against SPSS v29 NPAR /WILCOXON.
 # Reference output: tests/spss_reference/outputs/wilcoxon_test_output.txt
-#   Part A (survey_data):            Tests 1a-1c, 3a-3b (unweighted, asserted)
-#                                    Tests 2a-2b, 4a-4b (weighted, not SPSS parity)
+#   Part A (survey_data):            Tests 1a-1c, 3a-3b (unweighted)
+#                                    Tests 2a-2b, 4a-4b (weighted)
 #   Part B (longitudinal_data_wide): Tests 5a-5c (unweighted, asserted)
 # Every asserted section also checks the "Based on ... ranks" footnote
 # against z_based_on.
 #
 # Charter reference: .claude/VALIDATION_CHARTER.md
 #
-# Third NPAR-TESTS data point confirming WEIGHT-BY ignored quirk:
-# Weighted runs (Tests 2a-b, 4a-b) produce IDENTICAL Z and Sig as their
-# unweighted counterparts (Tests 1a-c, 3a-b). Pattern holds.
-#
-# Mariposa source convention check (R/wilcoxon_test.R):
-#   Grep round(sum(w)): line 263 — n_total <- round(sum(w))
-#   Context: display value only (n column in output); not in any
-#   calculation path. Not a bug.
+# WEIGHT BY: NPAR TESTS replicates each case as many times as its rounded
+# weight indicates (IBM SPSS Statistics Algorithms). Weights other than 1
+# are covered by tests/testthat/test-rounded-case-weights.R (replicated
+# cases).
 # =============================================================================
 
 library(testthat)
@@ -306,67 +302,39 @@ test_that("Test 5c: Wilcoxon score_T1 / score_T2, grouped by group — matches S
 
 
 # =============================================================================
-# WEIGHTED SCENARIOS — TIER 4 (R-only baselines, no SPSS comparison)
+# SCENARIOS 2 AND 4 — WEIGHTED (WEIGHT BY sampling_weight)
 # =============================================================================
-# SPSS NPAR /WILCOXON does not honor WEIGHT BY. mariposa baselines from
-# the frequency-weighted approximation in R/wilcoxon_test.R (substitutes
-# sum(w) for n in the standard variance formula — NOT a design-based
-# estimator). For sampling weights far from 1.0, users should prefer
-# survey::svyranktest().
-#
-# Re-captured 2026-07-01 (0.6.4): weighted mid-ranks switched to the
-# frequency-expansion convention (.weighted_midranks), fixing a systematic
-# downward bias in Z — the former rank - 1/2 convention was inconsistent
-# with E(V) = N(N+1)/4. With weights == 1 the weighted path now reproduces
-# the unweighted statistic exactly (asserted below).
-# 0.7.4: Z carries SPSS's sign convention (from the smaller rank sum, <= 0).
-# =============================================================================
+# SPSS rounds each case weight; sampling_weight (0.70-1.40) always rounds to
+# 1, so the weighted tables 2a-2b and 4a-4b (wilcoxon_test_output.txt:130-215,
+# 314-411) repeat 1a-1b and 3a-3b value by value.
 
-r_only_baselines <- list(
-  gov_media    = list(Z = -5.034890, p_value = 0.0000005, r_effect = 0.120876, n_total = 2242L),
-  gov_science  = list(Z = -26.035233, p_value = 0.0000000, r_effect = 0.615368, n_total = 2271L),
-  media_science = list(Z = -29.129375, p_value = 0.0000000, r_effect = 0.670217, n_total = 2286L)
-)
-
-compare_weighted_baseline <- function(row, baseline, scenario) {
-  for (field in names(baseline)) {
-    expected <- baseline[[field]]
-    actual   <- as.numeric(row[[field]][1])
-    if (field == "n_total") {
-      assert_spss_count(actual, as.integer(expected),
-                        label = sprintf("[%s] %s (R-only Tier-4)", scenario, field))
-    } else {
-      tolerance <- max(1e-4, abs(expected) * 1e-6)
-      testthat::expect_lte(
-        abs(actual - expected), tolerance,
-        label = sprintf("[%s] %s: actual=%s, baseline=%s (R-only Tier-4)",
-                        scenario, field,
-                        format(actual, digits = 8),
-                        format(expected, digits = 8))
-      )
-    }
-  }
+weighted_wx <- function(data, ...) {
+  expect_warning(r <- wilcoxon_test(data, ..., weights = sampling_weight),
+                 "no effect")
+  r
 }
 
-test_that("Scenario 2a: weighted trust_gov / trust_media — R-only baseline", {
-  r <- survey_data |>
-    wilcoxon_test(trust_government, trust_media, weights = sampling_weight)
-  compare_weighted_baseline(r$results, r_only_baselines$gov_media,
-                            "2a: weighted gov/media")
+test_that("Tests 2a-2b: weighted Wilcoxon — matches SPSS", {
+  r <- weighted_wx(survey_data, trust_government, trust_media)
+  compare_wilcoxon(r$results, spss_values$test_1a_gov_media,
+                   "2a: weighted trust_gov / trust_media")
+  r <- weighted_wx(survey_data, trust_government, trust_science)
+  compare_wilcoxon(r$results, spss_values$test_1b_gov_science,
+                   "2b: weighted trust_gov / trust_science")
 })
 
-test_that("Scenario 2b: weighted trust_gov / trust_science — R-only baseline", {
-  r <- survey_data |>
-    wilcoxon_test(trust_government, trust_science, weights = sampling_weight)
-  compare_weighted_baseline(r$results, r_only_baselines$gov_science,
-                            "2b: weighted gov/science")
-})
-
-test_that("Scenario 2c: weighted trust_media / trust_science — R-only baseline", {
-  r <- survey_data |>
-    wilcoxon_test(trust_media, trust_science, weights = sampling_weight)
-  compare_weighted_baseline(r$results, r_only_baselines$media_science,
-                            "2c: weighted media/science")
+test_that("Tests 4a-4b: weighted Wilcoxon, grouped by region — matches SPSS", {
+  d <- group_by(survey_data, region)
+  a <- weighted_wx(d, trust_government, trust_media)
+  b <- weighted_wx(d, trust_government, trust_science)
+  for (rg in c("East", "West")) {
+    compare_wilcoxon(extract_grouped_row(a, rg),
+                     spss_values$test_3a_gov_media_grouped[[rg]],
+                     sprintf("4a: weighted trust_gov / trust_media [%s]", rg))
+    compare_wilcoxon(extract_grouped_row(b, rg),
+                     spss_values$test_3b_gov_science_grouped[[rg]],
+                     sprintf("4b: weighted trust_gov / trust_science [%s]", rg))
+  }
 })
 
 

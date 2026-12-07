@@ -21,9 +21,10 @@
 #' @param x The first measurement variable (e.g., pre-test, trust in government)
 #' @param y The second measurement variable (e.g., post-test, trust in media).
 #'   The difference is computed as \code{y - x}
-#' @param weights Optional survey weights for population-representative
-#'   results. Give a column name (unquoted or as a string), an expression such
-#'   as \code{sampling_weight * 2}, or a numeric vector with one weight per row.
+#' @param weights Optional survey weights, rounded to whole numbers as in
+#'   SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+#'   string), an expression such as \code{sampling_weight * 2}, or a numeric
+#'   vector with one weight per row.
 #' @param conf.level Not used. Rank tests report no confidence interval (SPSS
 #'   \code{NPAR TESTS} neither); kept for backward compatibility.
 #'
@@ -71,13 +72,15 @@
 #'
 #' - For normally distributed paired data: Use paired t-test instead
 #' - For independent groups: Use \code{\link{mann_whitney}()} instead
+#' - For 3+ related measurements: Use \code{friedman_test()} instead
+#'
 #' ## Weighted analyses
 #'
-#' Weights are treated as frequency weights. With all weights equal to 1 the
-#' weighted test reproduces the unweighted one exactly. Weighted results are
-#' not compared with SPSS output; see \code{vignette("spss-compatibility")}.
-#'
-#' - For 3+ related measurements: Use \code{friedman_test()} instead
+#' As SPSS \code{NPAR TESTS} does, \code{wilcoxon_test()} rounds each case
+#' weight to a whole number and counts the case that many times. A weight
+#' that rounds to 0 removes the case. Design weights close to 1 often all
+#' round to 1; the result then equals the unweighted test, and a warning and
+#' the output say so.
 #'
 #' @seealso
 #' \code{\link[stats]{wilcox.test}} for the base R Wilcoxon test.
@@ -101,10 +104,10 @@
 #' survey_data %>%
 #'   wilcoxon_test(x = trust_government, y = trust_media)
 #'
-#' # Weighted analysis
+#' # Weights: here the number of respondents per combination of answers
 #' survey_data %>%
-#'   wilcoxon_test(x = trust_government, y = trust_media,
-#'                 weights = sampling_weight)
+#'   count(trust_government, trust_media) %>%
+#'   wilcoxon_test(x = trust_government, y = trust_media, weights = n)
 #'
 #' # Grouped analysis (separate test per region)
 #' survey_data %>%
@@ -148,10 +151,11 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
     ))
   }
 
-  # Process weights using centralized helper
-  weights_info <- .process_weights(data, rlang::enquo(weights))
+  # Case weights are rounded to whole numbers (SPSS NPAR TESTS)
+  weights_info <- .process_rounded_weights(data, rlang::enquo(weights))
   data <- weights_info$data
   w_name <- weights_info$name
+  w_col <- weights_info$column
 
   # Helper function to perform Wilcoxon signed-rank test for a single pair
   perform_single_wilcoxon <- function(data, x_name, y_name, weight_name = NULL) {
@@ -162,8 +166,9 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
     # Remove NA values (pairwise deletion)
     valid_indices <- !is.na(x_vals) & !is.na(y_vals)
     if (!is.null(weight_name)) {
+      # a case whose weight rounds to 0 does not exist for SPSS
       w <- data[[weight_name]]
-      valid_indices <- valid_indices & !is.na(w)
+      valid_indices <- valid_indices & !is.na(w) & w > 0
       w <- w[valid_indices]
     }
     x_vals <- x_vals[valid_indices]
@@ -194,7 +199,7 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
       # Every pair tied (e.g. identical variables): no evidence of a
       # difference. SPSS reports Z = 0 and p = 1 with empty rank rows.
       if (!is.null(weight_name)) {
-        n_ties <- round(sum(w))
+        n_ties <- sum(w)
         n_total <- n_ties
       }
       return(list(
@@ -249,14 +254,10 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
 
     } else {
       # ------------------------------------------------------------------
-      # Weighted Wilcoxon Signed-Rank Test (frequency weights)
+      # Weighted Wilcoxon Signed-Rank Test
       # ------------------------------------------------------------------
-      # NOTE: Substitutes sum(w) for n in the standard variance formula.
-      # For integer frequency weights this reproduces the expanded-data
-      # Wilcoxon statistic exactly (weights == 1 is identical to the
-      # unweighted test); fractional weights are a continuous extension.
-      # NOT a design-based estimator - for complex sampling designs use
-      # the survey package instead.
+      # Weights are whole numbers (rounded case weights): each case counts
+      # w times, which reproduces the test on the replicated cases.
 
       w_no_ties <- w[!tie_idx]
 
@@ -282,11 +283,11 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
       mean_rank_pos <- if (n_pos_w > 0) sum_rank_pos / n_pos_w else 0
       mean_rank_neg <- if (n_neg_w > 0) sum_rank_neg / n_neg_w else 0
 
-      n_neg <- round(n_neg_w)
-      n_pos <- round(n_pos_w)
-      n_ties <- round(n_ties_w)
-      n_total <- round(sum(w))
-      n_ranked <- round(core$N_pop)
+      n_neg <- n_neg_w
+      n_pos <- n_pos_w
+      n_ties <- n_ties_w
+      n_total <- sum(w)
+      n_ranked <- core$N_pop
     }
 
     # SPSS computes Z from the smaller rank sum, so Z <= 0, and names that
@@ -317,7 +318,7 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
   # Main computation function
   compute_results <- function(data, key = NULL) {
     tryCatch({
-      result <- perform_single_wilcoxon(data, x_name, y_name, w_name)
+      result <- perform_single_wilcoxon(data, x_name, y_name, w_col)
 
       tibble(
         pair = paste(y_name, "-", x_name),
@@ -371,6 +372,7 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
     x_name = x_name,
     y_name = y_name,
     weights = w_name,
+    weights_no_effect = weights_info$no_effect,
     is_grouped = is_grouped,
     groups = grp_vars,
     conf.level = conf.level
@@ -385,11 +387,11 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
 .print_wt_block <- function(row_data, x_name, y_name, weights, digits,
                             show_ranks = TRUE, show_results = TRUE,
                             grouped = FALSE) {
-  print_header(paste(y_name, "-", x_name), newline_before = FALSE)
+  print_header(paste(y_name, "-", x_name))
 
   if (is.na(row_data$Z)) {
     txt <- .np_not_computed(row_data, 1, grouped)
-    cat(sprintf("  %s%s.\n\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
+    cat(sprintf("  %s%s.\n", toupper(substr(txt, 1, 1)), substring(txt, 2)))
     return(invisible(NULL))
   }
 
@@ -397,7 +399,8 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
   if (show_ranks) {
     cat("  Ranks:\n")
     rank_df <- data.frame(
-      Ranks = c("Negative Ranks", "Positive Ranks", "Ties", "Total"),
+      Ranks = c("Negative Ranks (a)", "Positive Ranks (b)", "Ties (c)",
+                "Total"),
       N = .np_count(c(row_data$n_neg, row_data$n_pos, row_data$n_ties,
                       row_data$n_total)),
       mean_rank = c(row_data$mean_rank_neg, row_data$mean_rank_pos, NA, NA),
@@ -412,9 +415,10 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
     cat("\n")
 
     # Direction note
-    cat(sprintf("  a %s < %s\n", y_name, x_name))
-    cat(sprintf("  b %s > %s\n", y_name, x_name))
-    cat(sprintf("  c %s = %s\n\n", y_name, x_name))
+    cat(sprintf("  (a) %s < %s\n", y_name, x_name))
+    cat(sprintf("  (b) %s > %s\n", y_name, x_name))
+    cat(sprintf("  (c) %s = %s\n", y_name, x_name))
+    if (show_results) cat("\n")
   }
 
   # Test statistics table (gated by results toggle)
@@ -435,7 +439,6 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
     if (!is.null(based_on) && !is.na(based_on)) {
       cat(sprintf("  Z is based on %s (the smaller rank sum), as in SPSS.\n", based_on))
     }
-    cat("\n")
   }
 }
 
@@ -483,7 +486,7 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
 #' @export
 #' @method print wilcoxon_test
 print.wilcoxon_test <- function(x, digits = 3, ...) {
-  weighted_tag <- if (!is.null(x$weights)) " [Weighted]" else ""
+  weighted_tag <- .weights_tag(x)
   pair_label <- paste(x$y_name, "-", x$x_name)
   results <- x$results
   results$p_value <- as.numeric(results$p_value)
@@ -572,7 +575,7 @@ print.summary.wilcoxon_test <- function(x, ...) {
   digits <- x$digits
 
   # Determine test type using standardized helper
-  weights_name <- x$weights
+  weights_name <- .weights_title(x)
   test_type <- get_standard_title("Wilcoxon Signed-Rank Test", weights_name, "Results")
   print_header(test_type, newline_before = FALSE)
 
@@ -592,10 +595,9 @@ print.summary.wilcoxon_test <- function(x, ...) {
   cat("\n")
   test_info <- list(
     "Pair" = paste(x$y_name, "vs", x$x_name),
-    "Weights variable" = weights_name
+    "Weights variable" = .weights_info(x)
   )
   print_info_section(test_info)
-  cat("\n")
 
   if (is_grouped_data) {
     group_vars <- .np_group_cols(x, .wt_result_cols)
@@ -604,7 +606,6 @@ print.summary.wilcoxon_test <- function(x, ...) {
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       print_group_header(group_values)
-      cat("\n")
 
       # Filter results for current group
       group_results <- x$results
@@ -617,7 +618,7 @@ print.summary.wilcoxon_test <- function(x, ...) {
         row_data = group_results[1, ],
         x_name = x$x_name,
         y_name = x$y_name,
-        weights = x$weights,
+        weights = weights_name,
         digits = digits,
         show_ranks = show_ranks,
         show_results = show_results,
@@ -629,15 +630,15 @@ print.summary.wilcoxon_test <- function(x, ...) {
       row_data = x$results[1, ],
       x_name = x$x_name,
       y_name = x$y_name,
-      weights = x$weights,
+      weights = weights_name,
       digits = digits,
       show_ranks = show_ranks,
       show_results = show_results
     )
   }
 
-  if (!is.null(x$weights) && (show_ranks || show_results)) {
-    cat("Note: Weighted analysis uses frequency-weighted ranks.\n")
+  if (show_ranks || show_results) {
+    print_rounded_weights_note(x)
   }
 
   if (show_results) {

@@ -1402,7 +1402,7 @@ test_that("compact print.wilcoxon_test works", {
 
 test_that("compact print.wilcoxon_test: weighted", {
   result <- wilcoxon_test(survey_data, x = trust_government, y = trust_media,
-                          weights = sampling_weight)
+                          weights = sampling_weight * 10)
   output <- expect_compact_print(result, "Wilcoxon")
   expect_true(any(grepl("[Weighted]", output, fixed = TRUE)))
 })

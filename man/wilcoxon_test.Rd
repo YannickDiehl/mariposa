@@ -15,9 +15,10 @@ with one row per subject and the two measurements in separate columns}
 \item{y}{The second measurement variable (e.g., post-test, trust in media).
 The difference is computed as \code{y - x}}
 
-\item{weights}{Optional survey weights for population-representative
-results. Give a column name (unquoted or as a string), an expression such
-as \code{sampling_weight * 2}, or a numeric vector with one weight per row.}
+\item{weights}{Optional survey weights, rounded to whole numbers as in
+SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+string), an expression such as \code{sampling_weight * 2}, or a numeric
+vector with one weight per row.}
 
 \item{conf.level}{Not used. Rank tests report no confidence interval (SPSS
 \code{NPAR TESTS} neither); kept for backward compatibility.}
@@ -98,17 +99,17 @@ Use Wilcoxon signed-rank test when:
 \itemize{
 \item For normally distributed paired data: Use paired t-test instead
 \item For independent groups: Use \code{\link{mann_whitney}()} instead
+\item For 3+ related measurements: Use \code{friedman_test()} instead
 }
 }
 
 \subsection{Weighted analyses}{
 
-Weights are treated as frequency weights. With all weights equal to 1 the
-weighted test reproduces the unweighted one exactly. Weighted results are
-not compared with SPSS output; see \code{vignette("spss-compatibility")}.
-\itemize{
-\item For 3+ related measurements: Use \code{friedman_test()} instead
-}
+As SPSS \code{NPAR TESTS} does, \code{wilcoxon_test()} rounds each case
+weight to a whole number and counts the case that many times. A weight
+that rounds to 0 removes the case. Design weights close to 1 often all
+round to 1; the result then equals the unweighted test, and a warning and
+the output say so.
 }
 }
 \examples{
@@ -120,10 +121,10 @@ data(survey_data)
 survey_data \%>\%
   wilcoxon_test(x = trust_government, y = trust_media)
 
-# Weighted analysis
+# Weights: here the number of respondents per combination of answers
 survey_data \%>\%
-  wilcoxon_test(x = trust_government, y = trust_media,
-                weights = sampling_weight)
+  count(trust_government, trust_media) \%>\%
+  wilcoxon_test(x = trust_government, y = trust_media, weights = n)
 
 # Grouped analysis (separate test per region)
 survey_data \%>\%

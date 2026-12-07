@@ -519,7 +519,7 @@ test_that("print.wilcoxon_test: ungrouped, unweighted (compact)", {
 
 test_that("print.wilcoxon_test: ungrouped, weighted", {
   result <- wilcoxon_test(survey_data, x = trust_government, y = trust_media,
-                          weights = sampling_weight)
+                          weights = sampling_weight * 10)
   expect_prints(result, "Weighted")
 })
 

@@ -32,6 +32,8 @@ say so in a warning and in their output.
   too large for variables with many ties. A group whose weights all round to
   0 is left out.
 
+* `wilcoxon_test()` uses the rounded weights.
+
 ## Other output changes
 
 * `phi()`, `cramers_v()` and `goodman_gamma()` print their result with title,
