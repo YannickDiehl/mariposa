@@ -135,10 +135,12 @@ marginal_effects(model)
 #> Average Marginal Effects: high_satisfaction ~ age + income + education
 #>   age: AME = 1.99e-04, p = 0.730
 #>   income: AME = 1.43e-04, p < 0.001 ***
-#>   education: Intermediate Secondary vs. Basic Secondary: AME = 0.059, p = 0.023 *
+#>   education: Intermediate Secondary vs. Basic Secondary: AME = 0.059,
+#>     p = 0.023 *
 #>   education: Academic Secondary vs. Basic Secondary: AME = 0.015, p = 0.600
 #>   education: University vs. Basic Secondary: AME = -0.014, p = 0.715
-#> AME = average change in predicted probability. Use summary() for detailed output.
+#> AME = average change in predicted probability.
+#> Use summary() for detailed output.
 
 # Weighted model
 model_w <- logistic_regression(survey_data, high_satisfaction ~ age + income,
@@ -147,7 +149,8 @@ marginal_effects(model_w)
 #> Average Marginal Effects: high_satisfaction ~ age + income [Weighted]
 #>   age: AME = 2.69e-04, p = 0.639
 #>   income: AME = 1.45e-04, p < 0.001 ***
-#> AME = average change in predicted probability. Use summary() for detailed output.
+#> AME = average change in predicted probability.
+#> Use summary() for detailed output.
 
 # --- Three-layer output ---
 ame <- marginal_effects(model)
@@ -155,10 +158,12 @@ ame                 # compact overview
 #> Average Marginal Effects: high_satisfaction ~ age + income + education
 #>   age: AME = 1.99e-04, p = 0.730
 #>   income: AME = 1.43e-04, p < 0.001 ***
-#>   education: Intermediate Secondary vs. Basic Secondary: AME = 0.059, p = 0.023 *
+#>   education: Intermediate Secondary vs. Basic Secondary: AME = 0.059,
+#>     p = 0.023 *
 #>   education: Academic Secondary vs. Basic Secondary: AME = 0.015, p = 0.600
 #>   education: University vs. Basic Secondary: AME = -0.014, p = 0.715
-#> AME = average change in predicted probability. Use summary() for detailed output.
+#> AME = average change in predicted probability.
+#> Use summary() for detailed output.
 summary(ame)        # full detailed output
 #> 
 #> Average Marginal Effects Results
@@ -168,15 +173,41 @@ summary(ame)        # full detailed output
 #> - Std. errors: Delta method
 #> - N: 2115
 #> 
-#>   -------------------------------------------------------------------------------------------------------------------------
-#>   Term                                                        AME        SE       z      p  95% CI Lower  95% CI Upper     
-#>   -------------------------------------------------------------------------------------------------------------------------
-#>   age                                                    1.99e-04     0.001   0.344   .730        -0.001         0.001     
-#>   income                                                 1.43e-04  8.48e-06  16.833  <.001      1.26e-04      1.59e-04  ***
-#>   education: Intermediate Secondary vs. Basic Secondary     0.059     0.026   2.268   .023         0.008         0.110    *
-#>   education: Academic Secondary vs. Basic Secondary         0.015     0.029   0.525   .600        -0.041         0.071     
-#>   education: University vs. Basic Secondary                -0.014     0.038  -0.365   .715        -0.088         0.061     
-#>   -------------------------------------------------------------------------------------------------------------------------
+#>   ------------------------------------------------------------------------
+#>   Term                                               AME        SE       z
+#>   ------------------------------------------------------------------------
+#>   age                                           1.99e-04     0.001   0.344
+#>   income                                        1.43e-04  8.48e-06  16.833
+#>   education: Intermediate Secondary vs. Basic      0.059     0.026   2.268
+#>   Secondary                                                               
+#>   education: Academic Secondary vs. Basic          0.015     0.029   0.525
+#>   Secondary                                                               
+#>   education: University vs. Basic Secondary       -0.014     0.038  -0.365
+#>   ------------------------------------------------------------------------
+#> 
+#>   --------------------------------------------------------
+#>   Term                                              p     
+#>   --------------------------------------------------------
+#>   age                                            .730     
+#>   income                                        <.001  ***
+#>   education: Intermediate Secondary vs. Basic    .023    *
+#>   Secondary                                               
+#>   education: Academic Secondary vs. Basic        .600     
+#>   Secondary                                               
+#>   education: University vs. Basic Secondary      .715     
+#>   --------------------------------------------------------
+#> 
+#>   ------------------------------------------------------------------------
+#>   Term                                          95% CI Lower  95% CI Upper
+#>   ------------------------------------------------------------------------
+#>   age                                                 -0.001         0.001
+#>   income                                            1.26e-04      1.59e-04
+#>   education: Intermediate Secondary vs. Basic          0.008         0.110
+#>   Secondary                                                               
+#>   education: Academic Secondary vs. Basic             -0.041         0.071
+#>   Secondary                                                               
+#>   education: University vs. Basic Secondary           -0.088         0.061
+#>   ------------------------------------------------------------------------
 #> 
 #> Factor rows show the average discrete change vs. the reference level.
 #> 

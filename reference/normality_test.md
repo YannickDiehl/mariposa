@@ -149,7 +149,8 @@ normality_test(survey_data, age, income, life_satisfaction)
 #> Normality Tests: age, income, life_satisfaction
 #>   age: KS = 0.028, p < 0.001; Shapiro-Wilk W = 0.990, p < 0.001 (n = 2500)
 #>   income: KS = 0.079, p < 0.001; Shapiro-Wilk W = 0.963, p < 0.001 (n = 2186)
-#>   life_satisfaction: KS = 0.203, p < 0.001; Shapiro-Wilk W = 0.884, p < 0.001 (n = 2421)
+#>   life_satisfaction: KS = 0.203, p < 0.001; Shapiro-Wilk W = 0.884, p < 0.001
+#>     (n = 2421)
 #> Use summary() for detailed output.
 
 # Within comparison groups (SPSS: EXAMINE ... BY gender)

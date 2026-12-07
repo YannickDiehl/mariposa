@@ -41,7 +41,8 @@ result <- efa(survey_data, political_orientation, environmental_concern,
               life_satisfaction, trust_government, trust_media, trust_science)
 result              # compact overview
 #> Exploratory Factor Analysis: 6 items, 3 components (PCA/Varimax)
-#>   KMO = 0.505 (Miserable), Variance explained: 61.0%, N = 2168 (smallest pairwise)
+#>   KMO = 0.505 (Miserable), Variance explained: 61.0%, N = 2168
+#>     (smallest pairwise)
 #> Use summary() for detailed output.
 summary(result)     # full detailed output
 #> 
@@ -72,7 +73,7 @@ summary(result)     # full detailed output
 #>   -------------------------------------------------------------------
 #> 
 #> KMO and Bartlett's Test
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>   Kaiser-Meyer-Olkin Measure:     0.505
 #>   Bartlett's Chi-Square:          932.068
 #>   df:                             15
@@ -107,7 +108,7 @@ summary(result)     # full detailed output
 #> Extraction Method: Principal Component Analysis.
 #> 
 #> Component Matrix (unrotated)
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>                                                            PC1     PC2     PC3
 #> political_orientation  Political orientation (1=lef...  -0.885                
 #> environmental_concern  Environmental concern (1=low...   0.885                
@@ -118,7 +119,7 @@ summary(result)     # full detailed output
 #> Extraction Method: Principal Component Analysis.
 #> 
 #> Rotated Component Matrix
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>                                                            PC1     PC2     PC3
 #> political_orientation  Political orientation (1=lef...  -0.887                
 #> environmental_concern  Environmental concern (1=low...   0.884                

@@ -218,7 +218,6 @@ survey_data %>% frequency(gender)
 #> +--------+------+--------+---------+--------+
 #> | Total  | 2500 | 100.00 |  100.00 |        |
 #> +--------+------+--------+---------+--------+
-#> 
 
 # Multiple variables with weights
 survey_data %>% frequency(gender, region, weights = sampling_weight)
@@ -238,7 +237,6 @@ survey_data %>% frequency(gender, region, weights = sampling_weight)
 #> | Total  | 2516 | 100.00 |  100.00 |        |
 #> +--------+------+--------+---------+--------+
 #> 
-#> 
 #> region (Region (East/West))
 #> # total N=2516 valid N=2516
 #> 
@@ -250,7 +248,6 @@ survey_data %>% frequency(gender, region, weights = sampling_weight)
 #> +-------+------+--------+---------+--------+
 #> | Total | 2516 | 100.00 |  100.00 |        |
 #> +-------+------+--------+---------+--------+
-#> 
 
 # Grouped analysis by region
 survey_data %>% 
@@ -275,7 +272,6 @@ survey_data %>%
 #> | Total  | 509 | 100.00 |  100.00 |        |
 #> +--------+-----+--------+---------+--------+
 #> 
-#> 
 #> Group: region = West
 #> --------------------
 #> # total N=2007 valid N=2007
@@ -288,7 +284,6 @@ survey_data %>%
 #> +--------+------+--------+---------+--------+
 #> | Total  | 2007 | 100.00 |  100.00 |        |
 #> +--------+------+--------+---------+--------+
-#> 
 
 # Education levels with sorting
 survey_data %>% frequency(education, sort_frq = "desc")
@@ -309,7 +304,6 @@ survey_data %>% frequency(education, sort_frq = "desc")
 #> +------------------------+------+--------+---------+--------+
 #> | Total                  | 2500 | 100.00 |  100.00 |        |
 #> +------------------------+------+--------+---------+--------+
-#> 
 
 # Employment status with custom display options
 survey_data %>% frequency(employment, weights = sampling_weight, 
@@ -332,5 +326,4 @@ survey_data %>% frequency(employment, weights = sampling_weight,
 #> +------------+------+--------+---------+--------+
 #> | Total      | 2516 | 100.00 |  100.00 |        |
 #> +------------+------+--------+---------+--------+
-#> 
 ```

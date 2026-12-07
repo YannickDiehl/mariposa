@@ -118,7 +118,7 @@ summary(result)
 #>   -------------------------------------------------------------------
 #> 
 #> KMO and Bartlett's Test
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>   Kaiser-Meyer-Olkin Measure:     0.505
 #>   Bartlett's Chi-Square:          932.068
 #>   df:                             15
@@ -153,7 +153,7 @@ summary(result)
 #> Extraction Method: Principal Component Analysis.
 #> 
 #> Component Matrix (unrotated)
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>                                                            PC1     PC2     PC3
 #> political_orientation  Political orientation (1=lef...  -0.885                
 #> environmental_concern  Environmental concern (1=low...   0.885                
@@ -164,7 +164,7 @@ summary(result)
 #> Extraction Method: Principal Component Analysis.
 #> 
 #> Rotated Component Matrix
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>                                                            PC1     PC2     PC3
 #> political_orientation  Political orientation (1=lef...  -0.887                
 #> environmental_concern  Environmental concern (1=low...   0.884                
@@ -204,7 +204,7 @@ summary(result, communalities = FALSE)
 #>   -------------------------------------------------------------------
 #> 
 #> KMO and Bartlett's Test
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>   Kaiser-Meyer-Olkin Measure:     0.505
 #>   Bartlett's Chi-Square:          932.068
 #>   df:                             15
@@ -226,7 +226,7 @@ summary(result, communalities = FALSE)
 #> Extraction Method: Principal Component Analysis.
 #> 
 #> Component Matrix (unrotated)
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>                                                            PC1     PC2     PC3
 #> political_orientation  Political orientation (1=lef...  -0.885                
 #> environmental_concern  Environmental concern (1=low...   0.885                
@@ -237,7 +237,7 @@ summary(result, communalities = FALSE)
 #> Extraction Method: Principal Component Analysis.
 #> 
 #> Rotated Component Matrix
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>                                                            PC1     PC2     PC3
 #> political_orientation  Political orientation (1=lef...  -0.887                
 #> environmental_concern  Environmental concern (1=low...   0.884                

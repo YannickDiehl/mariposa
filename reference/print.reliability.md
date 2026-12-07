@@ -53,7 +53,7 @@ summary(result)     # full detailed output
 #> - N of Items: 3
 #> 
 #> Reliability Statistics
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>   Cronbach's Alpha:              0.047
 #>   Alpha (standardized):          0.048
 #>   McDonald's Omega:              0.047

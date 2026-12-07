@@ -318,7 +318,8 @@ efa(survey_data,
     political_orientation, environmental_concern, life_satisfaction,
     trust_government, trust_media, trust_science)
 #> Exploratory Factor Analysis: 6 items, 3 components (PCA/Varimax)
-#>   KMO = 0.505 (Miserable), Variance explained: 61.0%, N = 2168 (smallest pairwise)
+#>   KMO = 0.505 (Miserable), Variance explained: 61.0%, N = 2168
+#>     (smallest pairwise)
 #> Use summary() for detailed output.
 
 # With Oblimin rotation
@@ -327,7 +328,8 @@ efa(survey_data,
     trust_government, trust_media, trust_science,
     rotation = "oblimin")
 #> Exploratory Factor Analysis: 6 items, 3 components (PCA/Oblimin)
-#>   KMO = 0.505 (Miserable), Variance explained: 61.0%, N = 2168 (smallest pairwise)
+#>   KMO = 0.505 (Miserable), Variance explained: 61.0%, N = 2168
+#>     (smallest pairwise)
 #> Use summary() for detailed output.
 
 # Maximum Likelihood extraction
@@ -336,7 +338,8 @@ efa(survey_data,
     trust_government, trust_media, trust_science,
     extraction = "ml")
 #> Exploratory Factor Analysis: 6 items, 3 factors (ML/Varimax)
-#>   KMO = 0.505 (Miserable), Variance explained: 24.1%, N = 2168 (smallest pairwise)
+#>   KMO = 0.505 (Miserable), Variance explained: 24.1%, N = 2168
+#>     (smallest pairwise)
 #> Use summary() for detailed output.
 
 # Promax rotation (oblique)
@@ -345,7 +348,8 @@ efa(survey_data,
     trust_government, trust_media, trust_science,
     rotation = "promax")
 #> Exploratory Factor Analysis: 6 items, 3 components (PCA/Promax)
-#>   KMO = 0.505 (Miserable), Variance explained: 61.0%, N = 2168 (smallest pairwise)
+#>   KMO = 0.505 (Miserable), Variance explained: 61.0%, N = 2168
+#>     (smallest pairwise)
 #> Use summary() for detailed output.
 
 # Fix number of factors
@@ -354,7 +358,8 @@ efa(survey_data,
     trust_government, trust_media, trust_science,
     n_factors = 2)
 #> Exploratory Factor Analysis: 6 items, 2 components (PCA/Varimax)
-#>   KMO = 0.505 (Miserable), Variance explained: 44.0%, N = 2168 (smallest pairwise)
+#>   KMO = 0.505 (Miserable), Variance explained: 44.0%, N = 2168
+#>     (smallest pairwise)
 #> Use summary() for detailed output.
 
 # With survey weights
@@ -363,7 +368,8 @@ efa(survey_data,
     trust_government, trust_media, trust_science,
     weights = sampling_weight)
 #> Exploratory Factor Analysis: 6 items, 3 components (PCA/Varimax) [Weighted]
-#>   KMO = 0.505 (Miserable), Variance explained: 61.0%, N = 2182 (smallest pairwise)
+#>   KMO = 0.505 (Miserable), Variance explained: 61.0%, N = 2182
+#>     (smallest pairwise)
 #> Use summary() for detailed output.
 
 # Grouped by region
@@ -373,10 +379,12 @@ survey_data %>%
       trust_government, trust_media, trust_science)
 #> [region = East]
 #> Exploratory Factor Analysis: 6 items, 3 components (PCA/Varimax)
-#>   KMO = 0.475 (Unacceptable), Variance explained: 62.1%, N = 419 (smallest pairwise)
+#>   KMO = 0.475 (Unacceptable), Variance explained: 62.1%, N = 419
+#>     (smallest pairwise)
 #> [region = West]
 #> Exploratory Factor Analysis: 6 items, 3 components (PCA/Varimax)
-#>   KMO = 0.505 (Miserable), Variance explained: 61.3%, N = 1749 (smallest pairwise)
+#>   KMO = 0.505 (Miserable), Variance explained: 61.3%, N = 1749
+#>     (smallest pairwise)
 #> Use summary() for detailed output.
 
 # --- Three-layer output ---
@@ -384,7 +392,8 @@ result <- efa(survey_data, political_orientation, environmental_concern,
               life_satisfaction, trust_government, trust_media, trust_science)
 result              # compact overview
 #> Exploratory Factor Analysis: 6 items, 3 components (PCA/Varimax)
-#>   KMO = 0.505 (Miserable), Variance explained: 61.0%, N = 2168 (smallest pairwise)
+#>   KMO = 0.505 (Miserable), Variance explained: 61.0%, N = 2168
+#>     (smallest pairwise)
 #> Use summary() for detailed output.
 summary(result)     # full detailed output with all sections
 #> 
@@ -415,7 +424,7 @@ summary(result)     # full detailed output with all sections
 #>   -------------------------------------------------------------------
 #> 
 #> KMO and Bartlett's Test
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>   Kaiser-Meyer-Olkin Measure:     0.505
 #>   Bartlett's Chi-Square:          932.068
 #>   df:                             15
@@ -450,7 +459,7 @@ summary(result)     # full detailed output with all sections
 #> Extraction Method: Principal Component Analysis.
 #> 
 #> Component Matrix (unrotated)
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>                                                            PC1     PC2     PC3
 #> political_orientation  Political orientation (1=lef...  -0.885                
 #> environmental_concern  Environmental concern (1=low...   0.885                
@@ -461,7 +470,7 @@ summary(result)     # full detailed output with all sections
 #> Extraction Method: Principal Component Analysis.
 #> 
 #> Rotated Component Matrix
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>                                                            PC1     PC2     PC3
 #> political_orientation  Political orientation (1=lef...  -0.887                
 #> environmental_concern  Environmental concern (1=low...   0.884                
@@ -501,7 +510,7 @@ summary(result, communalities = FALSE)  # hide communalities table
 #>   -------------------------------------------------------------------
 #> 
 #> KMO and Bartlett's Test
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>   Kaiser-Meyer-Olkin Measure:     0.505
 #>   Bartlett's Chi-Square:          932.068
 #>   df:                             15
@@ -523,7 +532,7 @@ summary(result, communalities = FALSE)  # hide communalities table
 #> Extraction Method: Principal Component Analysis.
 #> 
 #> Component Matrix (unrotated)
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>                                                            PC1     PC2     PC3
 #> political_orientation  Political orientation (1=lef...  -0.885                
 #> environmental_concern  Environmental concern (1=low...   0.885                
@@ -534,7 +543,7 @@ summary(result, communalities = FALSE)  # hide communalities table
 #> Extraction Method: Principal Component Analysis.
 #> 
 #> Rotated Component Matrix
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>                                                            PC1     PC2     PC3
 #> political_orientation  Political orientation (1=lef...  -0.887                
 #> environmental_concern  Environmental concern (1=low...   0.884                

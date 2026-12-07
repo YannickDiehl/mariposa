@@ -38,5 +38,6 @@ marginal_effects(model)
 #> Average Marginal Effects: high_satisfaction ~ age + income
 #>   age: AME = 2.41e-04, p = 0.677
 #>   income: AME = 1.43e-04, p < 0.001 ***
-#> AME = average change in predicted probability. Use summary() for detailed output.
+#> AME = average change in predicted probability.
+#> Use summary() for detailed output.
 ```

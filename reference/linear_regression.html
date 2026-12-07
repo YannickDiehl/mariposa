@@ -310,7 +310,8 @@ education or Likert scales that SPSS treats as continuous.</p>
 <span class="r-in"><span><span class="fu">linear_regression</span><span class="op">(</span><span class="va">survey_data</span>,</span></span>
 <span class="r-in"><span>                  dependent <span class="op">=</span> <span class="va">life_satisfaction</span>,</span></span>
 <span class="r-in"><span>                  predictors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">trust_government</span>, <span class="va">trust_media</span>, <span class="va">trust_science</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Linear Regression: life_satisfaction ~ trust_government + trust_media + trust_science</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Linear Regression: life_satisfaction ~ trust_government + trust_media +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   trust_science</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   R2 = 0.002, adj.R2 = 0.000, F(3, 2062) = 1.16, p = 0.322, N = 2066</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
@@ -387,13 +388,21 @@ education or Likert scales that SPSS treats as continuous.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Coefficients</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Term                B  Std. Error    Beta       t   Sig.  95% CI Lower  95% CI Upper     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)     2.321       0.092          25.237  &lt;.001         2.141         2.502  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age            -0.001       0.001  -0.010  -0.508   .611        -0.003         0.002     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   income       3.59e-04    1.56e-05   0.448  23.037  &lt;.001      3.29e-04      3.90e-04  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Term                B  Std. Error    Beta       t   Sig.     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)     2.321       0.092          25.237  &lt;.001  ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age            -0.001       0.001  -0.010  -0.508   .611     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income       3.59e-04    1.56e-05   0.448  23.037  &lt;.001  ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Term         95% CI Lower  95% CI Upper</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)         2.141         2.502</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                -0.003         0.002</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income           3.29e-04      3.90e-04</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Collinearity Statistics</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------</span>
@@ -431,13 +440,21 @@ education or Likert scales that SPSS treats as continuous.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Coefficients</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Term                B  Std. Error    Beta       t   Sig.  95% CI Lower  95% CI Upper     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)     2.321       0.092          25.237  &lt;.001         2.141         2.502  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age            -0.001       0.001  -0.010  -0.508   .611        -0.003         0.002     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   income       3.59e-04    1.56e-05   0.448  23.037  &lt;.001      3.29e-04      3.90e-04  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Term                B  Std. Error    Beta       t   Sig.     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)     2.321       0.092          25.237  &lt;.001  ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age            -0.001       0.001  -0.010  -0.508   .611     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income       3.59e-04    1.56e-05   0.448  23.037  &lt;.001  ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Term         95% CI Lower  95% CI Upper</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)         2.141         2.502</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                -0.003         0.002</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income           3.29e-04      3.90e-04</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Collinearity Statistics</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------</span>

@@ -53,7 +53,6 @@ summary(result)                          # all sections
 #> +--------+------+--------+---------+--------+
 #> | Total  | 2500 | 100.00 |  100.00 |        |
 #> +--------+------+--------+---------+--------+
-#> 
 summary(result, frequency_table = FALSE) # only summary statistics
 #> 
 #> Frequency Analysis Results
@@ -61,5 +60,4 @@ summary(result, frequency_table = FALSE) # only summary statistics
 #> 
 #> gender (Gender)
 #> # total N=2500 valid N=2500
-#> 
 ```

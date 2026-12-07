@@ -51,13 +51,13 @@ summary(result)     # full comparison tables
 #> - P-value adjustment: Bonferroni
 #> - Number of comparisons: 3
 #> 
-#> ---------------------------------------------------------------------------------
-#> Var 1             Var 2             N        Z  Based on  p (unadj)  p (adj)     
-#> ---------------------------------------------------------------------------------
-#> trust_government  trust_media    2227   -5.097  positive      <.001    <.001  ***
-#> trust_government  trust_science  2255  -25.945  negative      <.001    <.001  ***
-#> trust_media       trust_science  2272  -29.091  negative      <.001    <.001  ***
-#> ---------------------------------------------------------------------------------
+#> --------------------------------------------------------------------------
+#> Var 1            Var 2            N       Z Based on p (unadj) p (adj)    
+#> --------------------------------------------------------------------------
+#> trust_government trust_media   2227  -5.097 positive     <.001   <.001 ***
+#> trust_government trust_science 2255 -25.945 negative     <.001   <.001 ***
+#> trust_media      trust_science 2272 -29.091 negative     <.001   <.001 ***
+#> --------------------------------------------------------------------------
 #> 
 #> Note: Each pair uses all cases with values on both variables
 #> (pairwise deletion, as SPSS NPAR TESTS /WILCOXON), so N can exceed

@@ -195,23 +195,29 @@ SPSS compatibility vignette).</p>
 <span class="r-in"><span><span class="co"># Does the satisfaction-income correlation survive controlling for age?</span></span></span>
 <span class="r-in"><span><span class="fu">partial_cor</span><span class="op">(</span><span class="va">survey_data</span>, <span class="va">life_satisfaction</span>, <span class="va">income</span>, controls <span class="op">=</span> <span class="va">age</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Partial Correlation: life_satisfaction, income | controlling for age</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction x income: partial r = 0.448, p &lt; 0.001 *** (zero-order r = 0.448), N = 2115</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction x income: partial r = 0.448, p &lt; 0.001 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     (zero-order r = 0.448), N = 2115</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Several variables, several controls</span></span></span>
 <span class="r-in"><span><span class="fu">partial_cor</span><span class="op">(</span><span class="va">survey_data</span>, <span class="va">trust_government</span>, <span class="va">trust_media</span>, <span class="va">trust_science</span>,</span></span>
 <span class="r-in"><span>            controls <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">age</span>, <span class="va">political_orientation</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Partial Correlation: trust_government, trust_media, trust_science | controlling for age, political_orientation</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   trust_government x trust_media:   partial r = 0.019, p = 0.390 (zero-order r = 0.019), N = 1964</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   trust_government x trust_science: partial r = 0.033, p = 0.148 (zero-order r = 0.030), N = 1964</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   trust_media x trust_science:      partial r = 0.009, p = 0.684 (zero-order r = 0.010), N = 1964</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Partial Correlation: trust_government, trust_media, trust_science | controlling</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   for age, political_orientation</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   trust_government x trust_media: partial r = 0.019, p = 0.390</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     (zero-order r = 0.019), N = 1964</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   trust_government x trust_science: partial r = 0.033, p = 0.148</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     (zero-order r = 0.030), N = 1964</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   trust_media x trust_science: partial r = 0.009, p = 0.684</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     (zero-order r = 0.010), N = 1964</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Weighted (SPSS WEIGHT BY)</span></span></span>
 <span class="r-in"><span><span class="fu">partial_cor</span><span class="op">(</span><span class="va">survey_data</span>, <span class="va">life_satisfaction</span>, <span class="va">income</span>,</span></span>
 <span class="r-in"><span>            controls <span class="op">=</span> <span class="va">age</span>, weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Partial Correlation: life_satisfaction, income | controlling for age [Weighted]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction x income: partial r = 0.450, p &lt; 0.001 *** (zero-order r = 0.450), N = 2130</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction x income: partial r = 0.450, p &lt; 0.001 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     (zero-order r = 0.450), N = 2130</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Grouped (SPSS SPLIT FILE)</span></span></span>
@@ -220,16 +226,19 @@ SPSS compatibility vignette).</p>
 <span class="r-in"><span>  <span class="fu">partial_cor</span><span class="op">(</span><span class="va">life_satisfaction</span>, <span class="va">income</span>, controls <span class="op">=</span> <span class="va">age</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Partial Correlation: life_satisfaction, income | controlling for age</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [gender = Male]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction x income: partial r = 0.455, p &lt; 0.001 *** (zero-order r = 0.455), N = 1005</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction x income: partial r = 0.455, p &lt; 0.001 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     (zero-order r = 0.455), N = 1005</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [gender = Female]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction x income: partial r = 0.441, p &lt; 0.001 *** (zero-order r = 0.442), N = 1110</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction x income: partial r = 0.441, p &lt; 0.001 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     (zero-order r = 0.442), N = 1110</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># --- Three-layer output ---</span></span></span>
 <span class="r-in"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">partial_cor</span><span class="op">(</span><span class="va">survey_data</span>, <span class="va">life_satisfaction</span>, <span class="va">income</span>, controls <span class="op">=</span> <span class="va">age</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">result</span>              <span class="co"># compact overview</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Partial Correlation: life_satisfaction, income | controlling for age</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction x income: partial r = 0.448, p &lt; 0.001 *** (zero-order r = 0.448), N = 2115</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction x income: partial r = 0.448, p &lt; 0.001 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     (zero-order r = 0.448), N = 2115</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span>     <span class="co"># full detailed output</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -240,11 +249,11 @@ SPSS compatibility vignette).</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Missing: Listwise deletion</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Pairwise Results:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Variable 1         Variable 2  Partial r  Zero-order r    df       t      p     n  sig</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction  income          0.448         0.448  2112  23.037  &lt;.001  2115  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Variable 1        Variable 2 Partial r Zero-order r   df      t     p    N    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction income         0.448        0.448 2112 23.037 &lt;.001 2115 ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05</span>
 <span class="r-in"><span></span></span>

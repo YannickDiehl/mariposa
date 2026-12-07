@@ -259,28 +259,28 @@ summary(result)     # full correlation, p-value, and N matrices
 #> - Alternative hypothesis: two.sided
 #> 
 #> Kendall's Tau-b Matrix:
-#> -----------------------
+#> ----------------------------------------------------------------------------
 #>                        life_satisfaction  political_orientation  trust_media
 #> life_satisfaction                      1                 -0.028        0.026
 #> political_orientation             -0.028                      1       -0.037
 #> trust_media                        0.026                 -0.037            1
-#> -----------------------
+#> ----------------------------------------------------------------------------
 #> 
 #> Significance Matrix (p-values, 2-tailed):
-#> -----------------------------------------
+#> ----------------------------------------------------------------------------
 #>                        life_satisfaction  political_orientation  trust_media
 #> life_satisfaction                                          .582         .608
 #> political_orientation               .582                                .471
 #> trust_media                         .608                   .471             
-#> -----------------------------------------
+#> ----------------------------------------------------------------------------
 #> 
 #> Sample Size Matrix:
-#> -------------------
+#> ----------------------------------------------------------------------------
 #>                        life_satisfaction  political_orientation  trust_media
 #> life_satisfaction                    287                    260          274
 #> political_orientation                260                    270          257
 #> trust_media                          274                    257          286
-#> -------------------
+#> ----------------------------------------------------------------------------
 #> 
 #> Pairwise Results:
 #>   -----------------------------------------------------------------------
@@ -302,20 +302,20 @@ summary(result, pvalue_matrix = FALSE)  # hide p-values
 #> - Alternative hypothesis: two.sided
 #> 
 #> Kendall's Tau-b Matrix:
-#> -----------------------
+#> ----------------------------------------------------------------------------
 #>                        life_satisfaction  political_orientation  trust_media
 #> life_satisfaction                      1                 -0.028        0.026
 #> political_orientation             -0.028                      1       -0.037
 #> trust_media                        0.026                 -0.037            1
-#> -----------------------
+#> ----------------------------------------------------------------------------
 #> 
 #> Sample Size Matrix:
-#> -------------------
+#> ----------------------------------------------------------------------------
 #>                        life_satisfaction  political_orientation  trust_media
 #> life_satisfaction                    287                    260          274
 #> political_orientation                260                    270          257
 #> trust_media                          274                    257          286
-#> -------------------
+#> ----------------------------------------------------------------------------
 #> 
 #> Pairwise Results:
 #>   -----------------------------------------------------------------------

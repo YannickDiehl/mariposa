@@ -55,7 +55,6 @@ result              # full frequency tables
 #> +--------+------+--------+---------+--------+
 #> | Total  | 2500 | 100.00 |  100.00 |        |
 #> +--------+------+--------+---------+--------+
-#> 
 summary(result)     # same tables, with section toggles
 #> 
 #> Frequency Analysis Results
@@ -72,5 +71,4 @@ summary(result)     # same tables, with section toggles
 #> +--------+------+--------+---------+--------+
 #> | Total  | 2500 | 100.00 |  100.00 |        |
 #> +--------+------+--------+---------+--------+
-#> 
 ```

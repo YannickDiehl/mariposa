@@ -174,7 +174,7 @@ multiple_response(trust, gov, media, science,
 #> ----------------------------------
 #> - Set: gov, media, science
 #> - Counted value: 1
-#> - Weights Variable: sampling_weight
+#> - Weights variable: sampling_weight
 #> - By: gender
 #> 
 #> Frequencies

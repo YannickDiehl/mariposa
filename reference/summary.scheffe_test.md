@@ -66,24 +66,33 @@ summary(result)
 #> - Dependent variable: life_satisfaction
 #> - Grouping variable: education
 #> - Confidence level: 95.0%
-#>   Family-wise error rate controlled using Scheffe's method
-#>   Note: Most conservative post-hoc test (widest confidence intervals)
-#> 
+#> - Family-wise error rate controlled using Scheffe's method
+#> - Note: Most conservative post-hoc test (widest confidence intervals)
 #> 
 #> --- life_satisfaction ---
 #> 
 #> Scheffe Results:
-#>   ----------------------------------------------------------------------------------------------------------------
-#>   (I) - (J)                                    Mean Difference (I-J)  Std. Error  p-value  Lower CI  Upper CI     
-#>   ----------------------------------------------------------------------------------------------------------------
-#>   Basic Secondary - Intermediate Secondary                    -0.497       0.059    <.001    -0.662    -0.331  ***
-#>   Basic Secondary - Academic Secondary                        -0.649       0.060    <.001    -0.816    -0.483  ***
-#>   Basic Secondary - University                                -0.843       0.069    <.001    -1.034    -0.651  ***
-#>   Intermediate Secondary - Academic Secondary                 -0.153       0.063     .121    -0.330     0.024     
-#>   Intermediate Secondary - University                         -0.346       0.072    <.001    -0.547    -0.145  ***
-#>   Academic Secondary - University                             -0.193       0.072     .067    -0.395     0.009     
-#>   ----------------------------------------------------------------------------------------------------------------
+#>   ------------------------------------------------------------------------------
+#>   (I) - (J)                                    Mean Difference (I-J)  Std. Error
+#>   ------------------------------------------------------------------------------
+#>   Basic Secondary - Intermediate Secondary                    -0.497       0.059
+#>   Basic Secondary - Academic Secondary                        -0.649       0.060
+#>   Basic Secondary - University                                -0.843       0.069
+#>   Intermediate Secondary - Academic Secondary                 -0.153       0.063
+#>   Intermediate Secondary - University                         -0.346       0.072
+#>   Academic Secondary - University                             -0.193       0.072
+#>   ------------------------------------------------------------------------------
 #> 
+#>   -----------------------------------------------------------------------------
+#>   (I) - (J)                                    p-value       Lower CI  Upper CI
+#>   -----------------------------------------------------------------------------
+#>   Basic Secondary - Intermediate Secondary       <.001  ***    -0.662    -0.331
+#>   Basic Secondary - Academic Secondary           <.001  ***    -0.816    -0.483
+#>   Basic Secondary - University                   <.001  ***    -1.034    -0.651
+#>   Intermediate Secondary - Academic Secondary     .121         -0.330     0.024
+#>   Intermediate Secondary - University            <.001  ***    -0.547    -0.145
+#>   Academic Secondary - University                 .067         -0.395     0.009
+#>   -----------------------------------------------------------------------------
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 #> 
@@ -101,24 +110,33 @@ summary(result, interpretation = FALSE)
 #> - Dependent variable: life_satisfaction
 #> - Grouping variable: education
 #> - Confidence level: 95.0%
-#>   Family-wise error rate controlled using Scheffe's method
-#>   Note: Most conservative post-hoc test (widest confidence intervals)
-#> 
+#> - Family-wise error rate controlled using Scheffe's method
+#> - Note: Most conservative post-hoc test (widest confidence intervals)
 #> 
 #> --- life_satisfaction ---
 #> 
 #> Scheffe Results:
-#>   ----------------------------------------------------------------------------------------------------------------
-#>   (I) - (J)                                    Mean Difference (I-J)  Std. Error  p-value  Lower CI  Upper CI     
-#>   ----------------------------------------------------------------------------------------------------------------
-#>   Basic Secondary - Intermediate Secondary                    -0.497       0.059    <.001    -0.662    -0.331  ***
-#>   Basic Secondary - Academic Secondary                        -0.649       0.060    <.001    -0.816    -0.483  ***
-#>   Basic Secondary - University                                -0.843       0.069    <.001    -1.034    -0.651  ***
-#>   Intermediate Secondary - Academic Secondary                 -0.153       0.063     .121    -0.330     0.024     
-#>   Intermediate Secondary - University                         -0.346       0.072    <.001    -0.547    -0.145  ***
-#>   Academic Secondary - University                             -0.193       0.072     .067    -0.395     0.009     
-#>   ----------------------------------------------------------------------------------------------------------------
+#>   ------------------------------------------------------------------------------
+#>   (I) - (J)                                    Mean Difference (I-J)  Std. Error
+#>   ------------------------------------------------------------------------------
+#>   Basic Secondary - Intermediate Secondary                    -0.497       0.059
+#>   Basic Secondary - Academic Secondary                        -0.649       0.060
+#>   Basic Secondary - University                                -0.843       0.069
+#>   Intermediate Secondary - Academic Secondary                 -0.153       0.063
+#>   Intermediate Secondary - University                         -0.346       0.072
+#>   Academic Secondary - University                             -0.193       0.072
+#>   ------------------------------------------------------------------------------
 #> 
+#>   -----------------------------------------------------------------------------
+#>   (I) - (J)                                    p-value       Lower CI  Upper CI
+#>   -----------------------------------------------------------------------------
+#>   Basic Secondary - Intermediate Secondary       <.001  ***    -0.662    -0.331
+#>   Basic Secondary - Academic Secondary           <.001  ***    -0.816    -0.483
+#>   Basic Secondary - University                   <.001  ***    -1.034    -0.651
+#>   Intermediate Secondary - Academic Secondary     .121         -0.330     0.024
+#>   Intermediate Secondary - University            <.001  ***    -0.547    -0.145
+#>   Academic Secondary - University                 .067         -0.395     0.009
+#>   -----------------------------------------------------------------------------
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 ```

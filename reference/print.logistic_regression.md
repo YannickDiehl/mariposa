@@ -40,7 +40,8 @@ survey_data$high_satisfaction <- as.integer(survey_data$life_satisfaction > 3)
 result <- logistic_regression(survey_data, high_satisfaction ~ age + income)
 result              # compact one-line overview
 #> Logistic Regression: high_satisfaction ~ age + income [P(high_satisfaction = 1)]
-#>   Nagelkerke R2 = 0.209, chi2(2) = 357.43, p < 0.001 ***, Accuracy = 68.4%, N = 2115
+#>   Nagelkerke R2 = 0.209, chi2(2) = 357.43, p < 0.001 ***, Accuracy = 68.4%,
+#>     N = 2115
 #> Use summary() for detailed output.
 summary(result)     # full detailed output
 #> 
@@ -90,13 +91,21 @@ summary(result)     # full detailed output
 #>   ---------------------------------------
 #> 
 #>   Variables in the Equation
-#>   ------------------------------------------------------------------------------------------
-#>   Term              B      S.E.     Wald  df   Sig.  Exp(B)  95% CI Lower  95% CI Upper     
-#>   ------------------------------------------------------------------------------------------
-#>   (Intercept)  -2.252     0.212  112.868   1  <.001   0.105                              ***
-#>   age           0.001     0.003    0.174   1   .677   1.001         0.996         1.007     
-#>   income        0.001  4.26e-05  268.118   1  <.001  1.0007        1.0006        1.0008  ***
-#>   ------------------------------------------------------------------------------------------
+#>   --------------------------------------------------------------
+#>   Term              B      S.E.     Wald  df   Sig.       Exp(B)
+#>   --------------------------------------------------------------
+#>   (Intercept)  -2.252     0.212  112.868   1  <.001  ***   0.105
+#>   age           0.001     0.003    0.174   1   .677        1.001
+#>   income        0.001  4.26e-05  268.118   1  <.001  ***  1.0007
+#>   --------------------------------------------------------------
+#> 
+#>   ---------------------------------------
+#>   Term         95% CI Lower  95% CI Upper
+#>   ---------------------------------------
+#>   (Intercept)                            
+#>   age                 0.996         1.007
+#>   income             1.0006        1.0008
+#>   ---------------------------------------
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 ```

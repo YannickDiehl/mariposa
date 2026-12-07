@@ -173,12 +173,10 @@ summary(result, descriptives = FALSE)
 #> - Grouping variable: education
 #> - Weights variable: sampling_weight
 #> - Confidence level: 95.0%
-#>   Null hypothesis: All group means are equal
-#>   Alternative hypothesis: At least one group mean differs
-#> 
+#> - Null hypothesis: All group means are equal
+#> - Alternative hypothesis: At least one group mean differs
 #> 
 #> --- life_satisfaction ---
-#> 
 #> 
 #> Weighted ANOVA Results:
 #>   ---------------------------------------------------------------------
@@ -203,14 +201,15 @@ summary(result, descriptives = FALSE)
 #>   life_satisfaction        0.075            0.073          0.073     medium
 #>   -------------------------------------------------------------------------
 #> 
-#> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 #> 
 #> Effect Size Interpretation:
 #> - Eta-squared: Proportion of variance explained (biased upward)
 #> - Epsilon-squared: Less biased than eta-squared
 #> - Omega-squared: Unbiased estimate (preferred for publication)
-#> - Small effect: eta-squared ~ 0.01, Medium effect: eta-squared ~ 0.06, Large effect: eta-squared ~ 0.14
+#> - Small effect: eta-squared ~ 0.01
+#> - Medium effect: eta-squared ~ 0.06
+#> - Large effect: eta-squared ~ 0.14
 #> 
 #> Post-hoc tests: Use tukey_test() for pairwise comparisons
 ```

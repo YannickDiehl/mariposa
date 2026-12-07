@@ -66,7 +66,7 @@ summary(cb)
 #>   Variables with missing data: 7
 #> 
 #> Variable Details:
-#> -------------------------------------------------- 
+#> --------------------------------------------------
 #> 
 #> [1] id (integer)
 #>     Values: 1 - 2500 (2500 distinct)
@@ -91,7 +91,8 @@ summary(cb)
 #> 
 #> [5] education (ordered factor)
 #>     Label: Highest educational attainment
-#>     Values: Basic Secondary, Intermediate Secondary, Academic Secondary, Univer...
+#>     Values: Basic Secondary, Intermediate Secondary, Academic Secondary,
+#>       Univer...
 #>     Value labels:
 #>       Basic Secondary = Basic Secondary
 #>       Intermediate Secondary = Intermediate Secondary
@@ -169,7 +170,7 @@ summary(cb, value_labels = FALSE)
 #>   Variables with missing data: 7
 #> 
 #> Variable Details:
-#> -------------------------------------------------- 
+#> --------------------------------------------------
 #> 
 #> [1] id (integer)
 #>     Values: 1 - 2500 (2500 distinct)
@@ -188,7 +189,8 @@ summary(cb, value_labels = FALSE)
 #> 
 #> [5] education (ordered factor)
 #>     Label: Highest educational attainment
-#>     Values: Basic Secondary, Intermediate Secondary, Academic Secondary, Univer...
+#>     Values: Basic Secondary, Intermediate Secondary, Academic Secondary,
+#>       Univer...
 #> 
 #> [6] income (numeric)
 #>     Label: Monthly household income (EUR)

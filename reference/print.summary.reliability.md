@@ -50,7 +50,7 @@ summary(result)                                  # all sections
 #> - N of Items: 3
 #> 
 #> Reliability Statistics
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>   Cronbach's Alpha:              0.047
 #>   Alpha (standardized):          0.048
 #>   McDonald's Omega:              0.047
@@ -98,7 +98,7 @@ summary(result, inter_item_correlations = FALSE)  # hide correlations
 #> - N of Items: 3
 #> 
 #> Reliability Statistics
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>   Cronbach's Alpha:              0.047
 #>   Alpha (standardized):          0.048
 #>   McDonald's Omega:              0.047

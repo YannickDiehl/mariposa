@@ -97,7 +97,8 @@ p-value (chi-square one decimal fewer). (Default: 3)</p></dd>
 <span class="r-in"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="logistic_regression.html">logistic_regression</a></span><span class="op">(</span><span class="va">survey_data</span>, <span class="va">high_satisfaction</span> <span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">income</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">result</span>              <span class="co"># compact one-line overview</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Logistic Regression: high_satisfaction ~ age + income [P(high_satisfaction = 1)]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Nagelkerke R2 = 0.209, chi2(2) = 357.43, p &lt; 0.001 ***, Accuracy = 68.4%, N = 2115</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Nagelkerke R2 = 0.209, chi2(2) = 357.43, p &lt; 0.001 ***, Accuracy = 68.4%,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     N = 2115</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span>     <span class="co"># full detailed output</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -147,13 +148,21 @@ p-value (chi-square one decimal fewer). (Default: 3)</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Variables in the Equation</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Term              B      S.E.     Wald  df   Sig.  Exp(B)  95% CI Lower  95% CI Upper     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)  -2.252     0.212  112.868   1  &lt;.001   0.105                              ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age           0.001     0.003    0.174   1   .677   1.001         0.996         1.007     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   income        0.001  4.26e-05  268.118   1  &lt;.001  1.0007        1.0006        1.0008  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Term              B      S.E.     Wald  df   Sig.       Exp(B)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)  -2.252     0.212  112.868   1  &lt;.001  ***   0.105</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age           0.001     0.003    0.174   1   .677        1.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income        0.001  4.26e-05  268.118   1  &lt;.001  ***  1.0007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Term         95% CI Lower  95% CI Upper</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                 0.996         1.007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income             1.0006        1.0008</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05</span>
 <span class="r-in"><span></span></span>

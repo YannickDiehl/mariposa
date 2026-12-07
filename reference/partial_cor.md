@@ -137,23 +137,29 @@ data(survey_data)
 # Does the satisfaction-income correlation survive controlling for age?
 partial_cor(survey_data, life_satisfaction, income, controls = age)
 #> Partial Correlation: life_satisfaction, income | controlling for age
-#>   life_satisfaction x income: partial r = 0.448, p < 0.001 *** (zero-order r = 0.448), N = 2115
+#>   life_satisfaction x income: partial r = 0.448, p < 0.001 ***
+#>     (zero-order r = 0.448), N = 2115
 #> Use summary() for detailed output.
 
 # Several variables, several controls
 partial_cor(survey_data, trust_government, trust_media, trust_science,
             controls = c(age, political_orientation))
-#> Partial Correlation: trust_government, trust_media, trust_science | controlling for age, political_orientation
-#>   trust_government x trust_media:   partial r = 0.019, p = 0.390 (zero-order r = 0.019), N = 1964
-#>   trust_government x trust_science: partial r = 0.033, p = 0.148 (zero-order r = 0.030), N = 1964
-#>   trust_media x trust_science:      partial r = 0.009, p = 0.684 (zero-order r = 0.010), N = 1964
+#> Partial Correlation: trust_government, trust_media, trust_science | controlling
+#>   for age, political_orientation
+#>   trust_government x trust_media: partial r = 0.019, p = 0.390
+#>     (zero-order r = 0.019), N = 1964
+#>   trust_government x trust_science: partial r = 0.033, p = 0.148
+#>     (zero-order r = 0.030), N = 1964
+#>   trust_media x trust_science: partial r = 0.009, p = 0.684
+#>     (zero-order r = 0.010), N = 1964
 #> Use summary() for detailed output.
 
 # Weighted (SPSS WEIGHT BY)
 partial_cor(survey_data, life_satisfaction, income,
             controls = age, weights = sampling_weight)
 #> Partial Correlation: life_satisfaction, income | controlling for age [Weighted]
-#>   life_satisfaction x income: partial r = 0.450, p < 0.001 *** (zero-order r = 0.450), N = 2130
+#>   life_satisfaction x income: partial r = 0.450, p < 0.001 ***
+#>     (zero-order r = 0.450), N = 2130
 #> Use summary() for detailed output.
 
 # Grouped (SPSS SPLIT FILE)
@@ -162,16 +168,19 @@ survey_data %>%
   partial_cor(life_satisfaction, income, controls = age)
 #> Partial Correlation: life_satisfaction, income | controlling for age
 #> [gender = Male]
-#>   life_satisfaction x income: partial r = 0.455, p < 0.001 *** (zero-order r = 0.455), N = 1005
+#>   life_satisfaction x income: partial r = 0.455, p < 0.001 ***
+#>     (zero-order r = 0.455), N = 1005
 #> [gender = Female]
-#>   life_satisfaction x income: partial r = 0.441, p < 0.001 *** (zero-order r = 0.442), N = 1110
+#>   life_satisfaction x income: partial r = 0.441, p < 0.001 ***
+#>     (zero-order r = 0.442), N = 1110
 #> Use summary() for detailed output.
 
 # --- Three-layer output ---
 result <- partial_cor(survey_data, life_satisfaction, income, controls = age)
 result              # compact overview
 #> Partial Correlation: life_satisfaction, income | controlling for age
-#>   life_satisfaction x income: partial r = 0.448, p < 0.001 *** (zero-order r = 0.448), N = 2115
+#>   life_satisfaction x income: partial r = 0.448, p < 0.001 ***
+#>     (zero-order r = 0.448), N = 2115
 #> Use summary() for detailed output.
 summary(result)     # full detailed output
 #> 
@@ -182,11 +191,11 @@ summary(result)     # full detailed output
 #> - Missing: Listwise deletion
 #> 
 #> Pairwise Results:
-#>   --------------------------------------------------------------------------------------
-#>   Variable 1         Variable 2  Partial r  Zero-order r    df       t      p     n  sig
-#>   --------------------------------------------------------------------------------------
-#>   life_satisfaction  income          0.448         0.448  2112  23.037  <.001  2115  ***
-#>   --------------------------------------------------------------------------------------
+#>   ------------------------------------------------------------------------------
+#>   Variable 1        Variable 2 Partial r Zero-order r   df      t     p    N    
+#>   ------------------------------------------------------------------------------
+#>   life_satisfaction income         0.448        0.448 2112 23.037 <.001 2115 ***
+#>   ------------------------------------------------------------------------------
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 ```

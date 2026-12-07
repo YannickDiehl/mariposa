@@ -59,7 +59,7 @@ summary(result)     # full detailed output
 #> 
 #>   Test Statistics:
 #>   -----------------------------------------------
-#>   N     Chi-Square  df  p value  Kendall's W     
+#>      N  Chi-Square  df  p value  Kendall's W     
 #>   -----------------------------------------------
 #>   2135    1009.035   2    <.001        0.236  ***
 #>   -----------------------------------------------

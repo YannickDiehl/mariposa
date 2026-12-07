@@ -174,13 +174,21 @@ table, and coefficient table.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Variables in the Equation</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Term              B      S.E.     Wald  df   Sig.  Exp(B)  95% CI Lower  95% CI Upper     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)  -2.252     0.212  112.868   1  &lt;.001   0.105                              ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age           0.001     0.003    0.174   1   .677   1.001         0.996         1.007     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   income        0.001  4.26e-05  268.118   1  &lt;.001  1.0007        1.0006        1.0008  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Term              B      S.E.     Wald  df   Sig.       Exp(B)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)  -2.252     0.212  112.868   1  &lt;.001  ***   0.105</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age           0.001     0.003    0.174   1   .677        1.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income        0.001  4.26e-05  268.118   1  &lt;.001  ***  1.0007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Term         95% CI Lower  95% CI Upper</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                 0.996         1.007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income             1.0006        1.0008</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">result</span>, classification <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
@@ -222,13 +230,21 @@ table, and coefficient table.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Variables in the Equation</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Term              B      S.E.     Wald  df   Sig.  Exp(B)  95% CI Lower  95% CI Upper     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)  -2.252     0.212  112.868   1  &lt;.001   0.105                              ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age           0.001     0.003    0.174   1   .677   1.001         0.996         1.007     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   income        0.001  4.26e-05  268.118   1  &lt;.001  1.0007        1.0006        1.0008  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Term              B      S.E.     Wald  df   Sig.       Exp(B)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)  -2.252     0.212  112.868   1  &lt;.001  ***   0.105</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age           0.001     0.003    0.174   1   .677        1.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income        0.001  4.26e-05  268.118   1  &lt;.001  ***  1.0007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Term         95% CI Lower  95% CI Upper</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                 0.996         1.007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income             1.0006        1.0008</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05</span>
 <span class="r-in"><span></span></span>

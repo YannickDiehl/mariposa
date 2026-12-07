@@ -269,8 +269,10 @@ logistic_regression(survey_data, high_satisfaction ~ age)
 
 # Multiple logistic regression
 logistic_regression(survey_data, high_satisfaction ~ age + income + education)
-#> Logistic Regression: high_satisfaction ~ age + income + education [P(high_satisfaction = 1)]
-#>   Nagelkerke R2 = 0.213, chi2(5) = 364.62, p < 0.001 ***, Accuracy = 68.3%, N = 2115
+#> Logistic Regression: high_satisfaction ~ age + income + education
+#>   [P(high_satisfaction = 1)]
+#>   Nagelkerke R2 = 0.213, chi2(5) = 364.62, p < 0.001 ***, Accuracy = 68.3%,
+#>     N = 2115
 #> Use summary() for detailed output.
 
 # SPSS-style interface
@@ -278,13 +280,15 @@ logistic_regression(survey_data,
                     dependent = high_satisfaction,
                     predictors = c(age, income))
 #> Logistic Regression: high_satisfaction ~ age + income [P(high_satisfaction = 1)]
-#>   Nagelkerke R2 = 0.209, chi2(2) = 357.43, p < 0.001 ***, Accuracy = 68.4%, N = 2115
+#>   Nagelkerke R2 = 0.209, chi2(2) = 357.43, p < 0.001 ***, Accuracy = 68.4%,
+#>     N = 2115
 #> Use summary() for detailed output.
 
 # Weighted logistic regression
 logistic_regression(survey_data, high_satisfaction ~ age,
                     weights = sampling_weight)
-#> Logistic Regression: high_satisfaction ~ age [P(high_satisfaction = 1)] [Weighted]
+#> Logistic Regression: high_satisfaction ~ age [P(high_satisfaction = 1)]
+#>   [Weighted]
 #>   Nagelkerke R2 = 0.000, chi2(1) = 0.30, p = 0.586, Accuracy = 57.6%, N = 2437
 #> Use summary() for detailed output.
 
@@ -292,7 +296,8 @@ logistic_regression(survey_data, high_satisfaction ~ age,
 survey_data |>
   dplyr::group_by(region) |>
   logistic_regression(high_satisfaction ~ age)
-#> Logistic Regression: high_satisfaction ~ age [P(high_satisfaction = 1)] [Grouped: region]
+#> Logistic Regression: high_satisfaction ~ age [P(high_satisfaction = 1)]
+#>   [Grouped: region]
 #> [region = East]
 #>   Nagelkerke R2 = 0.002, chi2(1) = 0.74, p = 0.390, Accuracy = 58.3%, N = 465
 #> [region = West]
@@ -301,8 +306,10 @@ survey_data |>
 
 # Factor predictors: dummy-coding (default, matches base R glm())
 logistic_regression(survey_data, high_satisfaction ~ age + education)
-#> Logistic Regression: high_satisfaction ~ age + education [P(high_satisfaction = 1)]
-#>   Nagelkerke R2 = 0.084, chi2(4) = 156.25, p < 0.001 ***, Accuracy = 63.4%, N = 2421
+#> Logistic Regression: high_satisfaction ~ age + education
+#>   [P(high_satisfaction = 1)]
+#>   Nagelkerke R2 = 0.084, chi2(4) = 156.25, p < 0.001 ***, Accuracy = 63.4%,
+#>     N = 2421
 #> Use summary() for detailed output.
 
 # Factor predictors: SPSS-style ordinal-as-scale
@@ -310,15 +317,18 @@ logistic_regression(survey_data, high_satisfaction ~ age + education,
                     factors = "numeric")
 #> ℹ Factor predictor(s) coerced to numeric (SPSS-style ordinal scaling):
 #> • `education`
-#> Logistic Regression: high_satisfaction ~ age + education [P(high_satisfaction = 1)]
-#>   Nagelkerke R2 = 0.078, chi2(2) = 144.84, p < 0.001 ***, Accuracy = 63.4%, N = 2421
+#> Logistic Regression: high_satisfaction ~ age + education
+#>   [P(high_satisfaction = 1)]
+#>   Nagelkerke R2 = 0.078, chi2(2) = 144.84, p < 0.001 ***, Accuracy = 63.4%,
+#>     N = 2421
 #> Use summary() for detailed output.
 
 # --- Three-layer output ---
 result <- logistic_regression(survey_data, high_satisfaction ~ age + income)
 result                                    # compact one-line overview
 #> Logistic Regression: high_satisfaction ~ age + income [P(high_satisfaction = 1)]
-#>   Nagelkerke R2 = 0.209, chi2(2) = 357.43, p < 0.001 ***, Accuracy = 68.4%, N = 2115
+#>   Nagelkerke R2 = 0.209, chi2(2) = 357.43, p < 0.001 ***, Accuracy = 68.4%,
+#>     N = 2115
 #> Use summary() for detailed output.
 summary(result)                           # full detailed SPSS-style output
 #> 
@@ -368,13 +378,21 @@ summary(result)                           # full detailed SPSS-style output
 #>   ---------------------------------------
 #> 
 #>   Variables in the Equation
-#>   ------------------------------------------------------------------------------------------
-#>   Term              B      S.E.     Wald  df   Sig.  Exp(B)  95% CI Lower  95% CI Upper     
-#>   ------------------------------------------------------------------------------------------
-#>   (Intercept)  -2.252     0.212  112.868   1  <.001   0.105                              ***
-#>   age           0.001     0.003    0.174   1   .677   1.001         0.996         1.007     
-#>   income        0.001  4.26e-05  268.118   1  <.001  1.0007        1.0006        1.0008  ***
-#>   ------------------------------------------------------------------------------------------
+#>   --------------------------------------------------------------
+#>   Term              B      S.E.     Wald  df   Sig.       Exp(B)
+#>   --------------------------------------------------------------
+#>   (Intercept)  -2.252     0.212  112.868   1  <.001  ***   0.105
+#>   age           0.001     0.003    0.174   1   .677        1.001
+#>   income        0.001  4.26e-05  268.118   1  <.001  ***  1.0007
+#>   --------------------------------------------------------------
+#> 
+#>   ---------------------------------------
+#>   Term         95% CI Lower  95% CI Upper
+#>   ---------------------------------------
+#>   (Intercept)                            
+#>   age                 0.996         1.007
+#>   income             1.0006        1.0008
+#>   ---------------------------------------
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 summary(result, classification = FALSE)   # hide classification table
@@ -416,13 +434,21 @@ summary(result, classification = FALSE)   # hide classification table
 #>   ------------------------
 #> 
 #>   Variables in the Equation
-#>   ------------------------------------------------------------------------------------------
-#>   Term              B      S.E.     Wald  df   Sig.  Exp(B)  95% CI Lower  95% CI Upper     
-#>   ------------------------------------------------------------------------------------------
-#>   (Intercept)  -2.252     0.212  112.868   1  <.001   0.105                              ***
-#>   age           0.001     0.003    0.174   1   .677   1.001         0.996         1.007     
-#>   income        0.001  4.26e-05  268.118   1  <.001  1.0007        1.0006        1.0008  ***
-#>   ------------------------------------------------------------------------------------------
+#>   --------------------------------------------------------------
+#>   Term              B      S.E.     Wald  df   Sig.       Exp(B)
+#>   --------------------------------------------------------------
+#>   (Intercept)  -2.252     0.212  112.868   1  <.001  ***   0.105
+#>   age           0.001     0.003    0.174   1   .677        1.001
+#>   income        0.001  4.26e-05  268.118   1  <.001  ***  1.0007
+#>   --------------------------------------------------------------
+#> 
+#>   ---------------------------------------
+#>   Term         95% CI Lower  95% CI Upper
+#>   ---------------------------------------
+#>   (Intercept)                            
+#>   age                 0.996         1.007
+#>   income             1.0006        1.0008
+#>   ---------------------------------------
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 ```

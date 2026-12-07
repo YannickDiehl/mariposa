@@ -276,9 +276,10 @@ controlling for the covariate. This is the primary test of interest.</p>
 <span class="r-in"><span>  <span class="fu">ancova</span><span class="op">(</span>dv <span class="op">=</span> <span class="va">income</span>, between <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">education</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>         covariate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">age</span>, <span class="va">political_orientation</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ANCOVA: income by education, covariate: age, political_orientation, N = 2008</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age (covariate):                   F(1, 2002) = 0.018, p = 0.895, eta2p = 0.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   political_orientation (covariate): F(1, 2002) = 1.366, p = 0.243, eta2p = 0.001</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   education:                         F(3, 2002) = 419.350, p &lt; 0.001 ***, eta2p = 0.386</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age (covariate): F(1, 2002) = 0.018, p = 0.895, eta2p = 0.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   political_orientation (covariate): F(1, 2002) = 1.366, p = 0.243,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     eta2p = 0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education: F(3, 2002) = 419.350, p &lt; 0.001 ***, eta2p = 0.386</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># --- Three-layer output ---</span></span></span>
@@ -301,30 +302,64 @@ controlling for the covariate. This is the primary test of interest.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Missing: 314</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Tests of Between-Subjects Effects</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Source           Type III Sum of Squares    df     Mean Square         F    Sig  Partial Eta Squared     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Model           1752821002.875     4   438205250.719   349.723  &lt;.001                0.391  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                 3472400779.183     1  3472400779.183  2771.252  &lt;.001                0.560  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age                            37721.406     1       37721.406     0.030   .862                0.000     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   education                 1752630664.965     3   584210221.655   466.246  &lt;.001                0.391  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Error                     2732810163.639  2181     1253007.870                                           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Total                    35290790000.000  2186                                                           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Total           4485631166.514  2185                                                           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Source           Type III Sum of Squares    df     Mean Square         F</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Model           1752821002.875     4   438205250.719   349.723</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                 3472400779.183     1  3472400779.183  2771.252</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                            37721.406     1       37721.406     0.030</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education                 1752630664.965     3   584210221.655   466.246</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Error                     2732810163.639  2181     1253007.870          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total                    35290790000.000  2186                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Total           4485631166.514  2185                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Source             Sig       Partial Eta Squared</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Model  &lt;.001  ***                0.391</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept        &lt;.001  ***                0.560</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age               .862                     0.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education        &lt;.001  ***                0.391</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Error                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Total                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> R Squared = 0.391 (Adjusted R Squared = 0.390)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Parameter Estimates</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Parameter                                   B  Std. Error        t    Sig  95% CI Lower  95% CI Upper  Partial Eta Squared</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                            5349.320      91.774   58.288  &lt;.001      5169.346      5529.293                0.609</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age                                    -0.245       1.412   -0.174   .862        -3.014         2.524                0.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Basic Secondary]         -2577.931      72.359  -35.627  &lt;.001     -2719.830     -2436.032                0.368</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Intermediate Secondary]  -1744.236      76.304  -22.859  &lt;.001     -1893.871     -1594.600                0.193</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Academic Secondary]      -1112.550      76.328  -14.576  &lt;.001     -1262.233      -962.866                0.089</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=University]                  0 (a)                                                                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Parameter                                   B  Std. Error        t    Sig</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                            5349.320      91.774   58.288  &lt;.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                                    -0.245       1.412   -0.174   .862</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Basic Secondary]         -2577.931      72.359  -35.627  &lt;.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Intermediate Secondary]  -1744.236      76.304  -22.859  &lt;.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Academic Secondary]      -1112.550      76.328  -14.576  &lt;.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=University]                  0 (a)                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Parameter                           95% CI Lower  95% CI Upper</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                               5169.346      5529.293</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                                       -3.014         2.524</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Basic Secondary]            -2719.830     -2436.032</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Intermediate Secondary]     -1893.871     -1594.600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Academic Secondary]         -1262.233      -962.866</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=University]                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Parameter                           Partial Eta Squared</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                                         0.609</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                                               0.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Basic Secondary]                       0.368</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Intermediate Secondary]                0.193</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Academic Secondary]                    0.089</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=University]                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> (a) This parameter is set to zero because it is redundant (SPSS coding: the</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     last category of each factor is the reference).</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -355,30 +390,64 @@ controlling for the covariate. This is the primary test of interest.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Missing: 314</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Tests of Between-Subjects Effects</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Source           Type III Sum of Squares    df     Mean Square         F    Sig  Partial Eta Squared     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Model           1752821002.875     4   438205250.719   349.723  &lt;.001                0.391  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                 3472400779.183     1  3472400779.183  2771.252  &lt;.001                0.560  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age                            37721.406     1       37721.406     0.030   .862                0.000     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   education                 1752630664.965     3   584210221.655   466.246  &lt;.001                0.391  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Error                     2732810163.639  2181     1253007.870                                           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Total                    35290790000.000  2186                                                           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Total           4485631166.514  2185                                                           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Source           Type III Sum of Squares    df     Mean Square         F</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Model           1752821002.875     4   438205250.719   349.723</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                 3472400779.183     1  3472400779.183  2771.252</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                            37721.406     1       37721.406     0.030</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education                 1752630664.965     3   584210221.655   466.246</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Error                     2732810163.639  2181     1253007.870          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total                    35290790000.000  2186                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Total           4485631166.514  2185                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Source             Sig       Partial Eta Squared</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Model  &lt;.001  ***                0.391</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept        &lt;.001  ***                0.560</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age               .862                     0.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education        &lt;.001  ***                0.391</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Error                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Total                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> R Squared = 0.391 (Adjusted R Squared = 0.390)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Parameter Estimates</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Parameter                                   B  Std. Error        t    Sig  95% CI Lower  95% CI Upper  Partial Eta Squared</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                            5349.320      91.774   58.288  &lt;.001      5169.346      5529.293                0.609</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age                                    -0.245       1.412   -0.174   .862        -3.014         2.524                0.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Basic Secondary]         -2577.931      72.359  -35.627  &lt;.001     -2719.830     -2436.032                0.368</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Intermediate Secondary]  -1744.236      76.304  -22.859  &lt;.001     -1893.871     -1594.600                0.193</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Academic Secondary]      -1112.550      76.328  -14.576  &lt;.001     -1262.233      -962.866                0.089</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=University]                  0 (a)                                                                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Parameter                                   B  Std. Error        t    Sig</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                            5349.320      91.774   58.288  &lt;.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                                    -0.245       1.412   -0.174   .862</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Basic Secondary]         -2577.931      72.359  -35.627  &lt;.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Intermediate Secondary]  -1744.236      76.304  -22.859  &lt;.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Academic Secondary]      -1112.550      76.328  -14.576  &lt;.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=University]                  0 (a)                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Parameter                           95% CI Lower  95% CI Upper</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                               5169.346      5529.293</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                                       -3.014         2.524</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Basic Secondary]            -2719.830     -2436.032</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Intermediate Secondary]     -1893.871     -1594.600</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Academic Secondary]         -1262.233      -962.866</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=University]                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Parameter                           Partial Eta Squared</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                                         0.609</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                                               0.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Basic Secondary]                       0.368</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Intermediate Secondary]                0.193</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=Academic Secondary]                    0.089</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [education=University]                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> (a) This parameter is set to zero because it is redundant (SPSS coding: the</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     last category of each factor is the reference).</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>

@@ -390,7 +390,8 @@ marginal_effects(model)
 #>   education: Intermediate Secondary vs. Basic Secondary: AME = 0.059, p = 0.023 *
 #>   education: Academic Secondary vs. Basic Secondary: AME = 0.015, p = 0.600
 #>   education: University vs. Basic Secondary: AME = -0.014, p = 0.715
-#> AME = average change in predicted probability. Use summary() for detailed output.
+#> AME = average change in predicted probability.
+#> Use summary() for detailed output.
 summary(marginal_effects(model))
 #> 
 #> Average Marginal Effects Results

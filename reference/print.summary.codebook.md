@@ -41,7 +41,7 @@ print(summary(cb))
 #>   Variables with missing data: 7
 #> 
 #> Variable Details:
-#> -------------------------------------------------- 
+#> --------------------------------------------------
 #> 
 #> [1] id (integer)
 #>     Values: 1 - 2500 (2500 distinct)
@@ -66,7 +66,8 @@ print(summary(cb))
 #> 
 #> [5] education (ordered factor)
 #>     Label: Highest educational attainment
-#>     Values: Basic Secondary, Intermediate Secondary, Academic Secondary, Univer...
+#>     Values: Basic Secondary, Intermediate Secondary, Academic Secondary,
+#>       Univer...
 #>     Value labels:
 #>       Basic Secondary = Basic Secondary
 #>       Intermediate Secondary = Intermediate Secondary

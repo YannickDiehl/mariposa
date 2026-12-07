@@ -65,7 +65,7 @@ summary(rel)
 #> - N of Items: 3
 #> 
 #> Reliability Statistics
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>   Cronbach's Alpha:              0.047
 #>   Alpha (standardized):          0.048
 #>   McDonald's Omega:              0.047
@@ -237,7 +237,7 @@ summary(efa_result)
 #>   --------------------------------------------------------------------------------------------------------------------
 #> 
 #> KMO and Bartlett's Test
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>   Kaiser-Meyer-Olkin Measure:     0.505
 #>   Bartlett's Chi-Square:          932.068
 #>   df:                             15
@@ -272,7 +272,7 @@ summary(efa_result)
 #> Extraction Method: Principal Component Analysis.
 #> 
 #> Component Matrix (unrotated)
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>                                                                            PC1
 #> political_orientation  Political orientation (1=left, 5=right)          -0.885
 #> environmental_concern  Environmental concern (1=low, 5=high)             0.885
@@ -297,7 +297,7 @@ summary(efa_result)
 #> Extraction Method: Principal Component Analysis.
 #> 
 #> Rotated Component Matrix
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>                                                                            PC1
 #> political_orientation  Political orientation (1=left, 5=right)          -0.887
 #> environmental_concern  Environmental concern (1=low, 5=high)             0.884
@@ -530,7 +530,7 @@ summary(rel)
 #> - N of Items: 3
 #> 
 #> Reliability Statistics
-#> ---------------------------------------- 
+#> ----------------------------------------
 #>   Cronbach's Alpha:              0.047
 #>   Alpha (standardized):          0.048
 #>   McDonald's Omega:              0.047

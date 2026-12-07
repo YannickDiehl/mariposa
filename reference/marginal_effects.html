@@ -207,10 +207,12 @@ finite-difference delta-method computation.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Average Marginal Effects: high_satisfaction ~ age + income + education</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   age: AME = 1.99e-04, p = 0.730</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   income: AME = 1.43e-04, p &lt; 0.001 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   education: Intermediate Secondary vs. Basic Secondary: AME = 0.059, p = 0.023 *</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education: Intermediate Secondary vs. Basic Secondary: AME = 0.059,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     p = 0.023 *</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   education: Academic Secondary vs. Basic Secondary: AME = 0.015, p = 0.600</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   education: University vs. Basic Secondary: AME = -0.014, p = 0.715</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> AME = average change in predicted probability. Use summary() for detailed output.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> AME = average change in predicted probability.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Weighted model</span></span></span>
 <span class="r-in"><span><span class="va">model_w</span> <span class="op">&lt;-</span> <span class="fu"><a href="logistic_regression.html">logistic_regression</a></span><span class="op">(</span><span class="va">survey_data</span>, <span class="va">high_satisfaction</span> <span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">income</span>,</span></span>
@@ -219,7 +221,8 @@ finite-difference delta-method computation.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Average Marginal Effects: high_satisfaction ~ age + income [Weighted]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   age: AME = 2.69e-04, p = 0.639</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   income: AME = 1.45e-04, p &lt; 0.001 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> AME = average change in predicted probability. Use summary() for detailed output.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> AME = average change in predicted probability.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># --- Three-layer output ---</span></span></span>
 <span class="r-in"><span><span class="va">ame</span> <span class="op">&lt;-</span> <span class="fu">marginal_effects</span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></span>
@@ -227,10 +230,12 @@ finite-difference delta-method computation.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Average Marginal Effects: high_satisfaction ~ age + income + education</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   age: AME = 1.99e-04, p = 0.730</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   income: AME = 1.43e-04, p &lt; 0.001 ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   education: Intermediate Secondary vs. Basic Secondary: AME = 0.059, p = 0.023 *</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education: Intermediate Secondary vs. Basic Secondary: AME = 0.059,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     p = 0.023 *</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   education: Academic Secondary vs. Basic Secondary: AME = 0.015, p = 0.600</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   education: University vs. Basic Secondary: AME = -0.014, p = 0.715</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> AME = average change in predicted probability. Use summary() for detailed output.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> AME = average change in predicted probability.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">ame</span><span class="op">)</span>        <span class="co"># full detailed output</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Average Marginal Effects Results</span>
@@ -240,15 +245,41 @@ finite-difference delta-method computation.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Std. errors: Delta method</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - N: 2115</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Term                                                        AME        SE       z      p  95% CI Lower  95% CI Upper     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age                                                    1.99e-04     0.001   0.344   .730        -0.001         0.001     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   income                                                 1.43e-04  8.48e-06  16.833  &lt;.001      1.26e-04      1.59e-04  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   education: Intermediate Secondary vs. Basic Secondary     0.059     0.026   2.268   .023         0.008         0.110    *</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   education: Academic Secondary vs. Basic Secondary         0.015     0.029   0.525   .600        -0.041         0.071     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   education: University vs. Basic Secondary                -0.014     0.038  -0.365   .715        -0.088         0.061     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   -------------------------------------------------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Term                                               AME        SE       z</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                                           1.99e-04     0.001   0.344</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income                                        1.43e-04  8.48e-06  16.833</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education: Intermediate Secondary vs. Basic      0.059     0.026   2.268</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Secondary                                                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education: Academic Secondary vs. Basic          0.015     0.029   0.525</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Secondary                                                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education: University vs. Basic Secondary       -0.014     0.038  -0.365</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Term                                              p     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                                            .730     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income                                        &lt;.001  ***</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education: Intermediate Secondary vs. Basic    .023    *</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Secondary                                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education: Academic Secondary vs. Basic        .600     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Secondary                                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education: University vs. Basic Secondary      .715     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Term                                          95% CI Lower  95% CI Upper</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age                                                 -0.001         0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income                                            1.26e-04      1.59e-04</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education: Intermediate Secondary vs. Basic          0.008         0.110</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Secondary                                                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education: Academic Secondary vs. Basic             -0.041         0.071</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Secondary                                                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education: University vs. Basic Secondary           -0.088         0.061</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Factor rows show the average discrete change vs. the reference level.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>

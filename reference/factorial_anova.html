@@ -254,7 +254,8 @@ Analyzing Data (2nd ed.). Lawrence Erlbaum Associates.</p>
 <span class="r-in"><span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu">factorial_anova</span><span class="op">(</span>dv <span class="op">=</span> <span class="va">life_satisfaction</span>, between <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">gender</span>, <span class="va">region</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                  weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Factorial ANOVA (2-Way): life_satisfaction by gender, region [Weighted], N = 2421</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Factorial ANOVA (2-Way): life_satisfaction by gender, region [Weighted],</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   N = 2421</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   gender:        F(1, 2417) = 0.008, p = 0.930, eta2p = 0.000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   region:        F(1, 2417) = 0.001, p = 0.979, eta2p = 0.000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   gender:region: F(1, 2417) = 1.642, p = 0.200, eta2p = 0.001</span>
@@ -319,18 +320,31 @@ Analyzing Data (2nd ed.). Lawrence Erlbaum Associates.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Missing: 314</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Tests of Between-Subjects Effects</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Source              Type III Sum of Squares    df      Mean Square          F    Sig  Partial Eta Squared     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Model              1754652069.847     7    250664581.407    199.909  &lt;.001                0.391  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                   32212607064.510     1  32212607064.510  25690.075  &lt;.001                0.922  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gender                           122637.601     1       122637.601      0.098   .755                0.000     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   education                    1743617622.524     3    581205874.175    463.521  &lt;.001                0.390  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gender * education              1499440.759     3       499813.586      0.399   .754                0.001     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Error                        2730979096.667  2178      1253893.066                                            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Total                       35290790000.000  2186                                                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Total              4485631166.514  2185                                                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Source              Type III Sum of Squares    df      Mean Square          F</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Model              1754652069.847     7    250664581.407    199.909</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                   32212607064.510     1  32212607064.510  25690.075</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gender                           122637.601     1       122637.601      0.098</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education                    1743617622.524     3    581205874.175    463.521</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gender * education              1499440.759     3       499813.586      0.399</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Error                        2730979096.667  2178      1253893.066           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total                       35290790000.000  2186                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Total              4485631166.514  2185                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Source                Sig       Partial Eta Squared</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Model     &lt;.001  ***                0.391</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept           &lt;.001  ***                0.922</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gender               .755                     0.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education           &lt;.001  ***                0.390</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gender * education   .754                     0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Error                                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total                                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Total                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> R Squared = 0.391 (Adjusted R Squared = 0.389)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Descriptive Statistics</span>
@@ -362,18 +376,31 @@ Analyzing Data (2nd ed.). Lawrence Erlbaum Associates.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Missing: 314</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Tests of Between-Subjects Effects</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Source              Type III Sum of Squares    df      Mean Square          F    Sig  Partial Eta Squared     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Model              1754652069.847     7    250664581.407    199.909  &lt;.001                0.391  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                   32212607064.510     1  32212607064.510  25690.075  &lt;.001                0.922  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gender                           122637.601     1       122637.601      0.098   .755                0.000     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   education                    1743617622.524     3    581205874.175    463.521  &lt;.001                0.390  ***</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gender * education              1499440.759     3       499813.586      0.399   .754                0.001     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Error                        2730979096.667  2178      1253893.066                                            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Total                       35290790000.000  2186                                                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Total              4485631166.514  2185                                                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Source              Type III Sum of Squares    df      Mean Square          F</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Model              1754652069.847     7    250664581.407    199.909</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept                   32212607064.510     1  32212607064.510  25690.075</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gender                           122637.601     1       122637.601      0.098</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education                    1743617622.524     3    581205874.175    463.521</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gender * education              1499440.759     3       499813.586      0.399</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Error                        2730979096.667  2178      1253893.066           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total                       35290790000.000  2186                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Total              4485631166.514  2185                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Source                Sig       Partial Eta Squared</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Model     &lt;.001  ***                0.391</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Intercept           &lt;.001  ***                0.922</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gender               .755                     0.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education           &lt;.001  ***                0.390</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gender * education   .754                     0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Error                                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total                                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Corrected Total                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> R Squared = 0.391 (Adjusted R Squared = 0.389)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Levene's Test of Equality of Error Variances</span>

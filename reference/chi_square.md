@@ -197,7 +197,8 @@ survey_data %>%
 # With continuity correction
 survey_data %>% chi_square(gender, region, correct = TRUE)
 #> Chi-Squared Test: gender x region
-#>   chi2(1) = 0.353 (continuity-corrected), p = 0.553, V = 0.013 (negligible), N = 2500
+#>   chi2(1) = 0.353 (continuity-corrected), p = 0.553, V = 0.013 (negligible),
+#>     N = 2500
 #> Use summary() for detailed output.
 
 # --- Three-layer output ---

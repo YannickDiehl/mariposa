@@ -154,7 +154,6 @@ survey_data %>% frequency(education, region, weights = sampling_weight)
 #> | Total                  | 2516 | 100.00 |  100.00 |        |
 #> +------------------------+------+--------+---------+--------+
 #> 
-#> 
 #> region (Region (East/West))
 #> # total N=2516 valid N=2516
 #> 
@@ -166,7 +165,6 @@ survey_data %>% frequency(education, region, weights = sampling_weight)
 #> +-------+------+--------+---------+--------+
 #> | Total | 2516 | 100.00 |  100.00 |        |
 #> +-------+------+--------+---------+--------+
-#> 
 
 # Group comparisons
 survey_data %>%

@@ -117,6 +117,6 @@ if (requireNamespace("haven", quietly = TRUE)) {
 
   unlink(tmp)
 }
-#> ✔ Wrote 16 variables (2500 obs.) to file1c5f4a43403.dta
+#> ✔ Wrote 16 variables (2500 obs.) to file1c5b2fcc5ac7.dta
 # }
 ```
