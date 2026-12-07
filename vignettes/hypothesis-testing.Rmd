@@ -189,9 +189,10 @@ The non-parametric alternative to the independent t-test:
 
 ```{r}
 survey_data %>%
-  mann_whitney(political_orientation, group = region,
-               weights = sampling_weight)
+  mann_whitney(political_orientation, group = region)
 ```
+
+As in SPSS, the non-parametric tests round case weights to whole numbers, so design weights close to 1 often have no effect (see `vignette("survey-weights")`).
 
 ### Kruskal-Wallis H Test
 

@@ -78,15 +78,6 @@ if ("weighted_statistics" %in% validated_fns) {
   validated_fns <- c(validated_fns, w_funcs)
 }
 
-# Weighted variants that are R-only (Charter §4, Tier 4): SPSS NPAR TESTS
-# rounds each case weight, these functions use the unrounded weights. Their
-# weighted scenarios are covered by internal regression tests and the
-# weights == 1 invariance suite (tests/testthat/test-weights-invariance.R),
-# not by SPSS comparison. binomial_test(), chisq_gof(), spearman_rho() and
-# kendall_tau() round the weights and are compared with the SPSS output.
-tier4_weighted <- c("mann_whitney", "kruskal_wallis", "wilcoxon_test",
-                    "friedman_test", "dunn_test", "pairwise_wilcoxon")
-
 # R-only statistics inside otherwise SPSS-validated functions (Charter §4,
 # Tier 4), named per function. reliability()'s McDonald's omega (0.6.13) is
 # a one-factor ML solution; IBM does not publicly document the SPSS omega
@@ -100,6 +91,7 @@ tier4_weighted <- c("mann_whitney", "kruskal_wallis", "wilcoxon_test",
 # LOGISTIC REGRESSION reference run lands.
 tier4_statistics <- c(
   reliability = "McDonald's omega",
+  dunn_test = "all results (checked against independent implementations)",
   logistic_regression = "all results (checked against the formulas of the SPSS algorithm)",
   crosstab = "adjusted standardized residuals",
   normality_test = "all results (checked against independent implementations)",
@@ -242,7 +234,6 @@ render_table_row <- function(fn) {
   if (fn %in% w_funcs) fn_alias <- "weighted_statistics"
 
   notes <- character()
-  if (fn %in% tier4_weighted) notes <- c(notes, "weighted results")
   if (fn %in% names(tier4_statistics)) notes <- c(notes, tier4_statistics[[fn]])
   notes_col <- if (length(notes)) paste(notes, collapse = "; ") else "—"
 
@@ -322,17 +313,14 @@ rmd_lines <- c(
   "",
   "The `w_*()` functions share one set of SPSS references; each row shows",
   "that total. The last column lists results that are not compared with",
-  "SPSS output. They are verified by other means: the weighted results of",
-  "the rank-based tests reproduce the unweighted results exactly when all",
-  "weights equal 1 (the weighted Mann-Whitney test also agrees with",
-  "`survey::svyranktest()`), and the remaining results are checked against",
-  "published formulas or independent implementations.",
+  "SPSS output. They are checked against published formulas or independent",
+  "implementations.",
   "",
-  "`binomial_test()`, `chisq_gof()`, `spearman_rho()` and `kendall_tau()`",
-  "round each case weight to a whole number, as SPSS documents it for",
-  "`NPAR TESTS` and `NONPAR CORR`. The weights of the SPSS reference runs all",
-  "round to 1; other weights are checked against the same analysis of",
-  "replicated cases.",
+  "The non-parametric tests, `chisq_gof()`, `spearman_rho()` and",
+  "`kendall_tau()` round each case weight to a whole number, as SPSS",
+  "documents it for `NPAR TESTS` and `NONPAR CORR`. The weights of the SPSS",
+  "reference runs all round to 1; other weights are checked against the same",
+  "analysis of replicated cases.",
   "",
   "| Function | SPSS values | Exact | Printed precision | Documented difference | Not compared with SPSS |",
   "|---|---:|---:|---:|---:|---|"

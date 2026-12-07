@@ -25,7 +25,7 @@ with SPSS.
 ## Summary
 
 - **42** of 53 statistical functions are compared with SPSS output,
-  with **15,057** SPSS values in total.
+  with **15,353** SPSS values in total.
 - **2** documented algorithmic differences (see below).
 
 ## How results are compared
@@ -49,17 +49,14 @@ change; the SPSS syntax and output are part of the source repository
 
 The `w_*()` functions share one set of SPSS references; each row shows
 that total. The last column lists results that are not compared with
-SPSS output. They are verified by other means: the weighted results of
-the rank-based tests reproduce the unweighted results exactly when all
-weights equal 1 (the weighted Mann-Whitney test also agrees with
-`survey::svyranktest()`), and the remaining results are checked against
-published formulas or independent implementations.
+SPSS output. They are checked against published formulas or independent
+implementations.
 
-`binomial_test()`, `chisq_gof()`, `spearman_rho()` and `kendall_tau()`
-round each case weight to a whole number, as SPSS documents it for
-`NPAR TESTS` and `NONPAR CORR`. The weights of the SPSS reference runs all
-round to 1; other weights are checked against the same analysis of
-replicated cases.
+The non-parametric tests, `chisq_gof()`, `spearman_rho()` and
+`kendall_tau()` round each case weight to a whole number, as SPSS
+documents it for `NPAR TESTS` and `NONPAR CORR`. The weights of the SPSS
+reference runs all round to 1; other weights are checked against the same
+analysis of replicated cases.
 
 | Function | SPSS values | Exact | Printed precision | Documented difference | Not compared with SPSS |
 |---|---:|---:|---:|---:|---|
@@ -69,23 +66,23 @@ replicated cases.
 | `chisq_gof()` | 204 | 78 | 126 | 0 | — |
 | `crosstab()` | 3,369 | 1,419 | 1,950 | 0 | adjusted standardized residuals |
 | `describe()` | 288 | 18 | 270 | 0 | — |
-| `dunn_test()` | 6 | 0 | 6 | 0 | weighted results |
+| `dunn_test()` | 6 | 0 | 6 | 0 | all results (checked against independent implementations) |
 | `efa()` | 578 | 21 | 473 | 84 | — |
 | `factorial_anova()` | 609 | 200 | 409 | 0 | — |
 | `fisher_test()` | 412 | 100 | 312 | 0 | — |
 | `frequency()` | 150 | 24 | 126 | 0 | — |
-| `friedman_test()` | 56 | 18 | 38 | 0 | weighted results |
+| `friedman_test()` | 80 | 22 | 58 | 0 | — |
 | `kendall_tau()` | 382 | 188 | 194 | 0 | — |
-| `kruskal_wallis()` | 97 | 52 | 45 | 0 | weighted results |
+| `kruskal_wallis()` | 181 | 91 | 90 | 0 | — |
 | `levene_test()` | 144 | 0 | 144 | 0 | — |
 | `linear_regression()` | 602 | 35 | 567 | 0 | — |
 | `logistic_regression()` | 29 | 12 | 17 | 0 | all results (checked against the formulas of the SPSS algorithm) |
-| `mann_whitney()` | 93 | 19 | 74 | 0 | weighted results |
+| `mann_whitney()` | 181 | 37 | 144 | 0 | — |
 | `mcnemar_test()` | 143 | 84 | 59 | 0 | — |
 | `multiple_response()` | 52 | 19 | 33 | 0 | all results (checked by direct computation) |
 | `normality_test()` | 21 | 6 | 15 | 0 | all results (checked against independent implementations) |
 | `oneway_anova()` | 1,443 | 234 | 1,209 | 0 | — |
-| `pairwise_wilcoxon()` | 242 | 106 | 136 | 0 | weighted results |
+| `pairwise_wilcoxon()` | 285 | 123 | 162 | 0 | — |
 | `partial_cor()` | 20 | 4 | 16 | 0 | all results (checked against an equivalent regression computation) |
 | `pearson_cor()` | 73 | 18 | 55 | 0 | — |
 | `reliability()` | 458 | 45 | 413 | 0 | McDonald's omega |
@@ -104,7 +101,7 @@ replicated cases.
 | `w_se()` | 444 | 132 | 312 | 0 | — |
 | `w_skew()` | 444 | 132 | 312 | 0 | — |
 | `w_var()` | 444 | 132 | 312 | 0 | — |
-| `wilcoxon_test()` | 114 | 48 | 66 | 0 | weighted results |
+| `wilcoxon_test()` | 171 | 69 | 102 | 0 | — |
 
 ## Documented differences
 

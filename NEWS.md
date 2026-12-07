@@ -5,7 +5,7 @@
 SPSS rounds each case weight to a whole number in `NPAR TESTS` and
 `NONPAR CORR`. Design weights close to 1 often all round to 1, so that the
 weighted result is the unweighted one. The functions below follow SPSS and
-say so in a warning and in their output.
+say so in a warning and in their output. Unweighted results do not change.
 
 * `binomial_test()`: the output is no longer labelled "Weighted" when all
   weights round to 1. Cases whose weight rounds to 0 are reported and cannot
@@ -45,8 +45,9 @@ say so in a warning and in their output.
   affect it.
 
 * `summary()` of `pearson_cor()` and `kendall_tau()` names the variables, also
-  for a single pair. The summaries of the correlations, `binomial_test()` and
-  `chisq_gof()` no longer contain double blank lines.
+  for a single pair. The summaries of the correlations and the non-parametric
+  tests no longer contain double blank lines, and the footnotes of the
+  `wilcoxon_test()` rank table have their marks.
 
 ## Bug fixes
 
