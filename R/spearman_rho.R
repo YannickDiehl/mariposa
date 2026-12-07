@@ -267,7 +267,7 @@ spearman_rho <- function(data, ..., weights = NULL,
   info = function(x) {
     list(
       "Method" = "Spearman's rho (rank correlation)",
-      "Variables" = paste(x$variables, collapse = ", "),
+      "Variables" = .cor_variable_list(x$variables),
       "Weights variable" = .weights_info(x),
       "Missing data handling" = paste(if ("use" %in% names(x)) x$use else "pairwise", "deletion")
     )

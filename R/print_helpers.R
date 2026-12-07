@@ -216,7 +216,7 @@ get_standard_title <- function(test_name, weights = NULL, suffix = "Results") {
 #' @noRd
 print_rounded_weights_note <- function(x) {
   if (is.null(x$weights)) return(invisible(NULL))
-  cat("Note: As in SPSS, each case weight is rounded to a whole number.\n")
+  cat("\nNote: As in SPSS, each case weight is rounded to a whole number.\n")
   if (isTRUE(x$weights_no_effect)) {
     cat("      All weights round to 1, so the results are unweighted.\n")
   }

@@ -200,3 +200,32 @@ test_that("chisq_gof says whether the weights are used", {
   expect_true(any(grepl("[Weighted]", out_of(r), fixed = TRUE)))
   expect_true(any(grepl("rounded to a whole number", out_of(summary(r)))))
 })
+
+# ---- layout ------------------------------------------------------------------
+
+test_that("the summaries name the variables and have no double blank lines", {
+  grouped <- group_by(wide, region)
+  results <- suppressWarnings(list(
+    binomial_test(wide, gender, region),
+    binomial_test(grouped, gender, weights = w),
+    chisq_gof(wide, gender, education),
+    chisq_gof(grouped, gender, education, weights = w),
+    pearson_cor(wide, age, income), pearson_cor(grouped, age, income, trust_media),
+    spearman_rho(wide, age, income, weights = w),
+    spearman_rho(grouped, age, income, trust_media),
+    kendall_tau(wide, age, income), kendall_tau(grouped, age, income, weights = w),
+    cramers_v(wide, gender, region),
+    goodman_gamma(grouped, education, life_satisfaction, weights = w)
+  ))
+  for (r in results) {
+    for (o in list(out_of(r), out_of(summary(r)))) {
+      blank <- !nzchar(trimws(o))
+      expect_false(any(blank[-1] & blank[-length(blank)]), label = class(r))
+      expect_lte(max(nchar(o)), 80)
+    }
+  }
+  for (r in results[5:10]) {
+    expect_true(any(grepl("- Variables: age, income", out_of(summary(r)),
+                          fixed = TRUE)), label = class(r))
+  }
+})

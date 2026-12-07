@@ -528,7 +528,6 @@ print.summary.chisq_gof <- function(x, ...) {
     "Weights variable" = .weights_info(x)
   )
   print_info_section(test_info)
-  cat("\n")
 
   if (isTRUE(x$is_grouped)) {
     groups <- unique(x$results[x$groups])
@@ -542,7 +541,6 @@ print.summary.chisq_gof <- function(x, ...) {
         group_results <- group_results[.group_match(group_results[[g]], group_values[[g]]), ]
       }
 
-      cat("\n")
       if (show_freq && is.data.frame(x$frequencies)) {
         group_freq <- x$frequencies
         for (g in names(group_values)) {
@@ -551,7 +549,7 @@ print.summary.chisq_gof <- function(x, ...) {
         for (vn in x$variables) {
           freq <- group_freq[group_freq$Variable == vn, , drop = FALSE]
           if (nrow(freq) > 0) {
-            cat(sprintf("  %s - Frequency Table:\n", vn))
+            cat(sprintf("\n  %s - Frequency Table:\n", vn))
             .print_gof_frequencies(freq)
           }
         }
@@ -572,7 +570,7 @@ print.summary.chisq_gof <- function(x, ...) {
       for (vn in x$variables) {
         freq <- freqs[[vn]]
         if (!is.null(freq)) {
-          cat(sprintf("  %s - Frequency Table:\n", vn))
+          cat(sprintf("\n  %s - Frequency Table:\n", vn))
           .print_gof_frequencies(freq)
         }
       }
@@ -604,11 +602,11 @@ print.summary.chisq_gof <- function(x, ...) {
     stars = add_significance_stars(results_df$p_value),
     stringsAsFactors = FALSE
   )
+  cat("\n")
   print_stat_table(display, digits = digits, indent = 0,
                    col_types = c(chi = "num", df = "int", N = "char"),
                    col_labels = c(chi = "Chi-Square", p = "p-value",
                                   stars = ""))
-  cat("\n")
 }
 
 #' Observed/expected/residual table of one variable (SPSS: 1 decimal)
@@ -624,7 +622,6 @@ print.summary.chisq_gof <- function(x, ...) {
   print_stat_table(display, indent = 2,
                    col_types = c(observed = "char", expected = "char",
                                  residual = "char"))
-  cat("\n")
 }
 
 #' Validate and normalise `expected` of chisq_gof() (SPSS /EXPECTED)

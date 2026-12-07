@@ -339,6 +339,7 @@ pearson_cor <- function(data, ..., weights = NULL, conf.level = 0.95,
   verbose_title = "Pearson Correlation",
   info = function(x) {
     list(
+      "Variables" = .cor_variable_list(x$variables),
       "Weights variable" = x$weights,
       "Missing data handling" = paste(x$use, "deletion")
     )

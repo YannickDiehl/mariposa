@@ -31,6 +31,10 @@ say so in a warning and in their output.
   `goodman_gamma()` no longer warns about small expected counts, which do not
   affect it.
 
+* `summary()` of `pearson_cor()` and `kendall_tau()` names the variables, also
+  for a single pair. The summaries of the correlations, `binomial_test()` and
+  `chisq_gof()` no longer contain double blank lines.
+
 ## Bug fixes
 
 * `summary()` of `chi_square()` labels Gamma with the same words and limits as

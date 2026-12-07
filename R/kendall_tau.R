@@ -288,6 +288,7 @@ kendall_tau <- function(data, ..., weights = NULL,
   verbose_title = "Kendall's Tau-b Correlation",
   info = function(x) {
     list(
+      "Variables" = .cor_variable_list(x$variables),
       "Weights variable" = .weights_info(x),
       "Missing data handling" = paste(x$use, "deletion"),
       "Alternative hypothesis" = x$alternative

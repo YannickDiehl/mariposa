@@ -305,10 +305,10 @@ binomial_test <- function(data, ..., p = 0.50, weights = NULL,
 #' @noRd
 .print_bt_block <- function(var_name, row_data, weights, digits,
                             show_categories = TRUE, show_results = TRUE) {
-  print_header(var_name, newline_before = FALSE)
+  print_header(var_name)
 
   if (is.na(row_data$p_value)) {
-    cat(sprintf("  Not computed (%s).\n\n", .np_reason(row_data, 1)))
+    cat(sprintf("  Not computed (%s).\n", .np_reason(row_data, 1)))
     return(invisible(NULL))
   }
 
@@ -327,7 +327,6 @@ binomial_test <- function(data, ..., p = 0.50, weights = NULL,
     print_stat_table(cat_df, digits = digits, indent = 2,
                      col_types = c(N = "char", prop = "num"),
                      col_labels = c(category = "", prop = "Observed Prop."))
-    cat("\n")
   }
 
   # Test statistics (gated by results toggle)
@@ -342,7 +341,7 @@ binomial_test <- function(data, ..., p = 0.50, weights = NULL,
     )
     one_tailed <- .bt_one_tailed(row_data, 1)
     label <- if (!is.null(weights)) "Weighted Test Statistics:" else "Test Statistics:"
-    cat(sprintf("  %s\n", label))
+    cat(sprintf("%s  %s\n", if (show_categories) "\n" else "", label))
     print_stat_table(test_df, digits = digits, indent = 2,
                      col_types = c(test_prop = "num", ci_lower = "num",
                                    ci_upper = "num"),
@@ -355,7 +354,6 @@ binomial_test <- function(data, ..., p = 0.50, weights = NULL,
                   if (row_data$alternative == "less") "<" else ">",
                   fmt_num(row_data$test_prop, digits)))
     }
-    cat("\n")
   }
 }
 
@@ -517,7 +515,6 @@ print.summary.binomial_test <- function(x, ...) {
     "Weights variable" = .weights_info(x)
   )
   print_info_section(test_info)
-  cat("\n")
 
   if (is_grouped_data) {
     # Get unique groups
@@ -527,7 +524,6 @@ print.summary.binomial_test <- function(x, ...) {
     for (i in seq_len(nrow(groups))) {
       group_values <- groups[i, , drop = FALSE]
       print_group_header(group_values)
-      cat("\n")
 
       # Filter results for current group
       group_results <- x$results

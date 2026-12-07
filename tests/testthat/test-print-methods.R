@@ -567,7 +567,7 @@ test_that("print.binomial_test: ungrouped, unweighted (compact)", {
 
 test_that("print.binomial_test: ungrouped, weighted", {
   result <- binomial_test(survey_data, gender, p = 0.50,
-                          weights = sampling_weight)
+                          weights = sampling_weight * 10)
   expect_prints(result, "Binomial")
 })
 

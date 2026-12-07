@@ -363,6 +363,15 @@
   }
 }
 
+#' Variable names for the "- Variables:" info line, wrapped to the console
+#' @noRd
+.cor_variable_list <- function(variables) {
+  label <- "- Variables: "
+  lines <- strwrap(paste0(label, paste(variables, collapse = ", ")),
+                   width = .output_width(), exdent = 2)
+  substring(paste(lines, collapse = "\n"), nchar(label) + 1)
+}
+
 #' "r = 0.123, p = 0.045 *" per pair, or "not computed (<reason>)"
 #' @noRd
 .cor_stat_text <- function(label, stat, p, n, digits, min_n = 3) {
@@ -456,7 +465,6 @@
   if (!is.null(spec$params)) {
     print_test_parameters(spec$params(x))
   }
-  cat("\n")
 
   if (isTRUE(x$is_grouped)) {
     group_combinations <- unique(x$correlations[x$groups])
@@ -476,8 +484,7 @@
   }
 
   # Footer
-  if (isTRUE(spec$round_weights) && !is.null(x$weights)) {
-    cat("\n")
+  if (isTRUE(spec$round_weights)) {
     print_rounded_weights_note(x)
   }
   print_significance_legend()
