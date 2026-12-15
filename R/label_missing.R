@@ -25,6 +25,8 @@
 #'     \item **Named pairs**: Applied to specific variables
 #'       (e.g., `set_na(data, income = c(-9, -8), age = -1)`)
 #'   }
+#'   Name a code to choose its tag, e.g.
+#'   `set_na(data, income = c(a = -9, z = -8))`; see "Choosing the Tags".
 #'   Factors are left unchanged (with a warning when named explicitly):
 #'   `set_na()` works on numeric codes.
 #' @param tag If `TRUE` (default), uses tagged NAs to preserve distinct
@@ -46,6 +48,27 @@
 #' When `tag = FALSE`, all specified values become regular `NA` and the
 #' distinction between different missing types is lost.
 #'
+#' ## Choosing the Tags
+#'
+#' By default the codes of a variable get the tags `a`, `b`, `c`, ... in
+#' ascending order. If a missing type should have the same tag in every
+#' variable or survey, name each code with its tag:
+#'
+#' ```
+#' wave1 <- set_na(wave1, trust = c(a = 97, b = 98, z = 99))
+#' wave2 <- set_na(wave2, trust = c(a = -9, b = -8))
+#' ```
+#'
+#' After `bind_rows(wave1, wave2)`, `NA(a)` then stands for the same type in
+#' both waves. Codes without a name get one of the remaining tags. A code that
+#' already has a tag, for example from [read_spss()], gets the new one.
+#'
+#' Tags are single characters: the letters a to z (also the only ones that
+#' Stata and SAS files can store) or the digits 0 to 9, without distinction
+#' of upper and lower case. Within a variable each code needs its own tag.
+#' SPSS and Excel files store the codes but not the tags, so choose the tags
+#' again after reading such a file.
+#'
 #' ## Interaction with Existing Labels
 #'
 #' If a value being set to missing has an existing value label, that label
@@ -57,7 +80,7 @@
 #' Missing types that a variable already has, for example from an earlier
 #' `set_na()` call or from a Stata file, are kept. Additional codes get tags
 #' that the variable does not use yet, so the types stay distinct. A code that
-#' was declared missing before keeps its tag.
+#' was declared missing before keeps its tag unless you choose another one.
 #'
 #' @seealso [na_frequencies()] for inspecting missing types,
 #'   [strip_tags()] for converting tagged NAs to regular NA,
@@ -83,6 +106,10 @@
 #'
 #'   # Check the result
 #'   na_frequencies(data$income)
+#'
+#'   # Choose the tags: 97 becomes NA(a), 99 becomes NA(z)
+#'   x <- set_na(c(1, 2, 97, 99), c(a = 97, z = 99))
+#'   na_frequencies(x)
 #' }
 #'
 #' @export
@@ -111,10 +138,8 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
     if (length(dots) == 0L) {
       cli::cli_abort("No values specified. Provide numeric values to set as missing.")
     }
-    na_values <- unlist(dots, use.names = FALSE)
-    if (!is.numeric(na_values)) {
-      cli::cli_abort("Missing values must be numeric.")
-    }
+    na_values <- unlist(dots)
+    .check_na_values(na_values)
     return(.set_na_vec(data, na_values, tag, verbose,
                        var_name = sub(".*\\$", "", deparse(substitute(data))[1])))
   }
@@ -126,16 +151,16 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
 
   if (no_names) {
     # Unnamed values → apply to all numeric columns
-    na_values <- unlist(dots, use.names = FALSE)
+    na_values <- unlist(dots)
     if (length(na_values) == 0L) {
       cli::cli_abort("No values specified. Provide numeric values to set as missing.")
     }
-    if (!is.numeric(na_values)) {
-      cli::cli_abort("Missing values must be numeric.")
-    }
+    .check_na_values(na_values)
 
     if (isTRUE(tag)) {
-      data <- .tag_user_missing_values(data, na_values, "spss", verbose)
+      spec <- .parse_na_values(na_values)
+      data <- .tag_user_missing_values(data, spec$values, "spss", verbose,
+                                       tags = spec$tags)
     } else {
       # Same per-column path as the named form, so labels are kept
       for (i in seq_len(ncol(data))) {
@@ -157,9 +182,7 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
         cli::cli_abort("Variable {.var {nm}} not found in data.")
       }
       na_values <- dots[[nm]]
-      if (!is.numeric(na_values)) {
-        cli::cli_abort("Missing values for {.var {nm}} must be numeric.")
-      }
+      .check_na_values(na_values, nm)
       data[[nm]] <- .set_na_vec(data[[nm]], na_values, tag, verbose,
                                 var_name = nm)
     }
@@ -169,10 +192,137 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
 }
 
 
+#' Check the codes given to set_na()
+#'
+#' Codes are numeric; a tag is given as the name of its code. The reverse
+#' notation (`c("97" = "a")`, `c("97" = haven::tagged_na("a"))`) gets an
+#' error that shows the right call.
+#' @noRd
+.check_na_values <- function(na_values, var_name = NULL,
+                             call = rlang::caller_env()) {
+  tags <- if (is.character(na_values)) na_values else .na_tags(na_values)
+  reversed <- !is.na(tags) & nchar(tags) == 1L
+  if (is.numeric(na_values) && !any(reversed)) return(invisible(TRUE))
+
+  codes <- suppressWarnings(as.numeric(names(na_values)))
+  hint <- if (any(reversed) && length(codes) > 0L && !anyNA(codes)) {
+    example <- paste0("c(", paste(tags, "=", codes, collapse = ", "), ")")
+    c("i" = "To choose the tags, name each code with its tag: {.code {example}}.")
+  }
+  msg <- if (is.null(var_name)) {
+    "Missing values must be numeric codes."
+  } else {
+    "Missing values for {.var {var_name}} must be numeric codes."
+  }
+  cli::cli_abort(c(msg, hint), call = call)
+}
+
+
+#' Split the codes given to set_na() into codes and chosen tags
+#'
+#' @param na_values Numeric codes; names are tags, e.g. `c(a = 97, 98)`
+#' @return List: `values` (sorted, unique) and `tags` (NA = assign one)
+#' @noRd
+.parse_na_values <- function(na_values, call = rlang::caller_env()) {
+  tags <- names(na_values) %||% rep("", length(na_values))
+  tags[!nzchar(tags)] <- NA_character_
+  values <- as.double(.plain_numeric(na_values))
+  given <- !is.na(tags)
+
+  # Longer names are no tags. Without any tag they are taken for a plain
+  # named vector of codes, e.g. c("Refused" = 97).
+  long <- given & nchar(tags) > 1L
+  if (any(long)) {
+    example <- paste0("c(a = ", values[long][1], ")")
+    if (!all(long[given])) {
+      cli::cli_abort(c(
+        "Tags must be single characters, not {.val {tags[long]}}.",
+        "i" = "Name each code with its tag, e.g. {.code {example}}."
+      ), call = call)
+    }
+    cli::cli_warn(c(
+      "The name{?s} {.val {tags[long]}} {?is/are} ignored by {.fn set_na}.",
+      "i" = "Name a code with a single character to choose its tag, e.g. {.code {example}}. Use {.fn val_labels} for labels."
+    ))
+    tags[long] <- NA_character_
+    given[long] <- FALSE
+  }
+
+  # haven stores tags in lower case
+  tags <- tolower(tags)
+  invalid <- given & !tags %in% c(.na_tag_pool(), "_")
+  if (any(invalid)) {
+    cli::cli_abort(c(
+      "{.val {tags[invalid]}} cannot be used as {?a tag/tags}.",
+      "i" = "Use the letters a to z or the digits 0 to 9."
+    ), call = call)
+  }
+
+  # A code without a tag given again with one: the tag counts
+  ord <- order(values, !given)
+  values <- values[ord]
+  tags <- tags[ord]
+  keep <- !is.na(values) & !duplicated(values)
+  repeated <- !is.na(tags) & !keep & !is.na(values) &
+    tags != tags[match(values, values)]
+  if (any(repeated)) {
+    code <- values[repeated][1]
+    cli::cli_abort("Code {.val {code}} is given more than one tag.", call = call)
+  }
+  values <- values[keep]
+  tags <- tags[keep]
+
+  shared <- unique(tags[!is.na(tags) & duplicated(tags)])
+  if (length(shared) > 0L) {
+    codes <- values[tags %in% shared[1]]
+    cli::cli_abort(c(
+      "Tag {.val {shared[1]}} is given to more than one code: {.val {codes}}.",
+      "i" = "Each code of a variable needs its own tag, otherwise the original codes cannot be restored. Combine the codes with {.fn rec} first if they mean the same."
+    ), call = call)
+  }
+  list(values = values, tags = tags)
+}
+
+
+#' Can the chosen tags be used in this variable?
+#'
+#' A tag is free unless another missing type has it that is not given a new
+#' tag in the same call. A tag that only has a label is free: the label may
+#' have been set first.
+#' @noRd
+.check_tags_free <- function(tags, old_tags, x, code_map, var_name,
+                             call = rlang::caller_env()) {
+  in_use <- c(names(attr(x, "na_tag_map", exact = TRUE)), .tags_in(x))
+  in_use <- setdiff(in_use, old_tags[!is.na(tags)])
+  clash <- intersect(tags, tolower(in_use))
+  if (length(clash) == 0L) return(invisible(TRUE))
+
+  clash <- clash[1]
+  code <- code_map[match(clash, names(code_map))]
+  labels <- attr(x, "labels", exact = TRUE)
+  label <- names(labels)[match(clash, .na_tags(labels))]
+  type <- if (length(label) == 1L && !is.na(label)) paste0(" (", label, ")") else ""
+  if (length(code) == 1L && !is.na(code)) {
+    cli::cli_abort(c(
+      "Tag {.val {clash}} of {.var {var_name}} already belongs to code {.val {unname(code)}}{type}.",
+      "i" = "Choose another tag, or give code {.val {unname(code)}} a new tag in the same call."
+    ), call = call)
+  }
+  cli::cli_abort(c(
+    "Tag {.val {clash}} of {.var {var_name}} already marks another missing type{type}.",
+    "i" = "Choose a tag that the variable does not use yet, see {.fn na_frequencies}."
+  ), call = call)
+}
+
+
 #' Internal: set values to NA in a single vector
+#'
+#' @param na_values Numeric codes, named with tags to choose them
+#' @param reserved Tags that automatic assignment must not use
 #' @noRd
 .set_na_vec <- function(x, na_values, tag = TRUE, verbose = FALSE,
-                        var_name = "x") {
+                        var_name = "x", reserved = NULL,
+                        call = rlang::caller_env()) {
   if (is.factor(x)) {
     cli::cli_warn(c(
       "{.var {var_name}} is a factor and was left unchanged: {.fn set_na} works on numeric codes.",
@@ -182,10 +332,10 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
   }
   if (!is.numeric(x)) return(x)
 
-  na_values <- sort(unique(na_values))
-  if (length(na_values) == 0L) return(x)
-
   if (!isTRUE(tag)) {
+    na_values <- sort(unique(na_values))
+    if (length(na_values) == 0L) return(x)
+
     # Simple replacement with regular NA. Variable label, value labels of
     # the remaining codes, the labelled class and existing missing types
     # are kept (they used to be stripped, e.g. by the documented
@@ -220,29 +370,53 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
   raw <- as.double(.plain_numeric(x))
   labels <- attr(x, "labels", exact = TRUE)
 
-  # Codes declared missing before keep their tag (they may occur again, e.g.
-  # in rows added later); a native Stata/SAS map has no numeric codes
+  spec <- .parse_na_values(na_values, call = call)
+  na_values <- spec$values
+  if (length(na_values) == 0L) return(x)
+
+  # Codes declared missing before keep their tag unless a new one is given
+  # (they may occur again, e.g. in rows added later); a native Stata/SAS map
+  # has no numeric codes
   tag_map <- attr(x, "na_tag_map", exact = TRUE)
   code_map <- if (is.numeric(tag_map)) tag_map
-  known <- na_values[na_values %in% code_map]
-  new_values <- setdiff(na_values, known)
-  if (length(new_values) == 0L && !any(raw %in% known)) return(x)
+  old_tags <- (names(code_map) %||% character(0))[match(na_values, code_map)]
+  .check_tags_free(spec$tags, old_tags, x, code_map, var_name, call = call)
+  tag_chars <- ifelse(is.na(spec$tags), old_tags, spec$tags)
 
-  # New codes get tags that are used nowhere in the variable. The map alone
+  # Other codes get tags that are used nowhere in the variable. The map alone
   # is not enough: without it, or with tags it does not list, a second code
   # would share a tag with an existing missing type and be merged with it.
   # Compared in lower case, as current haven stores all tags in lower case.
-  used_tags <- c(names(tag_map), .tags_in(x), .tags_in(labels))
+  used_tags <- c(names(tag_map), .tags_in(x), .tags_in(labels), spec$tags,
+                 reserved)
   free_tags <- .na_tag_pool()
   free_tags <- free_tags[!free_tags %in% tolower(used_tags)]
-  if (length(new_values) > length(free_tags)) {
+  open <- which(is.na(tag_chars))
+  tag_chars[open] <- free_tags[seq_along(open)]
+  if (length(open) > length(free_tags)) {
     cli::cli_warn("Only {length(free_tags)} tag slot{?s} available. Some values will not be tagged.")
-    new_values <- new_values[seq_along(free_tags)]
+    tagged <- !is.na(tag_chars)
+    na_values <- na_values[tagged]
+    old_tags <- old_tags[tagged]
+    tag_chars <- tag_chars[tagged]
   }
-  new_map <- stats::setNames(new_values, free_tags[seq_along(new_values)])
+  known <- !is.na(old_tags)
+  moved <- known & old_tags != tag_chars
+  if (all(known) && !any(moved) && !any(raw %in% na_values)) return(x)
 
-  na_values <- c(known, new_values)
-  tag_chars <- c(names(code_map)[match(known, code_map)], names(new_map))
+  # Types that get a new tag: all at once, so that tags can be swapped
+  if (any(moved)) {
+    raw <- .move_tags(raw, old_tags[moved], tag_chars[moved])
+    if (!is.null(labels)) {
+      # A label that was set for the new tag beforehand counts
+      lab_tags <- .na_tags(labels)
+      staying <- lab_tags[!lab_tags %in% old_tags[moved]]
+      drop <- lab_tags %in% old_tags[moved][tag_chars[moved] %in% staying]
+      labels <- .move_tags(labels[!drop], old_tags[moved], tag_chars[moved])
+    }
+    names(code_map)[match(na_values[moved], code_map)] <- tag_chars[moved]
+  }
+
   tagged_nas <- haven::tagged_na(tag_chars)
   n_replaced <- 0L
 
@@ -283,10 +457,12 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
     label = attr(x, "label", exact = TRUE)
   )
 
-  attr(new_x, "na_tag_map") <- c(code_map, new_map)
+  attr(new_x, "na_tag_map") <- c(
+    code_map, stats::setNames(na_values[!known], tag_chars[!known])
+  )
   attr(new_x, "na_tag_format") <- attr(x, "na_tag_format", exact = TRUE) %||%
     "spss"
-  if (length(new_values) == 0L) {
+  if (all(known)) {
     # Same set of codes: the original SPSS definition still holds
     attr(new_x, "spss_missing") <- attr(x, "spss_missing", exact = TRUE)
   }
@@ -294,8 +470,22 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
   if (verbose && n_replaced > 0L) {
     cli::cli_inform("Converted {n_replaced} value{?s} to tagged NAs.")
   }
+  if (verbose && any(moved)) {
+    cli::cli_inform("Changed the tag of {sum(moved)} missing type{?s}.")
+  }
 
   new_x
+}
+
+
+#' Replace tags `from` by tags `to` in data values or value labels
+#' @noRd
+.move_tags <- function(x, from, to) {
+  hit <- match(.na_tags(x), from)
+  found <- !is.na(hit)
+  out <- as.double(.plain_numeric(x))
+  out[found] <- haven::tagged_na(to[hit[found]])
+  stats::setNames(out, names(x))
 }
 
 

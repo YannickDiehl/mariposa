@@ -211,6 +211,27 @@ data <- set_na(data, q1 = c(-9, -8), q2 = c(99))
 
 When `tag = TRUE` (the default), each missing code becomes a distinct tagged NA, so you can later distinguish "refused" from "don't know" responses.
 
+### Same Tags Across Surveys
+
+The tags are assigned automatically (`a`, `b`, `c`, ... in ascending order of the codes). When surveys or waves use different codes for the same reason, choose the tags yourself by naming each code:
+
+```{r}
+wave1 <- data.frame(wave = 1, trust = c(3, 5, 97, 98))
+wave2 <- data.frame(wave = 2, trust = c(4, 2, -9, -8))
+
+# a = refused, b = don't know
+wave1 <- set_na(wave1, trust = c(a = 97, b = 98))
+wave2 <- set_na(wave2, trust = c(a = -9, b = -8))
+
+both <- dplyr::bind_rows(wave1, wave2)
+both <- val_labels(both,
+  trust = c("Refused" = haven::tagged_na("a"), "Don't know" = haven::tagged_na("b"))
+)
+summary(frequency(both, trust))
+```
+
+This also works for codes that already have a tag, for example after `read_spss()`. SPSS and Excel files store the codes but not the tags, so choose the tags again after reading such a file.
+
 ### Removing All Labels
 
 Use `unlabel()` when you need plain numeric data without any label metadata:

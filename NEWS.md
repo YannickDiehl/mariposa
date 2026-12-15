@@ -1,5 +1,13 @@
 # mariposa (development version)
 
+## New features
+
+* `set_na()` lets you choose the tag of each missing code by naming it:
+  `set_na(data, trust = c(a = 97, b = 98, z = 99))`. The same type of missing
+  value can so have the same tag in variables, surveys or waves that use
+  different codes. Codes that already have a tag, for example from
+  `read_spss()`, get the new one (#24).
+
 ## Bug fixes
 
 * `frequency()` and `codebook()` list each type of missing value separately

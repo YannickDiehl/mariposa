@@ -352,9 +352,13 @@ read_por <- function(path, tag_na = TRUE, verbose = FALSE) {
 #' @param missing_values Numeric vector of values to treat as missing.
 #' @param format Character string: "stata" or "sas".
 #' @param verbose If TRUE, print a summary message.
+#' @param tags Chosen tags, parallel to the sorted unique `missing_values`
+#'   (NA = assign one); see .parse_na_values().
 #' @return The modified tibble with tagged NAs.
 #' @noRd
-.tag_user_missing_values <- function(data, missing_values, format, verbose) {
+.tag_user_missing_values <- function(data, missing_values, format, verbose,
+                                     tags = NULL,
+                                     call = rlang::caller_env()) {
   # Guard for the set_na() unnamed-data-frame path, which reaches this
   # function without a prior haven check (the read_* callers guarantee
   # haven before getting here, so this is a no-op for them).
@@ -364,14 +368,19 @@ read_por <- function(path, tag_na = TRUE, verbose = FALSE) {
   if (length(missing_values) == 0L) return(data)
 
   # Assign tag characters (62 possible tags)
-  tag_pool <- .na_tag_pool()
-  if (length(missing_values) > length(tag_pool)) {
+  if (is.null(tags)) tags <- rep(NA_character_, length(missing_values))
+  tag_pool <- setdiff(.na_tag_pool(), tags)
+  tag_chars <- tags
+  open <- which(is.na(tags))
+  tag_chars[open] <- tag_pool[seq_along(open)]
+  if (length(open) > length(tag_pool)) {
     cli::cli_warn(
-      "{.arg tag_na} has {length(missing_values)} values; only the first {length(tag_pool)} will be tagged."
+      "{.arg tag_na} has {length(missing_values)} values; only the first {sum(!is.na(tag_chars))} will be tagged."
     )
-    missing_values <- missing_values[seq_len(length(tag_pool))]
+    missing_values <- missing_values[!is.na(tag_chars)]
+    tags <- tags[!is.na(tag_chars)]
+    tag_chars <- tag_chars[!is.na(tag_chars)]
   }
-  tag_chars <- tag_pool[seq_along(missing_values)]
 
   # Pre-compute tagged NAs once (same for all variables)
   tagged_nas <- haven::tagged_na(tag_chars)
@@ -391,10 +400,13 @@ read_por <- function(path, tag_na = TRUE, verbose = FALSE) {
     # Stata/SAS tags) keep them; the new codes get tags that are still free
     if (!is.null(attr(x, "na_tag_map", exact = TRUE)) ||
         length(.tags_in(x)) > 0L || length(.tags_in(labels)) > 0L) {
-      present <- missing_values[missing_values %in% raw]
-      if (length(present) > 0L) {
-        data[[i]] <- .set_na_vec(x, present, tag = TRUE)
-        n_converted <- n_converted + sum(raw %in% present)
+      present <- missing_values %in% raw |
+        (!is.na(tags) & missing_values %in% attr(x, "na_tag_map", exact = TRUE))
+      if (any(present)) {
+        codes <- stats::setNames(missing_values, ifelse(is.na(tags), "", tags))
+        data[[i]] <- .set_na_vec(x, codes[present], var_name = names(data)[i],
+                                 reserved = tags, call = call)
+        n_converted <- n_converted + sum(raw %in% missing_values)
         n_vars_converted <- n_vars_converted + 1L
       }
       next

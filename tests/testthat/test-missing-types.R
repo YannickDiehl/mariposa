@@ -225,6 +225,114 @@ test_that("set_na() does not mix codes for all and for single variables", {
 })
 
 
+# ---- set_na() with chosen tags ----------------------------------------------
+
+coded <- function() {
+  haven::labelled(c(1, 97, 98, 99),
+                  c(Yes = 1, Refused = 97, DK = 98, "Not asked" = 99))
+}
+label_tags <- function(x) {
+  labels <- attr(x, "labels")
+  labels <- labels[is.na(labels)]
+  stats::setNames(tags(labels), names(labels))[c("Refused", "DK", "Not asked")]
+}
+
+test_that("set_na() assigns the chosen tags (#24)", {
+  d <- data.frame(x = coded(), y = c(97, 1, 2, 98))
+  out <- set_na(d, x = c(a = 97, b = 98, z = 99), y = c(z = 97, b = 98))
+  expect_identical(tags(out$x), c(NA, "a", "b", "z"))
+  expect_identical(attr(out$x, "na_tag_map"), c(a = 97, b = 98, z = 99))
+  expect_identical(label_tags(out$x),
+                   c(Refused = "a", DK = "b", "Not asked" = "z"))
+  # the same code may have another meaning in another variable
+  expect_identical(tags(out$y), c("z", NA, NA, "b"))
+  expect_equal(as.numeric(untag_na(out$x)), c(1, 97, 98, 99))
+
+  # vectors, both notations; upper case is stored in lower case
+  expect_identical(set_na(coded(), c(a = 97, b = 98, z = 99)), out$x)
+  expect_identical(set_na(coded(), a = 97, b = 98, z = 99), out$x)
+  expect_identical(set_na(coded(), c(A = 97, B = 98, Z = 99)), out$x)
+})
+
+test_that("codes without a chosen tag get a remaining one", {
+  expect_identical(tags(set_na(coded(), c(a = 99, 97, 98))), c(NA, "b", "c", "a"))
+  # ... the same one in every variable of a data frame
+  d <- set_na(data.frame(x = c(97, 98, 1), y = c(98, 99, 1), z = c(1, 2, 99)),
+              c(a = 97), 98, 99)
+  expect_identical(tags(d$x), c("a", "b", NA))
+  expect_identical(tags(d$y), c("b", "c", NA))
+  expect_identical(tags(d$z), c(NA, NA, "c"))
+})
+
+test_that("chosen tags replace the tags of codes declared before", {
+  auto <- set_na(coded(), 97, 98, 99)
+  expect_identical(label_tags(auto), c(Refused = "a", DK = "b", "Not asked" = "c"))
+
+  moved <- set_na(auto, c(z = 99))
+  expect_identical(tags(moved), c(NA, "a", "b", "z"))
+  expect_identical(label_tags(moved), c(Refused = "a", DK = "b", "Not asked" = "z"))
+  expect_identical(attr(moved, "na_tag_map"), c(a = 97, b = 98, z = 99))
+
+  swapped <- set_na(auto, c(b = 97, a = 98))
+  expect_identical(tags(swapped), c(NA, "b", "a", "c"))
+  expect_identical(label_tags(swapped), c(Refused = "b", DK = "a", "Not asked" = "c"))
+  expect_equal(as.numeric(untag_na(swapped)), c(1, 97, 98, 99))
+
+  expect_identical(set_na(auto, c(a = 97)), auto)
+  expect_identical(tags(set_na(data.frame(x = auto), c(z = 99))$x), tags(moved))
+})
+
+test_that("chosen tags can be applied to imported SPSS data", {
+  path <- withr::local_tempfile(fileext = ".sav")
+  back <- withr::local_tempfile(fileext = ".sav")
+  haven::write_sav(data.frame(x = haven::labelled_spss(
+    c(1, 97, 98), c(Yes = 1, Refused = 97, DK = 98), na_range = c(90, 99))), path)
+  d <- set_na(read_spss(path, verbose = FALSE), x = c(r = 97, d = 98))
+  expect_identical(tags(d$x), c(NA, "r", "d"))
+  suppressMessages(write_spss(d, back))
+  expect_identical(attr(haven::read_sav(back, user_na = TRUE)$x, "na_range"),
+                   c(90, 99))
+})
+
+test_that("a label set for the tag beforehand is used", {
+  x <- haven::labelled(c(1, 97), c("No answer" = tna("a"), Refused = 97))
+  out <- set_na(x, c(a = 97))
+  expect_identical(names(attr(out, "labels")), "No answer")
+  expect_identical(tags(out), c(NA, "a"))
+})
+
+test_that("chosen tags keep the types of bound waves together", {
+  w1 <- set_na(data.frame(x = c(1, 97, 98)), x = c(a = 97, b = 98))
+  w2 <- set_na(data.frame(x = c(1, -8, -7)), x = c(a = -8, b = -7))
+  rows <- missing_rows(frequency(dplyr::bind_rows(w1, w2), x))
+  expect_identical(rows$na_display_value, c("NA(a)", "NA(b)", "NA(total)"))
+  expect_equal(rows$freq, c(2, 2, 4))
+})
+
+test_that("set_na() rejects tags that would merge or lose missing types", {
+  expect_error(set_na(coded(), c(a = 97, a = 98)), "more than one code")
+  expect_error(set_na(coded(), c(a = 97, b = 97)), "more than one tag")
+  expect_error(set_na(set_na(coded(), 97, 98), c(b = 97)), "belongs to code 98")
+  native <- haven::labelled(c(tna("a"), 97), c(Refused = tna("a")))
+  expect_error(set_na(native, c(a = 97)), "another missing type")
+  expect_error(set_na(data.frame(v = native), c(a = 97)), "of `v`")
+  expect_identical(tags(set_na(native, c(b = 97))), c("a", "b"))
+})
+
+test_that("set_na() explains names that are not tags", {
+  expect_error(set_na(coded(), c(a = 97, Refused = 98)), "single characters")
+  expect_error(set_na(coded(), c("\u00e4" = 97)), "cannot be used")
+  expect_warning(out <- set_na(coded(), c(Refused = 97, DK = 98)), "ignored")
+  expect_identical(out, set_na(coded(), 97, 98))
+  expect_silent(set_na(coded(), c(Refused = 97), tag = FALSE))
+
+  # the reverse notation
+  d <- data.frame(v = coded())
+  expect_error(set_na(d, v = c("97" = "a", "98" = "z")), "c\\(a = 97, z = 98\\)")
+  expect_error(set_na(d, v = c("97" = tna("a"))), "c\\(a = 97\\)")
+})
+
+
 # ---- rec(), copy_labels(), ... ----------------------------------------------
 
 test_that("transformations keep missing types without na_tag_map", {

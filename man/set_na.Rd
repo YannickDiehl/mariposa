@@ -16,6 +16,8 @@ set_na(data, ..., tag = TRUE, verbose = FALSE)
 \item \strong{Named pairs}: Applied to specific variables
 (e.g., \code{set_na(data, income = c(-9, -8), age = -1)})
 }
+Name a code to choose its tag, e.g.
+\code{set_na(data, income = c(a = -9, z = -8))}; see "Choosing the Tags".
 Factors are left unchanged (with a warning when named explicitly):
 \code{set_na()} works on numeric codes.}
 
@@ -47,6 +49,27 @@ When \code{tag = FALSE}, all specified values become regular \code{NA} and the
 distinction between different missing types is lost.
 }
 
+\subsection{Choosing the Tags}{
+
+By default the codes of a variable get the tags \code{a}, \code{b}, \code{c}, ... in
+ascending order. If a missing type should have the same tag in every
+variable or survey, name each code with its tag:
+
+\if{html}{\out{<div class="sourceCode">}}\preformatted{wave1 <- set_na(wave1, trust = c(a = 97, b = 98, z = 99))
+wave2 <- set_na(wave2, trust = c(a = -9, b = -8))
+}\if{html}{\out{</div>}}
+
+After \code{bind_rows(wave1, wave2)}, \code{NA(a)} then stands for the same type in
+both waves. Codes without a name get one of the remaining tags. A code that
+already has a tag, for example from \code{\link[=read_spss]{read_spss()}}, gets the new one.
+
+Tags are single characters: the letters a to z (also the only ones that
+Stata and SAS files can store) or the digits 0 to 9, without distinction
+of upper and lower case. Within a variable each code needs its own tag.
+SPSS and Excel files store the codes but not the tags, so choose the tags
+again after reading such a file.
+}
+
 \subsection{Interaction with Existing Labels}{
 
 If a value being set to missing has an existing value label, that label
@@ -59,7 +82,7 @@ in \code{\link[=frequency]{frequency()}} and \code{\link[=codebook]{codebook()}}
 Missing types that a variable already has, for example from an earlier
 \code{set_na()} call or from a Stata file, are kept. Additional codes get tags
 that the variable does not use yet, so the types stay distinct. A code that
-was declared missing before keeps its tag.
+was declared missing before keeps its tag unless you choose another one.
 }
 }
 \examples{
@@ -80,6 +103,10 @@ if (requireNamespace("haven", quietly = TRUE)) {
 
   # Check the result
   na_frequencies(data$income)
+
+  # Choose the tags: 97 becomes NA(a), 99 becomes NA(z)
+  x <- set_na(c(1, 2, 97, 99), c(a = 97, z = 99))
+  na_frequencies(x)
 }
 
 }
