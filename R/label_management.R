@@ -535,7 +535,7 @@ copy_labels <- function(data, source) {
 #' TRUE when the source carries value labels / missing-value metadata and
 #' the target is a numeric (non-factor) vector whose observed values are
 #' codes of the source (its observed values or labelled codes) and whose
-#' tagged NAs are known to the source's na_tag_map.
+#' tagged NAs occur in the source (data, value labels or na_tag_map).
 #' @noRd
 .labels_compatible <- function(tgt, src) {
   has_meta <- !is.null(attr(src, "labels", exact = TRUE)) ||
@@ -552,8 +552,8 @@ copy_labels <- function(data, source) {
   if (!all(t_raw[!is.na(t_raw)] %in% codes)) return(FALSE)
   t_tags <- .na_tags(t_raw)
   t_tags <- unique(t_tags[!is.na(t_tags)])
-  length(t_tags) == 0L ||
-    all(t_tags %in% names(attr(src, "na_tag_map", exact = TRUE)))
+  all(t_tags %in% c(names(attr(src, "na_tag_map", exact = TRUE)),
+                    .tags_in(src), .tags_in(labels)))
 }
 
 

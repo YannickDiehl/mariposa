@@ -856,10 +856,10 @@ strip_tags <- function(x, ...) {
 #' which left "orphan" tags that write_spss() could not write and that
 #' na_frequencies() could not map to codes.
 #'
-#' With `keep_missing = TRUE` the tags of `x`'s na_tag_map survive, the map
-#' and format are re-attached and `x`'s labelled missing types are appended
-#' to `labels`. Tags that are not in the map (or all tags, with
-#' `keep_missing = FALSE`) become plain NA.
+#' With `keep_missing = TRUE` the missing types of `x` survive: its tags stay
+#' in the result, the na_tag_map and format are re-attached if `x` has them,
+#' and `x`'s labelled missing types are appended to `labels`. Tags that `x`
+#' does not have (or all tags, with `keep_missing = FALSE`) become plain NA.
 #'
 #' @param result Numeric vector computed from x
 #' @param x The source vector (metadata donor)
@@ -875,22 +875,23 @@ strip_tags <- function(x, ...) {
   result <- as.double(.plain_numeric(result))
 
   tag_map <- if (isTRUE(keep_missing)) attr(x, "na_tag_map", exact = TRUE)
+  x_labels <- attr(x, "labels", exact = TRUE)
+  known_tags <- if (isTRUE(keep_missing)) {
+    unique(c(names(tag_map), .tags_in(x), .tags_in(x_labels)))
+  }
   tags <- .na_tags(result)
-  orphan <- !is.na(tags) & !(tags %in% names(tag_map))
+  orphan <- !is.na(tags) & !(tags %in% known_tags)
   if (any(orphan)) result[orphan] <- NA_real_
 
   if (!is.null(labels)) {
     labels <- stats::setNames(as.double(.plain_numeric(labels)), names(labels))
     labels <- labels[!is.na(labels)]
   }
-  if (!is.null(tag_map)) {
-    x_labels <- attr(x, "labels", exact = TRUE)
-    if (!is.null(x_labels)) {
-      miss <- x_labels[is.na(x_labels)]
-      miss <- miss[.na_tags(miss) %in% names(tag_map)]
-      labels <- c(labels, stats::setNames(as.double(.plain_numeric(miss)),
-                                          names(miss)))
-    }
+  if (length(known_tags) > 0L && !is.null(x_labels)) {
+    miss <- x_labels[is.na(x_labels)]
+    miss <- miss[.na_tags(miss) %in% known_tags]
+    labels <- c(labels, stats::setNames(as.double(.plain_numeric(miss)),
+                                        names(miss)))
   }
   if (length(labels) == 0L) labels <- NULL
 

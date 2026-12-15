@@ -128,3 +128,29 @@ test_that("val_labels(.add = TRUE) matches tagged NAs by tag (#23)", {
   expect_identical(add(Other = 1),
                    c("9" = "No-one", a = "Refused", b = "Do not know", "1" = "Other"))
 })
+
+
+# ---- rec(), copy_labels(), ... ----------------------------------------------
+
+test_that("transformations keep missing types without na_tag_map", {
+  x <- make_tagged()
+  for (out in list(rec(x, rules = "9=1"), rec(x, rules = "else=copy"),
+                   to_numeric(x, keep_labels = TRUE), to_labelled(x),
+                   set_na(x, 5, tag = FALSE))) {
+    expect_identical(tags(out), tags(x))
+    labels <- attr(out, "labels")
+    expect_identical(names(labels)[is.na(labels)], c("Refused", "Do not know"))
+  }
+  expect_identical(missing_rows(frequency(
+    data.frame(x = rec(make_waves()$x, rules = "1=2")), x))$freq, c(2, 2, 4))
+})
+
+test_that("copy_labels() restores labels without na_tag_map", {
+  source <- data.frame(x = make_tagged())
+  plain <- data.frame(x = as.numeric(source$x))
+  expect_identical(copy_labels(plain, source)$x, source$x)
+
+  # tags the source does not know still block the copy
+  other <- data.frame(x = c(9, tna("z")))
+  expect_null(attr(copy_labels(other, source)$x, "labels"))
+})

@@ -11,6 +11,12 @@
 * `val_labels(.add = TRUE)` changes the label of a single tagged NA and keeps
   the labels of the others (#23).
 
+* `rec()`, `to_numeric(keep_labels = TRUE)`, `to_labelled()`,
+  `set_na(tag = FALSE)` and `copy_labels()` keep tagged NAs and their labels
+  in variables without `na_tag_map` attribute.
+
+* `rec()` works without the haven package.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations
