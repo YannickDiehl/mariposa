@@ -309,6 +309,25 @@ test_that("chosen tags keep the types of bound waves together", {
   expect_equal(rows$freq, c(2, 2, 4))
 })
 
+test_that("waves with the same tags and labels bind without a warning", {
+  wave <- function(codes) {
+    labels <- stats::setNames(codes, c("Refused", "DK", "Not asked"))
+    data.frame(x = haven::labelled(c(1, codes), c(Yes = 1, labels)))
+  }
+  w1 <- wave(c(97, 98, 99))
+  w2 <- wave(c(-9, -7, -8))
+  for (later in list(set_na(w2, x = c(a = -9, b = -7, z = -8)),
+                     set_na(w2, c(a = -9, b = -7, z = -8)),
+                     set_na(set_na(w2, -9, -7, -8), x = c(a = -9, b = -7, z = -8)))) {
+    expect_no_warning(
+      both <- dplyr::bind_rows(set_na(w1, x = c(a = 97, b = 98, z = 99)), later)
+    )
+    expect_identical(label_tags(both$x),
+                     c(Refused = "a", DK = "b", "Not asked" = "z"))
+    expect_equal(missing_rows(frequency(both, x))$freq, c(2, 2, 2, 6))
+  }
+})
+
 test_that("set_na() rejects tags that would merge or lose missing types", {
   expect_error(set_na(coded(), c(a = 97, a = 98)), "more than one code")
   expect_error(set_na(coded(), c(a = 97, b = 97)), "more than one tag")

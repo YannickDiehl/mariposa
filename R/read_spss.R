@@ -447,7 +447,7 @@ read_por <- function(path, tag_na = TRUE, verbose = FALSE) {
         }
       }
 
-      labels <- c(valid_labels, new_missing_labels)
+      labels <- .sort_na_labels(c(valid_labels, new_missing_labels))
     }
 
     # Rebuild as haven_labelled vector

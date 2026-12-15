@@ -63,6 +63,10 @@ After \code{bind_rows(wave1, wave2)}, \code{NA(a)} then stands for the same type
 both waves. Codes without a name get one of the remaining tags. A code that
 already has a tag, for example from \code{\link[=read_spss]{read_spss()}}, gets the new one.
 
+\code{bind_rows()} takes the labels of missing types from the first data frame.
+If a type is labelled only in a later one, add its label afterwards with
+\code{val_labels(.add = TRUE)}.
+
 Tags are single characters: the letters a to z (also the only ones that
 Stata and SAS files can store) or the digits 0 to 9, without distinction
 of upper and lower case. Within a variable each code needs its own tag.

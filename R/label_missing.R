@@ -63,6 +63,10 @@
 #' both waves. Codes without a name get one of the remaining tags. A code that
 #' already has a tag, for example from [read_spss()], gets the new one.
 #'
+#' `bind_rows()` takes the labels of missing types from the first data frame.
+#' If a type is labelled only in a later one, add its label afterwards with
+#' `val_labels(.add = TRUE)`.
+#'
 #' Tags are single characters: the letters a to z (also the only ones that
 #' Stata and SAS files can store) or the digits 0 to 9, without distinction
 #' of upper and lower case. Within a variable each code needs its own tag.
@@ -448,7 +452,7 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
       }
     }
 
-    labels <- c(valid_labels, na_label_entries)
+    labels <- .sort_na_labels(c(valid_labels, na_label_entries))
   }
 
   new_x <- haven::labelled(
@@ -475,6 +479,17 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
   }
 
   new_x
+}
+
+
+#' Valid labels first, then the labels of the missing types by tag
+#'
+#' haven compares the missing labels of two vectors by position: bind_rows()
+#' warned about conflicting labels when the same types were in another order.
+#' @noRd
+.sort_na_labels <- function(labels) {
+  miss <- is.na(labels)
+  c(labels[!miss], labels[miss][order(.na_tags(labels[miss]))])
 }
 
 
