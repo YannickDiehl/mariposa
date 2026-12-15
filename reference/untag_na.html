@@ -92,7 +92,8 @@ empty, every numeric column is converted. Ignored for vectors.</p></dd>
 their original values (e.g., -9, -8, -42). System NAs (untagged)
 remain <code>NA</code>. Value labels and the variable label are kept (labels of
 missing types are attached to their codes again), so the result is
-<code>haven_labelled</code> when the input was. For native Stata/SAS tagged NAs
+<code>haven_labelled</code> when the input was. Missing types without a known code
+stay tagged. For native Stata/SAS tagged NAs
 (no numeric codes), falls back to <code><a href="strip_tags.html">strip_tags()</a></code> behavior with a
 warning. A data frame is returned with the selected columns converted.</p>
     </div>

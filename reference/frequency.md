@@ -172,7 +172,9 @@ with `tag_na = TRUE`, or
 with the `tag_na` parameter), `frequency()` automatically expands the
 missing value section to show each missing type individually (with its
 original missing value code and label), plus summary rows for **Total
-Valid** and **Total Missing**.
+Valid** and **Total Missing**. A missing type without a known original
+code, e.g. one created with `haven::tagged_na("a")` or in rows bound
+from surveys with different codes, is shown by its tag as `NA(a)`.
 
 ## See also
 

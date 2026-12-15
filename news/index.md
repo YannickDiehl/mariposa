@@ -1,6 +1,76 @@
 # Changelog
 
+## mariposa (development version)
+
+### New features
+
+- [`set_na()`](https://YannickDiehl.github.io/mariposa/reference/set_na.md)
+  lets you choose the tag of each missing code by naming it:
+  `set_na(data, trust = c(a = 97, b = 98, z = 99))`. The same type of
+  missing value can so have the same tag in variables, surveys or waves
+  that use different codes. Codes that already have a tag, for example
+  from
+  [`read_spss()`](https://YannickDiehl.github.io/mariposa/reference/read_spss.md),
+  get the new one
+  ([\#24](https://github.com/YannickDiehl/mariposa/issues/24)).
+
+### Bug fixes
+
+- [`frequency()`](https://YannickDiehl.github.io/mariposa/reference/frequency.md)
+  and
+  [`codebook()`](https://YannickDiehl.github.io/mariposa/reference/codebook.md)
+  list each type of missing value separately whenever the data contain
+  tagged NAs. Types without a known original code are shown as `NA(a)`,
+  `NA(b)` etc. They were combined into one `System` row when the
+  variable had no `na_tag_map` attribute, for example after
+  [`bind_rows()`](https://dplyr.tidyverse.org/reference/bind_rows.html)
+  of surveys with different missing codes
+  ([\#25](https://github.com/YannickDiehl/mariposa/issues/25)).
+
+- `val_labels(.add = TRUE)` changes the label of a single tagged NA and
+  keeps the labels of the others
+  ([\#23](https://github.com/YannickDiehl/mariposa/issues/23)).
+
+- [`set_na()`](https://YannickDiehl.github.io/mariposa/reference/set_na.md)
+  keeps missing types apart:
+
+  - A new code no longer gets the tag of a missing type that the
+    variable already has, for example `.a` in a Stata file. Both types
+    were merged.
+  - `set_na(data, 98)` also applies to variables that already have
+    missing types. They were skipped without a message. The same applies
+    to the `tag_na` argument of
+    [`read_stata()`](https://YannickDiehl.github.io/mariposa/reference/read_stata.md),
+    [`read_sas()`](https://YannickDiehl.github.io/mariposa/reference/read_sas.md)
+    and
+    [`read_xpt()`](https://YannickDiehl.github.io/mariposa/reference/read_xpt.md).
+  - A code that was declared missing before and occurs again is set
+    missing.
+  - `set_na(data, 97, 98)` keeps the label of a code that a variable
+    defines but does not contain, also in later calls and in
+    [`write_spss()`](https://YannickDiehl.github.io/mariposa/reference/write_spss.md).
+  - Codes for all variables and codes for single variables in one call,
+    as in `set_na(data, -9, age = -1)`, are an error. The codes for all
+    variables were ignored.
+
+- [`rec()`](https://YannickDiehl.github.io/mariposa/reference/rec.md),
+  `to_numeric(keep_labels = TRUE)`,
+  [`to_labelled()`](https://YannickDiehl.github.io/mariposa/reference/to_labelled.md),
+  `set_na(tag = FALSE)` and
+  [`copy_labels()`](https://YannickDiehl.github.io/mariposa/reference/copy_labels.md)
+  keep tagged NAs and their labels in variables without `na_tag_map`
+  attribute.
+
+- [`rec()`](https://YannickDiehl.github.io/mariposa/reference/rec.md)
+  works without the haven package.
+
+- [`untag_na()`](https://YannickDiehl.github.io/mariposa/reference/untag_na.md)
+  keeps the tags of missing types that have no original code when other
+  types of the variable have one.
+
 ## mariposa 0.7.5
+
+CRAN release: 2026-12-07
 
 This release brings the weighted non-parametric tests and rank
 correlations in line with IBM SPSS Statistics. Weighted results of these

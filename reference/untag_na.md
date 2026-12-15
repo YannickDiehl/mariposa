@@ -35,8 +35,8 @@ The input with tagged NAs that have numeric codes replaced by their
 original values (e.g., -9, -8, -42). System NAs (untagged) remain `NA`.
 Value labels and the variable label are kept (labels of missing types
 are attached to their codes again), so the result is `haven_labelled`
-when the input was. For native Stata/SAS tagged NAs (no numeric codes),
-falls back to
+when the input was. Missing types without a known code stay tagged. For
+native Stata/SAS tagged NAs (no numeric codes), falls back to
 [`strip_tags()`](https://YannickDiehl.github.io/mariposa/reference/strip_tags.md)
 behavior with a warning. A data frame is returned with the selected
 columns converted.

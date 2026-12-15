@@ -79,7 +79,8 @@ codebook(
   [`read_xpt()`](https://YannickDiehl.github.io/mariposa/reference/read_xpt.md)
   using tagged NAs, they are displayed with their original missing value
   codes, labels, and frequencies below the valid values, separated by a
-  thin gray line.
+  thin gray line. Types without a known original code are shown by their
+  tag, e.g. `NA(a)`.
 
 - show_unused:
 

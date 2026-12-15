@@ -83,7 +83,9 @@ declared as missing after import.</p>
 (e.g., <code>set_na(data, -9, -8)</code>)</p></li>
 <li><p><strong>Named pairs</strong>: Applied to specific variables
 (e.g., <code>set_na(data, income = c(-9, -8), age = -1)</code>)</p></li>
-</ul><p>Factors are left unchanged (with a warning when named explicitly):
+</ul><p>Name a code to choose its tag, e.g.
+<code>set_na(data, income = c(a = -9, z = -8))</code>; see "Choosing the Tags".
+Factors are left unchanged (with a warning when named explicitly):
 <code>set_na()</code> works on numeric codes.</p></dd>
 
 
@@ -118,12 +120,44 @@ distinction between different missing types is lost.</p>
 </div>
 
 <div class="section">
+<h3 id="choosing-the-tags">Choosing the Tags<a class="anchor" aria-label="anchor" href="#choosing-the-tags"></a></h3>
+
+
+<p>By default the codes of a variable get the tags <code>a</code>, <code>b</code>, <code>c</code>, ... in
+ascending order. If a missing type should have the same tag in every
+variable or survey, name each code with its tag:</p>
+<p></p><div class="sourceCode"><pre><code><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>wave1 <span class="ot">&lt;-</span> <span class="fu">set_na</span>(wave1, <span class="at">trust =</span> <span class="fu">c</span>(<span class="at">a =</span> <span class="dv">97</span>, <span class="at">b =</span> <span class="dv">98</span>, <span class="at">z =</span> <span class="dv">99</span>))</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>wave2 <span class="ot">&lt;-</span> <span class="fu">set_na</span>(wave2, <span class="at">trust =</span> <span class="fu">c</span>(<span class="at">a =</span> <span class="sc">-</span><span class="dv">9</span>, <span class="at">b =</span> <span class="sc">-</span><span class="dv">8</span>))</span></code></pre><p></p></div>
+<p>After <code>bind_rows(wave1, wave2)</code>, <code>NA(a)</code> then stands for the same type in
+both waves. Codes without a name get one of the remaining tags. A code that
+already has a tag, for example from <code><a href="read_spss.html">read_spss()</a></code>, gets the new one.</p>
+<p><code><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows()</a></code> takes the labels of missing types from the first data frame.
+If a type is labelled only in a later one, add its label afterwards with
+<code>val_labels(.add = TRUE)</code>.</p>
+<p>Tags are single characters: the letters a to z (also the only ones that
+Stata and SAS files can store) or the digits 0 to 9, without distinction
+of upper and lower case. Within a variable each code needs its own tag.
+SPSS and Excel files store the codes but not the tags, so choose the tags
+again after reading such a file.</p>
+</div>
+
+<div class="section">
 <h3 id="interaction-with-existing-labels">Interaction with Existing Labels<a class="anchor" aria-label="anchor" href="#interaction-with-existing-labels"></a></h3>
 
 
 <p>If a value being set to missing has an existing value label, that label
 is preserved as a tagged NA label (when <code>tag = TRUE</code>), making it visible
 in <code><a href="frequency.html">frequency()</a></code> and <code><a href="codebook.html">codebook()</a></code> output.</p>
+</div>
+
+<div class="section">
+<h3 id="interaction-with-existing-missing-types">Interaction with Existing Missing Types<a class="anchor" aria-label="anchor" href="#interaction-with-existing-missing-types"></a></h3>
+
+
+<p>Missing types that a variable already has, for example from an earlier
+<code>set_na()</code> call or from a Stata file, are kept. Additional codes get tags
+that the variable does not use yet, so the types stay distinct. A code that
+was declared missing before keeps its tag unless you choose another one.</p>
 </div>
 
     </div>
@@ -164,9 +198,14 @@ in <code><a href="frequency.html">frequency()</a></code> and <code><a href="code
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="co"># Check the result</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="na_frequencies.html">na_frequencies</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">income</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span>  <span class="co"># Choose the tags: 97 becomes NA(a), 99 becomes NA(z)</span></span></span>
+<span class="r-in"><span>  <span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">set_na</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">97</span>, <span class="fl">99</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">97</span>, z <span class="op">=</span> <span class="fl">99</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="na_frequencies.html">na_frequencies</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   code            label   n   prc  tag</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1   NA (System Missing) 314 12.56 &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   code label n prc tag</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   97  &lt;NA&gt; 1  25   a</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   99  &lt;NA&gt; 1  25   z</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

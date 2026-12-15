@@ -225,7 +225,9 @@ population values. Always use weights for population inference.</p>
 <code>tag_na</code> parameter), <code>frequency()</code> automatically expands the missing value
 section to show each missing type individually (with its original missing
 value code and label), plus summary rows for <strong>Total Valid</strong> and <strong>Total
-Missing</strong>.</p>
+Missing</strong>. A missing type without a known original code, e.g. one created
+with <code>haven::tagged_na("a")</code> or in rows bound from surveys with different
+codes, is shown by its tag as <code>NA(a)</code>.</p>
 </div>
 
     </div>

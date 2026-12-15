@@ -52,7 +52,33 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.7.5" id="mariposa-075">mariposa 0.7.5<a class="anchor" aria-label="anchor" href="#mariposa-075"></a></h2>
+<h2 class="pkg-version" data-toc-text="development version" id="mariposa-development-version">mariposa (development version)<a class="anchor" aria-label="anchor" href="#mariposa-development-version"></a></h2>
+<div class="section level3">
+<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/set_na.html">set_na()</a></code> lets you choose the tag of each missing code by naming it: <code>set_na(data, trust = c(a = 97, b = 98, z = 99))</code>. The same type of missing value can so have the same tag in variables, surveys or waves that use different codes. Codes that already have a tag, for example from <code><a href="../reference/read_spss.html">read_spss()</a></code>, get the new one (<a href="https://github.com/YannickDiehl/mariposa/issues/24" class="external-link">#24</a>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<ul><li><p><code><a href="../reference/frequency.html">frequency()</a></code> and <code><a href="../reference/codebook.html">codebook()</a></code> list each type of missing value separately whenever the data contain tagged NAs. Types without a known original code are shown as <code>NA(a)</code>, <code>NA(b)</code> etc. They were combined into one <code>System</code> row when the variable had no <code>na_tag_map</code> attribute, for example after <code><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows()</a></code> of surveys with different missing codes (<a href="https://github.com/YannickDiehl/mariposa/issues/25" class="external-link">#25</a>).</p></li>
+<li><p><code>val_labels(.add = TRUE)</code> changes the label of a single tagged NA and keeps the labels of the others (<a href="https://github.com/YannickDiehl/mariposa/issues/23" class="external-link">#23</a>).</p></li>
+<li>
+<p><code><a href="../reference/set_na.html">set_na()</a></code> keeps missing types apart:</p>
+<ul><li>A new code no longer gets the tag of a missing type that the variable already has, for example <code>.a</code> in a Stata file. Both types were merged.</li>
+<li>
+<code>set_na(data, 98)</code> also applies to variables that already have missing types. They were skipped without a message. The same applies to the <code>tag_na</code> argument of <code><a href="../reference/read_stata.html">read_stata()</a></code>, <code><a href="../reference/read_sas.html">read_sas()</a></code> and <code><a href="../reference/read_xpt.html">read_xpt()</a></code>.</li>
+<li>A code that was declared missing before and occurs again is set missing.</li>
+<li>
+<code>set_na(data, 97, 98)</code> keeps the label of a code that a variable defines but does not contain, also in later calls and in <code><a href="../reference/write_spss.html">write_spss()</a></code>.</li>
+<li>Codes for all variables and codes for single variables in one call, as in <code>set_na(data, -9, age = -1)</code>, are an error. The codes for all variables were ignored.</li>
+</ul></li>
+<li><p><code><a href="../reference/rec.html">rec()</a></code>, <code>to_numeric(keep_labels = TRUE)</code>, <code><a href="../reference/to_labelled.html">to_labelled()</a></code>, <code>set_na(tag = FALSE)</code> and <code><a href="../reference/copy_labels.html">copy_labels()</a></code> keep tagged NAs and their labels in variables without <code>na_tag_map</code> attribute.</p></li>
+<li><p><code><a href="../reference/rec.html">rec()</a></code> works without the haven package.</p></li>
+<li><p><code><a href="../reference/untag_na.html">untag_na()</a></code> keeps the tags of missing types that have no original code when other types of the variable have one.</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.7.5" id="mariposa-075">mariposa 0.7.5<a class="anchor" aria-label="anchor" href="#mariposa-075"></a></h2><p class="text-muted">CRAN release: 2026-12-07</p>
 <p>This release brings the weighted non-parametric tests and rank correlations in line with IBM SPSS Statistics. Weighted results of these functions change; unweighted results stay the same. <code><a href="../reference/phi.html">phi()</a></code>, <code><a href="../reference/phi.html">cramers_v()</a></code> and <code><a href="../reference/phi.html">goodman_gamma()</a></code> now print a complete result.</p>
 <div class="section level3">
 <h3 id="breaking-changes-0-7-5">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-7-5"></a></h3>

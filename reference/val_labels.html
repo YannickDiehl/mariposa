@@ -132,7 +132,9 @@ the numeric codes. This is the standard used by <code><a href="read_spss.html">r
 
 <p>By default, SET mode replaces all existing value labels. Use <code>.add = TRUE</code>
 to keep existing labels and only add new ones. If a value already has a
-label, the new label overwrites it.</p>
+label, the new label overwrites it. Missing types (tagged NAs) are matched
+by their tag: <code>c("Unsure" = haven::tagged_na("b"))</code> changes the label of
+<code>NA(b)</code> only.</p>
 <p>Value labels belong to numeric codes: setting them on a factor or a
 character column is an error (convert it with <code><a href="to_labelled.html">to_labelled()</a></code> first).</p>
 </div>

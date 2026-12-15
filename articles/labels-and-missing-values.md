@@ -305,6 +305,57 @@ When `tag = TRUE` (the default), each missing code becomes a distinct
 tagged NA, so you can later distinguish “refused” from “don’t know”
 responses.
 
+### Same Tags Across Surveys
+
+The tags are assigned automatically (`a`, `b`, `c`, … in ascending order
+of the codes). When surveys or waves use different codes for the same
+reason, choose the tags yourself by naming each code:
+
+``` r
+
+wave1 <- data.frame(wave = 1, trust = c(3, 5, 97, 98))
+wave2 <- data.frame(wave = 2, trust = c(4, 2, -9, -8))
+
+# a = refused, b = don't know
+wave1 <- set_na(wave1, trust = c(a = 97, b = 98))
+wave2 <- set_na(wave2, trust = c(a = -9, b = -8))
+
+both <- dplyr::bind_rows(wave1, wave2)
+both <- val_labels(both,
+  trust = c("Refused" = haven::tagged_na("a"), "Don't know" = haven::tagged_na("b"))
+)
+summary(frequency(both, trust))
+#> 
+#> Frequency Analysis Results
+#> --------------------------
+#> 
+#> trust
+#> # total N=8 valid N=4 mean=3.50 sd=1.29 skewness=0.00
+#> 
+#> +-------+------------+---+--------+---------+--------+
+#> | Value | Label      | N |  Raw % | Valid % | Cum. % |
+#> +-------+------------+---+--------+---------+--------+
+#> |     2 |            | 1 |  12.50 |   25.00 |  25.00 |
+#> |     3 |            | 1 |  12.50 |   25.00 |  50.00 |
+#> |     4 |            | 1 |  12.50 |   25.00 |  75.00 |
+#> |     5 |            | 1 |  12.50 |   25.00 | 100.00 |
+#> +-------+------------+---+--------+---------+--------+
+#> | Total valid        | 4 |  50.00 |  100.00 |        |
+#> +-------+------------+---+--------+---------+--------+
+#> | NA(a) | Refused    | 2 |  25.00 |         |        |
+#> | NA(b) | Don't know | 2 |  25.00 |         |        |
+#> +-------+------------+---+--------+---------+--------+
+#> | Total missing      | 4 |  50.00 |         |        |
+#> +-------+------------+---+--------+---------+--------+
+#> | Total              | 8 | 100.00 |         |        |
+#> +-------+------------+---+--------+---------+--------+
+```
+
+This also works for codes that already have a tag, for example after
+[`read_spss()`](https://YannickDiehl.github.io/mariposa/reference/read_spss.md).
+SPSS and Excel files store the codes but not the tags, so choose the
+tags again after reading such a file.
+
 ### Removing All Labels
 
 Use

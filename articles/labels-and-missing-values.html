@@ -390,11 +390,59 @@ a distinct tagged NA, so you can later distinguish “refused” from “don’t
 know” responses.</p>
 </div>
 <div class="section level3">
+<h3 id="same-tags-across-surveys">Same Tags Across Surveys<a class="anchor" aria-label="anchor" href="#same-tags-across-surveys"></a>
+</h3>
+<p>The tags are assigned automatically (<code>a</code>, <code>b</code>,
+<code>c</code>, … in ascending order of the codes). When surveys or
+waves use different codes for the same reason, choose the tags yourself
+by naming each code:</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">wave1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>wave <span class="op">=</span> <span class="fl">1</span>, trust <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">97</span>, <span class="fl">98</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">wave2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>wave <span class="op">=</span> <span class="fl">2</span>, trust <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">2</span>, <span class="op">-</span><span class="fl">9</span>, <span class="op">-</span><span class="fl">8</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># a = refused, b = don't know</span></span>
+<span><span class="va">wave1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/set_na.html">set_na</a></span><span class="op">(</span><span class="va">wave1</span>, trust <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">97</span>, b <span class="op">=</span> <span class="fl">98</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">wave2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/set_na.html">set_na</a></span><span class="op">(</span><span class="va">wave2</span>, trust <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>a <span class="op">=</span> <span class="op">-</span><span class="fl">9</span>, b <span class="op">=</span> <span class="op">-</span><span class="fl">8</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">both</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span><span class="va">wave1</span>, <span class="va">wave2</span><span class="op">)</span></span>
+<span><span class="va">both</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/val_labels.html">val_labels</a></span><span class="op">(</span><span class="va">both</span>,</span>
+<span>  trust <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Refused"</span> <span class="op">=</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://haven.tidyverse.org/reference/tagged_na.html" class="external-link">tagged_na</a></span><span class="op">(</span><span class="st">"a"</span><span class="op">)</span>, <span class="st">"Don't know"</span> <span class="op">=</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://haven.tidyverse.org/reference/tagged_na.html" class="external-link">tagged_na</a></span><span class="op">(</span><span class="st">"b"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu"><a href="../reference/frequency.html">frequency</a></span><span class="op">(</span><span class="va">both</span>, <span class="va">trust</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Frequency Analysis Results</span></span>
+<span><span class="co">#&gt; --------------------------</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; trust</span></span>
+<span><span class="co">#&gt; # total N=8 valid N=4 mean=3.50 sd=1.29 skewness=0.00</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; +-------+------------+---+--------+---------+--------+</span></span>
+<span><span class="co">#&gt; | Value | Label      | N |  Raw % | Valid % | Cum. % |</span></span>
+<span><span class="co">#&gt; +-------+------------+---+--------+---------+--------+</span></span>
+<span><span class="co">#&gt; |     2 |            | 1 |  12.50 |   25.00 |  25.00 |</span></span>
+<span><span class="co">#&gt; |     3 |            | 1 |  12.50 |   25.00 |  50.00 |</span></span>
+<span><span class="co">#&gt; |     4 |            | 1 |  12.50 |   25.00 |  75.00 |</span></span>
+<span><span class="co">#&gt; |     5 |            | 1 |  12.50 |   25.00 | 100.00 |</span></span>
+<span><span class="co">#&gt; +-------+------------+---+--------+---------+--------+</span></span>
+<span><span class="co">#&gt; | Total valid        | 4 |  50.00 |  100.00 |        |</span></span>
+<span><span class="co">#&gt; +-------+------------+---+--------+---------+--------+</span></span>
+<span><span class="co">#&gt; | NA(a) | Refused    | 2 |  25.00 |         |        |</span></span>
+<span><span class="co">#&gt; | NA(b) | Don't know | 2 |  25.00 |         |        |</span></span>
+<span><span class="co">#&gt; +-------+------------+---+--------+---------+--------+</span></span>
+<span><span class="co">#&gt; | Total missing      | 4 |  50.00 |         |        |</span></span>
+<span><span class="co">#&gt; +-------+------------+---+--------+---------+--------+</span></span>
+<span><span class="co">#&gt; | Total              | 8 | 100.00 |         |        |</span></span>
+<span><span class="co">#&gt; +-------+------------+---+--------+---------+--------+</span></span></code></pre></div>
+<p>This also works for codes that already have a tag, for example after
+<code><a href="../reference/read_spss.html">read_spss()</a></code>. SPSS and Excel files store the codes but not
+the tags, so choose the tags again after reading such a file.</p>
+</div>
+<div class="section level3">
 <h3 id="removing-all-labels">Removing All Labels<a class="anchor" aria-label="anchor" href="#removing-all-labels"></a>
 </h3>
 <p>Use <code><a href="../reference/unlabel.html">unlabel()</a></code> when you need plain numeric data without
 any label metadata:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Strip all labels from entire dataset</span></span>
 <span><span class="va">plain_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/unlabel.html">unlabel</a></span><span class="op">(</span><span class="va">survey_data</span><span class="op">)</span></span>
 <span></span>
@@ -413,7 +461,7 @@ any label metadata:</p>
 </h3>
 <p>dplyr operations like <code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate()</a></code>,
 and <code><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select()</a></code> can strip label attributes from columns:</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">filtered</span> <span class="op">&lt;-</span> <span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">age</span> <span class="op">&gt;=</span> <span class="fl">30</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">gender</span>, <span class="va">education</span>, <span class="va">income</span><span class="op">)</span></span>
@@ -425,7 +473,7 @@ and <code><a href="https://dplyr.tidyverse.org/reference/select.html" class="ext
 </h3>
 <p>Use <code><a href="../reference/copy_labels.html">copy_labels()</a></code> to restore labels from the original
 data:</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Restore labels from the source dataset</span></span>
 <span><span class="va">filtered</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/copy_labels.html">copy_labels</a></span><span class="op">(</span><span class="va">filtered</span>, <span class="va">survey_data</span><span class="op">)</span></span>
 <span></span>
@@ -439,7 +487,7 @@ data:</p>
 </h3>
 <p>After filtering, some value label categories may no longer appear in
 the data. Use <code><a href="../reference/drop_labels.html">drop_labels()</a></code> to clean them up:</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Subset to one region only</span></span>
 <span><span class="va">subset_data</span> <span class="op">&lt;-</span> <span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">region</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
@@ -453,7 +501,7 @@ the data. Use <code><a href="../reference/drop_labels.html">drop_labels()</a></c
 <h2 id="complete-example">Complete Example<a class="anchor" aria-label="anchor" href="#complete-example"></a>
 </h2>
 <p>A typical workflow for preparing SPSS data for analysis:</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># 1. Import SPSS file</span></span>
 <span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/read_spss.html">read_spss</a></span><span class="op">(</span><span class="st">"survey_2024.sav"</span><span class="op">)</span></span>
 <span></span>

@@ -67,7 +67,9 @@ and
 
 By default, SET mode replaces all existing value labels. Use
 `.add = TRUE` to keep existing labels and only add new ones. If a value
-already has a label, the new label overwrites it.
+already has a label, the new label overwrites it. Missing types (tagged
+NAs) are matched by their tag: `c("Unsure" = haven::tagged_na("b"))`
+changes the label of `NA(b)` only.
 
 Value labels belong to numeric codes: setting them on a factor or a
 character column is an error (convert it with
