@@ -8,6 +8,9 @@
   when the variable had no `na_tag_map` attribute, for example after
   `bind_rows()` of surveys with different missing codes (#25).
 
+* `val_labels(.add = TRUE)` changes the label of a single tagged NA and keeps
+  the labels of the others (#23).
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

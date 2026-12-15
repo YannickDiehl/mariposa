@@ -252,7 +252,9 @@ var_label <- function(data, ...) {
 #'
 #' By default, SET mode replaces all existing value labels. Use `.add = TRUE`
 #' to keep existing labels and only add new ones. If a value already has a
-#' label, the new label overwrites it.
+#' label, the new label overwrites it. Missing types (tagged NAs) are matched
+#' by their tag: `c("Unsure" = haven::tagged_na("b"))` changes the label of
+#' `NA(b)` only.
 #'
 #' Value labels belong to numeric codes: setting them on a factor or a
 #' character column is an error (convert it with [to_labelled()] first).
@@ -363,7 +365,7 @@ val_labels <- function(data, ..., .add = FALSE, drop_na = TRUE) {
       existing <- attr(data[[nm]], "labels", exact = TRUE)
       if (!is.null(existing)) {
         # Merge: new labels overwrite existing for same values
-        existing <- existing[!unname(existing) %in% unname(new_labels)]
+        existing <- existing[!.same_code(existing, new_labels)]
         new_labels <- c(existing, new_labels)
       }
     }
@@ -383,6 +385,23 @@ val_labels <- function(data, ..., .add = FALSE, drop_na = TRUE) {
   }
 
   invisible(data)
+}
+
+
+#' Is each labelled code of `x` also in `y`?
+#'
+#' `%in%` for value labels: tagged NAs match by tag. For R's matching all
+#' NAs are equal, so updating the label of NA(b) removed that of NA(a).
+#' @noRd
+.same_code <- function(x, y) {
+  x <- .plain_numeric(x)
+  y <- .plain_numeric(y)
+  same <- x %in% y
+  miss <- is.na(x)
+  if (any(miss) && anyNA(y)) {
+    same[miss] <- .na_tags(x[miss]) %in% .na_tags(y[is.na(y)])
+  }
+  same
 }
 
 

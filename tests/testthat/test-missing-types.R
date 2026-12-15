@@ -109,3 +109,22 @@ test_that("codebook() works for tagged NAs without any labels", {
   expect_identical(cb$codebook$na_values, list("NA(a)", "NA(b)"))
   expect_length(cb$codebook$na_labels[[1]], 0)
 })
+
+
+# ---- val_labels(.add = TRUE) ------------------------------------------------
+
+test_that("val_labels(.add = TRUE) matches tagged NAs by tag (#23)", {
+  add <- function(...) {
+    out <- val_labels(data.frame(x = make_tagged()), x = c(...), .add = TRUE)
+    labels <- attr(out$x, "labels")
+    stats::setNames(names(labels), ifelse(is.na(labels), tags(labels), unclass(labels)))
+  }
+  expect_identical(add(Unsure = tna("b")),
+                   c("9" = "No-one", a = "Refused", b = "Unsure"))
+  expect_identical(add("Not asked" = tna("c")),
+                   c("9" = "No-one", a = "Refused", b = "Do not know", c = "Not asked"))
+  expect_identical(add(None = 9, Declined = tna("a")),
+                   c(b = "Do not know", "9" = "None", a = "Declined"))
+  expect_identical(add(Other = 1),
+                   c("9" = "No-one", a = "Refused", b = "Do not know", "1" = "Other"))
+})
