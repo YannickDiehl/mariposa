@@ -220,6 +220,10 @@ test_that("set_na() keeps the label of a code that does not occur", {
                    c(Refused = 97, DK = 98))
 })
 
+test_that("set_na() does not mix codes for all and for single variables", {
+  expect_error(set_na(data.frame(x = c(1, -9), y = 1), -9, x = -8), "Cannot mix")
+})
+
 
 # ---- rec(), copy_labels(), ... ----------------------------------------------
 

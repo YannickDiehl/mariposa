@@ -145,8 +145,14 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
       }
     }
   } else {
+    if (!all(nzchar(nms))) {
+      cli::cli_abort(c(
+        "Cannot mix codes for all variables and codes for single variables in {.fn set_na}.",
+        "i" = "Use two calls, e.g. {.code set_na(data, -9)} and {.code set_na(data, age = -1)}."
+      ))
+    }
     # Named pairs → per-variable
-    for (nm in nms[nzchar(nms)]) {
+    for (nm in nms) {
       if (!nm %in% names(data)) {
         cli::cli_abort("Variable {.var {nm}} not found in data.")
       }

@@ -20,6 +20,9 @@
   * A code that was declared missing before and occurs again is set missing.
   * `set_na(data, 97, 98)` keeps the label of a code that a variable defines
     but does not contain, also in later calls and in `write_spss()`.
+  * Codes for all variables and codes for single variables in one call, as in
+    `set_na(data, -9, age = -1)`, are an error. The codes for all variables
+    were ignored.
 
 * `rec()`, `to_numeric(keep_labels = TRUE)`, `to_labelled()`,
   `set_na(tag = FALSE)` and `copy_labels()` keep tagged NAs and their labels
