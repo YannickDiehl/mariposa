@@ -130,6 +130,84 @@ test_that("val_labels(.add = TRUE) matches tagged NAs by tag (#23)", {
 })
 
 
+# ---- set_na() ---------------------------------------------------------------
+
+test_that("set_na() never reuses the tag of an existing missing type", {
+  for (map in list(NULL, c(a = ".a"), c(b = 5))) {
+    x <- haven::labelled(c(1, tna("a"), 98),
+                         c(Yes = 1, Refused = tna("a"), DK = 98))
+    attr(x, "na_tag_map") <- map
+    for (out in list(set_na(x, 98), set_na(data.frame(x = x), 98)$x,
+                     set_na(data.frame(x = x), x = 98)$x)) {
+      expect_length(unique(tags(out)[2:3]), 2)
+      expect_identical(tags(out)[2], "a")
+      labels <- attr(out, "labels")
+      expect_identical(names(labels)[match(tags(out)[2:3], tags(labels))],
+                       c("Refused", "DK"))
+      expect_equal(as.numeric(untag_na(out))[3], 98)
+    }
+  }
+  # a tag that only has a label is taken, too
+  x <- haven::labelled(c(1, 98), c(Refused = tna("a"), DK = 98))
+  expect_identical(tags(set_na(x, 98)), c(NA, "b"))
+})
+
+test_that("set_na() can be repeated on a data frame", {
+  once <- set_na(data.frame(x = c(1, 97, 98), y = c(98, 1, 1)), 97, 98)
+  twice <- set_na(set_na(data.frame(x = c(1, 97, 98), y = c(98, 1, 1)), 97), 98)
+  expect_identical(as.numeric(untag_na(twice$x)), c(1, 97, 98))
+  expect_identical(is.na(twice$x), is.na(once$x))
+  expect_identical(is.na(twice$y), is.na(once$y))
+  expect_length(unique(tags(twice$x)[2:3]), 2)
+})
+
+test_that("set_na() sets a code missing that was declared before", {
+  x <- set_na(haven::labelled(c(1, 97), c(Refused = 97)), 97)
+  x[1] <- 97
+  out <- set_na(x, 97)
+  expect_identical(tags(out), c("a", "a"))
+  expect_identical(attr(out, "na_tag_map"), c(a = 97))
+  expect_identical(names(attr(out, "labels")), "Refused")
+  expect_identical(set_na(out, 97), out)
+})
+
+test_that("missing types are listed by code after repeated set_na()", {
+  x <- set_na(set_na(c(-9, -8, -7, 1), -8), -9, -7)
+  expect_identical(missing_rows(frequency(data.frame(x = x), x))$na_display_value,
+                   c("-9", "-8", "-7", "NA(total)"))
+  expect_equal(na_frequencies(x)$code, c(-9, -8, -7))
+})
+
+test_that("set_na() warns when the tags of a variable are used up", {
+  x <- set_na(as.numeric(1:70), 1:40)
+  expect_warning(out <- set_na(x, 41:70), "22 tag slots")
+  expect_length(unique(tags(out)[1:62]), 62)
+  expect_identical(as.numeric(out)[63:70], as.numeric(63:70))
+})
+
+test_that("native Stata types and numeric codes work together", {
+  path <- withr::local_tempfile(fileext = ".dta")
+  haven::write_dta(data.frame(x = haven::labelled(
+    c(1, -9, tna("a"), tna("b"), NA),
+    c(Yes = 1, Refused = tna("a"), DK = tna("b"), "No answer" = -9))), path)
+
+  later <- set_na(read_stata(path, verbose = FALSE), -9)
+  at_import <- read_stata(path, tag_na = -9, verbose = FALSE)
+  expect_identical(tags(at_import$x), tags(later$x))
+
+  rows <- missing_rows(frequency(later, x))
+  expect_identical(rows$na_display_value, c("-9", ".a", ".b", "NA", "NA(total)"))
+  expect_identical(rows$label[1:3], c("No answer", "Refused", "DK"))
+  expect_equal(rows$freq, c(1, 1, 1, 1, 4))
+  expect_identical(codebook(later, view = FALSE)$codebook$na_values[[1]],
+                   c("-9", ".a", ".b"))
+
+  back <- untag_na(later$x)
+  expect_equal(as.numeric(back)[2], -9)
+  expect_identical(tags(back), c(NA, NA, "a", "b", NA))
+})
+
+
 # ---- rec(), copy_labels(), ... ----------------------------------------------
 
 test_that("transformations keep missing types without na_tag_map", {

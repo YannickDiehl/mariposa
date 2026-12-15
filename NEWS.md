@@ -11,11 +11,22 @@
 * `val_labels(.add = TRUE)` changes the label of a single tagged NA and keeps
   the labels of the others (#23).
 
+* `set_na()` keeps missing types apart:
+  * A new code no longer gets the tag of a missing type that the variable
+    already has, for example `.a` in a Stata file. Both types were merged.
+  * `set_na(data, 98)` also applies to variables that already have missing
+    types. They were skipped without a message. The same applies to the
+    `tag_na` argument of `read_stata()`, `read_sas()` and `read_xpt()`.
+  * A code that was declared missing before and occurs again is set missing.
+
 * `rec()`, `to_numeric(keep_labels = TRUE)`, `to_labelled()`,
   `set_na(tag = FALSE)` and `copy_labels()` keep tagged NAs and their labels
   in variables without `na_tag_map` attribute.
 
 * `rec()` works without the haven package.
+
+* `untag_na()` keeps the tags of missing types that have no original code
+  when other types of the variable have one.
 
 # mariposa 0.7.5
 

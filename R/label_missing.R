@@ -52,6 +52,13 @@
 #' is preserved as a tagged NA label (when `tag = TRUE`), making it visible
 #' in [frequency()] and [codebook()] output.
 #'
+#' ## Interaction with Existing Missing Types
+#'
+#' Missing types that a variable already has, for example from an earlier
+#' `set_na()` call or from a Stata file, are kept. Additional codes get tags
+#' that the variable does not use yet, so the types stay distinct. A code that
+#' was declared missing before keeps its tag.
+#'
 #' @seealso [na_frequencies()] for inspecting missing types,
 #'   [strip_tags()] for converting tagged NAs to regular NA,
 #'   [untag_na()] for recovering original codes
@@ -204,39 +211,33 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
     cli::cli_abort("Package {.pkg haven} is required for tagged NAs.")
   }
 
-  tag_pool <- .na_tag_pool()
-
-  # Check if variable already has tagged NAs — extend existing map
-
-  existing_map <- attr(x, "na_tag_map", exact = TRUE)
-  if (!is.null(existing_map) && is.numeric(existing_map)) {
-    # Skip values already tagged
-    already_tagged <- unname(existing_map)
-    new_values <- setdiff(na_values, already_tagged)
-    if (length(new_values) == 0L) return(x)
-
-    # Determine next available tag characters
-    used_tags <- names(existing_map)
-    available_tags <- setdiff(tag_pool, used_tags)
-    if (length(new_values) > length(available_tags)) {
-      cli::cli_warn("Only {length(available_tags)} tag slots remaining. Some values will not be tagged.")
-      new_values <- new_values[seq_len(length(available_tags))]
-    }
-    new_tags <- available_tags[seq_along(new_values)]
-    na_values <- new_values
-    tag_chars <- new_tags
-  } else {
-    if (length(na_values) > length(tag_pool)) {
-      cli::cli_warn("Only {length(tag_pool)} tag slots available. Some values will not be tagged.")
-      na_values <- na_values[seq_len(length(tag_pool))]
-    }
-    tag_chars <- tag_pool[seq_along(na_values)]
-    existing_map <- NULL
-  }
-
-  tagged_nas <- haven::tagged_na(tag_chars)
-  raw <- as.double(x)
+  raw <- as.double(.plain_numeric(x))
   labels <- attr(x, "labels", exact = TRUE)
+
+  # Codes declared missing before keep their tag (they may occur again, e.g.
+  # in rows added later); a native Stata/SAS map has no numeric codes
+  tag_map <- attr(x, "na_tag_map", exact = TRUE)
+  code_map <- if (is.numeric(tag_map)) tag_map
+  known <- na_values[na_values %in% code_map]
+  new_values <- setdiff(na_values, known)
+  if (length(new_values) == 0L && !any(raw %in% known)) return(x)
+
+  # New codes get tags that are used nowhere in the variable. The map alone
+  # is not enough: without it, or with tags it does not list, a second code
+  # would share a tag with an existing missing type and be merged with it.
+  # Compared in lower case, as current haven stores all tags in lower case.
+  used_tags <- c(names(tag_map), .tags_in(x), .tags_in(labels))
+  free_tags <- .na_tag_pool()
+  free_tags <- free_tags[!free_tags %in% tolower(used_tags)]
+  if (length(new_values) > length(free_tags)) {
+    cli::cli_warn("Only {length(free_tags)} tag slot{?s} available. Some values will not be tagged.")
+    new_values <- new_values[seq_along(free_tags)]
+  }
+  new_map <- stats::setNames(new_values, free_tags[seq_along(new_values)])
+
+  na_values <- c(known, new_values)
+  tag_chars <- c(names(code_map)[match(known, code_map)], names(new_map))
+  tagged_nas <- haven::tagged_na(tag_chars)
   n_replaced <- 0L
 
   for (j in seq_along(na_values)) {
@@ -257,9 +258,12 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
     for (j in seq_along(na_values)) {
       match_idx <- match(na_values[j], unname(valid_labels))
       if (!is.na(match_idx)) {
-        tna <- tagged_nas[j]
-        names(tna) <- names(valid_labels)[match_idx]
-        na_label_entries <- c(na_label_entries, tna)
+        # A missing type that already has a label keeps it
+        if (!tag_chars[j] %in% .tags_in(na_label_entries)) {
+          tna <- tagged_nas[j]
+          names(tna) <- names(valid_labels)[match_idx]
+          na_label_entries <- c(na_label_entries, tna)
+        }
         valid_labels <- valid_labels[-match_idx]
       }
     }
@@ -273,14 +277,13 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
     label = attr(x, "label", exact = TRUE)
   )
 
-  # Build combined na_tag_map
-  new_map <- stats::setNames(na_values, tag_chars)
-  if (!is.null(existing_map)) {
-    new_map <- c(existing_map, new_map)
+  attr(new_x, "na_tag_map") <- c(code_map, new_map)
+  attr(new_x, "na_tag_format") <- attr(x, "na_tag_format", exact = TRUE) %||%
+    "spss"
+  if (length(new_values) == 0L) {
+    # Same set of codes: the original SPSS definition still holds
+    attr(new_x, "spss_missing") <- attr(x, "spss_missing", exact = TRUE)
   }
-
-  attr(new_x, "na_tag_map") <- new_map
-  attr(new_x, "na_tag_format") <- attr(x, "na_tag_format") %||% "spss"
 
   if (verbose && n_replaced > 0L) {
     cli::cli_inform("Converted {n_replaced} value{?s} to tagged NAs.")

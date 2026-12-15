@@ -384,11 +384,21 @@ read_por <- function(path, tag_na = TRUE, verbose = FALSE) {
     x <- data[[i]]
     if (!is.numeric(x)) next
 
-    # Skip columns that already have na_tag_map (native tagged NAs)
-    if (!is.null(attr(x, "na_tag_map"))) next
-
-    raw <- as.double(x)
+    raw <- as.double(.plain_numeric(x))
     labels <- attr(x, "labels", exact = TRUE)
+
+    # Columns that already have missing types (an earlier set_na(), native
+    # Stata/SAS tags) keep them; the new codes get tags that are still free
+    if (!is.null(attr(x, "na_tag_map", exact = TRUE)) ||
+        length(.tags_in(x)) > 0L || length(.tags_in(labels)) > 0L) {
+      present <- missing_values[missing_values %in% raw]
+      if (length(present) > 0L) {
+        data[[i]] <- .set_na_vec(x, present, tag = TRUE)
+        n_converted <- n_converted + sum(raw %in% present)
+        n_vars_converted <- n_vars_converted + 1L
+      }
+      next
+    }
 
     # Find which missing values actually occur in this column
     present_idx <- which(vapply(
@@ -693,7 +703,8 @@ na_frequencies <- function(x, ...) {
 #'   their original values (e.g., -9, -8, -42). System NAs (untagged)
 #'   remain `NA`. Value labels and the variable label are kept (labels of
 #'   missing types are attached to their codes again), so the result is
-#'   `haven_labelled` when the input was. For native Stata/SAS tagged NAs
+#'   `haven_labelled` when the input was. Missing types without a known code
+#'   stay tagged. For native Stata/SAS tagged NAs
 #'   (no numeric codes), falls back to [strip_tags()] behavior with a
 #'   warning. A data frame is returned with the selected columns converted.
 #'
@@ -755,9 +766,12 @@ untag_na <- function(x, ...) {
     labels <- stats::setNames(lab_vals, names(labels))
   }
 
+  # Missing types without a code (e.g. native Stata tags next to codes added
+  # by set_na()) cannot be converted and stay tagged
+  attr(x, "na_tag_map") <- NULL
+  attr(x, "labels") <- labels
   .with_label_meta(raw, x, labels = labels,
                    label = attr(x, "label", exact = TRUE),
-                   keep_missing = FALSE,
                    labelled = inherits(x, "haven_labelled") ||
                      length(labels) > 0L)
 }

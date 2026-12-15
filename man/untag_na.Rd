@@ -17,7 +17,8 @@ The input with tagged NAs that have numeric codes replaced by
 their original values (e.g., -9, -8, -42). System NAs (untagged)
 remain \code{NA}. Value labels and the variable label are kept (labels of
 missing types are attached to their codes again), so the result is
-\code{haven_labelled} when the input was. For native Stata/SAS tagged NAs
+\code{haven_labelled} when the input was. Missing types without a known code
+stay tagged. For native Stata/SAS tagged NAs
 (no numeric codes), falls back to \code{\link[=strip_tags]{strip_tags()}} behavior with a
 warning. A data frame is returned with the selected columns converted.
 }

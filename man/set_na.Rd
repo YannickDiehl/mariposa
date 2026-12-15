@@ -53,6 +53,14 @@ If a value being set to missing has an existing value label, that label
 is preserved as a tagged NA label (when \code{tag = TRUE}), making it visible
 in \code{\link[=frequency]{frequency()}} and \code{\link[=codebook]{codebook()}} output.
 }
+
+\subsection{Interaction with Existing Missing Types}{
+
+Missing types that a variable already has, for example from an earlier
+\code{set_na()} call or from a Stata file, are kept. Additional codes get tags
+that the variable does not use yet, so the types stay distinct. A code that
+was declared missing before keeps its tag.
+}
 }
 \examples{
 # Use regular NA instead of tagged NA (no packages required)
