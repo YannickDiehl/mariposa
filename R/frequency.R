@@ -85,7 +85,9 @@
 #' `tag_na` parameter), `frequency()` automatically expands the missing value
 #' section to show each missing type individually (with its original missing
 #' value code and label), plus summary rows for **Total Valid** and **Total
-#' Missing**.
+#' Missing**. A missing type without a known original code, e.g. one created
+#' with `haven::tagged_na("a")` or in rows bound from surveys with different
+#' codes, is shown by its tag as `NA(a)`.
 #'
 #' @examples
 #' # Load required packages and data
@@ -260,9 +262,11 @@ frequency <- function(data, ..., weights = NULL, sort_frq = "none",
 
 # Helper function: Calculate frequency statistics for a single variable
 calculate_single_frequency <- function(x, w = NULL, sort_frq = "none", show_na = TRUE, show_unused = FALSE) {
-  # Check for tagged NAs (from read_spss, read_stata, read_sas, etc.)
-  has_tagged_na <- !is.null(attr(x, "na_tag_map")) &&
-    requireNamespace("haven", quietly = TRUE)
+  # Tagged NAs are detected from the values; the na_tag_map only adds their
+  # original codes and may be missing (see .tags_in())
+  has_tagged_na <- length(.tags_in(x)) > 0L ||
+    (!is.null(attr(x, "na_tag_map", exact = TRUE)) &&
+       requireNamespace("haven", quietly = TRUE))
 
   if (is.null(w)) {
     # Unweighted frequencies
@@ -476,7 +480,6 @@ calculate_single_frequency <- function(x, w = NULL, sort_frq = "none", show_na =
 # Helper: Expand the single NA row into per-tag rows + a total row
 # Called when tagged NAs are detected (any format: SPSS, Stata, SAS)
 .expand_tagged_na_rows <- function(result, x, w) {
-  tag_map <- attr(x, "na_tag_map")  # named numeric (SPSS/tag_na): c("a" = -42), or character (native): c("a" = ".a")
   labels  <- attr(x, "labels")
   has_n_eff <- "n_eff" %in% names(result)
 
@@ -492,7 +495,8 @@ calculate_single_frequency <- function(x, w = NULL, sort_frq = "none", show_na =
   na_tags <- .na_tags(x[na_mask])
 
   # Count per tag (unweighted or weighted)
-  unique_tags <- sort(unique(na_tags[!is.na(na_tags)]))
+  unique_tags <- .sort_tags(unique(na_tags[!is.na(na_tags)]),
+                            attr(x, "na_tag_map", exact = TRUE))
 
   # Also handle system NAs (untagged)
   n_system_na <- sum(is.na(na_tags))
@@ -532,7 +536,7 @@ calculate_single_frequency <- function(x, w = NULL, sort_frq = "none", show_na =
     }
 
     # Display value: show original missing value code
-    display_val <- if (tag %in% names(tag_map)) as.character(tag_map[tag]) else paste0("NA(", tag, ")")
+    display_val <- .tag_display(tag, x)
 
     row_data <- data.frame(
       value = NA_real_,

@@ -194,10 +194,12 @@
     is_range <- length(uvals) > max_values
   }
 
+  na_info <- .missing_types(x)
+
   # Remove NA-keyed labels from raw_labels — tagged NA labels are displayed
 
   # separately in the NA section, so they must not count toward truncation
-  if (!is.null(raw_labels) && !is.null(attr(x, "na_tag_map"))) {
+  if (!is.null(raw_labels) && length(na_info$values) > 0L) {
     na_keys <- names(raw_labels) == "NA" | is.na(names(raw_labels))
     raw_labels <- raw_labels[!na_keys]
   }
@@ -208,39 +210,6 @@
   if (!is.null(raw_labels) && length(raw_labels) > max_values) {
     raw_labels <- raw_labels[seq_len(max_values)]
     truncated <- TRUE
-  }
-
-  # Extract tagged NA metadata (from read_spss, read_stata, read_sas, etc.)
-  na_values <- character(0)
-  na_labels <- character(0)
-  n_system_na <- 0L
-
-  tag_map <- attr(x, "na_tag_map")
-  if (!is.null(tag_map) && requireNamespace("haven", quietly = TRUE)) {
-    # Missing value codes sorted ascending
-    na_values <- as.character(sort(tag_map))
-
-    # Build label lookup: missing value code -> label name
-    labels_attr <- attr(x, "labels")
-    if (!is.null(labels_attr)) {
-      na_labels_attr <- labels_attr[is.na(labels_attr)]
-      na_label_map <- character(0)
-      for (j in seq_along(na_labels_attr)) {
-        tag_char <- haven::na_tag(na_labels_attr[j])
-        if (!is.na(tag_char) && tag_char %in% names(tag_map)) {
-          code <- as.character(tag_map[tag_char])
-          na_label_map[code] <- names(na_labels_attr)[j]
-        }
-      }
-      na_labels <- na_label_map
-    }
-
-    # Count system NAs (untagged)
-    na_mask <- is.na(x)
-    if (any(na_mask)) {
-      na_tags <- .na_tags(x[na_mask])
-      n_system_na <- sum(is.na(na_tags))
-    }
   }
 
   list(
@@ -259,9 +228,45 @@
     value_labels     = raw_labels,
     n_labels         = n_total_labels,
     truncated        = truncated,
-    na_values        = na_values,
-    na_labels        = na_labels,
-    n_system_na      = n_system_na
+    na_values        = na_info$values,
+    na_labels        = na_info$labels,
+    n_system_na      = na_info$n_system
+  )
+}
+
+
+#' Missing types of a variable for the codebook
+#'
+#' Types of the na_tag_map (sorted by code), then types without a code that
+#' occur in the data. Without any map, labelled types are listed even when
+#' no case has them, like the unused codes of a map.
+#'
+#' @param x Data vector
+#' @return List: `values` (display form, as in frequency()'s
+#'   na_display_value), `labels` (named by display form) and `n_system`
+#'   (number of untagged NAs; 0 when the variable has no missing types)
+#' @noRd
+.missing_types <- function(x) {
+  none <- list(values = character(0), labels = character(0), n_system = 0L)
+  if (!requireNamespace("haven", quietly = TRUE)) return(none)
+
+  tag_map <- attr(x, "na_tag_map", exact = TRUE)
+  labels <- attr(x, "labels", exact = TRUE)
+  tags <- .sort_tags(
+    unique(c(names(tag_map), .tags_in(x),
+             if (is.null(tag_map)) .tags_in(labels))),
+    tag_map
+  )
+  if (length(tags) == 0L) return(none)
+  values <- .tag_display(tags, x)
+
+  hit <- match(tags, .na_tags(labels))
+  found <- !is.na(hit)
+  list(
+    values = values,
+    labels = stats::setNames(as.character(names(labels))[hit[found]],
+                             values[found]),
+    n_system = sum(is.na(x)) - sum(!is.na(.na_tags(x)))
   )
 }
 
@@ -297,7 +302,8 @@
 #'   TRUE). When data was imported with [read_spss()], [read_stata()],
 #'   [read_sas()], or [read_xpt()] using tagged NAs, they are displayed
 #'   with their original missing value codes, labels, and frequencies below
-#'   the valid values, separated by a thin gray line.
+#'   the valid values, separated by a thin gray line. Types without a known
+#'   original code are shown by their tag, e.g. `NA(a)`.
 #' @param show_unused Show all defined value labels, even those with zero
 #'   observations? (Default: FALSE). Useful for seeing the full codebook
 #'   including response options that no respondent selected.
@@ -497,7 +503,7 @@ codebook <- function(data, ..., weights = NULL,
     is_categorical <- is.factor(x) || is.character(x) || is.logical(x) ||
       !is.null(attr(x, "labels"))
     has_few_values <- n_unique_var <= max_values
-    has_tagged <- !is.null(attr(x, "na_tag_map"))
+    has_tagged <- length(codebook_df$na_values[[match(vn, var_names)]]) > 0L
     # Tagged NAs force a frequency table even for high-cardinality/range
     # variables so their per-code NA counts stay available in all layers
     if (is_categorical || has_few_values || (show_na && has_tagged)) {

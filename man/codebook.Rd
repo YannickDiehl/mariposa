@@ -46,7 +46,8 @@ Give a column name (unquoted or as a string), an expression such as
 TRUE). When data was imported with \code{\link[=read_spss]{read_spss()}}, \code{\link[=read_stata]{read_stata()}},
 \code{\link[=read_sas]{read_sas()}}, or \code{\link[=read_xpt]{read_xpt()}} using tagged NAs, they are displayed
 with their original missing value codes, labels, and frequencies below
-the valid values, separated by a thin gray line.}
+the valid values, separated by a thin gray line. Types without a known
+original code are shown by their tag, e.g. \code{NA(a)}.}
 
 \item{show_unused}{Show all defined value labels, even those with zero
 observations? (Default: FALSE). Useful for seeing the full codebook

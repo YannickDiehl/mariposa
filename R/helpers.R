@@ -30,12 +30,53 @@ NULL
 #' Integers cannot carry tags (and na_tag() errors on them).
 #'
 #' @param x Numeric vector, possibly haven_labelled
-#' @return Character vector: the tag letter, NA for untagged or non-NA
+#' @return Character vector: the tag letter, NA for untagged or non-NA (and
+#'   for every value when haven is not installed)
 #' @noRd
 .na_tags <- function(x) {
   x <- .plain_numeric(x)
-  if (!is.double(x)) return(rep(NA_character_, length(x)))
+  if (!is.double(x) || !requireNamespace("haven", quietly = TRUE)) {
+    return(rep(NA_character_, length(x)))
+  }
   haven::na_tag(x)
+}
+
+#' Tags that occur in a vector (data values or value labels)
+#'
+#' Read from the values, never from the na_tag_map: the map only translates
+#' tags into original codes and is lost when rows with different maps are
+#' bound (vctrs) or when tags were created with haven alone.
+#'
+#' @param x Any vector, or NULL
+#' @return Sorted unique tags; character(0) without tagged NAs or haven
+#' @noRd
+.tags_in <- function(x) {
+  if (!is.double(x) || !anyNA(.plain_numeric(x))) return(character(0))
+  sort(unique(.na_tags(x)))
+}
+
+#' Order tags by their original code, tags without a code last
+#' @noRd
+.sort_tags <- function(tags, tag_map) {
+  tags <- sort(tags)
+  tags[order(match(tags, names(sort(tag_map))))]
+}
+
+#' Display form of missing types: original code, else the native or haven tag
+#'
+#' @param tags Character vector of tags
+#' @param x The vector they come from (na_tag_map and na_tag_format donor)
+#' @return Character vector, e.g. "97", ".a" (Stata), ".A" (SAS) or "NA(a)"
+#' @noRd
+.tag_display <- function(tags, x) {
+  tag_map <- attr(x, "na_tag_map", exact = TRUE)
+  fallback <- switch(attr(x, "na_tag_format", exact = TRUE) %||% "none",
+    stata = paste0(".", tags, recycle0 = TRUE),
+    sas = paste0(".", toupper(tags), recycle0 = TRUE),
+    paste0("NA(", tags, ")", recycle0 = TRUE)
+  )
+  hit <- match(tags, names(tag_map))
+  ifelse(is.na(hit), fallback, as.character(tag_map)[hit])
 }
 
 #' Tag characters for user-missing codes

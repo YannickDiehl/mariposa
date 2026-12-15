@@ -1,3 +1,13 @@
+# mariposa (development version)
+
+## Bug fixes
+
+* `frequency()` and `codebook()` list each type of missing value separately
+  whenever the data contain tagged NAs. Types without a known original code
+  are shown as `NA(a)`, `NA(b)` etc. They were combined into one `System` row
+  when the variable had no `na_tag_map` attribute, for example after
+  `bind_rows()` of surveys with different missing codes (#25).
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

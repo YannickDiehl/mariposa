@@ -135,7 +135,9 @@ When data is imported with tagged NAs (e.g., via \code{\link[=read_spss]{read_sp
 \code{tag_na} parameter), \code{frequency()} automatically expands the missing value
 section to show each missing type individually (with its original missing
 value code and label), plus summary rows for \strong{Total Valid} and \strong{Total
-Missing}.
+Missing}. A missing type without a known original code, e.g. one created
+with \code{haven::tagged_na("a")} or in rows bound from surveys with different
+codes, is shown by its tag as \code{NA(a)}.
 }
 }
 \examples{
