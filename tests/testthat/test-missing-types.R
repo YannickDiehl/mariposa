@@ -208,6 +208,19 @@ test_that("native Stata types and numeric codes work together", {
 })
 
 
+test_that("set_na() keeps the label of a code that does not occur", {
+  d <- data.frame(x = haven::labelled(c(1, 97), c(Refused = 97, DK = 98)))
+  out <- set_na(d, 97, 98)
+  expect_identical(attr(out$x, "na_tag_map"), c(a = 97, b = 98))
+  expect_identical(attr(untag_na(out$x), "labels"), c(Refused = 97, DK = 98))
+
+  path <- withr::local_tempfile(fileext = ".sav")
+  suppressMessages(write_spss(out, path))
+  expect_identical(attr(haven::read_sav(path, user_na = TRUE)$x, "labels"),
+                   c(Refused = 97, DK = 98))
+})
+
+
 # ---- rec(), copy_labels(), ... ----------------------------------------------
 
 test_that("transformations keep missing types without na_tag_map", {

@@ -445,9 +445,13 @@ read_por <- function(path, tag_na = TRUE, verbose = FALSE) {
       label = attr(x, "label", exact = TRUE)
     )
 
-    # Store tag-to-code mapping (numeric, like SPSS) — only for present values
+    # Store tag-to-code mapping (numeric, like SPSS) for the codes of this
+    # column: those that occur and those whose label was converted above.
+    # A converted label without its code was lost in write_spss().
+    mapped <- seq_along(missing_values) %in% present_idx |
+      tag_chars %in% .tags_in(labels)
     attr(new_x, "na_tag_map") <- stats::setNames(
-      missing_values[present_idx], tag_chars[present_idx]
+      missing_values[mapped], tag_chars[mapped]
     )
     attr(new_x, "na_tag_format") <- format
 

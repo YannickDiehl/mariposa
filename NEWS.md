@@ -18,6 +18,8 @@
     types. They were skipped without a message. The same applies to the
     `tag_na` argument of `read_stata()`, `read_sas()` and `read_xpt()`.
   * A code that was declared missing before and occurs again is set missing.
+  * `set_na(data, 97, 98)` keeps the label of a code that a variable defines
+    but does not contain, also in later calls and in `write_spss()`.
 
 * `rec()`, `to_numeric(keep_labels = TRUE)`, `to_labelled()`,
   `set_na(tag = FALSE)` and `copy_labels()` keep tagged NAs and their labels
