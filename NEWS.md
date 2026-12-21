@@ -1,4 +1,4 @@
-# mariposa (development version)
+# mariposa 0.7.6 (development)
 
 ## New features
 
