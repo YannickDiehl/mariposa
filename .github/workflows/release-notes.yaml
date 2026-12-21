@@ -12,6 +12,14 @@
 # NEWS.md on the default branch (.github/scripts/release-notes.sh). The job
 # fails when NEWS.md has no final section for the tag.
 #
+# Pre-release for testers, while the heading still says "(development)":
+#
+#   git tag -a v0.7.6-beta.1 -m "mariposa 0.7.6-beta.1 - <Theme>"
+#   git push origin v0.7.6-beta.1
+#
+# It is marked as a pre-release and never becomes the latest release. Count
+# up (beta.2, ...) for the next test version; do not move a pushed tag.
+#
 # Re-run by hand (Actions > release-notes > Run workflow, tag v0.7.4) to
 # refresh the notes of an existing release after a NEWS.md correction; the
 # title is kept.
@@ -74,10 +82,13 @@ jobs:
             if [ -n "$theme" ]; then title="$TAG — ${theme^}"; fi
           fi
 
-          newest=$(git tag -l 'v*' --sort=-v:refname | head -n 1)
+          # Pre-releases (v0.7.6-beta.1) never count as the latest release
+          prerelease=false
+          if [[ "$TAG" == *-* ]]; then prerelease=true; fi
+          newest=$(git tag -l 'v*' --sort=-v:refname | sed '/-/d' | sed -n 1p)
           latest=false
           if [ "$TAG" = "$newest" ]; then latest=true; fi
 
           gh release create "$TAG" --verify-tag --title "$title" \
-            --notes-file notes.md --latest="$latest"
-          echo "Created release $TAG: $title (latest: $latest)"
+            --notes-file notes.md --latest="$latest" --prerelease="$prerelease"
+          echo "Created release $TAG: $title (latest: $latest, pre-release: $prerelease)"

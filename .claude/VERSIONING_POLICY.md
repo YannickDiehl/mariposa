@@ -90,6 +90,14 @@ The package has few users; breaking changes are acceptable but never casual:
   `vX.Y.Z — <Theme>` from the tag message); it fails while the NEWS heading
   still says "(development)". Push tags one at a time: GitHub runs no
   workflow when more than three tags are pushed at once.
+- **Every version that goes to GitHub for testing gets a pre-release.** Raise
+  `Version:` in DESCRIPTION and open the NEWS section
+  `# mariposa X.Y.Z (development)` with the first change after a CRAN release.
+  When the version is ready for testers, push an annotated tag
+  `vX.Y.Z-beta.N` (`mariposa X.Y.Z-beta.N - <Theme>`). The same workflow
+  publishes it as a pre-release with the current NEWS.md section. Later
+  additions get the next number (`beta.2`); pushed tags are never moved. The
+  tag `vX.Y.Z` without suffix stays reserved for the version on CRAN.
 
 ## 6. Current roadmap mapping (2026-07)
 
