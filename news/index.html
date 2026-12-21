@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mariposa</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.7.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.7.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,14 +52,14 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="mariposa-development-version">mariposa (development version)<a class="anchor" aria-label="anchor" href="#mariposa-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.7.6" id="mariposa-076-development">mariposa 0.7.6 (development)<a class="anchor" aria-label="anchor" href="#mariposa-076-development"></a></h2>
 <div class="section level3">
-<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<h3 id="new-features-0-7-6">New features<a class="anchor" aria-label="anchor" href="#new-features-0-7-6"></a></h3>
 <ul><li>
 <code><a href="../reference/set_na.html">set_na()</a></code> lets you choose the tag of each missing code by naming it: <code>set_na(data, trust = c(a = 97, b = 98, z = 99))</code>. The same type of missing value can so have the same tag in variables, surveys or waves that use different codes. Codes that already have a tag, for example from <code><a href="../reference/read_spss.html">read_spss()</a></code>, get the new one (<a href="https://github.com/YannickDiehl/mariposa/issues/24" class="external-link">#24</a>).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<h3 id="bug-fixes-0-7-6">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-7-6"></a></h3>
 <ul><li><p><code><a href="../reference/frequency.html">frequency()</a></code> and <code><a href="../reference/codebook.html">codebook()</a></code> list each type of missing value separately whenever the data contain tagged NAs. Types without a known original code are shown as <code>NA(a)</code>, <code>NA(b)</code> etc. They were combined into one <code>System</code> row when the variable had no <code>na_tag_map</code> attribute, for example after <code><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows()</a></code> of surveys with different missing codes (<a href="https://github.com/YannickDiehl/mariposa/issues/25" class="external-link">#25</a>).</p></li>
 <li><p><code>val_labels(.add = TRUE)</code> changes the label of a single tagged NA and keeps the labels of the others (<a href="https://github.com/YannickDiehl/mariposa/issues/23" class="external-link">#23</a>).</p></li>
 <li>
