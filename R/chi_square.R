@@ -132,9 +132,7 @@ chi_square <- function(data, ..., weights = NULL, correct = FALSE) {
   vars <- .process_variables(data, ...)
   var_names <- names(vars)
 
-  if (length(var_names) != 2) {
-    cli_abort("Exactly two variables must be specified for {.fn chi_square}.")
-  }
+  .check_two_vars(var_names, "chi_square")
 
   # Process weights using centralized helper
   weights_info <- .process_weights(data, rlang::enquo(weights))
@@ -752,6 +750,7 @@ print.summary.chi_square <- function(x, ...) {
 phi <- function(data, ..., weights = NULL) {
   .check_required("data")
   .check_dot_names(names(rlang::enquos(...)))
+  .check_two_vars(names(suppressMessages(.process_variables(data, ...))), "phi")
   res <- chi_square(data, ..., weights = {{ weights }})
   .chi_effect_size(res, "phi")
 }
@@ -761,6 +760,7 @@ phi <- function(data, ..., weights = NULL) {
 cramers_v <- function(data, ..., weights = NULL) {
   .check_required("data")
   .check_dot_names(names(rlang::enquos(...)))
+  .check_two_vars(names(suppressMessages(.process_variables(data, ...))), "cramers_v")
   res <- chi_square(data, ..., weights = {{ weights }})
   .chi_effect_size(res, "cramers_v")
 }
@@ -770,12 +770,24 @@ cramers_v <- function(data, ..., weights = NULL) {
 goodman_gamma <- function(data, ..., weights = NULL) {
   .check_required("data")
   .check_dot_names(names(rlang::enquos(...)))
+  .check_two_vars(names(suppressMessages(.process_variables(data, ...))), "goodman_gamma")
   # Neither Gamma nor its p-value uses the chi-squared approximation
   res <- withCallingHandlers(
     chi_square(data, ..., weights = {{ weights }}),
     mariposa_low_expected = function(w) invokeRestart("muffleWarning")
   )
   .chi_effect_size(res, "gamma")
+}
+
+#' chi_square() and its effect sizes need exactly two variables
+#' @noRd
+.check_two_vars <- function(var_names, fn, call = rlang::caller_env()) {
+  if (length(var_names) == 2) return(invisible(TRUE))
+  cli_abort(c(
+    "{.fn {fn}} needs exactly two variables.",
+    "x" = if (length(var_names) == 0) "None selected." else
+      "Selected {length(var_names)}: {.var {var_names}}."
+  ), call = call)
 }
 
 #' Effect size of a chi_square() result as a printable number

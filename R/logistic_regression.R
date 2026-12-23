@@ -371,6 +371,7 @@ logistic_regression <- function(data, formula = NULL,
   }
   data_complete <- data[complete, , drop = FALSE]
   n_actual <- nrow(data_complete)
+  .check_constant_factors(data_complete, pred_names)
 
   if (n_actual < length(pred_names) + 2) {
     .abort_insufficient_cases(data, all_vars, n_actual, length(pred_names))
@@ -427,22 +428,27 @@ logistic_regression <- function(data, formula = NULL,
   # Suppress non-integer warning when using frequency weights with binomial GLM
   # This is expected behavior matching SPSS WEIGHT BY
   if (!is.null(weights_vec)) {
-    data_complete$.wt <- weights_vec
+    wt <- .free_name(data_complete, ".wt")
+    data_complete[[wt]] <- weights_vec
     # Start IRLS at the weighted share of 1s: binomial()'s default start
     # (w * y + 0.5) / (w + 1) sits on 0/1 when the weights are large
     # (expansion weights), and IRLS then diverges. The estimates do not
     # depend on the start.
-    data_complete$.mu0 <- sum(weights_vec * data_complete[[dep_name]]) /
+    mu0 <- .free_name(data_complete, ".mu0")
+    data_complete[[mu0]] <- sum(weights_vec * data_complete[[dep_name]]) /
       sum(weights_vec)
-    model <- .glm_quiet_weights(
+    model <- .glm_quiet_weights(eval(rlang::expr(
       stats::glm(formula, data = data_complete, family = stats::binomial(),
-                 weights = .wt, mustart = .mu0)
-    )
+                 weights = !!as.name(wt), mustart = !!as.name(mu0))
+    )))
   } else {
     # Same start as the weighted path, so weights == 1 reproduces it exactly
-    data_complete$.mu0 <- mean(data_complete[[dep_name]])
-    model <- stats::glm(formula, data = data_complete, family = stats::binomial(),
-                        mustart = .mu0)
+    mu0 <- .free_name(data_complete, ".mu0")
+    data_complete[[mu0]] <- mean(data_complete[[dep_name]])
+    model <- eval(rlang::expr(
+      stats::glm(formula, data = data_complete, family = stats::binomial(),
+                 mustart = !!as.name(mu0))
+    ))
   }
 
   # ============================================================================

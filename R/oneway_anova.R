@@ -175,13 +175,6 @@ oneway_anova <- function(data, ..., group, weights = NULL, var.equal = TRUE,
   vars <- .process_variables(data, ...)
   var_names <- names(vars)
 
-  # Validate that selected variables are numeric
-  for (vn in var_names) {
-    if (!is.numeric(data[[vn]])) {
-      cli_abort("Variable {.var {vn}} is not numeric. {.fn oneway_anova} requires numeric dependent variables.")
-    }
-  }
-
   # Process group variable (required for ANOVA)
   group_quo <- enquo(group)
   if (quo_is_null(group_quo)) {
@@ -189,6 +182,14 @@ oneway_anova <- function(data, ..., group, weights = NULL, var.equal = TRUE,
   }
 
   g_name <- .select_group(data, group_quo)
+  var_names <- .drop_test_group(var_names, g_name)
+
+  # Validate that selected variables are numeric
+  for (vn in var_names) {
+    if (!is.numeric(data[[vn]])) {
+      cli_abort("Variable {.var {vn}} is not numeric. {.fn oneway_anova} requires numeric dependent variables.")
+    }
+  }
 
   # Process weights using centralized helper
   weights_info <- .process_weights(data, rlang::enquo(weights))

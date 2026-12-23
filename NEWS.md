@@ -21,6 +21,44 @@
     `region`.
   * A character vector given without `all_of()` (`between = vars`) works as
     elsewhere but now gives dplyr's deprecation warning.
+  * `wilcoxon_test()` needs exactly one variable for `x` and `y`. A
+    selection of several silently used the first one.
+  * `partial_cor(controls = )` and `linear_regression(predictors = )`
+    explain that an expression such as `log(age)` is not a variable name.
+  * Errors about unknown variables name the function you called, not an
+    internal helper.
+
+* The tests with `group = ` leave the group variable out when a selection
+  such as `where(is.numeric)` includes it, with a message. `oneway_anova()`
+  failed, `mann_whitney()` and `kruskal_wallis()` reported the group tested
+  against itself.
+
+* A column named `.wt` or `.mu0` is used as it is in weighted
+  `linear_regression()`, `logistic_regression()`, `ancova()` and
+  `factorial_anova()`. It was overwritten by the weights, so the model
+  analysed the weights instead.
+
+* `ancova()` and `factorial_anova()` explain that variable names with spaces
+  or special characters need to be renamed, and that the dependent variable
+  cannot also be a factor or covariate. They failed with a parse error.
+
+* `weights = w` with `w <- NULL`, the usual default of a wrapper function,
+  means unweighted, as in `lm()`. It was an error.
+
+* `linear_regression()` and `logistic_regression()` explain a categorical
+  predictor with only one category in the analysed cases, for example after
+  a filter. lm() failed with a localized error.
+
+* `set_na()` and `val_labels()` say how to address a column named like one
+  of their arguments (`tag`, `verbose`, `.add`, `drop_na`). The value went to
+  the argument, and `val_labels()` silently did nothing.
+
+* `var_label()`, `val_labels()` and `set_na()` work when called through a
+  function that passes on `...`, and `set_na()` accepts `!!name := code` and
+  `!!!codes`.
+
+* `phi()`, `cramers_v()`, `goodman_gamma()` and grouped regressions whose
+  formula contains the grouping variable give clear error messages.
 
 * `frequency()` and `codebook()` list each type of missing value separately
   whenever the data contain tagged NAs. Types without a known original code

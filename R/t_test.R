@@ -217,17 +217,11 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
   vars <- .process_variables(data, ...)
   var_names <- names(vars)
 
-  # Validate that selected variables are numeric
-  for (vn in var_names) {
-    if (!is.numeric(data[[vn]])) {
-      cli_abort("Variable {.var {vn}} is not numeric. {.fn t_test} requires numeric variables.")
-    }
-  }
-
   # Process group variable
   group_quo <- enquo(group)
   if (!quo_is_null(group_quo)) {
     g_name <- .select_group(data, group_quo)
+    var_names <- .drop_test_group(var_names, g_name)
     # SPSS order (by code, not by first appearance: the sign of t must not
     # depend on the row order) and value labels instead of codes
     data[[g_name]] <- .group_factor(data[[g_name]])
@@ -249,6 +243,14 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
     }
   } else {
     g_name <- NULL
+  }
+
+  # Validate that selected variables are numeric (after the group variable
+  # is left out: a factor group may be part of the selection)
+  for (vn in var_names) {
+    if (!is.numeric(data[[vn]])) {
+      cli_abort("Variable {.var {vn}} is not numeric. {.fn t_test} requires numeric variables.")
+    }
   }
 
   # Process weights using centralized helper

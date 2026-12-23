@@ -185,6 +185,11 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
     cli_abort("{.fn factorial_anova} supports at most 3 between-subjects factors.")
   }
 
+  if (dv_name %in% between_names) {
+    cli_abort("{.var {dv_name}} cannot be both the dependent variable and a factor.")
+  }
+  .check_syntactic_names(c(dv_name, between_names))
+
   # Validate factors exist and are categorical
   for (bn in between_names) {
     if (!bn %in% names(data)) {
@@ -282,8 +287,11 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
 
   # Fit the model
   if (!is.null(w_name)) {
-    data_complete$.wt <- data_complete[[w_name]]
-    model <- stats::lm(model_formula, data = data_complete, weights = .wt)
+    wt <- .free_name(data_complete, ".wt")
+    data_complete[[wt]] <- data_complete[[w_name]]
+    model <- eval(rlang::expr(
+      stats::lm(model_formula, data = data_complete, weights = !!as.name(wt))
+    ))
   } else {
     model <- stats::lm(model_formula, data = data_complete)
   }
@@ -335,7 +343,9 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
   aov_model <- if (is.null(w_name)) {
     stats::aov(model_formula, data = data_complete)
   } else {
-    stats::aov(model_formula, data = data_complete, weights = .wt)
+    eval(rlang::expr(
+      stats::aov(model_formula, data = data_complete, weights = !!as.name(w_name))
+    ))
   }
 
   result <- structure(
@@ -418,6 +428,24 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
     ),
     class = "factorial_anova"
   )
+}
+
+#' Variable names the ANOVA functions can use
+#'
+#' Their tables and post-hoc tests work on the model's term names, so names
+#' such as `my var` or `1st` failed with the localized parse error of
+#' str2lang() ("unerwartetes Symbol").
+#' @noRd
+.check_syntactic_names <- function(names, call = rlang::caller_env()) {
+  bad <- unique(names[make.names(names) != names])
+  if (length(bad) == 0) return(invisible(TRUE))
+  fn <- .frame_fn_name(call)
+  example <- paste0("rename(data, ", make.names(bad[1]), " = `", bad[1], "`)")
+  cli_abort(c(
+    "{.fn {fn}} needs variable names without spaces or special characters.",
+    "x" = "Not usable: {.var {bad}}.",
+    "i" = "Rename {?it/them} first, e.g. {.code {example}}."
+  ), call = call)
 }
 
 #' Build ANOVA table from lm model and drop1 results

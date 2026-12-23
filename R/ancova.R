@@ -186,6 +186,15 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
     cli_abort("{.fn ancova} requires at least 1 covariate.")
   }
 
+  if (dv_name %in% between_names) {
+    cli_abort("{.var {dv_name}} cannot be both the dependent variable and a factor.")
+  }
+  both <- intersect(c(dv_name, between_names), covariate_names)
+  if (length(both) > 0) {
+    cli_abort("{.var {both}} cannot be both a covariate and the dependent variable or a factor.")
+  }
+  .check_syntactic_names(c(dv_name, between_names, covariate_names))
+
   for (cn in covariate_names) {
     if (!cn %in% names(data)) {
       cli_abort("Covariate {.var {cn}} not found in data.")
@@ -280,8 +289,11 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
 
   # Fit the model
   if (!is.null(w_name)) {
-    data_complete$.wt <- data_complete[[w_name]]
-    model <- stats::lm(model_formula, data = data_complete, weights = .wt)
+    wt <- .free_name(data_complete, ".wt")
+    data_complete[[wt]] <- data_complete[[w_name]]
+    model <- eval(rlang::expr(
+      stats::lm(model_formula, data = data_complete, weights = !!as.name(wt))
+    ))
   } else {
     model <- stats::lm(model_formula, data = data_complete)
   }
@@ -602,7 +614,8 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
   ctr <- stats::setNames(rep(list("contr.SAS"), length(between_names)),
                          between_names)
   fit <- if (!is.null(w_name)) {
-    stats::lm(model_formula, data = data, weights = .wt, contrasts = ctr)
+    eval(rlang::expr(stats::lm(model_formula, data = data,
+                               weights = !!as.name(w_name), contrasts = ctr)))
   } else {
     stats::lm(model_formula, data = data, contrasts = ctr)
   }
@@ -728,9 +741,9 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
     }
   }
 
-  # Add .wt column if needed (predict needs all model columns)
+  # Weights column (predict() only needs the model terms)
   if (!is.null(w_name)) {
-    cells$.wt <- 1  # dummy, not used in prediction
+    cells[[w_name]] <- 1
   }
 
   # Predict

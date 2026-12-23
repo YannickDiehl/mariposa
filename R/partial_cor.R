@@ -133,8 +133,10 @@ partial_cor <- function(data, ..., controls, weights = NULL) {
       i = "For correlations without controls, use {.fn pearson_cor}."
     ))
   }
-  control_pos <- tidyselect::eval_select(controls_quo, data)
-  control_names <- names(control_pos)
+  control_names <- .select_vars(
+    data, controls_quo, "controls", max = Inf, min = 0L,
+    expr_hint = "Create the control variable first, e.g. {.code data |> mutate(v = {txt})}, then use {.code controls = v}."
+  )
   if (length(control_names) == 0) {
     cli_abort("{.arg controls} must specify at least one control variable.")
   }

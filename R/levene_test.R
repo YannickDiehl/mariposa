@@ -173,7 +173,8 @@ levene_test.data.frame <- function(x, ..., group, weights = NULL, center = c("me
     cli_abort("At least one variable must be specified.", call = call)
   }
   .check_dot_names(names(dots), call = call)
-  vars <- tidyselect::eval_select(rlang::expr(c(!!!dots)), data = data)
+  vars <- tidyselect::eval_select(rlang::expr(c(!!!dots)), data = data,
+                                  error_call = call)
   vars <- .drop_grouping_vars(data, vars, call = call)
   var_names <- names(vars)
   if (length(var_names) == 0) {
@@ -190,6 +191,7 @@ levene_test.data.frame <- function(x, ..., group, weights = NULL, center = c("me
     cli_abort("{.arg group} is required for Levene's test.", call = call)
   }
   g_name <- .select_group(data, group_quo, call = call)
+  var_names <- .drop_test_group(var_names, g_name, call = call)
 
   weights_info <- .process_weights(data, weights_quo, call = call)
 

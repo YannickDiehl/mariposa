@@ -178,7 +178,6 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
   # Select variables using centralized helper
   vars <- .process_variables(data, ...)
   var_names <- names(vars)
-  .np_check_rank_vars(data, var_names)
 
   # Process group variable (required for Mann-Whitney test)
   if (missing(group)) {
@@ -190,6 +189,8 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
   }
 
   g_name <- .select_group(data, group_quo)
+  var_names <- .drop_test_group(var_names, g_name)
+  .np_check_rank_vars(data, var_names)
 
   # Case weights are rounded to whole numbers (SPSS NPAR TESTS)
   weights_info <- .process_rounded_weights(data, rlang::enquo(weights))

@@ -392,6 +392,8 @@ linear_regression <- function(data, formula = NULL,
     }
   }
 
+  .check_constant_factors(data_complete, pred_names)
+
   # Factor predictor handling — see @param factors documentation.
   # "dummy" (default): let stats::lm() expand factors into L-1 contrasts.
   # "numeric": coerce factor levels to integer codes (SPSS REGRESSION default).
@@ -419,8 +421,11 @@ linear_regression <- function(data, formula = NULL,
 
   if (!is.null(weights_vec)) {
     # Add weights to data frame so lm() can find them
-    data_complete$.wt <- weights_vec
-    model <- stats::lm(formula, data = data_complete, weights = .wt)
+    wt <- .free_name(data_complete, ".wt")
+    data_complete[[wt]] <- weights_vec
+    model <- eval(rlang::expr(
+      stats::lm(formula, data = data_complete, weights = !!as.name(wt))
+    ))
   } else {
     model <- stats::lm(formula, data = data_complete)
   }
@@ -1795,6 +1800,26 @@ df.residual.linear_regression <- function(object, ...) {
          paste0("`", gsub("`", "\\\\`", x), "`"))
 }
 
+#' Categorical predictors need two categories in the analysed cases
+#'
+#' A filter (gender == "Male") or a group of group_by() can leave one: lm()
+#' then failed with the localized "contrasts can be applied only to factors
+#' with 2 or more levels".
+#' @noRd
+.check_constant_factors <- function(data, pred_names, call = rlang::caller_env()) {
+  pred_names <- intersect(pred_names, names(data))
+  one <- pred_names[vapply(pred_names, function(v) {
+    x <- data[[v]]
+    (is.factor(x) || is.character(x) || is.logical(x)) &&
+      length(unique(x[!is.na(x)])) < 2L
+  }, logical(1))]
+  if (length(one) == 0L) return(invisible(TRUE))
+  cli_abort(c(
+    "{cli::qty(length(one))}Predictor{?s} {.var {one}} {?has/have} only one category in the analysed cases.",
+    "i" = "Leave {cli::qty(length(one))}{?it/them} out of the model, or check the filter or groups."
+  ), call = call)
+}
+
 #' Build and validate the model formula of the regression functions
 #'
 #' One place for both interfaces:
@@ -1852,6 +1877,14 @@ df.residual.linear_regression <- function(object, ...) {
       }
     }
     pred_names <- all.vars(formula[[3]])
+    in_groups <- intersect(c(dep_vars, pred_names), group_vars)
+    if (length(in_groups) > 0) {
+      cli_abort(c(
+        "{.var {in_groups}} {?is a/are} grouping variable{?s} and cannot be in the model.",
+        "x" = "{cli::qty(length(in_groups))}Within each group of {.fn group_by} {?it is/they are} constant.",
+        "i" = "{cli::qty(length(in_groups))}Remove {?it/them} from the formula, or fit the model without {.fn group_by}."
+      ), call = call)
+    }
   } else {
     if (rlang::quo_is_null(dep_quo)) {
       cli_abort("Either {.arg formula} or {.arg dependent} must be specified.",
@@ -1863,7 +1896,11 @@ df.residual.linear_regression <- function(object, ...) {
       call = call
     )
     dep_vars <- dep_name
-    pred_names <- names(tidyselect::eval_select(pred_quo, data))
+    pred_names <- .select_vars(
+      data, pred_quo, "predictors", max = Inf, min = 0L,
+      expr_hint = "Use the formula interface for a transformed predictor, e.g. {.code y ~ log(x)}.",
+      call = call
+    )
     dropped <- intersect(pred_names, c(dep_name, weight_name, group_vars))
     if (length(dropped) > 0) {
       cli_inform(c(

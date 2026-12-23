@@ -116,12 +116,14 @@ var_label <- function(data, ...) {
     cli::cli_abort("Cannot mix named and unnamed arguments in {.fn var_label}. Use all named pairs for SET mode or all bare names for GET mode.")
   }
 
-  # SET mode
+  # SET mode. Quosures evaluate each label where it was written: a wrapper
+  # function(df, ...) var_label(df, ...) failed with "object not found"
+  quos <- rlang::enquos(...)
   for (nm in nms) {
     if (!nm %in% names(data)) {
       cli::cli_abort("Variable {.var {nm}} not found in data.")
     }
-    val <- eval(dots[[nm]], envir = parent.frame())
+    val <- rlang::eval_tidy(quos[[nm]])
     if (is.null(val)) {
       attr(data[[nm]], "label") <- NULL
     } else {
@@ -288,6 +290,7 @@ var_label <- function(data, ...) {
 #' @export
 val_labels <- function(data, ..., .add = FALSE, drop_na = TRUE) {
   .check_required("data")
+  .check_flag_args(c(".add", "drop_na"), data)
   # --- Single vector input ---
   if (!is.data.frame(data)) {
     dots <- rlang::enexprs(...)
@@ -334,12 +337,13 @@ val_labels <- function(data, ..., .add = FALSE, drop_na = TRUE) {
     cli::cli_abort("Cannot mix named and unnamed arguments in {.fn val_labels}.")
   }
 
-  # SET mode
+  # SET mode (quosures: see var_label())
+  quos <- rlang::enquos(...)
   for (nm in nms) {
     if (!nm %in% names(data)) {
       cli::cli_abort("Variable {.var {nm}} not found in data.")
     }
-    new_labels <- eval(dots[[nm]], envir = parent.frame())
+    new_labels <- rlang::eval_tidy(quos[[nm]])
 
     if (is.null(new_labels)) {
       # Remove all value labels

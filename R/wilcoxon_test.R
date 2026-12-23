@@ -137,11 +137,10 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
   x_quo <- enquo(x)
   y_quo <- enquo(y)
 
-  x_var <- eval_select(expr(!!x_quo), data = data)
-  y_var <- eval_select(expr(!!y_quo), data = data)
-
-  x_name <- names(x_var)[1]
-  y_name <- names(y_var)[1]
+  # One variable each: a selection of several used to run silently with the
+  # first one only
+  x_name <- .select_vars(data, x_quo, "x")
+  y_name <- .select_vars(data, y_quo, "y")
   .np_check_rank_vars(data, c(x_name, y_name))
   if (is.ordered(data[[x_name]]) && is.ordered(data[[y_name]]) &&
       !identical(levels(data[[x_name]]), levels(data[[y_name]]))) {

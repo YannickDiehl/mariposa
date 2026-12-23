@@ -119,6 +119,7 @@
 #' @export
 set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
   .check_required("data")
+  .check_flag_args(c("tag", "verbose"), data)
   # `...` holds values, not a variable selection: a bare column name
   # (set_na(data, age)) failed with the localized "object 'age' not found"
   exprs <- rlang::enexprs(...)
@@ -132,7 +133,8 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
       ))
     }
   }
-  dots <- list(...)
+  # list2(): set_na(data, !!name := -9) and set_na(data, !!!codes) work
+  dots <- rlang::list2(...)
 
   # Remove named arguments that are parameters, not data
   # (tag and verbose are already captured by name)

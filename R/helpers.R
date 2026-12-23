@@ -195,7 +195,7 @@ NULL
   .ensure_haven(data, call = call)
   .check_dot_names(names(rlang::enquos(...)), call = call)
 
-  vars <- tidyselect::eval_select(rlang::expr(c(...)), data)
+  vars <- tidyselect::eval_select(rlang::expr(c(...)), data, error_call = call)
 
   if (length(vars) == 0) {
     cli_abort("No variables selected. Please specify at least one variable.", call = call)
@@ -252,7 +252,7 @@ NULL
     }
     weights_vec <- data[[weights_name]]
   } else if (rlang::is_call(expr, c("all_of", "any_of"))) {
-    pos <- tidyselect::eval_select(weights_quo, data)
+    pos <- tidyselect::eval_select(weights_quo, data, error_call = call)
     if (length(pos) != 1) {
       cli_abort(c(
         "{.arg weights} must select exactly one variable.",
@@ -264,6 +264,11 @@ NULL
   } else {
     weights_name <- paste(trimws(deparse(expr, width.cutoff = 500L)), collapse = " ")
     weights_vec <- .eval_weights_expr(data, weights_quo, weights_name, call)
+    # weights = w with w <- NULL (the default of a wrapper function, as in
+    # lm()) means unweighted; it used to be "Weights variable `w` not found"
+    if (is.null(weights_vec)) {
+      return(list(vector = NULL, name = NULL, data = data))
+    }
   }
 
   if (!is.numeric(weights_vec)) {
@@ -542,6 +547,13 @@ get_value_labels <- function(x, freq_names) {
     rlang::eval_tidy(weights_quo, data),
     error = function(e) {
       if (rlang::is_symbol(expr)) not_found()
+      if (rlang::is_call(expr, c("starts_with", "ends_with", "contains", "matches",
+                                 "num_range", "everything", "last_col", "where"))) {
+        cli_abort(c(
+          "{.arg weights} must be one column of {.arg data} or a numeric vector.",
+          "i" = "Selection helpers choose the analysis variables; name the weights column, e.g. {.code weights = sampling_weight}."
+        ), call = call)
+      }
       unknown <- setdiff(all.vars(expr), names(data))
       unknown <- unknown[!vapply(unknown, exists, logical(1), envir = env)]
       cli_abort(c(
@@ -563,7 +575,21 @@ get_value_labels <- function(x, freq_names) {
         "i" = "{.var {name}} holds the column name {.val {vec}}: use {.code weights = all_of({name})}."
       ), call = call)
     }
-    if (!is.atomic(vec) || is.null(vec)) not_found()
+    if (is.null(vec)) return(NULL)
+    if (!is.atomic(vec)) not_found()
+  }
+  if (is.null(vec)) return(NULL)
+  if (is.character(vec) && length(vec) == 1L && vec %in% names(data)) {
+    # weights = c("w") or another expression giving a column name
+    return(data[[vec]])
+  }
+  if (!is.atomic(vec)) {
+    cli_abort(c(
+      "{.arg weights} must be one column of {.arg data} or a numeric vector.",
+      "x" = "{.code {name}} gives {.obj_type_friendly {vec}}.",
+      "i" = if (rlang::is_call(expr, c("where", "starts_with", "ends_with", "contains", "matches", "everything", "last_col")))
+        "Selection helpers choose the analysis variables; name the weights column, e.g. {.code weights = sampling_weight}."
+    ), call = call)
   }
   if (length(vec) == 1L && nrow(data) != 1L) vec <- rep(vec, nrow(data))
   if (length(vec) != nrow(data)) {
@@ -605,6 +631,62 @@ get_value_labels <- function(x, freq_names) {
     "Grouping variable{?s} {.var {grp}} {?is/are} not analyzed ({?it defines/they define} the groups)."
   )
   vars
+}
+
+#' TRUE/FALSE arguments that a column of the same name took
+#'
+#' set_na(data, tag = -9) for a column `tag` gave the value to the argument:
+#' "No values specified", or a silent GET in val_labels(data, drop_na = ...).
+#' @noRd
+.check_flag_args <- function(args, data, env = rlang::caller_env()) {
+  for (a in args) {
+    val <- get(a, envir = env)
+    if (isTRUE(val) || isFALSE(val)) next
+    hint <- if (is.data.frame(data) && a %in% names(data)) {
+      paste0("To use the column {.var ", a, "}, write {.code !!\"", a,
+             "\" := ...}.")
+    }
+    cli_abort(c("{.arg {a}} must be TRUE or FALSE.", "i" = hint), call = env)
+  }
+  invisible(TRUE)
+}
+
+#' A column name that `data` does not use yet
+#'
+#' For helper columns the model functions add to the user's data (weights,
+#' start values). A fixed name (.wt) overwrote a user column of that name:
+#' lm(y ~ .wt, weights = .wt) regressed on the weights.
+#' @noRd
+.free_name <- function(data, base) {
+  name <- base
+  i <- 0L
+  while (name %in% names(data)) {
+    i <- i + 1L
+    name <- paste0(base, i)
+  }
+  name
+}
+
+#' Drop the `group =` variable of a test from its analysed variables
+#'
+#' A selection such as where(is.numeric) easily includes a numeric group code
+#' (sex 1/2). Testing it against itself crashed oneway_anova() and gave
+#' nonsense rows in mann_whitney() and kruskal_wallis() (U = 0, H = N - 1).
+#' Like .drop_grouping_vars() for group_by() columns.
+#' @noRd
+.drop_test_group <- function(var_names, g_name, call = rlang::caller_env()) {
+  if (is.null(g_name) || !g_name %in% var_names) return(var_names)
+  var_names <- setdiff(var_names, g_name)
+  if (length(var_names) == 0) {
+    cli_abort(c(
+      "No variables left to analyze.",
+      "x" = "{.var {g_name}} is the {.arg group} variable; it defines the groups."
+    ), call = call)
+  }
+  cli::cli_inform(
+    "{.var {g_name}} is not analyzed: it is the {.arg group} variable."
+  )
+  var_names
 }
 
 #' Name of the function running in a frame (for messages)
@@ -844,7 +926,7 @@ get_value_labels <- function(x, freq_names) {
                  "matches", "num_range", "where", "last_col", "everything",
                  "c", ":", "-", "!", "(")
   pos <- tryCatch(
-    tidyselect::eval_select(rlang::expr(!!quo), data = data),
+    tidyselect::eval_select(rlang::expr(!!quo), data = data, error_call = call),
     error = function(e) {
       if (rlang::is_call(expr) && !rlang::is_call(expr, selectors)) {
         one <- if (max == 1L) "one variable" else "variables"
