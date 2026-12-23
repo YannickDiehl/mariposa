@@ -21,9 +21,11 @@ read_xpt(path, tag_na = NULL, verbose = FALSE)
 - tag_na:
 
   Numeric vector of values to treat as missing (e.g., `c(-9, -8, -42)`).
-  These values will be converted to tagged NAs across all numeric
-  variables. Default: `NULL` (only detect native SAS special missing
-  values).
+  Name a code to choose its tag, as in
+  [`set_na()`](https://YannickDiehl.github.io/mariposa/reference/set_na.md):
+  `c(a = -9, b = -8)`. These values will be converted to tagged NAs
+  across all numeric variables. Default: `NULL` (only detect native SAS
+  special missing values).
 
 - verbose:
 
@@ -79,6 +81,6 @@ if (requireNamespace("haven", quietly = TRUE)) {
 
   unlink(tmp)
 }
-#> ✔ Wrote 16 variables (2500 obs.) to file19a36648ce55.xpt
+#> ✔ Wrote 16 variables (2500 obs.) to file19166811ef4c.xpt
 # }
 ```

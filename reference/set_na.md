@@ -76,7 +76,13 @@ After `bind_rows(wave1, wave2)`, `NA(a)` then stands for the same type
 in both waves. Codes without a name get one of the remaining tags. A
 code that already has a tag, for example from
 [`read_spss()`](https://YannickDiehl.github.io/mariposa/reference/read_spss.md),
-gets the new one.
+gets the new one. A tag that the variable uses without a code, for
+example after
+[`bind_rows()`](https://dplyr.tidyverse.org/reference/bind_rows.html) of
+waves with different codes, takes the code it is given:
+`set_na(both, trust = c(a = 97))` gives every `NA(a)` the code 97 for
+[`untag_na()`](https://YannickDiehl.github.io/mariposa/reference/untag_na.md)
+and the export.
 
 [`bind_rows()`](https://dplyr.tidyverse.org/reference/bind_rows.html)
 takes the labels of missing types from the first data frame. If a type

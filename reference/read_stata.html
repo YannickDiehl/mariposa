@@ -98,7 +98,8 @@ earlier.</p></dd>
 
 <dt id="arg-tag-na">tag_na<a class="anchor" aria-label="anchor" href="#arg-tag-na"></a></dt>
 <dd><p>Numeric vector of values to treat as missing (e.g.,
-<code>c(-9, -8, -42)</code>). These values will be converted to tagged NAs across
+<code>c(-9, -8, -42)</code>). Name a code to choose its tag, as in <code><a href="set_na.html">set_na()</a></code>:
+<code>c(a = -9, b = -8)</code>. These values will be converted to tagged NAs across
 all numeric variables. Use this when Stata files contain SPSS-style missing
 codes stored as regular values. Default: <code>NULL</code> (only detect native Stata
 extended missing values).</p></dd>
@@ -176,7 +177,7 @@ functions.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">tmp</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Wrote 16 variables (2500 obs.) to <span style="color: #0000BB;">file19a3186b59e2.dta</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Wrote 16 variables (2500 obs.) to <span style="color: #0000BB;">file191656097485.dta</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

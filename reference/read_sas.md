@@ -49,10 +49,12 @@ read_sas(
 - tag_na:
 
   Numeric vector of values to treat as missing (e.g., `c(-9, -8, -42)`).
-  These values will be converted to tagged NAs across all numeric
-  variables. Use this when SAS files contain missing codes stored as
-  regular values. Default: `NULL` (only detect native SAS special
-  missing values).
+  Name a code to choose its tag, as in
+  [`set_na()`](https://YannickDiehl.github.io/mariposa/reference/set_na.md):
+  `c(a = -9, b = -8)`. These values will be converted to tagged NAs
+  across all numeric variables. Use this when SAS files contain missing
+  codes stored as regular values. Default: `NULL` (only detect native
+  SAS special missing values).
 
 - verbose:
 

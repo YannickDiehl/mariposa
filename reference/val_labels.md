@@ -69,7 +69,9 @@ By default, SET mode replaces all existing value labels. Use
 `.add = TRUE` to keep existing labels and only add new ones. If a value
 already has a label, the new label overwrites it. Missing types (tagged
 NAs) are matched by their tag: `c("Unsure" = haven::tagged_na("b"))`
-changes the label of `NA(b)` only.
+changes the label of `NA(b)` only. A code that was declared missing with
+[`set_na()`](https://YannickDiehl.github.io/mariposa/reference/set_na.md)
+can also be labelled by its code, e.g. `c("Refused" = 97)`.
 
 Value labels belong to numeric codes: setting them on a factor or a
 character column is an error (convert it with

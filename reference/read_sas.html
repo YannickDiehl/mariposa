@@ -114,7 +114,8 @@ the same encoding as the data file is used.</p></dd>
 
 <dt id="arg-tag-na">tag_na<a class="anchor" aria-label="anchor" href="#arg-tag-na"></a></dt>
 <dd><p>Numeric vector of values to treat as missing (e.g.,
-<code>c(-9, -8, -42)</code>). These values will be converted to tagged NAs across
+<code>c(-9, -8, -42)</code>). Name a code to choose its tag, as in <code><a href="set_na.html">set_na()</a></code>:
+<code>c(a = -9, b = -8)</code>. These values will be converted to tagged NAs across
 all numeric variables. Use this when SAS files contain missing codes
 stored as regular values. Default: <code>NULL</code> (only detect native SAS
 special missing values).</p></dd>

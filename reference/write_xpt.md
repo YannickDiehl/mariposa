@@ -100,6 +100,6 @@ if (requireNamespace("haven", quietly = TRUE)) {
 
   unlink(tmp)
 }
-#> ✔ Wrote 16 variables (2500 obs.) to file19a334fc8874.xpt
+#> ✔ Wrote 16 variables (2500 obs.) to file19165201a3d2.xpt
 # }
 ```

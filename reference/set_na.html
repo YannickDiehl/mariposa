@@ -130,7 +130,11 @@ variable or survey, name each code with its tag:</p>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>wave2 <span class="ot">&lt;-</span> <span class="fu">set_na</span>(wave2, <span class="at">trust =</span> <span class="fu">c</span>(<span class="at">a =</span> <span class="sc">-</span><span class="dv">9</span>, <span class="at">b =</span> <span class="sc">-</span><span class="dv">8</span>))</span></code></pre><p></p></div>
 <p>After <code>bind_rows(wave1, wave2)</code>, <code>NA(a)</code> then stands for the same type in
 both waves. Codes without a name get one of the remaining tags. A code that
-already has a tag, for example from <code><a href="read_spss.html">read_spss()</a></code>, gets the new one.</p>
+already has a tag, for example from <code><a href="read_spss.html">read_spss()</a></code>, gets the new one. A
+tag that the variable uses without a code, for example after
+<code><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows()</a></code> of waves with different codes, takes the code it is given:
+<code>set_na(both, trust = c(a = 97))</code> gives every <code>NA(a)</code> the code 97 for
+<code><a href="untag_na.html">untag_na()</a></code> and the export.</p>
 <p><code><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows()</a></code> takes the labels of missing types from the first data frame.
 If a type is labelled only in a later one, add its label afterwards with
 <code>val_labels(.add = TRUE)</code>.</p>

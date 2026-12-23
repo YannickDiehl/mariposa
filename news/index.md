@@ -41,6 +41,92 @@
     [`all_of()`](https://tidyselect.r-lib.org/reference/all_of.html)
     (`between = vars`) works as elsewhere but now gives dplyr’s
     deprecation warning.
+  - [`wilcoxon_test()`](https://YannickDiehl.github.io/mariposa/reference/wilcoxon_test.md)
+    needs exactly one variable for `x` and `y`. A selection of several
+    silently used the first one.
+  - `partial_cor(controls = )` and `linear_regression(predictors = )`
+    explain that an expression such as `log(age)` is not a variable
+    name.
+  - Errors about unknown variables name the function you called, not an
+    internal helper.
+
+- Analyses no longer count SPSS user-missing values as valid. Data read
+  with `haven::read_sav(user_na = TRUE)` keep them as codes such as 9
+  (“Refused”):
+  [`describe()`](https://YannickDiehl.github.io/mariposa/reference/describe.md),
+  [`frequency()`](https://YannickDiehl.github.io/mariposa/reference/frequency.md),
+  [`mann_whitney()`](https://YannickDiehl.github.io/mariposa/reference/mann_whitney.md),
+  [`reliability()`](https://YannickDiehl.github.io/mariposa/reference/reliability.md),
+  [`std()`](https://YannickDiehl.github.io/mariposa/reference/std.md),
+  [`row_means()`](https://YannickDiehl.github.io/mariposa/reference/row_means.md)
+  and others included them in their results. They are now missing types,
+  as with
+  [`read_spss()`](https://YannickDiehl.github.io/mariposa/reference/read_spss.md).
+  [`set_na()`](https://YannickDiehl.github.io/mariposa/reference/set_na.md)
+  and
+  [`strip_tags()`](https://YannickDiehl.github.io/mariposa/reference/strip_tags.md)
+  on such data no longer turn them into valid values, and
+  [`na_frequencies()`](https://YannickDiehl.github.io/mariposa/reference/na_frequencies.md)
+  and
+  [`codebook()`](https://YannickDiehl.github.io/mariposa/reference/codebook.md)
+  list them.
+
+- The tests with `group =` leave the group variable out when a selection
+  such as `where(is.numeric)` includes it, with a message.
+  [`oneway_anova()`](https://YannickDiehl.github.io/mariposa/reference/oneway_anova.md)
+  failed,
+  [`mann_whitney()`](https://YannickDiehl.github.io/mariposa/reference/mann_whitney.md)
+  and
+  [`kruskal_wallis()`](https://YannickDiehl.github.io/mariposa/reference/kruskal_wallis.md)
+  reported the group tested against itself.
+
+- A column named `.wt` or `.mu0` is used as it is in weighted
+  [`linear_regression()`](https://YannickDiehl.github.io/mariposa/reference/linear_regression.md),
+  [`logistic_regression()`](https://YannickDiehl.github.io/mariposa/reference/logistic_regression.md),
+  [`ancova()`](https://YannickDiehl.github.io/mariposa/reference/ancova.md)
+  and
+  [`factorial_anova()`](https://YannickDiehl.github.io/mariposa/reference/factorial_anova.md).
+  It was overwritten by the weights, so the model analysed the weights
+  instead.
+
+- [`ancova()`](https://YannickDiehl.github.io/mariposa/reference/ancova.md)
+  and
+  [`factorial_anova()`](https://YannickDiehl.github.io/mariposa/reference/factorial_anova.md)
+  explain that variable names with spaces or special characters need to
+  be renamed, and that the dependent variable cannot also be a factor or
+  covariate. They failed with a parse error.
+
+- `weights = w` with `w <- NULL`, the usual default of a wrapper
+  function, means unweighted, as in
+  [`lm()`](https://rdrr.io/r/stats/lm.html). It was an error.
+
+- [`linear_regression()`](https://YannickDiehl.github.io/mariposa/reference/linear_regression.md)
+  and
+  [`logistic_regression()`](https://YannickDiehl.github.io/mariposa/reference/logistic_regression.md)
+  explain a categorical predictor with only one category in the analysed
+  cases, for example after a filter. lm() failed with a localized error.
+
+- [`set_na()`](https://YannickDiehl.github.io/mariposa/reference/set_na.md)
+  and
+  [`val_labels()`](https://YannickDiehl.github.io/mariposa/reference/val_labels.md)
+  say how to address a column named like one of their arguments (`tag`,
+  `verbose`, `.add`, `drop_na`). The value went to the argument, and
+  [`val_labels()`](https://YannickDiehl.github.io/mariposa/reference/val_labels.md)
+  silently did nothing.
+
+- [`var_label()`](https://YannickDiehl.github.io/mariposa/reference/var_label.md),
+  [`val_labels()`](https://YannickDiehl.github.io/mariposa/reference/val_labels.md)
+  and
+  [`set_na()`](https://YannickDiehl.github.io/mariposa/reference/set_na.md)
+  work when called through a function that passes on `...`, and
+  [`set_na()`](https://YannickDiehl.github.io/mariposa/reference/set_na.md)
+  accepts `!!name := code` and `!!!codes`.
+
+- [`phi()`](https://YannickDiehl.github.io/mariposa/reference/phi.md),
+  [`cramers_v()`](https://YannickDiehl.github.io/mariposa/reference/phi.md),
+  [`goodman_gamma()`](https://YannickDiehl.github.io/mariposa/reference/phi.md)
+  and grouped regressions whose formula contains the grouping variable
+  give clear error messages.
 
 - [`frequency()`](https://YannickDiehl.github.io/mariposa/reference/frequency.md)
   and
@@ -75,9 +161,63 @@
   - `set_na(data, 97, 98)` keeps the label of a code that a variable
     defines but does not contain, also in later calls and in
     [`write_spss()`](https://YannickDiehl.github.io/mariposa/reference/write_spss.md).
+  - `set_na(data, 97, 98)` also converts the labels of codes that a
+    variable defines but does not contain when none of the codes occur
+    in it, or when it already has missing types.
+  - A missing type without a code, for example after
+    [`bind_rows()`](https://dplyr.tidyverse.org/reference/bind_rows.html)
+    of waves with different codes, can be given one:
+    `set_na(data, q = c(a = 97))`. A code that belongs to another type
+    is an error, so two types are never merged.
+    [`write_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/write_xlsx.md)
+    and
+    [`write_spss()`](https://YannickDiehl.github.io/mariposa/reference/write_spss.md)
+    warn about types without a code, which they write as empty cells or
+    system missing.
+  - Tags are the letters a to z and the digits 0 to 9, as documented.
+  - [`read_stata()`](https://YannickDiehl.github.io/mariposa/reference/read_stata.md),
+    [`read_sas()`](https://YannickDiehl.github.io/mariposa/reference/read_sas.md)
+    and
+    [`read_xpt()`](https://YannickDiehl.github.io/mariposa/reference/read_xpt.md)
+    accept chosen tags in `tag_na`, e.g. `tag_na = c(a = -9)`. The names
+    were ignored.
   - Codes for all variables and codes for single variables in one call,
     as in `set_na(data, -9, age = -1)`, are an error. The codes for all
     variables were ignored.
+
+- [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) and
+  [`broom::tidy()`](https://generics.r-lib.org/reference/tidy.html) of
+  [`frequency()`](https://YannickDiehl.github.io/mariposa/reference/frequency.md)
+  mark system-missing rows as missing when another variable or group of
+  the call has missing types.
+
+- [`copy_labels()`](https://YannickDiehl.github.io/mariposa/reference/copy_labels.md)
+  keeps a target’s own missing types when their tags stand for other
+  codes than in the source, for example after tags were swapped with
+  [`set_na()`](https://YannickDiehl.github.io/mariposa/reference/set_na.md).
+  [`untag_na()`](https://YannickDiehl.github.io/mariposa/reference/untag_na.md)
+  then returned the source’s codes. A source label goes to the target’s
+  type with the same code. A target with a type the source does not have
+  gets the labels too; it got none.
+
+- [`val_labels()`](https://YannickDiehl.github.io/mariposa/reference/val_labels.md)
+  puts a label given for a declared missing code, as in
+  `val_labels(data, q = c(Refused = 97))` after
+  [`set_na()`](https://YannickDiehl.github.io/mariposa/reference/set_na.md),
+  on its missing type. It labelled a valid value that no longer occurs.
+  Two labels for one code are an error.
+
+- [`write_stata()`](https://YannickDiehl.github.io/mariposa/reference/write_stata.md)
+  and
+  [`write_xpt()`](https://YannickDiehl.github.io/mariposa/reference/write_xpt.md)
+  explain that Stata and SAS store missing types only with the tags a to
+  z, instead of failing inside haven.
+
+- [`read_spss()`](https://YannickDiehl.github.io/mariposa/reference/read_spss.md)
+  treats labelled codes inside a missing range as missing types even
+  when no case has them; their labels stayed valid categories.
+  [`read_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/read_xlsx.md)
+  no longer gives unlabelled missing codes their code as label.
 
 - [`rec()`](https://YannickDiehl.github.io/mariposa/reference/rec.md),
   `to_numeric(keep_labels = TRUE)`,

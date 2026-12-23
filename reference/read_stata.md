@@ -33,10 +33,12 @@ read_stata(path, encoding = NULL, tag_na = NULL, verbose = FALSE)
 - tag_na:
 
   Numeric vector of values to treat as missing (e.g., `c(-9, -8, -42)`).
-  These values will be converted to tagged NAs across all numeric
-  variables. Use this when Stata files contain SPSS-style missing codes
-  stored as regular values. Default: `NULL` (only detect native Stata
-  extended missing values).
+  Name a code to choose its tag, as in
+  [`set_na()`](https://YannickDiehl.github.io/mariposa/reference/set_na.md):
+  `c(a = -9, b = -8)`. These values will be converted to tagged NAs
+  across all numeric variables. Use this when Stata files contain
+  SPSS-style missing codes stored as regular values. Default: `NULL`
+  (only detect native Stata extended missing values).
 
 - verbose:
 
@@ -117,6 +119,6 @@ if (requireNamespace("haven", quietly = TRUE)) {
 
   unlink(tmp)
 }
-#> ✔ Wrote 16 variables (2500 obs.) to file19a3186b59e2.dta
+#> ✔ Wrote 16 variables (2500 obs.) to file191656097485.dta
 # }
 ```
