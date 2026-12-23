@@ -429,6 +429,9 @@ codebook <- function(data, ..., weights = NULL,
   # Handle grouped data -- ungroup but record group vars
   grp_vars <- if (inherits(data, "grouped_df")) dplyr::group_vars(data) else NULL
   data <- dplyr::ungroup(data)
+  # SPSS user-missing values (haven::read_sav(user_na = TRUE)) as missing
+  # types, so they are listed under missing values, as with read_spss()
+  data <- .ensure_tagged_na_format(data)
 
   # Process weights
   weights_quo <- rlang::enquo(weights)

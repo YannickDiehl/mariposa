@@ -10,7 +10,8 @@ read_xpt(path, tag_na = NULL, verbose = FALSE)
 \item{path}{Path to a SAS transport file (\code{.xpt}).}
 
 \item{tag_na}{Numeric vector of values to treat as missing (e.g.,
-\code{c(-9, -8, -42)}). These values will be converted to tagged NAs across
+\code{c(-9, -8, -42)}). Name a code to choose its tag, as in \code{\link[=set_na]{set_na()}}:
+\code{c(a = -9, b = -8)}. These values will be converted to tagged NAs across
 all numeric variables. Default: \code{NULL} (only detect native SAS special
 missing values).}
 

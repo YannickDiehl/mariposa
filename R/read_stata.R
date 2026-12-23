@@ -16,7 +16,8 @@
 #'   encoding detection is used. Generally only needed for Stata 13 files and
 #'   earlier.
 #' @param tag_na Numeric vector of values to treat as missing (e.g.,
-#'   `c(-9, -8, -42)`). These values will be converted to tagged NAs across
+#'   `c(-9, -8, -42)`). Name a code to choose its tag, as in [set_na()]:
+#'   `c(a = -9, b = -8)`. These values will be converted to tagged NAs across
 #'   all numeric variables. Use this when Stata files contain SPSS-style missing
 #'   codes stored as regular values. Default: `NULL` (only detect native Stata
 #'   extended missing values).
@@ -91,7 +92,9 @@ read_stata <- function(path, encoding = NULL, tag_na = NULL, verbose = FALSE) {
 
   # Step 2: Convert user-specified missing values to tagged NAs
   if (!is.null(tag_na)) {
-    data <- .tag_user_missing_values(data, tag_na, "stata", verbose)
+    spec <- .parse_na_values(tag_na)
+    data <- .tag_user_missing_values(data, spec$values, "stata", verbose,
+                                     tags = spec$tags)
   }
 
   data

@@ -389,9 +389,9 @@ read_xlsx <- function(path, sheet = NULL, labels = TRUE,
     missing_codes <- missing_codes[ok]
     missing_lbls  <- missing_lbls[ok]
 
-    # Replace NA labels with the value as string
-    na_lbl <- is.na(missing_lbls)
-    if (any(na_lbl)) missing_lbls[na_lbl] <- as.character(missing_codes[na_lbl])
+    # A missing code without a label stays unlabelled (it used to get its
+    # own code as label, which a round trip then added to the data)
+    missing_lbls[is.na(missing_lbls)] <- ""
 
     # Resolve overlap: a code listed as both valid and missing is treated as missing
     # (transfer label from valid to missing if missing has no label)
@@ -433,6 +433,7 @@ read_xlsx <- function(path, sheet = NULL, labels = TRUE,
 
       # Build tagged NA labels
       tagged_na_labels <- stats::setNames(tagged_nas, missing_lbls)
+      tagged_na_labels <- tagged_na_labels[nzchar(missing_lbls)]
       na_tag_map <- stats::setNames(missing_codes, tag_chars)
       has_tagged <- TRUE
     }

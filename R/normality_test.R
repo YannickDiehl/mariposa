@@ -137,6 +137,7 @@ normality_test <- function(data, ...) {
   }
 
   vars <- .process_variables(data, ...)
+  data <- .ensure_tagged_na_format(data)
   var_names <- names(vars)
 
   for (v in var_names) {

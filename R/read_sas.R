@@ -19,7 +19,8 @@
 #' @param catalog_encoding Character encoding for the catalog file. If `NULL`,
 #'   the same encoding as the data file is used.
 #' @param tag_na Numeric vector of values to treat as missing (e.g.,
-#'   `c(-9, -8, -42)`). These values will be converted to tagged NAs across
+#'   `c(-9, -8, -42)`). Name a code to choose its tag, as in [set_na()]:
+#'   `c(a = -9, b = -8)`. These values will be converted to tagged NAs across
 #'   all numeric variables. Use this when SAS files contain missing codes
 #'   stored as regular values. Default: `NULL` (only detect native SAS
 #'   special missing values).
@@ -108,7 +109,9 @@ read_sas <- function(path, catalog_file = NULL, encoding = NULL,
 
   # Step 2: Convert user-specified missing values to tagged NAs
   if (!is.null(tag_na)) {
-    data <- .tag_user_missing_values(data, tag_na, "sas", verbose)
+    spec <- .parse_na_values(tag_na)
+    data <- .tag_user_missing_values(data, spec$values, "sas", verbose,
+                                     tags = spec$tags)
   }
 
   data
@@ -126,7 +129,8 @@ read_sas <- function(path, catalog_file = NULL, encoding = NULL,
 #'
 #' @param path Path to a SAS transport file (`.xpt`).
 #' @param tag_na Numeric vector of values to treat as missing (e.g.,
-#'   `c(-9, -8, -42)`). These values will be converted to tagged NAs across
+#'   `c(-9, -8, -42)`). Name a code to choose its tag, as in [set_na()]:
+#'   `c(a = -9, b = -8)`. These values will be converted to tagged NAs across
 #'   all numeric variables. Default: `NULL` (only detect native SAS special
 #'   missing values).
 #' @param verbose If `TRUE`, prints a message summarizing how many variables
@@ -179,7 +183,9 @@ read_xpt <- function(path, tag_na = NULL, verbose = FALSE) {
 
   # Step 2: Convert user-specified missing values to tagged NAs
   if (!is.null(tag_na)) {
-    data <- .tag_user_missing_values(data, tag_na, "sas", verbose)
+    spec <- .parse_na_values(tag_na)
+    data <- .tag_user_missing_values(data, spec$values, "sas", verbose,
+                                     tags = spec$tags)
   }
 
   data

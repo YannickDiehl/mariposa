@@ -127,6 +127,7 @@ write_xpt <- function(data, path, version = 5, name = NULL) {
 
   # Prepare data: ensure tagged NAs are in haven format, clean up attributes
   export_data <- .prepare_for_xpt(data)
+  .check_export_tags(export_data, "SAS", c(letters, LETTERS))
 
   haven::write_xpt(export_data, path = path, version = version, name = name)
 
@@ -200,6 +201,28 @@ write_xpt <- function(data, path, version = 5, name = NULL) {
   }
 
   data
+}
+
+
+#' Stata and SAS store missing types only as .a to .z
+#'
+#' Tags chosen with set_na() (digits) or assigned by read_spss() from the
+#' 27th code of a missing range on failed inside haven with "A provided tag
+#' value was outside the range of allowed values".
+#' @noRd
+.check_export_tags <- function(data, format, allowed,
+                               call = rlang::caller_env()) {
+  bad <- lapply(data, function(v) setdiff(.tags_in(v), allowed))
+  bad <- bad[lengths(bad) > 0L]
+  if (length(bad) == 0L) return(invisible(TRUE))
+  vars <- names(bad)
+  tags <- unique(unlist(bad))
+  example <- paste0("set_na(data, ", vars[1], " = c(a = ...))")
+  cli::cli_abort(c(
+    "{format} files store missing types only with the tags a to z.",
+    "x" = "{.var {vars}} use{?s/} the tag{?s} {.val {tags}}.",
+    "i" = "Give the types letters first, e.g. {.code {example}} with the type's code, or remove them with {.fn strip_tags}."
+  ), call = call)
 }
 
 

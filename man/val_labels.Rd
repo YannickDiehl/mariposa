@@ -55,7 +55,8 @@ By default, SET mode replaces all existing value labels. Use \code{.add = TRUE}
 to keep existing labels and only add new ones. If a value already has a
 label, the new label overwrites it. Missing types (tagged NAs) are matched
 by their tag: \code{c("Unsure" = haven::tagged_na("b"))} changes the label of
-\code{NA(b)} only.
+\code{NA(b)} only. A code that was declared missing with \code{\link[=set_na]{set_na()}} can also be
+labelled by its code, e.g. \code{c("Refused" = 97)}.
 
 Value labels belong to numeric codes: setting them on a factor or a
 character column is an error (convert it with \code{\link[=to_labelled]{to_labelled()}} first).

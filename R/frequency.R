@@ -737,14 +737,25 @@ process_variables <- function(data, var_names, w_name, sort_frq, show_na = TRUE,
     all_cols <- unique(unlist(lapply(frequencies_list, names)))
     frequencies_list <- lapply(frequencies_list, function(df) {
       missing_cols <- setdiff(all_cols, names(df))
-      for (mc in missing_cols) {
-        df[[mc]] <- rep(if (mc == "is_na_row") FALSE else NA, nrow(df))
-      }
-      df[all_cols]
+      .fre_fill_cols(df, missing_cols)[all_cols]
     })
   }
 
   list(frequencies = do.call(rbind, frequencies_list), stats = do.call(rbind, stats_list))
+}
+
+# Tables of variables (or groups) without missing types lack the tagged-NA
+# columns. Their NA row is system missing: filling is_na_row with FALSE
+# made as.data.frame() report it as a valid category.
+.fre_fill_cols <- function(df, cols) {
+  for (mc in cols) {
+    df[[mc]] <- switch(mc,
+      is_na_row = is.na(df$value),
+      na_display_value = ifelse(is.na(df$value), "NA", NA_character_),
+      rep(NA, nrow(df))
+    )
+  }
+  df
 }
 
 # Helper function: Calculate frequencies for ungrouped data
@@ -775,10 +786,7 @@ calculate_grouped_frequencies <- function(data, var_names, w_name, sort_frq, sho
     all_cols <- unique(unlist(lapply(freq_parts, names)))
     freq_parts <- lapply(freq_parts, function(df) {
       missing_cols <- setdiff(all_cols, names(df))
-      for (mc in missing_cols) {
-        df[[mc]] <- rep(if (mc == "is_na_row") FALSE else NA, nrow(df))
-      }
-      df[all_cols]
+      .fre_fill_cols(df, missing_cols)[all_cols]
     })
   }
 

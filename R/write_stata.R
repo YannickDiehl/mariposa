@@ -83,6 +83,7 @@ write_stata <- function(data, path, version = 14) {
 
   # Prepare data: ensure tagged NAs are in haven format, clean up attributes
   export_data <- .prepare_for_stata(data)
+  .check_export_tags(export_data, "Stata", letters)
 
   haven::write_dta(export_data, path = path, version = version)
 

@@ -131,6 +131,7 @@ write_xlsx.data.frame <- function(x, file, labels = TRUE,
 
   # Convert haven_labelled_spss to tagged NA format for proper roundtripping
   x <- .ensure_tagged_na_format(x)
+  .warn_uncoded_types(x, "empty cells")
 
   wb <- openxlsx2::wb_workbook()
 
@@ -249,6 +250,7 @@ write_xlsx.list <- function(x, file, labels = TRUE, overwrite = TRUE, ...) {
     } else if (is.data.frame(el)) {
       # Data frame: standard export with header styling
       el <- .ensure_tagged_na_format(el)
+      .warn_uncoded_types(el, "empty cells")
       .write_sheet(wb, sheet_name, el)
     }
   }

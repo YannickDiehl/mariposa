@@ -234,6 +234,8 @@ read_por <- function(path, tag_na = TRUE, verbose = FALSE) {
 #' @return The modified tibble with tagged NAs.
 #' @noRd
 .tag_spss_missing_values <- function(data, verbose) {
+  # Labelled data restored with readRDS() need haven's vctrs methods
+  .ensure_haven(data)
   n_converted <- 0L
   n_vars_converted <- 0L
 
@@ -259,7 +261,13 @@ read_por <- function(path, tag_na = TRUE, verbose = FALSE) {
     if (!is.null(na_range)) {
       range_lo <- na_range[1]
       range_hi <- na_range[2]
-      vals_in_range <- unique(raw[!is.na(raw) & raw >= range_lo & raw <= range_hi])
+      # Codes in the range that occur, and labelled ones that do not (their
+      # label used to stay a valid label, e.g. "Filter" = -2 as a category)
+      lab_vals <- if (is.numeric(labels)) as.double(.plain_numeric(labels))
+      vals_in_range <- unique(c(raw, lab_vals))
+      vals_in_range <- vals_in_range[!is.na(vals_in_range) &
+                                       vals_in_range >= range_lo &
+                                       vals_in_range <= range_hi]
       missing_vals <- c(missing_vals, vals_in_range)
     }
 
@@ -382,92 +390,48 @@ read_por <- function(path, tag_na = TRUE, verbose = FALSE) {
     tag_chars <- tag_chars[!is.na(tag_chars)]
   }
 
-  # Pre-compute tagged NAs once (same for all variables)
-  tagged_nas <- haven::tagged_na(tag_chars)
-  names(tagged_nas) <- as.character(missing_values)
-
   n_converted <- 0L
   n_vars_converted <- 0L
 
   for (i in seq_len(ncol(data))) {
     x <- data[[i]]
     if (!is.numeric(x)) next
+    # SPSS user-missing values become missing types first (see set_na()), so
+    # the new codes get tags those types do not use
+    if (inherits(x, "haven_labelled_spss")) {
+      x <- .tag_spss_missing_values(tibble::tibble(x = x), verbose = FALSE)$x
+    }
 
     raw <- as.double(.plain_numeric(x))
     labels <- attr(x, "labels", exact = TRUE)
 
-    # Columns that already have missing types (an earlier set_na(), native
-    # Stata/SAS tags) keep them; the new codes get tags that are still free
-    if (!is.null(attr(x, "na_tag_map", exact = TRUE)) ||
-        length(.tags_in(x)) > 0L || length(.tags_in(labels)) > 0L) {
-      present <- missing_values %in% raw |
-        (!is.na(tags) & missing_values %in% attr(x, "na_tag_map", exact = TRUE))
-      if (any(present)) {
-        codes <- stats::setNames(missing_values, ifelse(is.na(tags), "", tags))
-        data[[i]] <- .set_na_vec(x, codes[present], var_name = names(data)[i],
-                                 reserved = tags, call = call)
-        n_converted <- n_converted + sum(raw %in% missing_values)
-        n_vars_converted <- n_vars_converted + 1L
-      }
-      next
+    # The codes of this column: those that occur, those with a value label
+    # (a label without its code was left as a valid label) and those the
+    # column already maps (a chosen tag moves them)
+    lab_vals <- if (is.numeric(labels)) as.double(.plain_numeric(labels))
+    tag_map <- attr(x, "na_tag_map", exact = TRUE)
+    uncoded <- setdiff(c(.tags_in(x), .tags_in(labels)), names(tag_map))
+    relevant <- missing_values %in% raw | missing_values %in% lab_vals |
+      (!is.na(tags) & (missing_values %in% tag_map | tags %in% uncoded))
+    if (!any(relevant)) next
+
+    if (!is.null(tag_map) || length(.tags_in(x)) > 0L ||
+        length(.tags_in(labels)) > 0L) {
+      # Columns that already have missing types (an earlier set_na(), native
+      # Stata/SAS tags) keep them; the new codes get tags that are still free
+      codes <- stats::setNames(missing_values, ifelse(is.na(tags), "", tags))
+      new_x <- .set_na_vec(x, codes[relevant], var_name = names(data)[i],
+                           reserved = tags, call = call)
+    } else {
+      # Same tag for a code in every column
+      codes <- stats::setNames(missing_values, tag_chars)
+      new_x <- .set_na_vec(x, codes[relevant], var_name = names(data)[i],
+                           pool_tags = TRUE, call = call)
+      attr(new_x, "na_tag_format") <- format
     }
-
-    # Find which missing values actually occur in this column
-    present_idx <- which(vapply(
-      missing_values,
-      function(mv) any(!is.na(raw) & raw == mv),
-      logical(1)
-    ))
-    if (length(present_idx) == 0L) next
-
-    # Replace matching values with tagged NAs
-    for (j in present_idx) {
-      mask <- !is.na(raw) & raw == missing_values[j]
-      n_matches <- sum(mask)
-      if (n_matches > 0L) {
-        raw[mask] <- tagged_nas[j]
-        n_converted <- n_converted + n_matches
-      }
-    }
-
-    # Update value labels: replace missing-value labels with tagged NA equivalents
-    if (!is.null(labels)) {
-      is_missing_label <- labels %in% missing_values
-      valid_labels   <- labels[!is_missing_label]
-      missing_labels <- labels[is_missing_label]
-
-      new_missing_labels <- numeric(0)
-      for (ml in seq_along(missing_labels)) {
-        val <- unname(missing_labels[ml])
-        idx <- match(val, missing_values)
-        if (!is.na(idx)) {
-          tna <- tagged_nas[idx]
-          names(tna) <- names(missing_labels)[ml]
-          new_missing_labels <- c(new_missing_labels, tna)
-        }
-      }
-
-      labels <- .sort_na_labels(c(valid_labels, new_missing_labels))
-    }
-
-    # Rebuild as haven_labelled vector
-    new_x <- haven::labelled(
-      raw,
-      labels = labels,
-      label = attr(x, "label", exact = TRUE)
-    )
-
-    # Store tag-to-code mapping (numeric, like SPSS) for the codes of this
-    # column: those that occur and those whose label was converted above.
-    # A converted label without its code was lost in write_spss().
-    mapped <- seq_along(missing_values) %in% present_idx |
-      tag_chars %in% .tags_in(labels)
-    attr(new_x, "na_tag_map") <- stats::setNames(
-      missing_values[mapped], tag_chars[mapped]
-    )
-    attr(new_x, "na_tag_format") <- format
-
+    if (identical(new_x, x)) next
     data[[i]] <- new_x
+    n_converted <- n_converted + sum(raw %in% missing_values[relevant])
     n_vars_converted <- n_vars_converted + 1L
   }
 
@@ -648,6 +612,9 @@ na_frequencies <- function(x, ...) {
 #' Missing-type table of one numeric vector (see na_frequencies())
 #' @noRd
 .na_frequency_table <- function(x, var_name = "x") {
+  if (inherits(x, "haven_labelled_spss")) {
+    x <- .tag_spss_missing_values(tibble::tibble(x = x), verbose = FALSE)$x
+  }
   tag_map <- attr(x, "na_tag_map", exact = TRUE)
   labels  <- attr(x, "labels", exact = TRUE)
   numeric_codes <- is.null(tag_map) || is.numeric(tag_map)
@@ -832,6 +799,10 @@ strip_tags <- function(x, ...) {
                        rlang::expr(c(...))))
   }
   .check_tag_input(x, "strip_tags")
+  # SPSS user-missing values are missing, not valid values
+  if (inherits(x, "haven_labelled_spss")) {
+    x <- .tag_spss_missing_values(tibble::tibble(x = x), verbose = FALSE)$x
+  }
   labels <- attr(x, "labels", exact = TRUE)
   .with_label_meta(
     x, x,

@@ -264,6 +264,8 @@ row_count <- function(data, ..., count, na.rm = TRUE) {
 .row_op_matrix <- function(data, ..., call = rlang::caller_env()) {
   dots <- rlang::enquos(...)
   fn <- rlang::call_name(rlang::frame_call(call)) %||% "row_means"
+  # SPSS user-missing values (haven::read_sav(user_na = TRUE)) are missing
+  if (is.data.frame(data)) data <- .ensure_tagged_na_format(data)
 
   # Inside a grouped mutate(), `.` is the whole data set while the result
   # must have one value per row of the current group: dplyr then aborts

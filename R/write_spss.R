@@ -225,13 +225,36 @@ write_spss <- function(data, path, compress = c("byte", "none", "zsav")) {
   }
 
   if (length(orphaned) > 0L) {
-    cli::cli_warn(c(
-      "Tagged missing values without a code map in {.var {orphaned}} are written as system missing.",
-      "i" = "The map is lost by arithmetic on an imported variable; {.fn rec} keeps it (e.g. {.code rec(x, rules = \"rev\")})."
-    ))
+    .warn_uncoded_types(orphaned, "system missing")
   }
 
   data
+}
+
+
+#' Warn about missing types that an export cannot write
+#'
+#' SPSS and Excel store missing types as codes. Types without a code (after
+#' bind_rows() of waves with different codes, arithmetic, haven::tagged_na())
+#' are written as system missing or empty cells.
+#' @param x A data frame, or the names of the affected variables
+#' @param as What they are written as
+#' @noRd
+.warn_uncoded_types <- function(x, as) {
+  vars <- if (is.data.frame(x)) {
+    names(x)[vapply(x, function(v) {
+      tags <- .tags_in(v)
+      map <- attr(v, "na_tag_map", exact = TRUE)
+      length(tags) > 0L && !all(tags %in% names(map[!is.na(suppressWarnings(as.numeric(map)))]))
+    }, logical(1))]
+  } else x
+  if (length(vars) == 0L) return(invisible(FALSE))
+  example <- paste0("set_na(data, ", vars[1], " = c(<tag> = <code>))")
+  cli::cli_warn(c(
+    "Missing types without a code in {.var {vars}} are written as {as}.",
+    "i" = "Give each type an unused code first with {.code {example}}; {.fn na_frequencies} lists the types."
+  ), call = rlang::caller_env())
+  invisible(TRUE)
 }
 
 

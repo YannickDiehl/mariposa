@@ -28,6 +28,14 @@
   * Errors about unknown variables name the function you called, not an
     internal helper.
 
+* Analyses no longer count SPSS user-missing values as valid. Data read with
+  `haven::read_sav(user_na = TRUE)` keep them as codes such as 9 ("Refused"):
+  `describe()`, `frequency()`, `mann_whitney()`, `reliability()`, `std()`,
+  `row_means()` and others included them in their results. They are now
+  missing types, as with `read_spss()`. `set_na()` and `strip_tags()` on
+  such data no longer turn them into valid values, and `na_frequencies()` and
+  `codebook()` list them.
+
 * The tests with `group = ` leave the group variable out when a selection
   such as `where(is.numeric)` includes it, with a message. `oneway_anova()`
   failed, `mann_whitney()` and `kruskal_wallis()` reported the group tested
@@ -78,9 +86,42 @@
   * A code that was declared missing before and occurs again is set missing.
   * `set_na(data, 97, 98)` keeps the label of a code that a variable defines
     but does not contain, also in later calls and in `write_spss()`.
+  * `set_na(data, 97, 98)` also converts the labels of codes that a variable
+    defines but does not contain when none of the codes occur in it, or when
+    it already has missing types.
+  * A missing type without a code, for example after `bind_rows()` of waves
+    with different codes, can be given one: `set_na(data, q = c(a = 97))`.
+    A code that belongs to another type is an error, so two types are never
+    merged. `write_xlsx()` and `write_spss()` warn about types without a code, which
+    they write as empty cells or system missing.
+  * Tags are the letters a to z and the digits 0 to 9, as documented.
+  * `read_stata()`, `read_sas()` and `read_xpt()` accept chosen tags in
+    `tag_na`, e.g. `tag_na = c(a = -9)`. The names were ignored.
   * Codes for all variables and codes for single variables in one call, as in
     `set_na(data, -9, age = -1)`, are an error. The codes for all variables
     were ignored.
+
+* `as.data.frame()` and `broom::tidy()` of `frequency()` mark system-missing
+  rows as missing when another variable or group of the call has missing
+  types.
+
+* `copy_labels()` keeps a target's own missing types when their tags stand
+  for other codes than in the source, for example after tags were swapped
+  with `set_na()`. `untag_na()` then returned the source's codes. A source
+  label goes to the target's type with the same code. A target with a type
+  the source does not have gets the labels too; it got none.
+
+* `val_labels()` puts a label given for a declared missing code, as in
+  `val_labels(data, q = c(Refused = 97))` after `set_na()`, on its missing
+  type. It labelled a valid value that no longer occurs.
+  Two labels for one code are an error.
+
+* `write_stata()` and `write_xpt()` explain that Stata and SAS store missing
+  types only with the tags a to z, instead of failing inside haven.
+
+* `read_spss()` treats labelled codes inside a missing range as missing types
+  even when no case has them; their labels stayed valid categories.
+  `read_xlsx()` no longer gives unlabelled missing codes their code as label.
 
 * `rec()`, `to_numeric(keep_labels = TRUE)`, `to_labelled()`,
   `set_na(tag = FALSE)` and `copy_labels()` keep tagged NAs and their labels

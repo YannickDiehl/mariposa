@@ -61,7 +61,11 @@ wave2 <- set_na(wave2, trust = c(a = -9, b = -8))
 
 After \code{bind_rows(wave1, wave2)}, \code{NA(a)} then stands for the same type in
 both waves. Codes without a name get one of the remaining tags. A code that
-already has a tag, for example from \code{\link[=read_spss]{read_spss()}}, gets the new one.
+already has a tag, for example from \code{\link[=read_spss]{read_spss()}}, gets the new one. A
+tag that the variable uses without a code, for example after
+\code{bind_rows()} of waves with different codes, takes the code it is given:
+\code{set_na(both, trust = c(a = 97))} gives every \code{NA(a)} the code 97 for
+\code{\link[=untag_na]{untag_na()}} and the export.
 
 \code{bind_rows()} takes the labels of missing types from the first data frame.
 If a type is labelled only in a later one, add its label afterwards with

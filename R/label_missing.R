@@ -61,7 +61,11 @@
 #'
 #' After `bind_rows(wave1, wave2)`, `NA(a)` then stands for the same type in
 #' both waves. Codes without a name get one of the remaining tags. A code that
-#' already has a tag, for example from [read_spss()], gets the new one.
+#' already has a tag, for example from [read_spss()], gets the new one. A
+#' tag that the variable uses without a code, for example after
+#' `bind_rows()` of waves with different codes, takes the code it is given:
+#' `set_na(both, trust = c(a = 97))` gives every `NA(a)` the code 97 for
+#' [untag_na()] and the export.
 #'
 #' `bind_rows()` takes the labels of missing types from the first data frame.
 #' If a type is labelled only in a later one, add its label afterwards with
@@ -229,7 +233,8 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
 #' @param na_values Numeric codes; names are tags, e.g. `c(a = 97, 98)`
 #' @return List: `values` (sorted, unique) and `tags` (NA = assign one)
 #' @noRd
-.parse_na_values <- function(na_values, call = rlang::caller_env()) {
+.parse_na_values <- function(na_values, valid = c(letters, as.character(0:9)),
+                             call = rlang::caller_env()) {
   tags <- names(na_values) %||% rep("", length(na_values))
   tags[!nzchar(tags)] <- NA_character_
   values <- as.double(.plain_numeric(na_values))
@@ -247,7 +252,7 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
       ), call = call)
     }
     cli::cli_warn(c(
-      "The name{?s} {.val {tags[long]}} {?is/are} ignored by {.fn set_na}.",
+      "The name{?s} {.val {tags[long]}} {?is/are} ignored.",
       "i" = "Name a code with a single character to choose its tag, e.g. {.code {example}}. Use {.fn val_labels} for labels."
     ))
     tags[long] <- NA_character_
@@ -256,7 +261,7 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
 
   # haven stores tags in lower case
   tags <- tolower(tags)
-  invalid <- given & !tags %in% c(.na_tag_pool(), "_")
+  invalid <- given & !tags %in% valid
   if (any(invalid)) {
     cli::cli_abort(c(
       "{.val {tags[invalid]}} cannot be used as {?a tag/tags}.",
@@ -298,7 +303,16 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
 #' @noRd
 .check_tags_free <- function(tags, old_tags, x, code_map, var_name,
                              call = rlang::caller_env()) {
-  in_use <- c(names(attr(x, "na_tag_map", exact = TRUE)), .tags_in(x))
+  tag_map <- attr(x, "na_tag_map", exact = TRUE)
+  in_use <- c(names(tag_map), .tags_in(x))
+  # A type without a code (bound waves, haven::tagged_na()) takes the code
+  # it is given, unless that code belongs to another type: moving it would
+  # merge the two types. A native Stata/SAS map cannot hold numeric codes.
+  if (is.null(tag_map) || is.numeric(tag_map)) {
+    uncoded <- setdiff(in_use, names(tag_map))
+    takes_other <- !is.na(tags) & tags %in% uncoded & !is.na(old_tags)
+    in_use <- c(intersect(in_use, names(tag_map)), tags[takes_other])
+  }
   in_use <- setdiff(in_use, old_tags[!is.na(tags)])
   clash <- intersect(tags, tolower(in_use))
   if (length(clash) == 0L) return(invisible(TRUE))
@@ -325,9 +339,10 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
 #'
 #' @param na_values Numeric codes, named with tags to choose them
 #' @param reserved Tags that automatic assignment must not use
+#' @param pool_tags Accept every tag of .na_tag_pool() (internal callers)
 #' @noRd
 .set_na_vec <- function(x, na_values, tag = TRUE, verbose = FALSE,
-                        var_name = "x", reserved = NULL,
+                        var_name = "x", reserved = NULL, pool_tags = FALSE,
                         call = rlang::caller_env()) {
   if (is.factor(x)) {
     cli::cli_warn(c(
@@ -337,6 +352,12 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
     return(x)
   }
   if (!is.numeric(x)) return(x)
+  # SPSS user-missing values (haven::read_sav(user_na = TRUE)) become missing
+  # types first, as in read_spss(): haven::labelled() below drops na_values
+  # and na_range, which turned them into valid values
+  if (inherits(x, "haven_labelled_spss")) {
+    x <- .tag_spss_missing_values(tibble::tibble(x = x), verbose = FALSE)$x
+  }
 
   if (!isTRUE(tag)) {
     na_values <- sort(unique(na_values))
@@ -376,7 +397,11 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
   raw <- as.double(.plain_numeric(x))
   labels <- attr(x, "labels", exact = TRUE)
 
-  spec <- .parse_na_values(na_values, call = call)
+  # Internal callers pass tags of the whole pool (62 per variable)
+  spec <- .parse_na_values(
+    na_values, valid = if (pool_tags) .na_tag_pool() else c(letters, as.character(0:9)),
+    call = call
+  )
   na_values <- spec$values
   if (length(na_values) == 0L) return(x)
 

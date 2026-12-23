@@ -123,10 +123,11 @@ test_that("val_labels(.add = TRUE) matches tagged NAs by tag (#23)", {
                    c("9" = "No-one", a = "Refused", b = "Unsure"))
   expect_identical(add("Not asked" = tna("c")),
                    c("9" = "No-one", a = "Refused", b = "Do not know", c = "Not asked"))
+  # valid labels first, missing types in tag order
   expect_identical(add(None = 9, Declined = tna("a")),
-                   c(b = "Do not know", "9" = "None", a = "Declined"))
+                   c("9" = "None", a = "Declined", b = "Do not know"))
   expect_identical(add(Other = 1),
-                   c("9" = "No-one", a = "Refused", b = "Do not know", "1" = "Other"))
+                   c("9" = "No-one", "1" = "Other", a = "Refused", b = "Do not know"))
 })
 
 
@@ -333,6 +334,8 @@ test_that("set_na() rejects tags that would merge or lose missing types", {
   expect_error(set_na(coded(), c(a = 97, b = 97)), "more than one tag")
   expect_error(set_na(set_na(coded(), 97, 98), c(b = 97)), "belongs to code 98")
   native <- haven::labelled(c(tna("a"), 97), c(Refused = tna("a")))
+  attr(native, "na_tag_map") <- c(a = ".a")
+  attr(native, "na_tag_format") <- "stata"
   expect_error(set_na(native, c(a = 97)), "another missing type")
   expect_error(set_na(data.frame(v = native), c(a = 97)), "of `v`")
   expect_identical(tags(set_na(native, c(b = 97))), c("a", "b"))
@@ -375,4 +378,147 @@ test_that("copy_labels() restores labels without na_tag_map", {
   # tags the source does not know still block the copy
   other <- data.frame(x = c(9, tna("z")))
   expect_null(attr(copy_labels(other, source)$x, "labels"))
+})
+
+
+# ---- found by independent testing ---------------------------------------------
+
+spss_input <- function() {
+  haven::labelled_spss(c(1, 2, 2, 9), labels = c(One = 1, Refused = 9),
+                       na_values = 9)
+}
+
+test_that("SPSS user-missing values stay missing", {
+  d <- data.frame(x = spss_input())
+  for (out in list(set_na(d, x = c(b = 8))$x, set_na(d$x, 8), set_na(d, 2)$x,
+                   set_na(d, x = 2, tag = FALSE)$x)) {
+    expect_true(is.na(out[4]))
+    expect_identical(names(attr(out, "labels"))[is.na(attr(out, "labels"))],
+                     "Refused")
+  }
+  expect_equal(describe(d, x)$results$x_Mean, 5 / 3)
+  rows <- missing_rows(frequency(d, x))
+  expect_identical(rows$label[1], "Refused")
+  expect_equal(sum(frequency(d, x)$results$freq[!frequency(d, x)$results$is_na_row &
+                                                 !is.na(frequency(d, x)$results$value)]), 3)
+})
+
+test_that("as.data.frame() of frequency() flags every missing row", {
+  dd <- tibble::tibble(b = c(1, 2, NA, 3, 3),
+                       e = set_na(c(1, 1, 9, 8, 9), c(n = 9, m = 8)))
+  out <- as.data.frame(frequency(dd, b, e))
+  expect_identical(out$missing[out$Variable == "b" & is.na(out$value)], TRUE)
+})
+
+test_that("the unnamed set_na() form converts labels of codes that do not occur", {
+  d <- data.frame(
+    v = haven::labelled(c(1, 2, 97, 1), c(Yes = 1, No = 2, Ref = 97, DK = 98)),
+    u = haven::labelled(c(1, 2, 2, 1), c(Yes = 1, No = 2, Ref = 97, DK = 98))
+  )
+  for (x in list(set_na(d, 97, 98)$u, set_na(set_na(d, 97), 98)$v)) {
+    expect_identical(attr(x, "na_tag_map"), c(a = 97, b = 98))
+    labels <- attr(x, "labels")
+    expect_identical(tags(labels[c("Ref", "DK")]), c("a", "b"))
+  }
+})
+
+test_that("a missing type without a code can be given one", {
+  w1 <- set_na(data.frame(q = haven::labelled(c(1, 97, 98), c(Ref = 97, DK = 98))),
+               q = c(r = 97, d = 98))
+  w2 <- set_na(data.frame(q = c(-9, 2, -8)), q = c(r = -9, d = -8))
+  both <- dplyr::bind_rows(w1, w2)
+  path <- withr::local_tempfile(fileext = ".xlsx")
+  expect_warning(write_xlsx(both, path), "without a code")
+
+  coded <- set_na(both, q = c(r = 97, d = 98))
+  expect_identical(tags(coded$q), tags(both$q))
+  expect_equal(as.numeric(untag_na(coded$q)), c(1, 97, 98, 97, 2, 98))
+  expect_no_warning(write_xlsx(coded, path))
+  expect_equal(as.numeric(untag_na(read_xlsx(path)$q)), c(1, 97, 98, 97, 2, 98))
+})
+
+test_that("Stata and SAS export explain tags they cannot store", {
+  s <- set_na(data.frame(q = c(1, 98)), q = c("1" = 98))
+  expect_error(write_stata(s, withr::local_tempfile(fileext = ".dta")),
+               "only with the tags a to z")
+  expect_error(write_xpt(s, withr::local_tempfile(fileext = ".xpt")),
+               "only with the tags a to z")
+  expect_error(set_na(c(1, 97), c("!" = 97)), "cannot be used")
+})
+
+test_that("copy_labels() keeps the target's own missing types", {
+  d <- data.frame(q = haven::labelled(c(1, 2, 97, 98, 99, 3, 97),
+                                      c(Lo = 1, Hi = 3, Ref = 97, DK = 98, NAP = 99)))
+  s <- set_na(d, q = c(a = 97, b = 98, c = 99))
+  swapped <- set_na(s, q = c(b = 97, a = 98))
+  out <- copy_labels(swapped, s)
+  expect_equal(as.numeric(untag_na(out$q)), c(1, 2, 97, 98, 99, 3, 97))
+  labels <- attr(out$q, "labels")
+  expect_identical(tags(labels[c("Ref", "DK", "NAP")]), c("b", "a", "c"))
+})
+
+test_that("val_labels() labels a declared missing code by its code", {
+  s <- set_na(data.frame(q = c(1, 97, 97, 2)), q = c(a = 97))
+  out <- val_labels(s, q = c(Refused = 97, Yes = 1), .add = TRUE)
+  expect_identical(names(attr(out$q, "labels")), c("Yes", "Refused"))
+  expect_identical(tags(attr(out$q, "labels")), c(NA, "a"))
+  expect_identical(missing_rows(frequency(out, q))$label[1], "Refused")
+})
+
+test_that("readers take chosen tags and keep missing labels", {
+  dta <- withr::local_tempfile(fileext = ".dta")
+  haven::write_dta(data.frame(x = c(1, -9, -8)), dta)
+  expect_identical(tags(read_stata(dta, tag_na = c(r = -9, -8))$x), c(NA, "r", "a"))
+
+  sav <- withr::local_tempfile(fileext = ".sav")
+  haven::write_sav(data.frame(x = haven::labelled_spss(
+    c(1, 2, -1), c(A = 1, Filter = -2, KA = -1), na_range = c(-9, -1))), sav)
+  labels <- attr(read_spss(sav)$x, "labels")
+  expect_identical(names(labels)[!is.na(labels)], "A")
+
+  xl <- withr::local_tempfile(fileext = ".xlsx")
+  write_xlsx(set_na(data.frame(x = c(1, 98)), x = c(a = 98)), xl)
+  labels <- attr(read_xlsx(xl)$x, "labels")
+  expect_length(labels[is.na(labels)], 0)
+})
+
+test_that("giving a code never merges two missing types", {
+  x <- haven::labelled(c(1, rep(tna("r"), 3), rep(tna("d"), 2)),
+                       c(One = 1, Refused = tna("r"), DK = tna("d")))
+  y <- set_na(x, c(d = 97))
+  expect_error(set_na(y, c(r = 97)), "already marks another missing type")
+  expect_error(set_na(y, c(r = 97, d = 98)), "already marks another missing type")
+  expect_identical(attr(set_na(y, c(r = 96)), "na_tag_map"), c(d = 97, r = 96))
+
+  # the unnamed form gives codes to types without one, too
+  d <- data.frame(q = c(1, tna("r"), tna("d")))
+  expect_identical(attr(set_na(d, c(r = 97, d = 98))$q, "na_tag_map"),
+                   c(r = 97, d = 98))
+})
+
+test_that("strip_tags(), na_frequencies() and codebook() see SPSS user-missing values", {
+  ls1 <- haven::labelled_spss(c(1, 2, 9, 8, 9), labels = c(One = 1, DK = 8, Ref = 9),
+                              na_values = c(8, 9))
+  expect_equal(sum(is.na(strip_tags(ls1))), 3)
+  expect_equal(na_frequencies(ls1)$n, c(1, 2))
+  cb <- codebook(data.frame(x = ls1), view = FALSE)$codebook
+  expect_identical(cb$na_values[[1]], c("8", "9"))
+  expect_identical(unname(cb$value_labels[[1]]), "One")
+})
+
+test_that("val_labels() refuses two labels for one code", {
+  s <- set_na(data.frame(x = c(1, 97)), x = c(r = 97))
+  expect_error(val_labels(s, x = c(P = 97, Q = tna("r")), .add = TRUE),
+               "more than one label")
+  expect_error(val_labels(s, x = c(A = 1, B = 1)), "more than one label")
+})
+
+test_that("copy_labels() keeps target types the source does not have", {
+  src <- set_na(data.frame(x = haven::labelled(c(1, 2, 97), c(Yes = 1, No = 2, Ref = 97))),
+                x = 97)
+  tgt <- set_na(data.frame(x = c(1, 2, 97, -7)), x = c(97, -7))
+  out <- copy_labels(tgt, src)$x
+  expect_equal(as.numeric(untag_na(out)), c(1, 2, 97, -7))
+  expect_identical(names(attr(out, "labels")), c("Yes", "No", "Ref"))
+  expect_identical(na_frequencies(out)$label[na_frequencies(out)$code == 97], "Ref")
 })

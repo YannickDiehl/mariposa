@@ -256,7 +256,8 @@ var_label <- function(data, ...) {
 #' to keep existing labels and only add new ones. If a value already has a
 #' label, the new label overwrites it. Missing types (tagged NAs) are matched
 #' by their tag: `c("Unsure" = haven::tagged_na("b"))` changes the label of
-#' `NA(b)` only.
+#' `NA(b)` only. A code that was declared missing with [set_na()] can also be
+#' labelled by its code, e.g. `c("Refused" = 97)`.
 #'
 #' Value labels belong to numeric codes: setting them on a factor or a
 #' character column is an error (convert it with [to_labelled()] first).
@@ -365,6 +366,29 @@ val_labels <- function(data, ..., .add = FALSE, drop_na = TRUE) {
       ))
     }
 
+    # A code declared missing (set_na(), read_spss()) is stored as its tagged
+    # NA: its label goes there. As a valid label it named a value that no
+    # longer occurs, and frequency() showed the missing type unlabelled.
+    code_map <- attr(data[[nm]], "na_tag_map", exact = TRUE)
+    if (is.numeric(code_map) && requireNamespace("haven", quietly = TRUE)) {
+      hit <- match(as.double(.plain_numeric(new_labels)), code_map)
+      if (any(!is.na(hit))) {
+        vals <- as.double(.plain_numeric(new_labels))
+        vals[!is.na(hit)] <- haven::tagged_na(names(code_map)[hit[!is.na(hit)]])
+        new_labels <- stats::setNames(vals, names(new_labels))
+      }
+    }
+
+    dup <- duplicated(.label_keys(new_labels))
+    if (any(dup)) {
+      key <- .label_keys(new_labels)
+      both <- names(new_labels)[key %in% key[dup]]
+      cli::cli_abort(c(
+        "Labels for {.var {nm}} give one code more than one label: {.val {both}}.",
+        "i" = "A code declared missing and its tagged NA are the same code."
+      ))
+    }
+
     if (isTRUE(.add)) {
       existing <- attr(data[[nm]], "labels", exact = TRUE)
       if (!is.null(existing)) {
@@ -374,6 +398,7 @@ val_labels <- function(data, ..., .add = FALSE, drop_na = TRUE) {
       }
     }
 
+    if (anyNA(new_labels)) new_labels <- .sort_na_labels(new_labels)
     attr(data[[nm]], "labels") <- new_labels
 
     # Ensure haven_labelled class if not already
@@ -398,14 +423,16 @@ val_labels <- function(data, ..., .add = FALSE, drop_na = TRUE) {
 #' NAs are equal, so updating the label of NA(b) removed that of NA(a).
 #' @noRd
 .same_code <- function(x, y) {
-  x <- .plain_numeric(x)
-  y <- .plain_numeric(y)
-  same <- x %in% y
-  miss <- is.na(x)
-  if (any(miss) && anyNA(y)) {
-    same[miss] <- .na_tags(x[miss]) %in% .na_tags(y[is.na(y)])
-  }
-  same
+  .label_keys(x) %in% .label_keys(y)
+}
+
+#' Identity of labelled codes: the value, or the tag of a tagged NA
+#' @noRd
+.label_keys <- function(x) {
+  v <- as.double(.plain_numeric(x))
+  t <- .na_tags(v)
+  ifelse(is.na(t), paste0("v", sprintf("%.17g", v)),
+         paste0("t", t))
 }
 
 
@@ -515,11 +542,14 @@ copy_labels <- function(data, source) {
     # forced onto it: the factor became int+lbl 1, 2, 3 with labels 1/5/9.
     if (.labels_compatible(tgt, src)) {
       if (is.integer(tgt) && is.double(src)) tgt <- as.double(tgt)
+      own_map <- attr(tgt, "na_tag_map", exact = TRUE)
+      own_labels <- attr(tgt, "labels", exact = TRUE)
       for (a in c("labels", "na_tag_map", "na_tag_format", "spss_missing", "na_values",
                   "na_range")) {
         val <- attr(src, a, exact = TRUE)
         if (!is.null(val)) attr(tgt, a) <- val
       }
+      if (!is.null(own_map)) tgt <- .keep_own_missing_types(tgt, own_map, own_labels)
       src_class <- class(src)
       if (!identical(class(tgt), src_class) &&
           any(grepl("haven_labelled", src_class))) {
@@ -531,6 +561,44 @@ copy_labels <- function(data, source) {
   }
 
   data
+}
+
+
+#' Keep the target's own missing types in copy_labels()
+#'
+#' A tag of the target may stand for another code than in the source (tags
+#' swapped with set_na(), another wave). Taking the source's map then turned
+#' the target's 97s into 98s in untag_na(), and its labels named the wrong
+#' types. The target's map entries win; for tags whose code differs, the
+#' target keeps its own missing-type labels.
+#' @noRd
+.keep_own_missing_types <- function(tgt, own_map, own_labels) {
+  src_map <- attr(tgt, "na_tag_map", exact = TRUE)
+  same_kind <- is.numeric(src_map) == is.numeric(own_map)
+  if (!same_kind) src_map <- NULL
+  shared <- intersect(names(own_map), names(src_map))
+  # Tags whose code differs, and types only the target has
+  differs <- c(shared[as.character(own_map[shared]) != as.character(src_map[shared])],
+               setdiff(names(own_map), names(src_map)))
+  attr(tgt, "na_tag_map") <- c(own_map, src_map[setdiff(names(src_map), names(own_map))])
+  labels <- attr(tgt, "labels", exact = TRUE)
+  if (length(differs) > 0L && !is.null(labels)) {
+    lab_tags <- .na_tags(labels)
+    keep <- !(lab_tags %in% differs)
+    own <- own_labels[.na_tags(own_labels) %in% differs]
+    # A source label of a code goes to the target's tag for that code
+    moved <- labels[!keep]
+    if (is.numeric(own_map) && is.numeric(src_map) && length(moved) > 0L) {
+      code <- src_map[.na_tags(moved)]
+      to <- names(own_map)[match(code, own_map)]
+      ok <- !is.na(to) & !(to %in% .na_tags(own))
+      if (any(ok)) {
+        own <- c(own, stats::setNames(haven::tagged_na(to[ok]), names(moved)[ok]))
+      }
+    }
+    attr(tgt, "labels") <- .sort_na_labels(c(labels[keep], own))
+  }
+  tgt
 }
 
 
@@ -557,6 +625,7 @@ copy_labels <- function(data, source) {
   t_tags <- .na_tags(t_raw)
   t_tags <- unique(t_tags[!is.na(t_tags)])
   all(t_tags %in% c(names(attr(src, "na_tag_map", exact = TRUE)),
+                    names(attr(tgt, "na_tag_map", exact = TRUE)),
                     .tags_in(src), .tags_in(labels)))
 }
 

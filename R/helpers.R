@@ -239,6 +239,12 @@ NULL
   # Also the entry of the functions without .process_variables() (crosstab,
   # the regressions, codebook, ...): labelled data need haven's methods
   .ensure_haven(data, call = call)
+  # SPSS user-missing values of haven::read_sav(user_na = TRUE) data become
+  # missing types (tagged NAs), as with read_spss(). The analyses compute on
+  # the raw codes: describe(), frequency(), mann_whitney(), reliability() and
+  # others counted "Refused" (9) as a valid value. This is the data entry of
+  # every analysis that takes weights.
+  data <- .ensure_tagged_na_format(data)
   if (rlang::quo_is_null(weights_quo)) {
     return(list(vector = NULL, name = NULL, data = data))
   }

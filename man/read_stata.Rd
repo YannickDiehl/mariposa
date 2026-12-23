@@ -14,7 +14,8 @@ encoding detection is used. Generally only needed for Stata 13 files and
 earlier.}
 
 \item{tag_na}{Numeric vector of values to treat as missing (e.g.,
-\code{c(-9, -8, -42)}). These values will be converted to tagged NAs across
+\code{c(-9, -8, -42)}). Name a code to choose its tag, as in \code{\link[=set_na]{set_na()}}:
+\code{c(a = -9, b = -8)}. These values will be converted to tagged NAs across
 all numeric variables. Use this when Stata files contain SPSS-style missing
 codes stored as regular values. Default: \code{NULL} (only detect native Stata
 extended missing values).}

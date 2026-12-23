@@ -183,7 +183,7 @@ std <- function(data, ..., method = "sd", weights = NULL, suffix = NULL,
 #' leaves a haven_labelled (dbl+lbl) column behind.
 #' @noRd
 .transform_by_group <- function(data, col_name, w, suffix_label, fun) {
-  x <- data[[col_name]]
+  x <- .ensure_tagged_na_format(data[col_name])[[1]]
   orig_label <- attr(x, "label", exact = TRUE)
 
   if (inherits(data, "grouped_df")) {

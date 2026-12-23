@@ -26,7 +26,8 @@ default encoding detection is used.}
 the same encoding as the data file is used.}
 
 \item{tag_na}{Numeric vector of values to treat as missing (e.g.,
-\code{c(-9, -8, -42)}). These values will be converted to tagged NAs across
+\code{c(-9, -8, -42)}). Name a code to choose its tag, as in \code{\link[=set_na]{set_na()}}:
+\code{c(a = -9, b = -8)}. These values will be converted to tagged NAs across
 all numeric variables. Use this when SAS files contain missing codes
 stored as regular values. Default: \code{NULL} (only detect native SAS
 special missing values).}
