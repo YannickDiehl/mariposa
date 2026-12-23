@@ -285,7 +285,7 @@ survey_data %>%
 Use when expected cell frequencies are below 5:
 
 ```{r}
-small_sample <- survey_data %>% slice_sample(n = 30)
+small_sample <- survey_data %>% slice_head(n = 30)
 
 small_sample %>%
   fisher_test(gender, region)
