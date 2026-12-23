@@ -481,12 +481,12 @@ Use when expected cell frequencies are below 5:
 
 ``` r
 
-small_sample <- survey_data %>% slice_sample(n = 30)
+small_sample <- survey_data %>% slice_head(n = 30)
 
 small_sample %>%
   fisher_test(gender, region)
 #> Fisher's Exact Test: gender x region
-#>   p = 1.000, OR = 1.167 [0.210, 6.484], N = 30
+#>   p = 1.000, OR = 1.067 [0.221, 5.145], N = 30
 #> Use summary() for detailed output.
 ```
 

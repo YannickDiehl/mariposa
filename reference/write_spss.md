@@ -126,7 +126,7 @@ if (requireNamespace("haven", quietly = TRUE)) {
 
   unlink(c(tmp, tmp_z))
 }
-#> ✔ Wrote 16 variables (2500 obs.) to file19163d745707.sav
-#> ✔ Wrote 16 variables (2500 obs.) to file191668d25e96.zsav
+#> ✔ Wrote 16 variables (2500 obs.) to file1907c2b49a5.sav
+#> ✔ Wrote 16 variables (2500 obs.) to file1907345276d1.zsav
 # }
 ```
