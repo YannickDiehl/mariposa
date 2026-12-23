@@ -10,6 +10,18 @@
 
 ## Bug fixes
 
+* Every argument that takes variables accepts the same forms as `...`: a
+  name, a string, `all_of(v)` for names stored in a variable, or a
+  selection helper. In `crosstab()`, `fisher_test()`, `mcnemar_test()`,
+  `ancova()`, `factorial_anova()`, `multiple_response(by = )` and the
+  `dependent` argument of `linear_regression()` and `logistic_regression()`,
+  `all_of()` failed with "Can't convert a call to a string" (#26).
+  * `ancova()` and `factorial_anova()` use the column when an object of the
+    same name exists. With `gender <- "region"`, `between = gender` analysed
+    `region`.
+  * A character vector given without `all_of()` (`between = vars`) works as
+    elsewhere but now gives dplyr's deprecation warning.
+
 * `frequency()` and `codebook()` list each type of missing value separately
   whenever the data contain tagged NAs. Types without a known original code
   are shown as `NA(a)`, `NA(b)` etc. They were combined into one `System` row

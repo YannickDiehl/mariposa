@@ -165,19 +165,15 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
   }
 
   # Process DV
-  dv_quo <- rlang::enquo(dv)
-  dv_name <- rlang::as_name(dv_quo)
-
-  if (!dv_name %in% names(data)) {
-    cli_abort("Dependent variable {.var {dv_name}} not found in data.")
-  }
+  dv_name <- .select_vars(data, rlang::enquo(dv), "dv")
   if (!is.numeric(data[[dv_name]])) {
     cli_abort("Dependent variable {.var {dv_name}} must be numeric.")
   }
 
   # Process between-subjects factors
   between_quo <- rlang::enquo(between)
-  between_names <- .parse_between_factors(between_quo, data)
+  between_names <- .select_vars(data, between_quo, "between", max = Inf,
+                                min = 0L)
 
   if (length(between_names) < 2) {
     cli_abort(c(
@@ -422,39 +418,6 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
     ),
     class = "factorial_anova"
   )
-}
-
-#' Parse between-subjects factor specification
-#' @param between_quo Quosure from enquo(between)
-#' @param data Data frame for validation
-#' @return Character vector of factor names
-#' @noRd
-.parse_between_factors <- function(between_quo, data) {
-  # Handle c(var1, var2) syntax
-  between_expr <- rlang::quo_get_expr(between_quo)
-
-  if (is.call(between_expr) && identical(between_expr[[1]], quote(c))) {
-    # c(gender, education) syntax
-    names <- vapply(as.list(between_expr)[-1], function(x) {
-      if (is.name(x)) as.character(x)
-      else if (is.character(x)) x
-      else cli_abort("Invalid factor specification: {deparse(x)}")
-    }, character(1))
-    return(names)
-  } else if (is.character(between_expr)) {
-    # Character vector: c("gender", "education")
-    return(between_expr)
-  } else if (is.name(between_expr)) {
-    # Single name - might be a variable holding a character vector
-    val <- tryCatch(rlang::eval_tidy(between_quo), error = function(e) NULL)
-    if (is.character(val)) return(val)
-    return(as.character(between_expr))
-  } else {
-    cli_abort(c(
-      "Cannot parse {.arg between} specification.",
-      "i" = "Use: {.code between = c(factor1, factor2)}"
-    ))
-  }
 }
 
 #' Build ANOVA table from lm model and drop1 results

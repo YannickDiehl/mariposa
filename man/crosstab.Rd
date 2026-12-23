@@ -17,7 +17,8 @@ crosstab(
 \arguments{
 \item{data}{Your survey data (a data frame or tibble)}
 
-\item{row}{The variable for table rows (e.g., education, age_group)}
+\item{row}{The variable for table rows (e.g., education, age_group). A
+name stored in a variable is given as \code{all_of(v)}.}
 
 \item{col}{The variable for table columns (e.g., region, gender)}
 

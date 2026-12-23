@@ -125,15 +125,8 @@ mcnemar_test <- function(data, var1, var2, weights = NULL,
   grp_vars <- if (is_grouped) dplyr::group_vars(data) else NULL
 
   # Get variable names
-  var1_name <- rlang::as_name(rlang::enquo(var1))
-  var2_name <- rlang::as_name(rlang::enquo(var2))
-
-  if (!var1_name %in% names(data)) {
-    cli_abort("Variable {.var {var1_name}} not found in data.")
-  }
-  if (!var2_name %in% names(data)) {
-    cli_abort("Variable {.var {var2_name}} not found in data.")
-  }
+  var1_name <- .select_vars(data, rlang::enquo(var1), "var1")
+  var2_name <- .select_vars(data, rlang::enquo(var2), "var2")
 
   # Validate dichotomous
   v1_unique <- length(unique(na.omit(data[[var1_name]])))

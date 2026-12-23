@@ -153,19 +153,15 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
   }
 
   # Process DV
-  dv_quo <- rlang::enquo(dv)
-  dv_name <- rlang::as_name(dv_quo)
-
-  if (!dv_name %in% names(data)) {
-    cli_abort("Dependent variable {.var {dv_name}} not found in data.")
-  }
+  dv_name <- .select_vars(data, rlang::enquo(dv), "dv")
   if (!is.numeric(data[[dv_name]])) {
     cli_abort("Dependent variable {.var {dv_name}} must be numeric.")
   }
 
   # Process between-subjects factors (reuse factorial_anova parser)
   between_quo <- rlang::enquo(between)
-  between_names <- .parse_between_factors(between_quo, data)
+  between_names <- .select_vars(data, between_quo, "between", max = Inf,
+                                min = 0L)
 
   if (length(between_names) < 1) {
     cli_abort("{.fn ancova} requires at least 1 between-subjects factor.")
@@ -183,7 +179,8 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
 
   # Process covariates
   covariate_quo <- rlang::enquo(covariate)
-  covariate_names <- .parse_between_factors(covariate_quo, data)
+  covariate_names <- .select_vars(data, covariate_quo, "covariate",
+                                  max = Inf, min = 0L)
 
   if (length(covariate_names) < 1) {
     cli_abort("{.fn ancova} requires at least 1 covariate.")

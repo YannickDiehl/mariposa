@@ -131,15 +131,8 @@ fisher_test <- function(data, row, col, weights = NULL,
   grp_vars <- if (is_grouped) dplyr::group_vars(data) else NULL
 
   # Get variable names
-  row_name <- rlang::as_name(rlang::enquo(row))
-  col_name <- rlang::as_name(rlang::enquo(col))
-
-  if (!row_name %in% names(data)) {
-    cli_abort("Row variable {.var {row_name}} not found in data.")
-  }
-  if (!col_name %in% names(data)) {
-    cli_abort("Column variable {.var {col_name}} not found in data.")
-  }
+  row_name <- .select_vars(data, rlang::enquo(row), "row")
+  col_name <- .select_vars(data, rlang::enquo(col), "col")
 
   # Validate that variables are categorical
   row_vals <- data[[row_name]]

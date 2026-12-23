@@ -148,11 +148,8 @@ multiple_response <- function(data, ..., by = NULL, counted = 1,
   }
 
   by_quo <- rlang::enquo(by)
-  by_name <- if (!rlang::quo_is_null(by_quo)) rlang::as_name(by_quo) else NULL
+  by_name <- if (!rlang::quo_is_null(by_quo)) .select_vars(data, by_quo, "by")
   if (!is.null(by_name)) {
-    if (!by_name %in% names(data)) {
-      cli_abort("{.arg by} variable {.var {by_name}} not found in data.")
-    }
     if (by_name %in% var_names) {
       cli_abort("{.arg by} variable {.var {by_name}} cannot be part of the set.")
     }

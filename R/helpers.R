@@ -817,44 +817,64 @@ get_value_labels <- function(x, freq_names) {
   ), call = env)
 }
 
-#' Select the grouping variable of a test (`group =`)
+#' Select the variables of a named argument (`group =`, `row =`, `dv =`, ...)
 #'
-#' One column by name, string or tidyselect helper. An expression
-#' (`group = region == "East"`) failed with the localized "object 'region'
-#' not found" inside a tidyselect error; no or several columns led to
-#' "Can't extract column with `g_name`" further down.
+#' The single entry for every argument that names variables outside `...`:
+#' a column name, a string, a tidyselect helper (`all_of(v)`, `c(a, b)`) or an
+#' injected name (`!!v`), with the same rules as in `...`. Several functions
+#' used rlang::as_name() instead, so `all_of(v)` failed with "Can't convert
+#' a call to a string" there. An expression (`group = region == "East"`)
+#' failed with the localized "object 'region' not found" inside a tidyselect
+#' error.
 #'
 #' @param data Data frame
-#' @param group_quo Quosure of the `group` argument
-#' @return The column name
+#' @param quo Quosure of the argument
+#' @param arg Name of the argument, for messages
+#' @param max Largest number of variables (1 for a single variable)
+#' @param min Smallest number of variables
+#' @param expr_hint Hint for an expression instead of a name (cli markup,
+#'   `{txt}` is the expression); NULL for the default
+#' @return Character vector of column names
 #' @noRd
-.select_group <- function(data, group_quo, call = rlang::caller_env()) {
-  expr <- rlang::quo_get_expr(group_quo)
+.select_vars <- function(data, quo, arg, max = 1L, min = 1L, expr_hint = NULL,
+                         call = rlang::caller_env()) {
+  expr <- rlang::quo_get_expr(quo)
   txt <- paste(trimws(deparse(expr, width.cutoff = 500L)), collapse = " ")
   selectors <- c("all_of", "any_of", "starts_with", "ends_with", "contains",
                  "matches", "num_range", "where", "last_col", "everything",
                  "c", ":", "-", "!", "(")
   pos <- tryCatch(
-    tidyselect::eval_select(rlang::expr(!!group_quo), data = data),
+    tidyselect::eval_select(rlang::expr(!!quo), data = data),
     error = function(e) {
       if (rlang::is_call(expr) && !rlang::is_call(expr, selectors)) {
+        one <- if (max == 1L) "one variable" else "variables"
         cli_abort(c(
-          "{.arg group} must name one variable of {.arg data}.",
+          "{.arg {arg}} must name {one} of {.arg data}.",
           "x" = "{.code {txt}} is an expression, not a variable name.",
-          "i" = "Create the grouping variable first, e.g. {.code data |> mutate(g = {txt})}, then use {.code group = g}."
+          "i" = expr_hint %||% "Create the variable first, e.g. {.code data |> mutate(v = {txt})}, then use {.code {arg} = v}."
         ), call = call)
       }
       stop(e)
     }
   )
-  if (length(pos) != 1) {
+  if (length(pos) < min || length(pos) > max) {
+    need <- if (max == 1L) "exactly one variable" else
+      if (is.finite(max)) "{min} to {max} variables" else "at least {min} variable{?s}"
     cli_abort(c(
-      "{.arg group} must select exactly one variable.",
+      paste0("{.arg {arg}} must select ", need, "."),
       "x" = if (length(pos) == 0) "{.code {txt}} selects none." else
         "{.code {txt}} selects {length(pos)}: {.var {names(pos)}}."
     ), call = call)
   }
   names(pos)
+}
+
+#' Select the grouping variable of a test (`group =`)
+#' @noRd
+.select_group <- function(data, group_quo, call = rlang::caller_env()) {
+  .select_vars(data, group_quo, "group",
+               expr_hint = "Create the grouping variable first, e.g. {.code data |> mutate(g = {txt})}, then use {.code group = g}.",
+               call = call)
 }
 
 #' Clear error when a value argument cannot be evaluated

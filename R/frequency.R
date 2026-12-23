@@ -12,7 +12,8 @@
 #'
 #' @param data Your survey data (a data frame or tibble)
 #' @param ... The categorical variables you want to analyze. You can list multiple
-#'   variables separated by commas, or use helpers like \code{starts_with("trust")}
+#'   variables separated by commas, or use helpers like \code{starts_with("trust")}.
+#'   For names stored in a variable, e.g. in a loop, use \code{all_of(vars)}.
 #' @param weights Optional survey weights for population-representative
 #'   results. Without weights, you get sample frequencies. With weights, you get
 #'   population estimates. Give a column name (unquoted or as a string), an

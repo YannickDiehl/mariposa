@@ -11,7 +11,8 @@
 #' - Whether there are patterns or associations
 #'
 #' @param data Your survey data (a data frame or tibble)
-#' @param row The variable for table rows (e.g., education, age_group)
+#' @param row The variable for table rows (e.g., education, age_group). A
+#'   name stored in a variable is given as \code{all_of(v)}.
 #' @param col The variable for table columns (e.g., region, gender)
 #' @param weights Optional survey weights for population-representative
 #'   results. Give a column name (unquoted or as a string), an expression such
@@ -141,17 +142,8 @@ crosstab.data.frame <- function(data, row, col,
   weights_quo <- rlang::enquo(weights)
   .check_crosstab_vars(row_quo, col_quo)
 
-  # Get variable names as strings
-  row_var <- rlang::as_name(row_quo)
-  col_var <- rlang::as_name(col_quo)
-
-  # Check if variables exist in data
-  if (!row_var %in% names(data)) {
-    cli_abort("Row variable {.var {row_var}} not found in data.")
-  }
-  if (!col_var %in% names(data)) {
-    cli_abort("Column variable {.var {col_var}} not found in data.")
-  }
+  row_var <- .select_vars(data, row_quo, "row")
+  col_var <- .select_vars(data, col_quo, "col")
 
   # Build label maps before any subsetting (preserves attributes)
   row_label_map <- .build_label_map(data[[row_var]])
@@ -319,8 +311,8 @@ crosstab.grouped_df <- function(data, row, col,
   weights_quo <- rlang::enquo(weights)
   .check_crosstab_vars(row_quo, col_quo)
 
-  row_var <- rlang::as_name(row_quo)
-  col_var <- rlang::as_name(col_quo)
+  row_var <- .select_vars(data, row_quo, "row")
+  col_var <- .select_vars(data, col_quo, "col")
   # Weights resolved once on the whole data (an expression such as
   # data$w must not be re-evaluated per group); the groups get the column
   weights_info <- .process_weights(data, weights_quo)

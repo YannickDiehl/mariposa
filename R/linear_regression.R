@@ -1857,12 +1857,11 @@ df.residual.linear_regression <- function(object, ...) {
       cli_abort("Either {.arg formula} or {.arg dependent} must be specified.",
                 call = call)
     }
-    dep_name <- tryCatch(rlang::as_name(dep_quo), error = function(e) {
-      cli_abort(c(
-        "{.arg dependent} must be a single variable name.",
-        i = "Use the formula interface for a transformed outcome, e.g. {.code log(y) ~ x}."
-      ), call = call)
-    })
+    dep_name <- .select_vars(
+      data, dep_quo, "dependent",
+      expr_hint = "Use the formula interface for a transformed outcome, e.g. {.code log(y) ~ x}.",
+      call = call
+    )
     dep_vars <- dep_name
     pred_names <- names(tidyselect::eval_select(pred_quo, data))
     dropped <- intersect(pred_names, c(dep_name, weight_name, group_vars))
