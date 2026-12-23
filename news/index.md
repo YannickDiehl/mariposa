@@ -16,6 +16,32 @@
 
 ### Bug fixes
 
+- Every argument that takes variables accepts the same forms as `...`: a
+  name, a string, `all_of(v)` for names stored in a variable, or a
+  selection helper. In
+  [`crosstab()`](https://YannickDiehl.github.io/mariposa/reference/crosstab.md),
+  [`fisher_test()`](https://YannickDiehl.github.io/mariposa/reference/fisher_test.md),
+  [`mcnemar_test()`](https://YannickDiehl.github.io/mariposa/reference/mcnemar_test.md),
+  [`ancova()`](https://YannickDiehl.github.io/mariposa/reference/ancova.md),
+  [`factorial_anova()`](https://YannickDiehl.github.io/mariposa/reference/factorial_anova.md),
+  `multiple_response(by = )` and the `dependent` argument of
+  [`linear_regression()`](https://YannickDiehl.github.io/mariposa/reference/linear_regression.md)
+  and
+  [`logistic_regression()`](https://YannickDiehl.github.io/mariposa/reference/logistic_regression.md),
+  [`all_of()`](https://tidyselect.r-lib.org/reference/all_of.html)
+  failed with “Can’t convert a call to a string”
+  ([\#26](https://github.com/YannickDiehl/mariposa/issues/26)).
+
+  - [`ancova()`](https://YannickDiehl.github.io/mariposa/reference/ancova.md)
+    and
+    [`factorial_anova()`](https://YannickDiehl.github.io/mariposa/reference/factorial_anova.md)
+    use the column when an object of the same name exists. With
+    `gender <- "region"`, `between = gender` analysed `region`.
+  - A character vector given without
+    [`all_of()`](https://tidyselect.r-lib.org/reference/all_of.html)
+    (`between = vars`) works as elsewhere but now gives dplyr’s
+    deprecation warning.
+
 - [`frequency()`](https://YannickDiehl.github.io/mariposa/reference/frequency.md)
   and
   [`codebook()`](https://YannickDiehl.github.io/mariposa/reference/codebook.md)

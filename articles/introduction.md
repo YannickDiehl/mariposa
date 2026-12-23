@@ -414,6 +414,28 @@ survey_data %>%
 #> Use summary() for detailed output.
 ```
 
+## Variable Names Stored in Variables
+
+Variables are usually named directly, as in
+`frequency(survey_data, gender)`. When the names come from a character
+vector, for example in a loop, wrap them in
+[`all_of()`](https://tidyselect.r-lib.org/reference/all_of.html):
+
+``` r
+
+for (v in c("gender", "region")) {
+  print(frequency(survey_data, all_of(v)))
+}
+
+crosstab(survey_data, all_of("education"), all_of("region"))
+t_test(survey_data, all_of("income"), group = all_of("gender"))
+```
+
+This works for every argument that takes variables. Without
+[`all_of()`](https://tidyselect.r-lib.org/reference/all_of.html), R
+cannot tell whether `v` means a column called `v` or the column whose
+name is stored in `v`, and dplyr warns that this use is deprecated.
+
 ## Quick Reference
 
 ### Data Import & Export

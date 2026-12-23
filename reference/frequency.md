@@ -51,7 +51,8 @@ fre(data, ..., weights = NULL, sort_frq = "none", show_na = TRUE,
 
   The categorical variables you want to analyze. You can list multiple
   variables separated by commas, or use helpers like
-  `starts_with("trust")`
+  `starts_with("trust")`. For names stored in a variable, e.g. in a
+  loop, use `all_of(vars)`.
 
 - weights:
 

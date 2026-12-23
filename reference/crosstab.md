@@ -34,7 +34,8 @@ crosstab(
 
 - row:
 
-  The variable for table rows (e.g., education, age_group)
+  The variable for table rows (e.g., education, age_group). A name
+  stored in a variable is given as `all_of(v)`.
 
 - col:
 

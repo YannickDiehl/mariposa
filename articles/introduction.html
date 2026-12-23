@@ -476,6 +476,25 @@ analysis:</p>
 <span><span class="co">#&gt; Use summary() for detailed output.</span></span></code></pre></div>
 </div>
 <div class="section level2">
+<h2 id="variable-names-stored-in-variables">Variable Names Stored in Variables<a class="anchor" aria-label="anchor" href="#variable-names-stored-in-variables"></a>
+</h2>
+<p>Variables are usually named directly, as in
+<code>frequency(survey_data, gender)</code>. When the names come from a
+character vector, for example in a loop, wrap them in
+<code><a href="https://tidyselect.r-lib.org/reference/all_of.html" class="external-link">all_of()</a></code>:</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw">for</span> <span class="op">(</span><span class="va">v</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gender"</span>, <span class="st">"region"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="../reference/frequency.html">frequency</a></span><span class="op">(</span><span class="va">survey_data</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html" class="external-link">all_of</a></span><span class="op">(</span><span class="va">v</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/crosstab.html">crosstab</a></span><span class="op">(</span><span class="va">survey_data</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html" class="external-link">all_of</a></span><span class="op">(</span><span class="st">"education"</span><span class="op">)</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html" class="external-link">all_of</a></span><span class="op">(</span><span class="st">"region"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/t_test.html">t_test</a></span><span class="op">(</span><span class="va">survey_data</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html" class="external-link">all_of</a></span><span class="op">(</span><span class="st">"income"</span><span class="op">)</span>, group <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html" class="external-link">all_of</a></span><span class="op">(</span><span class="st">"gender"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>This works for every argument that takes variables. Without
+<code><a href="https://tidyselect.r-lib.org/reference/all_of.html" class="external-link">all_of()</a></code>, R cannot tell whether <code>v</code> means a
+column called <code>v</code> or the column whose name is stored in
+<code>v</code>, and dplyr warns that this use is deprecated.</p>
+</div>
+<div class="section level2">
 <h2 id="quick-reference">Quick Reference<a class="anchor" aria-label="anchor" href="#quick-reference"></a>
 </h2>
 <div class="section level3">
