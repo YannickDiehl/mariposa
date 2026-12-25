@@ -312,7 +312,9 @@ rmd_lines <- c(
   "`kendall_tau()` round each case weight to a whole number, as SPSS",
   "documents it for `NPAR TESTS` and `NONPAR CORR`. The weights of the SPSS",
   "reference runs all round to 1; other weights are checked against the same",
-  "analysis of replicated cases.",
+  "analysis of replicated cases. `factorial_anova()` and `ancova()` round the",
+  "case weights as SPSS `UNIANOVA` does under `WEIGHT BY`; their weighted",
+  "SPSS references include weights that round to 0, 1, 2 and 3.",
   "",
   "| Function | SPSS values | Exact | Printed precision | Documented difference | Not compared with SPSS |",
   "|---|---:|---:|---:|---:|---|"

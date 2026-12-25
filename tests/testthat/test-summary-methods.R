@@ -1028,7 +1028,7 @@ test_that("compact print.factorial_anova works", {
 test_that("compact print.factorial_anova: weighted", {
   result <- factorial_anova(survey_data, dv = life_satisfaction,
                              between = c(gender, education),
-                             weights = sampling_weight)
+                             weights = sampling_weight * 2)
   output <- expect_compact_print(result, "Factorial ANOVA", max_lines = 20)
   expect_true(any(grepl("Weighted", output, fixed = TRUE)))
 })
@@ -1126,7 +1126,7 @@ test_that("compact print.ancova works", {
 
 test_that("compact print.ancova: weighted", {
   result <- ancova(survey_data, dv = income, between = c(education),
-                    covariate = c(age), weights = sampling_weight)
+                    covariate = c(age), weights = sampling_weight * 2)
   output <- expect_compact_print(result, "ANCOVA", max_lines = 20)
   expect_true(any(grepl("Weighted", output, fixed = TRUE)))
 })

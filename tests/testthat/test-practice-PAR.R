@@ -783,13 +783,20 @@ test_that("PAR-26: ?factorial_anova examples only use existing summary() toggles
 
 # --- 0.7.4 audit: weighted factorial Levene by median ------------------------------
 
-test_that("levene_test(center = 'median') refuses a weighted factorial_anova", {
+test_that("levene_test(center = 'median') of a weighted factorial_anova uses the weights", {
   # Was: the median-based recomputation used the unweighted raw values and
   # silently returned the unweighted test (F 21.150 = unweighted) for a
-  # weighted model.
-  fa <- factorial_anova(survey_data, dv = income,
-                        between = c(gender, region, education),
-                        weights = sampling_weight)
-  expect_error(levene_test(fa, center = "median"), "weighted")
-  expect_s3_class(levene_test(fa), "levene_test")
+  # weighted model; then it refused weighted models. Now: weighted cell
+  # medians, rounded case weights as frequencies (SPSS UNIANOVA, S5d).
+  d <- survey_data
+  d$w <- 0.35 + (d$id %% 10) * 0.30
+  fw <- suppressWarnings(factorial_anova(d, dv = income,
+                                         between = c(gender, region, education),
+                                         weights = w))
+  fu <- factorial_anova(d, dv = income, between = c(gender, region, education))
+  lw <- levene_test(fw, center = "median")$results
+  lu <- levene_test(fu, center = "median")$results
+  expect_false(isTRUE(all.equal(lw$F_statistic, lu$F_statistic)))
+  expect_identical(lw$df2, as.integer(fw$call_info$n_total - 16L))
+  expect_s3_class(levene_test(fw), "levene_test")
 })

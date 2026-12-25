@@ -80,17 +80,26 @@ test_that("oneway_anova: weights == 1 reproduces unweighted F/df/p/eta^2", {
 })
 
 test_that("factorial_anova: weights == 1 reproduces unweighted F/p", {
-  tw <- factorial_anova(inv_data, dv = y, between = c(g2, g3),
-                        weights = w1)$anova_table
-  tu <- factorial_anova(inv_data, dv = y, between = c(g2, g3))$anova_table
+  rw <- factorial_anova(inv_data, dv = y, between = c(g2, g3), weights = w1)
+  ru <- factorial_anova(inv_data, dv = y, between = c(g2, g3))
+  tw <- rw$anova_table
+  tu <- ru$anova_table
   expect_identical(tw$source, tu$source)
   expect_equal(tw$f, tu$f, tolerance = TOL)
   expect_equal(tw$p, tu$p, tolerance = TOL)
+  expect_equal(tw$df, tu$df)
+  # cell table and Levene (mean and median)
+  expect_equal(rw$descriptives$sd, ru$descriptives$sd, tolerance = TOL)
+  expect_equal(rw$descriptives$n, ru$descriptives$n)
+  expect_equal(rw$levene_test, ru$levene_test, tolerance = TOL)
+  expect_equal(levene_test(rw, center = "median")$results$F_statistic,
+               levene_test(ru, center = "median")$results$F_statistic,
+               tolerance = TOL)
 })
 
 test_that("ancova: weights == 1 reproduces the unweighted Levene test", {
   # 0.7.4: the unweighted Levene became residual-based (SPSS UNIANOVA);
-  # the weighted one must reduce to it (sqrt(1) * |residual|)
+  # the weighted one (rounded case weights as frequencies) must reduce to it
   lw <- ancova(inv_data, dv = y, between = c(g3), covariate = c(x2),
                weights = w1)$levene_test
   lu <- ancova(inv_data, dv = y, between = c(g3), covariate = c(x2))$levene_test

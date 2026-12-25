@@ -25,16 +25,21 @@
 #' @param weights Optional survey weights for population-representative
 #'   results. Give a column name (unquoted or as a string), an expression such
 #'   as \code{sampling_weight * 2}, or a numeric vector with one weight per row.
+#'   As in SPSS UNIANOVA under \code{WEIGHT BY}, each case weight is rounded
+#'   to a whole number and counted as a frequency (see Details).
 #' @param ss_type Deprecated; only 3 (Type III, the SPSS default) is
 #'   implemented. Passing 2 issues a warning and computes Type III.
 #'
 #' @return An object of class \code{"factorial_anova"} containing:
 #' \describe{
 #'   \item{anova_table}{Tibble with Source, SS, df, MS, F, p, Partial Eta Squared}
-#'   \item{descriptives}{Tibble with cell means, SDs, and Ns for each factor combination}
+#'   \item{descriptives}{Tibble with cell means, SDs, and Ns for each factor
+#'     combination (with weights: weighted means and SDs, N = sum of the
+#'     rounded weights)}
 #'   \item{levene_test}{Tibble with Levene's test results (F, df1, df2, p)}
 #'   \item{r_squared}{R-squared and Adjusted R-squared}
-#'   \item{model}{The underlying model object for S3 dispatch}
+#'   \item{model}{The underlying \code{lm} model (with weights: fitted
+#'     with the rounded case weights)}
 #'   \item{call_info}{List with metadata (dv, factors, weighted, n_total, n_missing)}
 #' }
 #'   Use \code{summary()} for the full SPSS-style output with toggleable sections.
@@ -63,6 +68,15 @@
 #'   \item 0.06 to 0.14: Medium
 #'   \item 0.14 or greater: Large
 #' }
+#'
+#' ## Weights
+#'
+#' SPSS UNIANOVA rounds each case weight to a whole number and counts the
+#' case that many times; \code{factorial_anova()} does the same. The sample size N is
+#' the sum of the rounded weights, the error degrees of freedom are N minus
+#' the number of model parameters, and cases whose weight rounds to 0 are
+#' left out. Design weights close to 1 all round to 1 and then have no
+#' effect: the result is the unweighted one, and a warning says so.
 #'
 #' ## Type III Sum of Squares
 #'
@@ -115,7 +129,8 @@
 #' survey_data %>%
 #'   factorial_anova(dv = income, between = c(gender, education))
 #'
-#' # Two-way ANOVA with weights
+#' # Two-way ANOVA with weights (rounded to whole numbers as in SPSS;
+#' # sampling_weight rounds to 1, so a warning says they have no effect)
 #' survey_data %>%
 #'   factorial_anova(dv = life_satisfaction, between = c(gender, region),
 #'                   weights = sampling_weight)
@@ -201,19 +216,21 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
     }
   }
 
-  # Process weights
-  weights_quo <- rlang::enquo(weights)
-  weights_info <- .process_weights(data, weights_quo)
+  # Process weights: as SPSS UNIANOVA under WEIGHT BY, each case weight is
+  # rounded to a whole number and used as a frequency (w_col holds the
+  # rounded weights, w_name stays the name of the weights variable)
+  weights_info <- .process_rounded_weights(data, rlang::enquo(weights))
   data <- weights_info$data
-  w_name <- weights_info$name
+  w <- list(name = weights_info$name, column = weights_info$column,
+            no_effect = weights_info$no_effect)
 
   # Grouped data (group_by()): one complete analysis per group, the
   # weighting semantics of each group's fit are those of an ungrouped call
   if (inherits(data, "grouped_df")) {
-    return(.factorial_anova_grouped(data, dv_name, between_names, w_name, ss_type))
+    return(.factorial_anova_grouped(data, dv_name, between_names, w, ss_type))
   }
 
-  .factorial_anova_fit(data, dv_name, between_names, w_name, ss_type, call = rlang::current_env())
+  .factorial_anova_fit(data, dv_name, between_names, w, ss_type, call = rlang::current_env())
 }
 
 #' One factorial_anova (the whole data or one group of a grouped analysis)
@@ -221,30 +238,28 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
 #' Problems that make the analysis impossible (too few cases, a factor with
 #' one level, a DV without variance) abort for ungrouped data and skip the
 #' group with a warning naming it for grouped data (.fit_problem()).
+#'
+#' Weights follow SPSS UNIANOVA under WEIGHT BY: the rounded case weights
+#' (column `w$column`) are frequencies, so N = sum of the rounded weights and
+#' the error df = N - p; cases whose weight rounds to 0 are left out.
+#' @param w list(name, column, no_effect) from factorial_anova()
 #' @noRd
-.factorial_anova_fit <- function(data, dv_name, between_names, w_name, ss_type, group_info = NULL,
+.factorial_anova_fit <- function(data, dv_name, between_names, w, ss_type, group_info = NULL,
                     call = rlang::caller_env()) {
   # ============================================================================
   # DATA PREPARATION
   # ============================================================================
 
-  # Select relevant columns and perform listwise deletion
-  all_vars <- c(dv_name, between_names)
-  if (!is.null(w_name)) all_vars <- c(all_vars, w_name)
+  w_col <- w$column
+  data_complete <- .anova_complete_cases(data, c(dv_name, between_names), w_col)
+  n_cases <- nrow(data_complete)
+  n_missing <- nrow(data) - n_cases
+  wts <- if (!is.null(w_col)) data_complete[[w_col]]
+  n_total <- if (is.null(wts)) n_cases else sum(wts)
 
-  complete_idx <- stats::complete.cases(data[, all_vars, drop = FALSE])
-  # Also exclude zero/negative weights
-  if (!is.null(w_name)) {
-    complete_idx <- complete_idx & data[[w_name]] > 0
-  }
-
-  data_complete <- data[complete_idx, , drop = FALSE]
-  n_total <- nrow(data_complete)
-  n_missing <- sum(!complete_idx)
-
-  if (n_total < length(between_names) + 2) {
+  if (n_cases < length(between_names) + 2) {
     .fit_problem(sprintf("insufficient observations (%d) after removing missing values",
-                         n_total), dv_name, group_info, call)
+                         n_cases), dv_name, group_info, call)
   }
 
   # Convert factors: ensure all between variables are factors
@@ -285,16 +300,7 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
   formula_str <- paste(dv_name, "~", paste(between_names, collapse = " * "))
   model_formula <- stats::as.formula(formula_str)
 
-  # Fit the model
-  if (!is.null(w_name)) {
-    wt <- .free_name(data_complete, ".wt")
-    data_complete[[wt]] <- data_complete[[w_name]]
-    model <- eval(rlang::expr(
-      stats::lm(model_formula, data = data_complete, weights = !!as.name(wt))
-    ))
-  } else {
-    model <- stats::lm(model_formula, data = data_complete)
-  }
+  model <- .anova_lm(model_formula, data_complete, w_col)
 
   # Extract Type III SS using drop1
   # drop1 with test="F" gives Type III (marginal) tests
@@ -305,21 +311,21 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
   # ============================================================================
 
   anova_table <- .build_factorial_anova_table(model, type3, between_names,
-                                               dv_name, n_total, w_name)
+                                               dv_name, n_total, w_col)
 
   # ============================================================================
   # DESCRIPTIVE STATISTICS
   # ============================================================================
 
   descriptives <- .compute_factorial_descriptives(data_complete, dv_name,
-                                                   between_names, w_name)
+                                                   between_names, w_col)
 
   # ============================================================================
   # LEVENE'S TEST
   # ============================================================================
 
   levene_result <- .compute_factorial_levene(data_complete, dv_name,
-                                              between_names, w_name)
+                                              between_names, w_col)
 
   # ============================================================================
   # R-SQUARED
@@ -328,9 +334,6 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
   ss_error <- anova_table$ss[anova_table$source == "Error"]
   ss_corrected_total <- anova_table$ss[anova_table$source == "Corrected Total"]
   r_squared <- 1 - ss_error / ss_corrected_total
-  df_model <- sum(anova_table$df[!anova_table$source %in%
-                                    c("Error", "Total", "Corrected Total",
-                                      "Corrected Model", "Intercept")])
   df_error <- anova_table$df[anova_table$source == "Error"]
   adj_r_squared <- 1 - (1 - r_squared) * (n_total - 1) / df_error
 
@@ -338,30 +341,22 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
   # RESULT OBJECT
   # ============================================================================
 
-  # Store the aov-compatible model for S3 dispatch (tukey_test, scheffe_test)
-  # We need to create an aov object for TukeyHSD to work
-  aov_model <- if (is.null(w_name)) {
-    stats::aov(model_formula, data = data_complete)
-  } else {
-    eval(rlang::expr(
-      stats::aov(model_formula, data = data_complete, weights = !!as.name(w_name))
-    ))
-  }
-
   result <- structure(
     list(
       anova_table = anova_table,
       descriptives = descriptives,
       levene_test = levene_result,
       r_squared = c(r_squared = r_squared, adj_r_squared = adj_r_squared),
-      model = aov_model,
+      model = model,
       lm_model = model,
       call_info = list(
         dv = dv_name,
         factors = between_names,
-        weighted = !is.null(w_name),
-        weight_name = w_name,
+        weighted = !is.null(w$name),
+        weight_name = w$name,
+        weight_column = w_col,
         n_total = n_total,
+        n_cases = n_cases,
         n_missing = n_missing,
         ss_type = ss_type
       ),
@@ -369,7 +364,8 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
       data = data_complete,
       variables = dv_name,
       group = between_names,
-      weights = w_name,
+      weights = w$name,
+      weights_no_effect = isTRUE(w$no_effect),
       is_grouped = FALSE,
       groups = NULL
     ),
@@ -377,6 +373,37 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
   )
 
   return(result)
+}
+
+
+#' Complete cases of a UNIANOVA model (factorial_anova(), ancova())
+#'
+#' Listwise deletion over the model variables; with weights, cases whose
+#' rounded weight is 0 (or missing) are left out as SPSS does.
+#' @param w_col Column of the rounded case weights or NULL
+#' @noRd
+.anova_complete_cases <- function(data, vars, w_col) {
+  if (!is.null(w_col)) vars <- c(vars, w_col)
+  keep <- stats::complete.cases(data[, vars, drop = FALSE])
+  if (!is.null(w_col)) keep <- keep & data[[w_col]] > 0
+  data[keep, , drop = FALSE]
+}
+
+#' The lm of a UNIANOVA model, the case weights used as frequencies
+#'
+#' An ordinary weighted lm(): its coefficients and sums of squares are those
+#' of the replicated cases; take the error df and the covariance matrix from
+#' .w_frequency_df() and .w_frequency_vcov().
+#' @param w_col Column of the rounded case weights or NULL
+#' @param ... Passed to lm() (contrasts)
+#' @noRd
+.anova_lm <- function(formula, data, w_col, ...) {
+  if (is.null(w_col)) return(stats::lm(formula, data = data, ...))
+  wt <- .free_name(data, ".wt")
+  data[[wt]] <- data[[w_col]]
+  eval(rlang::expr(
+    stats::lm(formula, data = data, weights = !!as.name(wt), ...)
+  ))
 }
 
 
@@ -391,10 +418,10 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
 #' summary and post-hoc tests) are kept in $group_results (NULL for a group
 #' that could not be analysed, reason in $group_notes).
 #' @noRd
-.factorial_anova_grouped <- function(data, dv_name, between_names, w_name,
+.factorial_anova_grouped <- function(data, dv_name, between_names, w,
                                      ss_type) {
   g <- .grouped_model_fits("factorial_anova", data, dv_name, function(d, gi) {
-    .factorial_anova_fit(d, dv_name, between_names, w_name, ss_type,
+    .factorial_anova_fit(d, dv_name, between_names, w, ss_type,
                          group_info = gi)
   })
   fits <- g$fits
@@ -410,16 +437,19 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
       call_info = list(
         dv = dv_name,
         factors = between_names,
-        weighted = !is.null(w_name),
-        weight_name = w_name,
+        weighted = !is.null(w$name),
+        weight_name = w$name,
+        weight_column = w$column,
         n_total = sum(vapply(fits[ok], function(f) f$call_info$n_total, numeric(1))),
+        n_cases = sum(vapply(fits[ok], function(f) f$call_info$n_cases, numeric(1))),
         n_missing = sum(vapply(fits[ok], function(f) f$call_info$n_missing, numeric(1))),
         ss_type = ss_type
       ),
       data = NULL,
       variables = dv_name,
       group = between_names,
-      weights = w_name,
+      weights = w$name,
+      weights_no_effect = isTRUE(w$no_effect),
       is_grouped = TRUE,
       groups = g$group_vars,
       group_keys = g$keys,
@@ -453,8 +483,6 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
 .build_factorial_anova_table <- function(model, type3, between_names, dv_name,
                                           n_total, w_name) {
 
-  model_summary <- summary(model)
-
   # Get all term names from the model (excluding intercept)
   term_names <- attr(stats::terms(model), "term.labels")
 
@@ -468,7 +496,7 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
     ss_error <- sum(stats::residuals(model)^2)
   }
 
-  df_error <- model$df.residual
+  df_error <- .w_frequency_df(model)
 
   # Extract SS for each term from drop1
   # drop1 rows: <none> (full model), then each term
@@ -525,7 +553,7 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
   # The Type III SS for the intercept is F * MSE, where F = (b0 / se(b0))^2.
   # This matches SPSS's Type III Intercept computation.
   df_intercept <- 1
-  vcov_mat <- stats::vcov(model)
+  vcov_mat <- .w_frequency_vcov(model)
   b0 <- stats::coef(model)["(Intercept)"]
   se_b0 <- sqrt(vcov_mat["(Intercept)", "(Intercept)"])
   f_intercept <- (b0 / se_b0)^2
@@ -573,8 +601,13 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
 
 
 #' Compute descriptive statistics for factorial design
+#'
+#' Cell mean, SD and N; with weights (the rounded case weights, see
+#' .factorial_anova_fit()) the frequency-weighted mean and SD and N = sum of
+#' the weights, as in the Descriptive Statistics of SPSS UNIANOVA.
+#' @param w_col Column of the rounded case weights or NULL
 #' @noRd
-.compute_factorial_descriptives <- function(data, dv_name, between_names, w_name) {
+.compute_factorial_descriptives <- function(data, dv_name, between_names, w_col) {
 
   y <- data[[dv_name]]
 
@@ -599,21 +632,17 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
 
     cell_y <- y[idx]
 
-    if (!is.null(w_name)) {
-      # UNIANOVA /REGWGT descriptives (the weighted references): weighted
-      # mean, weighted SS over n - 1 cases
-      cell_w <- data[[w_name]][idx]
-      cell_mean <- .w_mean(cell_y, cell_w)
-      cell_sd <- .w_sd_regwgt(cell_y, cell_w)
-    } else {
-      cell_mean <- mean(cell_y)
-      cell_sd <- stats::sd(cell_y)
-    }
-
     row <- cell
-    row$mean <- cell_mean
-    row$sd <- cell_sd
-    row$n <- sum(idx)
+    if (!is.null(w_col)) {
+      cell_w <- data[[w_col]][idx]
+      row$mean <- .w_mean(cell_y, cell_w)
+      row$sd <- .w_sd(cell_y, cell_w)
+      row$n <- sum(cell_w)
+    } else {
+      row$mean <- mean(cell_y)
+      row$sd <- stats::sd(cell_y)
+      row$n <- sum(idx)
+    }
     results[[i]] <- row
   }
 
@@ -622,57 +651,41 @@ factorial_anova <- function(data, dv, between, weights = NULL, ss_type = 3) {
 
 
 #' Compute Levene's test for factorial design
+#'
+#' SPSS UNIANOVA: one-way ANOVA of the absolute deviations from the cell
+#' mean (or median) across the cells of the design; with weights the rounded
+#' case weights are frequencies (df2 = N - number of cells).
+#' @param w_col Column of the rounded case weights or NULL
+#' @param center "mean" or "median"
 #' @noRd
-.compute_factorial_levene <- function(data, dv_name, between_names, w_name) {
-
+.compute_factorial_levene <- function(data, dv_name, between_names, w_col,
+                                      center = "mean") {
   y <- data[[dv_name]]
-
-  # Create combined grouping variable (interaction of all factors)
+  w <- if (!is.null(w_col)) data[[w_col]]
   g <- interaction(data[between_names], drop = TRUE, sep = "_")
 
-  g_levels <- levels(g)
-
-  # Calculate absolute deviations from group centers (mean-based)
-  z_values <- numeric(length(y))
-
-  if (!is.null(w_name)) {
-    w_vec <- data[[w_name]]
-
-    # SPSS /REGWGT Levene algorithm:
-    # 1. Compute weighted cell means
-    # 2. z_i = sqrt(w_i) * |y_i - weighted_cell_mean_i|
-    # 3. Perform unweighted one-way ANOVA on z
-    # This matches SPSS's WLS transformation where the model operates in
-    # the sqrt(w) space: sqrt(w)*y = sqrt(w)*X*beta + epsilon
-    for (level in g_levels) {
-      group_idx <- g == level
-      group_y <- y[group_idx]
-      group_w <- w_vec[group_idx]
-      center <- .w_mean(group_y, group_w)
-      z_values[group_idx] <- .w_regwgt_levene_dev(group_y - center, group_w)
+  z <- numeric(length(y))
+  for (level in levels(g)) {
+    idx <- g == level
+    centre <- if (center == "median") {
+      if (is.null(w)) stats::median(y[idx]) else .w_median(y[idx], w[idx])
+    } else {
+      if (is.null(w)) mean(y[idx]) else .w_mean(y[idx], w[idx])
     }
-
-    levene_aov <- summary(stats::aov(z_values ~ g))[[1]]
-  } else {
-    # Unweighted: standard ANOVA on |y - cell_mean|
-    for (level in g_levels) {
-      group_idx <- g == level
-      z_values[group_idx] <- abs(y[group_idx] - mean(y[group_idx]))
-    }
-
-    levene_aov <- summary(stats::aov(z_values ~ g))[[1]]
+    z[idx] <- abs(y[idx] - centre)
   }
 
-  f_stat <- levene_aov["g", "F value"]
-  df1 <- levene_aov["g", "Df"]
-  df2 <- levene_aov["Residuals", "Df"]
-  p_value <- levene_aov["g", "Pr(>F)"]
+  .levene_tibble(.w_oneway_f(z, g, w))
+}
 
+#' Levene result (list from .w_oneway_f()) as the stored tibble
+#' @noRd
+.levene_tibble <- function(res) {
   tibble::tibble(
-    f = f_stat,
-    df1 = as.integer(df1),
-    df2 = as.integer(df2),
-    p = p_value
+    f = res$f,
+    df1 = as.integer(round(res$df1)),
+    df2 = as.integer(round(res$df2)),
+    p = res$p
   )
 }
 
@@ -709,7 +722,7 @@ print.factorial_anova <- function(x, digits = 3, ...) {
 
   info <- x$call_info
   n_factors <- length(info$factors)
-  weighted_tag <- if (info$weighted) " [Weighted]" else ""
+  weighted_tag <- .weights_tag(x)
   factor_str <- paste(info$factors, collapse = ", ")
 
   if (isTRUE(x$is_grouped)) {
@@ -811,7 +824,9 @@ print.factorial_anova <- function(x, digits = 3, ...) {
   tbl$`Std. Deviation` <- fmt_num(desc$sd, digits)
   tbl$N <- fmt_int(desc$n)
   .print_table_utf8(tbl, left = length(factors))
-  if (weighted) cat("Note: Means and SDs are weighted (WLS)\n")
+  if (weighted) {
+    cat("Note: Means and SDs are weighted; N is the sum of the rounded weights\n")
+  }
   invisible(NULL)
 }
 
@@ -903,7 +918,7 @@ print.summary.factorial_anova <- function(x, ...) {
   # Header
   test_type <- get_standard_title(
     paste0("Factorial ANOVA (", design_label, ")"),
-    x$weights,
+    .weights_title(x),
     "Results"
   )
   print_header(test_type, newline_before = FALSE)
@@ -916,9 +931,12 @@ print.summary.factorial_anova <- function(x, ...) {
     "Dependent variable" = info$dv,
     "Factors" = factor_str,
     "Sum of squares" = "Type III",
-    "Weights variable" = info$weight_name,
+    "Weights variable" = .weights_info(x),
     "Grouped by" = if (grouped) paste(x$groups, collapse = ", "),
-    "N (complete cases)" = if (!grouped) as.character(info$n_total),
+    "N (complete cases)" = if (!grouped && is.null(x$weights)) as.character(info$n_total),
+    "N (weighted)" = if (!grouped && !is.null(x$weights)) {
+      sprintf("%s (%s cases)", info$n_total, info$n_cases)
+    },
     "Missing" = if (!grouped) as.character(info$n_missing)
   )
   print_info_section(test_info)
@@ -932,14 +950,14 @@ print.summary.factorial_anova <- function(x, ...) {
     if (show_between) .print_between_subjects(fit, digits)
     if (show_desc) {
       .print_cell_descriptives(fit$descriptives, info$factors, digits,
-                               weighted = !is.null(x$weights))
+                               weighted = !is.null(.weights_title(x)))
     }
     if (show_levene) .print_levene_line(fit$levene_test, digits)
   }
   if (grouped) {
     .print_grouped_fits(x, function(fit, label) {
-      print_line(sprintf("N (complete cases): %s, Missing: %s\n",
-                  fit$call_info$n_total, fit$call_info$n_missing))
+      print_line(sprintf("%s, Missing: %s\n", .anova_n_text(fit$call_info),
+                  fit$call_info$n_missing))
       sections(fit)
     }, style = "header")
   } else {
@@ -950,8 +968,19 @@ print.summary.factorial_anova <- function(x, ...) {
   if (show_between || show_levene) {
     print_significance_legend()
   }
+  print_rounded_weights_note(x)
 
   invisible(x)
+}
+
+#' "N (complete cases): 2421" / "N (weighted): 4116 (2421 cases)"
+#' @noRd
+.anova_n_text <- function(call_info) {
+  if (isTRUE(call_info$weighted)) {
+    sprintf("N (weighted): %s (%s cases)", call_info$n_total, call_info$n_cases)
+  } else {
+    sprintf("N (complete cases): %s", call_info$n_total)
+  }
 }
 
 
@@ -983,7 +1012,7 @@ tukey_test.factorial_anova <- function(x, conf.level = 0.95, ...) {
       g <- data_complete[[factor_name]]
 
       if (!is.null(info$weight_name)) {
-        w <- data_complete[[info$weight_name]]
+        w <- data_complete[[info$weight_column]]
         # Weighted Tukey: use the existing weighted implementation
         # from tukey_test.oneway_anova
         group_levels <- levels(g)
@@ -1109,7 +1138,7 @@ scheffe_test.factorial_anova <- function(x, conf.level = 0.95, ...) {
       df_between <- k - 1
 
       if (!is.null(info$weight_name)) {
-        w <- data_complete[[info$weight_name]]
+        w <- data_complete[[info$weight_column]]
         group_stats <- lapply(group_levels, function(level) {
           idx <- g == level
           list(
@@ -1235,35 +1264,20 @@ levene_test.factorial_anova <- function(x, center = c("mean", "median"), ...) {
     )
   }
 
-  # Median-based: recompute (unweighted only - the recomputation works on
-  # the raw values and would silently return the unweighted test)
-  if (!is.null(x$weights)) {
-    cli_abort(c(
-      "A median-based Levene test is not available for a weighted {.fn factorial_anova}.",
-      "i" = "Use {.code center = \"mean\"} (the default), the Levene statistic SPSS UNIANOVA reports for weighted models."
-    ))
-  }
-  y <- x$data[[x$call_info$dv]]
-  g <- interaction(x$data[x$call_info$factors], drop = TRUE, sep = "_")
-  g_levels <- levels(g)
-
-  z_values <- numeric(length(y))
-  for (level in g_levels) {
-    idx <- g == level
-    z_values[idx] <- abs(y[idx] - stats::median(y[idx]))
-  }
-
-  levene_aov <- summary(stats::aov(z_values ~ g))[[1]]
+  # Median-based: recomputed from the stored cases (with weights: weighted
+  # cell medians, rounded case weights as frequencies)
+  lev <- .compute_factorial_levene(x$data, x$call_info$dv, x$call_info$factors,
+                                   x$call_info$weight_column, center = "median")
 
   structure(
     list(
       results = tibble::tibble(
         Variable = x$call_info$dv,
-        F_statistic = levene_aov["g", "F value"],
-        df1 = as.integer(levene_aov["g", "Df"]),
-        df2 = as.integer(levene_aov["Residuals", "Df"]),
-        p_value = levene_aov["g", "Pr(>F)"],
-        conclusion = ifelse(levene_aov["g", "Pr(>F)"] > 0.05,
+        F_statistic = lev$f,
+        df1 = lev$df1,
+        df2 = lev$df2,
+        p_value = lev$p,
+        conclusion = ifelse(lev$p > 0.05,
                             "Variances equal", "Variances unequal")
       ),
       variables = x$call_info$dv,

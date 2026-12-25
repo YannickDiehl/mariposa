@@ -220,7 +220,7 @@ test_that("print.factorial_anova: unweighted", {
 test_that("print.factorial_anova: weighted", {
   result <- factorial_anova(survey_data, dv = life_satisfaction,
                             between = c(gender, education),
-                            weights = sampling_weight)
+                            weights = sampling_weight * 2)
   expect_prints(result, "Weighted")
 })
 
@@ -237,7 +237,7 @@ test_that("print.ancova: one-way, unweighted", {
 
 test_that("print.ancova: one-way, weighted", {
   result <- ancova(survey_data, dv = income, between = c(education),
-                   covariate = c(age), weights = sampling_weight)
+                   covariate = c(age), weights = sampling_weight * 2)
   expect_prints(result, "Weighted")
 })
 

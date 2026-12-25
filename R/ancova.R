@@ -27,6 +27,8 @@
 #' @param weights Optional survey weights for population-representative
 #'   results. Give a column name (unquoted or as a string), an expression such
 #'   as \code{sampling_weight * 2}, or a numeric vector with one weight per row.
+#'   As in SPSS UNIANOVA under \code{WEIGHT BY}, each case weight is rounded
+#'   to a whole number and counted as a frequency (see Details).
 #' @param ss_type Deprecated; only 3 (Type III, the SPSS default) is
 #'   implemented. Passing 2 issues a warning and computes Type III.
 #'
@@ -47,7 +49,8 @@
 #'     the absolute residuals of the ANCOVA model across the cells of the
 #'     design. Also available as \code{levene_test(result)}.}
 #'   \item{r_squared}{R-squared and Adjusted R-squared}
-#'   \item{model}{The underlying lm model object}
+#'   \item{model}{The underlying \code{lm} model (with weights: fitted
+#'     with the rounded case weights)}
 #'   \item{call_info}{List with metadata (dv, factors, covariates, weighted, etc.)}
 #' }
 #'   Use \code{summary()} for the full SPSS-style output with toggleable sections.
@@ -77,6 +80,15 @@
 #'   \item 0.06 to 0.14: Medium
 #'   \item 0.14 or greater: Large
 #' }
+#'
+#' ## Weights
+#'
+#' SPSS UNIANOVA rounds each case weight to a whole number and counts the
+#' case that many times; \code{ancova()} does the same. The sample size N is
+#' the sum of the rounded weights, the error degrees of freedom are N minus
+#' the number of model parameters, and cases whose weight rounds to 0 are
+#' left out. Design weights close to 1 all round to 1 and then have no
+#' effect: the result is the unweighted one, and a warning says so.
 #'
 #' ## When to Use This
 #'
@@ -111,7 +123,8 @@
 #' survey_data %>%
 #'   ancova(dv = income, between = c(education), covariate = c(age))
 #'
-#' # Two-way ANCOVA with weights
+#' # Two-way ANCOVA with weights (rounded to whole numbers as in SPSS;
+#' # sampling_weight rounds to 1, so a warning says they have no effect)
 #' survey_data %>%
 #'   ancova(dv = income, between = c(gender, education),
 #'          covariate = c(age), weights = sampling_weight)
@@ -204,19 +217,20 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
     }
   }
 
-  # Process weights
-  weights_quo <- rlang::enquo(weights)
-  weights_info <- .process_weights(data, weights_quo)
+  # Process weights: as SPSS UNIANOVA under WEIGHT BY, each case weight is
+  # rounded to a whole number and used as a frequency (see factorial_anova())
+  weights_info <- .process_rounded_weights(data, rlang::enquo(weights))
   data <- weights_info$data
-  w_name <- weights_info$name
+  w <- list(name = weights_info$name, column = weights_info$column,
+            no_effect = weights_info$no_effect)
 
   # Grouped data (group_by()): one complete analysis per group, the
   # weighting semantics of each group's fit are those of an ungrouped call
   if (inherits(data, "grouped_df")) {
-    return(.ancova_grouped(data, dv_name, between_names, covariate_names, w_name, ss_type))
+    return(.ancova_grouped(data, dv_name, between_names, covariate_names, w, ss_type))
   }
 
-  .ancova_fit(data, dv_name, between_names, covariate_names, w_name, ss_type, call = rlang::current_env())
+  .ancova_fit(data, dv_name, between_names, covariate_names, w, ss_type, call = rlang::current_env())
 }
 
 #' One ancova (the whole data or one group of a grouped analysis)
@@ -225,27 +239,25 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
 #' one level, a DV without variance) abort for ungrouped data and skip the
 #' group with a warning naming it for grouped data (.fit_problem()).
 #' @noRd
-.ancova_fit <- function(data, dv_name, between_names, covariate_names, w_name, ss_type, group_info = NULL,
+.ancova_fit <- function(data, dv_name, between_names, covariate_names, w, ss_type, group_info = NULL,
                     call = rlang::caller_env()) {
   # ============================================================================
   # DATA PREPARATION
   # ============================================================================
 
-  all_vars <- c(dv_name, between_names, covariate_names)
-  if (!is.null(w_name)) all_vars <- c(all_vars, w_name)
+  # Weights as in .factorial_anova_fit(): rounded case weights (w_col) used
+  # as frequencies, cases rounding to 0 left out
+  w_name <- w$name
+  w_col <- w$column
+  data_complete <- .anova_complete_cases(
+    data, c(dv_name, between_names, covariate_names), w_col)
+  n_cases <- nrow(data_complete)
+  n_missing <- nrow(data) - n_cases
+  n_total <- if (is.null(w_col)) n_cases else sum(data_complete[[w_col]])
 
-  complete_idx <- stats::complete.cases(data[, all_vars, drop = FALSE])
-  if (!is.null(w_name)) {
-    complete_idx <- complete_idx & data[[w_name]] > 0
-  }
-
-  data_complete <- data[complete_idx, , drop = FALSE]
-  n_total <- nrow(data_complete)
-  n_missing <- sum(!complete_idx)
-
-  if (n_total < length(between_names) + length(covariate_names) + 2) {
+  if (n_cases < length(between_names) + length(covariate_names) + 2) {
     .fit_problem(sprintf("insufficient observations (%d) after removing missing values",
-                         n_total), dv_name, group_info, call)
+                         n_cases), dv_name, group_info, call)
   }
 
   # Convert factors
@@ -287,16 +299,8 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
   formula_str <- paste(dv_name, "~", cov_part, "+", factor_part)
   model_formula <- stats::as.formula(formula_str)
 
-  # Fit the model
-  if (!is.null(w_name)) {
-    wt <- .free_name(data_complete, ".wt")
-    data_complete[[wt]] <- data_complete[[w_name]]
-    model <- eval(rlang::expr(
-      stats::lm(model_formula, data = data_complete, weights = !!as.name(wt))
-    ))
-  } else {
-    model <- stats::lm(model_formula, data = data_complete)
-  }
+  # Fit the model (weighted: frequency weights, error df = N - p)
+  model <- .anova_lm(model_formula, data_complete, w_col)
 
   # Type III SS
   type3 <- stats::drop1(model, scope = . ~ ., test = "F")
@@ -306,21 +310,21 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
   # ============================================================================
 
   anova_table <- .build_ancova_table(model, type3, between_names,
-                                      covariate_names, dv_name, n_total, w_name)
+                                      covariate_names, dv_name, n_total, w_col)
 
   # ============================================================================
   # PARAMETER ESTIMATES
   # ============================================================================
 
   param_est <- .compute_parameter_estimates(model_formula, data_complete,
-                                            between_names, w_name)
+                                            between_names, w_col)
 
   # ============================================================================
   # DESCRIPTIVE STATISTICS (unadjusted)
   # ============================================================================
 
   descriptives <- .compute_factorial_descriptives(data_complete, dv_name,
-                                                   between_names, w_name)
+                                                   between_names, w_col)
 
   # ============================================================================
   # ESTIMATED MARGINAL MEANS (adjusted for covariates at grand mean)
@@ -328,12 +332,12 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
 
   emm <- .compute_estimated_marginal_means(model, data_complete, dv_name,
                                             between_names, covariate_names,
-                                            w_name)
+                                            w_col)
   # Main-effect marginal means (SPSS /EMMEANS=TABLES(factor)) for designs
   # with several factors; with one factor the cell table is the main effect
   emm_main <- if (length(between_names) > 1) {
     .compute_emm_main_effects(model, data_complete, between_names,
-                              covariate_names, w_name)
+                              covariate_names, w_col)
   } else NULL
 
   # ============================================================================
@@ -341,7 +345,7 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
   # ============================================================================
 
   levene_result <- .compute_ancova_levene(model, data_complete, dv_name,
-                                          between_names, w_name)
+                                          between_names, w_col)
 
   # ============================================================================
   # R-SQUARED
@@ -378,7 +382,9 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
         covariates = covariate_names,
         weighted = !is.null(w_name),
         weight_name = w_name,
+        weight_column = w_col,
         n_total = n_total,
+        n_cases = n_cases,
         n_missing = n_missing,
         ss_type = ss_type
       ),
@@ -386,6 +392,7 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
       variables = dv_name,
       group = between_names,
       weights = w_name,
+      weights_no_effect = isTRUE(w$no_effect),
       is_grouped = FALSE,
       groups = NULL
     ),
@@ -409,39 +416,27 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
 #' covariates and differs from SPSS as soon as a covariate matters
 #' (life_satisfaction BY gender WITH age: 1.277 instead of SPSS 1.306).
 #' Without covariates the two coincide, so factorial_anova() keeps its
-#' cell-mean version. Reproduces every unweighted Levene test in
-#' tests/spss_reference/outputs/ancova_output.txt.
-#'
-#' The weighted (/REGWGT) path is deliberately unchanged
-#' (.compute_factorial_levene(): sqrt(w) * |y - weighted cell mean|) until
-#' the pending SPSS reference run for weighted analyses.
+#' cell-mean version. With weights the rounded case weights are frequencies
+#' of the model and of the one-way ANOVA (df2 = N - number of cells), as
+#' under WEIGHT BY.
 #' @param model The fitted lm of the ANCOVA
 #' @param data The complete cases the model was fitted on
+#' @param w_col Column of the rounded case weights or NULL
 #' @return Tibble with f, df1, df2, p
 #' @noRd
-.compute_ancova_levene <- function(model, data, dv_name, between_names, w_name) {
+.compute_ancova_levene <- function(model, data, dv_name, between_names, w_col) {
   z <- abs(unname(stats::residuals(model)))
-  if (!is.null(w_name)) {
-    # /REGWGT: SPSS tests sqrt(w) * |residual| (reproduces ancova_output.txt
-    # 2a/2b/4a/4b/6a exactly); w == 1 reduces to the unweighted test
-    z <- .w_regwgt_levene_dev(z, data[[w_name]])
-  }
+  w <- if (!is.null(w_col)) data[[w_col]]
   g <- interaction(data[between_names], drop = TRUE, sep = "_")
-  levene_aov <- summary(stats::aov(z ~ g))[[1]]
-  tibble::tibble(
-    f = levene_aov["g", "F value"],
-    df1 = as.integer(levene_aov["g", "Df"]),
-    df2 = as.integer(levene_aov["Residuals", "Df"]),
-    p = levene_aov["g", "Pr(>F)"]
-  )
+  .levene_tibble(.w_oneway_f(z, g, w))
 }
 
 #' Grouped ANCOVA: one fit per group_by() group (see .factorial_anova_grouped)
 #' @noRd
 .ancova_grouped <- function(data, dv_name, between_names, covariate_names,
-                            w_name, ss_type) {
+                            w, ss_type) {
   g <- .grouped_model_fits("ancova", data, dv_name, function(d, gi) {
-    .ancova_fit(d, dv_name, between_names, covariate_names, w_name, ss_type,
+    .ancova_fit(d, dv_name, between_names, covariate_names, w, ss_type,
                 group_info = gi)
   })
   fits <- g$fits
@@ -460,16 +455,19 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
         dv = dv_name,
         factors = between_names,
         covariates = covariate_names,
-        weighted = !is.null(w_name),
-        weight_name = w_name,
+        weighted = !is.null(w$name),
+        weight_name = w$name,
+        weight_column = w$column,
         n_total = sum(vapply(fits[ok], function(f) f$call_info$n_total, numeric(1))),
+        n_cases = sum(vapply(fits[ok], function(f) f$call_info$n_cases, numeric(1))),
         n_missing = sum(vapply(fits[ok], function(f) f$call_info$n_missing, numeric(1))),
         ss_type = ss_type
       ),
       data = NULL,
       variables = dv_name,
       group = between_names,
-      weights = w_name,
+      weights = w$name,
+      weights_no_effect = isTRUE(w$no_effect),
       is_grouped = TRUE,
       groups = g$group_vars,
       group_keys = g$keys,
@@ -486,8 +484,6 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
 .build_ancova_table <- function(model, type3, between_names, covariate_names,
                                  dv_name, n_total, w_name) {
 
-  model_summary <- summary(model)
-
   # All term names (covariates first, then factors and interactions)
   term_names <- attr(stats::terms(model), "term.labels")
 
@@ -500,7 +496,7 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
     ss_error <- sum(stats::residuals(model)^2)
   }
 
-  df_error <- model$df.residual
+  df_error <- .w_frequency_df(model)
 
   # Extract Type III SS for each term
   term_ss <- numeric(length(term_names))
@@ -549,7 +545,7 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
 
   # Type III Intercept SS (using b0 / se(b0) approach)
   df_intercept <- 1
-  vcov_mat <- stats::vcov(model)
+  vcov_mat <- .w_frequency_vcov(model)
   b0 <- stats::coef(model)["(Intercept)"]
   se_b0 <- sqrt(vcov_mat["(Intercept)", "(Intercept)"])
   f_intercept <- (b0 / se_b0)^2
@@ -610,31 +606,32 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
 #'   partial_eta_sq, redundant
 #' @noRd
 .compute_parameter_estimates <- function(model_formula, data, between_names,
-                                         w_name) {
+                                         w_col) {
   ctr <- stats::setNames(rep(list("contr.SAS"), length(between_names)),
                          between_names)
-  fit <- if (!is.null(w_name)) {
-    eval(rlang::expr(stats::lm(model_formula, data = data,
-                               weights = !!as.name(w_name), contrasts = ctr)))
-  } else {
-    stats::lm(model_formula, data = data, contrasts = ctr)
-  }
+  fit <- .anova_lm(model_formula, data, w_col, contrasts = ctr)
 
-  coefs <- summary(fit)$coefficients
-  ci <- suppressWarnings(stats::confint(fit))
-  df_error <- fit$df.residual
+  # B, SE, t, Sig. and CI with the error df of the model (with weights:
+  # frequency weights, df = N - p); aliased coefficients are NA
+  b_all <- stats::coef(fit)
+  estimable <- names(b_all)[!is.na(b_all)]
+  df_error <- .w_frequency_df(fit)
+  se_all <- sqrt(diag(.w_frequency_vcov(fit))[estimable])
+  t_crit <- stats::qt(0.975, df_error)
 
   one_row <- function(label, coef_name, redundant = FALSE) {
-    if (!redundant && coef_name %in% rownames(coefs)) {
-      t_val <- coefs[coef_name, "t value"]
+    if (!redundant && coef_name %in% estimable) {
+      b <- unname(b_all[coef_name])
+      se <- unname(se_all[coef_name])
+      t_val <- b / se
       tibble::tibble(
         parameter = label,
-        b = coefs[coef_name, "Estimate"],
-        se = coefs[coef_name, "Std. Error"],
+        b = b,
+        se = se,
         t = t_val,
-        p = coefs[coef_name, "Pr(>|t|)"],
-        ci_lower = ci[coef_name, 1],
-        ci_upper = ci[coef_name, 2],
+        p = 2 * stats::pt(abs(t_val), df_error, lower.tail = FALSE),
+        ci_lower = b - t_crit * se,
+        ci_upper = b + t_crit * se,
         partial_eta_sq = t_val^2 / (t_val^2 + df_error),
         redundant = FALSE
       )
@@ -681,7 +678,7 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
 #' empty design cell).
 #' @noRd
 .compute_emm_main_effects <- function(model, data, between_names,
-                                      covariate_names, w_name) {
+                                      covariate_names, w_col) {
   lvls <- lapply(between_names, function(b) levels(data[[b]]))
   grid <- expand.grid(lvls, stringsAsFactors = FALSE)
   names(grid) <- between_names
@@ -689,8 +686,8 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
     grid[[b]] <- factor(grid[[b]], levels = levels(data[[b]]))
   }
   for (cn in covariate_names) {
-    grid[[cn]] <- if (!is.null(w_name)) {
-      sum(data[[cn]] * data[[w_name]]) / sum(data[[w_name]])
+    grid[[cn]] <- if (!is.null(w_col)) {
+      .w_mean(data[[cn]], data[[w_col]])
     } else {
       mean(data[[cn]])
     }
@@ -699,9 +696,9 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
   X <- stats::model.matrix(tt, grid, contrasts.arg = model$contrasts,
                            xlev = model$xlevels)
   beta <- stats::coef(model)
-  V <- stats::vcov(model)
+  V <- .w_frequency_vcov(model)
   estimable <- !anyNA(beta)
-  t_crit <- stats::qt(0.975, model$df.residual)
+  t_crit <- stats::qt(0.975, .w_frequency_df(model))
 
   out <- lapply(between_names, function(b) {
     rows <- lapply(levels(data[[b]]), function(l) {
@@ -725,7 +722,7 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
 #' @noRd
 .compute_estimated_marginal_means <- function(model, data, dv_name,
                                                between_names, covariate_names,
-                                               w_name) {
+                                               w_col) {
 
   # Create prediction grid: all factor combinations, covariates at grand mean
   factor_cols <- data[, between_names, drop = FALSE]
@@ -734,31 +731,26 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
 
   # Set covariates to their grand mean
   for (cn in covariate_names) {
-    if (!is.null(w_name)) {
-      cells[[cn]] <- sum(data[[cn]] * data[[w_name]]) / sum(data[[w_name]])
+    if (!is.null(w_col)) {
+      cells[[cn]] <- .w_mean(data[[cn]], data[[w_col]])
     } else {
       cells[[cn]] <- mean(data[[cn]])
     }
   }
 
-  # Weights column (predict() only needs the model terms)
-  if (!is.null(w_name)) {
-    cells[[w_name]] <- 1
-  }
-
   # Predict
   pred <- stats::predict(model, newdata = cells, se.fit = TRUE)
 
-  # Build result
+  # Build result (with weights: SE and df of the frequency-weighted model)
+  se_fit <- pred$se.fit * .w_frequency_se_scale(model)
   result <- cells[, between_names, drop = FALSE]
   result$mean <- pred$fit
-  result$se <- pred$se.fit
+  result$se <- se_fit
 
   # CI: 95% confidence interval
-  df_error <- model$df.residual
-  t_crit <- stats::qt(0.975, df_error)
-  result$ci_lower <- pred$fit - t_crit * pred$se.fit
-  result$ci_upper <- pred$fit + t_crit * pred$se.fit
+  t_crit <- stats::qt(0.975, .w_frequency_df(model))
+  result$ci_lower <- pred$fit - t_crit * se_fit
+  result$ci_upper <- pred$fit + t_crit * se_fit
 
   tibble::as_tibble(result)
 }
@@ -794,7 +786,7 @@ ancova <- function(data, dv, between, covariate, weights = NULL, ss_type = 3) {
 print.ancova <- function(x, digits = 3, ...) {
 
   info <- x$call_info
-  weighted_tag <- if (info$weighted) " [Weighted]" else ""
+  weighted_tag <- .weights_tag(x)
   factor_str <- paste(info$factors, collapse = ", ")
   cov_str <- paste(info$covariates, collapse = ", ")
 
@@ -901,7 +893,7 @@ print.summary.ancova <- function(x, ...) {
   # Header
   test_type <- get_standard_title(
     paste0("ANCOVA (", design_label, ")"),
-    x$weights,
+    .weights_title(x),
     "Results"
   )
   print_header(test_type, newline_before = FALSE)
@@ -916,9 +908,12 @@ print.summary.ancova <- function(x, ...) {
     "Factor(s)" = factor_str,
     "Covariate(s)" = cov_str,
     "Sum of squares" = "Type III",
-    "Weights variable" = info$weight_name,
+    "Weights variable" = .weights_info(x),
     "Grouped by" = if (grouped) paste(x$groups, collapse = ", "),
-    "N (complete cases)" = if (!grouped) as.character(info$n_total),
+    "N (complete cases)" = if (!grouped && is.null(x$weights)) as.character(info$n_total),
+    "N (weighted)" = if (!grouped && !is.null(x$weights)) {
+      sprintf("%s (%s cases)", info$n_total, info$n_cases)
+    },
     "Missing" = if (!grouped) as.character(info$n_missing)
   )
   print_info_section(test_info)
@@ -987,8 +982,8 @@ print.summary.ancova <- function(x, ...) {
   }
   if (grouped) {
     .print_grouped_fits(x, function(fit, label) {
-      print_line(sprintf("N (complete cases): %s, Missing: %s\n",
-                  fit$call_info$n_total, fit$call_info$n_missing))
+      print_line(sprintf("%s, Missing: %s\n", .anova_n_text(fit$call_info),
+                  fit$call_info$n_missing))
       sections(fit)
     }, style = "header")
   } else {
@@ -999,6 +994,7 @@ print.summary.ancova <- function(x, ...) {
   if (show_between || show_levene) {
     print_significance_legend()
   }
+  print_rounded_weights_note(x)
 
   invisible(x)
 }

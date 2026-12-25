@@ -17,7 +17,9 @@ between-subjects factors (2-3 factors). These must be categorical variables
 
 \item{weights}{Optional survey weights for population-representative
 results. Give a column name (unquoted or as a string), an expression such
-as \code{sampling_weight * 2}, or a numeric vector with one weight per row.}
+as \code{sampling_weight * 2}, or a numeric vector with one weight per row.
+As in SPSS UNIANOVA under \code{WEIGHT BY}, each case weight is rounded
+to a whole number and counted as a frequency (see Details).}
 
 \item{ss_type}{Deprecated; only 3 (Type III, the SPSS default) is
 implemented. Passing 2 issues a warning and computes Type III.}
@@ -26,10 +28,13 @@ implemented. Passing 2 issues a warning and computes Type III.}
 An object of class \code{"factorial_anova"} containing:
 \describe{
 \item{anova_table}{Tibble with Source, SS, df, MS, F, p, Partial Eta Squared}
-\item{descriptives}{Tibble with cell means, SDs, and Ns for each factor combination}
+\item{descriptives}{Tibble with cell means, SDs, and Ns for each factor
+combination (with weights: weighted means and SDs, N = sum of the
+rounded weights)}
 \item{levene_test}{Tibble with Levene's test results (F, df1, df2, p)}
 \item{r_squared}{R-squared and Adjusted R-squared}
-\item{model}{The underlying model object for S3 dispatch}
+\item{model}{The underlying \code{lm} model (with weights: fitted
+with the rounded case weights)}
 \item{call_info}{List with metadata (dv, factors, weighted, n_total, n_missing)}
 }
 Use \code{summary()} for the full SPSS-style output with toggleable sections.
@@ -84,6 +89,16 @@ The test tells you:
 }
 }
 
+\subsection{Weights}{
+
+SPSS UNIANOVA rounds each case weight to a whole number and counts the
+case that many times; \code{factorial_anova()} does the same. The sample size N is
+the sum of the rounded weights, the error degrees of freedom are N minus
+the number of model parameters, and cases whose weight rounds to 0 are
+left out. Design weights close to 1 all round to 1 and then have no
+effect: the result is the unweighted one, and a warning says so.
+}
+
 \subsection{Type III Sum of Squares}{
 
 Type III SS tests each effect after adjusting for all other effects. This is
@@ -122,7 +137,8 @@ data(survey_data)
 survey_data \%>\%
   factorial_anova(dv = income, between = c(gender, education))
 
-# Two-way ANOVA with weights
+# Two-way ANOVA with weights (rounded to whole numbers as in SPSS;
+# sampling_weight rounds to 1, so a warning says they have no effect)
 survey_data \%>\%
   factorial_anova(dv = life_satisfaction, between = c(gender, region),
                   weights = sampling_weight)

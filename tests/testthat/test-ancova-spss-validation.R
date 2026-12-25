@@ -1,16 +1,21 @@
 # =============================================================================
 # ancova — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::ancova() against SPSS v29 UNIANOVA with WITH.
-# Reference: ancova_output.txt
+# Purpose: Validate mariposa::ancova() against SPSS UNIANOVA with WITH.
+# Reference: ancova_output.txt (SPSS v29, unweighted),
+#            weights_parity_output.txt S5c/S5e (SPSS 32, WEIGHT BY)
 #
 # Coverage:
 #   unweighted 1a-1c, 3a, 3b, 5a — Between-Subjects Factors N, cell
 #     descriptives, Levene, Type III table, R^2, Parameter Estimates,
 #     Estimated Marginal Means and their covariate values
-#   weighted 2a, 2b, 4a, 4b, 6a — cell descriptives and Levene (/REGWGT)
-#   Not asserted: the weighted Type III / parameter / EMM tables (pending the
-#   SPSS WEIGHT BY run). Grouping: UNIANOVA was not run with SPLIT FILE.
+#   WEIGHT BY S5c, S5e — the same tables under WEIGHT BY: every case weight
+#     rounded to a whole number and used as a frequency (S5c:
+#     sampling_weight, which rounds to 1 for every case; S5e: w_wide)
+#   Not available in mariposa: the marginal "Total" row of Descriptive
+#   Statistics. The weighted Tests 2a-6a of ancova_output.txt use /REGWGT,
+#   which ancova() does not implement (it follows WEIGHT BY). Grouping:
+#   UNIANOVA was not run with SPLIT FILE.
 # =============================================================================
 
 library(testthat)
@@ -82,10 +87,7 @@ test_that("Test 1a: ancova income ~ age (covariate) + education — matches SPSS
 # LEVENE'S TEST OF EQUALITY OF ERROR VARIANCES (unweighted scenarios)
 # =============================================================================
 # SPSS UNIANOVA tests the absolute residuals of the full model (covariates +
-# factors) across the design cells. The weighted scenarios 2a, 2b, 4a, 4b,
-# 6a were run with /REGWGT (the current weighting mode of ancova()): there
-# SPSS tests sqrt(w) * |WLS residual|. They are re-referenced once the
-# pending SPSS run with WEIGHT BY decides the weighting mode.
+# factors) across the design cells (WEIGHT BY: see S5c/S5e below).
 # p printed as ".000" by SPSS -> Spec sentinel "<.001" (Charter §4).
 
 spss_levene <- list(
@@ -111,29 +113,6 @@ spss_levene <- list(
              f = 97.401, df1 = 3L, df2 = 2004L, p = "<.001")
 )
 
-test_that("Test 2a: weighted cell descriptives — match SPSS /REGWGT", {
-  # /REGWGT: weighted mean, SD with the weighted sum of squares over n - 1,
-  # N = number of cases (0.7.4 audit: the SD divided by sum(w))
-  cells <- list(
-    "Basic Secondary"        = list(mean = 2759.2606, sd = 791.04390,  n = 735L),  # ancova_output.txt:294
-    "Intermediate Secondary" = list(mean = 3590.2177, sd = 1003.80253, n = 548L),  # ancova_output.txt:295
-    "Academic Secondary"     = list(mean = 4225.3255, sd = 1191.04073, n = 548L),  # ancova_output.txt:296
-    "University"             = list(mean = 5331.3370, sd = 1636.49099, n = 355L)   # ancova_output.txt:297
-  )
-  r <- ancova(survey_data, dv = income, between = education, covariate = age,
-              weights = sampling_weight)
-  d <- r$descriptives
-  for (lv in names(cells)) {
-    row <- d[d$education == lv, , drop = FALSE]
-    assert_spss(as.numeric(row$mean), cells[[lv]]$mean, tier = "display",
-                precision = 4, label = sprintf("[2a %s] mean", lv))
-    assert_spss(as.numeric(row$sd), cells[[lv]]$sd, tier = "display",
-                precision = 5, label = sprintf("[2a %s] SD", lv))
-    assert_spss_count(as.numeric(row$n), cells[[lv]]$n,
-                      label = sprintf("[2a %s] N", lv))
-  }
-})
-
 test_that("Levene (unweighted 1a-1c, 3a-3b, 5a): matches SPSS UNIANOVA", {
   for (id in names(spss_levene)) {
     s <- spss_levene[[id]]
@@ -155,41 +134,6 @@ test_that("Levene (unweighted 1a-1c, 3a-3b, 5a): matches SPSS UNIANOVA", {
                       label = sprintf("[%s] levene_test(ancova) df2", id))
     assert_spss(lt$p_value, s$p, tier = "display", precision = 3, what = "p_value",
                 label = sprintf("[%s] levene_test(ancova) p", id))
-  }
-})
-
-
-spss_levene_weighted <- list(
-  # ancova_output.txt:305 (Test 2a: income BY education WITH age, /REGWGT)
-  t2a = list(dv = "income", between = "education", cov = "age",
-             f = 95.368, df1 = 3L, df2 = 2182L, p = "<.001"),
-  # ancova_output.txt:395 (Test 2b: life_satisfaction BY gender WITH age)
-  t2b = list(dv = "life_satisfaction", between = "gender", cov = "age",
-             f = 0.902, df1 = 1L, df2 = 2419L, p = 0.342),
-  # ancova_output.txt:711 (Test 4a: income BY gender education WITH age)
-  t4a = list(dv = "income", between = c("gender", "education"), cov = "age",
-             f = 41.256, df1 = 7L, df2 = 2178L, p = "<.001"),
-  # ancova_output.txt:825 (Test 4b: life_satisfaction BY gender region WITH age)
-  t4b = list(dv = "life_satisfaction", between = c("gender", "region"), cov = "age",
-             f = 2.412, df1 = 3L, df2 = 2417L, p = 0.065),
-  # ancova_output.txt:1015 (Test 6a: income BY education WITH age political_orientation)
-  t6a = list(dv = "income", between = "education",
-             cov = c("age", "political_orientation"),
-             f = 89.755, df1 = 3L, df2 = 2004L, p = "<.001")
-)
-
-test_that("Levene (weighted /REGWGT 2a, 2b, 4a, 4b, 6a): matches SPSS UNIANOVA", {
-  for (id in names(spss_levene_weighted)) {
-    s <- spss_levene_weighted[[id]]
-    r <- ancova(survey_data, dv = !!rlang::sym(s$dv), between = !!s$between,
-                covariate = !!s$cov, weights = sampling_weight)
-    lev <- r$levene_test
-    assert_spss(lev$f, s$f, tier = "display", precision = 3,
-                label = sprintf("[%s] weighted Levene F", id))
-    assert_spss_count(lev$df1, s$df1, label = sprintf("[%s] weighted Levene df1", id))
-    assert_spss_count(lev$df2, s$df2, label = sprintf("[%s] weighted Levene df2", id))
-    assert_spss(lev$p, s$p, tier = "display", precision = 3, what = "p_value",
-                label = sprintf("[%s] weighted Levene p", id))
   }
 })
 
@@ -508,59 +452,99 @@ spss_values$unweighted <- list(
   )
 )
 
-# Weighted (/REGWGT) cell descriptives of Tests 2b, 4a, 4b, 6a (2a: see
-# above). The weighted Type III / parameter / EMM tables are pending the
-# SPSS run with WEIGHT BY and are deliberately not asserted.
+# WEIGHT BY (SPSS 32, spss32_pending_references.sps PART A section 5): SPSS
+# UNIANOVA rounds each case weight to a whole number and uses the rounded
+# weights as frequencies (N = sum of the rounded weights, error df = N - p).
+# sampling_weight rounds to 1 for every case, so S5c equals the unweighted
+# Test 1a; w_wide = 0.35 + (id %% 10) * 0.30 rounds to 0-3.
 
-spss_values$weighted_cells <- list(
-  # ---- Test 2b: UNIANOVA life_satisfaction BY gender WITH age /REGWGT
-  "2b" = list(
-    dv = "life_satisfaction", between = c("gender"), covariate = c("age"),
-    # Descriptive Statistics: gender, Mean, Std. Deviation, N
+spss_values$weight_by <- list(
+  # ---- S5c: UNIANOVA income BY education WITH age, WEIGHT BY sampling_weight
+  "S5c" = list(
+    dv = "income", between = c("education"), covariate = c("age"),
+    weights = "sampling_weight",
+    bsf = list(
+      c("education", "Basic Secondary", "735"),  # weights_parity_output.txt:1277
+      c("education", "Intermediate Secondary", "548"),  # weights_parity_output.txt:1278
+      c("education", "Academic Secondary", "548"),  # weights_parity_output.txt:1279
+      c("education", "University", "355")   # weights_parity_output.txt:1280
+    ),
     cells = list(
-      c("Male", "3.60", "1.165", "1149"),  # ancova_output.txt:386
-      c("Female", "3.65", "1.147", "1272")   # ancova_output.txt:387
-    )
+      c("Basic Secondary", "2759.0476", "786.56752", "735"),  # weights_parity_output.txt:1286
+      c("Intermediate Secondary", "3592.5182", "995.63887", "548"),  # weights_parity_output.txt:1287
+      c("Academic Secondary", "4224.0876", "1178.63526", "548"),  # weights_parity_output.txt:1288
+      c("University", "5337.1831", "1660.95846", "355")   # weights_parity_output.txt:1289
+    ),
+    levene = c("103.953", "3", "2182", ".000"),  # weights_parity_output.txt:1296
+    effects = list(
+      c("Corrected Model", "1752821002.875", "4", "438205250.719", "349.723", ".000", ".391"),  # weights_parity_output.txt:1305
+      c("Intercept", "3472400779.184", "1", "3472400779.184", "2771.252", ".000", ".560"),  # weights_parity_output.txt:1307
+      c("age", "37721.406", "1", "37721.406", ".030", ".862", ".000"),  # weights_parity_output.txt:1309
+      c("education", "1752630664.966", "3", "584210221.656", "466.246", ".000", ".391"),  # weights_parity_output.txt:1310
+      c("Error", "2732810163.640", "2181", "1253007.870"),  # weights_parity_output.txt:1312
+      c("Total", "35290790000.000", "2186"),  # weights_parity_output.txt:1314
+      c("Corrected Total", "4485631166.515", "2185")   # weights_parity_output.txt:1316
+    ),
+    r2 = c(".391", ".390"),  # weights_parity_output.txt:1318
+    params = list(
+      c("Intercept", "5349.320", "91.774", "58.288", ".000", "5169.346", "5529.293", ".609"),  # weights_parity_output.txt:1325
+      c("age", "-.245", "1.412", "-.174", ".862", "-3.014", "2.524", ".000"),  # weights_parity_output.txt:1326
+      c("[education=Basic Secondary]", "-2577.931", "72.359", "-35.627", ".000", "-2719.830", "-2436.032", ".368"),  # weights_parity_output.txt:1327
+      c("[education=Intermediate Secondary]", "-1744.236", "76.304", "-22.859", ".000", "-1893.871", "-1594.600", ".193"),  # weights_parity_output.txt:1329
+      c("[education=Academic Secondary]", "-1112.550", "76.328", "-14.576", ".000", "-1262.233", "-962.866", ".089"),  # weights_parity_output.txt:1331
+      c("[education=University]", "0")   # weights_parity_output.txt:1333
+    ),
+    emm = list(
+      c("Basic Secondary", "2758.939", "41.294", "2677.960", "2839.918"),  # weights_parity_output.txt:1343
+      c("Intermediate Secondary", "3592.634", "47.822", "3498.852", "3686.416"),  # weights_parity_output.txt:1344
+      c("Academic Secondary", "4224.320", "47.836", "4130.511", "4318.130"),  # weights_parity_output.txt:1345
+      c("University", "5336.870", "59.438", "5220.309", "5453.431")   # weights_parity_output.txt:1346
+    ),
+    covariate_at = c(age = "50.8170")  # weights_parity_output.txt:1347
   ),
 
-  # ---- Test 4a: UNIANOVA income BY gender education WITH age /REGWGT
-  "4a" = list(
-    dv = "income", between = c("gender", "education"), covariate = c("age"),
-    # Descriptive Statistics: gender, education, Mean, Std. Deviation, N
+  # ---- S5e: UNIANOVA income BY education WITH age, WEIGHT BY w_wide
+  "S5e" = list(
+    dv = "income", between = c("education"), covariate = c("age"),
+    weights = "w_wide",
+    bsf = list(
+      c("education", "Basic Secondary", "1274"),  # weights_parity_output.txt:1475
+      c("education", "Intermediate Secondary", "911"),  # weights_parity_output.txt:1476
+      c("education", "Academic Secondary", "932"),  # weights_parity_output.txt:1477
+      c("education", "University", "603")   # weights_parity_output.txt:1478
+    ),
     cells = list(
-      c("Male", "Basic Secondary", "2801.2376", "781.15116", "350"),  # ancova_output.txt:690
-      c("Male", "Intermediate Secondary", "3579.2969", "1000.71738", "247"),  # ancova_output.txt:691
-      c("Male", "Academic Secondary", "4244.2258", "1196.72201", "282"),  # ancova_output.txt:692
-      c("Male", "University", "5314.4098", "1694.94091", "167"),  # ancova_output.txt:693
-      c("Female", "Basic Secondary", "2721.4740", "799.03345", "385"),  # ancova_output.txt:695
-      c("Female", "Intermediate Secondary", "3598.9657", "1007.90453", "301"),  # ancova_output.txt:696
-      c("Female", "Academic Secondary", "4205.1651", "1186.90520", "266"),  # ancova_output.txt:697
-      c("Female", "University", "5346.1764", "1587.16986", "188")   # ancova_output.txt:698
-    )
-  ),
-
-  # ---- Test 4b: UNIANOVA life_satisfaction BY gender region WITH age /REGWGT
-  "4b" = list(
-    dv = "life_satisfaction", between = c("gender", "region"), covariate = c("age"),
-    # Descriptive Statistics: gender, region, Mean, Std. Deviation, N
-    cells = list(
-      c("Male", "East", "3.66", "1.238", "228"),  # ancova_output.txt:810
-      c("Male", "West", "3.58", "1.147", "921"),  # ancova_output.txt:811
-      c("Female", "East", "3.59", "1.230", "237"),  # ancova_output.txt:813
-      c("Female", "West", "3.66", "1.128", "1035")   # ancova_output.txt:814
-    )
-  ),
-
-  # ---- Test 6a: UNIANOVA income BY education WITH age political_orientation /REGWGT
-  "6a" = list(
-    dv = "income", between = c("education"), covariate = c("age", "political_orientation"),
-    # Descriptive Statistics: education, Mean, Std. Deviation, N
-    cells = list(
-      c("Basic Secondary", "2736.8169", "781.32352", "671"),  # ancova_output.txt:1004
-      c("Intermediate Secondary", "3592.4857", "1010.96302", "510"),  # ancova_output.txt:1005
-      c("Academic Secondary", "4218.1950", "1185.13868", "501"),  # ancova_output.txt:1006
-      c("University", "5278.5537", "1644.15557", "326")   # ancova_output.txt:1007
-    )
+      c("Basic Secondary", "2787.0487", "799.24174", "1274"),  # weights_parity_output.txt:1484
+      c("Intermediate Secondary", "3610.2086", "991.08946", "911"),  # weights_parity_output.txt:1485
+      c("Academic Secondary", "4228.5408", "1196.60315", "932"),  # weights_parity_output.txt:1486
+      c("University", "5421.8905", "1625.74340", "603")   # weights_parity_output.txt:1487
+    ),
+    levene = c("161.091", "3", "3716", ".000"),  # weights_parity_output.txt:1494
+    effects = list(
+      c("Corrected Model", "3095440341.964", "4", "773860085.491", "620.770", ".000", ".401"),  # weights_parity_output.txt:1503
+      c("Intercept", "5873546649.021", "1", "5873546649.021", "4711.600", ".000", ".559"),  # weights_parity_output.txt:1505
+      c("age", "31737.589", "1", "31737.589", ".025", ".873", ".000"),  # weights_parity_output.txt:1507
+      c("education", "3095106321.398", "3", "1031702107.133", "827.603", ".000", ".401"),  # weights_parity_output.txt:1508
+      c("Error", "4631171485.994", "3715", "1246614.128"),  # weights_parity_output.txt:1510
+      c("Total", "60791800000.000", "3720"),  # weights_parity_output.txt:1512
+      c("Corrected Total", "7726611827.957", "3719")   # weights_parity_output.txt:1514
+    ),
+    r2 = c(".401", ".400"),  # weights_parity_output.txt:1516
+    params = list(
+      c("Intercept", "5413.393", "70.026", "77.306", ".000", "5276.100", "5550.686", ".617"),  # weights_parity_output.txt:1523
+      c("age", ".173", "1.087", ".160", ".873", "-1.958", "2.305", ".000"),  # weights_parity_output.txt:1524
+      c("[education=Basic Secondary]", "-2635.056", "55.206", "-47.732", ".000", "-2743.292", "-2526.819", ".380"),  # weights_parity_output.txt:1525
+      c("[education=Intermediate Secondary]", "-1812.179", "58.698", "-30.873", ".000", "-1927.262", "-1697.095", ".204"),  # weights_parity_output.txt:1527
+      c("[education=Academic Secondary]", "-1193.849", "58.435", "-20.430", ".000", "-1308.417", "-1079.280", ".101"),  # weights_parity_output.txt:1529
+      c("[education=University]", "0")   # weights_parity_output.txt:1531
+    ),
+    emm = list(
+      c("Basic Secondary", "2787.155", "31.288", "2725.811", "2848.498"),  # weights_parity_output.txt:1541
+      c("Intermediate Secondary", "3610.032", "37.009", "3537.473", "3682.591"),  # weights_parity_output.txt:1542
+      c("Academic Secondary", "4228.362", "36.590", "4156.623", "4300.100"),  # weights_parity_output.txt:1543
+      c("University", "5422.210", "45.512", "5332.979", "5511.442")   # weights_parity_output.txt:1544
+    ),
+    covariate_at = c(age = "50.8323")  # weights_parity_output.txt:1545
   )
 )
 
@@ -691,12 +675,52 @@ for (id in names(spss_values$unweighted)) {
   })
 }
 
-for (id in names(spss_values$weighted_cells)) {
-  test_that(sprintf("Test %s: weighted cell descriptives match SPSS /REGWGT", id), {
-    s <- spss_values$weighted_cells[[id]]
-    r <- ancova(survey_data, dv = !!rlang::sym(s$dv), between = !!s$between,
-                covariate = !!s$covariate, weights = sampling_weight)
+wb_data <- survey_data
+wb_data$w_wide <- 0.35 + (wb_data$id %% 10) * 0.30
+
+for (id in names(spss_values$weight_by)) {
+  test_that(sprintf("%s: ANCOVA under WEIGHT BY matches SPSS", id), {
+    s <- spss_values$weight_by[[id]]
+    r <- suppressWarnings(
+      ancova(wb_data, dv = !!rlang::sym(s$dv), between = !!s$between,
+             covariate = !!s$covariate, weights = !!rlang::sym(s$weights))
+    )
+    assert_bsf(r$descriptives, s, id)
     assert_keyed_rows(r$descriptives, s$cells, s$between,
                       c("mean", "sd", "n"), id, "cell", count_cols = "n")
+    lev <- r$levene_test
+    assert_printed(lev$f, s$levene[1], sprintf("[%s] Levene F", id))
+    assert_spss_count(lev$df1, as.integer(s$levene[2]), sprintf("[%s] Levene df1", id))
+    assert_spss_count(lev$df2, as.integer(s$levene[3]), sprintf("[%s] Levene df2", id))
+    assert_printed(lev$p, s$levene[4], sprintf("[%s] Levene Sig.", id), p_value = TRUE)
+    assert_effects(r$anova_table, s, id)
+    assert_printed(r$r_squared[["r_squared"]], s$r2[1],
+                   sprintf("[%s] R Squared", id))
+    assert_printed(r$r_squared[["adj_r_squared"]], s$r2[2],
+                   sprintf("[%s] Adjusted R Squared", id))
+    assert_params(r$parameter_estimates, s, id)
+    assert_keyed_rows(r$estimated_marginal_means, s$emm, s$between,
+                      c("mean", "se", "ci_lower", "ci_upper"), id, "EMM")
+    # The EMMs are evaluated at the weighted covariate means (rounded weights)
+    w <- r$data[[r$call_info$weight_column]]
+    for (cv in names(s$covariate_at)) {
+      assert_printed(sum(w * r$data[[cv]]) / sum(w), s$covariate_at[[cv]],
+                     sprintf("[%s] EMM covariate value %s", id, cv))
+    }
   })
 }
+
+test_that("weighted ancova equals the analysis of the replicated cases", {
+  set.seed(20261225)
+  d <- survey_data[!is.na(survey_data$income),
+                   c("income", "age", "gender", "education")]
+  d$w <- sample(c(0.4, 0.8, 1.2, 1.7, 2.2, 2.9), nrow(d), replace = TRUE)
+  expanded <- d[rep(seq_len(nrow(d)), round(d$w)), ]
+  rw <- suppressWarnings(ancova(d, dv = income, between = c(gender, education),
+                                covariate = age, weights = w))
+  ru <- ancova(expanded, dv = income, between = c(gender, education), covariate = age)
+  for (part in c("anova_table", "descriptives", "levene_test", "parameter_estimates",
+                 "estimated_marginal_means", "emm_main_effects", "r_squared")) {
+    expect_equal(rw[[part]], ru[[part]], label = part)
+  }
+})

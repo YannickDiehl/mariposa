@@ -42,9 +42,10 @@ test_that("X4-ANCOVA-LEVENE: unweighted Levene uses the residuals of the covaria
 })
 
 test_that("X4-ANCOVA-LEVENE: weighted ANCOVA still reports its Levene test", {
-  # The weighted (/REGWGT) path is left unchanged pending a WEIGHT BY run.
-  r <- ancova(survey_data, dv = life_satisfaction, between = gender,
-              covariate = age, weights = sampling_weight)
+  # WEIGHT BY: rounded case weights as frequencies (S5c/S5e in
+  # test-ancova-spss-validation.R)
+  r <- suppressWarnings(ancova(survey_data, dv = life_satisfaction, between = gender,
+                               covariate = age, weights = sampling_weight))
   expect_true(is.finite(r$levene_test$f))
   expect_identical(r$levene_test$df1, 1L)
   expect_output(print(summary(r)), "Levene's Test of Equality of Error Variances")

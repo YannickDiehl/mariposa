@@ -1,16 +1,24 @@
 # =============================================================================
 # factorial_anova — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::factorial_anova() against SPSS v29 UNIANOVA
+# Purpose: Validate mariposa::factorial_anova() against SPSS UNIANOVA
 #          (Type III SS).
-# Reference: factorial_anova_output.txt
+# Reference: factorial_anova_output.txt (SPSS v29, unweighted),
+#            weights_parity_output.txt S5a/S5b/S5d (SPSS 32, WEIGHT BY)
+#            (post-hoc tests: test-factorial-posthoc-spss-validation.R)
 #
 # Coverage:
 #   unweighted 1a-1c, 3a, 3b — Between-Subjects Factors N, cell descriptives,
 #                              Levene (mean, median), Type III table, R^2
-#   weighted   2a, 2b, 4a, 4b — cell descriptives (/REGWGT)
-#   Not asserted: the weighted Type III / Levene tables (pending the SPSS
-#   WEIGHT BY run). Grouping: UNIANOVA was not run with SPLIT FILE.
+#   WEIGHT BY  S5a, S5b, S5d — the same tables under WEIGHT BY: every case
+#                              weight rounded to a whole number and used as a
+#                              frequency (S5a/S5b: sampling_weight, which
+#                              rounds to 1 for every case; S5d: w_wide)
+#   Not available in mariposa: the marginal "Total" rows of Descriptive
+#   Statistics, Levene "with adjusted df" and "based on trimmed mean". The
+#   weighted Tests 2a-4b of factorial_anova_output.txt use /REGWGT, which
+#   factorial_anova() does not implement (it follows WEIGHT BY). Grouping:
+#   UNIANOVA was not run with SPLIT FILE.
 # =============================================================================
 
 library(testthat)
@@ -80,35 +88,6 @@ test_that("Test 1a: factorial life_sat ~ gender * region — matches SPSS", {
                   tier = "display", precision = 3,
                   label = sprintf("[%s] partial eta²", source_name))
     }
-  }
-})
-
-
-# =============================================================================
-# Weighted cell descriptives (/REGWGT reference, 0.7.4 audit)
-# =============================================================================
-# The weighted references use UNIANOVA /REGWGT: weighted cell means, SD with
-# the weighted sum of squares over n - 1, N = number of cases.
-
-spss_values$test_2a_cells <- list(
-  list(gender = "Male",   region = "East", mean = 3.66, sd = 1.238, n = 228L),   # factorial_anova_output.txt:255
-  list(gender = "Male",   region = "West", mean = 3.58, sd = 1.147, n = 921L),   # factorial_anova_output.txt:256
-  list(gender = "Female", region = "East", mean = 3.59, sd = 1.230, n = 237L),   # factorial_anova_output.txt:258
-  list(gender = "Female", region = "West", mean = 3.66, sd = 1.128, n = 1035L)   # factorial_anova_output.txt:259
-)
-
-test_that("Test 2a: weighted cell descriptives — match SPSS /REGWGT", {
-  r <- factorial_anova(survey_data, dv = life_satisfaction,
-                       between = c(gender, region), weights = sampling_weight)
-  d <- r$descriptives
-  for (cell in spss_values$test_2a_cells) {
-    row <- d[d$gender == cell$gender & d$region == cell$region, , drop = FALSE]
-    lab <- sprintf("[2a %s/%s]", cell$gender, cell$region)
-    assert_spss(as.numeric(row$mean), cell$mean, tier = "display",
-                precision = 2, label = paste(lab, "mean"))
-    assert_spss(as.numeric(row$sd), cell$sd, tier = "display",
-                precision = 3, label = paste(lab, "SD"))
-    assert_spss_count(as.numeric(row$n), cell$n, label = paste(lab, "N"))
   }
 })
 
@@ -326,74 +305,111 @@ spss_values$unweighted <- list(
   )
 )
 
-# Weighted (/REGWGT) cell descriptives of Tests 2b, 4a, 4b (2a: see above):
-# weighted mean, SD with the weighted sum of squares over n - 1, N = number
-# of cases. The weighted Type III / Levene tables are pending the SPSS run
-# with WEIGHT BY and are deliberately not asserted.
+# WEIGHT BY (SPSS 32, spss32_pending_references.sps PART A section 5): SPSS
+# UNIANOVA rounds each case weight to a whole number and uses the rounded
+# weights as frequencies (N = sum of the rounded weights, error df = N - p).
+# sampling_weight (0.70-1.40) rounds to 1 for every case, so S5a/S5b equal
+# the unweighted Tests 1a/1b; w_wide = 0.35 + (id %% 10) * 0.30 rounds to
+# 0-3 (cases with weight 0.35 drop out).
 
-spss_values$weighted_cells <- list(
-  # ---- Test 2b: UNIANOVA income BY gender education /REGWGT
-  "2b" = list(
+spss_values$weight_by <- list(
+  # ---- S5a: UNIANOVA life_satisfaction BY gender region, WEIGHT BY sampling_weight
+  "S5a" = list(
+    dv = "life_satisfaction", between = c("gender", "region"),
+    weights = "sampling_weight",
+    bsf = list(
+      c("gender", "Male", "1149"),  # weights_parity_output.txt:1099
+      c("gender", "Female", "1272"),  # weights_parity_output.txt:1100
+      c("region", "East", "465"),  # weights_parity_output.txt:1101
+      c("region", "West", "1956")   # weights_parity_output.txt:1102
+    ),
+    cells = list(
+      c("Male", "East", "3.65", "1.209", "228"),  # weights_parity_output.txt:1108
+      c("Male", "West", "3.59", "1.154", "921"),  # weights_parity_output.txt:1109
+      c("Female", "East", "3.59", "1.206", "237"),  # weights_parity_output.txt:1111
+      c("Female", "West", "3.67", "1.127", "1035")   # weights_parity_output.txt:1112
+    ),
+    levene_mean   = c("1.586", "3", "2417", ".191"),  # weights_parity_output.txt:1121
+    levene_median = c("1.405", "3", "2417", ".240"),  # weights_parity_output.txt:1122
+    effects = list(
+      c("Corrected Model", "3.311", "3", "1.104", ".830", ".477", ".001"),  # weights_parity_output.txt:1136
+      c("Intercept", "19718.320", "1", "19718.320", "14828.083", ".000", ".860"),  # weights_parity_output.txt:1137
+      c("gender", ".006", "1", ".006", ".005", ".946", ".000"),  # weights_parity_output.txt:1138
+      c("region", ".025", "1", ".025", ".019", ".891", ".000"),  # weights_parity_output.txt:1139
+      c("gender * region", "1.893", "1", "1.893", "1.424", ".233", ".001"),  # weights_parity_output.txt:1140
+      c("Error", "3214.116", "2417", "1.330"),  # weights_parity_output.txt:1141
+      c("Total", "35088.000", "2421"),  # weights_parity_output.txt:1142
+      c("Corrected Total", "3217.428", "2420")   # weights_parity_output.txt:1143
+    ),
+    r2 = c(".001", ".000")  # weights_parity_output.txt:1144
+  ),
+
+  # ---- S5b: UNIANOVA income BY gender education, WEIGHT BY sampling_weight
+  "S5b" = list(
     dv = "income", between = c("gender", "education"),
-    # Descriptive Statistics: gender, education, Mean, Std. Deviation, N
+    weights = "sampling_weight",
+    bsf = list(
+      c("gender", "Male", "1046"),  # weights_parity_output.txt:1181
+      c("gender", "Female", "1140"),  # weights_parity_output.txt:1182
+      c("education", "Basic Secondary", "735"),  # weights_parity_output.txt:1183
+      c("education", "Intermediate Secondary", "548"),  # weights_parity_output.txt:1184
+      c("education", "Academic Secondary", "548"),  # weights_parity_output.txt:1185
+      c("education", "University", "355")   # weights_parity_output.txt:1186
+    ),
     cells = list(
-      c("Male", "Basic Secondary", "2801.2376", "781.15116", "350"),  # factorial_anova_output.txt:328
-      c("Male", "Intermediate Secondary", "3579.2969", "1000.71738", "247"),  # factorial_anova_output.txt:329
-      c("Male", "Academic Secondary", "4244.2258", "1196.72201", "282"),  # factorial_anova_output.txt:330
-      c("Male", "University", "5314.4098", "1694.94091", "167"),  # factorial_anova_output.txt:331
-      c("Female", "Basic Secondary", "2721.4740", "799.03345", "385"),  # factorial_anova_output.txt:333
-      c("Female", "Intermediate Secondary", "3598.9657", "1007.90453", "301"),  # factorial_anova_output.txt:334
-      c("Female", "Academic Secondary", "4205.1651", "1186.90520", "266"),  # factorial_anova_output.txt:335
-      c("Female", "University", "5346.1764", "1587.16986", "188")   # factorial_anova_output.txt:336
-    )
+      c("Male", "Basic Secondary", "2803.4286", "774.95889", "350"),  # weights_parity_output.txt:1192
+      c("Male", "Intermediate Secondary", "3574.0891", "996.64920", "247"),  # weights_parity_output.txt:1193
+      c("Male", "Academic Secondary", "4246.4539", "1180.77942", "282"),  # weights_parity_output.txt:1194
+      c("Male", "University", "5318.5629", "1718.80537", "167"),  # weights_parity_output.txt:1195
+      c("Female", "Basic Secondary", "2718.7013", "795.83118", "385"),  # weights_parity_output.txt:1197
+      c("Female", "Intermediate Secondary", "3607.6412", "996.21354", "301"),  # weights_parity_output.txt:1198
+      c("Female", "Academic Secondary", "4200.3759", "1178.11804", "266"),  # weights_parity_output.txt:1199
+      c("Female", "University", "5353.7234", "1612.26481", "188")   # weights_parity_output.txt:1200
+    ),
+    levene_mean   = c("44.988", "7", "2178", ".000"),  # weights_parity_output.txt:1211
+    levene_median = c("44.534", "7", "2178", ".000"),  # weights_parity_output.txt:1212
+    effects = list(
+      c("Corrected Model", "1754652069.848", "7", "250664581.407", "199.909", ".000", ".391"),  # weights_parity_output.txt:1226
+      c("Intercept", "32212607064.511", "1", "32212607064.511", "25690.075", ".000", ".922"),  # weights_parity_output.txt:1228
+      c("gender", "122637.601", "1", "122637.601", ".098", ".755", ".000"),  # weights_parity_output.txt:1230
+      c("education", "1743617622.524", "3", "581205874.175", "463.521", ".000", ".390"),  # weights_parity_output.txt:1231
+      c("gender * education", "1499440.759", "3", "499813.586", ".399", ".754", ".001"),  # weights_parity_output.txt:1233
+      c("Error", "2730979096.667", "2178", "1253893.066"),  # weights_parity_output.txt:1235
+      c("Total", "35290790000.000", "2186"),  # weights_parity_output.txt:1237
+      c("Corrected Total", "4485631166.515", "2185")   # weights_parity_output.txt:1239
+    ),
+    r2 = c(".391", ".389")  # weights_parity_output.txt:1241
   ),
 
-  # ---- Test 4a: UNIANOVA life_satisfaction BY gender region education /REGWGT
-  "4a" = list(
-    dv = "life_satisfaction", between = c("gender", "region", "education"),
-    # Descriptive Statistics: gender, region, education, Mean, Std. Deviation, N
+  # ---- S5d: UNIANOVA life_satisfaction BY gender region, WEIGHT BY w_wide
+  "S5d" = list(
+    dv = "life_satisfaction", between = c("gender", "region"),
+    weights = "w_wide",
+    bsf = list(
+      c("gender", "Male", "1974"),  # weights_parity_output.txt:1384
+      c("gender", "Female", "2142"),  # weights_parity_output.txt:1385
+      c("region", "East", "798"),  # weights_parity_output.txt:1386
+      c("region", "West", "3318")   # weights_parity_output.txt:1387
+    ),
     cells = list(
-      c("Male", "East", "Basic Secondary", "3.31", "1.338", "76"),  # factorial_anova_output.txt:637
-      c("Male", "East", "Intermediate Secondary", "3.65", "1.211", "59"),  # factorial_anova_output.txt:638
-      c("Male", "East", "Academic Secondary", "3.85", "1.198", "56"),  # factorial_anova_output.txt:639
-      c("Male", "East", "University", "4.05", ".945", "37"),  # factorial_anova_output.txt:640
-      c("Male", "West", "Basic Secondary", "3.17", "1.209", "306"),  # factorial_anova_output.txt:642
-      c("Male", "West", "Intermediate Secondary", "3.64", "1.130", "222"),  # factorial_anova_output.txt:643
-      c("Male", "West", "Academic Secondary", "3.86", ".979", "249"),  # factorial_anova_output.txt:644
-      c("Male", "West", "University", "3.91", "1.048", "144"),  # factorial_anova_output.txt:645
-      c("Female", "East", "Basic Secondary", "3.31", "1.373", "85"),  # factorial_anova_output.txt:652
-      c("Female", "East", "Intermediate Secondary", "3.63", "1.139", "60"),  # factorial_anova_output.txt:653
-      c("Female", "East", "Academic Secondary", "3.79", "1.085", "54"),  # factorial_anova_output.txt:654
-      c("Female", "East", "University", "3.86", "1.137", "38"),  # factorial_anova_output.txt:655
-      c("Female", "West", "Basic Secondary", "3.19", "1.233", "342"),  # factorial_anova_output.txt:657
-      c("Female", "West", "Intermediate Secondary", "3.76", "1.090", "277"),  # factorial_anova_output.txt:658
-      c("Female", "West", "Academic Secondary", "3.86", ".975", "248"),  # factorial_anova_output.txt:659
-      c("Female", "West", "University", "4.19", ".776", "168")   # factorial_anova_output.txt:660
-    )
-  ),
-
-  # ---- Test 4b: UNIANOVA income BY gender region education /REGWGT
-  "4b" = list(
-    dv = "income", between = c("gender", "region", "education"),
-    # Descriptive Statistics: gender, region, education, Mean, Std. Deviation, N
-    cells = list(
-      c("Male", "East", "Basic Secondary", "2841.4813", "838.21595", "73"),  # factorial_anova_output.txt:752
-      c("Male", "East", "Intermediate Secondary", "3766.1403", "1096.56791", "51"),  # factorial_anova_output.txt:753
-      c("Male", "East", "Academic Secondary", "4263.8261", "1381.72209", "50"),  # factorial_anova_output.txt:754
-      c("Male", "East", "University", "5639.1947", "1499.96082", "33"),  # factorial_anova_output.txt:755
-      c("Male", "West", "Basic Secondary", "2790.3582", "766.64490", "277"),  # factorial_anova_output.txt:757
-      c("Male", "West", "Intermediate Secondary", "3528.0193", "970.99181", "196"),  # factorial_anova_output.txt:758
-      c("Male", "West", "Academic Secondary", "4239.6280", "1156.30727", "232"),  # factorial_anova_output.txt:759
-      c("Male", "West", "University", "5224.1483", "1734.63325", "134"),  # factorial_anova_output.txt:760
-      c("Female", "East", "Basic Secondary", "2951.7000", "766.00083", "81"),  # factorial_anova_output.txt:767
-      c("Female", "East", "Intermediate Secondary", "3502.1003", "894.51614", "56"),  # factorial_anova_output.txt:768
-      c("Female", "East", "Academic Secondary", "4110.5624", "1251.68972", "48"),  # factorial_anova_output.txt:769
-      c("Female", "East", "University", "4849.7961", "1780.12712", "37"),  # factorial_anova_output.txt:770
-      c("Female", "West", "Basic Secondary", "2658.6740", "797.24558", "304"),  # factorial_anova_output.txt:772
-      c("Female", "West", "Intermediate Secondary", "3622.3236", "1032.36820", "245"),  # factorial_anova_output.txt:773
-      c("Female", "West", "Academic Secondary", "4226.8185", "1174.08209", "218"),  # factorial_anova_output.txt:774
-      c("Female", "West", "University", "5474.4390", "1517.33571", "151")   # factorial_anova_output.txt:775
-    )
+      c("Male", "East", "3.67", "1.200", "406"),  # weights_parity_output.txt:1393
+      c("Male", "West", "3.60", "1.145", "1568"),  # weights_parity_output.txt:1394
+      c("Female", "East", "3.64", "1.208", "392"),  # weights_parity_output.txt:1396
+      c("Female", "West", "3.64", "1.138", "1750")   # weights_parity_output.txt:1397
+    ),
+    levene_mean   = c("1.508", "3", "4112", ".210"),  # weights_parity_output.txt:1406
+    levene_median = c("1.195", "3", "4112", ".310"),  # weights_parity_output.txt:1407
+    effects = list(
+      c("Corrected Model", "1.965", "3", ".655", ".492", ".688", ".000"),  # weights_parity_output.txt:1421
+      c("Intercept", "34023.460", "1", "34023.460", "25569.397", ".000", ".861"),  # weights_parity_output.txt:1422
+      c("gender", ".007", "1", ".007", ".005", ".943", ".000"),  # weights_parity_output.txt:1423
+      c("region", ".765", "1", ".765", ".575", ".448", ".000"),  # weights_parity_output.txt:1424
+      c("gender * region", ".853", "1", ".853", ".641", ".423", ".000"),  # weights_parity_output.txt:1425
+      c("Error", "5471.559", "4112", "1.331"),  # weights_parity_output.txt:1426
+      c("Total", "59651.000", "4116"),  # weights_parity_output.txt:1427
+      c("Corrected Total", "5473.525", "4115")   # weights_parity_output.txt:1428
+    ),
+    r2 = c(".000", ".000")  # weights_parity_output.txt:1429
   )
 )
 
@@ -478,39 +494,83 @@ assert_effects <- function(at, s, id) {
 }
 
 
+# The UNIANOVA checks of one result: Between-Subjects N, cells, Levene
+# (mean and median), Type III table, R squared
+assert_unianova <- function(r, s, id) {
+  assert_bsf(r$descriptives, s, id)
+  assert_cells(r$descriptives, s, id)
+
+  lev <- r$levene_test
+  assert_levene(lev$f, lev$df1, lev$df2, lev$p, s$levene_mean,
+                sprintf("[%s] Levene based on mean", id))
+  lt <- levene_test(r)$results
+  assert_levene(lt$F_statistic, lt$df1, lt$df2, lt$p_value, s$levene_mean,
+                sprintf("[%s] levene_test(factorial_anova)", id))
+  lmed <- levene_test(r, center = "median")$results
+  assert_levene(lmed$F_statistic, lmed$df1, lmed$df2, lmed$p_value,
+                s$levene_median,
+                sprintf("[%s] Levene based on median", id))
+
+  if (!is.null(s$effects)) assert_effects(r$anova_table, s, id)
+  assert_printed(r$r_squared[["r_squared"]], s$r2[1],
+                 sprintf("[%s] R Squared", id))
+  assert_printed(r$r_squared[["adj_r_squared"]], s$r2[2],
+                 sprintf("[%s] Adjusted R Squared", id))
+}
+
 for (id in names(spss_values$unweighted)) {
   test_that(sprintf("Test %s: unweighted UNIANOVA tables match SPSS", id), {
     s <- spss_values$unweighted[[id]]
     r <- factorial_anova(survey_data, dv = !!rlang::sym(s$dv),
                          between = !!s$between)
-
-    assert_bsf(r$descriptives, s, id)
-    assert_cells(r$descriptives, s, id)
-
-    lev <- r$levene_test
-    assert_levene(lev$f, lev$df1, lev$df2, lev$p, s$levene_mean,
-                  sprintf("[%s] Levene based on mean", id))
-    lt <- levene_test(r)$results
-    assert_levene(lt$F_statistic, lt$df1, lt$df2, lt$p_value, s$levene_mean,
-                  sprintf("[%s] levene_test(factorial_anova)", id))
-    lmed <- levene_test(r, center = "median")$results
-    assert_levene(lmed$F_statistic, lmed$df1, lmed$df2, lmed$p_value,
-                  s$levene_median,
-                  sprintf("[%s] Levene based on median", id))
-
-    if (!is.null(s$effects)) assert_effects(r$anova_table, s, id)
-    assert_printed(r$r_squared[["r_squared"]], s$r2[1],
-                   sprintf("[%s] R Squared", id))
-    assert_printed(r$r_squared[["adj_r_squared"]], s$r2[2],
-                   sprintf("[%s] Adjusted R Squared", id))
+    assert_unianova(r, s, id)
   })
 }
 
-for (id in names(spss_values$weighted_cells)) {
-  test_that(sprintf("Test %s: weighted cell descriptives match SPSS /REGWGT", id), {
-    s <- spss_values$weighted_cells[[id]]
-    r <- factorial_anova(survey_data, dv = !!rlang::sym(s$dv),
-                         between = !!s$between, weights = sampling_weight)
-    assert_cells(r$descriptives, s, id)
+wb_data <- survey_data
+wb_data$w_wide <- 0.35 + (wb_data$id %% 10) * 0.30
+
+for (id in names(spss_values$weight_by)) {
+  test_that(sprintf("%s: UNIANOVA under WEIGHT BY matches SPSS", id), {
+    s <- spss_values$weight_by[[id]]
+    r <- suppressWarnings(
+      factorial_anova(wb_data, dv = !!rlang::sym(s$dv), between = !!s$between,
+                      weights = !!rlang::sym(s$weights))
+    )
+    assert_unianova(r, s, id)
+    # N of the result = sum of the rounded weights (Total df)
+    assert_spss_count(r$call_info$n_total,
+                      as.integer(s$effects[[length(s$effects) - 1L]][3]),
+                      sprintf("[%s] N", id))
   })
 }
+
+test_that("weights that round to 1 for every case give the unweighted analysis", {
+  expect_warning(
+    rw <- factorial_anova(survey_data, dv = income, between = c(gender, education),
+                          weights = sampling_weight),
+    "no effect"
+  )
+  ru <- factorial_anova(survey_data, dv = income, between = c(gender, education))
+  expect_equal(rw$anova_table, ru$anova_table)
+  expect_equal(rw$descriptives, ru$descriptives)
+  expect_equal(rw$levene_test, ru$levene_test)
+  out <- capture.output(print(rw))
+  expect_true(any(grepl("[Unweighted: all weights round to 1]", out, fixed = TRUE)))
+})
+
+test_that("weighted factorial_anova equals the analysis of the replicated cases", {
+  set.seed(20261225)
+  d <- survey_data[!is.na(survey_data$income), c("income", "gender", "education")]
+  d$w <- sample(c(0.4, 0.8, 1.2, 1.7, 2.2, 2.9), nrow(d), replace = TRUE)
+  expanded <- d[rep(seq_len(nrow(d)), round(d$w)), ]
+  rw <- suppressWarnings(factorial_anova(d, dv = income, between = c(gender, education),
+                                         weights = w))
+  ru <- factorial_anova(expanded, dv = income, between = c(gender, education))
+  expect_equal(rw$anova_table, ru$anova_table)
+  expect_equal(rw$descriptives, ru$descriptives)
+  expect_equal(rw$levene_test, ru$levene_test)
+  expect_equal(levene_test(rw, center = "median")$results,
+               levene_test(ru, center = "median")$results)
+  expect_equal(rw$r_squared, ru$r_squared)
+})

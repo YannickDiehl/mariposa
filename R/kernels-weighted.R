@@ -292,26 +292,6 @@
   return(sqrt(.w_var(x, weights, na.rm)))
 }
 
-#' Weighted SD as SPSS UNIANOVA /REGWGT prints it
-#'
-#' Descriptive Statistics of a /REGWGT run: weighted mean and weighted sum
-#' of squares, but n - 1 cases as the divisor - regression weights are not
-#' frequencies, so N stays the number of cases. (WEIGHT BY would divide by
-#' sum(w) - 1, see .w_sd().)
-#'
-#' @param x Numeric vector
-#' @param w Weights
-#' @return Numeric scalar (NA with fewer than 2 cases)
-#' @noRd
-.w_sd_regwgt <- function(x, w) {
-  ok <- !is.na(x) & !is.na(w)
-  x <- x[ok]
-  w <- w[ok]
-  if (length(x) < 2) return(NA_real_)
-  m <- sum(w * x) / sum(w)
-  sqrt(sum(w * (x - m)^2) / (length(x) - 1))
-}
-
 #' Weighted standard error using SPSS formula
 #' @noRd
 .w_se <- function(x, weights = NULL, na.rm = TRUE) {
@@ -586,22 +566,80 @@
 }
 
 # ============================================================================
-# /REGWGT MODELS (factorial_anova(), ancova())
+# UNIANOVA UNDER WEIGHT BY (factorial_anova(), ancova())
 # ============================================================================
+# SPSS UNIANOVA rounds each case weight to a whole number and uses the
+# rounded weights as frequencies: a case of weight 3 counts as three cases
+# (N = sum of the rounded weights, error df = N - p). The rounding itself is
+# .w_round_case_weights(); cases whose weight rounds to 0 are left out. The
+# models are ordinary weighted lm() fits whose error df and covariance
+# matrix are taken from the two helpers below.
 
-#' Levene deviations of a /REGWGT model (SPSS UNIANOVA)
+#' Error df of an lm with the case weights as frequencies (SPSS WEIGHT BY)
 #'
-#' A WLS model lives in the sqrt(w) space (sqrt(w) y = sqrt(w) X b + e), so
-#' SPSS's Levene test of a /REGWGT analysis uses the absolute deviations
-#' scaled by sqrt(w); w == 1 gives the unweighted test. The WEIGHT BY
-#' semantics of UNIANOVA await the pending SPSS reference run.
+#' lm() with weights w gives the coefficients and weighted sums of squares
+#' of the data set with every case repeated w times, but counts rows for the
+#' error degrees of freedom (n - p). With frequency weights the model has
+#' sum(w) cases, so the error df is sum(w) - p.
 #'
-#' @param dev Deviations from the cell centre (or model residuals)
-#' @param w Regression weights
-#' @return Numeric vector sqrt(w) * |dev|
+#' @param model An lm fitted with whole-number weights (none of them 0) or
+#'   without weights
+#' @return sum(w) - rank; df.residual without weights
 #' @noRd
-.w_regwgt_levene_dev <- function(dev, w) {
-  sqrt(w) * abs(dev)
+.w_frequency_df <- function(model) {
+  w <- stats::weights(model)
+  if (is.null(w)) model$df.residual else sum(w) - model$rank
+}
+
+#' Covariance matrix of the coefficients with frequency weights
+#'
+#' vcov() of a weighted lm estimates sigma^2 as RSS_w / (n - p); with
+#' frequency weights it is RSS_w / (sum(w) - p).
+#'
+#' @inheritParams .w_frequency_df
+#' @return vcov(model) rescaled to the frequency-weight error df
+#' @noRd
+.w_frequency_vcov <- function(model) {
+  stats::vcov(model) * .w_frequency_se_scale(model)^2
+}
+
+#' Factor from lm standard errors to frequency-weight standard errors
+#'
+#' sqrt((n - p) / (sum(w) - p)): multiplies a standard error computed with
+#' the lm's residual variance (e.g. predict(se.fit = TRUE)); 1 without
+#' weights.
+#' @inheritParams .w_frequency_df
+#' @noRd
+.w_frequency_se_scale <- function(model) {
+  sqrt(model$df.residual / .w_frequency_df(model))
+}
+
+#' One-way ANOVA F test with frequency weights
+#'
+#' Between- and within-group sums of squares of z over the groups g, each
+#' case counted w times: df1 = k - 1, df2 = sum(w) - k. Without weights it
+#' is the ordinary one-way ANOVA. Used for Levene's test of UNIANOVA (z =
+#' absolute deviations from the cell centre or absolute model residuals).
+#'
+#' @param z Numeric vector
+#' @param g Grouping factor (unused levels are dropped)
+#' @param w Frequency weights or NULL
+#' @return list(f, df1, df2, p)
+#' @noRd
+.w_oneway_f <- function(z, g, w = NULL) {
+  if (is.null(w)) w <- rep(1, length(z))
+  g <- droplevels(as.factor(g))
+  w_g <- tapply(w, g, sum)
+  m_g <- tapply(w * z, g, sum) / w_g
+  n <- sum(w)
+  m <- sum(w * z) / n
+  ss_between <- sum(w_g * (m_g - m)^2)
+  ss_within <- sum(w * (z - m_g[as.integer(g)])^2)
+  df1 <- nlevels(g) - 1
+  df2 <- n - nlevels(g)
+  f <- (ss_between / df1) / (ss_within / df2)
+  list(f = f, df1 = df1, df2 = df2,
+       p = stats::pf(f, df1, df2, lower.tail = FALSE))
 }
 
 # ============================================================================

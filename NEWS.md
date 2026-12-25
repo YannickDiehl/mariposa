@@ -46,6 +46,28 @@
   probability (`p_exact_2sided`, `p_exact_1sided`, `p_point`), exact also
   with ties. `summary()` shows them below the test table. With 3 + 3 cases
   the asymptotic p is .050, the exact one .100.
+## Breaking changes
+
+* Weighted `factorial_anova()` and `ancova()` now follow SPSS UNIANOVA under
+  `WEIGHT BY`: each case weight is rounded to a whole number and counted as
+  a frequency. N is the sum of the rounded weights, the error degrees of
+  freedom are N minus the number of parameters, and cases whose weight
+  rounds to 0 are left out. Cell means, SDs and Ns, the Type III table,
+  parameter estimates, estimated marginal means and Levene's test all use
+  the rounded weights; `levene_test(center = "median")` now also works for
+  weighted models. Before, the weights were regression weights (as with
+  `/REGWGT`): the error df stayed at the number of cases and N in the cell
+  table was the number of cases. Results agree with SPSS 32 to the printed
+  decimals. Weights close to 1 all round to 1; the result is then the
+  unweighted one, with a warning. For example, with
+  `w <- 0.35 + (id %% 10) * 0.30`:
+
+  ```r
+  factorial_anova(d, life_satisfaction, between = c(gender, region),
+                  weights = w)
+  # before: Error df 2417, region F = 0.436, cell N Male/East 228
+  # now:    Error df 4112, region F = 0.575, cell N Male/East 406 (as SPSS)
+  ```
 
 ## Bug fixes
 

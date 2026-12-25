@@ -154,18 +154,16 @@ Test the effects of two or more factors and their interactions:
 
 ```{r}
 survey_data %>%
-  factorial_anova(dv = income, between = c(gender, education),
-                  weights = sampling_weight)
+  factorial_anova(dv = income, between = c(gender, education))
 ```
 
-The output uses Type III sums of squares and reports partial $\eta^2$ for each effect. Weighted analysis uses WLS estimation, matching SPSS UNIANOVA.
+The output uses Type III sums of squares and reports partial $\eta^2$ for each effect. With `weights`, each case weight is rounded to a whole number and counted as a frequency, as SPSS UNIANOVA does under `WEIGHT BY`. Design weights close to 1 therefore give the unweighted result (see `vignette("survey-weights")`).
 
 For the full output with descriptive statistics per cell:
 
 ```{r}
 survey_data %>%
-  factorial_anova(dv = life_satisfaction, between = c(gender, region),
-                  weights = sampling_weight) %>%
+  factorial_anova(dv = life_satisfaction, between = c(gender, region)) %>%
   summary()
 ```
 
@@ -175,8 +173,7 @@ Compare groups while controlling for a covariate:
 
 ```{r}
 survey_data %>%
-  ancova(dv = income, between = education, covariate = age,
-         weights = sampling_weight)
+  ancova(dv = income, between = education, covariate = age)
 ```
 
 The output includes the covariate effect, the adjusted factor effect, and estimated marginal means (group means adjusted for the covariate).
