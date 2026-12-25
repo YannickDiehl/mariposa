@@ -226,6 +226,25 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
 
   g_name <- .select_group(data, group_quo)
   var_names <- .drop_test_group(var_names, g_name)
+  # As t_test(): ungrouped data must have exactly 2 groups (3+ groups gave
+  # a warning and an NA row per variable). Grouped data may use different
+  # pairs per group_by() group (checked per variable below).
+  g_all <- .group_factor(data[[g_name]])
+  g_present <- levels(droplevels(g_all[!is.na(g_all)]))
+  g_show <- cli::cli_vec(g_present, list("vec-last" = " and "))
+  if (length(g_present) < 2 || (!is_grouped && length(g_present) != 2)) {
+    cli_abort(c(
+      "Grouping variable {.var {g_name}} must have exactly 2 groups.",
+      "x" = if (length(g_present) > 0) {
+        "Found {length(g_present)}: {.val {g_show}}."
+      } else {
+        "It has no non-missing values."
+      },
+      "i" = if (length(g_present) > 2) {
+        "For 3 or more groups use {.fn kruskal_wallis}; to compare two of them, filter the data first."
+      }
+    ))
+  }
   .np_check_rank_vars(data, var_names)
 
   # Case weights are rounded to whole numbers (SPSS NPAR TESTS)

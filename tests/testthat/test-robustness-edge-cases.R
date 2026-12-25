@@ -12,3 +12,13 @@ test_that("friedman_test() with only tied ranks explains the missing result", {
   expect_no_warning(r2 <- friedman_test(d2, a, b, c))
   expect_true(is.finite(r2$results$chi_squared))
 })
+
+test_that("mann_whitney() with 3 or more groups points to kruskal_wallis()", {
+  err <- expect_error(mann_whitney(survey_data, age, group = education),
+                      "must have exactly 2 groups")
+  expect_match(conditionMessage(err), "kruskal_wallis()", fixed = TRUE)
+  expect_equal(rlang::call_name(err$call), "mann_whitney")
+  # grouped data may still use different pairs per group
+  r <- mann_whitney(dplyr::group_by(survey_data, region), age, group = gender)
+  expect_equal(nrow(as.data.frame(r)), 2)
+})

@@ -455,6 +455,11 @@
   the same value on all variables (all ranks tied) and shows the reason in
   the output; it reported a chi-square of NaN without a word.
 
+* `mann_whitney()` with a grouping variable of 3 or more groups stops with
+  an error that points to `kruskal_wallis()`, as `t_test()` does; it gave
+  a warning and an empty result row per variable. With `group_by()` each
+  group may still compare its own pair of groups.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations
