@@ -518,8 +518,11 @@
 #' @noRd
 .xp_oneway <- function(x) {
   gv <- .xp_group_vars(x)
+  # N as summary() and SPSS ONEWAY report it: with weights the weighted N
+  # (the number of cases is n of the unweighted analysis)
+  n_field <- if (!is.null(x$weights)) "weighted_n" else "n"
   desc <- .xp_expand(x$results, "group_stats", c(gv, "Variable"), "level",
-                     c(n = "n", mean = "mean", sd = "sd", se = "se",
+                     c(n = n_field, mean = "mean", sd = "sd", se = "se",
                        ci_lower = "ci_lower", ci_upper = "ci_upper"))
   list(x$results, Descriptives = desc)
 }

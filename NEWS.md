@@ -79,6 +79,10 @@
   p < .001). Factors with two levels get no post-hoc test, as in SPSS; the
   output names them. The comparisons now also report the standard error.
 
+* The Descriptives table that `write_xlsx()` exports for a weighted
+  `oneway_anova()` reports the weighted N per group, as `summary()` and SPSS
+  ONEWAY do. It reported the number of cases.
+
 * Every argument that takes variables accepts the same forms as `...`: a
   name, a string, `all_of(v)` for names stored in a variable, or a
   selection helper. In `crosstab()`, `fisher_test()`, `mcnemar_test()`,

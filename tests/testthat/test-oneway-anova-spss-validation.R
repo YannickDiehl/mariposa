@@ -1341,6 +1341,148 @@ test_that("Edge case: missing values reduce per-group N exactly by the NAs", {
 
 
 # =============================================================================
+# S4a: ONEWAY under WEIGHT BY w_wide (SPSS 32, weights_parity_output.txt)
+# =============================================================================
+# w_wide = 0.35 + (id %% 10) * 0.30 (0.35-3.05) separates the weighted N from
+# the number of cases. SPSS ONEWAY reports the weighted N per group; summary()
+# did, but the Descriptives table of write_xlsx() exported the number of
+# cases (809 instead of 1406). Not asserted: Levene df2 (SPSS
+# 4110, levene_test() 4109.75), the Levene median / trimmed variants, the
+# Total row, Minimum/Maximum and the homogeneous subsets.
+
+spss_s4a <- list(
+  # Descriptives: group, N, Mean, Std. Deviation, Std. Error, CI lower, CI upper
+  desc = list(
+    c("Basic Secondary", "1406", "3.20", "1.235", ".033", "3.14", "3.27"),  # weights_parity_output.txt:904
+    c("Intermediate Secondary", "1027", "3.72", "1.107", ".035", "3.66", "3.79"),  # weights_parity_output.txt:906
+    c("Academic Secondary", "1035", "3.83", "1.022", ".032", "3.77", "3.89"),  # weights_parity_output.txt:909
+    c("University", "646", "4.03", ".960", ".038", "3.96", "4.11")   # weights_parity_output.txt:911
+  ),
+  levene_mean = c("45.255", "3", ".000"),  # weights_parity_output.txt:918 (df2 not asserted)
+  # ANOVA: source, SS, df, MS, F, Sig.
+  anova = list(
+    c("Between Groups", "410.418", "3", "136.806", "110.720", ".000"),  # weights_parity_output.txt:929
+    c("Within Groups", "5077.093", "4109", "1.236"),  # weights_parity_output.txt:930
+    c("Total", "5487.511", "4112")   # weights_parity_output.txt:931
+  ),
+  welch = c("106.587", "3", "2067.945", ".000"),  # weights_parity_output.txt:938
+  # Tukey HSD: I, J, Mean Difference, Std. Error, Sig., Lower, Upper
+  tukey = list(
+    c("Basic Secondary", "Intermediate Secondary", "-.521", ".046", ".000", "-.64", "-.40"),  # weights_parity_output.txt:950
+    c("Basic Secondary", "Academic Secondary", "-.627", ".046", ".000", "-.74", "-.51"),  # weights_parity_output.txt:952
+    c("Basic Secondary", "University", "-.829", ".053", ".000", "-.96", "-.69"),  # weights_parity_output.txt:954
+    c("Intermediate Secondary", "Basic Secondary", ".521", ".046", ".000", ".40", ".64"),  # weights_parity_output.txt:955
+    c("Intermediate Secondary", "Academic Secondary", "-.106", ".049", ".132", "-.23", ".02"),  # weights_parity_output.txt:957
+    c("Intermediate Secondary", "University", "-.308", ".056", ".000", "-.45", "-.16"),  # weights_parity_output.txt:959
+    c("Academic Secondary", "Basic Secondary", ".627", ".046", ".000", ".51", ".74"),  # weights_parity_output.txt:960
+    c("Academic Secondary", "Intermediate Secondary", ".106", ".049", ".132", "-.02", ".23"),  # weights_parity_output.txt:962
+    c("Academic Secondary", "University", "-.202", ".056", ".002", "-.35", "-.06"),  # weights_parity_output.txt:964
+    c("University", "Basic Secondary", ".829", ".053", ".000", ".69", ".96"),  # weights_parity_output.txt:965
+    c("University", "Intermediate Secondary", ".308", ".056", ".000", ".16", ".45"),  # weights_parity_output.txt:967
+    c("University", "Academic Secondary", ".202", ".056", ".002", ".06", ".35")   # weights_parity_output.txt:969
+  )
+)
+
+# Assert `actual` against the string SPSS printed (Display tier with the
+# printed decimals; a printed ".000" p-value is the Spec sentinel "<.001")
+assert_printed_s4a <- function(actual, printed, label, p_value = FALSE) {
+  if (p_value && identical(printed, ".000")) {
+    return(assert_spss(actual, "<.001", tier = "display", precision = 3,
+                       what = "p_value", label = label))
+  }
+  decimals <- if (grepl(".", printed, fixed = TRUE)) {
+    nchar(sub("^[^.]*[.]", "", printed))
+  } else {
+    0L
+  }
+  assert_spss(actual, as.numeric(printed), tier = "display",
+              precision = decimals, what = if (p_value) "p_value" else NULL,
+              label = label)
+}
+
+test_that("S4a: weighted ONEWAY matches SPSS WEIGHT BY, export included", {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  ow <- oneway_anova(d, life_satisfaction, group = education, weights = w_wide)
+
+  # Descriptives: the exported table (write_xlsx() sheet) and the
+  # group statistics summary() prints
+  exported <- .xp_tables(ow)$Descriptives
+  gs <- ow$results$group_stats[[1]]
+  cols <- c("n", "mean", "sd", "se", "ci_lower", "ci_upper")
+  for (row in spss_s4a$desc) {
+    x <- exported[exported$group == row[1], , drop = FALSE]
+    expect_identical(nrow(x), 1L, label = sprintf("[S4a] export row %s", row[1]))
+    for (j in seq_along(cols)) {
+      lab <- sprintf("[S4a %s] %s", row[1], cols[j])
+      if (cols[j] == "n") {
+        assert_spss_count(x$n, as.integer(row[2]), paste(lab, "(export)"))
+        assert_spss_count(gs[[row[1]]]$weighted_n, as.integer(row[2]),
+                          paste(lab, "(summary)"))
+      } else {
+        assert_printed_s4a(x[[cols[j]]], row[j + 1], paste(lab, "(export)"))
+        assert_printed_s4a(gs[[row[1]]][[cols[j]]], row[j + 1],
+                           paste(lab, "(summary)"))
+      }
+    }
+  }
+  # the summary prints the same N
+  out <- capture.output(print(summary(ow)))
+  expect_true(any(grepl("Basic Secondary +1406", out)))
+
+  lv <- levene_test(ow)$results
+  assert_printed_s4a(lv$F_statistic, spss_s4a$levene_mean[1], "[S4a] Levene statistic")
+  assert_spss_count(lv$df1, as.integer(spss_s4a$levene_mean[2]), "[S4a] Levene df1")
+  assert_printed_s4a(lv$p_value, spss_s4a$levene_mean[3], "[S4a] Levene Sig.",
+                     p_value = TRUE)
+
+  at <- ow$results$anova_table[[1]]
+  at_cols <- c("Sum_Squares", "df", "Mean_Square", "F", "p_value")
+  for (row in spss_s4a$anova) {
+    x <- at[at$Source == row[1], , drop = FALSE]
+    for (j in seq_along(row)[-1]) {
+      col <- at_cols[j - 1L]
+      lab <- sprintf("[S4a %s] %s", row[1], col)
+      if (col == "df") {
+        assert_spss_count(as.numeric(x$df), as.integer(row[j]), lab)
+      } else {
+        assert_printed_s4a(as.numeric(x[[col]]), row[j], lab, p_value = col == "p_value")
+      }
+    }
+  }
+
+  wr <- ow$results$welch_result[[1]]
+  assert_printed_s4a(unname(wr$statistic), spss_s4a$welch[1], "[S4a] Welch statistic")
+  assert_spss_count(unname(wr$parameter[1]), as.integer(spss_s4a$welch[2]), "[S4a] Welch df1")
+  assert_printed_s4a(unname(wr$parameter[2]), spss_s4a$welch[3], "[S4a] Welch df2")
+  assert_printed_s4a(wr$p.value, spss_s4a$welch[4], "[S4a] Welch Sig.", p_value = TRUE)
+
+  tk <- tukey_test(ow)$results
+  for (row in spss_s4a$tukey) {
+    fwd <- tk$Comparison == paste(row[1], "-", row[2])
+    rev <- tk$Comparison == paste(row[2], "-", row[1])
+    lab <- sprintf("[S4a Tukey %s vs %s]", row[1], row[2])
+    x <- tk[fwd | rev, , drop = FALSE]
+    expect_identical(nrow(x), 1L, label = paste(lab, "one row"))
+    sign <- if (any(fwd)) 1 else -1
+    assert_printed_s4a(sign * x$Estimate, row[3], paste(lab, "Mean Difference"))
+    assert_printed_s4a(x$SE, row[4], paste(lab, "Std. Error"))
+    assert_printed_s4a(x$p_adjusted, row[5], paste(lab, "Sig."), p_value = TRUE)
+    assert_printed_s4a(if (any(fwd)) x$conf_low else -x$conf_high, row[6],
+                       paste(lab, "Lower Bound"))
+    assert_printed_s4a(if (any(fwd)) x$conf_high else -x$conf_low, row[7],
+                       paste(lab, "Upper Bound"))
+  }
+})
+
+test_that("unweighted oneway_anova export keeps the number of cases as N", {
+  ow <- oneway_anova(survey_data, life_satisfaction, group = education)
+  exported <- .xp_tables(ow)$Descriptives
+  expect_identical(as.integer(exported$n), c(809L, 618L, 607L, 387L))
+})
+
+
+# =============================================================================
 # NOTE — VALIDATION GAPS
 # =============================================================================
 # 1. Brown-Forsythe statistic: SPSS prints it; mariposa does not expose it
