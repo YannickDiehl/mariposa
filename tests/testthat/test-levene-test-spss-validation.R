@@ -420,6 +420,46 @@ test_that("Edge case: constant variable produces NaN F (warning, not error)", {
 
 
 # =============================================================================
+# X7 (SPSS 32): Levene based on the mean and on the median, frequency weights
+# =============================================================================
+# audit_checks_output.txt:477-484, ONEWAY y BY g /STATISTICS=HOMOGENEITY under
+# WEIGHT BY w (data: tests/spss_reference/data/audit/levene_med.csv, integer
+# weights 1-3, three groups). "Based on Median" centres each group on its
+# weighted median (SPSS percentile rule); until 0.7.5 mariposa used the
+# unweighted median (F 12.938 instead of 13.399). The rows "Based on
+# Median and with adjusted df" and "Based on trimmed mean" have no mariposa
+# counterpart.
+
+test_that("X7: weighted Levene based on mean and on median matches SPSS 32", {
+  d <- read.csv(test_path("..", "spss_reference", "data", "audit", "levene_med.csv"))
+  spss_x7 <- list(
+    mean   = c(F = 15.279, df1 = 2, df2 = 181, p = 0.000),
+    median = c(F = 13.399, df1 = 2, df2 = 181, p = 0.000)
+  )
+  for (ctr in names(spss_x7)) {
+    r <- levene_test(d, y, group = g, weights = w, center = ctr)$results
+    e <- spss_x7[[ctr]]
+    lab <- paste("X7 based on", ctr)
+    assert_spss(r$F_statistic, e[["F"]], tier = "display", precision = 3,
+                label = paste(lab, "F"))
+    assert_spss_count(r$df1, e[["df1"]], label = paste(lab, "df1"))
+    assert_spss_count(r$df2, e[["df2"]], label = paste(lab, "df2"))
+    assert_spss(r$p_value, e[["p"]], tier = "display", precision = 3,
+                what = "p_value", label = paste(lab, "Sig."))
+  }
+})
+
+test_that("weighted median Levene with whole-number weights equals the replicated cases", {
+  d <- read.csv(test_path("..", "spss_reference", "data", "audit", "levene_med.csv"))
+  rw <- levene_test(d, y, group = g, weights = w, center = "median")$results
+  ru <- levene_test(d[rep(seq_len(nrow(d)), d$w), ], y, group = g,
+                    center = "median")$results
+  expect_equal(rw$F_statistic, ru$F_statistic)
+  expect_equal(rw$df2, ru$df2)
+})
+
+
+# =============================================================================
 # NOTE — VALIDATION GAPS
 # =============================================================================
 # SPSS does not display Levene's df1 / df2 in the T-TEST output (only F and

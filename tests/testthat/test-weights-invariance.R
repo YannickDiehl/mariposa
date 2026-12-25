@@ -123,6 +123,16 @@ test_that("binomial_test: weights == 1 reproduces unweighted proportions/p", {
   expect_equal(rw$p_value,   ru$p_value,   tolerance = TOL)
 })
 
+test_that("levene_test: weights == 1 reproduces unweighted F/p (mean and median)", {
+  for (ctr in c("mean", "median")) {
+    rw <- levene_test(inv_data, y, group = g3, weights = w1, center = ctr)$results
+    ru <- levene_test(inv_data, y, group = g3, center = ctr)$results
+    expect_equal(rw$F_statistic, ru$F_statistic, tolerance = TOL)
+    expect_equal(rw$df2,         ru$df2,         tolerance = TOL)
+    expect_equal(rw$p_value,     ru$p_value,     tolerance = TOL)
+  }
+})
+
 test_that("mcnemar_test: weights == 1 reproduces unweighted chi^2/p/table", {
   d <- mutate(inv_data, bin2 = as.integer(ord1 >= 3))
   rw <- mcnemar_test(d, bin, bin2, weights = w1)

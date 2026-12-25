@@ -22,7 +22,8 @@
 #'   policy). Give a column name (unquoted or as a string), an expression such
 #'   as \code{sampling_weight * 2}, or a numeric vector with one weight per row.
 #' @param center How to measure center: \code{"mean"} (default) or
-#'   \code{"median"} (more robust). For \code{ancova()} results only
+#'   \code{"median"} (more robust; with weights, the weighted median of each
+#'   group, as in SPSS). For \code{ancova()} results only
 #'   \code{"mean"} is available: as in SPSS UNIANOVA, the test is computed on
 #'   the absolute residuals of the ANCOVA model (covariates and factors),
 #'   compared across the cells of the design.
@@ -446,8 +447,14 @@ perform_single_levene_test <- function(data, var_name, group_name, weight_name =
     if (!is.null(weight_name)) {
       group_weights <- w[group_indices]
       if (center == "median") {
-        # For weighted median, use a simple approximation
-        group_center <- median(group_data, na.rm = TRUE)
+        # Weighted median by the SPSS frequency-weight rule (EXAMINE
+        # /PLOT=SPREADLEVEL, ONEWAY /STATISTICS=HOMOGENEITY "Based on Median")
+        group_center <- .w_median(group_data, group_weights)
+        if (is.na(group_center)) {
+          .not_computed(sprintf(
+            "the weighted median of group %s is undefined (its weights sum to 1 or less)",
+            level))
+        }
       } else {
         # Weighted mean
         group_center <- sum(group_data * group_weights) / sum(group_weights)

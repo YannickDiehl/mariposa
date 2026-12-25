@@ -43,7 +43,8 @@ policy). Give a column name (unquoted or as a string), an expression such
 as \code{sampling_weight * 2}, or a numeric vector with one weight per row.}
 
 \item{center}{How to measure center: \code{"mean"} (default) or
-\code{"median"} (more robust). For \code{ancova()} results only
+\code{"median"} (more robust; with weights, the weighted median of each
+group, as in SPSS). For \code{ancova()} results only
 \code{"mean"} is available: as in SPSS UNIANOVA, the test is computed on
 the absolute residuals of the ANCOVA model (covariates and factors),
 compared across the cells of the design.}

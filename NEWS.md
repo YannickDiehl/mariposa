@@ -166,6 +166,11 @@
   the even number, so a case with weight 0.5 or 2.5 counted 0 or 2 times
   instead of 1 or 3.
 
+* Weighted `levene_test(center = "median")` centres each group on its
+  weighted median, as SPSS does for "Based on Median". It used the
+  unweighted median, so the statistic differed from SPSS (an example from
+  the SPSS checks: F = 12.938 instead of 13.399).
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations
