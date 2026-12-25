@@ -53,6 +53,12 @@
 #' Data values are written as their underlying numeric or character codes
 #' (not as label text), preserving the original coding scheme.
 #'
+#' Date-times are written as the clock time they show in their own time
+#' zone (Excel has no time zones); [read_xlsx()] returns that clock time in
+#' UTC. Excel cannot store dates before 1 March 1900 correctly, so a date
+#' column with such dates is written as text (`YYYY-MM-DD`) with a warning;
+#' [read_xlsx()] turns it back into dates.
+#'
 #' ## Codebook Export
 #'
 #' The codebook export reproduces the HTML codebook layout: each variable
@@ -132,6 +138,7 @@ write_xlsx.data.frame <- function(x, file, labels = TRUE,
   # Convert haven_labelled_spss to tagged NA format for proper roundtripping
   x <- .ensure_tagged_na_format(x)
   .warn_uncoded_types(x, "empty cells")
+  x <- .xlsx_prepare_datetimes(x)
 
   wb <- openxlsx2::wb_workbook()
 
@@ -251,7 +258,10 @@ write_xlsx.list <- function(x, file, labels = TRUE, overwrite = TRUE, ...) {
       # Data frame: standard export with header styling
       el <- .ensure_tagged_na_format(el)
       .warn_uncoded_types(el, "empty cells")
+      el <- .xlsx_prepare_datetimes(el)
       .write_sheet(wb, sheet_name, el)
+      # the Labels sheet below describes the columns as written
+      x[[k]] <- el
     }
   }
 
@@ -896,6 +906,51 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
 }
 
 
+#' Dates Excel cannot store, written as text
+#'
+#' Excel counts days from 1900-01-01 and treats 1900 as a leap year, so it
+#' cannot store dates before 1900-01-01, and dates before 1900-03-01 moved
+#' by a day in a write_xlsx()/read_xlsx() round trip. A Date or POSIXct
+#' column with such values is written as ISO text instead (with a warning);
+#' the Labels sheet marks it so read_xlsx() restores the dates. Date-times
+#' are written as clock time (.datetimes_as_clock_time()).
+#' @noRd
+.xlsx_prepare_datetimes <- function(data) {
+  data <- .datetimes_as_clock_time(data, "Excel")
+  as_text <- character(0)
+  for (i in seq_along(data)) {
+    x <- data[[i]]
+    if (inherits(x, "Date")) {
+      early <- any(x < as.Date("1900-03-01"), na.rm = TRUE)
+      fmt <- "%Y-%m-%d"
+      type <- "Date"
+    } else if (inherits(x, "POSIXct")) {
+      early <- any(x < as.POSIXct("1900-03-01", tz = "UTC"), na.rm = TRUE)
+      fractional <- any(as.numeric(x) %% 1 != 0, na.rm = TRUE)
+      fmt <- if (fractional) "%Y-%m-%d %H:%M:%OS6" else "%Y-%m-%d %H:%M:%S"
+      type <- "POSIXct"
+    } else {
+      next
+    }
+    if (!early) next
+    txt <- format(x, fmt)
+    txt[is.na(x)] <- NA_character_
+    attr(txt, "label") <- attr(x, "label", exact = TRUE)
+    attr(txt, "xlsx_column_type") <- type
+    data[[i]] <- txt
+    as_text <- c(as_text, names(data)[i])
+  }
+  if (length(as_text) > 0L) {
+    them <- if (length(as_text) == 1L) "it" else "them"
+    cli::cli_warn(c(
+      "Excel cannot store dates before 1 March 1900 correctly. Wrote {.var {as_text}} as text (YYYY-MM-DD).",
+      "i" = "{.fn read_xlsx} turns {them} back into dates; Excel shows {them} as text."
+    ))
+  }
+  data
+}
+
+
 #' Save a workbook without ever destroying an existing file
 #'
 #' The overwrite check happened before (.validate_xlsx_path()); the file is
@@ -1083,6 +1138,9 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
       "haven_labelled"
     } else if (is.factor(x)) {
       "factor"
+    } else if (!is.null(attr(x, "xlsx_column_type", exact = TRUE))) {
+      # dates written as text (.xlsx_prepare_datetimes())
+      attr(x, "xlsx_column_type", exact = TRUE)
     } else {
       ""
     }
@@ -1129,8 +1187,9 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
       has_content <- TRUE
     }
 
-    # Variable with label but no value labels: still include
-    if (!has_content && nzchar(var_label)) {
+    # Variable with label but no value labels, or dates written as text:
+    # still include
+    if (!has_content && (nzchar(var_label) || nzchar(col_type))) {
       add_rows("", "", "")
     }
   }

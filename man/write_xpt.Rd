@@ -51,6 +51,14 @@ SAS transport files do \strong{not} store value labels. If your data has value
 labels, consider using \code{\link[=write_spss]{write_spss()}} or \code{\link[=write_xlsx]{write_xlsx()}} instead, which
 preserve full label metadata. Variable labels are preserved.
 }
+
+\subsection{Dates and Times}{
+
+SAS transport files store date-times without a time zone. A date-time is written
+as the clock time it shows in its own time zone (12:00 in Europe/Berlin
+becomes 12:00), with a message; \code{\link[=read_xpt]{read_xpt()}} returns the same clock time in
+UTC.
+}
 }
 \examples{
 \donttest{

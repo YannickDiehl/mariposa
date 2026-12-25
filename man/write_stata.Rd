@@ -47,6 +47,18 @@ values are mapped to their Stata equivalents.
 Stata supports at most 27 distinct missing types per variable. SPSS data
 with more than 27 tagged NA types in a single variable may lose some
 distinctions (though this is extremely rare in practice).
+
+Variable names must follow Stata's rules (at most 32 characters, letters,
+digits and underscores, no reserved words such as \code{int} or \code{long});
+\code{write_stata()} lists every invalid name before it writes anything.
+}
+
+\subsection{Dates and Times}{
+
+Stata files store date-times without a time zone. A date-time is written
+as the clock time it shows in its own time zone (12:00 in Europe/Berlin
+becomes 12:00), with a message; \code{\link[=read_stata]{read_stata()}} returns the same clock time in
+UTC.
 }
 }
 \examples{

@@ -54,6 +54,13 @@
 #' columns that carry a bare `"labels"` attribute (without the
 #' `haven_labelled` class) are exported with their value labels.
 #'
+#' ## Dates and Times
+#'
+#' SPSS files store date-times without a time zone. A date-time is written
+#' as the clock time it shows in its own time zone (12:00 in Europe/Berlin
+#' becomes 12:00), with a message; [read_spss()] returns the same clock time in
+#' UTC.
+#'
 #' ## When to Use This
 #'
 #' Use `write_spss()` when you:
@@ -107,6 +114,7 @@ write_spss <- function(data, path, compress = c("byte", "none", "zsav")) {
   }
 
   .check_no_list_columns(data, "SPSS")
+  data <- .datetimes_as_clock_time(data, "SPSS")
 
   # Prepare data: convert tagged NAs back to haven_labelled_spss with na_values
   export_data <- .prepare_for_spss(data)

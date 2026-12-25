@@ -63,6 +63,14 @@ columns that carry a bare \code{"labels"} attribute (without the
 \code{haven_labelled} class) are exported with their value labels.
 }
 
+\subsection{Dates and Times}{
+
+SPSS files store date-times without a time zone. A date-time is written
+as the clock time it shows in its own time zone (12:00 in Europe/Berlin
+becomes 12:00), with a message; \code{\link[=read_spss]{read_spss()}} returns the same clock time in
+UTC.
+}
+
 \subsection{When to Use This}{
 
 Use \code{write_spss()} when you:

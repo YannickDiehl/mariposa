@@ -200,6 +200,18 @@
 * `to_numeric()` warns when text is not a number and names the values, with
   a hint for a decimal comma such as `"1,5"`. They became `NA` silently.
 
+* Date-times keep their clock time in `write_spss()`, `write_stata()`,
+  `write_xpt()` and `write_xlsx()`. These files store no time zone, so a
+  date-time is written as the clock time it shows in its own time zone and
+  read back as that clock time in UTC; a message says so when the time zone
+  is not UTC. Read back in the original time zone, 12:00 in Europe/Berlin
+  showed as 14:00 without a word.
+
+* `write_xlsx()` writes date columns with dates before 1 March 1900 as text
+  (`YYYY-MM-DD`) with a warning, and `read_xlsx()` turns them back into
+  dates. Excel cannot store such dates correctly; they came back one day
+  early.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

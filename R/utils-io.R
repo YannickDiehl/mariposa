@@ -79,3 +79,58 @@
   }
   invisible(data)
 }
+
+
+#' Date-times as clock time in UTC
+#'
+#' SPSS, Stata, SAS transport and Excel files store date-times without a
+#' time zone. Every non-UTC POSIXct column is converted to the same clock
+#' time in UTC, so the file holds the clock time the user sees (12:00 in
+#' Europe/Berlin is written as 12:00) and reading it back returns that
+#' clock time, independent of how haven or openxlsx2 treat time zones.
+#' One message names the converted columns.
+#'
+#' @param data A data frame.
+#' @param format File format for the message (e.g. "SPSS").
+#' @return `data` with POSIXct columns in UTC.
+#' @noRd
+.datetimes_as_clock_time <- function(data, format) {
+  shifted <- character(0)
+  zones <- character(0)
+  for (i in seq_along(data)) {
+    x <- data[[i]]
+    if (!inherits(x, "POSIXct")) next
+    tz <- attr(x, "tzone", exact = TRUE)
+    tz <- if (is.null(tz) || !nzchar(tz[1])) Sys.timezone() else tz[1]
+    y <- .utc_clock_time(x)
+    secs_x <- as.numeric(x)
+    secs_y <- as.numeric(y)
+    if (any(secs_x != secs_y, na.rm = TRUE)) {
+      shifted <- c(shifted, names(data)[i])
+      zones <- c(zones, if (is.na(tz)) "local time" else tz)
+    }
+    data[[i]] <- y
+  }
+  if (length(shifted) > 0L) {
+    zones <- .and_vec(unique(zones))
+    cli::cli_inform(c(
+      "i" = "{format} files store date-times without a time zone. Wrote the clock time of {.var {shifted}} ({zones}); reading the file returns the same clock time in UTC."
+    ))
+  }
+  data
+}
+
+
+#' Same clock time in UTC (keeps all other attributes, e.g. the label)
+#' @noRd
+.utc_clock_time <- function(x) {
+  secs <- as.numeric(x)
+  whole <- floor(secs)
+  clock <- as.POSIXct(format(x, "%Y-%m-%d %H:%M:%S"), tz = "UTC",
+                      format = "%Y-%m-%d %H:%M:%S")
+  out <- as.numeric(clock) + (secs - whole)
+  attrs <- attributes(x)
+  attrs$tzone <- "UTC"
+  attributes(out) <- attrs
+  out
+}

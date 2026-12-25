@@ -263,6 +263,13 @@ read_xlsx <- function(path, sheet = NULL, labels = TRUE,
       data[[var_name]] <- .reconstruct_factor(col, meta)
       n_factors <- n_factors + 1L
 
+    } else if (col_type %in% c("Date", "POSIXct")) {
+      # Dates before 1900-03-01, written as text by write_xlsx()
+      data[[var_name]] <- .reconstruct_datetime(col, col_type)
+      if (nzchar(meta$variable_label)) {
+        attr(data[[var_name]], "label") <- meta$variable_label
+      }
+
     } else {
       # Only variable label
       if (nzchar(meta$variable_label)) {
@@ -278,6 +285,24 @@ read_xlsx <- function(path, sheet = NULL, labels = TRUE,
   }
 
   data
+}
+
+
+#' Dates that write_xlsx() wrote as ISO text, back to Date / POSIXct
+#'
+#' A cell that is not ISO text (e.g. edited in Excel) keeps the column
+#' unchanged rather than turning it into NA.
+#' @noRd
+.reconstruct_datetime <- function(col, type) {
+  if (inherits(col, c("Date", "POSIXct")) || !is.character(col)) return(col)
+  txt <- trimws(col)
+  out <- if (type == "Date") {
+    as.Date(txt, format = "%Y-%m-%d")
+  } else {
+    as.POSIXct(txt, tz = "UTC", format = "%Y-%m-%d %H:%M:%OS")
+  }
+  if (any(is.na(out) & !is.na(txt) & nzchar(txt))) return(col)
+  out
 }
 
 

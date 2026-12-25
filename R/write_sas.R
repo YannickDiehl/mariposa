@@ -43,6 +43,13 @@
 #' labels, consider using [write_spss()] or [write_xlsx()] instead, which
 #' preserve full label metadata. Variable labels are preserved.
 #'
+#' ## Dates and Times
+#'
+#' SAS transport files store date-times without a time zone. A date-time is written
+#' as the clock time it shows in its own time zone (12:00 in Europe/Berlin
+#' becomes 12:00), with a message; [read_xpt()] returns the same clock time in
+#' UTC.
+#'
 #' @seealso [read_xpt()] and [read_sas()] for importing SAS files,
 #'   [write_spss()] for SPSS export,
 #'   [write_stata()] for Stata export,
@@ -126,6 +133,7 @@ write_xpt <- function(data, path, version = 5, name = NULL) {
   }
 
   .check_no_list_columns(data, "SAS transport")
+  data <- .datetimes_as_clock_time(data, "SAS transport")
 
   # Prepare data: ensure tagged NAs are in haven format, clean up attributes
   export_data <- .prepare_for_xpt(data)

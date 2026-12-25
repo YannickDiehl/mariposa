@@ -65,6 +65,12 @@ value labels ("missing"), making it easy to filter in Excel.
 
 Data values are written as their underlying numeric or character codes
 (not as label text), preserving the original coding scheme.
+
+Date-times are written as the clock time they show in their own time
+zone (Excel has no time zones); \code{\link[=read_xlsx]{read_xlsx()}} returns that clock time in
+UTC. Excel cannot store dates before 1 March 1900 correctly, so a date
+column with such dates is written as text (\code{YYYY-MM-DD}) with a warning;
+\code{\link[=read_xlsx]{read_xlsx()}} turns it back into dates.
 }
 
 \subsection{Codebook Export}{

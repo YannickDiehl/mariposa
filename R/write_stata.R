@@ -41,6 +41,17 @@
 #' with more than 27 tagged NA types in a single variable may lose some
 #' distinctions (though this is extremely rare in practice).
 #'
+#' Variable names must follow Stata's rules (at most 32 characters, letters,
+#' digits and underscores, no reserved words such as `int` or `long`);
+#' `write_stata()` lists every invalid name before it writes anything.
+#'
+#' ## Dates and Times
+#'
+#' Stata files store date-times without a time zone. A date-time is written
+#' as the clock time it shows in its own time zone (12:00 in Europe/Berlin
+#' becomes 12:00), with a message; [read_stata()] returns the same clock time in
+#' UTC.
+#'
 #' @seealso [read_stata()] for importing Stata files,
 #'   [write_spss()] for SPSS export,
 #'   [write_xlsx()] for Excel export,
@@ -83,6 +94,7 @@ write_stata <- function(data, path, version = 14) {
 
   .check_no_list_columns(data, "Stata")
   .check_stata_names(names(data), version)
+  data <- .datetimes_as_clock_time(data, "Stata")
 
   # Prepare data: ensure tagged NAs are in haven format, clean up attributes
   export_data <- .prepare_for_stata(data)
