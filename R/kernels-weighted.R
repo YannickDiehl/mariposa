@@ -553,7 +553,9 @@
 # cell (/COUNT ROUND CELL, the default), NPAR TESTS and NONPAR CORR round
 # each case weight (IBM SPSS Statistics Algorithms: a case is replicated "as
 # many times as indicated by the weight value rounded to the nearest
-# integer"). How SPSS rounds weights of exactly .5 is not documented.
+# integer"). Case weights of exactly .5 round half up (SPSS 32 check X13 in
+# tests/spss_reference/syntax/audit_checks.sps: weights .5, 1.5, 2.5 give
+# 1, 2, 3); how CROSSTABS rounds a cell sum of exactly .5 is unchecked.
 
 #' Weighted cell counts, rounded per cell (SPSS /COUNT ROUND CELL)
 #'
@@ -573,11 +575,14 @@
 
 #' Case weights rounded to whole numbers (SPSS NPAR TESTS, NONPAR CORR)
 #'
-#' @param w Weights
+#' Half up, as SPSS does (floor(w + .5)); base R's round() rounds halves to
+#' the even number (0.5 -> 0, 2.5 -> 2).
+#'
+#' @param w Weights (non-negative)
 #' @return Numeric vector of rounded weights (NA stays NA)
 #' @noRd
 .w_round_case_weights <- function(w) {
-  round(w)
+  floor(w + 0.5)
 }
 
 # ============================================================================

@@ -5,6 +5,8 @@
 # rounded to the nearest integer" in NPAR TESTS and NONPAR CORR (IBM SPSS
 # Statistics Algorithms). The oracle of this file is therefore the data set
 # with every case repeated round(weight) times, analysed without weights.
+# Weights of exactly .5 round half up (SPSS 32 check X13), not to the even
+# number as base R's round() does: the oracle uses floor(weight + .5).
 #
 # Design weights near 1 (ALLBUS wghtpew: 0.50-1.25) all round to 1. The
 # result is then the unweighted one, which the output has to say.
@@ -19,9 +21,9 @@ data(survey_data, envir = environment())
 set.seed(20261207)
 wide <- survey_data
 wide$w <- round(exp(rnorm(nrow(wide), 0, 0.8)), 2)
-wide$w[wide$w %% 1 == 0.5] <- 1           # halves are not the subject here
-wide$w_int <- pmax(1, round(wide$w))
-expanded <- wide[rep(seq_len(nrow(wide)), round(wide$w)), ]
+spss_round <- function(w) floor(w + 0.5)    # SPSS rounds .5 half up
+wide$w_int <- pmax(1, spss_round(wide$w))
+expanded <- wide[rep(seq_len(nrow(wide)), spss_round(wide$w)), ]
 
 near_one <- mutate(survey_data, w = sampling_weight)   # 0.70-1.40
 no_effect_tag <- "[Unweighted: all weights round to 1]"
@@ -61,6 +63,30 @@ test_that("whole-number weights are used without a warning", {
   expect_true(any(grepl("[Weighted]", out_of(r), fixed = TRUE)))
   ones <- mutate(survey_data, w = 1)
   expect_no_warning(r <- binomial_test(ones, gender, weights = w))
+})
+
+test_that("weights of exactly .5 round half up as in SPSS (X13)", {
+  # The random weights contain halves, so every replicated-case oracle of
+  # this file covers them too
+  expect_true(any(wide$w %% 1 == 0.5))
+  expect_equal(mariposa:::.w_round_case_weights(c(0.5, 1.5, 2.5, 0.49, NA)),
+               c(1, 2, 3, 0, NA))
+
+  # audit_checks_output.txt:924-929 (NPAR TESTS /BINOMIAL(.50)=x under
+  # WEIGHT BY w with w = .5, 1.5, 2.5, 1)
+  d <- data.frame(x = c(1, 1, 2, 2), w = c(0.5, 1.5, 2.5, 1))
+  r <- binomial_test(d, x, weights = w)$results
+  assert_spss(r$n1, 3, tier = "spec", what = "count", label = "X13 N group 1")
+  assert_spss(r$n2, 4, tier = "spec", what = "count", label = "X13 N group 2")
+  assert_spss(r$n_total, 7, tier = "spec", what = "count", label = "X13 N total")
+  assert_spss(r$obs_prop1, 0.43, tier = "display", precision = 2,
+              label = "X13 observed proportion group 1")
+  assert_spss(r$obs_prop2, 0.57, tier = "display", precision = 2,
+              label = "X13 observed proportion group 2")
+  assert_spss(r$test_prop, 0.50, tier = "display", precision = 2,
+              label = "X13 test proportion")
+  assert_spss(r$p_value, 1.000, tier = "display", precision = 3,
+              what = "p_value", label = "X13 exact sig. (2-tailed)")
 })
 
 test_that("cases whose weight rounds to 0 are reported", {

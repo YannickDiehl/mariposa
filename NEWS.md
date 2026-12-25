@@ -142,6 +142,13 @@
   reaches the sum of the weights has no value (`NA`). Cases with a weight of
   0 are left out. Unweighted results are unchanged.
 
+* Case weights of exactly .5, 1.5, 2.5 and so on round up, as in SPSS NPAR
+  TESTS and NONPAR CORR. `binomial_test()`, `chisq_gof()`, `mann_whitney()`,
+  `kruskal_wallis()`, `dunn_test()`, `wilcoxon_test()`, `friedman_test()`,
+  `pairwise_wilcoxon()`, `spearman_rho()` and `kendall_tau()` rounded them to
+  the even number, so a case with weight 0.5 or 2.5 counted 0 or 2 times
+  instead of 1 or 3.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations
