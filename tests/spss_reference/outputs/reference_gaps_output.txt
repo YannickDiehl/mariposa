@@ -1,0 +1,753 @@
+﻿=========== S9a: ONEWAY life_satisfaction BY education (Levene k = 4, Brown-Forsythe) ===========
+
+Oneway
+Notes
+
+ Output Created                               25-DEC-2026 21:34:47              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each analysis are  
+                                              based on cases with no missing    
+                                              data for any variable in the      
+                                              analysis.                         
+ Syntax                                       ONEWAY life_satisfaction BY       
+                                              education                         
+                                               /STATISTICS DESCRIPTIVES         
+                                              HOMOGENEITY BROWNFORSYTHE WELCH   
+                                                                                
+                                              /MISSING ANALYSIS.                
+                                                                                
+ Resources     Processor Time                 00:00:00.02                       
+               Elapsed Time                   00:00:00.00                       
+
+Descriptives
+ Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+           N    Mean Std.      Std.  95% Confidence Interval    Minimum Maximum 
+                     Deviation Error for Mean                                   
+                                     Lower Bound    Upper Bound                 
+ Basic     809  3.20 1.243     .044  3.12           3.29        1       5       
+ Secondary                                                                      
+ Intermedi 618  3.70 1.112     .045  3.61           3.79        1       5       
+ ate                                                                            
+ Secondary                                                                      
+ Academic  607  3.85 .998      .041  3.77           3.93        1       5       
+ Secondary                                                                      
+ Universit 387  4.05 .957      .049  3.95           4.14        1       5       
+ y                                                                              
+ Total     2421 3.63 1.153     .023  3.58           3.67        1       5       
+
+Tests of Homogeneity of Variances
+
+                                          Levene Statistic df1 df2      Sig.(a) 
+ Life             Based on Mean           31.634           3   2417     .000    
+ satisfaction     Based on Median         22.625           3   2417     .000    
+ (1=dissatisfied, Based on Median and     22.625           3   2369.616 .000    
+ 5=satisfied)     with adjusted df                                              
+                  Based on trimmed mean   30.814           3   2417     .000    
+a Confidence Interval: 95%
+
+ANOVA
+ Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+                Sum of Squares df   Mean Square F      Sig.(a) 
+ Between Groups 247.347        3    82.449      67.096 .000    
+ Within Groups  2970.080       2417 1.229                      
+ Total          3217.428       2420                            
+a Confidence Interval: 95%
+
+Robust Tests of Equality of Means
+ Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+                Statistic(b) df1 df2      Sig.(a) 
+ Welch          64.489       3   1229.456 .000    
+ Brown-Forsythe 71.350       3   2338.259 .000    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
+
+=========== S9b: T-TEST life_satisfaction income BY gender (group statistics, Levene, effect sizes) ===========
+
+T-Test
+Notes
+
+ Output Created                               25-DEC-2026 21:34:47              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each analysis are  
+                                              based on the cases with no        
+                                              missing or out-of-range data for  
+                                              any variable in the analysis.     
+ Syntax                                       T-TEST GROUPS=gender(1 2) 
+                                                      
+                                              /VARIABLES=life_satisfaction 
+                                              income  
+                                               /ES DISPLAY(TRUE) 
+                                               /CRITERIA=CI(.95).  
+ Resources     Processor Time                 00:00:00.03                       
+               Elapsed Time                   00:00:00.00                       
+
+Group Statistics
+
+                           Gender N    Mean      Std. Deviation Std. Error Mean 
+ Life satisfaction         Male   1149 3.60      1.165          .034            
+ (1=dissatisfied,                                                               
+ 5=satisfied)              Female 1272 3.65      1.142          .032            
+ Monthly household income  Male   1046 3776.0038 1430.04925     44.21658        
+ (EUR)                     Female 1140 3733.6842 1435.65121     42.52032        
+
+Independent Samples Test
+
+                 t-test for Equality of Means                                   
+                 t      df       Significance    Mean    Std.    95% Confidence 
+                                                 Differe Error   Interval of    
+                                                 nce     Differe the Difference 
+                                 One-Sid Two-Sid         nce     Lower   Upper  
+                                 ed p    ed p                                   
+ Life    Equal   -1.019 2419     .154    .308    -.048   .047    -.140   .044   
+ satisfa varianc                                                                
+ ction   es                                                                     
+ (1=diss assumed                                                                
+ atisfie Equal   -1.018 2384.147 .154    .309    -.048   .047    -.140   .044   
+ d,      varianc                                                                
+ 5=satis es not                                                                 
+ fied)   assumed                                                                
+ Monthly Equal   .690   2184     .245    .490    42.3196 61.3543 -77.999 162.63 
+ househo varianc                                 1       0       28      850    
+ ld      es                                                                     
+ income  assumed                                                                
+ (EUR)   Equal   .690   2169.337 .245    .490    42.3196 61.3439 -77.979 162.61 
+         varianc                                 1       8       49      872    
+         es not                                                                 
+         assumed                                                                
+
+Homogeneity of Variance Test
+
+                                               Levene's Test for Equality of    
+                                               Variances                        
+                                               F                           Sig. 
+ Life satisfaction     Equal variances assumed 1.277                       .258 
+ (1=dissatisfied,                                                               
+ 5=satisfied)                                                                   
+ Monthly household     Equal variances assumed .057                        .811 
+ income (EUR)                                                                   
+
+Independent Samples Effect Sizes
+
+                               Standardizer(a) Point    95% Confidence Interval 
+                                               Estimate Lower             Upper 
+ Life            Cohen's d     1.153           -.041    -.121             .038  
+ satisfaction    Hedges'       1.153           -.041    -.121             .038  
+ (1=dissatisfied correction                                                     
+ , 5=satisfied)  Glass's delta 1.142           -.042    -.122             .038  
+ Monthly         Cohen's d     1432.97352      .030     -.054             .113  
+ household       Hedges'       1433.46585      .030     -.054             .113  
+ income (EUR)    correction                                                     
+                 Glass's delta 1435.65121      .029     -.054             .113  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the pooled standard deviation. \nHedges' correction uses the pooled standard deviation, plus a correction factor. \nGlass's delta uses the sample standard deviation of the control (i.e., the second) group.
+
+=========== S9c: REGRESSION life_satisfaction ON age income (CI, tolerance/VIF) ===========
+
+Regression
+Notes
+
+ Output Created                                   25-DEC-2026 21:34:47          
+ Comments                                                                       
+ Input         Data                               /Users/yannickdiehl/Documents 
+                                                  /SoftwareProjekte/RPakete/mar 
+                                                  iposa/tests/spss_reference/da 
+                                                  ta/survey_data.sav            
+               Filter                             <none>                        
+               Weight                             <none>                        
+               Split File                         <none>                        
+               N of Rows in Working Data File     2500                          
+ Missing Value Definition of Missing              User-defined missing values   
+ Handling                                         are treated as missing.       
+               Cases Used                         Statistics are based on cases 
+                                                  with no missing values for    
+                                                  any variable used.            
+ Syntax                                           REGRESSION /DESCRIPTIVES MEAN 
+                                                  STDDEV N                      
+                                                   /STATISTICS COEFF OUTS       
+                                                  CI(95) R ANOVA COLLIN TOL     
+                                                                                
+                                                  /DEPENDENT life_satisfaction  
+                                                                                
+                                                  /METHOD=ENTER age income.     
+                                                                                
+ Resources     Processor Time                     00:00:00.03                   
+               Elapsed Time                       00:00:00.00                   
+               Memory Required                    4016 bytes                    
+               Additional Memory Required for     0 bytes                       
+               Residual Plots                                                   
+
+Descriptive Statistics
+
+                                                 Mean      Std. Deviation N    
+ Life satisfaction (1=dissatisfied, 5=satisfied) 3.64      1.148          2115 
+ Age in years                                    50.8274   16.99546       2115 
+ Monthly household income (EUR)                  3757.6832 1430.92329     2115 
+
+Correlations
+
+                      Life satisfaction  Age in years Monthly household income  
+                      (1=dissatisfied,                (EUR)                     
+                      5=satisfied)                                              
+ N Life satisfaction  2115               2115         2115                      
+   (1=dissatisfied,                                                             
+   5=satisfied)                                                                 
+   Age in years       2115               2115         2115                      
+   Monthly household  2115               2115         2115                      
+   income (EUR)                                                                 
+
+Variables Entered/Removed(a)
+
+ Model Variables Entered                               Variables Removed Method 
+ 1     Monthly household income (EUR), Age in years(b) .                 Enter  
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b All requested variables entered.
+
+Model Summary
+
+ Model R       R Square Adjusted R Square Std. Error of the Estimate 
+ 1     .448(a) .201     .200              1.026                      
+a Predictors: (Constant), Monthly household income (EUR), Age in years
+
+ANOVA(a)
+
+ Model            Sum of Squares df   Mean Square F       Sig.    
+ 1     Regression 559.609        2    279.804     265.598 .000(b) 
+       Residual   2224.965       2112 1.053                       
+       Total      2784.574       2114                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), Monthly household income (EUR), Age in years
+
+Coefficients(a)
+
+ Model         Unstandardized Standar t      Sig. 95.0%           Collinearity  
+               Coefficients   dized               Confidence      Statistics    
+                              Coeffic             Interval for B                
+                              ients                                             
+               B       Std.   Beta                Lower   Upper   Toleran VIF   
+                       Error                      Bound   Bound   ce            
+ 1     (Consta 2.321   .092           25.237 .000 2.141   2.502                 
+       nt)                                                                      
+       Age in  -.001   .001   -.010   -.508  .611 -.003   .002    1.000   1.000 
+       years                                                                    
+       Monthly .000    .000   .448    23.037 .000 .000    .000    1.000   1.000 
+       househo                                                                  
+       ld                                                                       
+       income                                                                   
+       (EUR)                                                                    
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Collinearity Diagnostics(a)
+
+ Model Dimension Eigenvalue Condition Variance Proportions                      
+                            Index     (Constant) Age in years Monthly household 
+                                                              income (EUR)      
+ 1     1         2.846      1.000     .01        .01          .01               
+       2         .115       4.965     .00        .38          .61               
+       3         .039       8.572     .99        .61          .37               
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+=========== S9d: CROSSTABS gender BY region (Fisher 1-sided, adjusted residuals) ===========
+
+Crosstabs
+Notes
+
+ Output Created                               25-DEC-2026 21:34:47              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each table are     
+                                              based on all the cases with valid 
+                                              data in the specified range(s)    
+                                              for all variables in each table.  
+ Syntax                                       CROSSTABS /TABLES=gender BY 
+                                              region  
+                                               /CELLS=COUNT EXPECTED ASRESID 
+                                               /STATISTICS=CHISQ PHI.  
+ Resources     Processor Time                 00:00:00.04                       
+               Elapsed Time                   00:00:00.00                       
+               Dimensions Requested           2                                 
+               Cells Available                524245                            
+
+Case Processing Summary
+
+                             Cases                               
+                             Valid        Missing   Total        
+                             N    Percent N Percent N    Percent 
+ Gender * Region (East/West) 2500 100.0%  0 .0%     2500 100.0%  
+
+Gender * Region (East/West) Crosstabulation
+
+                                 Region (East/West) Total  
+                                 East        West          
+ Gender Male   Count             238         956    1194   
+               Expected Count    231.6       962.4  1194.0 
+               Adjusted Residual .6          -.6           
+        Female Count             247         1059   1306   
+               Expected Count    253.4       1052.6 1306.0 
+               Adjusted Residual -.6         .6            
+ Total         Count             485         2015   2500   
+               Expected Count    485.0       2015.0 2500.0 
+
+Chi-Square Tests
+
+                 Value   df Asymptotic    Exact Sig.         Exact Sig.         
+                            Significance  (2-sided)          (1-sided)          
+                            (2-sided)                                           
+ Pearson         .415(a) 1  .519                                                
+ Chi-Square                                                                     
+ Continuity      .353    1  .553                                                
+ Correction(b)                                                                  
+ Likelihood      .415    1  .519                                                
+ Ratio                                                                          
+ Fisher's Exact                           .544               .276               
+ Test                                                                           
+ Linear-by-Linea .415    1  .519                                                
+ r Association                                                                  
+ N of Valid      2500                                                           
+ Cases                                                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 231.64.
+b Computed only for a 2x2 table
+
+Symmetric Measures
+
+                       Value Approximate Significance 
+ Nominal by Phi        .013  .519                     
+ Nominal    Cramer's V .013  .519                     
+ N of Valid Cases      2500                           
+
+=========== S9e: FREQUENCIES education (weighted, Valid/Missing percentages) ===========
+
+Frequencies
+Notes
+
+ Output Created                               25-DEC-2026 21:34:47              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Weighting factor                  
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data.                  
+ Syntax                                       FREQUENCIES VARIABLES=education   
+                                              life_satisfaction.                
+                                                                                
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Statistics
+
+           Highest educational attainment Life satisfaction (1=dissatisfied,    
+                                          5=satisfied)                          
+ N Valid   2516                           2437                                  
+   Missing 0                              79                                    
+
+Frequency Table
+Highest educational attainment
+
+                             Frequency Percent Valid Percent Cumulative Percent 
+ Valid Basic Secondary       848       33.7    33.7          33.7               
+       Intermediate          641       25.5    25.5          59.2               
+       Secondary                                                                
+       Academic Secondary    642       25.5    25.5          84.7               
+       University            385       15.3    15.3          100.0              
+       Total                 2516      100.0   100.0                            
+
+Life satisfaction (1=dissatisfied, 5=satisfied)
+
+                Frequency Percent Valid Percent Cumulative Percent 
+ Valid   1      119       4.7     4.9           4.9                
+         2      307       12.2    12.6          17.5               
+         3      607       24.1    24.9          42.4               
+         4      737       29.3    30.3          72.7               
+         5      666       26.5    27.3          100.0              
+         Total  2437      96.8    100.0                            
+ Missing System 79        3.2                                      
+ Total          2516      100.0                                    
+
+=========== G1: CROSSTABS gender BY region (sampling_weight, ROUND CELL, adjusted residuals) ===========
+
+Crosstabs
+Notes
+
+ Output Created                               25-DEC-2026 21:34:47              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Weighting factor                  
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each table are     
+                                              based on all the cases with valid 
+                                              data in the specified range(s)    
+                                              for all variables in each table.  
+ Syntax                                       CROSSTABS /TABLES=gender BY 
+                                              region  
+                                               /CELLS=COUNT EXPECTED ASRESID 
+                                               /COUNT ROUND CELL.  
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+               Dimensions Requested           2                                 
+               Cells Available                524245                            
+
+Case Processing Summary
+
+                             Cases                                      
+                             Valid        Missing      Total            
+                             N    Percent N    Percent N        Percent 
+ Gender * Region (East/West) 2516 100.0%  .092 .0%     2516.092 100.0%  
+
+Gender * Region (East/West) Crosstabulation
+
+                                 Region (East/West) Total  
+                                 East        West          
+ Gender Male   Count             249         945    1194   
+               Expected Count    241.6       952.4  1194.0 
+               Adjusted Residual .7          -.7           
+        Female Count             260         1062   1322   
+               Expected Count    267.4       1054.6 1322.0 
+               Adjusted Residual -.7         .7            
+ Total         Count             509         2007   2516   
+               Expected Count    509.0       2007.0 2516.0 
+
+=========== G2: REGRESSION life_satisfaction ON age + education dummies (sampling_weight) ===========
+
+Regression
+Notes
+
+ Output Created                                   25-DEC-2026 21:34:47          
+ Comments                                                                       
+ Input         Data                               /Users/yannickdiehl/Documents 
+                                                  /SoftwareProjekte/RPakete/mar 
+                                                  iposa/tests/spss_reference/da 
+                                                  ta/survey_data.sav            
+               Filter                             <none>                        
+               Weight                             Weighting factor              
+               Split File                         <none>                        
+               N of Rows in Working Data File     2500                          
+ Missing Value Definition of Missing              User-defined missing values   
+ Handling                                         are treated as missing.       
+               Cases Used                         Statistics are based on cases 
+                                                  with no missing values for    
+                                                  any variable used.            
+ Syntax                                           REGRESSION /MISSING LISTWISE  
+                                                                                
+                                                  /STATISTICS COEFF OUTS CI(95) 
+                                                  R ANOVA COLLIN TOL            
+                                                   /DEPENDENT life_satisfaction 
+                                                                                
+                                                  /METHOD=ENTER age edu_d2      
+                                                  edu_d3 edu_d4.                
+                                                                                
+ Resources     Processor Time                     00:00:00.03                   
+               Elapsed Time                       00:00:00.00                   
+               Memory Required                    5120 bytes                    
+               Additional Memory Required for     0 bytes                       
+               Residual Plots                                                   
+
+Variables Entered/Removed(a)
+
+ Model Variables Entered                       Variables Removed Method 
+ 1     edu_d4, Age in years, edu_d3, edu_d2(b) .                 Enter  
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b All requested variables entered.
+
+Model Summary
+
+ Model R       R Square Adjusted R Square Std. Error of the Estimate 
+ 1     .275(a) .075     .074              1.109                      
+a Predictors: (Constant), edu_d4, Age in years, edu_d3, edu_d2
+
+ANOVA(a)
+
+ Model            Sum of Squares df   Mean Square F      Sig.    
+ 1     Regression 244.077        4    61.019      49.639 .000(b) 
+       Residual   2989.071       2432 1.229                      
+       Total      3233.149       2436                            
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), edu_d4, Age in years, edu_d3, edu_d2
+
+Coefficients(a)
+
+ Model          Unstandardized  Standa t      Sig. 95.0%           Collinearity 
+                Coefficients    rdized             Confidence      Statistics   
+                                Coeffi             Interval for B               
+                                cients                                          
+                B      Std.     Beta               Lower  Upper    Tolera VIF   
+                       Error                       Bound  Bound    nce          
+ 1     (Constan 3.310  .077            43.224 .000 3.160  3.460                 
+       t)                                                                       
+       Age in   -.002  .001     -.030  -1.548 .122 -.005  .001     .999   1.001 
+       years                                                                    
+       edu_d2   .492   .059     .187   8.357  .000 .376   .607     .761   1.314 
+       edu_d3   .645   .059     .244   10.904 .000 .529   .761     .762   1.312 
+       edu_d4   .831   .069     .260   11.990 .000 .695   .967     .810   1.235 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Collinearity Diagnostics(a)
+
+ Model Dimension Eigenvalue Condition Variance Proportions                      
+                            Index     (Constant) Age in    edu_d2 edu_d3 edu_d4 
+                                                 years                          
+ 1     1         2.694      1.000     .01        .01       .03    .02    .02    
+       2         1.000      1.641     .00        .00       .04    .09    .53    
+       3         1.000      1.641     .00        .00       .30    .26    .00    
+       4         .256       3.244     .03        .09       .59    .59    .41    
+       5         .050       7.355     .96        .90       .04    .04    .04    
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+=========== G3: REGRESSION life_satisfaction ON age income trust_government (collinearity) ===========
+
+Regression
+Notes
+
+ Output Created                                   25-DEC-2026 21:34:47          
+ Comments                                                                       
+ Input         Data                               /Users/yannickdiehl/Documents 
+                                                  /SoftwareProjekte/RPakete/mar 
+                                                  iposa/tests/spss_reference/da 
+                                                  ta/survey_data.sav            
+               Filter                             <none>                        
+               Weight                             <none>                        
+               Split File                         <none>                        
+               N of Rows in Working Data File     2500                          
+ Missing Value Definition of Missing              User-defined missing values   
+ Handling                                         are treated as missing.       
+               Cases Used                         Statistics are based on cases 
+                                                  with no missing values for    
+                                                  any variable used.            
+ Syntax                                           REGRESSION /MISSING LISTWISE  
+                                                                                
+                                                  /STATISTICS COEFF OUTS CI(95) 
+                                                  R ANOVA COLLIN TOL            
+                                                   /DEPENDENT life_satisfaction 
+                                                                                
+                                                  /METHOD=ENTER age income      
+                                                  trust_government.             
+                                                                                
+ Resources     Processor Time                     00:00:00.02                   
+               Elapsed Time                       00:00:00.00                   
+               Memory Required                    4544 bytes                    
+               Additional Memory Required for     0 bytes                       
+               Residual Plots                                                   
+
+Variables Entered/Removed(a)
+
+ Model Variables Entered                               Variables Removed Method 
+ 1     Trust in government (1=none, 5=complete),       .                 Enter  
+       Monthly household income (EUR), Age in years(b)                          
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b All requested variables entered.
+
+Model Summary
+
+ Model R       R Square Adjusted R Square Std. Error of the Estimate 
+ 1     .445(a) .198     .197              1.028                      
+a Predictors: (Constant), Trust in government (1=none, 5=complete), Monthly household income (EUR), Age in years
+
+ANOVA(a)
+
+ Model            Sum of Squares df   Mean Square F       Sig.    
+ 1     Regression 519.387        3    173.129     163.886 .000(b) 
+       Residual   2103.296       1991 1.056                       
+       Total      2622.684       1994                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), Trust in government (1=none, 5=complete), Monthly household income (EUR), Age in years
+
+Coefficients(a)
+
+ Model        Unstandardized    Standa t      Sig. 95.0%           Collinearity 
+              Coefficients      rdized             Confidence      Statistics   
+                                Coeffi             Interval for B               
+                                cients                                          
+              B        Std.     Beta               Lower  Upper    Tolera VIF   
+                       Error                       Bound  Bound    nce          
+ 1     (Const 2.346    .108            21.624 .000 2.133  2.559                 
+       ant)                                                                     
+       Age in -.001    .001     -.009  -.444  .657 -.003  .002     1.000  1.000 
+       years                                                                    
+       Monthl .000     .000     .445   22.164 .000 .000   .000     1.000  1.000 
+       y                                                                        
+       househ                                                                   
+       old                                                                      
+       income                                                                   
+       (EUR)                                                                    
+       Trust  -.002    .020     -.002  -.117  .907 -.041  .037     1.000  1.000 
+       in                                                                       
+       govern                                                                   
+       ment                                                                     
+       (1=non                                                                   
+       e,                                                                       
+       5=comp                                                                   
+       lete)                                                                    
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Collinearity Diagnostics(a)
+
+ Model Dimension Eigenvalue Condition Variance Proportions                      
+                            Index     (Constant) Age in     Monthly    Trust in 
+                                                 years      household  governme 
+                                                            income     nt       
+                                                            (EUR)      (1=none, 
+                                                                       5=comple 
+                                                                       te)      
+ 1     1         3.704      1.000     .00        .01        .01        .01      
+       2         .149       4.988     .00        .04        .21        .75      
+       3         .114       5.701     .00        .47        .47        .04      
+       4         .033       10.628    .99        .48        .31        .20      
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+=========== G4: NONPAR CORR Kendall with heavy ties (female education trust_government) ===========
+
+Nonparametric Correlations
+Notes
+
+ Output Created                               25-DEC-2026 21:34:47              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each pair of       
+                                              variables are based on all the    
+                                              cases with valid data for that    
+                                              pair.                             
+ Syntax                                       NONPAR CORR /VARIABLES=female     
+                                              education trust_government        
+                                                                                
+                                              /PRINT=KENDALL TWOTAIL SIG        
+                                                                                
+                                              /MISSING=PAIRWISE.                
+                                                                                
+ Resources     Processor Time                 00:00:00.09                       
+               Elapsed Time                   00:00:00.00                       
+               Number of Cases Allowed        524288 cases(a)                   
+a Based on availability of workspace memory
+
+Correlations
+
+                                      Female        Highest       Trust in      
+                                      (0=Male,      educational   government    
+                                      1=Female)     attainment    (1=none,      
+                                                                  5=complete)   
+ Kendall's Female       Correlation   1.000         -.005         .014          
+ tau_b     (0=Male,     Coefficient                                             
+           1=Female)    Sig.          .             .786          .438          
+                        (2-tailed)                                              
+                        N             2500          2500          2354          
+           Highest      Correlation   -.005         1.000         -.003         
+           educational  Coefficient                                             
+           attainment   Sig.          .786          .             .858          
+                        (2-tailed)                                              
+                        N             2500          2500          2354          
+           Trust in     Correlation   .014          -.003         1.000         
+           government   Coefficient                                             
+           (1=none,     Sig.          .438          .858          .             
+           5=complete)  (2-tailed)                                              
+                        N             2354          2354          2354          
+
+=========== G5: M-W life_satisfaction BY gender, first 16 cases (small sample) ===========
+
+NPar Tests
+Notes
+
+ Output Created                               25-DEC-2026 21:34:47              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 16                                
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each test are      
+                                              based on all cases with valid     
+                                              data for the variable(s) used in  
+                                              that test.                        
+ Syntax                                       NPAR TESTS /M-W=life_satisfaction 
+                                              BY gender(1 2)                    
+                                                                                
+                                              /STATISTICS=DESCRIPTIVES.         
+                                                                                
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+               Number of Cases Allowed(a)     449389                            
+a Based on availability of workspace memory.
+
+Descriptive Statistics
+
+                                       N  Mean   Std. Deviation Minimum Maximum 
+ Life satisfaction (1=dissatisfied,    16 2.88   1.147          1       5       
+ 5=satisfied)                                                                   
+ Gender                                16 1.4375 .51235         1.00    2.00    
+
+Mann-Whitney Test
+Ranks
+
+                   Gender N  Mean Rank Sum of Ranks 
+ Life satisfaction Male   9  8.17      73.50        
+ (1=dissatisfied,  Female 7  8.93      62.50        
+ 5=satisfied)      Total  16                        
+
+Test Statistics(a)
+
+                                Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Mann-Whitney U                 28.500                                          
+ Wilcoxon W                     73.500                                          
+ Z                              -.328                                           
+ Asymp. Sig. (2-tailed)         .743                                            
+ Exact Sig. [2*(1-tailed Sig.)] .758(b)                                         
+a Grouping Variable: Gender
+b Not corrected for ties.
+

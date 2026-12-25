@@ -1,0 +1,150 @@
+﻿=========== M1: MULT RESPONSE frequencies ===========
+
+Multiple Response
+Notes
+
+ Output Created                               25-DEC-2026 21:34:51              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each table are     
+                                              based on all the cases with valid 
+                                              data in the specified range(s)    
+                                              for all variables in each table.  
+ Syntax                                       MULT RESPONSE GROUPS=$trust 'High 
+                                              trust' (gov media science (1))    
+                                                                                
+                                              /FREQUENCIES=$trust.              
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Case Summary
+
+           Cases                                 
+           Valid        Missing     Total        
+           N    Percent N   Percent N    Percent 
+ $trust(a) 1867 74.7%   633 25.3%   2500 100.0%  
+a Dichotomy group tabulated at value 1.
+
+$trust Frequencies
+
+                  Responses    Percent  
+                  N    Percent of Cases 
+ High     gov     583  23.0%   31.2%    
+ trust(a) media   470  18.6%   25.2%    
+          science 1479 58.4%   79.2%    
+ Total            2532 100.0%  135.6%   
+a Dichotomy group tabulated at value 1.
+
+=========== M2: MULT RESPONSE BY gender (% of cases) ===========
+
+Multiple Response
+Notes
+
+ Output Created                               25-DEC-2026 21:34:51              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each table are     
+                                              based on all the cases with valid 
+                                              data in the specified range(s)    
+                                              for all variables in each table.  
+ Syntax                                       MULT RESPONSE GROUPS=$trust 'High 
+                                              trust' (gov media science (1))    
+                                                                                
+                                              /VARIABLES=gender(1 2)            
+                                                                                
+                                              /TABLES=$trust BY gender          
+                                                                                
+                                              /CELLS=COUNT COLUMN               
+                                               /BASE=CASES.                     
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Case Summary
+
+               Cases                                 
+               Valid        Missing     Total        
+               N    Percent N   Percent N    Percent 
+ $trust*gender 1867 74.7%   633 25.3%   2500 100.0%  
+
+$trust*gender Crosstabulation
+
+                                  Gender       Total 
+                                  Male  Female       
+ High     gov     Count           280   303    583   
+ trust(a)         % within gender 32.0% 30.5%        
+          media   Count           213   257    470   
+                  % within gender 24.4% 25.9%        
+          science Count           692   787    1479  
+                  % within gender 79.2% 79.3%        
+ Total            Count           874   993    1867  
+Percentages and totals are based on respondents.
+a Dichotomy group tabulated at value 1.
+
+=========== M3: MULT RESPONSE frequencies (sampling_weight) ===========
+
+Multiple Response
+Notes
+
+ Output Created                               25-DEC-2026 21:34:51              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Weighting factor                  
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each table are     
+                                              based on all the cases with valid 
+                                              data in the specified range(s)    
+                                              for all variables in each table.  
+ Syntax                                       MULT RESPONSE GROUPS=$trust 'High 
+                                              trust' (gov media science (1))    
+                                                                                
+                                              /FREQUENCIES=$trust.              
+                                                                                
+ Resources     Processor Time                 00:00:00.02                       
+               Elapsed Time                   00:00:00.00                       
+
+Case Summary(a)
+
+           Cases                                 
+           Valid        Missing     Total        
+           N    Percent N   Percent N    Percent 
+ $trust(b) 1879 74.7%   638 25.3%   2516 100.0%  
+a Fractional values were found. They are truncated to integers.
+b Dichotomy group tabulated at value 1.
+
+$trust Frequencies
+
+                  Responses    Percent  
+                  N    Percent of Cases 
+ High     gov     586  22.9%   31.2%    
+ trust(a) media   477  18.7%   25.4%    
+          science 1490 58.4%   79.3%    
+ Total            2553 100.0%  135.9%   
+a Dichotomy group tabulated at value 1.
+

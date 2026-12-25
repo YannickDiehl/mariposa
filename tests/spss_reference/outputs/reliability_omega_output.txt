@@ -1,0 +1,346 @@
+﻿=========== O1: RELIABILITY OMEGA trust items ===========
+
+Reliability
+Notes
+
+ Output Created                               25-DEC-2026 21:34:51              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+               Matrix Input                   /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/.c 
+                                              laude/spss-syntax-0.7.4-reference 
+                                              s.sps                             
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the procedure.                 
+ Syntax                                       RELIABILITY                       
+                                              /VARIABLES=trust_government       
+                                              trust_media trust_science         
+                                                                                
+                                              /SCALE('trust3') ALL              
+                                               /MODEL=OMEGA                     
+                                                                                
+                                              /STATISTICS=DESCRIPTIVE CORR      
+                                                                                
+                                              /SUMMARY=TOTAL.                   
+                                                                                
+ Resources     Processor Time                 00:00:00.02                       
+               Elapsed Time                   00:00:00.00                       
+
+Scale: trust3
+Case Processing Summary
+
+                   N    %     
+ Cases Valid       2135 85.4  
+       Excluded(a) 365  14.6  
+       Total       2500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ McDonald's Omega N of Items 
+ .047             3          
+
+Item Statistics
+
+                                          Mean Std. Deviation N    
+ Trust in government (1=none, 5=complete) 2.62 1.162          2135 
+ Trust in media (1=none, 5=complete)      2.43 1.156          2135 
+ Trust in science (1=none, 5=complete)    3.62 1.034          2135 
+
+Inter-Item Correlation Matrix
+
+                                     Trust in government (1=none,        Trust in media (1=none, 5=complete) Trust in science (1=none,           
+                                     5=complete)                                                             5=complete)                         
+ Trust in government (1=none,        1.000                               .014                                .020                                
+ 5=complete)                                                                                                                                     
+ Trust in media (1=none, 5=complete) .014                                1.000                               .015                                
+ Trust in science (1=none,           .020                                .015                                1.000                               
+ 5=complete)                                                                                                                                     
+
+Item-Total Statistics(a)
+
+                            Scale Mean if Item Deleted Scale Variance if Item     Corrected Item-Total       Squared Multiple           Cronbach's Alpha if Item   
+                                                       Deleted                    Correlation                Correlation                Deleted                    
+ Trust in government        6.05                       2.440                      .024                       .001                       .029                       
+ (1=none, 5=complete)                                                                                                                                              
+ Trust in media (1=none,    6.25                       2.467                      .020                       .000                       .040                       
+ 5=complete)                                                                                                                                                       
+ Trust in science (1=none,  5.05                       2.723                      .025                       .001                       .027                       
+ 5=complete)                                                                                                                                                       
+a Omega cannot be estimated under item deletion because the number of items is less than 4.
+
+=========== O2: RELIABILITY OMEGA trust items (sampling_weight) ===========
+
+Reliability
+Notes
+
+ Output Created                               25-DEC-2026 21:34:51              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Weighting factor                  
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+               Matrix Input                   /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/.c 
+                                              laude/spss-syntax-0.7.4-reference 
+                                              s.sps                             
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the procedure.                 
+ Syntax                                       RELIABILITY                       
+                                              /VARIABLES=trust_government       
+                                              trust_media trust_science         
+                                                                                
+                                              /SCALE('trust3_w') ALL            
+                                                                                
+                                              /MODEL=OMEGA                      
+                                                                                
+                                              /STATISTICS=DESCRIPTIVE CORR      
+                                                                                
+                                              /SUMMARY=TOTAL.                   
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Scale: trust3_w
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       2150.20 85.5  
+       Excluded(a) 365.90  14.5  
+       Total       2516.09 100.0 
+Weighted by the variable Weighting factor
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ McDonald's Omega N of Items 
+ .053             3          
+
+Item Statistics
+
+                                          Mean Std. Deviation N       
+ Trust in government (1=none, 5=complete) 2.62 1.162          2150.20 
+ Trust in media (1=none, 5=complete)      2.43 1.158          2150.20 
+ Trust in science (1=none, 5=complete)    3.62 1.033          2150.20 
+
+Inter-Item Correlation Matrix
+
+                                     Trust in government (1=none,        Trust in media (1=none, 5=complete) Trust in science (1=none,           
+                                     5=complete)                                                             5=complete)                         
+ Trust in government (1=none,        1.000                               .017                                .021                                
+ 5=complete)                                                                                                                                     
+ Trust in media (1=none, 5=complete) .017                                1.000                               .017                                
+ Trust in science (1=none,           .021                                .017                                1.000                               
+ 5=complete)                                                                                                                                     
+
+Item-Total Statistics(a)
+
+                            Scale Mean if Item Deleted Scale Variance if Item     Corrected Item-Total       Squared Multiple           Cronbach's Alpha if Item   
+                                                       Deleted                    Correlation                Correlation                Deleted                    
+ Trust in government        6.06                       2.451                      .026                       .001                       .033                       
+ (1=none, 5=complete)                                                                                                                                              
+ Trust in media (1=none,    6.25                       2.469                      .023                       .001                       .041                       
+ 5=complete)                                                                                                                                                       
+ Trust in science (1=none,  5.05                       2.737                      .027                       .001                       .033                       
+ 5=complete)                                                                                                                                                       
+a Omega cannot be estimated under item deletion because the number of items is less than 4.
+
+=========== O3: RELIABILITY OMEGA trust items + life_satisfaction ===========
+
+Reliability
+Notes
+
+ Output Created                               25-DEC-2026 21:34:51              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+               Matrix Input                   /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/.c 
+                                              laude/spss-syntax-0.7.4-reference 
+                                              s.sps                             
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the procedure.                 
+ Syntax                                       RELIABILITY                       
+                                              /VARIABLES=trust_government       
+                                              trust_media trust_science         
+                                              life_satisfaction                 
+                                                                                
+                                              /SCALE('mixed4') ALL              
+                                               /MODEL=OMEGA                     
+                                                                                
+                                              /STATISTICS=DESCRIPTIVE CORR      
+                                                                                
+                                              /SUMMARY=TOTAL.                   
+                                                                                
+ Resources     Processor Time                 00:00:00.02                       
+               Elapsed Time                   00:00:00.00                       
+
+Scale: mixed4
+Case Processing Summary
+
+                   N    %     
+ Cases Valid       2066 82.6  
+       Excluded(a) 434  17.4  
+       Total       2500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ McDonald's Omega N of Items 
+ .(a)             4          
+a Omega cannot be estimated due to negative or zero item covariances. This may be due to items needing to be reverse scored, or to violations of model assumptions.
+
+Item Statistics
+
+                                                 Mean Std. Deviation N    
+ Trust in government (1=none, 5=complete)        2.62 1.164          2066 
+ Trust in media (1=none, 5=complete)             2.42 1.153          2066 
+ Trust in science (1=none, 5=complete)           3.62 1.031          2066 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 3.66 1.144          2066 
+
+Inter-Item Correlation Matrix
+
+                                     Trust in government (1=none,        Trust in media (1=none, 5=complete) Trust in science (1=none,           Life satisfaction (1=dissatisfied,  
+                                     5=complete)                                                             5=complete)                         5=satisfied)                        
+ Trust in government (1=none,        1.000                               .017                                .020                                -.008                               
+ 5=complete)                                                                                                                                                                         
+ Trust in media (1=none, 5=complete) .017                                1.000                               .019                                .035                                
+ Trust in science (1=none,           .020                                .019                                1.000                               -.020                               
+ 5=complete)                                                                                                                                                                         
+ Life satisfaction (1=dissatisfied,  -.008                               .035                                -.020                               1.000                               
+ 5=satisfied)                                                                                                                                                                        
+
+Item-Total Statistics
+
+                            Scale Mean if Item Deleted Scale Variance if Item     Corrected Item-Total       Squared Multiple           Cronbach's Alpha if Item   McDonald's Omega if Item   
+                                                       Deleted                    Correlation                Correlation                Deleted                    Deleted                    
+ Trust in government        9.70                       3.793                      .016                       .001                       .036                       .(a)                       
+ (1=none, 5=complete)                                                                                                                                                                         
+ Trust in media (1=none,    9.90                       3.708                      .041                       .002                       -.008(b)                   .(a)                       
+ 5=complete)                                                                                                                                                                                  
+ Trust in science (1=none,  8.71                       4.110                      .011                       .001                       .042                       .(a)                       
+ 5=complete)                                                                                                                                                                                  
+ Life satisfaction          8.67                       3.888                      .005                       .002                       .054                       .054                       
+ (1=dissatisfied,                                                                                                                                                                             
+ 5=satisfied)                                                                                                                                                                                 
+a Omega cannot be estimated due to negative or zero item covariances. This may be due to items needing to be reverse scored, or to violations of model assumptions.
+b The value is negative due to a negative average covariance among items. This violates reliability model assumptions. You may want to check item codings.
+
+=========== O4: RELIABILITY OMEGA trust items + life_satisfaction (sampling_weight) ===========
+
+Reliability
+Notes
+
+ Output Created                               25-DEC-2026 21:34:51              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Weighting factor                  
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+               Matrix Input                   /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/.c 
+                                              laude/spss-syntax-0.7.4-reference 
+                                              s.sps                             
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the procedure.                 
+ Syntax                                       RELIABILITY                       
+                                              /VARIABLES=trust_government       
+                                              trust_media trust_science         
+                                              life_satisfaction                 
+                                                                                
+                                              /SCALE('mixed4_w') ALL            
+                                                                                
+                                              /MODEL=OMEGA                      
+                                                                                
+                                              /STATISTICS=DESCRIPTIVE CORR      
+                                                                                
+                                              /SUMMARY=TOTAL.                   
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Scale: mixed4_w
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       2080.23 82.7  
+       Excluded(a) 435.87  17.3  
+       Total       2516.09 100.0 
+Weighted by the variable Weighting factor
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ McDonald's Omega N of Items 
+ .(a)             4          
+a Omega cannot be estimated due to negative or zero item covariances. This may be due to items needing to be reverse scored, or to violations of model assumptions.
+
+Item Statistics
+
+                                                 Mean Std. Deviation N       
+ Trust in government (1=none, 5=complete)        2.63 1.164          2080.23 
+ Trust in media (1=none, 5=complete)             2.43 1.156          2080.23 
+ Trust in science (1=none, 5=complete)           3.62 1.032          2080.23 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 3.65 1.143          2080.23 
+
+Inter-Item Correlation Matrix
+
+                                     Trust in government (1=none,        Trust in media (1=none, 5=complete) Trust in science (1=none,           Life satisfaction (1=dissatisfied,  
+                                     5=complete)                                                             5=complete)                         5=satisfied)                        
+ Trust in government (1=none,        1.000                               .019                                .021                                -.003                               
+ 5=complete)                                                                                                                                                                         
+ Trust in media (1=none, 5=complete) .019                                1.000                               .021                                .034                                
+ Trust in science (1=none,           .021                                .021                                1.000                               -.024                               
+ 5=complete)                                                                                                                                                                         
+ Life satisfaction (1=dissatisfied,  -.003                               .034                                -.024                               1.000                               
+ 5=satisfied)                                                                                                                                                                        
+
+Item-Total Statistics
+
+                            Scale Mean if Item Deleted Scale Variance if Item     Corrected Item-Total       Squared Multiple           Cronbach's Alpha if Item   McDonald's Omega if Item   
+                                                       Deleted                    Correlation                Correlation                Deleted                    Deleted                    
+ Trust in government        9.70                       3.790                      .020                       .001                       .033                       .(a)                       
+ (1=none, 5=complete)                                                                                                                                                                         
+ Trust in media (1=none,    9.90                       3.712                      .043                       .002                       -.006(b)                   .(a)                       
+ 5=complete)                                                                                                                                                                                  
+ Trust in science (1=none,  8.71                       4.129                      .011                       .001                       .048                       .(a)                       
+ 5=complete)                                                                                                                                                                                  
+ Life satisfaction          8.67                       3.907                      .005                       .002                       .058                       .058                       
+ (1=dissatisfied,                                                                                                                                                                             
+ 5=satisfied)                                                                                                                                                                                 
+a Omega cannot be estimated due to negative or zero item covariances. This may be due to items needing to be reverse scored, or to violations of model assumptions.
+b The value is negative due to a negative average covariance among items. This violates reliability model assumptions. You may want to check item codings.
+

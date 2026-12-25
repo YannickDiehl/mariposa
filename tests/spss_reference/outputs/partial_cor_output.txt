@@ -1,0 +1,186 @@
+﻿=========== P1: PARTIAL CORR life_satisfaction income BY age ===========
+
+Partial Corr
+Notes
+
+ Output Created                               25-DEC-2026 21:34:50              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on cases     
+                                              with no missing data for any      
+                                              variable listed.                  
+ Syntax                                       PARTIAL CORR                      
+                                              /VARIABLES=life_satisfaction      
+                                              income BY age                     
+                                                                                
+                                              /SIGNIFICANCE=TWOTAIL             
+                                                                                
+                                              /STATISTICS=CORR                  
+                                                                                
+                                              /MISSING=LISTWISE.                
+                                                                                
+ Resources     Processor Time                 00:00:00.02                       
+               Elapsed Time                   00:00:00.00                       
+
+Correlations
+
+ Control                                 Life         Monthly      Age in years 
+ Variables                               satisfaction household                 
+                                         (1=dissatisf income (EUR)              
+                                         ied,                                   
+                                         5=satisfied)                           
+ -none-(a)     Life          Correlation 1.000        .448         -.014        
+               satisfaction  Significanc .            .000         .528         
+               (1=dissatisfi e                                                  
+               ed,           (2-tailed)                                         
+               5=satisfied)  df          0            2113         2113         
+               Monthly       Correlation .448         1.000        -.009        
+               household     Significanc .000         .            .693         
+               income (EUR)  e                                                  
+                             (2-tailed)                                         
+                             df          2113         0            2113         
+               Age in years  Correlation -.014        -.009        1.000        
+                             Significanc .528         .693         .            
+                             e                                                  
+                             (2-tailed)                                         
+                             df          2113         2113         0            
+ Age in years  Life          Correlation 1.000        .448                      
+               satisfaction  Significanc .            .000                      
+               (1=dissatisfi e                                                  
+               ed,           (2-tailed)                                         
+               5=satisfied)  df          0            2112                      
+               Monthly       Correlation .448         1.000                     
+               household     Significanc .000         .                         
+               income (EUR)  e                                                  
+                             (2-tailed)                                         
+                             df          2112         0                         
+a Cells contain zero-order (Pearson) correlations.
+
+=========== P2: PARTIAL CORR trust items BY age political_orientation ===========
+
+Partial Corr
+Notes
+
+ Output Created                               25-DEC-2026 21:34:50              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on cases     
+                                              with no missing data for any      
+                                              variable listed.                  
+ Syntax                                       PARTIAL CORR                      
+                                              /VARIABLES=trust_government       
+                                              trust_media trust_science BY age  
+                                              political_orientation             
+                                                                                
+                                              /SIGNIFICANCE=TWOTAIL             
+                                                                                
+                                              /STATISTICS=CORR                  
+                                                                                
+                                              /MISSING=LISTWISE.                
+                                                                                
+ Resources     Processor Time                 00:00:00.03                       
+               Elapsed Time                   00:00:01.00                       
+
+Correlations
+
+ Control                                Trust in     Trust in     Trust in     Age in years Political    
+ Variables                              government   media        science                   orientation  
+                                        (1=none,     (1=none,     (1=none,                  (1=left,     
+                                        5=complete)  5=complete)  5=complete)               5=right)     
+ -none-(a)    Trust in     Correlation  1.000        .019         .030         -.012        -.053        
+              government   Significance .            .395         .186         .590         .019         
+              (1=none,     (2-tailed)                                                                    
+              5=complete)  df           0            1962         1962         1962         1962         
+              Trust in     Correlation  .019         1.000        .010         -.019        .008         
+              media        Significance .395         .            .673         .405         .719         
+              (1=none,     (2-tailed)                                                                    
+              5=complete)  df           1962         0            1962         1962         1962         
+              Trust in     Correlation  .030         .010         1.000        .002         .050         
+              science      Significance .186         .673         .            .937         .026         
+              (1=none,     (2-tailed)                                                                    
+              5=complete)  df           1962         1962         0            1962         1962         
+              Age in years Correlation  -.012        -.019        .002         1.000        -.022        
+                           Significance .590         .405         .937         .            .333         
+                           (2-tailed)                                                                    
+                           df           1962         1962         1962         0            1962         
+              Political    Correlation  -.053        .008         .050         -.022        1.000        
+              orientation  Significance .019         .719         .026         .333         .            
+              (1=left,     (2-tailed)                                                                    
+              5=right)     df           1962         1962         1962         1962         0            
+ Age in years Trust in     Correlation  1.000        .019         .033                                   
+ & Political  government   Significance .            .390         .148                                   
+ orientation  (1=none,     (2-tailed)                                                                    
+ (1=left,     5=complete)  df           0            1960         1960                                   
+ 5=right)     Trust in     Correlation  .019         1.000        .009                                   
+              media        Significance .390         .            .684                                   
+              (1=none,     (2-tailed)                                                                    
+              5=complete)  df           1960         0            1960                                   
+              Trust in     Correlation  .033         .009         1.000                                  
+              science      Significance .148         .684         .                                      
+              (1=none,     (2-tailed)                                                                    
+              5=complete)  df           1960         1960         0                                      
+a Cells contain zero-order (Pearson) correlations.
+
+=========== P3: PARTIAL CORR life_satisfaction income BY age (sampling_weight) ===========
+
+Partial Corr
+Notes
+
+ Output Created                               25-DEC-2026 21:34:51              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Weighting factor                  
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on cases     
+                                              with no missing data for any      
+                                              variable listed.                  
+ Syntax                                       PARTIAL CORR                      
+                                              /VARIABLES=life_satisfaction      
+                                              income BY age                     
+                                                                                
+                                              /SIGNIFICANCE=TWOTAIL             
+                                                                                
+                                              /MISSING=LISTWISE.                
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Correlations
+
+ Control Variables                                     Life satisfaction Monthly household 
+                                                       (1=dissatisfied,  income (EUR)      
+                                                       5=satisfied)                        
+ Age in years      Life satisfaction Correlation       1.000             .450              
+                   (1=dissatisfied,  Significance      .                 .000              
+                   5=satisfied)      (2-tailed)                                            
+                                     df                0                 2127              
+                   Monthly household Correlation       .450              1.000             
+                   income (EUR)      Significance      .000              .                 
+                                     (2-tailed)                                            
+                                     df                2127              0                 
+

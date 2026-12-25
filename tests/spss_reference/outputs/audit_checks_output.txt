@@ -1,0 +1,930 @@
+﻿Notes
+
+ Output Created                               25-DEC-2026 21:54:19              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/audit/pct 
+                                              _agg.csv                          
+               Filter                         <none>                            
+               Weight                         w                                 
+               Split File                     <none>                            
+               N of Rows in Working Data File 3                                 
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data.                  
+ Syntax                                       FREQUENCIES VARIABLES=x           
+                                              /FORMAT=NOTABLE /PERCENTILES=25   
+                                              50 75 /STATISTICS=MEDIAN.         
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Statistics
+ x 
+
+ N           Valid   30     
+             Missing 0      
+ Median              2.0000 
+ Percentiles 25      1.0000 
+             50      2.0000 
+             75      3.0000 
+
+Notes
+
+ Output Created                               25-DEC-2026 21:54:19              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/audit/pct 
+                                              _agg.csv                          
+               Filter                         <none>                            
+               Weight                         w                                 
+               Split File                     <none>                            
+               N of Rows in Working Data File 3                                 
+ Missing Value Definition of Missing          User-defined missing values for   
+ Handling                                     dependent variables are treated   
+                                              as missing.                       
+               Cases Used                     Statistics are based on cases     
+                                              with no missing values for any    
+                                              dependent variable or factor      
+                                              used.                             
+ Syntax                                       EXAMINE VARIABLES=x               
+                                              /PERCENTILES(25,50,75)=HAVERAGE   
+                                              /STATISTICS=NONE /PLOT=NONE.      
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Case Processing Summary
+
+   Cases                           
+   Valid      Missing   Total      
+   N  Percent N Percent N  Percent 
+ x 30 100.0%  0 .0%     30 100.0%  
+
+Percentiles
+
+                                  Percentiles          
+                                  25     50     75     
+ Weighted Average(Definition 1) x 1.0000 2.0000 3.0000 
+ Tukey's Hinges                 x 1.0000 2.0000 3.0000 
+
+Notes
+
+ Output Created                               25-DEC-2026 21:54:19              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/audit/pct 
+                                              _two.csv                          
+               Filter                         <none>                            
+               Weight                         w                                 
+               Split File                     <none>                            
+               N of Rows in Working Data File 2                                 
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data.                  
+ Syntax                                       FREQUENCIES VARIABLES=x           
+                                              /FORMAT=NOTABLE /PERCENTILES=25   
+                                              50 75 /STATISTICS=MEDIAN.         
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Statistics
+ x 
+
+ N           Valid   3      
+             Missing 0      
+ Median              2.0000 
+ Percentiles 25      1.0000 
+             50      2.0000 
+             75      .      
+
+Notes
+
+ Output Created                               25-DEC-2026 21:54:19              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/audit/pct 
+                                              _mix.csv                          
+               Filter                         <none>                            
+               Weight                         w                                 
+               Split File                     <none>                            
+               N of Rows in Working Data File 40                                
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data.                  
+ Syntax                                       FREQUENCIES VARIABLES=x           
+                                              /FORMAT=NOTABLE /PERCENTILES=10   
+                                              25 50 75 90 /STATISTICS=MEDIAN.   
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Statistics
+ x 
+
+ N           Valid   81      
+             Missing 0       
+ Median              50.0000 
+ Percentiles 10      42.0000 
+             25      45.5000 
+             50      50.0000 
+             75      54.0000 
+             90      62.0000 
+
+Notes
+
+ Output Created                               25-DEC-2026 21:54:19              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/audit/pct 
+                                              _mix.csv                          
+               Filter                         <none>                            
+               Weight                         wf                                
+               Split File                     <none>                            
+               N of Rows in Working Data File 40                                
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data.                  
+ Syntax                                       FREQUENCIES VARIABLES=x           
+                                              /FORMAT=NOTABLE /PERCENTILES=10   
+                                              25 50 75 90 /STATISTICS=MEDIAN.   
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Statistics
+ x 
+
+ N           Valid   67      
+             Missing 0       
+ Median              49.0300 
+ Percentiles 10      41.0000 
+             25      43.0000 
+             50      49.0300 
+             75      54.0000 
+             90      67.3700 
+
+Notes
+
+ Output Created                               25-DEC-2026 21:54:19              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Weighting factor                  
+               Split File                     Region (East/West), Gender        
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data.                  
+ Syntax                                       FREQUENCIES VARIABLES=age income  
+                                              /FORMAT=NOTABLE /PERCENTILES=25   
+                                              50 75 /STATISTICS=MEDIAN.         
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Statistics
+
+ Region (East/West) Gender                     Age in years Monthly household   
+                                                            income (EUR)        
+ East               Male   N           Valid   249          218                 
+                                       Missing 0            32                  
+                           Median              52.0000      3800.0000           
+                           Percentiles 25      39.0000      2800.0000           
+                                       50      52.0000      3800.0000           
+                                       75      64.0000      4800.0000           
+                    Female N           Valid   260          232                 
+                                       Missing 0            28                  
+                           Median              53.0000      3500.0000           
+                           Percentiles 25      40.0000      2700.0000           
+                                       50      53.0000      3500.0000           
+                                       75      63.3162      4400.0000           
+ West               Male   N           Valid   945          830                 
+                                       Missing 0            115                 
+                           Median              50.0000      3500.0000           
+                           Percentiles 25      38.0000      2700.0000           
+                                       50      50.0000      3500.0000           
+                                       75      62.0000      4521.3602           
+                    Female N           Valid   1062         921                 
+                                       Missing 0            141                 
+                           Median              49.0000      3500.0000           
+                           Percentiles 25      38.0000      2700.0000           
+                                       50      49.0000      3500.0000           
+                                       75      62.0000      4600.0000           
+
+Notes
+
+ Output Created                               25-DEC-2026 21:54:20              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/audit/tuk 
+                                              ey2f.csv                          
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 120                               
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the model.                     
+ Syntax                                       UNIANOVA y BY A B                 
+                                              /METHOD=SSTYPE(3) /POSTHOC=A      
+                                              B(TUKEY) /DESIGN=A B A*B.         
+                                                                                
+                                                                                
+ Resources     Processor Time                 00:00:00.03                       
+               Elapsed Time                   00:00:00.00                       
+
+Between-Subjects Factors
+
+     N  
+ A 1 40 
+   2 40 
+   3 40 
+ B 1 60 
+   2 60 
+
+Tests of Between-Subjects Effects
+Dependent Variable y 
+
+ Source          Type III Sum of Squares df  Mean Square F        Sig. 
+ Corrected Model 610.202(a)              5   122.040     113.803  .000 
+ Intercept       1101.455                1   1101.455    1027.109 .000 
+ A               87.361                  2   43.681      40.732   .000 
+ B               518.275                 1   518.275     483.292  .000 
+ A * B           4.566                   2   2.283       2.129    .124 
+ Error           122.252                 114 1.072                     
+ Total           1833.909                120                           
+ Corrected Total 732.454                 119                           
+a R Squared = .833 (Adjusted R Squared = .826)
+
+Multiple Comparisons
+Dependent Variable y 
+ Tukey HSD 
+
+ (I) (J) Mean Difference Std. Error Sig. 95% Confidence Interval 
+ A   A   (I-J)                           Lower Bound Upper Bound 
+ 1   2   -1.11938089(*)  .231558141 .000 -1.66926551 -.56949626  
+     3   -2.08818266(*)  .231558141 .000 -2.63806729 -1.53829804 
+ 2   1   1.11938089(*)   .231558141 .000 .56949626   1.66926551  
+     3   -.96880178(*)   .231558141 .000 -1.51868641 -.41891715  
+ 3   1   2.08818266(*)   .231558141 .000 1.53829804  2.63806729  
+     2   .96880178(*)    .231558141 .000 .41891715   1.51868641  
+Based on observed means.
+ The error term is Mean Square(Error) = 1.072.
+* The mean difference is significant at the .050 level.
+
+y
+ Tukey HSD(a,b) 
+
+ A    N  Subset                           
+         1          2          3          
+ 1    40 1.96046411                       
+ 2    40            3.07984500            
+ 3    40                       4.04864678 
+ Sig.    1.000      1.000      1.000      
+Means for groups in homogeneous subsets are displayed.
+ Based on observed means.
+ The error term is Mean Square(Error) = 1.072.
+a Uses Harmonic Mean Sample Size = 40.000.
+b Alpha = .050.
+
+Notes
+
+ Output Created                               25-DEC-2026 21:54:20              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the model.                     
+ Syntax                                       UNIANOVA life_satisfaction BY     
+                                              education gender                  
+                                              /METHOD=SSTYPE(3)                 
+                                              /POSTHOC=education(TUKEY)         
+                                              /DESIGN=education gender          
+                                              education*gender.                 
+                                                                                
+                                                                                
+ Resources     Processor Time                 00:00:00.03                       
+               Elapsed Time                   00:00:00.00                       
+
+Between-Subjects Factors
+
+                  Value Label            N    
+ Highest     1.00 Basic Secondary        809  
+ educational 2.00 Intermediate Secondary 618  
+ attainment  3.00 Academic Secondary     607  
+             4.00 University             387  
+ Gender      1.00 Male                   1149 
+             2.00 Female                 1272 
+
+Tests of Between-Subjects Effects
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Source             Type III Sum of Squares df   Mean Square F         Sig. 
+ Corrected Model    251.598(a)              7    35.943      29.243    .000 
+ Intercept          30768.008               1    30768.008   25032.862 .000 
+ education          244.518                 3    81.506      66.313    .000 
+ gender             2.511                   1    2.511       2.043     .153 
+ education * gender 2.606                   3    .869        .707      .548 
+ Error              2965.830                2413 1.229                      
+ Total              35088.000               2421                            
+ Corrected Total    3217.428                2420                            
+a R Squared = .078 (Adjusted R Squared = .076)
+
+Multiple Comparisons
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Tukey HSD 
+
+ (I) Highest  (J) Highest    Mean Difference Std.  Sig. 95% Confidence Interval 
+ educational  educational                                                       
+ attainment   attainment     (I-J)           Error      Lower Bound Upper Bound 
+ Basic        Intermediate   -.50(*)         .059  .000 -.65        -.34        
+ Secondary    Secondary                                                         
+              Academic       -.65(*)         .060  .000 -.80        -.50        
+              Secondary                                                         
+              University     -.84(*)         .069  .000 -1.02       -.67        
+ Intermediate Basic          .50(*)          .059  .000 .34         .65         
+ Secondary    Secondary                                                         
+              Academic       -.15            .063  .075 -.32        .01         
+              Secondary                                                         
+              University     -.35(*)         .072  .000 -.53        -.16        
+ Academic     Basic          .65(*)          .060  .000 .50         .80         
+ Secondary    Secondary                                                         
+              Intermediate   .15             .063  .075 -.01        .32         
+              Secondary                                                         
+              University     -.19(*)         .072  .037 -.38        -.01        
+ University   Basic          .84(*)          .069  .000 .67         1.02        
+              Secondary                                                         
+              Intermediate   .35(*)          .072  .000 .16         .53         
+              Secondary                                                         
+              Academic       .19(*)          .072  .037 .01         .38         
+              Secondary                                                         
+Based on observed means.
+ The error term is Mean Square(Error) = 1.229.
+* The mean difference is significant at the .050 level.
+
+Life satisfaction (1=dissatisfied, 5=satisfied)
+ Tukey HSD(a,b,c) 
+
+ Highest educational    N   Subset           
+ attainment                 1     2    3     
+ Basic Secondary        809 3.20             
+ Intermediate Secondary 618       3.70       
+ Academic Secondary     607       3.85       
+ University             387            4.05  
+ Sig.                       1.000 .095 1.000 
+Means for groups in homogeneous subsets are displayed.
+ Based on observed means.
+ The error term is Mean Square(Error) = 1.229.
+a Uses Harmonic Mean Sample Size = 564.522.
+b The group sizes are unequal. The harmonic mean of the group sizes is used. Type I error levels are not guaranteed.
+c Alpha = .050.
+
+Notes
+
+ Output Created                               25-DEC-2026 21:54:20              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/audit/lev 
+                                              ene_med.csv                       
+               Filter                         <none>                            
+               Weight                         w                                 
+               Split File                     <none>                            
+               N of Rows in Working Data File 90                                
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each analysis are  
+                                              based on cases with no missing    
+                                              data for any variable in the      
+                                              analysis.                         
+ Syntax                                       ONEWAY y BY g                     
+                                              /STATISTICS=HOMOGENEITY.          
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Tests of Homogeneity of Variances
+
+                                        Levene Statistic df1 df2     Sig.(a) 
+ y Based on Mean                        15.279           2   181     .000    
+   Based on Median                      13.399           2   181     .000    
+   Based on Median and with adjusted df 13.399           2   142.784 .000    
+   Based on trimmed mean                15.137           2   181     .000    
+a Confidence Interval: 95%
+
+ANOVA
+ y 
+
+                Sum of Squares df  Mean Square F      Sig.(a) 
+ Between Groups 2190.828       2   1095.414    41.620 .000    
+ Within Groups  4763.762       181 26.319                     
+ Total          6954.590       183                            
+a Confidence Interval: 95%
+
+Notes
+
+ Output Created                               25-DEC-2026 21:54:20              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/audit/lev 
+                                              ene_med.csv                       
+               Filter                         <none>                            
+               Weight                         w                                 
+               Split File                     <none>                            
+               N of Rows in Working Data File 90                                
+ Missing Value Definition of Missing          User-defined missing values for   
+ Handling                                     dependent variables are treated   
+                                              as missing.                       
+               Cases Used                     Statistics are based on cases     
+                                              with no missing values for any    
+                                              dependent variable or factor      
+                                              used.                             
+ Syntax                                       EXAMINE VARIABLES=y BY g          
+                                              /PLOT=SPREADLEVEL(1)              
+                                              /STATISTICS=NONE.                 
+                                                                                
+ Resources     Processor Time                 00:00:00.47                       
+               Elapsed Time                   00:00:00.00                       
+
+Test of Homogeneity of Variance
+
+                                        Levene Statistic df1 df2     Sig.(a) 
+ y Based on Mean                        15.279           2   181     .000    
+   Based on Median                      13.399           2   181     .000    
+   Based on Median and with adjusted df 13.399           2   142.784 .000    
+   Based on trimmed mean                15.137           2   181     .000    
+a Confidence Interval: 95%
+
+Notes
+
+ Output Created                           25-DEC-2026 21:54:20                  
+ Comments                                                                       
+ Input     Data                           /Users/yannickdiehl/Documents/Softwar 
+                                          eProjekte/RPakete/mariposa/tests/spss 
+                                          _reference/data/audit/mw_small.csv    
+           Filter                         <none>                                
+           Weight                         <none>                                
+           Split File                     <none>                                
+           N of Rows in Working Data File 6                                     
+ Syntax                                   NPAR TESTS /M-W=x BY g(1 2)           
+                                          /METHOD=EXACT TIMER(5).               
+                                                                                
+                                                                                
+ Resources Processor Time                 00:00:00.03                           
+           Elapsed Time                   00:00:00.00                           
+           Number of Cases Allowed(a)     449389                                
+           Time for Exact Statistics      0:00:00.01                            
+a Based on availability of workspace memory.
+
+Ranks
+
+   g     N Mean Rank Sum of Ranks 
+ x 1     3 2.00      6.00         
+   2     3 5.00      15.00        
+   Total 6                        
+
+Test Statistics(a)
+
+                                x       
+ Mann-Whitney U                 .000    
+ Wilcoxon W                     6.000   
+ Z                              -1.964  
+ Asymp. Sig. (2-tailed)         .050    
+ Exact Sig. [2*(1-tailed Sig.)] .100(b) 
+ Exact Sig. (2-tailed)          .100    
+ Exact Sig. (1-tailed)          .050    
+ Point Probability              .050    
+a Grouping Variable: g
+b Not corrected for ties.
+
+Notes
+
+ Output Created                           25-DEC-2026 21:54:20                  
+ Comments                                                                       
+ Input     Data                           /Users/yannickdiehl/Documents/Softwar 
+                                          eProjekte/RPakete/mariposa/tests/spss 
+                                          _reference/data/audit/wil_small.csv   
+           Filter                         <none>                                
+           Weight                         <none>                                
+           Split File                     <none>                                
+           N of Rows in Working Data File 6                                     
+ Syntax                                   NPAR TESTS /WILCOXON=a WITH b         
+                                          (PAIRED) /METHOD=EXACT TIMER(5).      
+                                                                                
+                                                                                
+ Resources Processor Time                 00:00:00.01                           
+           Elapsed Time                   00:00:00.00                           
+           Number of Cases Allowed(a)     449389                                
+           Time for Exact Statistics      0:00:00.01                            
+a Based on availability of workspace memory.
+
+Ranks
+
+                  N    Mean Rank Sum of Ranks 
+ b Negative Ranks 0(a) .00       .00          
+ - Positive Ranks 6(b) 3.50      21.00        
+ a Ties           0(c)                        
+   Total          6                           
+a b < a
+b b > a
+c b = a
+
+Test Statistics(a)
+
+                        b - a     
+ Z                      -2.201(b) 
+ Asymp. Sig. (2-tailed) .028      
+ Exact Sig. (2-tailed)  .031      
+ Exact Sig. (1-tailed)  .016      
+ Point Probability      .016      
+a Wilcoxon Signed Ranks Test
+b Based on negative ranks.
+
+Notes
+
+ Output Created                                   25-DEC-2026 21:54:20          
+ Comments                                                                       
+ Input         Data                               /Users/yannickdiehl/Documents 
+                                                  /SoftwareProjekte/RPakete/mar 
+                                                  iposa/tests/spss_reference/da 
+                                                  ta/survey_data.sav            
+               Filter                             <none>                        
+               Weight                             one                           
+               Split File                         <none>                        
+               N of Rows in Working Data File     2500                          
+ Missing Value Definition of Missing              User-defined missing values   
+ Handling                                         are treated as missing.       
+               Cases Used                         Statistics are based on cases 
+                                                  with no missing values for    
+                                                  any variable used.            
+ Syntax                                           REGRESSION /ORIGIN            
+                                                  /DEPENDENT=life_satisfaction  
+                                                  /METHOD=ENTER age income.     
+                                                                                
+ Resources     Processor Time                     00:00:00.02                   
+               Elapsed Time                       00:00:00.00                   
+               Memory Required                    3456 bytes                    
+               Additional Memory Required for     0 bytes                       
+               Residual Plots                                                   
+
+Variables Entered/Removed(a,b)
+
+ Model Variables Entered                               Variables Removed Method 
+ 1     Monthly household income (EUR), Age in years(c) .                 Enter  
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Linear Regression through the Origin
+c All requested variables entered.
+
+Model Summary
+
+ Model R       R Square(a) Adjusted R Square Std. Error of the Estimate 
+ 1     .952(b) .906        .906              1.171                      
+a For regression through the origin (the no-intercept model), R Square measures the proportion of the variability in the dependent variable about the origin explained by regression. This CANNOT be compared to R Square for models which include an intercept.
+b Predictors: Monthly household income (EUR), Age in years
+
+ANOVA(a,b)
+
+ Model            Sum of Squares df   Mean Square F         Sig.    
+ 1     Regression 27878.058      2    13939.029   10170.498 .000(c) 
+       Residual   2895.942       2113 1.371                         
+       Total      30774.000(d)   2115                               
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Linear Regression through the Origin
+c Predictors: Monthly household income (EUR), Age in years
+d This total sum of squares is not corrected for the constant because the constant is zero for regression through the origin.
+
+Coefficients(a,b)
+
+ Model               Unstandardized Coefficients Standardized       t      Sig. 
+                                                 Coefficients                   
+                     B                Std. Error Beta                           
+ 1     Age in years  .024             .001       .331               23.075 .000 
+       Monthly       .001             .000       .646               44.997 .000 
+       household                                                                
+       income (EUR)                                                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Linear Regression through the Origin
+
+Notes
+
+ Output Created                                   25-DEC-2026 21:54:20          
+ Comments                                                                       
+ Input         Data                               /Users/yannickdiehl/Documents 
+                                                  /SoftwareProjekte/RPakete/mar 
+                                                  iposa/tests/spss_reference/da 
+                                                  ta/survey_data.sav            
+               Filter                             <none>                        
+               Weight                             Weighting factor              
+               Split File                         <none>                        
+               N of Rows in Working Data File     2500                          
+ Missing Value Definition of Missing              User-defined missing values   
+ Handling                                         are treated as missing.       
+               Cases Used                         Statistics are based on cases 
+                                                  with no missing values for    
+                                                  any variable used.            
+ Syntax                                           REGRESSION /ORIGIN            
+                                                  /DEPENDENT=life_satisfaction  
+                                                  /METHOD=ENTER age income.     
+                                                                                
+ Resources     Processor Time                     00:00:00.02                   
+               Elapsed Time                       00:00:00.00                   
+               Memory Required                    3456 bytes                    
+               Additional Memory Required for     0 bytes                       
+               Residual Plots                                                   
+
+Variables Entered/Removed(a,b)
+
+ Model Variables Entered                               Variables Removed Method 
+ 1     Monthly household income (EUR), Age in years(c) .                 Enter  
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Linear Regression through the Origin
+c All requested variables entered.
+
+Model Summary
+
+ Model R       R Square(a) Adjusted R Square Std. Error of the Estimate 
+ 1     .952(b) .906        .906              1.169                      
+a For regression through the origin (the no-intercept model), R Square measures the proportion of the variability in the dependent variable about the origin explained by regression. This CANNOT be compared to R Square for models which include an intercept.
+b Predictors: Monthly household income (EUR), Age in years
+
+ANOVA(a,b)
+
+ Model            Sum of Squares df   Mean Square F         Sig.    
+ 1     Regression 28049.196      2    14024.598   10263.795 .000(c) 
+       Residual   2907.480       2128 1.366                         
+       Total      30956.676(d)   2130                               
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Linear Regression through the Origin
+c Predictors: Monthly household income (EUR), Age in years
+d This total sum of squares is not corrected for the constant because the constant is zero for regression through the origin.
+
+Coefficients(a,b)
+
+ Model               Unstandardized Coefficients Standardized       t      Sig. 
+                                                 Coefficients                   
+                     B                Std. Error Beta                           
+ 1     Age in years  .023             .001       .327               22.888 .000 
+       Monthly       .001             .000       .650               45.439 .000 
+       household                                                                
+       income (EUR)                                                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Linear Regression through the Origin
+
+Notes
+
+ Output Created                                   25-DEC-2026 21:54:20          
+ Comments                                                                       
+ Input         Data                               /Users/yannickdiehl/Documents 
+                                                  /SoftwareProjekte/RPakete/mar 
+                                                  iposa/tests/spss_reference/da 
+                                                  ta/survey_data.sav            
+               Filter                             <none>                        
+               Weight                             <none>                        
+               Split File                         <none>                        
+               N of Rows in Working Data File     2500                          
+ Missing Value Definition of Missing              User-defined missing values   
+ Handling                                         are treated as missing.       
+               Cases Used                         Statistics are based on cases 
+                                                  with no missing values for    
+                                                  any variable used.            
+ Syntax                                           REGRESSION /ORIGIN            
+                                                  /DEPENDENT=life_satisfaction  
+                                                  /METHOD=ENTER age income.     
+                                                                                
+                                                                                
+ Resources     Processor Time                     00:00:00.02                   
+               Elapsed Time                       00:00:00.00                   
+               Memory Required                    3456 bytes                    
+               Additional Memory Required for     0 bytes                       
+               Residual Plots                                                   
+
+Variables Entered/Removed(a,b)
+
+ Model Variables Entered                               Variables Removed Method 
+ 1     Monthly household income (EUR), Age in years(c) .                 Enter  
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Linear Regression through the Origin
+c All requested variables entered.
+
+Model Summary
+
+ Model R       R Square(a) Adjusted R Square Std. Error of the Estimate 
+ 1     .952(b) .906        .906              1.171                      
+a For regression through the origin (the no-intercept model), R Square measures the proportion of the variability in the dependent variable about the origin explained by regression. This CANNOT be compared to R Square for models which include an intercept.
+b Predictors: Monthly household income (EUR), Age in years
+
+ANOVA(a,b)
+
+ Model            Sum of Squares df   Mean Square F         Sig.    
+ 1     Regression 27878.058      2    13939.029   10170.498 .000(c) 
+       Residual   2895.942       2113 1.371                         
+       Total      30774.000(d)   2115                               
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Linear Regression through the Origin
+c Predictors: Monthly household income (EUR), Age in years
+d This total sum of squares is not corrected for the constant because the constant is zero for regression through the origin.
+
+Coefficients(a,b)
+
+ Model               Unstandardized Coefficients Standardized       t      Sig. 
+                                                 Coefficients                   
+                     B                Std. Error Beta                           
+ 1     Age in years  .024             .001       .331               23.075 .000 
+       Monthly       .001             .000       .646               44.997 .000 
+       household                                                                
+       income (EUR)                                                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Linear Regression through the Origin
+
+Notes
+
+ Output Created                           25-DEC-2026 21:54:20                  
+ Comments                                                                       
+ Input     Data                           /Users/yannickdiehl/Documents/Softwar 
+                                          eProjekte/RPakete/mariposa/tests/spss 
+                                          _reference/data/survey_data.sav       
+           Filter                         <none>                                
+           Weight                         <none>                                
+           Split File                     <none>                                
+           N of Rows in Working Data File 2101                                  
+ Syntax                                   NPAR TESTS /CHISQUARE=education(1,4)  
+                                          /EXPECTED=30 30 20 20.                
+                                                                                
+ Resources Processor Time                 00:00:00.01                           
+           Elapsed Time                   00:00:00.00                           
+           Number of Cases Allowed(a)     786432                                
+a Based on availability of workspace memory.
+
+Frequencies
+
+       Highest educational attainment                        
+       Category               Observed N Expected N Residual 
+ 1     Basic Secondary        841        630.3      210.7    
+ 2     Intermediate Secondary 629        630.3      -1.3     
+ 3     Academic Secondary     631        420.2      210.8    
+ 4                            0          420.2      -420.2   
+ Total                        2101                           
+
+Test Statistics
+
+             Highest educational attainment 
+ Chi-Square  596.388(a)                     
+ df          3                              
+ Asymp. Sig. .000                           
+a 0 cells (.0%) have expected frequencies less than 5. The minimum expected cell frequency is 420.2.
+
+Notes
+
+ Output Created                           25-DEC-2026 21:54:20                  
+ Comments                                                                       
+ Input     Data                           /Users/yannickdiehl/Documents/Softwar 
+                                          eProjekte/RPakete/mariposa/tests/spss 
+                                          _reference/data/survey_data.sav       
+           Filter                         <none>                                
+           Weight                         <none>                                
+           Split File                     <none>                                
+           N of Rows in Working Data File 2101                                  
+ Syntax                                   NPAR TESTS /CHISQUARE=education       
+                                          /EXPECTED=30 30 20.                   
+                                                                                
+                                                                                
+ Resources Processor Time                 00:00:00.01                           
+           Elapsed Time                   00:00:00.00                           
+           Number of Cases Allowed(a)     786432                                
+a Based on availability of workspace memory.
+
+Highest educational attainment
+
+                        Observed N Expected N Residual 
+ Basic Secondary        841        787.9      53.1     
+ Intermediate Secondary 629        787.9      -158.9   
+ Academic Secondary     631        525.3      105.8    
+ Total                  2101                           
+
+Test Statistics
+
+             Highest educational attainment 
+ Chi-Square  56.910(a)                      
+ df          2                              
+ Asymp. Sig. .000                           
+a 0 cells (.0%) have expected frequencies less than 5. The minimum expected cell frequency is 525.3.
+
+Notes
+
+ Output Created                               25-DEC-2026 21:54:21              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         wi                                
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each analysis are  
+                                              based on the cases with no        
+                                              missing or out-of-range data for  
+                                              any variable in the analysis.     
+ Syntax                                       T-TEST GROUPS=gender(1 2)         
+                                              /VARIABLES=life_satisfaction /ES  
+                                              DISPLAY(TRUE) /CRITERIA=CI(.95).  
+                                                                                
+ Resources     Processor Time                 00:00:00.02                       
+               Elapsed Time                   00:00:00.00                       
+
+Group Statistics
+
+                               Gender N    Mean Std. Deviation Std. Error Mean 
+ Life satisfaction             Male   2275 3.62 1.166          .024            
+ (1=dissatisfied, 5=satisfied) Female 2559 3.64 1.152          .023            
+
+Independent Samples Test
+
+                 t-test for Equality of Means                                   
+                 t     df       Significance    Mean     Std.     95%           
+                                                Differen Error    Confidence    
+                                                ce       Differen Interval of   
+                                                         ce       the           
+                                                                  Difference    
+                                One-Si Two-Side                   Lower   Upper 
+                                ded p  d p                                      
+ Life    Equal   -.755 4832     .225   .450     -.025    .033     -.091   .040  
+ satisfa varianc                                                                
+ ction   es                                                                     
+ (1=diss assumed                                                                
+ atisfie Equal   -.754 4752.170 .225   .451     -.025    .033     -.091   .040  
+ d,      varianc                                                                
+ 5=satis es not                                                                 
+ fied)   assumed                                                                
+
+Homogeneity of Variance Test
+
+                                               Levene's Test for Equality of    
+                                               Variances                        
+                                               F                           Sig. 
+ Life satisfaction     Equal variances assumed 1.086                       .298 
+ (1=dissatisfied,                                                               
+ 5=satisfied)                                                                   
+
+Independent Samples Effect Sizes
+
+                               Standardizer(a) Point    95% Confidence Interval 
+                                               Estimate Lower             Upper 
+ Life            Cohen's d     1.159           -.022    -.078             .035  
+ satisfaction    Hedges'       1.159           -.022    -.078             .035  
+ (1=dissatisfied correction                                                     
+ , 5=satisfied)  Glass's delta 1.152           -.022    -.078             .035  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the pooled standard deviation. \nHedges' correction uses the pooled standard deviation, plus a correction factor. \nGlass's delta uses the sample standard deviation of the control (i.e., the second) group.
+
+Notes
+
+ Output Created                           25-DEC-2026 21:54:21         
+ Comments                                                              
+ Input     Filter                         <none>                       
+           Weight                         w                            
+           Split File                     <none>                       
+           N of Rows in Working Data File 4                            
+ Syntax                                   NPAR TESTS /BINOMIAL(.50)=x. 
+                                                                       
+ Resources Processor Time                 00:00:00.01                  
+           Elapsed Time                   00:00:00.00                  
+           Number of Cases Allowed(a)     786432                       
+a Based on availability of workspace memory.
+
+Binomial Test
+
+           Category N Observed Prop. Test Prop. Exact Sig. (2-tailed) 
+ x Group 1 1.00     3 .43            .50        1.000                 
+   Group 2 2.00     4 .57                                             
+   Total            7 1.00                                            
+

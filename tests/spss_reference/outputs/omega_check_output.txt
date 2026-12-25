@@ -1,0 +1,203 @@
+﻿Notes
+
+ Output Created                               25-DEC-2026 21:36:32              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/omega_che 
+                                              ck.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 500                               
+               Matrix Input                   /private/tmp/claude-501/s/5295992 
+                                              19239/spss/omega_check.sps        
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the procedure.                 
+ Syntax                                       RELIABILITY                       
+                                               /VARIABLES=item1 item2 item3     
+                                              item4 item5 item6 item7           
+                                                                                
+                                              /SCALE('check7') ALL              
+                                               /MODEL=OMEGA                     
+                                                                                
+                                              /STATISTICS=DESCRIPTIVE           
+                                                                                
+                                              /SUMMARY=TOTAL.                   
+                                                                                
+                                                                                
+ Resources     Processor Time                 00:00:00.02                       
+               Elapsed Time                   00:00:00.00                       
+
+Case Processing Summary
+
+                   N   %     
+ Cases Valid       500 100.0 
+       Excluded(a) 0   .0    
+       Total       500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ McDonald's Omega N of Items 
+ .647             7          
+
+Item Statistics
+
+       Mean   Std. Deviation N   
+ item1 4.8840 1.25607        500 
+ item2 4.8860 1.27760        500 
+ item3 4.8700 1.19497        500 
+ item4 4.8880 1.28326        500 
+ item5 5.1000 2.98728        500 
+ item6 4.9440 2.88609        500 
+ item7 5.0900 2.96437        500 
+
+Item-Total Statistics
+
+       Scale Mean if Scale       Corrected   Squared    Cronbach's  McDonald's  
+       Item Deleted  Variance if Item-Total  Multiple   Alpha if    Omega if    
+                     Item        Correlation Correlatio Item        Item        
+                     Deleted                 n          Deleted     Deleted     
+ item1 29.7780       70.157      .307        .371       .674        .677        
+ item2 29.7760       69.954      .309        .352       .673        .674        
+ item3 29.7920       71.508      .260        .306       .681        .678        
+ item4 29.7740       70.436      .284        .314       .677        .675        
+ item5 29.5620       47.076      .541        .412       .603        .430        
+ item6 29.7180       47.642      .558        .452       .596        .440        
+ item7 29.5720       46.514      .566        .418       .593        .398        
+
+Notes
+
+ Output Created                               25-DEC-2026 21:36:32              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/omega_che 
+                                              ck.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 500                               
+               Matrix Input                   /private/tmp/claude-501/s/5295992 
+                                              19239/spss/omega_check.sps        
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the procedure.                 
+ Syntax                                       RELIABILITY                       
+                                               /VARIABLES=item1 item2 item3     
+                                              item4 item5 item6 item7           
+                                                                                
+                                              /SCALE('check7') ALL              
+                                               /MODEL=ALPHA                     
+                                               /SUMMARY=TOTAL.                  
+                                                                                
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Case Processing Summary
+
+                   N   %     
+ Cases Valid       500 100.0 
+       Excluded(a) 0   .0    
+       Total       500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .684             7          
+
+Item-Total Statistics
+
+       Scale Mean if Item Scale Variance if Corrected         Cronbach's Alpha  
+       Deleted            Item Deleted      Item-Total        if Item Deleted   
+                                            Correlation                         
+ item1 29.7780            70.157            .307              .674              
+ item2 29.7760            69.954            .309              .673              
+ item3 29.7920            71.508            .260              .681              
+ item4 29.7740            70.436            .284              .677              
+ item5 29.5620            47.076            .541              .603              
+ item6 29.7180            47.642            .558              .596              
+ item7 29.5720            46.514            .566              .593              
+
+Notes
+
+ Output Created                               25-DEC-2026 21:36:32              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/omega_che 
+                                              ck.sav                            
+               Filter                         <none>                            
+               Weight                         w                                 
+               Split File                     <none>                            
+               N of Rows in Working Data File 500                               
+               Matrix Input                   /private/tmp/claude-501/s/5295992 
+                                              19239/spss/omega_check.sps        
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the procedure.                 
+ Syntax                                       RELIABILITY                       
+                                               /VARIABLES=item1 item2 item3     
+                                              item4 item5 item6 item7           
+                                                                                
+                                              /SCALE('check7_w') ALL            
+                                                                                
+                                              /MODEL=OMEGA                      
+                                                                                
+                                              /STATISTICS=DESCRIPTIVE           
+                                                                                
+                                              /SUMMARY=TOTAL.                   
+                                                                                
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Case Processing Summary
+
+                   N      %     
+ Cases Valid       850.00 100.0 
+       Excluded(a) .00    .0    
+       Total       850.00 100.0 
+Weighted by the variable w
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ McDonald's Omega N of Items 
+ .629             7          
+
+Item Statistics
+
+       Mean   Std. Deviation N      
+ item1 4.9087 1.25674        850.00 
+ item2 4.9239 1.28245        850.00 
+ item3 4.8702 1.20150        850.00 
+ item4 4.9258 1.32246        850.00 
+ item5 5.0915 2.96340        850.00 
+ item6 5.0601 2.89594        850.00 
+ item7 5.2095 2.89066        850.00 
+
+Item-Total Statistics
+
+       Scale Mean if Scale       Corrected   Squared    Cronbach's  McDonald's  
+       Item Deleted  Variance if Item-Total  Multiple   Alpha if    Omega if    
+                     Item        Correlation Correlatio Item        Item        
+                     Deleted                 n          Deleted     Deleted     
+ item1 30.0810       68.144      .295        .367       .665        .661        
+ item2 30.0658       67.728      .306        .338       .663        .654        
+ item3 30.1195       69.699      .234        .312       .675        .667        
+ item4 30.0639       67.956      .281        .291       .667        .654        
+ item5 29.8982       45.598      .536        .389       .591        .374        
+ item6 29.9296       46.889      .519        .450       .597        .454        
+ item7 29.7802       45.124      .576        .428       .573        .344        
+

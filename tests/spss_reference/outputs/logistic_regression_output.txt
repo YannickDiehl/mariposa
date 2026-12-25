@@ -1,0 +1,1756 @@
+﻿=========== UNWEIGHTED / UNGROUPED ===========
+
+=========== Test 1a ===========
+
+=========== Test 1a ===========
+Logistic Regression: high_satisfaction ~ age (unweighted, ungrouped)
+Logistic Regression
+Notes
+
+ Output Created                                      25-DEC-2026 21:34:47       
+ Comments                                                                       
+ Input                  Data                         /Users/yannickdiehl/Docume 
+                                                     nts/SoftwareProjekte/RPake 
+                                                     te/mariposa/tests/spss_ref 
+                                                     erence/data/survey_data.sa 
+                                                     v                          
+                        Filter                       <none>                     
+                        Weight                       <none>                     
+                        Split File                   <none>                     
+                        N of Rows in Working Data    2500                       
+                        File                                                    
+ Missing Value Handling Definition of Missing        User-defined missing       
+                                                     values are treated as      
+                                                     missing                    
+ Syntax                                              LOGISTIC REGRESSION        
+                                                     VARIABLES                  
+                                                     high_satisfaction          
+                                                                                
+                                                     /METHOD=ENTER age          
+                                                                                
+                                                     /PRINT=GOODFIT CI(95)      
+                                                                                
+                                                     /CRITERIA=PIN(.05)         
+                                                     POUT(.10) ITERATE(20)      
+                                                     CUT(.5).                   
+                                                                                
+                                                                                
+ Resources              Processor Time               00:00:00.04                
+                        Elapsed Time                 00:00:00.00                
+
+Case Processing Summary
+
+ Unweighted Cases(a)                      N    Percent 
+ Selected Cases      Included in Analysis 2421 96.8    
+                     Missing Cases        79   3.2     
+                     Total                2500 100.0   
+ Unselected Cases                         0    .0      
+ Total                                    2500 100.0   
+a If weight is in effect, see classification table for the total number of cases.
+
+Dependent Variable Encoding
+
+ Original Value Internal Value 
+ Low            0              
+ High           1              
+
+Block 0: Beginning Block
+Classification Table(a,b)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             1024 .0         
+ 0    (0=No, 1=Yes)          High 0                             1397 100.0      
+      Overall Percentage                                             57.7       
+a Constant is included in the model.
+b The cut value is .500
+
+Variables in the Equation
+
+                 B    S.E. Wald   df Sig. Exp(B) 
+ Step 0 Constant .311 .041 57.008 1  .000 1.364  
+
+Variables not in the Equation
+
+                             Score df Sig. 
+ Step Variables Age in years .283  1  .595 
+ 0    Overall Statistics     .283  1  .595 
+
+Block 1: Method = Enter
+Omnibus Tests of Model Coefficients
+
+            Chi-square df Sig. 
+ Step Step  .283       1  .595 
+ 1    Block .283       1  .595 
+      Model .283       1  .595 
+
+Model Summary
+
+ Step -2 Log likelihood Cox & Snell R Square Nagelkerke R Square 
+ 1    3298.239(a)       .000                 .000                
+a Estimation terminated at iteration number 3 because parameter estimates changed by less than .001.
+
+Hosmer and Lemeshow Test
+
+ Step Chi-square df Sig. 
+ 1    13.915     8  .084 
+
+Contingency Table for Hosmer and Lemeshow Test
+
+         High Life Satisfaction (0=No, 1=Yes) = Low High Life             Total 
+                                                    Satisfaction (0=No,         
+                                                    1=Yes) = High               
+         Observed                          Expected Observed     Expected       
+ Step 1  102                               103.835  138          136.165  240   
+ 1    2  110                               97.743   118          130.257  228   
+      3  81                                94.763   141          127.237  222   
+      4  105                               98.667   127          133.333  232   
+      5  86                                94.098   136          127.902  222   
+      6  108                               111.945  157          153.055  265   
+      7  87                                92.634   133          127.366  220   
+      8  114                               97.358   118          134.642  232   
+      9  101                               101.958  143          142.042  244   
+      10 130                               130.998  186          185.002  316   
+
+Classification Table(a)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             1024 .0         
+ 1    (0=No, 1=Yes)          High 0                             1397 100.0      
+      Overall Percentage                                             57.7       
+a The cut value is .500
+
+Variables in the Equation
+
+                   B     S.E. Wald  df Sig. Exp(B) 95% C.I.for EXP(B) 
+                                                   Lower        Upper 
+ Step Age in years -.001 .002 .283  1  .595 .999   .994         1.003 
+ 1(a) Constant     .376  .129 8.449 1  .004 1.456                     
+a Variable(s) entered on step 1: Age in years.
+
+=========== Test 1b ===========
+
+=========== Test 1b ===========
+Logistic Regression: high_satisfaction ~ trust items (unweighted, ungrouped)
+Logistic Regression
+Notes
+
+ Output Created                                      25-DEC-2026 21:34:47       
+ Comments                                                                       
+ Input                  Data                         /Users/yannickdiehl/Docume 
+                                                     nts/SoftwareProjekte/RPake 
+                                                     te/mariposa/tests/spss_ref 
+                                                     erence/data/survey_data.sa 
+                                                     v                          
+                        Filter                       <none>                     
+                        Weight                       <none>                     
+                        Split File                   <none>                     
+                        N of Rows in Working Data    2500                       
+                        File                                                    
+ Missing Value Handling Definition of Missing        User-defined missing       
+                                                     values are treated as      
+                                                     missing                    
+ Syntax                                              LOGISTIC REGRESSION        
+                                                     VARIABLES                  
+                                                     high_satisfaction          
+                                                                                
+                                                     /METHOD=ENTER              
+                                                     trust_government           
+                                                     trust_media trust_science  
+                                                                                
+                                                     /PRINT=GOODFIT CI(95)      
+                                                                                
+                                                     /CRITERIA=PIN(.05)         
+                                                     POUT(.10) ITERATE(20)      
+                                                     CUT(.5).                   
+                                                                                
+                                                                                
+ Resources              Processor Time               00:00:00.04                
+                        Elapsed Time                 00:00:00.00                
+
+Case Processing Summary
+
+ Unweighted Cases(a)                      N    Percent 
+ Selected Cases      Included in Analysis 2066 82.6    
+                     Missing Cases        434  17.4    
+                     Total                2500 100.0   
+ Unselected Cases                         0    .0      
+ Total                                    2500 100.0   
+a If weight is in effect, see classification table for the total number of cases.
+
+Dependent Variable Encoding
+
+ Original Value Internal Value 
+ Low            0              
+ High           1              
+
+Block 0: Beginning Block
+Classification Table(a,b)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             860  .0         
+ 0    (0=No, 1=Yes)          High 0                             1206 100.0      
+      Overall Percentage                                             58.4       
+a Constant is included in the model.
+b The cut value is .500
+
+Variables in the Equation
+
+                 B    S.E. Wald   df Sig. Exp(B) 
+ Step 0 Constant .338 .045 57.397 1  .000 1.402  
+
+Variables not in the Equation
+
+                                                         Score df Sig. 
+ Step Variables Trust in government (1=none, 5=complete) .031  1  .860 
+ 0              Trust in media (1=none, 5=complete)      4.219 1  .040 
+                Trust in science (1=none, 5=complete)    .305  1  .581 
+      Overall Statistics                                 4.609 3  .203 
+
+Block 1: Method = Enter
+Omnibus Tests of Model Coefficients
+
+            Chi-square df Sig. 
+ Step Step  4.623      3  .202 
+ 1    Block 4.623      3  .202 
+      Model 4.623      3  .202 
+
+Model Summary
+
+ Step -2 Log likelihood Cox & Snell R Square Nagelkerke R Square 
+ 1    2801.242(a)       .002                 .003                
+a Estimation terminated at iteration number 3 because parameter estimates changed by less than .001.
+
+Hosmer and Lemeshow Test
+
+ Step Chi-square df Sig. 
+ 1    12.482     8  .131 
+
+Contingency Table for Hosmer and Lemeshow Test
+
+         High Life Satisfaction (0=No, 1=Yes) = Low High Life             Total 
+                                                    Satisfaction (0=No,         
+                                                    1=Yes) = High               
+         Observed                          Expected Observed     Expected       
+ Step 1  95                                95.987   118          117.013  213   
+ 1    2  103                               92.975   107          117.025  210   
+      3  77                                92.367   136          120.633  213   
+      4  103                               90.186   108          120.814  211   
+      5  95                                93.579   127          128.421  222   
+      6  86                                88.683   129          126.317  215   
+      7  75                                85.253   135          124.747  210   
+      8  84                                81.126   120          122.874  204   
+      9  81                                82.481   132          130.519  213   
+      10 61                                57.361   94           97.639   155   
+
+Classification Table(a)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             860  .0         
+ 1    (0=No, 1=Yes)          High 0                             1206 100.0      
+      Overall Percentage                                             58.4       
+a The cut value is .500
+
+Variables in the Equation
+
+                             B     S.E. Wald  df Sig. Exp(B) 95% C.I.for EXP(B) 
+                                                             Lower        Upper 
+ Step Trust in government    -.008 .038 .040  1  .842 .992   .920         1.070 
+ 1(a) (1=none, 5=complete)                                                      
+      Trust in media         .080  .039 4.270 1  .039 1.084  1.004        1.170 
+      (1=none, 5=complete)                                                      
+      Trust in science       -.026 .043 .346  1  .556 .975   .895         1.061 
+      (1=none, 5=complete)                                                      
+      Constant               .256  .210 1.489 1  .222 1.292                     
+a Variable(s) entered on step 1: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete), Trust in science (1=none, 5=complete).
+
+=========== Test 1c ===========
+
+=========== Test 1c ===========
+Logistic Regression: high_satisfaction ~ 4 predictors (unweighted, ungrouped)
+Logistic Regression
+Notes
+
+ Output Created                                      25-DEC-2026 21:34:47       
+ Comments                                                                       
+ Input                  Data                         /Users/yannickdiehl/Docume 
+                                                     nts/SoftwareProjekte/RPake 
+                                                     te/mariposa/tests/spss_ref 
+                                                     erence/data/survey_data.sa 
+                                                     v                          
+                        Filter                       <none>                     
+                        Weight                       <none>                     
+                        Split File                   <none>                     
+                        N of Rows in Working Data    2500                       
+                        File                                                    
+ Missing Value Handling Definition of Missing        User-defined missing       
+                                                     values are treated as      
+                                                     missing                    
+ Syntax                                              LOGISTIC REGRESSION        
+                                                     VARIABLES                  
+                                                     high_satisfaction          
+                                                                                
+                                                     /METHOD=ENTER age income   
+                                                     environmental_concern      
+                                                     political_orientation      
+                                                                                
+                                                     /PRINT=GOODFIT CI(95)      
+                                                                                
+                                                     /CRITERIA=PIN(.05)         
+                                                     POUT(.10) ITERATE(20)      
+                                                     CUT(.5).                   
+                                                                                
+                                                                                
+ Resources              Processor Time               00:00:00.05                
+                        Elapsed Time                 00:00:00.00                
+
+Case Processing Summary
+
+ Unweighted Cases(a)                      N    Percent 
+ Selected Cases      Included in Analysis 1865 74.6    
+                     Missing Cases        635  25.4    
+                     Total                2500 100.0   
+ Unselected Cases                         0    .0      
+ Total                                    2500 100.0   
+a If weight is in effect, see classification table for the total number of cases.
+
+Dependent Variable Encoding
+
+ Original Value Internal Value 
+ Low            0              
+ High           1              
+
+Block 0: Beginning Block
+Classification Table(a,b)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             789  .0         
+ 0    (0=No, 1=Yes)          High 0                             1076 100.0      
+      Overall Percentage                                             57.7       
+a Constant is included in the model.
+b The cut value is .500
+
+Variables in the Equation
+
+                 B    S.E. Wald   df Sig. Exp(B) 
+ Step 0 Constant .310 .047 43.813 1  .000 1.364  
+
+Variables not in the Equation
+
+                                                        Score   df Sig. 
+ Step Variables Age in years                            .058    1  .809 
+ 0              Monthly household income (EUR)          302.388 1  .000 
+                Environmental concern (1=low, 5=high)   .112    1  .738 
+                Political orientation (1=left, 5=right) .015    1  .903 
+      Overall Statistics                                302.774 4  .000 
+
+Block 1: Method = Enter
+Omnibus Tests of Model Coefficients
+
+            Chi-square df Sig. 
+ Step Step  346.942    4  .000 
+ 1    Block 346.942    4  .000 
+      Model 346.942    4  .000 
+
+Model Summary
+
+ Step -2 Log likelihood Cox & Snell R Square Nagelkerke R Square 
+ 1    2194.155(a)       .170                 .228                
+a Estimation terminated at iteration number 5 because parameter estimates changed by less than .001.
+
+Hosmer and Lemeshow Test
+
+ Step Chi-square df Sig. 
+ 1    153.922    8  .000 
+
+Contingency Table for Hosmer and Lemeshow Test
+
+         High Life Satisfaction (0=No, 1=Yes) = Low High Life             Total 
+                                                    Satisfaction (0=No,         
+                                                    1=Yes) = High               
+         Observed                          Expected Observed     Expected       
+ Step 1  175                               139.486  12           47.514   187   
+ 1    2  152                               121.445  35           65.555   187   
+      3  69                                109.696  118          77.304   187   
+      4  79                                97.926   108          89.074   187   
+      5  83                                86.933   104          100.067  187   
+      6  78                                75.250   109          111.750  187   
+      7  43                                63.100   144          123.900  187   
+      8  43                                48.232   144          138.768  187   
+      9  30                                32.936   157          154.064  187   
+      10 37                                13.996   145          168.004  182   
+
+Classification Table(a)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  462                           327  58.6       
+ 1    (0=No, 1=Yes)          High 259                           817  75.9       
+      Overall Percentage                                             68.6       
+a The cut value is .500
+
+Variables in the Equation
+
+                          B      S.E. Wald    df Sig. Exp(B) 95% C.I.for EXP(B) 
+                                                             Lower        Upper 
+ Step Age in years        -.001  .003 .031    1  .861 .999   .994         1.005 
+ 1(a) Monthly household   .001   .000 254.498 1  .000 1.001  1.001        1.001 
+      income (EUR)                                                              
+      Environmental       .032   .053 .371    1  .543 1.033  .931         1.147 
+      concern (1=low,                                                           
+      5=high)                                                                   
+      Political           .039   .058 .449    1  .503 1.040  .927         1.166 
+      orientation                                                               
+      (1=left, 5=right)                                                         
+      Constant            -2.545 .390 42.493  1  .000 .078                      
+a Variable(s) entered on step 1: Age in years, Monthly household income (EUR), Environmental concern (1=low, 5=high), Political orientation (1=left, 5=right).
+
+=========== Test 1d ===========
+
+=========== Test 1d ===========
+Logistic Regression: female ~ age + income + education (unweighted, ungrouped)
+Logistic Regression
+Notes
+
+ Output Created                                       25-DEC-2026 21:34:47      
+ Comments                                                                       
+ Input                  Data                          /Users/yannickdiehl/Docum 
+                                                      ents/SoftwareProjekte/RPa 
+                                                      kete/mariposa/tests/spss_ 
+                                                      reference/data/survey_dat 
+                                                      a.sav                     
+                        Filter                        <none>                    
+                        Weight                        <none>                    
+                        Split File                    <none>                    
+                        N of Rows in Working Data     2500                      
+                        File                                                    
+ Missing Value Handling Definition of Missing         User-defined missing      
+                                                      values are treated as     
+                                                      missing                   
+ Syntax                                               LOGISTIC REGRESSION     
+                                                      VARIABLES female        
+                                                                              
+                                                      /METHOD=ENTER age income 
+                                                      education               
+                                                       /PRINT=GOODFIT CI(95)  
+                                                                              
+                                                      /CRITERIA=PIN(.05)      
+                                                      POUT(.10) ITERATE(20)   
+                                                      CUT(.5).                
+                                                       *                      
+                                                      ========================= 
+                                                      ========================= 
+                                                      ========================= 
+                                                      =. * TEST 2: WEIGHTED / 
+                                                      UNGROUPED *             
+                                                      ========================= 
+                                                      ========================= 
+                                                      ========================= 
+                                                      =.                      
+ Resources              Processor Time                00:00:00.04               
+                        Elapsed Time                  00:00:00.00               
+
+Case Processing Summary
+
+ Unweighted Cases(a)                      N    Percent 
+ Selected Cases      Included in Analysis 2186 87.4    
+                     Missing Cases        314  12.6    
+                     Total                2500 100.0   
+ Unselected Cases                         0    .0      
+ Total                                    2500 100.0   
+a If weight is in effect, see classification table for the total number of cases.
+
+Dependent Variable Encoding
+
+ Original Value Internal Value 
+ .00            0              
+ 1.00           1              
+
+Block 0: Beginning Block
+Classification Table(a,b)
+
+      Observed             Predicted                            
+                           Female (0=Male, 1=Female) Percentage 
+                           .00                  1.00 Correct    
+ Step Female (0=Male, .00  0                    1046 .0         
+ 0    1=Female)       1.00 0                    1140 100.0      
+      Overall Percentage                             52.2       
+a Constant is included in the model.
+b The cut value is .500
+
+Variables in the Equation
+
+                 B    S.E. Wald  df Sig. Exp(B) 
+ Step 0 Constant .086 .043 4.040 1  .044 1.090  
+
+Variables not in the Equation
+
+                                               Score df Sig. 
+ Step Variables Age in years                   .307  1  .580 
+ 0              Monthly household income (EUR) .476  1  .490 
+                Highest educational attainment .385  1  .535 
+      Overall Statistics                       .839  3  .840 
+
+Block 1: Method = Enter
+Omnibus Tests of Model Coefficients
+
+            Chi-square df Sig. 
+ Step Step  .839       3  .840 
+ 1    Block .839       3  .840 
+      Model .839       3  .840 
+
+Model Summary
+
+ Step -2 Log likelihood Cox & Snell R Square Nagelkerke R Square 
+ 1    3025.557(a)       .000                 .001                
+a Estimation terminated at iteration number 2 because parameter estimates changed by less than .001.
+
+Hosmer and Lemeshow Test
+
+ Step Chi-square df Sig. 
+ 1    5.432      8  .711 
+
+Contingency Table for Hosmer and Lemeshow Test
+
+         Female (0=Male, 1=Female) = .00 Female (0=Male, 1=Female) = 1.00 Total 
+         Observed               Expected Observed                Expected       
+ Step 1  107                    108.792  112                     110.208  219   
+ 1    2  104                    107.084  115                     111.916  219   
+      3  113                    106.195  106                     112.805  219   
+      4  108                    105.496  111                     113.504  219   
+      5  96                     104.927  123                     114.073  219   
+      6  111                    104.385  108                     114.615  219   
+      7  110                    103.852  109                     115.148  219   
+      8  95                     103.256  124                     115.744  219   
+      9  102                    103.024  118                     116.976  220   
+      10 100                    98.988   114                     115.012  214   
+
+Classification Table(a)
+
+      Observed             Predicted                            
+                           Female (0=Male, 1=Female) Percentage 
+                           .00                  1.00 Correct    
+ Step Female (0=Male, .00  20                   1026 1.9        
+ 1    1=Female)       1.00 27                   1113 97.6       
+      Overall Percentage                             51.8       
+a The cut value is .500
+
+Variables in the Equation
+
+                              B     S.E. Wald df Sig. Exp(B) 95% C.I.for EXP(B) 
+                                                             Lower        Upper 
+ Step Age in years            .001  .003 .303 1  .582 1.001  .996         1.006 
+ 1(a) Monthly household       .000  .000 .148 1  .701 1.000  1.000        1.000 
+      income (EUR)                                                              
+      Highest educational     -.012 .050 .061 1  .805 .988   .895         1.090 
+      attainment                                                                
+      Constant                .098  .178 .306 1  .580 1.103                     
+a Variable(s) entered on step 1: Age in years, Monthly household income (EUR), Highest educational attainment.
+
+=========== WEIGHTED / UNGROUPED ===========
+
+=========== Test 2a ===========
+
+=========== Test 2a ===========
+Logistic Regression: high_satisfaction ~ age (weighted, ungrouped)
+Logistic Regression
+Notes
+
+ Output Created                                      25-DEC-2026 21:34:47       
+ Comments                                                                       
+ Input                  Data                         /Users/yannickdiehl/Docume 
+                                                     nts/SoftwareProjekte/RPake 
+                                                     te/mariposa/tests/spss_ref 
+                                                     erence/data/survey_data.sa 
+                                                     v                          
+                        Filter                       <none>                     
+                        Weight                       Weighting factor           
+                        Split File                   <none>                     
+                        N of Rows in Working Data    2500                       
+                        File                                                    
+ Missing Value Handling Definition of Missing        User-defined missing       
+                                                     values are treated as      
+                                                     missing                    
+ Syntax                                              LOGISTIC REGRESSION        
+                                                     VARIABLES                  
+                                                     high_satisfaction          
+                                                                                
+                                                     /METHOD=ENTER age          
+                                                                                
+                                                     /PRINT=GOODFIT CI(95)      
+                                                                                
+                                                     /CRITERIA=PIN(.05)         
+                                                     POUT(.10) ITERATE(20)      
+                                                     CUT(.5).                   
+                                                                                
+                                                                                
+ Resources              Processor Time               00:00:00.04                
+                        Elapsed Time                 00:00:00.00                
+
+Case Processing Summary
+
+ Unweighted Cases(a)                      N    Percent 
+ Selected Cases      Included in Analysis 2421 96.8    
+                     Missing Cases        79   3.2     
+                     Total                2500 100.0   
+ Unselected Cases                         0    .0      
+ Total                                    2500 100.0   
+a If weight is in effect, see classification table for the total number of cases.
+
+Dependent Variable Encoding
+
+ Original Value Internal Value 
+ Low            0              
+ High           1              
+
+Block 0: Beginning Block
+Classification Table(a,b)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             1034 .0         
+ 0    (0=No, 1=Yes)          High 0                             1403 100.0      
+      Overall Percentage                                             57.6       
+a Constant is included in the model.
+b The cut value is .500
+
+Variables in the Equation
+
+                 B    S.E. Wald   df Sig. Exp(B) 
+ Step 0 Constant .305 .041 55.475 1  .000 1.357  
+
+Variables not in the Equation
+
+                             Score df Sig. 
+ Step Variables Age in years .297  1  .586 
+ 0    Overall Statistics     .297  1  .586 
+
+Block 1: Method = Enter
+Omnibus Tests of Model Coefficients
+
+            Chi-square df Sig. 
+ Step Step  .297       1  .586 
+ 1    Block .297       1  .586 
+      Model .297       1  .586 
+
+Model Summary
+
+ Step -2 Log likelihood Cox & Snell R Square Nagelkerke R Square 
+ 1    3321.438(a)       .000                 .000                
+a Estimation terminated at iteration number 3 because parameter estimates changed by less than .001.
+
+Hosmer and Lemeshow Test
+
+ Step Chi-square df Sig. 
+ 1    17.879     8  .022 
+
+Contingency Table for Hosmer and Lemeshow Test
+
+         High Life Satisfaction (0=No, 1=Yes) = Low High Life             Total 
+                                                    Satisfaction (0=No,         
+                                                    1=Yes) = High               
+         Observed                          Expected Observed     Expected       
+ Step 1  103                               105.129  139          137.055  242   
+ 1    2  114                               100.432  120          133.081  234   
+      3  82                                96.952   145          129.453  226   
+      4  105                               99.179   127          133.288  232   
+      5  86                                93.645   134          126.601  220   
+      6  108                               111.445  155          151.567  263   
+      7  105                               111.736  159          152.920  265   
+      8  116                               95.750   111          131.912  228   
+      9  91                                95.819   138          133.009  229   
+      10 123                               123.673  175          173.961  298   
+
+Classification Table(a)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             1034 .0         
+ 1    (0=No, 1=Yes)          High 0                             1403 100.0      
+      Overall Percentage                                             57.6       
+a The cut value is .500
+
+Variables in the Equation
+
+                   B     S.E. Wald  df Sig. Exp(B) 95% C.I.for EXP(B) 
+                                                   Lower        Upper 
+ Step Age in years -.001 .002 .297  1  .586 .999   .994         1.003 
+ 1(a) Constant     .371  .128 8.414 1  .004 1.450                     
+a Variable(s) entered on step 1: Age in years.
+
+=========== Test 2b ===========
+
+=========== Test 2b ===========
+Logistic Regression: high_satisfaction ~ trust items (weighted, ungrouped)
+Logistic Regression
+Notes
+
+ Output Created                                      25-DEC-2026 21:34:48       
+ Comments                                                                       
+ Input                  Data                         /Users/yannickdiehl/Docume 
+                                                     nts/SoftwareProjekte/RPake 
+                                                     te/mariposa/tests/spss_ref 
+                                                     erence/data/survey_data.sa 
+                                                     v                          
+                        Filter                       <none>                     
+                        Weight                       Weighting factor           
+                        Split File                   <none>                     
+                        N of Rows in Working Data    2500                       
+                        File                                                    
+ Missing Value Handling Definition of Missing        User-defined missing       
+                                                     values are treated as      
+                                                     missing                    
+ Syntax                                              LOGISTIC REGRESSION        
+                                                     VARIABLES                  
+                                                     high_satisfaction          
+                                                                                
+                                                     /METHOD=ENTER              
+                                                     trust_government           
+                                                     trust_media trust_science  
+                                                                                
+                                                     /PRINT=GOODFIT CI(95)      
+                                                                                
+                                                     /CRITERIA=PIN(.05)         
+                                                     POUT(.10) ITERATE(20)      
+                                                     CUT(.5).                   
+                                                                                
+                                                                                
+ Resources              Processor Time               00:00:00.04                
+                        Elapsed Time                 00:00:00.00                
+
+Case Processing Summary
+
+ Unweighted Cases(a)                      N    Percent 
+ Selected Cases      Included in Analysis 2066 82.6    
+                     Missing Cases        434  17.4    
+                     Total                2500 100.0   
+ Unselected Cases                         0    .0      
+ Total                                    2500 100.0   
+a If weight is in effect, see classification table for the total number of cases.
+
+Dependent Variable Encoding
+
+ Original Value Internal Value 
+ Low            0              
+ High           1              
+
+Block 0: Beginning Block
+Classification Table(a,b)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             868  .0         
+ 0    (0=No, 1=Yes)          High 0                             1212 100.0      
+      Overall Percentage                                             58.3       
+a Constant is included in the model.
+b The cut value is .500
+
+Variables in the Equation
+
+                 B    S.E. Wald   df Sig. Exp(B) 
+ Step 0 Constant .334 .044 56.536 1  .000 1.397  
+
+Variables not in the Equation
+
+                                                         Score df Sig. 
+ Step Variables Trust in government (1=none, 5=complete) .016  1  .900 
+ 0              Trust in media (1=none, 5=complete)      3.921 1  .048 
+                Trust in science (1=none, 5=complete)    .690  1  .406 
+      Overall Statistics                                 4.704 3  .195 
+
+Block 1: Method = Enter
+Omnibus Tests of Model Coefficients
+
+            Chi-square df Sig. 
+ Step Step  4.717      3  .194 
+ 1    Block 4.717      3  .194 
+      Model 4.717      3  .194 
+
+Model Summary
+
+ Step -2 Log likelihood Cox & Snell R Square Nagelkerke R Square 
+ 1    2821.761(a)       .002                 .003                
+a Estimation terminated at iteration number 3 because parameter estimates changed by less than .001.
+
+Hosmer and Lemeshow Test
+
+ Step Chi-square df Sig. 
+ 1    8.549      8  .382 
+
+Contingency Table for Hosmer and Lemeshow Test
+
+         High Life Satisfaction (0=No, 1=Yes) = Low High Life             Total 
+                                                    Satisfaction (0=No,         
+                                                    1=Yes) = High               
+         Observed                          Expected Observed     Expected       
+ Step 1  95                                97.074   119          117.283  214   
+ 1    2  101                               93.173   109          117.225  210   
+      3  89                                97.600   135          126.923  225   
+      4  92                                79.010   93           105.418  184   
+      5  85                                87.536   122          119.879  207   
+      6  80                                84.712   124          119.234  204   
+      7  76                                84.071   130          121.454  206   
+      8  83                                84.754   128          126.775  212   
+      9  87                                81.836   122          127.338  209   
+      10 79                                78.077   130          130.855  209   
+
+Classification Table(a)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             868  .0         
+ 1    (0=No, 1=Yes)          High 0                             1212 100.0      
+      Overall Percentage                                             58.3       
+a The cut value is .500
+
+Variables in the Equation
+
+                             B     S.E. Wald  df Sig. Exp(B) 95% C.I.for EXP(B) 
+                                                             Lower        Upper 
+ Step Trust in government    -.006 .038 .021  1  .884 .994   .923         1.072 
+ 1(a) (1=none, 5=complete)                                                      
+      Trust in media         .077  .039 3.997 1  .046 1.080  1.002        1.166 
+      (1=none, 5=complete)                                                      
+      Trust in science       -.038 .043 .757  1  .384 .963   .885         1.048 
+      (1=none, 5=complete)                                                      
+      Constant               .298  .209 2.032 1  .154 1.347                     
+a Variable(s) entered on step 1: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete), Trust in science (1=none, 5=complete).
+
+=========== Test 2c ===========
+
+=========== Test 2c ===========
+Logistic Regression: high_satisfaction ~ 4 predictors (weighted, ungrouped)
+Logistic Regression
+Notes
+
+ Output Created                                      25-DEC-2026 21:34:48       
+ Comments                                                                       
+ Input                  Data                         /Users/yannickdiehl/Docume 
+                                                     nts/SoftwareProjekte/RPake 
+                                                     te/mariposa/tests/spss_ref 
+                                                     erence/data/survey_data.sa 
+                                                     v                          
+                        Filter                       <none>                     
+                        Weight                       Weighting factor           
+                        Split File                   <none>                     
+                        N of Rows in Working Data    2500                       
+                        File                                                    
+ Missing Value Handling Definition of Missing        User-defined missing       
+                                                     values are treated as      
+                                                     missing                    
+ Syntax                                              LOGISTIC REGRESSION        
+                                                     VARIABLES                  
+                                                     high_satisfaction          
+                                                                                
+                                                     /METHOD=ENTER age income   
+                                                     environmental_concern      
+                                                     political_orientation      
+                                                                                
+                                                     /PRINT=GOODFIT CI(95)      
+                                                                                
+                                                     /CRITERIA=PIN(.05)         
+                                                     POUT(.10) ITERATE(20)      
+                                                     CUT(.5).                   
+                                                                                
+                                                                                
+ Resources              Processor Time               00:00:00.04                
+                        Elapsed Time                 00:00:00.00                
+
+Case Processing Summary
+
+ Unweighted Cases(a)                      N    Percent 
+ Selected Cases      Included in Analysis 1865 74.6    
+                     Missing Cases        635  25.4    
+                     Total                2500 100.0   
+ Unselected Cases                         0    .0      
+ Total                                    2500 100.0   
+a If weight is in effect, see classification table for the total number of cases.
+
+Dependent Variable Encoding
+
+ Original Value Internal Value 
+ Low            0              
+ High           1              
+
+Block 0: Beginning Block
+Classification Table(a,b)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             794  .0         
+ 0    (0=No, 1=Yes)          High 0                             1083 100.0      
+      Overall Percentage                                             57.7       
+a Constant is included in the model.
+b The cut value is .500
+
+Variables in the Equation
+
+                 B    S.E. Wald   df Sig. Exp(B) 
+ Step 0 Constant .310 .047 43.931 1  .000 1.363  
+
+Variables not in the Equation
+
+                                                        Score   df Sig. 
+ Step Variables Age in years                            .008    1  .929 
+ 0              Monthly household income (EUR)          308.242 1  .000 
+                Environmental concern (1=low, 5=high)   .104    1  .747 
+                Political orientation (1=left, 5=right) .051    1  .821 
+      Overall Statistics                                308.439 4  .000 
+
+Block 1: Method = Enter
+Omnibus Tests of Model Coefficients
+
+            Chi-square df Sig. 
+ Step Step  354.016    4  .000 
+ 1    Block 354.016    4  .000 
+      Model 354.016    4  .000 
+
+Model Summary
+
+ Step -2 Log likelihood Cox & Snell R Square Nagelkerke R Square 
+ 1    2203.283(a)       .172                 .231                
+a Estimation terminated at iteration number 5 because parameter estimates changed by less than .001.
+
+Hosmer and Lemeshow Test
+
+ Step Chi-square df Sig. 
+ 1    151.209    8  .000 
+
+Contingency Table for Hosmer and Lemeshow Test
+
+         High Life Satisfaction (0=No, 1=Yes) = Low High Life             Total 
+                                                    Satisfaction (0=No,         
+                                                    1=Yes) = High               
+         Observed                          Expected Observed     Expected       
+ Step 1  175                               140.993  14           47.257   188   
+ 1    2  155                               122.381  33           65.413   188   
+      3  68                                110.387  120          77.319   188   
+      4  80                                98.880   108          89.605   188   
+      5  82                                87.345   106          100.581  188   
+      6  80                                75.535   108          112.343  188   
+      7  45                                63.140   142          124.500  188   
+      8  42                                48.433   147          139.907  188   
+      9  32                                33.038   156          155.135  188   
+      10 36                                14.111   149          170.469  185   
+
+Classification Table(a)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  466                           329  58.6       
+ 1    (0=No, 1=Yes)          High 261                           822  75.9       
+      Overall Percentage                                             68.6       
+a The cut value is .500
+
+Variables in the Equation
+
+                          B      S.E. Wald    df Sig. Exp(B) 95% C.I.for EXP(B) 
+                                                             Lower        Upper 
+ Step Age in years        .000   .003 .003    1  .960 1.000  .994         1.006 
+ 1(a) Monthly household   .001   .000 258.933 1  .000 1.001  1.001        1.001 
+      income (EUR)                                                              
+      Environmental       .028   .053 .287    1  .592 1.029  .927         1.142 
+      concern (1=low,                                                           
+      5=high)                                                                   
+      Political           .030   .058 .259    1  .611 1.030  .919         1.154 
+      orientation                                                               
+      (1=left, 5=right)                                                         
+      Constant            -2.558 .389 43.261  1  .000 .077                      
+a Variable(s) entered on step 1: Age in years, Monthly household income (EUR), Environmental concern (1=low, 5=high), Political orientation (1=left, 5=right).
+
+=========== UNWEIGHTED / GROUPED ===========
+
+=========== Test 3a ===========
+
+=========== Test 3a ===========
+Logistic Regression: high_satisfaction ~ age (unweighted, grouped by region)
+Logistic Regression
+Notes
+
+ Output Created                                      25-DEC-2026 21:34:48       
+ Comments                                                                       
+ Input                  Data                         /Users/yannickdiehl/Docume 
+                                                     nts/SoftwareProjekte/RPake 
+                                                     te/mariposa/tests/spss_ref 
+                                                     erence/data/survey_data.sa 
+                                                     v                          
+                        Filter                       <none>                     
+                        Weight                       <none>                     
+                        Split File                   Region (East/West)         
+                        N of Rows in Working Data    2500                       
+                        File                                                    
+ Missing Value Handling Definition of Missing        User-defined missing       
+                                                     values are treated as      
+                                                     missing                    
+ Syntax                                              LOGISTIC REGRESSION        
+                                                     VARIABLES                  
+                                                     high_satisfaction          
+                                                                                
+                                                     /METHOD=ENTER age          
+                                                                                
+                                                     /PRINT=GOODFIT CI(95)      
+                                                                                
+                                                     /CRITERIA=PIN(.05)         
+                                                     POUT(.10) ITERATE(20)      
+                                                     CUT(.5).                   
+                                                                                
+                                                                                
+ Resources              Processor Time               00:00:00.06                
+                        Elapsed Time                 00:00:00.00                
+
+Case Processing Summary
+
+ Region (East/West) Unweighted Cases(a)                      N    Percent 
+ East               Selected Cases      Included in Analysis 465  95.9    
+                                        Missing Cases        20   4.1     
+                                        Total                485  100.0   
+                    Unselected Cases                         0    .0      
+                    Total                                    485  100.0   
+ West               Selected Cases      Included in Analysis 1956 97.1    
+                                        Missing Cases        59   2.9     
+                                        Total                2015 100.0   
+                    Unselected Cases                         0    .0      
+                    Total                                    2015 100.0   
+a If weight is in effect, see classification table for the total number of cases.
+
+Dependent Variable Encoding
+
+ Region (East/West) Original Value Internal Value 
+ East               Low            0              
+                    High           1              
+ West               Low            0              
+                    High           1              
+
+Block 0: Beginning Block
+Classification Table(a,b)
+
+ Region           Observed                    Predicted                         
+ (East/West)                                  High Life Satisfaction Percentage 
+                                              (0=No, 1=Yes)                     
+                                              Low               High Correct    
+ East        Step High Life Satisfaction Low  0                 194  .0         
+             0    (0=No, 1=Yes)          High 0                 271  100.0      
+                  Overall Percentage                                 58.3       
+ West        Step High Life Satisfaction Low  0                 830  .0         
+             0    (0=No, 1=Yes)          High 0                 1126 100.0      
+                  Overall Percentage                                 57.6       
+a Constant is included in the model.
+b The cut value is .500
+
+Variables in the Equation
+
+ Region (East/West)                    B    S.E. Wald   df Sig. Exp(B) 
+ East               Step 0(a) Constant .334 .094 12.632 1  .000 1.397  
+ West               Step 0(a) Constant .305 .046 44.448 1  .000 1.357  
+a Variable(s) entered on step 1: Age in years.
+
+Variables not in the Equation
+
+ Region (East/West)                             Score df Sig. 
+ East               Step Variables Age in years .738  1  .390 
+                    0    Overall Statistics     .738  1  .390 
+ West               Step Variables Age in years .031  1  .860 
+                    0    Overall Statistics     .031  1  .860 
+
+Block 1: Method = Enter
+Omnibus Tests of Model Coefficients
+
+ Region (East/West)            Chi-square df Sig. 
+ East               Step Step  .738       1  .390 
+                    1    Block .738       1  .390 
+                         Model .738       1  .390 
+ West               Step Step  .031       1  .860 
+                    1    Block .031       1  .860 
+                         Model .031       1  .860 
+
+Model Summary
+
+ Region (East/West) Step -2 Log likelihood Cox & Snell R    Nagelkerke R Square 
+                                           Square                               
+ East               1    631.079(a)        .002             .002                
+ West               1    2666.595(b)       .000             .000                
+a Estimation terminated at iteration number 3 because parameter estimates changed by less than .001 for split file Region (East/West) = East.
+b Estimation terminated at iteration number 3 because parameter estimates changed by less than .001 for split file Region (East/West) = West.
+
+Hosmer and Lemeshow Test
+
+ Region (East/West) Step Chi-square df Sig. 
+ East               1    17.943     8  .022 
+ West               1    7.880      8  .445 
+
+Contingency Table for Hosmer and Lemeshow Test
+
+ Region              High Life Satisfaction (0=No, High Life Satisfaction Total 
+ (East/West)         1=Yes) = Low                  (0=No, 1=Yes) = High         
+                     Observed             Expected Observed      Expected       
+ East        Step 1  20                   20.860   26            25.140   46    
+             1    2  27                   20.590   20            26.410   47    
+                  3  12                   18.919   32            25.081   44    
+                  4  18                   18.251   25            24.749   43    
+                  5  20                   20.572   29            28.428   49    
+                  6  17                   19.505   30            27.495   47    
+                  7  18                   18.864   28            27.136   46    
+                  8  30                   20.172   20            29.828   50    
+                  9  16                   19.765   34            30.235   50    
+                  10 16                   16.503   27            26.497   43    
+ West        Step 1  77                   79.594   109           106.406  186   
+             1    2  87                   78.474   97            105.526  184   
+                  3  70                   77.925   113           105.075  183   
+                  4  83                   76.543   97            103.457  180   
+                  5  88                   90.026   124           121.974  212   
+                  6  71                   75.069   106           101.931  177   
+                  7  68                   76.258   112           103.742  180   
+                  8  91                   82.513   104           112.487  195   
+                  9  88                   84.918   113           116.082  201   
+                  10 107                  108.680  151           149.320  258   
+
+Classification Table(a)
+
+ Region           Observed                    Predicted                         
+ (East/West)                                  High Life Satisfaction Percentage 
+                                              (0=No, 1=Yes)                     
+                                              Low               High Correct    
+ East        Step High Life Satisfaction Low  0                 194  .0         
+             1    (0=No, 1=Yes)          High 0                 271  100.0      
+                  Overall Percentage                                 58.3       
+ West        Step High Life Satisfaction Low  0                 830  .0         
+             1    (0=No, 1=Yes)          High 0                 1126 100.0      
+                  Overall Percentage                                 57.6       
+a The cut value is .500
+
+Variables in the Equation
+
+ Region                      B     S.E. Wald  df Sig. Exp(B) 95% C.I.for EXP(B) 
+ (East/West)                                                 Lower        Upper 
+ East        Step Age in     -.005 .005 .737  1  .391 .995   .985         1.006 
+             1(a) years                                                         
+                  Constant   .576  .297 3.755 1  .053 1.778                     
+ West        Step Age in     .000  .003 .031  1  .860 1.000  .994         1.005 
+             1(a) years                                                         
+                  Constant   .329  .144 5.237 1  .022 1.390                     
+a Variable(s) entered on step 1: Age in years.
+
+=========== Test 3b ===========
+
+=========== Test 3b ===========
+Logistic Regression: high_satisfaction ~ trust items (unweighted, grouped by region)
+Logistic Regression
+Notes
+
+ Output Created                                       25-DEC-2026 21:34:48      
+ Comments                                                                       
+ Input                  Data                          /Users/yannickdiehl/Docum 
+                                                      ents/SoftwareProjekte/RPa 
+                                                      kete/mariposa/tests/spss_ 
+                                                      reference/data/survey_dat 
+                                                      a.sav                     
+                        Filter                        <none>                    
+                        Weight                        <none>                    
+                        Split File                    Region (East/West)        
+                        N of Rows in Working Data     2500                      
+                        File                                                    
+ Missing Value Handling Definition of Missing         User-defined missing      
+                                                      values are treated as     
+                                                      missing                   
+ Syntax                                               LOGISTIC REGRESSION     
+                                                      VARIABLES               
+                                                      high_satisfaction       
+                                                                              
+                                                      /METHOD=ENTER           
+                                                      trust_government        
+                                                      trust_media trust_science 
+                                                                              
+                                                      /PRINT=GOODFIT CI(95)   
+                                                                              
+                                                      /CRITERIA=PIN(.05)      
+                                                      POUT(.10) ITERATE(20)   
+                                                      CUT(.5).                
+                                                       *                      
+                                                      ========================= 
+                                                      ========================= 
+                                                      ========================= 
+                                                      =. * TEST 4: WEIGHTED / 
+                                                      GROUPED *               
+                                                      ========================= 
+                                                      ========================= 
+                                                      ========================= 
+                                                      =.                      
+ Resources              Processor Time                00:00:00.06               
+                        Elapsed Time                  00:00:00.00               
+
+Case Processing Summary
+
+ Region (East/West) Unweighted Cases(a)                      N    Percent 
+ East               Selected Cases      Included in Analysis 404  83.3    
+                                        Missing Cases        81   16.7    
+                                        Total                485  100.0   
+                    Unselected Cases                         0    .0      
+                    Total                                    485  100.0   
+ West               Selected Cases      Included in Analysis 1662 82.5    
+                                        Missing Cases        353  17.5    
+                                        Total                2015 100.0   
+                    Unselected Cases                         0    .0      
+                    Total                                    2015 100.0   
+a If weight is in effect, see classification table for the total number of cases.
+
+Dependent Variable Encoding
+
+ Region (East/West) Original Value Internal Value 
+ East               Low            0              
+                    High           1              
+ West               Low            0              
+                    High           1              
+
+Block 0: Beginning Block
+Classification Table(a,b)
+
+ Region           Observed                    Predicted                         
+ (East/West)                                  High Life Satisfaction Percentage 
+                                              (0=No, 1=Yes)                     
+                                              Low               High Correct    
+ East        Step High Life Satisfaction Low  0                 165  .0         
+             0    (0=No, 1=Yes)          High 0                 239  100.0      
+                  Overall Percentage                                 59.2       
+ West        Step High Life Satisfaction Low  0                 695  .0         
+             0    (0=No, 1=Yes)          High 0                 967  100.0      
+                  Overall Percentage                                 58.2       
+a Constant is included in the model.
+b The cut value is .500
+
+Variables in the Equation
+
+ Region (East/West)                    B    S.E. Wald   df Sig. Exp(B) 
+ East               Step 0(a) Constant .371 .101 13.400 1  .000 1.448  
+ West               Step 0(a) Constant .330 .050 44.113 1  .000 1.391  
+a Variable(s) entered on step 1: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete), Trust in science (1=none, 5=complete).
+
+Variables not in the Equation
+
+ Region (East/West)                                               Score df Sig. 
+ East               Step Variables Trust in government (1=none,   .026  1  .873 
+                    0              5=complete)                                  
+                                   Trust in media (1=none,        .802  1  .370 
+                                   5=complete)                                  
+                                   Trust in science (1=none,      2.887 1  .089 
+                                   5=complete)                                  
+                         Overall Statistics                       3.541 3  .316 
+ West               Step Variables Trust in government (1=none,   .014  1  .905 
+                    0              5=complete)                                  
+                                   Trust in media (1=none,        7.161 1  .007 
+                                   5=complete)                                  
+                                   Trust in science (1=none,      .039  1  .843 
+                                   5=complete)                                  
+                         Overall Statistics                       7.224 3  .065 
+
+Block 1: Method = Enter
+Omnibus Tests of Model Coefficients
+
+ Region (East/West)            Chi-square df Sig. 
+ East               Step Step  3.579      3  .311 
+                    1    Block 3.579      3  .311 
+                         Model 3.579      3  .311 
+ West               Step Step  7.258      3  .064 
+                    1    Block 7.258      3  .064 
+                         Model 7.258      3  .064 
+
+Model Summary
+
+ Region (East/West) Step -2 Log likelihood Cox & Snell R    Nagelkerke R Square 
+                                           Square                               
+ East               1    542.852(a)        .009             .012                
+ West               1    2252.047(b)       .004             .006                
+a Estimation terminated at iteration number 3 because parameter estimates changed by less than .001 for split file Region (East/West) = East.
+b Estimation terminated at iteration number 3 because parameter estimates changed by less than .001 for split file Region (East/West) = West.
+
+Hosmer and Lemeshow Test
+
+ Region (East/West) Step Chi-square df Sig. 
+ East               1    10.713     8  .218 
+ West               1    9.100      8  .334 
+
+Contingency Table for Hosmer and Lemeshow Test
+
+ Region              High Life Satisfaction (0=No, High Life Satisfaction Total 
+ (East/West)         1=Yes) = Low                  (0=No, 1=Yes) = High         
+                     Observed             Expected Observed      Expected       
+ East        Step 1  22                   20.175   20            21.825   42    
+             1    2  16                   20.543   29            24.457   45    
+                  3  21                   18.876   22            24.124   43    
+                  4  10                   16.599   29            22.401   39    
+                  5  14                   13.246   18            18.754   32    
+                  6  22                   17.024   20            24.976   42    
+                  7  13                   13.853   22            21.147   35    
+                  8  17                   14.165   20            22.835   37    
+                  9  14                   14.512   26            25.488   40    
+                  10 16                   16.006   33            32.994   49    
+ West        Step 1  71                   77.515   97            90.485   168   
+             1    2  81                   76.842   87            91.158   168   
+                  3  76                   74.638   91            92.362   167   
+                  4  68                   63.867   80            84.133   148   
+                  5  80                   69.053   81            91.947   161   
+                  6  62                   70.714   107           98.286   169   
+                  7  66                   73.337   116           108.663  182   
+                  8  65                   69.451   109           104.549  174   
+                  9  64                   61.351   99            101.649  163   
+                  10 62                   58.232   100           103.768  162   
+
+Classification Table(a)
+
+ Region           Observed                    Predicted                         
+ (East/West)                                  High Life Satisfaction Percentage 
+                                              (0=No, 1=Yes)                     
+                                              Low               High Correct    
+ East        Step High Life Satisfaction Low  0                 165  .0         
+             1    (0=No, 1=Yes)          High 2                 237  99.2       
+                  Overall Percentage                                 58.7       
+ West        Step High Life Satisfaction Low  0                 695  .0         
+             1    (0=No, 1=Yes)          High 0                 967  100.0      
+                  Overall Percentage                                 58.2       
+a The cut value is .500
+
+Variables in the Equation
+
+ Region                      B     S.E. Wald  df Sig. Exp(B) 95% C.I.for EXP(B) 
+ (East/West)                                                 Lower        Upper 
+ East        Step Trust in   -.014 .087 .026  1  .873 .986   .832         1.169 
+             1(a) government                                                    
+                  (1=none,                                                      
+                  5=complete                                                    
+                  )                                                             
+                  Trust in   -.075 .093 .642  1  .423 .928   .773         1.114 
+                  media                                                         
+                  (1=none,                                                      
+                  5=complete                                                    
+                  )                                                             
+                  Trust in   -.168 .102 2.706 1  .100 .845   .691         1.033 
+                  science                                                       
+                  (1=none,                                                      
+                  5=complete                                                    
+                  )                                                             
+                  Constant   1.204 .498 5.843 1  .016 3.333                     
+ West        Step Trust in   -.008 .043 .034  1  .853 .992   .912         1.079 
+             1(a) government                                                    
+                  (1=none,                                                      
+                  5=complete                                                    
+                  )                                                             
+                  Trust in   .115  .043 7.146 1  .008 1.122  1.031        1.221 
+                  media                                                         
+                  (1=none,                                                      
+                  5=complete                                                    
+                  )                                                             
+                  Trust in   .008  .048 .031  1  .861 1.008  .918         1.108 
+                  science                                                       
+                  (1=none,                                                      
+                  5=complete                                                    
+                  )                                                             
+                  Constant   .043  .233 .034  1  .854 1.044                     
+a Variable(s) entered on step 1: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete), Trust in science (1=none, 5=complete).
+
+=========== WEIGHTED / GROUPED ===========
+
+=========== Test 4a ===========
+
+=========== Test 4a ===========
+Logistic Regression: high_satisfaction ~ age (weighted, grouped by region)
+Logistic Regression
+Notes
+
+ Output Created                                      25-DEC-2026 21:34:48       
+ Comments                                                                       
+ Input                  Data                         /Users/yannickdiehl/Docume 
+                                                     nts/SoftwareProjekte/RPake 
+                                                     te/mariposa/tests/spss_ref 
+                                                     erence/data/survey_data.sa 
+                                                     v                          
+                        Filter                       <none>                     
+                        Weight                       Weighting factor           
+                        Split File                   Region (East/West)         
+                        N of Rows in Working Data    2500                       
+                        File                                                    
+ Missing Value Handling Definition of Missing        User-defined missing       
+                                                     values are treated as      
+                                                     missing                    
+ Syntax                                              LOGISTIC REGRESSION        
+                                                     VARIABLES                  
+                                                     high_satisfaction          
+                                                                                
+                                                     /METHOD=ENTER age          
+                                                                                
+                                                     /PRINT=GOODFIT CI(95)      
+                                                                                
+                                                     /CRITERIA=PIN(.05)         
+                                                     POUT(.10) ITERATE(20)      
+                                                     CUT(.5).                   
+                                                                                
+                                                                                
+ Resources              Processor Time               00:00:00.06                
+                        Elapsed Time                 00:00:00.00                
+
+Case Processing Summary
+
+ Region (East/West) Unweighted Cases(a)                      N    Percent 
+ East               Selected Cases      Included in Analysis 465  95.9    
+                                        Missing Cases        20   4.1     
+                                        Total                485  100.0   
+                    Unselected Cases                         0    .0      
+                    Total                                    485  100.0   
+ West               Selected Cases      Included in Analysis 1956 97.1    
+                                        Missing Cases        59   2.9     
+                                        Total                2015 100.0   
+                    Unselected Cases                         0    .0      
+                    Total                                    2015 100.0   
+a If weight is in effect, see classification table for the total number of cases.
+
+Dependent Variable Encoding
+
+ Region (East/West) Original Value Internal Value 
+ East               Low            0              
+                    High           1              
+ West               Low            0              
+                    High           1              
+
+Block 0: Beginning Block
+Classification Table(a,b)
+
+ Region           Observed                    Predicted                         
+ (East/West)                                  High Life Satisfaction Percentage 
+                                              (0=No, 1=Yes)                     
+                                              Low               High Correct    
+ East        Step High Life Satisfaction Low  0                 203  .0         
+             0    (0=No, 1=Yes)          High 0                 285  100.0      
+                  Overall Percentage                                 58.5       
+ West        Step High Life Satisfaction Low  0                 831  .0         
+             0    (0=No, 1=Yes)          High 0                 1118 100.0      
+                  Overall Percentage                                 57.3       
+a Constant is included in the model.
+b The cut value is .500
+
+Variables in the Equation
+
+ Region (East/West)                    B    S.E. Wald   df Sig. Exp(B) 
+ East               Step 0(a) Constant .342 .092 13.882 1  .000 1.408  
+ West               Step 0(a) Constant .296 .046 41.782 1  .000 1.345  
+a Variable(s) entered on step 1: Age in years.
+
+Variables not in the Equation
+
+ Region (East/West)                             Score df Sig. 
+ East               Step Variables Age in years 1.079 1  .299 
+                    0    Overall Statistics     1.079 1  .299 
+ West               Step Variables Age in years .011  1  .918 
+                    0    Overall Statistics     .011  1  .918 
+
+Block 1: Method = Enter
+Omnibus Tests of Model Coefficients
+
+ Region (East/West)            Chi-square df Sig. 
+ East               Step Step  1.079      1  .299 
+                    1    Block 1.079      1  .299 
+                         Model 1.079      1  .299 
+ West               Step Step  .011       1  .918 
+                    1    Block .011       1  .918 
+                         Model .011       1  .918 
+
+Model Summary
+
+ Region (East/West) Step -2 Log likelihood Cox & Snell R    Nagelkerke R Square 
+                                           Square                               
+ East               1    661.309(a)        .002             .003                
+ West               1    2659.132(b)       .000             .000                
+a Estimation terminated at iteration number 3 because parameter estimates changed by less than .001 for split file Region (East/West) = East.
+b Estimation terminated at iteration number 3 because parameter estimates changed by less than .001 for split file Region (East/West) = West.
+
+Hosmer and Lemeshow Test
+
+ Region (East/West) Step Chi-square df Sig. 
+ East               1    15.234     8  .055 
+ West               1    6.802      8  .558 
+
+Contingency Table for Hosmer and Lemeshow Test
+
+ Region              High Life Satisfaction (0=No, High Life Satisfaction Total 
+ (East/West)         1=Yes) = Low                  (0=No, 1=Yes) = High         
+                     Observed             Expected Observed      Expected       
+ East        Step 1  22                   22.545   28            26.765   49    
+             1    2  29                   21.619   20            27.577   49    
+                  3  13                   20.153   34            26.659   47    
+                  4  22                   22.613   31            30.761   53    
+                  5  19                   20.450   30            28.504   49    
+                  6  17                   19.503   30            27.828   47    
+                  7  21                   20.631   30            30.181   51    
+                  8  28                   20.196   23            30.590   51    
+                  9  18                   19.548   32            30.826   50    
+                  10 14                   15.375   27            25.648   41    
+ West        Step 1  82                   88.207   124           117.620  206   
+             1    2  94                   84.567   104           113.153  198   
+                  3  77                   77.831   105           104.304  182   
+                  4  72                   73.921   101           99.202   173   
+                  5  78                   75.588   99            101.563  177   
+                  6  71                   74.960   105           100.836  176   
+                  7  67                   75.524   110           101.707  177   
+                  8  91                   82.535   102           111.285  194   
+                  9  86                   83.876   111           113.271  197   
+                  10 112                  114.119  156           154.568  269   
+
+Classification Table(a)
+
+ Region           Observed                    Predicted                         
+ (East/West)                                  High Life Satisfaction Percentage 
+                                              (0=No, 1=Yes)                     
+                                              Low               High Correct    
+ East        Step High Life Satisfaction Low  0                 203  .0         
+             1    (0=No, 1=Yes)          High 0                 285  100.0      
+                  Overall Percentage                                 58.5       
+ West        Step High Life Satisfaction Low  0                 831  .0         
+             1    (0=No, 1=Yes)          High 0                 1118 100.0      
+                  Overall Percentage                                 57.3       
+a The cut value is .500
+
+Variables in the Equation
+
+ Region                      B     S.E. Wald  df Sig. Exp(B) 95% C.I.for EXP(B) 
+ (East/West)                                                 Lower        Upper 
+ East        Step Age in     -.005 .005 1.077 1  .299 .995   .984         1.005 
+             1(a) years                                                         
+                  Constant   .627  .290 4.672 1  .031 1.872                     
+ West        Step Age in     .000  .003 .011  1  .918 1.000  .994         1.005 
+             1(a) years                                                         
+                  Constant   .310  .143 4.700 1  .030 1.363                     
+a Variable(s) entered on step 1: Age in years.
+
+=========== Test 4b ===========
+
+=========== Test 4b ===========
+Logistic Regression: high_satisfaction ~ trust items (weighted, grouped by region)
+Logistic Regression
+Notes
+
+ Output Created                                      25-DEC-2026 21:34:48       
+ Comments                                                                       
+ Input                  Data                         /Users/yannickdiehl/Docume 
+                                                     nts/SoftwareProjekte/RPake 
+                                                     te/mariposa/tests/spss_ref 
+                                                     erence/data/survey_data.sa 
+                                                     v                          
+                        Filter                       <none>                     
+                        Weight                       Weighting factor           
+                        Split File                   Region (East/West)         
+                        N of Rows in Working Data    2500                       
+                        File                                                    
+ Missing Value Handling Definition of Missing        User-defined missing       
+                                                     values are treated as      
+                                                     missing                    
+ Syntax                                              LOGISTIC REGRESSION        
+                                                     VARIABLES                  
+                                                     high_satisfaction          
+                                                                                
+                                                     /METHOD=ENTER              
+                                                     trust_government           
+                                                     trust_media trust_science  
+                                                                                
+                                                     /PRINT=GOODFIT CI(95)      
+                                                                                
+                                                     /CRITERIA=PIN(.05)         
+                                                     POUT(.10) ITERATE(20)      
+                                                     CUT(.5).                   
+                                                                                
+                                                                                
+ Resources              Processor Time               00:00:00.06                
+                        Elapsed Time                 00:00:00.00                
+
+Case Processing Summary
+
+ Region (East/West) Unweighted Cases(a)                      N    Percent 
+ East               Selected Cases      Included in Analysis 404  83.3    
+                                        Missing Cases        81   16.7    
+                                        Total                485  100.0   
+                    Unselected Cases                         0    .0      
+                    Total                                    485  100.0   
+ West               Selected Cases      Included in Analysis 1662 82.5    
+                                        Missing Cases        353  17.5    
+                                        Total                2015 100.0   
+                    Unselected Cases                         0    .0      
+                    Total                                    2015 100.0   
+a If weight is in effect, see classification table for the total number of cases.
+
+Dependent Variable Encoding
+
+ Region (East/West) Original Value Internal Value 
+ East               Low            0              
+                    High           1              
+ West               Low            0              
+                    High           1              
+
+Block 0: Beginning Block
+Classification Table(a,b)
+
+ Region           Observed                    Predicted                         
+ (East/West)                                  High Life Satisfaction Percentage 
+                                              (0=No, 1=Yes)                     
+                                              Low               High Correct    
+ East        Step High Life Satisfaction Low  0                 172  .0         
+             0    (0=No, 1=Yes)          High 0                 252  100.0      
+                  Overall Percentage                                 59.4       
+ West        Step High Life Satisfaction Low  0                 696  .0         
+             0    (0=No, 1=Yes)          High 0                 960  100.0      
+                  Overall Percentage                                 58.0       
+a Constant is included in the model.
+b The cut value is .500
+
+Variables in the Equation
+
+ Region (East/West)                    B    S.E. Wald   df Sig. Exp(B) 
+ East               Step 0(a) Constant .382 .099 14.935 1  .000 1.465  
+ West               Step 0(a) Constant .322 .050 41.868 1  .000 1.380  
+a Variable(s) entered on step 1: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete), Trust in science (1=none, 5=complete).
+
+Variables not in the Equation
+
+ Region (East/West)                                               Score df Sig. 
+ East               Step Variables Trust in government (1=none,   .145  1  .703 
+                    0              5=complete)                                  
+                                   Trust in media (1=none,        .919  1  .338 
+                                   5=complete)                                  
+                                   Trust in science (1=none,      4.060 1  .044 
+                                   5=complete)                                  
+                         Overall Statistics                       4.858 3  .183 
+ West               Step Variables Trust in government (1=none,   .003  1  .958 
+                    0              5=complete)                                  
+                                   Trust in media (1=none,        6.996 1  .008 
+                                   5=complete)                                  
+                                   Trust in science (1=none,      .003  1  .955 
+                                   5=complete)                                  
+                         Overall Statistics                       6.997 3  .072 
+
+Block 1: Method = Enter
+Omnibus Tests of Model Coefficients
+
+ Region (East/West)            Chi-square df Sig. 
+ East               Step Step  4.925      3  .177 
+                    1    Block 4.925      3  .177 
+                         Model 4.925      3  .177 
+ West               Step Step  7.029      3  .071 
+                    1    Block 7.029      3  .071 
+                         Model 7.029      3  .071 
+
+Model Summary
+
+ Region (East/West) Step -2 Log likelihood Cox & Snell R    Nagelkerke R Square 
+                                           Square                               
+ East               1    568.326(a)        .012             .016                
+ West               1    2245.904(b)       .004             .006                
+a Estimation terminated at iteration number 3 because parameter estimates changed by less than .001 for split file Region (East/West) = East.
+b Estimation terminated at iteration number 3 because parameter estimates changed by less than .001 for split file Region (East/West) = West.
+
+Hosmer and Lemeshow Test
+
+ Region (East/West) Step Chi-square df Sig. 
+ East               1    8.619      8  .375 
+ West               1    7.990      8  .434 
+
+Contingency Table for Hosmer and Lemeshow Test
+
+ Region              High Life Satisfaction (0=No, High Life Satisfaction Total 
+ (East/West)         1=Yes) = Low                  (0=No, 1=Yes) = High         
+                     Observed             Expected Observed      Expected       
+ East        Step 1  21                   18.499   17            19.317   38    
+             1    2  17                   20.064   26            23.122   43    
+                  3  21                   18.973   22            23.381   42    
+                  4  11                   17.865   31            23.876   42    
+                  5  17                   16.988   24            23.931   41    
+                  6  20                   17.463   23            25.886   43    
+                  7  17                   16.586   25            25.617   42    
+                  8  19                   15.101   21            25.057   40    
+                  9  13                   14.596   28            26.642   41    
+                  10 16                   16.050   36            35.468   52    
+ West        Step 1  71                   75.199   92            88.194   163   
+             1    2  81                   79.168   91            93.041   172   
+                  3  77                   73.960   88            90.767   165   
+                  4  71                   71.794   95            94.400   166   
+                  5  91                   78.666   91            103.587  182   
+                  6  67                   71.296   105           100.858  172   
+                  7  52                   63.423   104           93.451   157   
+                  8  68                   66.681   98            99.311   166   
+                  9  61                   61.655   102           101.708  163   
+                  10 56                   53.814   93            94.769   149   
+
+Classification Table(a)
+
+ Region           Observed                    Predicted                         
+ (East/West)                                  High Life Satisfaction Percentage 
+                                              (0=No, 1=Yes)                     
+                                              Low               High Correct    
+ East        Step High Life Satisfaction Low  4                 168  2.2        
+             1    (0=No, 1=Yes)          High 3                 249  98.7       
+                  Overall Percentage                                 59.6       
+ West        Step High Life Satisfaction Low  0                 696  .0         
+             1    (0=No, 1=Yes)          High 0                 960  100.0      
+                  Overall Percentage                                 58.0       
+a The cut value is .500
+
+Variables in the Equation
+
+ Region                      B     S.E. Wald  df Sig. Exp(B) 95% C.I.for EXP(B) 
+ (East/West)                                                 Lower        Upper 
+ East        Step Trust in   -.030 .085 .122  1  .727 .971   .822         1.146 
+             1(a) government                                                    
+                  (1=none,                                                      
+                  5=complete                                                    
+                  )                                                             
+                  Trust in   -.076 .091 .701  1  .403 .927   .775         1.108 
+                  media                                                         
+                  (1=none,                                                      
+                  5=complete                                                    
+                  )                                                             
+                  Trust in   -.196 .101 3.780 1  .052 .822   .675         1.002 
+                  science                                                       
+                  (1=none,                                                      
+                  5=complete                                                    
+                  )                                                             
+                  Constant   1.362 .486 7.839 1  .005 3.904                     
+ West        Step Trust in   -.001 .043 .000  1  .988 .999   .919         1.087 
+             1(a) government                                                    
+                  (1=none,                                                      
+                  5=complete                                                    
+                  )                                                             
+                  Trust in   .113  .043 6.969 1  .008 1.120  1.030        1.218 
+                  media                                                         
+                  (1=none,                                                      
+                  5=complete                                                    
+                  )                                                             
+                  Trust in   .001  .048 .001  1  .978 1.001  .911         1.100 
+                  science                                                       
+                  (1=none,                                                      
+                  5=complete                                                    
+                  )                                                             
+                  Constant   .045  .233 .037  1  .848 1.046                     
+a Variable(s) entered on step 1: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete), Trust in science (1=none, 5=complete).
+

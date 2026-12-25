@@ -1,0 +1,104 @@
+﻿=========== N1: EXAMINE age income life_satisfaction ===========
+
+Explore
+Notes
+
+ Output Created                               25-DEC-2026 21:34:48              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values for   
+ Handling                                     dependent variables are treated   
+                                              as missing.                       
+               Cases Used                     Statistics are based on cases     
+                                              with no missing values for any    
+                                              dependent variable or factor      
+                                              used.                             
+ Syntax                                       EXAMINE VARIABLES=age income      
+                                              life_satisfaction                 
+                                               /PLOT NPPLOT                     
+                                               /STATISTICS NONE                 
+                                               /NOTOTAL.                        
+                                                                                
+ Resources     Processor Time                 00:00:01.47                       
+               Elapsed Time                   00:00:01.00                       
+
+Case Processing Summary
+
+                                          Cases                                 
+                                          Valid        Missing     Total        
+                                          N    Percent N   Percent N    Percent 
+ Age in years                             2115 84.6%   385 15.4%   2500 100.0%  
+ Monthly household income (EUR)           2115 84.6%   385 15.4%   2500 100.0%  
+ Life satisfaction (1=dissatisfied,       2115 84.6%   385 15.4%   2500 100.0%  
+ 5=satisfied)                                                                   
+
+Tests of Normality
+
+                                      Kolmogorov-Smirnov(a) Shapiro-Wilk        
+                                      Statistic   df   Sig. Statistic df   Sig. 
+ Age in years                         .027        2115 .001 .990      2115 .000 
+ Monthly household income (EUR)       .079        2115 .000 .962      2115 .000 
+ Life satisfaction (1=dissatisfied,   .204        2115 .000 .884      2115 .000 
+ 5=satisfied)                                                                   
+a Lilliefors Significance Correction
+
+=========== N2: EXAMINE age income BY gender ===========
+
+Explore
+Notes
+
+ Output Created                               25-DEC-2026 21:34:49              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values for   
+ Handling                                     dependent variables are treated   
+                                              as missing.                       
+               Cases Used                     Statistics are based on cases     
+                                              with no missing values for any    
+                                              dependent variable or factor      
+                                              used.                             
+ Syntax                                       EXAMINE VARIABLES=age income BY   
+                                              gender                            
+                                               /PLOT NPPLOT                     
+                                               /STATISTICS NONE                 
+                                               /NOTOTAL.                        
+                                                                                
+                                                                                
+ Resources     Processor Time                 00:00:00.95                       
+               Elapsed Time                   00:00:01.00                       
+
+Gender
+Case Processing Summary
+
+                   Gender Cases                                 
+                          Valid        Missing     Total        
+                          N    Percent N   Percent N    Percent 
+ Age in years      Male   1046 87.6%   148 12.4%   1194 100.0%  
+                   Female 1140 87.3%   166 12.7%   1306 100.0%  
+ Monthly household Male   1046 87.6%   148 12.4%   1194 100.0%  
+ income (EUR)      Female 1140 87.3%   166 12.7%   1306 100.0%  
+
+Tests of Normality
+
+                   Gender Kolmogorov-Smirnov(a) Shapiro-Wilk        
+                          Statistic   df   Sig. Statistic df   Sig. 
+ Age in years      Male   .029        1046 .034 .989      1046 .000 
+                   Female .035        1140 .003 .990      1140 .000 
+ Monthly household Male   .080        1046 .000 .960      1046 .000 
+ income (EUR)      Female .081        1140 .000 .965      1140 .000 
+a Lilliefors Significance Correction
+

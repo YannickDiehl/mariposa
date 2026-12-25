@@ -1,0 +1,2259 @@
+﻿=========== CONTROL: sum(w_wide), sum(RND(w_wide)) ===========
+
+Descriptives
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         <none>                            
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     All non-missing data are used.    
+ Syntax                                       DESCRIPTIVES VARIABLES=w_wide 
+                                              w_rnd /STATISTICS=SUM MEAN.   
+                                               *                            
+                                              ================================= 
+                                              ================================= 
+                                              ===========.                  
+                                              * SECTION 1: FREQUENCIES /    
+                                              DESCRIPTIVES -> describe(),   
+                                              frequency(), w_*() *          
+                                              ================================= 
+                                              ================================= 
+                                              ===========.                  
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Descriptive Statistics
+
+                                    N    Sum     Mean   
+ Wide-range test weight (0.35-3.05) 2500 4250.00 1.7000 
+ w_rnd                              2500 4250.00 1.7000 
+ Valid N (listwise)                 2500                
+
+=========== S1a: FREQUENCIES age (w_wide) ===========
+
+Frequencies
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data.                  
+ Syntax                                       FREQUENCIES VARIABLES=age         
+                                                                                
+                                              /FORMAT=NOTABLE                   
+                                               /STATISTICS=MEAN STDDEV SEMEAN   
+                                              MEDIAN VARIANCE SKEWNESS          
+                                              KURTOSIS.                         
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Statistics
+ Age in years 
+
+ N          Valid   4250     
+            Missing 0        
+ Mean               50.5240  
+ Std. Error of Mean .25969   
+ Median             50.0000  
+ Std. Deviation     16.92953 
+ Variance           286.609  
+ Skewness           .167     
+ Kurtosis           -.373    
+
+=========== S1b: FREQUENCIES education (w_wide) ===========
+
+Frequencies
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data.                  
+ Syntax                                       FREQUENCIES VARIABLES=education.  
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Statistics
+ Highest educational attainment 
+
+ N Valid   4250 
+   Missing 0    
+
+Highest educational attainment
+
+                             Frequency Percent Valid Percent Cumulative Percent 
+ Valid Basic Secondary       1457      34.3    34.3          34.3               
+       Intermediate          1045      24.6    24.6          58.9               
+       Secondary                                                                
+       Academic Secondary    1076      25.3    25.3          84.2               
+       University            672       15.8    15.8          100.0              
+       Total                 4250      100.0   100.0                            
+
+=========== S1c: DESCRIPTIVES age income (w_wide) ===========
+
+Descriptives
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     All non-missing data are used.    
+ Syntax                                       DESCRIPTIVES VARIABLES=age income 
+                                              /STATISTICS=MEAN STDDEV MIN MAX. 
+                                                            
+                                              *             
+                                              ================================= 
+                                              ================================= 
+                                              ===========.  
+                                              * SECTION 2: CROSSTABS -> 
+                                              crosstab(), chi_square(), phi(), 
+                                              cramers_v()   
+                                              * Default /COUNT ROUND CELL vs 
+                                              ASIS; Phi/V with the 2x2 
+                                              continuity row. * 
+                                              ================================= 
+                                              ================================= 
+                                              ===========.  
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Descriptive Statistics
+
+                                N    Minimum Maximum Mean      Std. Deviation 
+ Age in years                   4250 18.00   95.00   50.5240   16.92953       
+ Monthly household income (EUR) 3723 800.00  8000.00 3771.0289 1444.53811     
+ Valid N (listwise)             3723                                          
+
+=========== S2a: CROSSTABS education BY gender, ROUND CELL (w_wide) ===========
+
+Crosstabs
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each table are     
+                                              based on all the cases with valid 
+                                              data in the specified range(s)    
+                                              for all variables in each table.  
+ Syntax                                       CROSSTABS /TABLES=education BY    
+                                              gender                            
+                                               /CELLS=COUNT ROW COLUMN TOTAL    
+                                                                                
+                                              /STATISTICS=CHISQ PHI GAMMA       
+                                                                                
+                                              /COUNT ROUND CELL.                
+                                                                                
+ Resources     Processor Time                 00:00:00.03                       
+               Elapsed Time                   00:00:00.00                       
+               Dimensions Requested           2                                 
+               Cells Available                524245                            
+
+Case Processing Summary
+
+                                         Cases                               
+                                         Valid        Missing   Total        
+                                         N    Percent N Percent N    Percent 
+ Highest educational attainment * Gender 4250 100.0%  0 .0%     4250 100.0%  
+
+Highest educational attainment * Gender Crosstabulation
+
+                                                           Gender        Total  
+                                                           Male   Female        
+ Highest     Basic        Count                            694    764    1458   
+ educational Secondary    % within Highest educational     47.6%  52.4%  100.0% 
+ attainment               attainment                                            
+                          % within Gender                  34.0%  34.6%  34.3%  
+                          % of Total                       16.3%  18.0%  34.3%  
+             Intermediate Count                            482    563    1045   
+             Secondary    % within Highest educational     46.1%  53.9%  100.0% 
+                          attainment                                            
+                          % within Gender                  23.6%  25.5%  24.6%  
+                          % of Total                       11.3%  13.2%  24.6%  
+             Academic     Count                            546    529    1075   
+             Secondary    % within Highest educational     50.8%  49.2%  100.0% 
+                          attainment                                            
+                          % within Gender                  26.8%  23.9%  25.3%  
+                          % of Total                       12.8%  12.4%  25.3%  
+             University   Count                            318    354    672    
+                          % within Highest educational     47.3%  52.7%  100.0% 
+                          attainment                                            
+                          % within Gender                  15.6%  16.0%  15.8%  
+                          % of Total                       7.5%   8.3%   15.8%  
+ Total                    Count                            2040   2210   4250   
+                          % within Highest educational     48.0%  52.0%  100.0% 
+                          attainment                                            
+                          % within Gender                  100.0% 100.0% 100.0% 
+                          % of Total                       48.0%  52.0%  100.0% 
+
+Chi-Square Tests
+
+                              Value    df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           5.045(a) 3  .169                              
+ Likelihood Ratio             5.043    3  .169                              
+ Linear-by-Linear Association .572     1  .450                              
+ N of Valid Cases             4250                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 322.56.
+
+Symmetric Measures
+
+                             Value Asymptotic    Approximate T(a) Approximate   
+                                   Standard                       Significance  
+                                   Error(b)                                     
+ Nominal by       Phi        .034                                 .169          
+ Nominal          Cramer's V .034                                 .169          
+ Ordinal by       Gamma      -.018 .023          -.788            .431          
+ Ordinal                                                                        
+ N of Valid Cases            4250                                               
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+=========== S2b: CROSSTABS education BY gender, ASIS (w_wide) ===========
+
+Crosstabs
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each table are     
+                                              based on all the cases with valid 
+                                              data in the specified range(s)    
+                                              for all variables in each table.  
+ Syntax                                       CROSSTABS /TABLES=education BY 
+                                              gender               
+                                               /CELLS=COUNT ROW COLUMN TOTAL 
+                                               /STATISTICS=CHISQ PHI  /COUNT ASIS. 
+                                                                   
+ Resources     Processor Time                 00:00:00.02                       
+               Elapsed Time                   00:00:00.00                       
+               Dimensions Requested           2                                 
+               Cells Available                524245                            
+
+Case Processing Summary
+
+                                         Cases                               
+                                         Valid        Missing   Total        
+                                         N    Percent N Percent N    Percent 
+ Highest educational attainment * Gender 4250 100.0%  0 .0%     4250 100.0%  
+
+Highest educational attainment * Gender Crosstabulation
+
+                                                     Gender            Total    
+                                                     Male     Female            
+ Highest     Basic        Count                      693.550  763.900  1457.450 
+ educational Secondary    % within Highest           47.6%    52.4%    100.0%   
+ attainment               educational attainment                                
+                          % within Gender            34.0%    34.6%    34.3%    
+                          % of Total                 16.3%    18.0%    34.3%    
+             Intermediate Count                      481.550  563.000  1044.550 
+             Secondary    % within Highest           46.1%    53.9%    100.0%   
+                          educational attainment                                
+                          % within Gender            23.6%    25.5%    24.6%    
+                          % of Total                 11.3%    13.2%    24.6%    
+             Academic     Count                      546.400  529.150  1075.550 
+             Secondary    % within Highest           50.8%    49.2%    100.0%   
+                          educational attainment                                
+                          % within Gender            26.8%    23.9%    25.3%    
+                          % of Total                 12.9%    12.5%    25.3%    
+             University   Count                      318.200  354.250  672.450  
+                          % within Highest           47.3%    52.7%    100.0%   
+                          educational attainment                                
+                          % within Gender            15.6%    16.0%    15.8%    
+                          % of Total                 7.5%     8.3%     15.8%    
+ Total                    Count                      2039.700 2210.300 4250.000 
+                          % within Highest           48.0%    52.0%    100.0%   
+                          educational attainment                                
+                          % within Gender            100.0%   100.0%   100.0%   
+                          % of Total                 48.0%    52.0%    100.0%   
+
+Chi-Square Tests
+
+                              Value    df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           5.116(a) 3  .163                              
+ Likelihood Ratio             5.115    3  .164                              
+ Linear-by-Linear Association .587     1  .444                              
+ N of Valid Cases             4250                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 322.73.
+
+Symmetric Measures
+
+                       Value Approximate Significance 
+ Nominal by Phi        .035  .163                     
+ Nominal    Cramer's V .035  .163                     
+ N of Valid Cases      4250                           
+
+=========== S2c: CROSSTABS gender BY region 2x2 (sampling_weight) ===========
+
+Crosstabs
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Weighting factor                  
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each table are     
+                                              based on all the cases with valid 
+                                              data in the specified range(s)    
+                                              for all variables in each table.  
+ Syntax                                       CROSSTABS /TABLES=gender BY 
+                                              region  
+                                               /CELLS=COUNT ROW COLUMN TOTAL 
+                                               /STATISTICS=CHISQ PHI.  
+ Resources     Processor Time                 00:00:00.02                       
+               Elapsed Time                   00:00:00.00                       
+               Dimensions Requested           2                                 
+               Cells Available                524245                            
+
+Case Processing Summary
+
+                             Cases                                      
+                             Valid        Missing      Total            
+                             N    Percent N    Percent N        Percent 
+ Gender * Region (East/West) 2516 100.0%  .092 .0%     2516.092 100.0%  
+
+Gender * Region (East/West) Crosstabulation
+
+                                           Region (East/West) Total  
+                                           East        West          
+ Gender Male   Count                       249         945    1194   
+               % within Gender             20.9%       79.1%  100.0% 
+               % within Region (East/West) 48.9%       47.1%  47.5%  
+               % of Total                  9.9%        37.6%  47.5%  
+        Female Count                       260         1062   1322   
+               % within Gender             19.7%       80.3%  100.0% 
+               % within Region (East/West) 51.1%       52.9%  52.5%  
+               % of Total                  10.3%       42.2%  52.5%  
+ Total         Count                       509         2007   2516   
+               % within Gender             20.2%       79.8%  100.0% 
+               % within Region (East/West) 100.0%      100.0% 100.0% 
+               % of Total                  20.2%       79.8%  100.0% 
+
+Chi-Square Tests
+
+                 Value   df Asymptotic    Exact Sig.         Exact Sig.         
+                            Significance  (2-sided)          (1-sided)          
+                            (2-sided)                                           
+ Pearson         .548(a) 1  .459                                                
+ Chi-Square                                                                     
+ Continuity      .477    1  .490                                                
+ Correction(b)                                                                  
+ Likelihood      .548    1  .459                                                
+ Ratio                                                                          
+ Fisher's Exact                           .487               .245               
+ Test                                                                           
+ Linear-by-Linea .548    1  .459                                                
+ r Association                                                                  
+ N of Valid      2516                                                           
+ Cases                                                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 241.55.
+b Computed only for a 2x2 table
+
+Symmetric Measures
+
+                       Value Approximate Significance 
+ Nominal by Phi        .015  .459                     
+ Nominal    Cramer's V .015  .459                     
+ N of Valid Cases      2516                           
+
+=========== S2d: CROSSTABS gender BY region 2x2 (w_wide; Fisher exact) ===========
+
+Crosstabs
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each table are     
+                                              based on all the cases with valid 
+                                              data in the specified range(s)    
+                                              for all variables in each table.  
+ Syntax                                       CROSSTABS /TABLES=gender BY 
+                                              region        
+                                               /CELLS=COUNT 
+                                               /STATISTICS=CHISQ PHI. 
+                                               *            
+                                              ================================= 
+                                              ================================= 
+                                              ===========.  
+                                              * SECTION 3: NPAR TESTS -> 
+                                              mann_whitney(), kruskal_wallis(), 
+                                              wilcoxon_test(), 
+                                              * friedman_test(), 
+                                              binomial_test(), chisq_gof(), 
+                                              mcnemar_test() 
+                                              * The Ranks / Frequencies tables 
+                                              reveal how SPSS applies the 
+                                              weights. *    
+                                              ================================= 
+                                              ================================= 
+                                              ===========.  
+ Resources     Processor Time                 00:00:00.02                       
+               Elapsed Time                   00:00:00.00                       
+               Dimensions Requested           2                                 
+               Cells Available                524245                            
+
+Case Processing Summary
+
+                             Cases                               
+                             Valid        Missing   Total        
+                             N    Percent N Percent N    Percent 
+ Gender * Region (East/West) 4251 100.0%  0 .0%     4250 100.0%  
+
+Gender * Region (East/West) Crosstabulation
+ Count 
+
+               Region (East/West) Total 
+               East          West       
+ Gender Male   420           1620 2040  
+        Female 418           1793 2211  
+ Total         838           3413 4251  
+
+Chi-Square Tests
+
+                Value    df Asymptotic    Exact Sig.         Exact Sig.         
+                            Significance  (2-sided)          (1-sided)          
+                            (2-sided)                                           
+ Pearson        1.898(a) 1  .168                                                
+ Chi-Square                                                                     
+ Continuity     1.794    1  .180                                                
+ Correction(b)                                                                  
+ Likelihood     1.897    1  .168                                                
+ Ratio                                                                          
+ Fisher's Exact                           .177               .090               
+ Test                                                                           
+ Linear-by-Line 1.898    1  .168                                                
+ ar Association                                                                 
+ N of Valid     4251                                                            
+ Cases                                                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 402.15.
+b Computed only for a 2x2 table
+
+Symmetric Measures
+
+                       Value Approximate Significance 
+ Nominal by Phi        .021  .168                     
+ Nominal    Cramer's V .021  .168                     
+ N of Valid Cases      4251                           
+
+=========== S3a: M-W life_satisfaction BY gender (w_wide) ===========
+
+NPar Tests
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each test are      
+                                              based on all cases with valid     
+                                              data for the variable(s) used in  
+                                              that test.                        
+ Syntax                                       NPAR TESTS /M-W=life_satisfaction 
+                                              BY gender(1 2) /MISSING ANALYSIS. 
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+               Number of Cases Allowed(a)     449389                            
+a Based on availability of workspace memory.
+
+Mann-Whitney Test
+Ranks
+
+                   Gender N    Mean Rank Sum of Ranks 
+ Life satisfaction Male   1974 2047.31   4041391.00   
+ (1=dissatisfied,  Female 2142 2068.81   4431395.00   
+ 5=satisfied)      Total  4116                        
+
+Test Statistics(a)
+
+                        Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Mann-Whitney U         2092066.000                                     
+ Wilcoxon W             4041391.000                                     
+ Z                      -.600                                           
+ Asymp. Sig. (2-tailed) .549                                            
+a Grouping Variable: Gender
+
+=========== S3b: K-W life_satisfaction BY education (w_wide) ===========
+
+NPar Tests
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each test are      
+                                              based on all cases with valid     
+                                              data for the variable(s) used in  
+                                              that test.                        
+ Syntax                                       NPAR TESTS /K-W=life_satisfaction 
+                                              BY education(1 4) /MISSING        
+                                              ANALYSIS.                         
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+               Number of Cases Allowed(a)     449389                            
+a Based on availability of workspace memory.
+
+Kruskal-Wallis Test
+Ranks
+
+                  Highest educational attainment N    Mean Rank 
+ Life             Basic Secondary                1408 1663.21   
+ satisfaction     Intermediate Secondary         1020 2153.34   
+ (1=dissatisfied, Academic Secondary             1044 2241.95   
+ 5=satisfied)     University                     644  2475.13   
+                  Total                          4116           
+
+Test Statistics(a,b)
+
+                  Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Kruskal-Wallis H 284.964                                         
+ df               3                                               
+ Asymp. Sig.      .000                                            
+a Kruskal Wallis Test
+b Grouping Variable: Highest educational attainment
+
+=========== S3c: WILCOXON trust_government WITH trust_media (w_wide) ===========
+
+NPar Tests
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each test are      
+                                              based on all cases with valid     
+                                              data for the variable(s) used in  
+                                              that test.                        
+ Syntax                                       NPAR TESTS                        
+                                              /WILCOXON=trust_government WITH   
+                                              trust_media (PAIRED) /MISSING     
+                                              ANALYSIS.                         
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+               Number of Cases Allowed(a)     449389                            
+a Based on availability of workspace memory.
+
+Wilcoxon Signed Ranks Test
+Ranks
+
+                                               N       Mean Rank Sum of Ranks 
+ Trust in media (1=none,        Negative Ranks 1618(a) 1512.12   2446610.00   
+ 5=complete) - Trust in         Positive Ranks 1297(b) 1390.49   1803460.00   
+ government (1=none,            Ties           860(c)                         
+ 5=complete)                    Total          3775                           
+a Trust in media (1=none, 5=complete) < Trust in government (1=none, 5=complete)
+b Trust in media (1=none, 5=complete) > Trust in government (1=none, 5=complete)
+c Trust in media (1=none, 5=complete) = Trust in government (1=none, 5=complete)
+
+Test Statistics(a)
+
+                        Trust in media (1=none, 5=complete) - Trust in          
+                        government (1=none, 5=complete)                         
+ Z                      -7.232(b)                                               
+ Asymp. Sig. (2-tailed) .000                                                    
+a Wilcoxon Signed Ranks Test
+b Based on positive ranks.
+
+=========== S3d: FRIEDMAN trust items (w_wide) ===========
+
+NPar Tests
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for all tests are      
+                                              based on cases with no missing    
+                                              data for any variables used.      
+ Syntax                                       NPAR TESTS                        
+                                              /FRIEDMAN=trust_government        
+                                              trust_media trust_science         
+                                              /MISSING LISTWISE.                
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+               Number of Cases Allowed(a)     393216                            
+a Based on availability of workspace memory.
+
+Friedman Test
+Ranks
+
+                                          Mean Rank 
+ Trust in government (1=none, 5=complete) 1.81      
+ Trust in media (1=none, 5=complete)      1.68      
+ Trust in science (1=none, 5=complete)    2.51      
+
+Test Statistics(a)
+
+ N           3630     
+ Chi-Square  1701.781 
+ df          2        
+ Asymp. Sig. .000     
+a Friedman Test
+
+=========== S3e: BINOMIAL female (w_wide) ===========
+
+NPar Tests
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each test are      
+                                              based on all cases with valid     
+                                              data for the variable(s) used in  
+                                              that test.                        
+ Syntax                                       NPAR TESTS /BINOMIAL              
+                                              (0.50)=female /MISSING ANALYSIS.  
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+               Number of Cases Allowed(a)     786432                            
+a Based on availability of workspace memory.
+
+Binomial Test
+
+                   Category N    Observed Prop. Test Prop. Exact Sig.           
+                                                           (2-tailed)           
+ Female    Group 1 1.00     2203 .52            .50        .017                 
+ (0=Male,  Group 2 .00      2047 .48                                            
+ 1=Female) Total            4250 1.00                                           
+
+=========== S3f: CHISQUARE education EQUAL (w_wide) ===========
+
+NPar Tests
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each test are      
+                                              based on all cases with valid     
+                                              data for the variable(s) used in  
+                                              that test.                        
+ Syntax                                       NPAR TESTS /CHISQUARE=education   
+                                              /EXPECTED=EQUAL /MISSING          
+                                              ANALYSIS.                         
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+               Number of Cases Allowed(a)     786432                            
+a Based on availability of workspace memory.
+
+Chi-Square Test
+Frequencies
+Highest educational attainment
+
+                        Observed N Expected N Residual 
+ Basic Secondary        1459       1062.5     396.5    
+ Intermediate Secondary 1038       1062.5     -24.5    
+ Academic Secondary     1084       1062.5     21.5     
+ University             669        1062.5     -393.5   
+ Total                  4250                           
+
+Test Statistics
+
+             Highest educational attainment 
+ Chi-Square  294.698(a)                     
+ df          3                              
+ Asymp. Sig. .000                           
+a 0 cells (.0%) have expected frequencies less than 5. The minimum expected cell frequency is 1062.5.
+
+=========== S3g: MCNEMAR trust_gov_high WITH trust_media_high (w_wide) ===========
+
+NPar Tests
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each test are      
+                                              based on all cases with valid     
+                                              data for the variable(s) used in  
+                                              that test.                        
+ Syntax                                       NPAR TESTS           
+                                              /MCNEMAR=trust_gov_high WITH 
+                                              trust_media_high (PAIRED) 
+                                              /MISSING ANALYSIS.   
+                                               *                   
+                                              ================================= 
+                                              ================================= 
+                                              ===========.         
+                                              * SECTION 4: ONEWAY / T-TEST -> 
+                                              oneway_anova(), tukey_test(), 
+                                              t_test(),            
+                                              * levene_test() (WELCH df with 
+                                              decimals; POSTHOC sign 
+                                              convention) *        
+                                              ================================= 
+                                              ================================= 
+                                              ===========.         
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+               Number of Cases Allowed(a)     629145                            
+a Based on availability of workspace memory.
+
+McNemar Test
+Crosstabs
+trust_gov_high & trust_media_high
+
+ trust_gov_high trust_media_high 
+                .00         1.00 
+ .00            2270        566  
+ 1.00           777         162  
+
+Test Statistics(a)
+
+               trust_gov_high & trust_media_high 
+ N             3775                              
+ Chi-Square(b) 32.837                            
+ Asymp. Sig.   .000                              
+a McNemar Test
+b Continuity Corrected
+
+=========== S4a: ONEWAY life_satisfaction BY education (w_wide) ===========
+
+Oneway
+Notes
+
+ Output Created                               25-DEC-2026 21:34:45              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each analysis are  
+                                              based on cases with no missing    
+                                              data for any variable in the      
+                                              analysis.                         
+ Syntax                                       ONEWAY life_satisfaction BY  
+                                              education                    
+                                               /STATISTICS DESCRIPTIVES HOMOGENEITY WELCH 
+                                               /POSTHOC=TUKEY ALPHA(0.05)  
+                                                                           
+                                              /MISSING ANALYSIS.           
+ Resources     Processor Time                 00:00:00.04                       
+               Elapsed Time                   00:00:01.00                       
+
+Descriptives
+ Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+           N    Mean Std.      Std.  95% Confidence Interval    Minimum Maximum 
+                     Deviation Error for Mean                                   
+                                     Lower Bound    Upper Bound                 
+ Basic     1406 3.20 1.235     .033  3.14           3.27        1       5       
+ Secondary                                                                      
+ Intermedi 1027 3.72 1.107     .035  3.66           3.79        1       5       
+ ate                                                                            
+ Secondary                                                                      
+ Academic  1035 3.83 1.022     .032  3.77           3.89        1       5       
+ Secondary                                                                      
+ Universit 646  4.03 .960      .038  3.96           4.11        1       5       
+ y                                                                              
+ Total     4114 3.62 1.155     .018  3.59           3.66        1       5       
+
+Tests of Homogeneity of Variances
+
+                                          Levene Statistic df1 df2      Sig.(a) 
+ Life             Based on Mean           45.255           3   4110     .000    
+ satisfaction     Based on Median         32.501           3   4110     .000    
+ (1=dissatisfied, Based on Median and     32.501           3   4050.203 .000    
+ 5=satisfied)     with adjusted df                                              
+                  Based on trimmed mean   44.233           3   4110     .000    
+a Confidence Interval: 95%
+
+ANOVA
+ Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+                Sum of Squares df   Mean Square F       Sig.(a) 
+ Between Groups 410.418        3    136.806     110.720 .000    
+ Within Groups  5077.093       4109 1.236                       
+ Total          5487.511       4112                             
+a Confidence Interval: 95%
+
+Robust Tests of Equality of Means
+ Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+       Statistic(b) df1 df2      Sig.(a) 
+ Welch 106.587      3   2067.945 .000    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
+
+Post Hoc Tests
+Multiple Comparisons
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Tukey HSD 
+
+ (I) Highest  (J) Highest    Mean Difference Std.  Sig. 95% Confidence Interval 
+ educational  educational                                                       
+ attainment   attainment     (I-J)           Error      Lower Bound Upper Bound 
+ Basic        Intermediate   -.521(*)        .046  .000 -.64        -.40        
+ Secondary    Secondary                                                         
+              Academic       -.627(*)        .046  .000 -.74        -.51        
+              Secondary                                                         
+              University     -.829(*)        .053  .000 -.96        -.69        
+ Intermediate Basic          .521(*)         .046  .000 .40         .64         
+ Secondary    Secondary                                                         
+              Academic       -.106           .049  .132 -.23        .02         
+              Secondary                                                         
+              University     -.308(*)        .056  .000 -.45        -.16        
+ Academic     Basic          .627(*)         .046  .000 .51         .74         
+ Secondary    Secondary                                                         
+              Intermediate   .106            .049  .132 -.02        .23         
+              Secondary                                                         
+              University     -.202(*)        .056  .002 -.35        -.06        
+ University   Basic          .829(*)         .053  .000 .69         .96         
+              Secondary                                                         
+              Intermediate   .308(*)         .056  .000 .16         .45         
+              Secondary                                                         
+              Academic       .202(*)         .056  .002 .06         .35         
+              Secondary                                                         
+* The mean difference is significant at the 0.05 level.
+
+Homogeneous Subsets
+Life satisfaction (1=dissatisfied, 5=satisfied)
+ Tukey HSD(a,b) 
+
+ Highest educational    N    Subset for alpha = 0.05 
+ attainment                  1            2    3     
+ Basic Secondary        1405 3.20                    
+ Intermediate Secondary 1027              3.72       
+ Academic Secondary     1035              3.83       
+ University             645                    4.03  
+ Sig.                        1.000        .159 1.000 
+Means for groups in homogeneous subsets are displayed.
+a Uses Harmonic Mean Sample Size = 952.470.
+b The group sizes are unequal. The harmonic mean of the group sizes is used. Type I error levels are not guaranteed.
+
+=========== S4b: T-TEST life_satisfaction BY gender (w_wide) ===========
+
+T-Test
+Notes
+
+ Output Created                               25-DEC-2026 21:34:46              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each analysis are  
+                                              based on the cases with no        
+                                              missing or out-of-range data for  
+                                              any variable in the analysis.     
+ Syntax                                       T-TEST GROUPS=gender(1 2) 
+                                              /VARIABLES=life_satisfaction 
+                                              /CRITERIA=CI(.95).   
+                                               *                   
+                                              ================================= 
+                                              ================================= 
+                                              ===========.         
+                                              * SECTION 5: UNIANOVA with WEIGHT 
+                                              BY -> factorial_anova(), ancova() 
+                                              * Same designs as    
+                                              factorial_anova.sps / ancova.sps 
+                                              Test 2 (which used   
+                                              * /REGWGT), now with a global 
+                                              WEIGHT BY as an SPSS user runs 
+                                              them. *              
+                                              ================================= 
+                                              ================================= 
+                                              ===========.         
+ Resources     Processor Time                 00:00:00.02                       
+               Elapsed Time                   00:00:00.00                       
+
+Group Statistics
+
+                               Gender N    Mean Std. Deviation Std. Error Mean 
+ Life satisfaction             Male   1967 3.61 1.160          .026            
+ (1=dissatisfied, 5=satisfied) Female 2147 3.64 1.151          .025            
+
+Independent Samples Test
+
+                 t-test for Equality of Means                                   
+                 t     df       Significance    Mean     Std.     95%           
+                                                Differen Error    Confidence    
+                                                ce       Differen Interval of   
+                                                         ce       the           
+                                                                  Difference    
+                                One-Si Two-Side                   Lower   Upper 
+                                ded p  d p                                      
+ Life    Equal   -.797 4112     .213   .426     -.029    .036     -.099   .042  
+ satisfa varianc                                                                
+ ction   es                                                                     
+ (1=diss assumed                                                                
+ atisfie Equal   -.796 4074.388 .213   .426     -.029    .036     -.099   .042  
+ d,      varianc                                                                
+ 5=satis es not                                                                 
+ fied)   assumed                                                                
+
+Homogeneity of Variance Test
+
+                                               Levene's Test for Equality of    
+                                               Variances                        
+                                               F                           Sig. 
+ Life satisfaction     Equal variances assumed 1.163                       .281 
+ (1=dissatisfied,                                                               
+ 5=satisfied)                                                                   
+
+=========== S5a: UNIANOVA life_satisfaction BY gender region (WEIGHT BY sampling_weight) ===========
+
+Univariate Analysis of Variance
+Notes
+
+ Output Created                               25-DEC-2026 21:34:46              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Weighting factor                  
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the model.                     
+ Syntax                                       UNIANOVA life_satisfaction BY 
+                                              gender region          
+                                               /METHOD=SSTYPE(3)     
+                                               /INTERCEPT=INCLUDE    
+                                              /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY 
+                                               /CRITERIA=ALPHA(.05)  
+                                               /DESIGN=gender region 
+                                              gender*region.         
+ Resources     Processor Time                 00:00:00.04                       
+               Elapsed Time                   00:00:00.00                       
+
+Between-Subjects Factors
+
+                  Value Label N    
+ Gender      1.00 Male        1149 
+             2.00 Female      1272 
+ Region      1.00 East        465  
+ (East/West) 2.00 West        1956 
+
+Descriptive Statistics
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Gender Region (East/West) Mean Std. Deviation N    
+ Male   East               3.65 1.209          228  
+        West               3.59 1.154          921  
+        Total              3.60 1.165          1149 
+ Female East               3.59 1.206          237  
+        West               3.67 1.127          1035 
+        Total              3.65 1.142          1272 
+ Total  East               3.62 1.207          465  
+        West               3.63 1.140          1956 
+        Total              3.63 1.153          2421 
+
+Levene's Test of Equality of Error Variances(a,b)
+
+                                          Levene Statistic df1 df2      Sig.(c) 
+ Life             Based on Mean           1.586            3   2417     .191    
+ satisfaction     Based on Median         1.405            3   2417     .240    
+ (1=dissatisfied, Based on Median and     1.405            3   2411.573 .240    
+ 5=satisfied)     with adjusted df                                              
+                  Based on trimmed mean   1.612            3   2417     .185    
+Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
+a Dependent variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Design: Intercept + gender + region + gender * region
+c Confidence Interval: 95%
+
+Tests of Between-Subjects Effects
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Source          Type III Sum df   Mean Square F         Sig. Partial Eta       
+                 of Squares                                   Squared           
+ Corrected Model 3.311(a)     3    1.104       .830      .477 .001              
+ Intercept       19718.320    1    19718.320   14828.083 .000 .860              
+ gender          .006         1    .006        .005      .946 .000              
+ region          .025         1    .025        .019      .891 .000              
+ gender * region 1.893        1    1.893       1.424     .233 .001              
+ Error           3214.116     2417 1.330                                        
+ Total           35088.000    2421                                              
+ Corrected Total 3217.428     2420                                              
+a R Squared = .001 (Adjusted R Squared = .000)
+
+=========== S5b: UNIANOVA income BY gender education (WEIGHT BY sampling_weight) ===========
+
+Univariate Analysis of Variance
+Notes
+
+ Output Created                               25-DEC-2026 21:34:46              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Weighting factor                  
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the model.                     
+ Syntax                                       UNIANOVA income BY gender 
+                                              education              
+                                               /METHOD=SSTYPE(3)     
+                                               /INTERCEPT=INCLUDE    
+                                              /PRINT=DESCRIPTIVE ETASQ 
+                                              HOMOGENEITY            
+                                               /CRITERIA=ALPHA(.05)  
+                                              /DESIGN=gender education 
+                                              gender*education.      
+ Resources     Processor Time                 00:00:00.04                       
+               Elapsed Time                   00:00:00.00                       
+
+Between-Subjects Factors
+
+                  Value Label            N    
+ Gender      1.00 Male                   1046 
+             2.00 Female                 1140 
+ Highest     1.00 Basic Secondary        735  
+ educational 2.00 Intermediate Secondary 548  
+ attainment  3.00 Academic Secondary     548  
+             4.00 University             355  
+
+Descriptive Statistics
+Dependent Variable Monthly household income (EUR) 
+
+ Gender Highest educational attainment Mean      Std. Deviation N    
+ Male   Basic Secondary                2803.4286 774.95889      350  
+        Intermediate Secondary         3574.0891 996.64920      247  
+        Academic Secondary             4246.4539 1180.77942     282  
+        University                     5318.5629 1718.80537     167  
+        Total                          3776.0038 1430.04925     1046 
+ Female Basic Secondary                2718.7013 795.83118      385  
+        Intermediate Secondary         3607.6412 996.21354      301  
+        Academic Secondary             4200.3759 1178.11804     266  
+        University                     5353.7234 1612.26481     188  
+        Total                          3733.6842 1435.65121     1140 
+ Total  Basic Secondary                2759.0476 786.56752      735  
+        Intermediate Secondary         3592.5182 995.63887      548  
+        Academic Secondary             4224.0876 1178.63526     548  
+        University                     5337.1831 1660.95846     355  
+        Total                          3753.9341 1432.80161     2186 
+
+Levene's Test of Equality of Error Variances(a,b)
+
+                                          Levene Statistic df1 df2      Sig.(c) 
+ Monthly   Based on Mean                  44.988           7   2178     .000    
+ household Based on Median                44.534           7   2178     .000    
+ income    Based on Median and with       44.534           7   1687.574 .000    
+ (EUR)     adjusted df                                                          
+           Based on trimmed mean          44.953           7   2178     .000    
+Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
+a Dependent variable: Monthly household income (EUR)
+b Design: Intercept + gender + education + gender * education
+c Confidence Interval: 95%
+
+Tests of Between-Subjects Effects
+Dependent Variable Monthly household income (EUR) 
+
+ Source         Type III Sum  df   Mean Square     F         Sig. Partial Eta   
+                of Squares                                        Squared       
+ Corrected      1754652069.84 7    250664581.407   199.909   .000 .391          
+ Model          8(a)                                                            
+ Intercept      32212607064.5 1    32212607064.511 25690.075 .000 .922          
+                11                                                              
+ gender         122637.601    1    122637.601      .098      .755 .000          
+ education      1743617622.52 3    581205874.175   463.521   .000 .390          
+                4                                                               
+ gender *       1499440.759   3    499813.586      .399      .754 .001          
+ education                                                                      
+ Error          2730979096.66 2178 1253893.066                                  
+                7                                                               
+ Total          35290790000.0 2186                                              
+                00                                                              
+ Corrected      4485631166.51 2185                                              
+ Total          5                                                               
+a R Squared = .391 (Adjusted R Squared = .389)
+
+=========== S5c: UNIANOVA income BY education WITH age (WEIGHT BY sampling_weight) ===========
+
+Univariate Analysis of Variance
+Notes
+
+ Output Created                               25-DEC-2026 21:34:46              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Weighting factor                  
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the model.                     
+ Syntax                                       UNIANOVA income BY education WITH 
+                                              age                        
+                                               /METHOD=SSTYPE(3)         
+                                               /INTERCEPT=INCLUDE  /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY PARAMETER  
+                                              /EMMEANS=TABLES(education) 
+                                              WITH(age=MEAN)             
+                                               /CRITERIA=ALPHA(.05)      
+                                               /DESIGN=age education.    
+ Resources     Processor Time                 00:00:00.04                       
+               Elapsed Time                   00:00:00.00                       
+
+Between-Subjects Factors
+
+                  Value Label            N   
+ Highest     1.00 Basic Secondary        735 
+ educational 2.00 Intermediate Secondary 548 
+ attainment  3.00 Academic Secondary     548 
+             4.00 University             355 
+
+Descriptive Statistics
+Dependent Variable Monthly household income (EUR) 
+
+ Highest educational attainment Mean      Std. Deviation N    
+ Basic Secondary                2759.0476 786.56752      735  
+ Intermediate Secondary         3592.5182 995.63887      548  
+ Academic Secondary             4224.0876 1178.63526     548  
+ University                     5337.1831 1660.95846     355  
+ Total                          3753.9341 1432.80161     2186 
+
+Levene's Test of Equality of Error Variances(a)
+Dependent Variable Monthly household income (EUR) 
+
+ F       df1 df2  Sig. 
+ 103.953 3   2182 .000 
+Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
+a Design: Intercept + age + education
+
+Tests of Between-Subjects Effects
+Dependent Variable Monthly household income (EUR) 
+
+ Source          Type III Sum df   Mean Square    F        Sig. Partial Eta     
+                 of Squares                                     Squared         
+ Corrected Model 1752821002.8 4    438205250.719  349.723  .000 .391            
+                 75(a)                                                          
+ Intercept       3472400779.1 1    3472400779.184 2771.252 .000 .560            
+                 84                                                             
+ age             37721.406    1    37721.406      .030     .862 .000            
+ education       1752630664.9 3    584210221.656  466.246  .000 .391            
+                 66                                                             
+ Error           2732810163.6 2181 1253007.870                                  
+                 40                                                             
+ Total           35290790000. 2186                                              
+                 000                                                            
+ Corrected Total 4485631166.5 2185                                              
+                 15                                                             
+a R Squared = .391 (Adjusted R Squared = .390)
+
+Parameter Estimates
+Dependent Variable Monthly household income (EUR) 
+
+ Parameter    B         Std.   t       Sig. 95% Confidence Interval Partial Eta 
+                        Error               Lower Bound Upper Bound Squared     
+ Intercept    5349.320  91.774 58.288  .000 5169.346    5529.293    .609        
+ age          -.245     1.412  -.174   .862 -3.014      2.524       .000        
+ [education=1 -2577.931 72.359 -35.627 .000 -2719.830   -2436.032   .368        
+ .00]                                                                           
+ [education=2 -1744.236 76.304 -22.859 .000 -1893.871   -1594.600   .193        
+ .00]                                                                           
+ [education=3 -1112.550 76.328 -14.576 .000 -1262.233   -962.866    .089        
+ .00]                                                                           
+ [education=4 0(a)      .      .       .    .           .           .           
+ .00]                                                                           
+a This parameter is set to zero because it is redundant.
+
+Estimated Marginal Means
+Highest educational attainment
+Dependent Variable Monthly household income (EUR) 
+
+ Highest educational    Mean        Std.   95% Confidence Interval 
+ attainment                         Error  Lower Bound Upper Bound 
+ Basic Secondary        2758.939(a) 41.294 2677.960    2839.918    
+ Intermediate Secondary 3592.634(a) 47.822 3498.852    3686.416    
+ Academic Secondary     4224.320(a) 47.836 4130.511    4318.130    
+ University             5336.870(a) 59.438 5220.309    5453.431    
+a Covariates appearing in the model are evaluated at the following values: Age in years = 50.8170.
+
+=========== S5d: UNIANOVA life_satisfaction BY gender region (w_wide) ===========
+
+Univariate Analysis of Variance
+Notes
+
+ Output Created                               25-DEC-2026 21:34:46              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the model.                     
+ Syntax                                       UNIANOVA life_satisfaction BY 
+                                              gender region          
+                                               /METHOD=SSTYPE(3)     
+                                               /INTERCEPT=INCLUDE    
+                                              /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY 
+                                               /CRITERIA=ALPHA(.05)  
+                                               /DESIGN=gender region 
+                                              gender*region.         
+ Resources     Processor Time                 00:00:00.03                       
+               Elapsed Time                   00:00:00.00                       
+
+Between-Subjects Factors
+
+                  Value Label N    
+ Gender      1.00 Male        1974 
+             2.00 Female      2142 
+ Region      1.00 East        798  
+ (East/West) 2.00 West        3318 
+
+Descriptive Statistics
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Gender Region (East/West) Mean Std. Deviation N    
+ Male   East               3.67 1.200          406  
+        West               3.60 1.145          1568 
+        Total              3.62 1.156          1974 
+ Female East               3.64 1.208          392  
+        West               3.64 1.138          1750 
+        Total              3.64 1.151          2142 
+ Total  East               3.66 1.203          798  
+        West               3.62 1.141          3318 
+        Total              3.63 1.153          4116 
+
+Levene's Test of Equality of Error Variances(a,b)
+
+                                          Levene Statistic df1 df2      Sig.(c) 
+ Life             Based on Mean           1.508            3   4112     .210    
+ satisfaction     Based on Median         1.195            3   4112     .310    
+ (1=dissatisfied, Based on Median and     1.195            3   4104.047 .310    
+ 5=satisfied)     with adjusted df                                              
+                  Based on trimmed mean   1.358            3   4112     .254    
+Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
+a Dependent variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Design: Intercept + gender + region + gender * region
+c Confidence Interval: 95%
+
+Tests of Between-Subjects Effects
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Source          Type III Sum df   Mean Square F         Sig. Partial Eta       
+                 of Squares                                   Squared           
+ Corrected Model 1.965(a)     3    .655        .492      .688 .000              
+ Intercept       34023.460    1    34023.460   25569.397 .000 .861              
+ gender          .007         1    .007        .005      .943 .000              
+ region          .765         1    .765        .575      .448 .000              
+ gender * region .853         1    .853        .641      .423 .000              
+ Error           5471.559     4112 1.331                                        
+ Total           59651.000    4116                                              
+ Corrected Total 5473.525     4115                                              
+a R Squared = .000 (Adjusted R Squared = .000)
+
+=========== S5e: UNIANOVA income BY education WITH age (w_wide) ===========
+
+Univariate Analysis of Variance
+Notes
+
+ Output Created                               25-DEC-2026 21:34:46              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the model.                     
+ Syntax                                       UNIANOVA income BY education WITH 
+                                              age                            
+                                               /METHOD=SSTYPE(3)             
+                                               /INTERCEPT=INCLUDE  /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY PARAMETER  /EMMEANS=TABLES(education) WITH(age=MEAN)  /CRITERIA=ALPHA(.05)  /DESIGN=age education.  * 
+                                              ================================= 
+                                              ================================= ===========. 
+                                              * SECTION 6: REGRESSION /      
+                                              LOGISTIC -> linear_regression(), 
+                                              logistic_regression()          
+                                              * S6c/S6d: categorical-only model 
+                                              (4 covariate patterns) for the 
+                                              * Hosmer-Lemeshow grouping with 
+                                              tied probabilities (unweighted 
+                                              and weighted). *               
+                                              ================================= 
+                                              ================================= 
+                                              ===========.                   
+ Resources     Processor Time                 00:00:00.04                       
+               Elapsed Time                   00:00:00.00                       
+
+Between-Subjects Factors
+
+                  Value Label            N    
+ Highest     1.00 Basic Secondary        1274 
+ educational 2.00 Intermediate Secondary 911  
+ attainment  3.00 Academic Secondary     932  
+             4.00 University             603  
+
+Descriptive Statistics
+Dependent Variable Monthly household income (EUR) 
+
+ Highest educational attainment Mean      Std. Deviation N    
+ Basic Secondary                2787.0487 799.24174      1274 
+ Intermediate Secondary         3610.2086 991.08946      911  
+ Academic Secondary             4228.5408 1196.60315     932  
+ University                     5421.8905 1625.74340     603  
+ Total                          3776.8817 1441.38985     3720 
+
+Levene's Test of Equality of Error Variances(a)
+Dependent Variable Monthly household income (EUR) 
+
+ F       df1 df2  Sig. 
+ 161.091 3   3716 .000 
+Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
+a Design: Intercept + age + education
+
+Tests of Between-Subjects Effects
+Dependent Variable Monthly household income (EUR) 
+
+ Source          Type III Sum df   Mean Square    F        Sig. Partial Eta     
+                 of Squares                                     Squared         
+ Corrected Model 3095440341.9 4    773860085.491  620.770  .000 .401            
+                 64(a)                                                          
+ Intercept       5873546649.0 1    5873546649.021 4711.600 .000 .559            
+                 21                                                             
+ age             31737.589    1    31737.589      .025     .873 .000            
+ education       3095106321.3 3    1031702107.133 827.603  .000 .401            
+                 98                                                             
+ Error           4631171485.9 3715 1246614.128                                  
+                 94                                                             
+ Total           60791800000. 3720                                              
+                 000                                                            
+ Corrected Total 7726611827.9 3719                                              
+                 57                                                             
+a R Squared = .401 (Adjusted R Squared = .400)
+
+Parameter Estimates
+Dependent Variable Monthly household income (EUR) 
+
+ Parameter    B         Std.   t       Sig. 95% Confidence Interval Partial Eta 
+                        Error               Lower Bound Upper Bound Squared     
+ Intercept    5413.393  70.026 77.306  .000 5276.100    5550.686    .617        
+ age          .173      1.087  .160    .873 -1.958      2.305       .000        
+ [education=1 -2635.056 55.206 -47.732 .000 -2743.292   -2526.819   .380        
+ .00]                                                                           
+ [education=2 -1812.179 58.698 -30.873 .000 -1927.262   -1697.095   .204        
+ .00]                                                                           
+ [education=3 -1193.849 58.435 -20.430 .000 -1308.417   -1079.280   .101        
+ .00]                                                                           
+ [education=4 0(a)      .      .       .    .           .           .           
+ .00]                                                                           
+a This parameter is set to zero because it is redundant.
+
+Estimated Marginal Means
+Highest educational attainment
+Dependent Variable Monthly household income (EUR) 
+
+ Highest educational    Mean        Std.   95% Confidence Interval 
+ attainment                         Error  Lower Bound Upper Bound 
+ Basic Secondary        2787.155(a) 31.288 2725.811    2848.498    
+ Intermediate Secondary 3610.032(a) 37.009 3537.473    3682.591    
+ Academic Secondary     4228.362(a) 36.590 4156.623    4300.100    
+ University             5422.210(a) 45.512 5332.979    5511.442    
+a Covariates appearing in the model are evaluated at the following values: Age in years = 50.8323.
+
+=========== S6a: REGRESSION life_satisfaction ON age income (w_wide) ===========
+
+Regression
+Notes
+
+ Output Created                                   25-DEC-2026 21:34:46          
+ Comments                                                                       
+ Input         Data                               /Users/yannickdiehl/Documents 
+                                                  /SoftwareProjekte/RPakete/mar 
+                                                  iposa/tests/spss_reference/da 
+                                                  ta/survey_data.sav            
+               Filter                             <none>                        
+               Weight                             Wide-range test weight        
+                                                  (0.35-3.05)                   
+               Split File                         <none>                        
+               N of Rows in Working Data File     2500                          
+ Missing Value Definition of Missing              User-defined missing values   
+ Handling                                         are treated as missing.       
+               Cases Used                         Statistics are based on cases 
+                                                  with no missing values for    
+                                                  any variable used.            
+ Syntax                                           REGRESSION /STATISTICS COEFF 
+                                                  OUTS CI(95) R ANOVA COLLIN 
+                                                  TOL  
+                                                   /DEPENDENT life_satisfaction /METHOD=ENTER age income.  
+ Resources     Processor Time                     00:00:00.03                   
+               Elapsed Time                       00:00:00.00                   
+               Memory Required                    4016 bytes                    
+               Additional Memory Required for     0 bytes                       
+               Residual Plots                                                   
+
+Variables Entered/Removed(a)
+
+ Model Variables Entered                               Variables Removed Method 
+ 1     Monthly household income (EUR), Age in years(b) .                 Enter  
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b All requested variables entered.
+
+Model Summary
+
+ Model R       R Square Adjusted R Square Std. Error of the Estimate 
+ 1     .449(a) .201     .201              1.030                      
+a Predictors: (Constant), Monthly household income (EUR), Age in years
+
+ANOVA(a)
+
+ Model            Sum of Squares df   Mean Square F       Sig.    
+ 1     Regression 960.583        2    480.292     452.655 .000(b) 
+       Residual   3813.274       3594 1.061                       
+       Total      4773.857       3596                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), Monthly household income (EUR), Age in years
+
+Coefficients(a)
+
+ Model         Unstandardized Standar t      Sig. 95.0%           Collinearity  
+               Coefficients   dized               Confidence      Statistics    
+                              Coeffic             Interval for B                
+                              ients                                             
+               B       Std.   Beta                Lower   Upper   Toleran VIF   
+                       Error                      Bound   Bound   ce            
+ 1     (Consta 2.291   .071           32.283 .000 2.152   2.430                 
+       nt)                                                                      
+       Age in  .000    .001   -.003   -.209  .835 -.002   .002    1.000   1.000 
+       years                                                                    
+       Monthly .000    .000   .449    30.084 .000 .000    .000    1.000   1.000 
+       househo                                                                  
+       ld                                                                       
+       income                                                                   
+       (EUR)                                                                    
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Collinearity Diagnostics(a)
+
+ Model Dimension Eigenvalue Condition Variance Proportions                      
+                            Index     (Constant) Age in years Monthly household 
+                                                              income (EUR)      
+ 1     1         2.846      1.000     .01        .01          .01               
+       2         .115       4.965     .00        .37          .62               
+       3         .038       8.598     .99        .62          .37               
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+=========== S6b: LOGISTIC high_satisfaction ON age income (w_wide) ===========
+
+Logistic Regression
+Notes
+
+ Output Created                                      25-DEC-2026 21:34:46       
+ Comments                                                                       
+ Input                  Data                         /Users/yannickdiehl/Docume 
+                                                     nts/SoftwareProjekte/RPake 
+                                                     te/mariposa/tests/spss_ref 
+                                                     erence/data/survey_data.sa 
+                                                     v                          
+                        Filter                       <none>                     
+                        Weight                       Wide-range test weight     
+                                                     (0.35-3.05)                
+                        Split File                   <none>                     
+                        N of Rows in Working Data    2500                       
+                        File                                                    
+ Missing Value Handling Definition of Missing        User-defined missing       
+                                                     values are treated as      
+                                                     missing                    
+ Syntax                                              LOGISTIC REGRESSION        
+                                                     VARIABLES                  
+                                                     high_satisfaction          
+                                                                                
+                                                     /METHOD=ENTER age income   
+                                                                                
+                                                     /PRINT=GOODFIT CI(95)      
+                                                                                
+                                                     /CRITERIA=PIN(.05)         
+                                                     POUT(.10) ITERATE(20)      
+                                                     CUT(.5).                   
+                                                                                
+ Resources              Processor Time               00:00:00.04                
+                        Elapsed Time                 00:00:00.00                
+
+Case Processing Summary
+
+ Unweighted Cases(a)                      N    Percent 
+ Selected Cases      Included in Analysis 2115 84.6    
+                     Missing Cases        385  15.4    
+                     Total                2500 100.0   
+ Unselected Cases                         0    .0      
+ Total                                    2500 100.0   
+a If weight is in effect, see classification table for the total number of cases.
+
+Dependent Variable Encoding
+
+ Original Value Internal Value 
+ Low            0              
+ High           1              
+
+Block 0: Beginning Block
+Classification Table(a,b)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             1520 .0         
+ 0    (0=No, 1=Yes)          High 0                             2076 100.0      
+      Overall Percentage                                             57.7       
+a Constant is included in the model.
+b The cut value is .500
+
+Variables in the Equation
+
+                 B    S.E. Wald   df Sig. Exp(B) 
+ Step 0 Constant .312 .034 85.269 1  .000 1.366  
+
+Variables not in the Equation
+
+                                               Score   df Sig. 
+ Step Variables Age in years                   .595    1  .440 
+ 0              Monthly household income (EUR) 532.138 1  .000 
+      Overall Statistics                       533.145 2  .000 
+
+Block 1: Method = Enter
+Omnibus Tests of Model Coefficients
+
+            Chi-square df Sig. 
+ Step Step  603.652    2  .000 
+ 1    Block 603.652    2  .000 
+      Model 603.652    2  .000 
+
+Model Summary
+
+ Step -2 Log likelihood Cox & Snell R Square Nagelkerke R Square 
+ 1    4296.333(a)       .155                 .208                
+a Estimation terminated at iteration number 4 because parameter estimates changed by less than .001.
+
+Hosmer and Lemeshow Test
+
+ Step Chi-square df Sig. 
+ 1    229.215    8  .000 
+
+Contingency Table for Hosmer and Lemeshow Test
+
+         High Life Satisfaction (0=No, 1=Yes) = Low High Life             Total 
+                                                    Satisfaction (0=No,         
+                                                    1=Yes) = High               
+         Observed                          Expected Observed     Expected       
+ Step 1  329                               261.910  30           97.040   359   
+ 1    2  270                               229.300  91           131.800  361   
+      3  146                               206.304  212          151.846  358   
+      4  165                               186.936  196          173.514  360   
+      5  159                               166.643  198          190.257  357   
+      6  144                               146.256  213          211.094  357   
+      7  90                                124.170  271          235.930  360   
+      8  76                                96.703   281          260.247  357   
+      9  62                                69.538   298          290.712  360   
+      10 80                                32.641   287          334.009  367   
+
+Classification Table(a)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  881                           640  57.9       
+ 1    (0=No, 1=Yes)          High 489                           1588 76.5       
+      Overall Percentage                                             68.6       
+a The cut value is .500
+
+Variables in the Equation
+
+                          B      S.E. Wald    df Sig. Exp(B) 95% C.I.for EXP(B) 
+                                                             Lower        Upper 
+ Step Age in years        .002   .002 1.029   1  .310 1.002  .998         1.006 
+ 1(a) Monthly household   .001   .000 453.616 1  .000 1.001  1.001        1.001 
+      income (EUR)                                                              
+      Constant            -2.293 .163 198.828 1  .000 .101                      
+a Variable(s) entered on step 1: Age in years, Monthly household income (EUR).
+
+=========== S6c: LOGISTIC high_satisfaction ON female east (unweighted, HL ties) ===========
+
+Logistic Regression
+Notes
+
+ Output Created                                      25-DEC-2026 21:34:46       
+ Comments                                                                       
+ Input                  Data                         /Users/yannickdiehl/Docume 
+                                                     nts/SoftwareProjekte/RPake 
+                                                     te/mariposa/tests/spss_ref 
+                                                     erence/data/survey_data.sa 
+                                                     v                          
+                        Filter                       <none>                     
+                        Weight                       <none>                     
+                        Split File                   <none>                     
+                        N of Rows in Working Data    2500                       
+                        File                                                    
+ Missing Value Handling Definition of Missing        User-defined missing       
+                                                     values are treated as      
+                                                     missing                    
+ Syntax                                              LOGISTIC REGRESSION        
+                                                     VARIABLES                  
+                                                     high_satisfaction          
+                                                                                
+                                                     /METHOD=ENTER female east  
+                                                                                
+                                                     /PRINT=GOODFIT CI(95)      
+                                                                                
+                                                     /CRITERIA=PIN(.05)         
+                                                     POUT(.10) ITERATE(20)      
+                                                     CUT(.5).                   
+                                                                                
+ Resources              Processor Time               00:00:00.04                
+                        Elapsed Time                 00:00:00.00                
+
+Case Processing Summary
+
+ Unweighted Cases(a)                      N    Percent 
+ Selected Cases      Included in Analysis 2421 96.8    
+                     Missing Cases        79   3.2     
+                     Total                2500 100.0   
+ Unselected Cases                         0    .0      
+ Total                                    2500 100.0   
+a If weight is in effect, see classification table for the total number of cases.
+
+Dependent Variable Encoding
+
+ Original Value Internal Value 
+ Low            0              
+ High           1              
+
+Block 0: Beginning Block
+Classification Table(a,b)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             1024 .0         
+ 0    (0=No, 1=Yes)          High 0                             1397 100.0      
+      Overall Percentage                                             57.7       
+a Constant is included in the model.
+b The cut value is .500
+
+Variables in the Equation
+
+                 B    S.E. Wald   df Sig. Exp(B) 
+ Step 0 Constant .311 .041 57.008 1  .000 1.364  
+
+Variables not in the Equation
+
+                                          Score df Sig. 
+ Step Variables Female (0=Male, 1=Female) 2.453 1  .117 
+ 0              east                      .078  1  .780 
+      Overall Statistics                  2.546 2  .280 
+
+Block 1: Method = Enter
+Omnibus Tests of Model Coefficients
+
+            Chi-square df Sig. 
+ Step Step  2.545      2  .280 
+ 1    Block 2.545      2  .280 
+      Model 2.545      2  .280 
+
+Model Summary
+
+ Step -2 Log likelihood Cox & Snell R Square Nagelkerke R Square 
+ 1    3295.976(a)       .001                 .001                
+a Estimation terminated at iteration number 3 because parameter estimates changed by less than .001.
+
+Hosmer and Lemeshow Test
+
+ Step Chi-square df Sig. 
+ 1    2.651      2  .266 
+
+Contingency Table for Hosmer and Lemeshow Test
+
+        High Life Satisfaction (0=No, 1=Yes) = Low High Life Satisfaction Total 
+                                                   (0=No, 1=Yes) = High         
+        Observed                          Expected Observed      Expected       
+ Step 1 414                               406.222  507           514.778  921   
+ 1    2 91                                98.778   137           129.222  228   
+      3 416                               423.778  619           611.222  1035  
+      4 103                               95.222   134           141.778  237   
+
+Classification Table(a)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             1024 .0         
+ 1    (0=No, 1=Yes)          High 0                             1397 100.0      
+      Overall Percentage                                             57.7       
+a The cut value is .500
+
+Variables in the Equation
+
+                             B    S.E. Wald   df Sig. Exp(B) 95% C.I.for EXP(B) 
+                                                             Lower        Upper 
+ Step Female (0=Male,        .129 .082 2.467  1  .116 1.138  .968         1.338 
+ 1(a) 1=Female)                                                                 
+      east                   .032 .105 .092   1  .761 1.032  .841         1.267 
+      Constant               .237 .063 14.159 1  .000 1.267                     
+a Variable(s) entered on step 1: Female (0=Male, 1=Female), east.
+
+=========== S6d: LOGISTIC high_satisfaction ON female east (sampling_weight, HL ties) ===========
+
+Logistic Regression
+Notes
+
+ Output Created                                      25-DEC-2026 21:34:46       
+ Comments                                                                       
+ Input                  Data                         /Users/yannickdiehl/Docume 
+                                                     nts/SoftwareProjekte/RPake 
+                                                     te/mariposa/tests/spss_ref 
+                                                     erence/data/survey_data.sa 
+                                                     v                          
+                        Filter                       <none>                     
+                        Weight                       Weighting factor           
+                        Split File                   <none>                     
+                        N of Rows in Working Data    2500                       
+                        File                                                    
+ Missing Value Handling Definition of Missing        User-defined missing       
+                                                     values are treated as      
+                                                     missing                    
+ Syntax                                              LOGISTIC REGRESSION        
+                                                     VARIABLES                  
+                                                     high_satisfaction          
+                                                                                
+                                                     /METHOD=ENTER female east  
+                                                                                
+                                                     /PRINT=GOODFIT CI(95)      
+                                                                                
+                                                     /CRITERIA=PIN(.05)         
+                                                     POUT(.10) ITERATE(20)      
+                                                     CUT(.5).                   
+                                                                                
+ Resources              Processor Time               00:00:00.03                
+                        Elapsed Time                 00:00:00.00                
+
+Case Processing Summary
+
+ Unweighted Cases(a)                      N    Percent 
+ Selected Cases      Included in Analysis 2421 96.8    
+                     Missing Cases        79   3.2     
+                     Total                2500 100.0   
+ Unselected Cases                         0    .0      
+ Total                                    2500 100.0   
+a If weight is in effect, see classification table for the total number of cases.
+
+Dependent Variable Encoding
+
+ Original Value Internal Value 
+ Low            0              
+ High           1              
+
+Block 0: Beginning Block
+Classification Table(a,b)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             1034 .0         
+ 0    (0=No, 1=Yes)          High 0                             1403 100.0      
+      Overall Percentage                                             57.6       
+a Constant is included in the model.
+b The cut value is .500
+
+Variables in the Equation
+
+                 B    S.E. Wald   df Sig. Exp(B) 
+ Step 0 Constant .305 .041 55.475 1  .000 1.357  
+
+Variables not in the Equation
+
+                                          Score df Sig. 
+ Step Variables Female (0=Male, 1=Female) 2.361 1  .124 
+ 0              east                      .203  1  .653 
+      Overall Statistics                  2.588 2  .274 
+
+Block 1: Method = Enter
+Omnibus Tests of Model Coefficients
+
+            Chi-square df Sig. 
+ Step Step  2.588      2  .274 
+ 1    Block 2.588      2  .274 
+      Model 2.588      2  .274 
+
+Model Summary
+
+ Step -2 Log likelihood Cox & Snell R Square Nagelkerke R Square 
+ 1    3319.146(a)       .001                 .001                
+a Estimation terminated at iteration number 3 because parameter estimates changed by less than .001.
+
+Hosmer and Lemeshow Test
+
+ Step Chi-square df Sig. 
+ 1    3.043      2  .218 
+
+Contingency Table for Hosmer and Lemeshow Test
+
+        High Life Satisfaction (0=No, 1=Yes) = Low High Life Satisfaction Total 
+                                                   (0=No, 1=Yes) = High         
+        Observed                          Expected Observed      Expected       
+ Step 1 412                               403.425  499           507.140  911   
+ 1    2 94                                102.870  144           135.813  239   
+      3 419                               427.703  619           610.369  1038  
+      4 108                               99.764   141           149.526  249   
+
+Classification Table(a)
+
+      Observed                    Predicted                                     
+                                  High Life Satisfaction (0=No,      Percentage 
+                                  1=Yes)                                        
+                                  Low                           High Correct    
+ Step High Life Satisfaction Low  0                             1034 .0         
+ 1    (0=No, 1=Yes)          High 0                             1403 100.0      
+      Overall Percentage                                             57.6       
+a The cut value is .500
+
+Variables in the Equation
+
+                             B    S.E. Wald   df Sig. Exp(B) 95% C.I.for EXP(B) 
+                                                             Lower        Upper 
+ Step Female (0=Male,        .127 .082 2.385  1  .122 1.135  .966         1.334 
+ 1(a) 1=Female)                                                                 
+      east                   .049 .103 .228   1  .633 1.050  .859         1.284 
+      Constant               .229 .063 13.148 1  .000 1.257                     
+a Variable(s) entered on step 1: Female (0=Male, 1=Female), east.
+
+=========== S7a: CORRELATIONS age income life_satisfaction (w_wide) ===========
+
+Correlations
+Notes
+
+ Output Created                               25-DEC-2026 21:34:46              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each pair of       
+                                              variables are based on all the    
+                                              cases with valid data for that    
+                                              pair.                             
+ Syntax                                       CORRELATIONS /VARIABLES=age       
+                                              income life_satisfaction          
+                                                                                
+                                              /PRINT=TWOTAIL NOSIG              
+                                              /MISSING=PAIRWISE.                
+                                                                                
+ Resources     Processor Time                 00:00:00.03                       
+               Elapsed Time                   00:00:00.00                       
+
+Correlations
+
+                                   Age in years Monthly          Life           
+                                                household income satisfaction   
+                                                (EUR)            (1=dissatisfie 
+                                                                 d,             
+                                                                 5=satisfied)   
+ Age in years     Pearson          1            -.007            -.017          
+                  Correlation                                                   
+                  Sig. (2-tailed)               .671             .266           
+                  N                4250         3723             4114           
+ Monthly          Pearson          -.007        1                .449(***)      
+ household income Correlation                                                   
+ (EUR)            Sig. (2-tailed)  .671                          .000           
+                  N                3723         3723             3597           
+ Life             Pearson          -.017        .449(***)        1              
+ satisfaction     Correlation                                                   
+ (1=dissatisfied, Sig. (2-tailed)  .266         .000                            
+ 5=satisfied)     N                4114         3597             4114           
+*** Correlation is significant at the 0.001 level (2-tailed).
+
+=========== S7b: NONPAR CORR age income life_satisfaction (w_wide) ===========
+
+Nonparametric Correlations
+Notes
+
+ Output Created                               25-DEC-2026 21:34:46              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each pair of       
+                                              variables are based on all the    
+                                              cases with valid data for that    
+                                              pair.                             
+ Syntax                                       NONPAR CORR /VARIABLES=age income 
+                                              life_satisfaction    
+                                               /PRINT=BOTH TWOTAIL NOSIG 
+                                              /MISSING=PAIRWISE.   
+                                               *                   
+                                              ================================= 
+                                              ================================= 
+                                              ===========.         
+                                              * SECTION 8: MULT RESPONSE / 
+                                              RELIABILITY ->       
+                                              multiple_response(), 
+                                              reliability() *      
+                                              ================================= 
+                                              ================================= 
+                                              ===========.         
+ Resources     Processor Time                 00:00:00.21                       
+               Elapsed Time                   00:00:00.00                       
+               Number of Cases Allowed        524288 cases(a)                   
+a Based on availability of workspace memory
+
+Correlations
+
+                                       Age in years Monthly       Life          
+                                                    household     satisfaction  
+                                                    income (EUR)  (1=dissatisfi 
+                                                                  ed,           
+                                                                  5=satisfied)  
+ Kendall's  Age in years Correlation   1.000        .005          -.010         
+ tau_b                   Coefficient                                            
+                         Sig.          .            .681          .385          
+                         (2-tailed)                                             
+                         N             4250         3720          4116          
+            Monthly      Correlation   .005         1.000         .353(***)     
+            household    Coefficient                                            
+            income (EUR) Sig.          .681         .             .000          
+                         (2-tailed)                                             
+                         N             3720         3720          3596          
+            Life         Correlation   -.010        .353(***)     1.000         
+            satisfaction Coefficient                                            
+            (1=dissatisf Sig.          .385         .000          .             
+            ied,         (2-tailed)                                             
+            5=satisfied) N             4116         3596          4116          
+ Spearman's Age in years Correlation   1.000        .007          -.013         
+ rho                     Coefficient                                            
+                         Sig.          .            .678          .399          
+                         (2-tailed)                                             
+                         N             4250         3720          4116          
+            Monthly      Correlation   .007         1.000         .465(***)     
+            household    Coefficient                                            
+            income (EUR) Sig.          .678         .             .000          
+                         (2-tailed)                                             
+                         N             3720         3720          3596          
+            Life         Correlation   -.013        .465(***)     1.000         
+            satisfaction Coefficient                                            
+            (1=dissatisf Sig.          .399         .000          .             
+            ied,         (2-tailed)                                             
+            5=satisfied) N             4116         3596          4116          
+*** Correlation is significant at the 0.001 level (2-tailed).
+
+=========== S8a: MULT RESPONSE trust highs (w_wide) ===========
+
+Multiple Response
+Notes
+
+ Output Created                               25-DEC-2026 21:34:46              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics for each table are     
+                                              based on all the cases with valid 
+                                              data in the specified range(s)    
+                                              for all variables in each table.  
+ Syntax                                       MULT RESPONSE GROUPS=$trust 'High 
+                                              trust' (trust_gov_high            
+                                              trust_media_high trust_sci_high   
+                                              (1))                              
+                                               /FREQUENCIES=$trust.             
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Case Summary(a)
+
+           Cases                                  
+           Valid        Missing      Total        
+           N    Percent N    Percent N    Percent 
+ $trust(b) 3168 74.5%   1082 25.5%   4250 100.0%  
+a Fractional values were found. They are truncated to integers.
+b Dichotomy group tabulated at value 1.
+
+$trust Frequencies
+
+                           Responses    Percent  
+                           N    Percent of Cases 
+ High     trust_gov_high   994  23.2%   31.4%    
+ trust(a) trust_media_high 785  18.3%   24.8%    
+          trust_sci_high   2509 58.5%   79.2%    
+ Total                     4288 100.0%  135.4%   
+a Dichotomy group tabulated at value 1.
+
+=========== S8b: RELIABILITY trust items (w_wide) ===========
+
+Reliability
+Notes
+
+ Output Created                               25-DEC-2026 21:34:46              
+ Comments                                                                       
+ Input         Data                           /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/te 
+                                              sts/spss_reference/data/survey_da 
+                                              ta.sav                            
+               Filter                         <none>                            
+               Weight                         Wide-range test weight            
+                                              (0.35-3.05)                       
+               Split File                     <none>                            
+               N of Rows in Working Data File 2500                              
+               Matrix Input                   /Users/yannickdiehl/Documents/Sof 
+                                              twareProjekte/RPakete/mariposa/.c 
+                                              laude/spss-syntax-0.7.4-reference 
+                                              s.sps                             
+ Missing Value Definition of Missing          User-defined missing values are   
+ Handling                                     treated as missing.               
+               Cases Used                     Statistics are based on all cases 
+                                              with valid data for all variables 
+                                              in the procedure.                 
+ Syntax                                       RELIABILITY                       
+                                              /VARIABLES=trust_government       
+                                              trust_media trust_science         
+                                                                                
+                                              /SCALE('trust') ALL /MODEL=ALPHA  
+                                              /SUMMARY=TOTAL.                   
+                                                                                
+                                                                                
+ Resources     Processor Time                 00:00:00.01                       
+               Elapsed Time                   00:00:00.00                       
+
+Scale: trust
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       3625.45 85.3  
+       Excluded(a) 624.55  14.7  
+       Total       4250.00 100.0 
+Weighted by the variable Wide-range test weight (0.35-3.05)
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .025             3          
+
+Item-Total Statistics
+
+                            Scale Mean if Item Deleted Scale Variance if Item     Corrected Item-Total       Cronbach's Alpha if Item   
+                                                       Deleted                    Correlation                Deleted                    
+ Trust in government        6.06                       2.404                      .016                       .005                       
+ (1=none, 5=complete)                                                                                                                   
+ Trust in media (1=none,    6.26                       2.428                      .013                       .014                       
+ 5=complete)                                                                                                                            
+ Trust in science (1=none,  5.06                       2.712                      .007                       .029                       
+ 5=complete)                                                                                                                            
+
