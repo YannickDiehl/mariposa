@@ -16,16 +16,16 @@ knitr::opts_chunk$set(
 ```
 
 The statistical functions of **mariposa** are checked against reference
-output of IBM SPSS Statistics 29. This article lists, for each function,
+output of IBM SPSS Statistics 32. This article lists, for each function,
 how many SPSS values its tests compare and which results are not compared
 with SPSS.
 
-*mariposa 0.7.6, status of 2026-12-21.*
+*mariposa 0.7.6, status of 2026-12-25.*
 
 ## Summary
 
 - **42** of 53 statistical functions are compared with SPSS output,
-  with **15,353** SPSS values in total.
+  with **19,956** SPSS values in total.
 - **2** documented algorithmic differences (see below).
 
 ## How results are compared
@@ -62,35 +62,35 @@ SPSS references include weights that round to 0, 1, 2 and 3.
 
 | Function | SPSS values | Exact | Printed precision | Documented difference | Not compared with SPSS |
 |---|---:|---:|---:|---:|---|
-| `ancova()` | 800 | 147 | 653 | 0 | — |
-| `binomial_test()` | 98 | 42 | 56 | 0 | — |
-| `chi_square()` | 235 | 53 | 182 | 0 | — |
-| `chisq_gof()` | 204 | 78 | 126 | 0 | — |
-| `crosstab()` | 3,369 | 1,419 | 1,950 | 0 | adjusted standardized residuals |
-| `describe()` | 288 | 18 | 270 | 0 | — |
+| `ancova()` | 924 | 149 | 775 | 0 | — |
+| `binomial_test()` | 106 | 42 | 64 | 0 | — |
+| `chi_square()` | 414 | 141 | 273 | 0 | — |
+| `chisq_gof()` | 220 | 78 | 142 | 0 | — |
+| `crosstab()` | 4,015 | 1,478 | 2,537 | 0 | — |
+| `describe()` | 310 | 18 | 292 | 0 | — |
 | `dunn_test()` | 6 | 0 | 6 | 0 | all results (checked against independent implementations) |
 | `efa()` | 578 | 21 | 473 | 84 | — |
-| `factorial_anova()` | 609 | 200 | 409 | 0 | — |
+| `factorial_anova()` | 695 | 231 | 464 | 0 | — |
 | `fisher_test()` | 412 | 100 | 312 | 0 | — |
-| `frequency()` | 150 | 24 | 126 | 0 | — |
-| `friedman_test()` | 80 | 22 | 58 | 0 | — |
-| `kendall_tau()` | 382 | 188 | 194 | 0 | — |
-| `kruskal_wallis()` | 181 | 91 | 90 | 0 | — |
-| `levene_test()` | 144 | 0 | 144 | 0 | — |
-| `linear_regression()` | 602 | 35 | 567 | 0 | — |
-| `logistic_regression()` | 29 | 12 | 17 | 0 | all results (checked against the formulas of the SPSS algorithm) |
-| `mann_whitney()` | 181 | 37 | 144 | 0 | — |
-| `mcnemar_test()` | 143 | 84 | 59 | 0 | — |
-| `multiple_response()` | 52 | 19 | 33 | 0 | all results (checked by direct computation) |
-| `normality_test()` | 21 | 6 | 15 | 0 | all results (checked against independent implementations) |
-| `oneway_anova()` | 1,443 | 234 | 1,209 | 0 | — |
+| `frequency()` | 222 | 24 | 198 | 0 | — |
+| `friedman_test()` | 87 | 22 | 65 | 0 | — |
+| `kendall_tau()` | 406 | 188 | 218 | 0 | — |
+| `kruskal_wallis()` | 193 | 91 | 102 | 0 | — |
+| `levene_test()` | 152 | 4 | 148 | 0 | — |
+| `linear_regression()` | 862 | 35 | 827 | 0 | — |
+| `logistic_regression()` | 1,728 | 242 | 1,486 | 0 | — |
+| `mann_whitney()` | 229 | 43 | 186 | 0 | — |
+| `mcnemar_test()` | 186 | 137 | 49 | 0 | — |
+| `multiple_response()` | 95 | 6 | 89 | 0 | — |
+| `normality_test()` | 98 | 41 | 57 | 0 | — |
+| `oneway_anova()` | 1,640 | 247 | 1,393 | 0 | — |
 | `pairwise_wilcoxon()` | 285 | 123 | 162 | 0 | — |
-| `partial_cor()` | 20 | 4 | 16 | 0 | all results (checked against an equivalent regression computation) |
-| `pearson_cor()` | 73 | 18 | 55 | 0 | — |
-| `reliability()` | 458 | 45 | 413 | 0 | McDonald's omega |
+| `partial_cor()` | 78 | 21 | 57 | 0 | — |
+| `pearson_cor()` | 85 | 18 | 67 | 0 | — |
+| `reliability()` | 715 | 46 | 669 | 0 | — |
 | `scheffe_test()` | 1,422 | 0 | 1,422 | 0 | — |
-| `spearman_rho()` | 382 | 188 | 194 | 0 | — |
-| `t_test()` | 673 | 9 | 664 | 0 | — |
+| `spearman_rho()` | 394 | 188 | 206 | 0 | — |
+| `t_test()` | 1,035 | 47 | 988 | 0 | — |
 | `tukey_test()` | 1,418 | 0 | 1,418 | 0 | — |
 | `w_iqr()` | 444 | 132 | 312 | 0 | — |
 | `w_kurtosis()` | 444 | 132 | 312 | 0 | — |
@@ -103,7 +103,7 @@ SPSS references include weights that round to 0, 1, 2 and 3.
 | `w_se()` | 444 | 132 | 312 | 0 | — |
 | `w_skew()` | 444 | 132 | 312 | 0 | — |
 | `w_var()` | 444 | 132 | 312 | 0 | — |
-| `wilcoxon_test()` | 171 | 69 | 102 | 0 | — |
+| `wilcoxon_test()` | 194 | 73 | 121 | 0 | — |
 
 ## Documented differences
 

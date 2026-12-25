@@ -1560,7 +1560,7 @@ oneway32_data <- function(name) {
   d <- survey_data
   d$w_wide <- 0.35 + (d$id %% 10) * 0.30
   if (name == "levene_med") {
-    d <- read.csv(test_path("..", "spss_reference", "data", "audit", "levene_med.csv"))
+    d <- read.csv(test_path("fixtures", "spss", "audit", "levene_med.csv"))
   }
   d
 }

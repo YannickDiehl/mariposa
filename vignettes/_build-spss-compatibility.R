@@ -80,15 +80,11 @@ if ("weighted_statistics" %in% validated_fns) {
 
 # R-only statistics inside otherwise SPSS-validated functions (Charter §4,
 # Tier 4), named per function.
-# logistic_regression has no SPSS v29 reference output at all: its
-# validation file asserts textbook formulas (IBM SPSS Statistics
-# Algorithms) as the oracle, so every statistic is Tier 4 until an SPSS
-# LOGISTIC REGRESSION reference run lands.
+# Statistics checked against independent implementations instead of SPSS:
+# dunn_test (SPSS NPTESTS shows its pairwise table only in the Model Viewer,
+# which OMS cannot export).
 tier4_statistics <- c(
-  dunn_test = "all results (checked against independent implementations)",
-  logistic_regression = "all results (checked against the formulas of the SPSS algorithm)",
-  crosstab = "adjusted standardized residuals",
-  partial_cor = "all results (checked against an equivalent regression computation)"
+  dunn_test = "all results (checked against independent implementations)"
 )
 
 # 3. Exception registry

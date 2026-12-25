@@ -34,7 +34,7 @@ Statistical results are checked against reference output of IBM SPSS Statistics 
 - **Survey weights** in every analysis function that SPSS can weight
 - **Tidyverse integration**: pipes (`%>%`), `group_by()`, tidyselect
 - **Two-level output**: compact `print()` and detailed `summary()`
-- **SPSS-validated**: more than 15,000 values compared with IBM SPSS Statistics 32
+- **SPSS-validated**: about 20,000 values compared with IBM SPSS Statistics 32
 
 ## The Example Dataset
 
