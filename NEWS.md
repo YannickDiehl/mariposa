@@ -232,6 +232,12 @@
     writes them as plain text. The labels were dropped without a word.
   * `codebook()` lists their type as `lbl+chr`.
 
+* `std(method = "gmd")` divides by the unbiased Gini mean difference, the
+  mean absolute difference between two different observations (denominator
+  n(n - 1)). It divided by n² and so made the spread too small by the factor
+  (n - 1)/n; standardized values change slightly. The computation no longer
+  builds an n x n matrix and works for large samples.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

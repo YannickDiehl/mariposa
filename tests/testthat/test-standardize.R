@@ -83,6 +83,30 @@ test_that("std with method=gmd produces numeric result", {
   expect_length(result, 5)
 })
 
+test_that("std(method = 'gmd') uses the unbiased Gini mean difference", {
+  # 1..5: pairs i != j have mean |difference| 2 (sum 40 over 20 pairs)
+  x <- c(1, 2, 3, 4, 5)
+  expect_equal(mariposa:::.gmd(x), 2)
+  expect_equal(std(x, method = "gmd"), (x - 3) / 2)
+
+  # Equals the definition by brute force, in any order and with ties
+  set.seed(42)
+  y <- c(round(rnorm(57), 1), 0.3, 0.3)
+  brute <- sum(abs(outer(y, y, "-"))) / (length(y) * (length(y) - 1))
+  expect_equal(mariposa:::.gmd(y), brute)
+  expect_equal(mariposa:::.gmd(rev(y)), brute)
+
+  # NA handling and degenerate input
+  expect_equal(mariposa:::.gmd(c(1, NA, 3)), 2)
+  expect_true(is.na(mariposa:::.gmd(c(1, NA, 3), na.rm = FALSE)))
+  expect_true(is.na(mariposa:::.gmd(1)))
+  expect_equal(mariposa:::.gmd(c(4, 4, 4)), 0)
+
+  # Large samples need no n x n matrix
+  big <- seq_len(2e5)
+  expect_equal(mariposa:::.gmd(big), (length(big) + 1) / 3)
+})
+
 # ============================================================================
 # std() — NA HANDLING
 # ============================================================================

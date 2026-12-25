@@ -58,8 +58,9 @@ makes standardized continuous predictors comparable to binary predictors
 in regression.
 \item \strong{mad}: Uses the Median Absolute Deviation instead of SD.
 Robust against outliers.
-\item \strong{gmd}: Uses Gini's Mean Difference — a robust spread measure
-based on all pairwise absolute differences.
+\item \strong{gmd}: Uses Gini's Mean Difference — a robust spread measure:
+the mean absolute difference between two different observations,
+\eqn{\sum_{i \ne j} |x_i - x_j| / (n(n-1))}.
 }
 }
 

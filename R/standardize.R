@@ -56,8 +56,9 @@
 #'     in regression.
 #'   \item \strong{mad}: Uses the Median Absolute Deviation instead of SD.
 #'     Robust against outliers.
-#'   \item \strong{gmd}: Uses Gini's Mean Difference — a robust spread measure
-#'     based on all pairwise absolute differences.
+#'   \item \strong{gmd}: Uses Gini's Mean Difference — a robust spread measure:
+#'     the mean absolute difference between two different observations,
+#'     \eqn{\sum_{i \ne j} |x_i - x_j| / (n(n-1))}.
 #' }
 #'
 #' ## Weighted Standardization
@@ -266,12 +267,23 @@ std <- function(data, ..., method = "sd", weights = NULL, suffix = NULL,
 # Internal: Gini's Mean Difference
 # ============================================================================
 
+#' Gini's mean difference: the mean absolute difference of all pairs of
+#' distinct observations, sum_{i != j} |x_i - x_j| / (n (n - 1)) (the
+#' unbiased form). Computed from the sorted values in O(n log n) time and
+#' O(n) memory: sum_{i < j} (x_(j) - x_(i)) = sum_i (2i - n - 1) x_(i).
+#' (It used mean(abs(outer(x, x, "-"))): the biased n^2 denominator, and an
+#' n x n matrix that exhausts memory for large samples.)
 #' @noRd
 .gmd <- function(x, na.rm = TRUE) {
-  if (isTRUE(na.rm)) x <- x[!is.na(x)]
+  if (anyNA(x)) {
+    if (!isTRUE(na.rm)) return(NA_real_)
+    x <- x[!is.na(x)]
+  }
   n <- length(x)
   if (n < 2L) return(NA_real_)
-  mean(abs(outer(x, x, "-")))
+  x <- sort(x)
+  i <- seq_len(n)
+  2 * sum((2 * i - n - 1) * x) / (n * (n - 1))
 }
 
 
