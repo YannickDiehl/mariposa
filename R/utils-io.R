@@ -34,6 +34,14 @@
     ), call = call)
   }
 
+  if (file.access(dir, 2L) != 0L) {
+    cli::cli_abort(c(
+      "Cannot write {.file {path}}.",
+      "x" = "You have no permission to write to {.path {dir}}.",
+      "i" = "Choose another directory."
+    ), call = call)
+  }
+
   ext <- tools::file_ext(path)
   tmp <- tempfile(pattern = ".mariposa-", tmpdir = dir,
                   fileext = if (nzchar(ext)) paste0(".", ext) else "")

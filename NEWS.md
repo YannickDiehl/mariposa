@@ -238,6 +238,10 @@
   (n - 1)/n; standardized values change slightly. The computation no longer
   builds an n x n matrix and works for large samples.
 
+* `write_spss()`, `write_stata()`, `write_xpt()` and `write_xlsx()` say so
+  when the directory cannot be written to, instead of failing on a
+  temporary file name.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

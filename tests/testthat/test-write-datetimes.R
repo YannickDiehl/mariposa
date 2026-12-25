@@ -58,7 +58,7 @@ test_that("the clock time conversion keeps fractions, NA and attributes", {
   expect_identical(attr(y, "tzone"), "UTC")
   expect_identical(attr(y, "label"), "lab")
   expect_identical(clock(y), clock(x))
-  expect_equal(as.numeric(y)[1] %% 1, 0.25, tolerance = 1e-6)
+  expect_equal(round(as.numeric(y)[1] %% 1, 6), 0.25)
   expect_true(is.na(y[2]))
 })
 

@@ -96,6 +96,16 @@ test_that("writing into a missing directory gives a clear error", {
                "does not exist")
 })
 
+test_that("a directory without write permission gives a clear error", {
+  skip_on_os("windows")
+  dir <- withr::local_tempdir()
+  Sys.chmod(dir, "0555")
+  on.exit(Sys.chmod(dir, "0755"), add = TRUE)
+  skip_if(file.access(dir, 2L) == 0L, "running with write access everywhere")
+  expect_error(write_spss(data.frame(a = 1), file.path(dir, "x.sav")),
+               "no permission")
+})
+
 test_that("write_stata() checks variable names before writing", {
   f <- withr::local_tempfile(fileext = ".dta")
   df <- data.frame(int = 1, `a b` = 2, str12 = 3, ok = 4, `_cons` = 5,
