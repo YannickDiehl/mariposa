@@ -52,7 +52,7 @@ check_percentiles <- function(res, var, expected, label) {
 test_that("X1: weighted percentiles of aggregated counts match SPSS", {
   d <- audit_csv("pct_agg.csv")
   r <- describe(d, x, weights = w, show = c("median", "quantiles"))$results
-  # audit_checks_output.txt:28-33 (FREQUENCIES); EXAMINE HAVERAGE :68-71
+  # audit_checks_output.txt:27-32 (FREQUENCIES); EXAMINE HAVERAGE :65-71
   # prints the same 1.0000 2.0000 3.0000
   check_percentiles(r, "x", c(N = 30, Missing = 0, Median = 2, Q25 = 1,
                               Q50 = 2, Q75 = 3), "X1 FREQUENCIES")
@@ -69,7 +69,7 @@ test_that("X1: weighted percentiles of aggregated counts match SPSS", {
 test_that("X2: a percentile above the last cumulative weight is NA as in SPSS", {
   d <- audit_csv("pct_two.csv")
   r <- describe(d, x, weights = w, show = c("median", "quantiles"))$results
-  # audit_checks_output.txt:99-104: N 3, Median 2, P25 1, P50 2, P75 "."
+  # audit_checks_output.txt:100-105: N 3, Median 2, P25 1, P50 2, P75 "."
   check_percentiles(r, "x", c(N = 3, Missing = 0, Median = 2, Q25 = 1,
                               Q50 = 2), "X2")
   # SPSS prints system-missing for P75: tp = 4 * .75 = 3 reaches W = 3
@@ -84,7 +84,7 @@ x3_probs <- c(0.10, 0.25, 0.50, 0.75, 0.90)
 
 test_that("X3: weighted percentiles with integer weights match SPSS", {
   d <- audit_csv("pct_mix.csv")
-  # audit_checks_output.txt:127-134 (WEIGHT BY w)
+  # audit_checks_output.txt:133-140 (WEIGHT BY w)
   expected <- c(N = 81, Missing = 0, Median = 50, Q10 = 42, Q25 = 45.5,
                 Q50 = 50, Q75 = 54, Q90 = 62)
   r <- describe(d, x, weights = w, show = c("median", "quantiles"),
@@ -105,7 +105,7 @@ test_that("X3: weighted percentiles with integer weights match SPSS", {
 
 test_that("X3: weighted percentiles with fractional weights match SPSS", {
   d <- audit_csv("pct_mix.csv")
-  # audit_checks_output.txt:156-163 (WEIGHT BY wf)
+  # audit_checks_output.txt:168-175 (WEIGHT BY wf)
   expected <- c(N = 67, Missing = 0, Median = 49.03, Q10 = 41, Q25 = 43,
                 Q50 = 49.03, Q75 = 54, Q90 = 67.37)
   r <- describe(d, x, weights = wf, show = c("median", "quantiles"),
@@ -127,7 +127,7 @@ test_that("X3: weighted percentiles with fractional weights match SPSS", {
 # ---- X4: survey_data by region x gender (sampling_weight) ------------------
 
 test_that("X4: grouped weighted percentiles of survey_data match SPSS", {
-  # audit_checks_output.txt:190-213 (SPLIT FILE LAYERED BY region gender)
+  # audit_checks_output.txt:202-227 (SPLIT FILE LAYERED BY region gender)
   spss_x4 <- list(
     "East.Male" = list(
       age    = c(N = 249, Missing = 0, Median = 52, Q25 = 39, Q50 = 52, Q75 = 64),

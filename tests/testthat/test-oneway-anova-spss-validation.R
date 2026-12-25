@@ -1530,6 +1530,19 @@ spss_oneway32 <- list(
       c("Total", "3217.428", "2420")                                    # reference_gaps_output.txt:65
     ),
     welch = c("64.489", "3", "1229.456", ".000")                        # reference_gaps_output.txt:72
+  ),
+  # ONEWAY y BY g /STATISTICS=HOMOGENEITY under WEIGHT BY w (integer weights)
+  X7 = list(
+    data = "levene_med", dv = "y", group = "g", weights = "w",
+    desc = list(),
+    levene = list(mean = c("15.279", "2", "181", ".000"),     # audit_checks_output.txt:436
+                  median = c("13.399", "2", "181", ".000")),  # audit_checks_output.txt:437
+    anova = list(
+      c("Between Groups", "2190.828", "2", "1095.414", "41.620", ".000"),  # audit_checks_output.txt:446
+      c("Within Groups", "4763.762", "181", "26.319"),                     # audit_checks_output.txt:447
+      c("Total", "6954.590", "183")                                        # audit_checks_output.txt:448
+    ),
+    welch = NULL
   )
 )
 
@@ -1594,4 +1607,8 @@ assert_oneway32 <- function(id) {
 
 test_that("SPSS 32 S9a: unweighted ONEWAY with Levene (k = 4) and Welch", {
   assert_oneway32("S9a")
+})
+
+test_that("SPSS 32 X7: weighted ONEWAY (integer weights) Levene and ANOVA", {
+  assert_oneway32("X7")
 })
