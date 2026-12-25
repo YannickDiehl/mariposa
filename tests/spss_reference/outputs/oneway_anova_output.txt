@@ -19,18 +19,20 @@ Descriptives
 ANOVA
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
-                Sum of Squares df   Mean Square F      Sig. 
- Between Groups 247.347        3    82.449      67.096 .000 
- Within Groups  2970.080       2417 1.229                   
- Total          3217.428       2420                         
+                Sum of Squares df   Mean Square F      Sig.(a) 
+ Between Groups 247.347        3    82.449      67.096 .000    
+ Within Groups  2970.080       2417 1.229                      
+ Total          3217.428       2420                            
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
-                Statistic(a) df1 df2      Sig. 
- Welch          64.489       3   1229.456 .000 
- Brown-Forsythe 71.350       3   2338.259 .000 
-a Asymptotically F distributed.
+                Statistic(b) df1 df2      Sig.(a) 
+ Welch          64.489       3   1229.456 .000    
+ Brown-Forsythe 71.350       3   2338.259 .000    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 1b ===========
 
@@ -51,18 +53,20 @@ Descriptives
 ANOVA
  Monthly household income (EUR) 
 
-                Sum of Squares df   Mean Square   F       Sig. 
- Between Groups 1752783281.470 3    584261093.824 466.494 .000 
- Within Groups  2732847885.046 2182 1252450.910                
- Total          4485631166.515 2185                            
+                Sum of Squares df   Mean Square   F       Sig.(a) 
+ Between Groups 1752783281.470 3    584261093.824 466.494 .000    
+ Within Groups  2732847885.046 2182 1252450.910                   
+ Total          4485631166.515 2185                               
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Monthly household income (EUR) 
 
-                Statistic(a) df1 df2      Sig. 
- Welch          418.250      3   978.181  .000 
- Brown-Forsythe 389.062      3   1108.912 .000 
-a Asymptotically F distributed.
+                Statistic(b) df1 df2      Sig.(a) 
+ Welch          418.250      3   978.181  .000    
+ Brown-Forsythe 389.062      3   1108.912 .000    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 1c ===========
 
@@ -83,18 +87,20 @@ Descriptives
 ANOVA
  Age in years 
 
-                Sum of Squares df   Mean Square F     Sig. 
- Between Groups 1254.099       3    418.033     1.451 .226 
- Within Groups  718920.751     2496 288.029                
- Total          720174.850     2499                        
+                Sum of Squares df   Mean Square F     Sig.(a) 
+ Between Groups 1254.099       3    418.033     1.451 .226    
+ Within Groups  718920.751     2496 288.029                   
+ Total          720174.850     2499                           
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Age in years 
 
-                Statistic(a) df1 df2      Sig. 
- Welch          1.464        3   1228.520 .223 
- Brown-Forsythe 1.456        3   2231.803 .225 
-a Asymptotically F distributed.
+                Statistic(b) df1 df2      Sig.(a) 
+ Welch          1.464        3   1228.520 .223    
+ Brown-Forsythe 1.456        3   2231.803 .225    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 1d ===========
 
@@ -123,27 +129,29 @@ Descriptives
 
 ANOVA
 
-                                    Sum of Squares df   Mean Square F    Sig. 
- Trust in government Between Groups 1.753          3    .584        .431 .731 
- (1=none,            Within Groups  3182.484       2350 1.354                 
- 5=complete)         Total          3184.237       2353                       
- Trust in media      Between Groups 3.662          3    1.221       .902 .439 
- (1=none,            Within Groups  3198.645       2363 1.354                 
- 5=complete)         Total          3202.308       2366                       
- Trust in science    Between Groups 1.918          3    .639        .605 .612 
- (1=none,            Within Groups  2529.658       2394 1.057                 
- 5=complete)         Total          2531.576       2397                       
+                                    Sum of Squares df   Mean Square F    Sig.(a) 
+ Trust in government Between Groups 1.753          3    .584        .431 .731    
+ (1=none,            Within Groups  3182.484       2350 1.354                    
+ 5=complete)         Total          3184.237       2353                          
+ Trust in media      Between Groups 3.662          3    1.221       .902 .439    
+ (1=none,            Within Groups  3198.645       2363 1.354                    
+ 5=complete)         Total          3202.308       2366                          
+ Trust in science    Between Groups 1.918          3    .639        .605 .612    
+ (1=none,            Within Groups  2529.658       2394 1.057                    
+ 5=complete)         Total          2531.576       2397                          
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
 
-                                     Statistic(a) df1 df2      Sig. 
- Trust in government  Welch          .431         3   1155.612 .731 
- (1=none, 5=complete) Brown-Forsythe .432         3   2094.438 .730 
- Trust in media       Welch          .901         3   1161.543 .440 
- (1=none, 5=complete) Brown-Forsythe .904         3   2103.412 .438 
- Trust in science     Welch          .605         3   1185.828 .612 
- (1=none, 5=complete) Brown-Forsythe .613         3   2171.092 .607 
-a Asymptotically F distributed.
+                                     Statistic(b) df1 df2      Sig.(a) 
+ Trust in government  Welch          .431         3   1155.612 .731    
+ (1=none, 5=complete) Brown-Forsythe .432         3   2094.438 .730    
+ Trust in media       Welch          .901         3   1161.543 .440    
+ (1=none, 5=complete) Brown-Forsythe .904         3   2103.412 .438    
+ Trust in science     Welch          .605         3   1185.828 .612    
+ (1=none, 5=complete) Brown-Forsythe .613         3   2171.092 .607    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 1e ===========
 
@@ -165,18 +173,20 @@ Descriptives
 ANOVA
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
-                Sum of Squares df   Mean Square F     Sig. 
- Between Groups 11.197         4    2.799       2.109 .077 
- Within Groups  3206.230       2416 1.327                  
- Total          3217.428       2420                        
+                Sum of Squares df   Mean Square F     Sig.(a) 
+ Between Groups 11.197         4    2.799       2.109 .077    
+ Within Groups  3206.230       2416 1.327                     
+ Total          3217.428       2420                           
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
-                Statistic(a) df1 df2     Sig. 
- Welch          2.809        4   301.749 .026 
- Brown-Forsythe 2.405        4   696.897 .048 
-a Asymptotically F distributed.
+                Statistic(b) df1 df2     Sig.(a) 
+ Welch          2.809        4   301.749 .026    
+ Brown-Forsythe 2.405        4   696.897 .048    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 1f ===========
 
@@ -198,18 +208,20 @@ Descriptives
 ANOVA
  Monthly household income (EUR) 
 
-                Sum of Squares df   Mean Square  F     Sig. 
- Between Groups 53471553.510   4    13367888.377 6.578 .000 
- Within Groups  4432159613.005 2181 2032168.553             
- Total          4485631166.515 2185                         
+                Sum of Squares df   Mean Square  F     Sig.(a) 
+ Between Groups 53471553.510   4    13367888.377 6.578 .000    
+ Within Groups  4432159613.005 2181 2032168.553                
+ Total          4485631166.515 2185                            
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Monthly household income (EUR) 
 
-                Statistic(a) df1 df2     Sig. 
- Welch          6.855        4   263.672 .000 
- Brown-Forsythe 7.085        4   517.902 .000 
-a Asymptotically F distributed.
+                Statistic(b) df1 df2     Sig.(a) 
+ Welch          6.855        4   263.672 .000    
+ Brown-Forsythe 7.085        4   517.902 .000    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== WEIGHTED / UNGROUPED ===========
 
@@ -232,18 +244,20 @@ Descriptives
 ANOVA
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
-                Sum of Squares df   Mean Square F      Sig. 
- Between Groups 241.130        3    80.377      65.333 .000 
- Within Groups  2992.019       2432 1.230                   
- Total          3233.149       2435                         
+                Sum of Squares df   Mean Square F      Sig.(a) 
+ Between Groups 241.130        3    80.377      65.333 .000    
+ Within Groups  2992.019       2432 1.230                      
+ Total          3233.149       2435                            
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
-                Statistic(a) df1 df2      Sig. 
- Welch          62.636       3   1216.114 .000 
- Brown-Forsythe 69.524       3   2326.240 .000 
-a Asymptotically F distributed.
+                Statistic(b) df1 df2      Sig.(a) 
+ Welch          62.636       3   1216.114 .000    
+ Brown-Forsythe 69.524       3   2326.240 .000    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 2b ===========
 
@@ -264,18 +278,20 @@ Descriptives
 ANOVA
  Monthly household income (EUR) 
 
-                Sum of Squares df   Mean Square   F       Sig. 
- Between Groups 1726289512.505 3    575429837.502 462.115 .000 
- Within Groups  2734479255.792 2196 1245209.133                
- Total          4460768768.296 2199                            
+                Sum of Squares df   Mean Square   F       Sig.(a) 
+ Between Groups 1726289512.505 3    575429837.502 462.115 .000    
+ Within Groups  2734479255.792 2196 1245209.133                   
+ Total          4460768768.296 2199                               
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Monthly household income (EUR) 
 
-                Statistic(a) df1 df2      Sig. 
- Welch          413.705      3   969.609  .000 
- Brown-Forsythe 381.378      3   1072.584 .000 
-a Asymptotically F distributed.
+                Statistic(b) df1 df2      Sig.(a) 
+ Welch          413.705      3   969.609  .000    
+ Brown-Forsythe 381.378      3   1072.584 .000    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 2c ===========
 
@@ -296,18 +312,20 @@ Descriptives
 ANOVA
  Age in years 
 
-                Sum of Squares df   Mean Square F     Sig. 
- Between Groups 964.501        3    321.500     1.102 .347 
- Within Groups  733082.646     2512 291.832                
- Total          734047.147     2515                        
+                Sum of Squares df   Mean Square F     Sig.(a) 
+ Between Groups 964.501        3    321.500     1.102 .347    
+ Within Groups  733082.646     2512 291.832                   
+ Total          734047.147     2515                           
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Age in years 
 
-                Statistic(a) df1 df2      Sig. 
- Welch          1.109        3   1215.388 .344 
- Brown-Forsythe 1.104        3   2206.481 .346 
-a Asymptotically F distributed.
+                Statistic(b) df1 df2      Sig.(a) 
+ Welch          1.109        3   1215.388 .344    
+ Brown-Forsythe 1.104        3   2206.481 .346    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 2d ===========
 
@@ -336,27 +354,29 @@ Descriptives
 
 ANOVA
 
-                                    Sum of Squares df   Mean Square F    Sig. 
- Trust in government Between Groups 1.649          3    .550        .406 .749 
- (1=none,            Within Groups  3206.580       2366 1.355                 
- 5=complete)         Total          3208.229       2369                       
- Trust in media      Between Groups 3.233          3    1.078       .792 .498 
- (1=none,            Within Groups  3235.507       2377 1.361                 
- 5=complete)         Total          3238.740       2380                       
- Trust in science    Between Groups 1.777          3    .592        .561 .641 
- (1=none,            Within Groups  2543.405       2409 1.056                 
- 5=complete)         Total          2545.183       2412                       
+                                    Sum of Squares df   Mean Square F    Sig.(a) 
+ Trust in government Between Groups 1.649          3    .550        .406 .749    
+ (1=none,            Within Groups  3206.580       2366 1.355                    
+ 5=complete)         Total          3208.229       2369                          
+ Trust in media      Between Groups 3.233          3    1.078       .792 .498    
+ (1=none,            Within Groups  3235.507       2377 1.361                    
+ 5=complete)         Total          3238.740       2380                          
+ Trust in science    Between Groups 1.777          3    .592        .561 .641    
+ (1=none,            Within Groups  2543.405       2409 1.056                    
+ 5=complete)         Total          2545.183       2412                          
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
 
-                                     Statistic(a) df1 df2      Sig. 
- Trust in government  Welch          .406         3   1145.159 .749 
- (1=none, 5=complete) Brown-Forsythe .407         3   2084.419 .748 
- Trust in media       Welch          .788         3   1149.996 .501 
- (1=none, 5=complete) Brown-Forsythe .794         3   2080.548 .497 
- Trust in science     Welch          .563         3   1174.013 .639 
- (1=none, 5=complete) Brown-Forsythe .569         3   2155.067 .636 
-a Asymptotically F distributed.
+                                     Statistic(b) df1 df2      Sig.(a) 
+ Trust in government  Welch          .406         3   1145.159 .749    
+ (1=none, 5=complete) Brown-Forsythe .407         3   2084.419 .748    
+ Trust in media       Welch          .788         3   1149.996 .501    
+ (1=none, 5=complete) Brown-Forsythe .794         3   2080.548 .497    
+ Trust in science     Welch          .563         3   1174.013 .639    
+ (1=none, 5=complete) Brown-Forsythe .569         3   2155.067 .636    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 2e ===========
 
@@ -378,18 +398,20 @@ Descriptives
 ANOVA
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
-                Sum of Squares df   Mean Square F     Sig. 
- Between Groups 11.176         4    2.794       2.108 .077 
- Within Groups  3221.973       2431 1.325                  
- Total          3233.149       2435                        
+                Sum of Squares df   Mean Square F     Sig.(a) 
+ Between Groups 11.176         4    2.794       2.108 .077    
+ Within Groups  3221.973       2431 1.325                     
+ Total          3233.149       2435                           
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
-                Statistic(a) df1 df2     Sig. 
- Welch          2.737        4   305.915 .029 
- Brown-Forsythe 2.398        4   703.846 .049 
-a Asymptotically F distributed.
+                Statistic(b) df1 df2     Sig.(a) 
+ Welch          2.737        4   305.915 .029    
+ Brown-Forsythe 2.398        4   703.846 .049    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 2f ===========
 
@@ -411,18 +433,20 @@ Descriptives
 ANOVA
  Monthly household income (EUR) 
 
-                Sum of Squares df   Mean Square  F     Sig. 
- Between Groups 58127400.293   4    14531850.073 7.245 .000 
- Within Groups  4402641368.002 2195 2005759.165             
- Total          4460768768.296 2199                         
+                Sum of Squares df   Mean Square  F     Sig.(a) 
+ Between Groups 58127400.293   4    14531850.073 7.245 .000    
+ Within Groups  4402641368.002 2195 2005759.165                
+ Total          4460768768.296 2199                            
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Monthly household income (EUR) 
 
-                Statistic(a) df1 df2     Sig. 
- Welch          7.555        4   267.828 .000 
- Brown-Forsythe 7.787        4   523.910 .000 
-a Asymptotically F distributed.
+                Statistic(b) df1 df2     Sig.(a) 
+ Welch          7.555        4   267.828 .000    
+ Brown-Forsythe 7.787        4   523.910 .000    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== UNWEIGHTED / GROUPED ===========
 
@@ -450,23 +474,25 @@ Descriptives
 ANOVA
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
- Region (East/West)                Sum of Squares df   Mean Square F      Sig. 
- East               Between Groups 29.235         3    9.745       6.950  .000 
-                    Within Groups  646.390        461  1.402                   
-                    Total          675.626        464                          
- West               Between Groups 221.625        3    73.875      62.153 .000 
-                    Within Groups  2320.132       1952 1.189                   
-                    Total          2541.756       1955                         
+ Region (East/West)                Sum of Squares df   Mean Square F      Sig.(a) 
+ East               Between Groups 29.235         3    9.745       6.950  .000    
+                    Within Groups  646.390        461  1.402                      
+                    Total          675.626        464                             
+ West               Between Groups 221.625        3    73.875      62.153 .000    
+                    Within Groups  2320.132       1952 1.189                      
+                    Total          2541.756       1955                            
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
- Region (East/West)                Statistic(a) df1 df2      Sig. 
- East               Welch          6.682        3   233.415  .000 
-                    Brown-Forsythe 7.454        3   446.214  .000 
- West               Welch          59.852       3   992.905  .000 
-                    Brown-Forsythe 65.938       3   1885.351 .000 
-a Asymptotically F distributed.
+ Region (East/West)                Statistic(b) df1 df2      Sig.(a) 
+ East               Welch          6.682        3   233.415  .000    
+                    Brown-Forsythe 7.454        3   446.214  .000    
+ West               Welch          59.852       3   992.905  .000    
+                    Brown-Forsythe 65.938       3   1885.351 .000    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 3b ===========
 
@@ -492,23 +518,25 @@ Descriptives
 ANOVA
  Monthly household income (EUR) 
 
- Region (East/West)                Sum of Squares df   Mean Square   F       Sig. 
- East               Between Groups 286346600.540  3    95448866.847  75.558  .000 
-                    Within Groups  536883329.531  425  1263254.893                
-                    Total          823229930.070  428                             
- West               Between Groups 1471355044.129 3    490451681.376 392.398 .000 
-                    Within Groups  2191045012.787 1753 1249883.065                
-                    Total          3662400056.916 1756                            
+ Region (East/West)                Sum of Squares df   Mean Square   F       Sig.(a) 
+ East               Between Groups 286346600.540  3    95448866.847  75.558  .000    
+                    Within Groups  536883329.531  425  1263254.893                   
+                    Total          823229930.070  428                                
+ West               Between Groups 1471355044.129 3    490451681.376 392.398 .000    
+                    Within Groups  2191045012.787 1753 1249883.065                   
+                    Total          3662400056.916 1756                               
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Monthly household income (EUR) 
 
- Region (East/West)                Statistic(a) df1 df2     Sig. 
- East               Welch          64.226       3   183.963 .000 
-                    Brown-Forsythe 62.184       3   222.358 .000 
- West               Welch          356.580      3   790.232 .000 
-                    Brown-Forsythe 327.565      3   880.864 .000 
-a Asymptotically F distributed.
+ Region (East/West)                Statistic(b) df1 df2     Sig.(a) 
+ East               Welch          64.226       3   183.963 .000    
+                    Brown-Forsythe 62.184       3   222.358 .000    
+ West               Welch          356.580      3   790.232 .000    
+                    Brown-Forsythe 327.565      3   880.864 .000    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 3c ===========
 
@@ -534,23 +562,25 @@ Descriptives
 ANOVA
  Age in years 
 
- Region (East/West)                Sum of Squares df   Mean Square F     Sig. 
- East               Between Groups 865.612        3    288.537     .951  .416 
-                    Within Groups  146011.943     481  303.559                
-                    Total          146877.555     484                         
- West               Between Groups 1376.231       3    458.744     1.616 .184 
-                    Within Groups  570875.072     2011 283.876                
-                    Total          572251.303     2014                        
+ Region (East/West)                Sum of Squares df   Mean Square F     Sig.(a) 
+ East               Between Groups 865.612        3    288.537     .951  .416    
+                    Within Groups  146011.943     481  303.559                   
+                    Total          146877.555     484                            
+ West               Between Groups 1376.231       3    458.744     1.616 .184    
+                    Within Groups  570875.072     2011 283.876                   
+                    Total          572251.303     2014                           
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Age in years 
 
- Region (East/West)                Statistic(a) df1 df2      Sig. 
- East               Welch          .935         3   233.459  .425 
-                    Brown-Forsythe .941         3   419.083  .421 
- West               Welch          1.642        3   992.155  .178 
-                    Brown-Forsythe 1.627        3   1809.455 .181 
-a Asymptotically F distributed.
+ Region (East/West)                Statistic(b) df1 df2      Sig.(a) 
+ East               Welch          .935         3   233.459  .425    
+                    Brown-Forsythe .941         3   419.083  .421    
+ West               Welch          1.642        3   992.155  .178    
+                    Brown-Forsythe 1.627        3   1809.455 .181    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 3d ===========
 
@@ -578,23 +608,25 @@ Descriptives
 ANOVA
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
- Region (East/West)                Sum of Squares df   Mean Square F     Sig. 
- East               Between Groups 4.284          4    1.071       .734  .569 
-                    Within Groups  671.342        460  1.459                  
-                    Total          675.626        464                         
- West               Between Groups 9.961          4    2.490       1.919 .105 
-                    Within Groups  2531.795       1951 1.298                  
-                    Total          2541.756       1955                        
+ Region (East/West)                Sum of Squares df   Mean Square F     Sig.(a) 
+ East               Between Groups 4.284          4    1.071       .734  .569    
+                    Within Groups  671.342        460  1.459                     
+                    Total          675.626        464                            
+ West               Between Groups 9.961          4    2.490       1.919 .105    
+                    Within Groups  2531.795       1951 1.298                     
+                    Total          2541.756       1955                           
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
- Region (East/West)                Statistic(a) df1 df2     Sig. 
- East               Welch          .766         4   42.132  .554 
-                    Brown-Forsythe .657         4   68.517  .624 
- West               Welch          3.075        4   256.259 .017 
-                    Brown-Forsythe 2.290        4   604.458 .058 
-a Asymptotically F distributed.
+ Region (East/West)                Statistic(b) df1 df2     Sig.(a) 
+ East               Welch          .766         4   42.132  .554    
+                    Brown-Forsythe .657         4   68.517  .624    
+ West               Welch          3.075        4   256.259 .017    
+                    Brown-Forsythe 2.290        4   604.458 .058    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== WEIGHTED / GROUPED ===========
 
@@ -622,23 +654,25 @@ Descriptives
 ANOVA
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
- Region (East/West)                Sum of Squares df   Mean Square F      Sig. 
- East               Between Groups 28.855         3    9.618       6.868  .000 
-                    Within Groups  676.447        483  1.401                   
-                    Total          705.302        486                          
- West               Between Groups 216.014        3    72.005      60.548 .000 
-                    Within Groups  2311.831       1944 1.189                   
-                    Total          2527.845       1947                         
+ Region (East/West)                Sum of Squares df   Mean Square F      Sig.(a) 
+ East               Between Groups 28.855         3    9.618       6.868  .000    
+                    Within Groups  676.447        483  1.401                      
+                    Total          705.302        486                             
+ West               Between Groups 216.014        3    72.005      60.548 .000    
+                    Within Groups  2311.831       1944 1.189                      
+                    Total          2527.845       1947                            
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
- Region (East/West)                Statistic(a) df1 df2      Sig. 
- East               Welch          6.621        3   245.073  .000 
-                    Brown-Forsythe 7.347        3   468.359  .000 
- West               Welch          58.124       3   967.680  .000 
-                    Brown-Forsythe 64.354       3   1850.574 .000 
-a Asymptotically F distributed.
+ Region (East/West)                Statistic(b) df1 df2      Sig.(a) 
+ East               Welch          6.621        3   245.073  .000    
+                    Brown-Forsythe 7.347        3   468.359  .000    
+ West               Welch          58.124       3   967.680  .000    
+                    Brown-Forsythe 64.354       3   1850.574 .000    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 4b ===========
 
@@ -664,23 +698,25 @@ Descriptives
 ANOVA
  Monthly household income (EUR) 
 
- Region (East/West)                Sum of Squares df   Mean Square   F       Sig. 
- East               Between Groups 295185395.664  3    98395131.888  76.917  .000 
-                    Within Groups  569260669.071  445  1279237.459                
-                    Total          864446064.734  448                             
- West               Between Groups 1436187402.137 3    478729134.046 387.201 .000 
-                    Within Groups  2159960586.534 1747 1236382.706                
-                    Total          3596147988.671 1750                            
+ Region (East/West)                Sum of Squares df   Mean Square   F       Sig.(a) 
+ East               Between Groups 295185395.664  3    98395131.888  76.917  .000    
+                    Within Groups  569260669.071  445  1279237.459                   
+                    Total          864446064.734  448                                
+ West               Between Groups 1436187402.137 3    478729134.046 387.201 .000    
+                    Within Groups  2159960586.534 1747 1236382.706                   
+                    Total          3596147988.671 1750                               
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Monthly household income (EUR) 
 
- Region (East/West)                Statistic(a) df1 df2     Sig. 
- East               Welch          65.650       3   194.051 .000 
-                    Brown-Forsythe 63.348       3   227.995 .000 
- West               Welch          351.163      3   771.507 .000 
-                    Brown-Forsythe 318.929      3   838.672 .000 
-a Asymptotically F distributed.
+ Region (East/West)                Statistic(b) df1 df2     Sig.(a) 
+ East               Welch          65.650       3   194.051 .000    
+                    Brown-Forsythe 63.348       3   227.995 .000    
+ West               Welch          351.163      3   771.507 .000    
+                    Brown-Forsythe 318.929      3   838.672 .000    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 4c ===========
 
@@ -706,23 +742,25 @@ Descriptives
 ANOVA
  Age in years 
 
- Region (East/West)                Sum of Squares df   Mean Square F     Sig. 
- East               Between Groups 1189.911       3    396.637     1.283 .279 
-                    Within Groups  156097.339     505  309.104                
-                    Total          157287.250     508                         
- West               Between Groups 1131.554       3    377.185     1.317 .267 
-                    Within Groups  573644.048     2003 286.392                
-                    Total          574775.602     2006                        
+ Region (East/West)                Sum of Squares df   Mean Square F     Sig.(a) 
+ East               Between Groups 1189.911       3    396.637     1.283 .279    
+                    Within Groups  156097.339     505  309.104                   
+                    Total          157287.250     508                            
+ West               Between Groups 1131.554       3    377.185     1.317 .267    
+                    Within Groups  573644.048     2003 286.392                   
+                    Total          574775.602     2006                           
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Age in years 
 
- Region (East/West)                Statistic(a) df1 df2      Sig. 
- East               Welch          1.274        3   245.463  .284 
-                    Brown-Forsythe 1.269        3   438.044  .285 
- West               Welch          1.348        3   967.532  .257 
-                    Brown-Forsythe 1.327        3   1769.573 .264 
-a Asymptotically F distributed.
+ Region (East/West)                Statistic(b) df1 df2      Sig.(a) 
+ East               Welch          1.274        3   245.463  .284    
+                    Brown-Forsythe 1.269        3   438.044  .285    
+ West               Welch          1.348        3   967.532  .257    
+                    Brown-Forsythe 1.327        3   1769.573 .264    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== Test 4d ===========
 
@@ -750,23 +788,25 @@ Descriptives
 ANOVA
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
- Region (East/West)                Sum of Squares df   Mean Square F     Sig. 
- East               Between Groups 5.568          4    1.392       .959  .430 
-                    Within Groups  699.734        482  1.452                  
-                    Total          705.302        486                         
- West               Between Groups 9.778          4    2.444       1.886 .110 
-                    Within Groups  2518.068       1943 1.296                  
-                    Total          2527.845       1947                        
+ Region (East/West)                Sum of Squares df   Mean Square F     Sig.(a) 
+ East               Between Groups 5.568          4    1.392       .959  .430    
+                    Within Groups  699.734        482  1.452                     
+                    Total          705.302        486                            
+ West               Between Groups 9.778          4    2.444       1.886 .110    
+                    Within Groups  2518.068       1943 1.296                     
+                    Total          2527.845       1947                           
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
- Region (East/West)                Statistic(a) df1 df2     Sig. 
- East               Welch          1.017        4   44.066  .409 
-                    Brown-Forsythe .857         4   70.624  .494 
- West               Welch          3.028        4   258.609 .018 
-                    Brown-Forsythe 2.256        4   607.142 .062 
-a Asymptotically F distributed.
+ Region (East/West)                Statistic(b) df1 df2     Sig.(a) 
+ East               Welch          1.017        4   44.066  .409    
+                    Brown-Forsythe .857         4   70.624  .494    
+ West               Welch          3.028        4   258.609 .018    
+                    Brown-Forsythe 2.256        4   607.142 .062    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 
 =========== ADDITIONAL TEST CASES ===========
 
@@ -789,10 +829,11 @@ Descriptives
 ANOVA
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
-                Sum of Squares df   Mean Square F      Sig. 
- Between Groups 247.347        3    82.449      67.096 .000 
- Within Groups  2970.080       2417 1.229                   
- Total          3217.428       2420                         
+                Sum of Squares df   Mean Square F      Sig.(a) 
+ Between Groups 247.347        3    82.449      67.096 .000    
+ Within Groups  2970.080       2417 1.229                      
+ Total          3217.428       2420                            
+a Confidence Interval: 95%
 
 Post Hoc Tests
 Multiple Comparisons
@@ -834,10 +875,11 @@ Descriptives
 ANOVA
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
-                Sum of Squares df   Mean Square F      Sig. 
- Between Groups 247.347        3    82.449      67.096 .000 
- Within Groups  2970.080       2417 1.229                   
- Total          3217.428       2420                         
+                Sum of Squares df   Mean Square F      Sig.(a) 
+ Between Groups 247.347        3    82.449      67.096 .000    
+ Within Groups  2970.080       2417 1.229                      
+ Total          3217.428       2420                            
+a Confidence Interval: 90%
 
 =========== Test 6b ===========
 
@@ -858,10 +900,11 @@ Descriptives
 ANOVA
  Life satisfaction (1=dissatisfied, 5=satisfied) 
 
-                Sum of Squares df   Mean Square F      Sig. 
- Between Groups 247.347        3    82.449      67.096 .000 
- Within Groups  2970.080       2417 1.229                   
- Total          3217.428       2420                         
+                Sum of Squares df   Mean Square F      Sig.(a) 
+ Between Groups 247.347        3    82.449      67.096 .000    
+ Within Groups  2970.080       2417 1.229                      
+ Total          3217.428       2420                            
+a Confidence Interval: 99%
 
 =========== Test 7 ===========
 
@@ -900,30 +943,32 @@ Descriptives
 
 ANOVA
 
-                                  Sum of Squares df   Mean Square   F       Sig. 
- Life satisfaction Between Groups 247.347        3    82.449        67.096  .000 
- (1=dissatisfied,  Within Groups  2970.080       2417 1.229                      
- 5=satisfied)      Total          3217.428       2420                            
- Monthly household Between Groups 1752783281.470 3    584261093.824 466.494 .000 
- income (EUR)      Within Groups  2732847885.046 2182 1252450.910                
-                   Total          4485631166.515 2185                            
- Age in years      Between Groups 1254.099       3    418.033       1.451   .226 
-                   Within Groups  718920.751     2496 288.029                    
-                   Total          720174.850     2499                            
- Political         Between Groups 2.632          3    .877          .744    .526 
- orientation       Within Groups  2707.203       2295 1.180                      
- (1=left, 5=right) Total          2709.836       2298                            
- Environmental     Between Groups 3.550          3    1.183         .830    .477 
- concern (1=low,   Within Groups  3413.690       2396 1.425                      
- 5=high)           Total          3417.240       2399                            
+                                  Sum of Squares df   Mean Square   F       Sig.(a) 
+ Life satisfaction Between Groups 247.347        3    82.449        67.096  .000    
+ (1=dissatisfied,  Within Groups  2970.080       2417 1.229                         
+ 5=satisfied)      Total          3217.428       2420                               
+ Monthly household Between Groups 1752783281.470 3    584261093.824 466.494 .000    
+ income (EUR)      Within Groups  2732847885.046 2182 1252450.910                   
+                   Total          4485631166.515 2185                               
+ Age in years      Between Groups 1254.099       3    418.033       1.451   .226    
+                   Within Groups  718920.751     2496 288.029                       
+                   Total          720174.850     2499                               
+ Political         Between Groups 2.632          3    .877          .744    .526    
+ orientation       Within Groups  2707.203       2295 1.180                         
+ (1=left, 5=right) Total          2709.836       2298                               
+ Environmental     Between Groups 3.550          3    1.183         .830    .477    
+ concern (1=low,   Within Groups  3413.690       2396 1.425                         
+ 5=high)           Total          3417.240       2399                               
+a Confidence Interval: 95%
 
 Robust Tests of Equality of Means
 
-                                                       Statistic(a) df1 df2      Sig. 
- Life satisfaction (1=dissatisfied, 5=satisfied) Welch 64.489       3   1229.456 .000 
- Monthly household income (EUR)                  Welch 418.250      3   978.181  .000 
- Age in years                                    Welch 1.464        3   1228.520 .223 
- Political orientation (1=left, 5=right)         Welch .722         3   1124.261 .539 
- Environmental concern (1=low, 5=high)           Welch .832         3   1168.306 .476 
-a Asymptotically F distributed.
+                                                       Statistic(b) df1 df2      Sig.(a) 
+ Life satisfaction (1=dissatisfied, 5=satisfied) Welch 64.489       3   1229.456 .000    
+ Monthly household income (EUR)                  Welch 418.250      3   978.181  .000    
+ Age in years                                    Welch 1.464        3   1228.520 .223    
+ Political orientation (1=left, 5=right)         Welch .722         3   1124.261 .539    
+ Environmental concern (1=low, 5=high)           Welch .832         3   1168.306 .476    
+a Confidence Interval: 95%
+b Asymptotically F distributed.
 

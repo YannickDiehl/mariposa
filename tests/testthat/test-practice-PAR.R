@@ -325,7 +325,7 @@ test_that("PAR-21: weighted t-test df displayed as SPSS does", {
   withr::local_options(width = 130)  # the table in one block
   # SPSS T-TEST with WEIGHT BY prints the Student / one-sample df as whole
   # numbers (sum(w) - 2 = 2434.609 -> 2435) and the Welch df with 3
-  # decimals (t_test_output.txt:97, 99 and 82); the computed values stay
+  # decimals (t_test_output.txt:112, 113 and 82); the computed values stay
   # unrounded in $results.
   tt <- t_test(survey_data, life_satisfaction, group = gender,
                weights = sampling_weight)

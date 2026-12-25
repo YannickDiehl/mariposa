@@ -33,15 +33,15 @@ spss_values <- list(
   test_1a_life_age = list(
     n = 2421L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("life_satisfaction", "3.63", "1.153", "2421"),  # linear_regression_output.txt:9
-      c("age", "50.5832", "16.99976", "2421")   # linear_regression_output.txt:10
+      c("life_satisfaction", "3.63", "1.153", "2421"),  # linear_regression_output.txt:11
+      c("age", "50.5832", "16.99976", "2421")   # linear_regression_output.txt:12
     ),
-    R = 0.029, R2 = 0.001, adj_R2 = 0.000,        # linear_regression_output.txt:21
-    se_estimate = 1.153,                          # linear_regression_output.txt:21
+    R = 0.029, R2 = 0.001, adj_R2 = 0.000,        # linear_regression_output.txt:23
+    se_estimate = 1.153,                          # linear_regression_output.txt:23
     anova = list(ss_reg = 2.653, df_reg = 1L, ms_reg = 2.653,
                  ss_res = 3214.775, df_res = 2419L, ms_res = 1.329,
                  ss_tot = 3217.428, df_tot = 2420L,
-                 F = 1.996, p = 0.158),           # linear_regression_output.txt:27-29
+                 F = 1.996, p = 0.158),           # linear_regression_output.txt:29-31
     coefs = list(
       intercept = list(B = 3.727, SE = 0.074, t = 50.663, p = "<.001"),  # :37
       age       = list(B = -0.002, SE = 0.001, Beta = -0.029,
@@ -55,22 +55,22 @@ spss_values <- list(
   test_1b_life_trust = list(
     n = 2066L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("life_satisfaction", "3.66", "1.144", "2066"),  # linear_regression_output.txt:47
-      c("trust_government", "2.62", "1.164", "2066"),  # linear_regression_output.txt:48
-      c("trust_media", "2.42", "1.153", "2066"),  # linear_regression_output.txt:49
-      c("trust_science", "3.62", "1.031", "2066")   # linear_regression_output.txt:50
+      c("life_satisfaction", "3.66", "1.144", "2066"),  # linear_regression_output.txt:51
+      c("trust_government", "2.62", "1.164", "2066"),  # linear_regression_output.txt:52
+      c("trust_media", "2.42", "1.153", "2066"),  # linear_regression_output.txt:53
+      c("trust_science", "3.62", "1.031", "2066")   # linear_regression_output.txt:54
     ),
-    R = 0.041, R2 = 0.002, adj_R2 = 0.000,  # linear_regression_output.txt:70
-    se_estimate = 1.144,  # linear_regression_output.txt:70
+    R = 0.041, R2 = 0.002, adj_R2 = 0.000,  # linear_regression_output.txt:67
+    se_estimate = 1.144,  # linear_regression_output.txt:67
     anova = list(ss_reg = 4.570, df_reg = 3L, ms_reg = 1.523,
                  ss_res = 2699.432, df_res = 2062L, ms_res = 1.309,
                  ss_tot = 2704.002, df_tot = 2065L,
-                 F = 1.164, p = 0.322),  # linear_regression_output.txt:76-78
+                 F = 1.164, p = 0.322),  # linear_regression_output.txt:73-75
     coefs = list(
-      intercept = list(B = 3.675, SE = 0.118, t = 31.054, p = "<.001"),  # linear_regression_output.txt:86
-      trust_government = list(B = -0.008, SE = 0.022, Beta = -0.008, t = -0.361, p = 0.718),  # linear_regression_output.txt:87
-      trust_media = list(B = 0.035, SE = 0.022, Beta = 0.035, t = 1.598, p = 0.110),  # linear_regression_output.txt:88
-      trust_science = list(B = -0.023, SE = 0.024, Beta = -0.021, t = -0.932, p = 0.351)   # linear_regression_output.txt:89
+      intercept = list(B = 3.675, SE = 0.118, t = 31.054, p = "<.001"),  # linear_regression_output.txt:83
+      trust_government = list(B = -0.008, SE = 0.022, Beta = -0.008, t = -0.361, p = 0.718),  # linear_regression_output.txt:84
+      trust_media = list(B = 0.035, SE = 0.022, Beta = 0.035, t = 1.598, p = 0.110),  # linear_regression_output.txt:85
+      trust_science = list(B = -0.023, SE = 0.024, Beta = -0.021, t = -0.932, p = 0.351)   # linear_regression_output.txt:86
     )
   ),
 
@@ -83,18 +83,18 @@ spss_values <- list(
   test_1c_income_multi = list(
     n = 2115L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("income", "3757.6832", "1430.92329", "2115"),  # linear_regression_output.txt:98
-      c("age", "50.8274", "16.99546", "2115"),  # linear_regression_output.txt:99
-      c("education", "2.2388", "1.08408", "2115"),  # linear_regression_output.txt:100
-      c("life_satisfaction", "3.64", "1.148", "2115")   # linear_regression_output.txt:101
+      c("income", "3757.6832", "1430.92329", "2115"),  # linear_regression_output.txt:97
+      c("age", "50.8274", "16.99546", "2115"),  # linear_regression_output.txt:98
+      c("education", "2.2388", "1.08408", "2115"),  # linear_regression_output.txt:99
+      c("life_satisfaction", "3.64", "1.148", "2115")   # linear_regression_output.txt:100
     ),
-    R = 0.686, R2 = 0.471, adj_R2 = 0.470,         # linear_regression_output.txt:120
-    se_estimate = 1041.88947,                      # linear_regression_output.txt:120
+    R = 0.686, R2 = 0.471, adj_R2 = 0.470,         # linear_regression_output.txt:113
+    se_estimate = 1041.88947,                      # linear_regression_output.txt:113
     se_estimate_dp = 5L,                           # printed with 5 decimals
     anova = list(ss_reg = 2036941094.578, df_reg = 3L, ms_reg = 678980364.860,
                  ss_res = 2291561553.177, df_res = 2111L, ms_res = 1085533.659,
                  ss_tot = 4328502647.755, df_tot = 2114L,
-                 F = 625.481, p = "<.001"),        # linear_regression_output.txt:126-128
+                 F = 625.481, p = "<.001"),        # linear_regression_output.txt:119-121
     coefs = list(
       intercept    = list(B = 800.493, SE = 105.893, t = 7.559,  p = "<.001"),  # :136
       age          = list(B = -0.194,  SE = 1.333,   Beta = -0.002,
@@ -113,24 +113,24 @@ spss_values <- list(
   test_1d_life_four = list(
     n = 2017L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("life_satisfaction", "3.63", "1.162", "2017"),  # linear_regression_output.txt:148
-      c("age", "50.4993", "16.99852", "2017"),  # linear_regression_output.txt:149
-      c("environmental_concern", "3.58", "1.194", "2017"),  # linear_regression_output.txt:150
-      c("political_orientation", "2.72", "1.085", "2017"),  # linear_regression_output.txt:151
-      c("trust_government", "2.62", "1.165", "2017")   # linear_regression_output.txt:152
+      c("life_satisfaction", "3.63", "1.162", "2017"),  # linear_regression_output.txt:143
+      c("age", "50.4993", "16.99852", "2017"),  # linear_regression_output.txt:144
+      c("environmental_concern", "3.58", "1.194", "2017"),  # linear_regression_output.txt:145
+      c("political_orientation", "2.72", "1.085", "2017"),  # linear_regression_output.txt:146
+      c("trust_government", "2.62", "1.165", "2017")   # linear_regression_output.txt:147
     ),
-    R = 0.037, R2 = 0.001, adj_R2 = -0.001,  # linear_regression_output.txt:177
-    se_estimate = 1.162,  # linear_regression_output.txt:177
+    R = 0.037, R2 = 0.001, adj_R2 = -0.001,  # linear_regression_output.txt:161
+    se_estimate = 1.162,  # linear_regression_output.txt:161
     anova = list(ss_reg = 3.773, df_reg = 4L, ms_reg = 0.943,
                  ss_res = 2716.201, df_res = 2012L, ms_res = 1.350,
                  ss_tot = 2719.973, df_tot = 2016L,
-                 F = 0.699, p = 0.593),  # linear_regression_output.txt:183-185
+                 F = 0.699, p = 0.593),  # linear_regression_output.txt:167-169
     coefs = list(
-      intercept = list(B = 3.581, SE = 0.187, t = 19.165, p = "<.001"),  # linear_regression_output.txt:193
-      age = list(B = -0.002, SE = 0.002, Beta = -0.023, t = -1.043, p = 0.297),  # linear_regression_output.txt:194
-      environmental_concern = list(B = 0.014, SE = 0.027, Beta = 0.015, t = 0.530, p = 0.596),  # linear_regression_output.txt:195
-      political_orientation = list(B = 0.006, SE = 0.030, Beta = 0.005, t = 0.199, p = 0.843),  # linear_regression_output.txt:196
-      trust_government = list(B = 0.025, SE = 0.022, Beta = 0.026, t = 1.145, p = 0.252)   # linear_regression_output.txt:197
+      intercept = list(B = 3.581, SE = 0.187, t = 19.165, p = "<.001"),  # linear_regression_output.txt:177
+      age = list(B = -0.002, SE = 0.002, Beta = -0.023, t = -1.043, p = 0.297),  # linear_regression_output.txt:178
+      environmental_concern = list(B = 0.014, SE = 0.027, Beta = 0.015, t = 0.530, p = 0.596),  # linear_regression_output.txt:179
+      political_orientation = list(B = 0.006, SE = 0.030, Beta = 0.005, t = 0.199, p = 0.843),  # linear_regression_output.txt:180
+      trust_government = list(B = 0.025, SE = 0.022, Beta = 0.026, t = 1.145, p = 0.252)   # linear_regression_output.txt:181
     )
   ),
 
@@ -141,15 +141,15 @@ spss_values <- list(
   test_2a_life_age_weighted = list(
     n = 2437L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("life_satisfaction", "3.62", "1.152", "2437"),  # linear_regression_output.txt:208
-      c("age", "50.5524", "17.10830", "2437")   # linear_regression_output.txt:209
+      c("life_satisfaction", "3.62", "1.152", "2437"),  # linear_regression_output.txt:194
+      c("age", "50.5524", "17.10830", "2437")   # linear_regression_output.txt:195
     ),
-    R = 0.029, R2 = 0.001, adj_R2 = 0.000,         # linear_regression_output.txt:220
-    se_estimate = 1.152,                           # linear_regression_output.txt:220
+    R = 0.029, R2 = 0.001, adj_R2 = 0.000,         # linear_regression_output.txt:206
+    se_estimate = 1.152,                           # linear_regression_output.txt:206
     anova = list(ss_reg = 2.757, df_reg = 1L, ms_reg = 2.757,
                  ss_res = 3230.392, df_res = 2435L, ms_res = 1.327,
                  ss_tot = 3233.149, df_tot = 2436L,
-                 F = 2.078, p = 0.150),            # linear_regression_output.txt:226-228
+                 F = 2.078, p = 0.150),            # linear_regression_output.txt:212-214
     coefs = list(
       intercept = list(B = 3.724, SE = 0.073, t = 51.152, p = "<.001"),         # :236
       age       = list(B = -0.002, SE = 0.001, Beta = -0.029,
@@ -163,22 +163,22 @@ spss_values <- list(
   test_2b_life_trust_weighted = list(
     n = 2080L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("life_satisfaction", "3.65", "1.143", "2080"),  # linear_regression_output.txt:246
-      c("trust_government", "2.63", "1.164", "2080"),  # linear_regression_output.txt:247
-      c("trust_media", "2.43", "1.156", "2080"),  # linear_regression_output.txt:248
-      c("trust_science", "3.62", "1.032", "2080")   # linear_regression_output.txt:249
+      c("life_satisfaction", "3.65", "1.143", "2080"),  # linear_regression_output.txt:234
+      c("trust_government", "2.63", "1.164", "2080"),  # linear_regression_output.txt:235
+      c("trust_media", "2.43", "1.156", "2080"),  # linear_regression_output.txt:236
+      c("trust_science", "3.62", "1.032", "2080")   # linear_regression_output.txt:237
     ),
-    R = 0.042, R2 = 0.002, adj_R2 = 0.000,  # linear_regression_output.txt:269
-    se_estimate = 1.143,  # linear_regression_output.txt:269
+    R = 0.042, R2 = 0.002, adj_R2 = 0.000,  # linear_regression_output.txt:250
+    se_estimate = 1.143,  # linear_regression_output.txt:250
     anova = list(ss_reg = 4.808, df_reg = 3L, ms_reg = 1.603,
                  ss_res = 2712.928, df_res = 2076L, ms_res = 1.307,
                  ss_tot = 2717.736, df_tot = 2079L,
-                 F = 1.226, p = 0.299),  # linear_regression_output.txt:275-277
+                 F = 1.226, p = 0.299),  # linear_regression_output.txt:256-258
     coefs = list(
-      intercept = list(B = 3.680, SE = 0.118, t = 31.277, p = "<.001"),  # linear_regression_output.txt:285
-      trust_government = list(B = -0.003, SE = 0.022, Beta = -0.004, t = -0.161, p = 0.872),  # linear_regression_output.txt:286
-      trust_media = list(B = 0.034, SE = 0.022, Beta = 0.034, t = 1.567, p = 0.117),  # linear_regression_output.txt:287
-      trust_science = list(B = -0.027, SE = 0.024, Beta = -0.025, t = -1.127, p = 0.260)   # linear_regression_output.txt:288
+      intercept = list(B = 3.680, SE = 0.118, t = 31.277, p = "<.001"),  # linear_regression_output.txt:266
+      trust_government = list(B = -0.003, SE = 0.022, Beta = -0.004, t = -0.161, p = 0.872),  # linear_regression_output.txt:267
+      trust_media = list(B = 0.034, SE = 0.022, Beta = 0.034, t = 1.567, p = 0.117),  # linear_regression_output.txt:268
+      trust_science = list(B = -0.027, SE = 0.024, Beta = -0.025, t = -1.127, p = 0.260)   # linear_regression_output.txt:269
     )
   ),
 
@@ -188,18 +188,18 @@ spss_values <- list(
   test_2c_income_multi_weighted = list(
     n = 2130L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("income", "3747.2961", "1422.77071", "2130"),  # linear_regression_output.txt:297
-      c("age", "50.8075", "17.08223", "2130"),  # linear_regression_output.txt:298
-      c("education", "2.2285", "1.07570", "2130"),  # linear_regression_output.txt:299
-      c("life_satisfaction", "3.64", "1.147", "2130")   # linear_regression_output.txt:300
+      c("income", "3747.2961", "1422.77071", "2130"),  # linear_regression_output.txt:280
+      c("age", "50.8075", "17.08223", "2130"),  # linear_regression_output.txt:281
+      c("education", "2.2285", "1.07570", "2130"),  # linear_regression_output.txt:282
+      c("life_satisfaction", "3.64", "1.147", "2130")   # linear_regression_output.txt:283
     ),
-    R = 0.686, R2 = 0.470, adj_R2 = 0.469,         # linear_regression_output.txt:319
-    se_estimate = 1036.28697,                      # linear_regression_output.txt:319
+    R = 0.686, R2 = 0.470, adj_R2 = 0.469,         # linear_regression_output.txt:296
+    se_estimate = 1036.28697,                      # linear_regression_output.txt:296
     se_estimate_dp = 5L,                           # printed with 5 decimals
     anova = list(ss_reg = 2026419335.048, df_reg = 3L, ms_reg = 675473111.683,
                  ss_res = 2282895332.715, df_res = 2126L, ms_res = 1073890.693,
                  ss_tot = 4309314667.763, df_tot = 2129L,
-                 F = 628.996, p = "<.001"),        # linear_regression_output.txt:325-327
+                 F = 628.996, p = "<.001"),        # linear_regression_output.txt:302-304
     coefs = list(
       intercept    = list(B = 784.981, SE = 104.720, t = 7.496,  p = "<.001"),  # :335
       age          = list(B = -0.110,  SE = 1.315,   Beta = -0.001,
@@ -217,8 +217,8 @@ spss_values <- list(
   test_3a_grouped_east = list(
     n = 465L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("life_satisfaction", "3.62", "1.207", "465"),  # linear_regression_output.txt:349
-      c("age", "51.8860", "17.43553", "465")   # linear_regression_output.txt:350
+      c("life_satisfaction", "3.62", "1.207", "465"),  # linear_regression_output.txt:328
+      c("age", "51.8860", "17.43553", "465")   # linear_regression_output.txt:329
     ),
     R = 0.043, R2 = 0.002, adj_R2 = 0.000, se_estimate = 1.207,   # :367
     anova = list(ss_reg = 1.276, df_reg = 1L, ms_reg = 1.276,
@@ -235,8 +235,8 @@ spss_values <- list(
   test_3a_grouped_west = list(
     n = 1956L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("life_satisfaction", "3.63", "1.140", "1956"),  # linear_regression_output.txt:351
-      c("age", "50.2735", "16.88427", "1956")   # linear_regression_output.txt:352
+      c("life_satisfaction", "3.63", "1.140", "1956"),  # linear_regression_output.txt:330
+      c("age", "50.2735", "16.88427", "1956")   # linear_regression_output.txt:331
     ),
     R = 0.025, R2 = 0.001, adj_R2 = 0.000, se_estimate = 1.140,   # :368
     anova = list(ss_reg = 1.556, df_reg = 1L, ms_reg = 1.556,
@@ -256,44 +256,44 @@ spss_values <- list(
   test_3b_grouped_east = list(
     n = 404L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("life_satisfaction", "3.64", "1.211", "404"),  # linear_regression_output.txt:399
-      c("trust_government", "2.63", "1.173", "404"),  # linear_regression_output.txt:400
-      c("trust_media", "2.40", "1.092", "404"),  # linear_regression_output.txt:401
-      c("trust_science", "3.65", "1.014", "404")   # linear_regression_output.txt:402
+      c("life_satisfaction", "3.64", "1.211", "404"),  # linear_regression_output.txt:378
+      c("trust_government", "2.63", "1.173", "404"),  # linear_regression_output.txt:379
+      c("trust_media", "2.40", "1.092", "404"),  # linear_regression_output.txt:380
+      c("trust_science", "3.65", "1.014", "404")   # linear_regression_output.txt:381
     ),
-    R = 0.095, R2 = 0.009, adj_R2 = 0.002,  # linear_regression_output.txt:443
-    se_estimate = 1.210,  # linear_regression_output.txt:443
+    R = 0.095, R2 = 0.009, adj_R2 = 0.002,  # linear_regression_output.txt:402
+    se_estimate = 1.210,  # linear_regression_output.txt:402
     anova = list(ss_reg = 5.367, df_reg = 3L, ms_reg = 1.789,
                  ss_res = 585.307, df_res = 400L, ms_res = 1.463,
                  ss_tot = 590.673, df_tot = 403L,
-                 F = 1.222, p = 0.301),  # linear_regression_output.txt:451-453
+                 F = 1.222, p = 0.301),  # linear_regression_output.txt:410-412
     coefs = list(
-      intercept = list(B = 4.169, SE = 0.288, t = 14.467, p = "<.001"),  # linear_regression_output.txt:465
-      trust_government = list(B = -0.035, SE = 0.051, Beta = -0.033, t = -0.673, p = 0.502),  # linear_regression_output.txt:466
-      trust_media = list(B = -0.065, SE = 0.055, Beta = -0.058, t = -1.169, p = 0.243),  # linear_regression_output.txt:467
-      trust_science = list(B = -0.077, SE = 0.060, Beta = -0.064, t = -1.287, p = 0.199)   # linear_regression_output.txt:468
+      intercept = list(B = 4.169, SE = 0.288, t = 14.467, p = "<.001"),  # linear_regression_output.txt:424
+      trust_government = list(B = -0.035, SE = 0.051, Beta = -0.033, t = -0.673, p = 0.502),  # linear_regression_output.txt:425
+      trust_media = list(B = -0.065, SE = 0.055, Beta = -0.058, t = -1.169, p = 0.243),  # linear_regression_output.txt:426
+      trust_science = list(B = -0.077, SE = 0.060, Beta = -0.064, t = -1.287, p = 0.199)   # linear_regression_output.txt:427
     )
   ),
 
   test_3b_grouped_west = list(
     n = 1662L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("life_satisfaction", "3.66", "1.128", "1662"),  # linear_regression_output.txt:403
-      c("trust_government", "2.62", "1.162", "1662"),  # linear_regression_output.txt:404
-      c("trust_media", "2.43", "1.168", "1662"),  # linear_regression_output.txt:405
-      c("trust_science", "3.61", "1.036", "1662")   # linear_regression_output.txt:406
+      c("life_satisfaction", "3.66", "1.128", "1662"),  # linear_regression_output.txt:382
+      c("trust_government", "2.62", "1.162", "1662"),  # linear_regression_output.txt:383
+      c("trust_media", "2.43", "1.168", "1662"),  # linear_regression_output.txt:384
+      c("trust_science", "3.61", "1.036", "1662")   # linear_regression_output.txt:385
     ),
-    R = 0.059, R2 = 0.003, adj_R2 = 0.002,  # linear_regression_output.txt:444
-    se_estimate = 1.127,  # linear_regression_output.txt:444
+    R = 0.059, R2 = 0.003, adj_R2 = 0.002,  # linear_regression_output.txt:403
+    se_estimate = 1.127,  # linear_regression_output.txt:403
     anova = list(ss_reg = 7.294, df_reg = 3L, ms_reg = 2.431,
                  ss_res = 2105.952, df_res = 1658L, ms_res = 1.270,
                  ss_tot = 2113.247, df_tot = 1661L,
-                 F = 1.914, p = 0.125),  # linear_regression_output.txt:454-456
+                 F = 1.914, p = 0.125),  # linear_regression_output.txt:413-415
     coefs = list(
-      intercept = list(B = 3.561, SE = 0.129, t = 27.518, p = "<.001"),  # linear_regression_output.txt:469
-      trust_government = list(B = -0.002, SE = 0.024, Beta = -0.002, t = -0.088, p = 0.930),  # linear_regression_output.txt:470
-      trust_media = list(B = 0.056, SE = 0.024, Beta = 0.058, t = 2.375, p = 0.018),  # linear_regression_output.txt:471
-      trust_science = list(B = -0.009, SE = 0.027, Beta = -0.008, t = -0.337, p = 0.736)   # linear_regression_output.txt:472
+      intercept = list(B = 3.561, SE = 0.129, t = 27.518, p = "<.001"),  # linear_regression_output.txt:428
+      trust_government = list(B = -0.002, SE = 0.024, Beta = -0.002, t = -0.088, p = 0.930),  # linear_regression_output.txt:429
+      trust_media = list(B = 0.056, SE = 0.024, Beta = 0.058, t = 2.375, p = 0.018),  # linear_regression_output.txt:430
+      trust_science = list(B = -0.009, SE = 0.027, Beta = -0.008, t = -0.337, p = 0.736)   # linear_regression_output.txt:431
     )
   ),
 
@@ -304,8 +304,8 @@ spss_values <- list(
   test_4a_weighted_grouped_east = list(
     n = 488L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("life_satisfaction", "3.62", "1.203", "488"),  # linear_regression_output.txt:483
-      c("age", "52.3065", "17.61659", "488")   # linear_regression_output.txt:484
+      c("life_satisfaction", "3.62", "1.203", "488"),  # linear_regression_output.txt:444
+      c("age", "52.3065", "17.61659", "488")   # linear_regression_output.txt:445
     ),
     R = 0.046, R2 = 0.002, adj_R2 = 0.000, se_estimate = 1.203,   # :501
     anova = list(ss_reg = 1.514, df_reg = 1L, ms_reg = 1.514,
@@ -322,8 +322,8 @@ spss_values <- list(
   test_4a_weighted_grouped_west = list(
     n = 1949L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("life_satisfaction", "3.63", "1.139", "1949"),  # linear_regression_output.txt:485
-      c("age", "50.1131", "16.95486", "1949")   # linear_regression_output.txt:486
+      c("life_satisfaction", "3.63", "1.139", "1949"),  # linear_regression_output.txt:446
+      c("age", "50.1131", "16.95486", "1949")   # linear_regression_output.txt:447
     ),
     R = 0.025, R2 = 0.001, adj_R2 = 0.000, se_estimate = 1.139,   # :502
     anova = list(ss_reg = 1.518, df_reg = 1L, ms_reg = 1.518,
@@ -343,44 +343,44 @@ spss_values <- list(
   test_4b_weighted_grouped_east = list(
     n = 424L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("life_satisfaction", "3.65", "1.206", "424"),  # linear_regression_output.txt:533
-      c("trust_government", "2.62", "1.173", "424"),  # linear_regression_output.txt:534
-      c("trust_media", "2.40", "1.093", "424"),  # linear_regression_output.txt:535
-      c("trust_science", "3.65", "1.012", "424")   # linear_regression_output.txt:536
+      c("life_satisfaction", "3.65", "1.206", "424"),  # linear_regression_output.txt:494
+      c("trust_government", "2.62", "1.173", "424"),  # linear_regression_output.txt:495
+      c("trust_media", "2.40", "1.093", "424"),  # linear_regression_output.txt:496
+      c("trust_science", "3.65", "1.012", "424")   # linear_regression_output.txt:497
     ),
-    R = 0.102, R2 = 0.010, adj_R2 = 0.003,  # linear_regression_output.txt:577
-    se_estimate = 1.204,  # linear_regression_output.txt:577
+    R = 0.102, R2 = 0.010, adj_R2 = 0.003,  # linear_regression_output.txt:518
+    se_estimate = 1.204,  # linear_regression_output.txt:518
     anova = list(ss_reg = 6.418, df_reg = 3L, ms_reg = 2.139,
                  ss_res = 609.770, df_res = 420L, ms_res = 1.450,
                  ss_tot = 616.187, df_tot = 423L,
-                 F = 1.475, p = 0.221),  # linear_regression_output.txt:585-587
+                 F = 1.475, p = 0.221),  # linear_regression_output.txt:526-528
     coefs = list(
-      intercept = list(B = 4.215, SE = 0.278, t = 15.168, p = "<.001"),  # linear_regression_output.txt:599
-      trust_government = list(B = -0.039, SE = 0.050, Beta = -0.038, t = -0.784, p = 0.433),  # linear_regression_output.txt:600
-      trust_media = list(B = -0.062, SE = 0.054, Beta = -0.056, t = -1.148, p = 0.252),  # linear_regression_output.txt:601
-      trust_science = list(B = -0.086, SE = 0.058, Beta = -0.072, t = -1.484, p = 0.138)   # linear_regression_output.txt:602
+      intercept = list(B = 4.215, SE = 0.278, t = 15.168, p = "<.001"),  # linear_regression_output.txt:540
+      trust_government = list(B = -0.039, SE = 0.050, Beta = -0.038, t = -0.784, p = 0.433),  # linear_regression_output.txt:541
+      trust_media = list(B = -0.062, SE = 0.054, Beta = -0.056, t = -1.148, p = 0.252),  # linear_regression_output.txt:542
+      trust_science = list(B = -0.086, SE = 0.058, Beta = -0.072, t = -1.484, p = 0.138)   # linear_regression_output.txt:543
     )
   ),
 
   test_4b_weighted_grouped_west = list(
     n = 1656L,
     desc = list(   # Descriptive Statistics: variable, Mean, Std. Deviation, N
-      c("life_satisfaction", "3.65", "1.127", "1656"),  # linear_regression_output.txt:537
-      c("trust_government", "2.63", "1.162", "1656"),  # linear_regression_output.txt:538
-      c("trust_media", "2.43", "1.171", "1656"),  # linear_regression_output.txt:539
-      c("trust_science", "3.61", "1.037", "1656")   # linear_regression_output.txt:540
+      c("life_satisfaction", "3.65", "1.127", "1656"),  # linear_regression_output.txt:498
+      c("trust_government", "2.63", "1.162", "1656"),  # linear_regression_output.txt:499
+      c("trust_media", "2.43", "1.171", "1656"),  # linear_regression_output.txt:500
+      c("trust_science", "3.61", "1.037", "1656")   # linear_regression_output.txt:501
     ),
-    R = 0.059, R2 = 0.003, adj_R2 = 0.002,  # linear_regression_output.txt:578
-    se_estimate = 1.126,  # linear_regression_output.txt:578
+    R = 0.059, R2 = 0.003, adj_R2 = 0.002,  # linear_regression_output.txt:519
+    se_estimate = 1.126,  # linear_regression_output.txt:519
     anova = list(ss_reg = 7.342, df_reg = 3L, ms_reg = 2.447,
                  ss_res = 2094.198, df_res = 1652L, ms_res = 1.268,
                  ss_tot = 2101.540, df_tot = 1655L,
-                 F = 1.930, p = 0.123),  # linear_regression_output.txt:588-590
+                 F = 1.930, p = 0.123),  # linear_regression_output.txt:529-531
     coefs = list(
-      intercept = list(B = 3.548, SE = 0.129, t = 27.398, p = "<.001"),  # linear_regression_output.txt:603
-      trust_government = list(B = 0.005, SE = 0.024, Beta = 0.005, t = 0.216, p = 0.829),  # linear_regression_output.txt:604
-      trust_media = list(B = 0.056, SE = 0.024, Beta = 0.058, t = 2.356, p = 0.019),  # linear_regression_output.txt:605
-      trust_science = list(B = -0.012, SE = 0.027, Beta = -0.011, t = -0.435, p = 0.664)   # linear_regression_output.txt:606
+      intercept = list(B = 3.548, SE = 0.129, t = 27.398, p = "<.001"),  # linear_regression_output.txt:544
+      trust_government = list(B = 0.005, SE = 0.024, Beta = 0.005, t = 0.216, p = 0.829),  # linear_regression_output.txt:545
+      trust_media = list(B = 0.056, SE = 0.024, Beta = 0.058, t = 2.356, p = 0.019),  # linear_regression_output.txt:546
+      trust_science = list(B = -0.012, SE = 0.027, Beta = -0.011, t = -0.435, p = 0.664)   # linear_regression_output.txt:547
     )
   )
 )

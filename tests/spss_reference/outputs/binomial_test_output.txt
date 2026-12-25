@@ -2,6 +2,8 @@
 
 =========== Test 1a ===========
 
+=========== Test 1a ===========
+Binomial Test: female, test proportion = 0.50 (unweighted, ungrouped)
 NPar Tests
 Binomial Test
 
@@ -12,6 +14,8 @@ Binomial Test
 
 =========== Test 1b ===========
 
+=========== Test 1b ===========
+Binomial Test: east, test proportion = 0.50 (unweighted, ungrouped)
 NPar Tests
 Binomial Test
 
@@ -22,6 +26,8 @@ Binomial Test
 
 =========== Test 1c ===========
 
+=========== Test 1c ===========
+Binomial Test: high_satisfaction, test proportion = 0.50 (unweighted, ungrouped)
 NPar Tests
 Binomial Test
 
@@ -32,6 +38,8 @@ Binomial Test
 
 =========== Test 1d ===========
 
+=========== Test 1d ===========
+Binomial Test: high_satisfaction, test proportion = 0.60 (unweighted, ungrouped)
 NPar Tests
 Binomial Test
 
@@ -45,6 +53,8 @@ a Alternative hypothesis states that the proportion of cases in the first group 
 
 =========== Test 2a ===========
 
+=========== Test 2a ===========
+Binomial Test: female, test proportion = 0.50 (weighted, ungrouped)
 NPar Tests
 Binomial Test
 
@@ -55,6 +65,8 @@ Binomial Test
 
 =========== Test 2b ===========
 
+=========== Test 2b ===========
+Binomial Test: high_satisfaction, test proportion = 0.50 (weighted, ungrouped)
 NPar Tests
 Binomial Test
 
@@ -67,6 +79,8 @@ Binomial Test
 
 =========== Test 3a ===========
 
+=========== Test 3a ===========
+Binomial Test: female, test proportion = 0.50 (unweighted, grouped by region)
 NPar Tests
 Binomial Test
 
@@ -80,6 +94,8 @@ Binomial Test
 
 =========== Test 3b ===========
 
+=========== Test 3b ===========
+Binomial Test: high_satisfaction, test proportion = 0.50 (unweighted, grouped by region)
 NPar Tests
 Binomial Test
 
@@ -95,6 +111,8 @@ Binomial Test
 
 =========== Test 4a ===========
 
+=========== Test 4a ===========
+Binomial Test: female, test proportion = 0.50 (weighted, grouped by region)
 NPar Tests
 Binomial Test
 
@@ -108,6 +126,8 @@ Binomial Test
 
 =========== Test 4b ===========
 
+=========== Test 4b ===========
+Binomial Test: high_satisfaction, test proportion = 0.50 (weighted, grouped by region)
 NPar Tests
 Binomial Test
 

@@ -33,39 +33,39 @@ spss_values <- list(
 
   # ---- Scenario 1: Unweighted / Ungrouped ---------------------------------
   test_1a_trust = list(
-    # reliability_output.txt:10
+    # reliability_output.txt:12
     alpha = 0.047, alpha_std = 0.048, n_items = 3L, negative_alpha = FALSE,
-    # reliability_output.txt:15-17
+    # reliability_output.txt:17-19
     n = 2135L,
     item_stats = rbind(trust_government = c(2.62, 1.162),
                        trust_media      = c(2.43, 1.156),
                        trust_science    = c(3.62, 1.034)),
-    # reliability_output.txt:23-26
+    # reliability_output.txt:24-26
     inter_item = c(0.014, 0.020, 0.015),
-    # reliability_output.txt:33-37
+    # reliability_output.txt:31-33
     item_total = rbind(trust_government = c(6.05, 2.440, 0.024, 0.029),
                        trust_media      = c(6.25, 2.467, 0.020, 0.040),
                        trust_science    = c(5.05, 2.723, 0.025, 0.027))
   ),
   test_1b_attitude = list(
-    # reliability_output.txt:47-48 (footnote a: negative alpha)
+    # reliability_output.txt:44-45 (footnote a: negative alpha)
     alpha = -0.929, alpha_std = -0.958, n_items = 3L, negative_alpha = TRUE,
-    # reliability_output.txt:53-55
+    # reliability_output.txt:50-52
     n = 2139L,
     item_stats = rbind(life_satisfaction     = c(3.62, 1.162),
                        environmental_concern = c(3.58, 1.189),
                        political_orientation = c(2.72, 1.084)),
-    # reliability_output.txt:61-64
+    # reliability_output.txt:57-59
     inter_item = c(0.002, 0.002, -0.588),
-    # reliability_output.txt:71-76
+    # reliability_output.txt:64-66
     item_total = rbind(life_satisfaction     = c(6.30, 1.072,  0.004, -2.829),
                        environmental_concern = c(6.34, 2.529, -0.399,  0.003),
                        political_orientation = c(7.20, 2.769, -0.419,  0.004))
   ),
   test_1c_full = list(
-    # reliability_output.txt:87-88 (footnote a: negative alpha)
+    # reliability_output.txt:78-79 (footnote a: negative alpha)
     alpha = -0.208, alpha_std = -0.204, n_items = 6L, negative_alpha = TRUE,
-    # reliability_output.txt:93-98
+    # reliability_output.txt:84-89
     n = 1826L,
     item_stats = rbind(trust_government      = c(2.62, 1.162),
                        trust_media           = c(2.43, 1.147),
@@ -73,13 +73,13 @@ spss_values <- list(
                        life_satisfaction     = c(3.65, 1.154),
                        environmental_concern = c(3.58, 1.202),
                        political_orientation = c(2.72, 1.088)),
-    # reliability_output.txt:104-113
+    # reliability_output.txt:95-104
     inter_item = c(0.022, 0.024, 0.012, 0.064, -0.060,
                    0.017, 0.044, 0.005, 0.011,
                    -0.016, -0.033, 0.050,
                    0.025, -0.006,
                    -0.594),
-    # reliability_output.txt:120-131
+    # reliability_output.txt:110-115
     item_total = rbind(trust_government      = c(15.98, 5.042,  0.034, -0.326),
                        trust_media           = c(16.16, 4.998,  0.050, -0.348),
                        trust_science         = c(15.00, 5.403,  0.018, -0.283),
@@ -91,39 +91,39 @@ spss_values <- list(
   # ---- Scenario 2: Weighted / Ungrouped -----------------------------------
   # SPSS honors the weights; N is the sum of weights, printed with 2 dp.
   test_2a_trust_weighted = list(
-    # reliability_output.txt:144
+    # reliability_output.txt:129
     alpha = 0.052, alpha_std = 0.053, n_items = 3L, negative_alpha = FALSE,
-    # reliability_output.txt:149-151
+    # reliability_output.txt:134-136
     n = 2150.20,
     item_stats = rbind(trust_government = c(2.62, 1.162),
                        trust_media      = c(2.43, 1.158),
                        trust_science    = c(3.62, 1.033)),
-    # reliability_output.txt:157-160
+    # reliability_output.txt:141-143
     inter_item = c(0.017, 0.021, 0.017),
-    # reliability_output.txt:167-171
+    # reliability_output.txt:148-150
     item_total = rbind(trust_government = c(6.06, 2.451, 0.026, 0.033),
                        trust_media      = c(6.25, 2.469, 0.023, 0.041),
                        trust_science    = c(5.05, 2.737, 0.027, 0.033))
   ),
   test_2b_attitude_weighted = list(
-    # reliability_output.txt:181-182 (footnote a: negative alpha)
+    # reliability_output.txt:161-162 (footnote a: negative alpha)
     alpha = -0.929, alpha_std = -0.957, n_items = 3L, negative_alpha = TRUE,
-    # reliability_output.txt:187-189
+    # reliability_output.txt:167-169
     n = 2151.88,
     item_stats = rbind(life_satisfaction     = c(3.62, 1.160),
                        environmental_concern = c(3.58, 1.187),
                        political_orientation = c(2.73, 1.085)),
-    # reliability_output.txt:195-198
+    # reliability_output.txt:174-176
     inter_item = c(0.002, -0.001, -0.586),
-    # reliability_output.txt:205-210
+    # reliability_output.txt:181-183
     item_total = rbind(life_satisfaction     = c(6.31, 1.077,  0.002, -2.799),
                        environmental_concern = c(6.34, 2.520, -0.398, -0.002),
                        political_orientation = c(7.20, 2.762, -0.419,  0.005))
   ),
   test_2c_full_weighted = list(
-    # reliability_output.txt:221-222 (footnote a: negative alpha)
+    # reliability_output.txt:195-196 (footnote a: negative alpha)
     alpha = -0.203, alpha_std = -0.200, n_items = 6L, negative_alpha = TRUE,
-    # reliability_output.txt:227-232
+    # reliability_output.txt:201-206
     n = 1837.79,
     item_stats = rbind(trust_government      = c(2.62, 1.162),
                        trust_media           = c(2.44, 1.150),
@@ -131,13 +131,13 @@ spss_values <- list(
                        life_satisfaction     = c(3.65, 1.153),
                        environmental_concern = c(3.58, 1.198),
                        political_orientation = c(2.72, 1.088)),
-    # reliability_output.txt:238-247
+    # reliability_output.txt:212-221
     inter_item = c(0.024, 0.025, 0.017, 0.067, -0.061,
                    0.020, 0.043, 0.002, 0.013,
                    -0.021, -0.036, 0.054,
                    0.025, -0.010,
                    -0.591),
-    # reliability_output.txt:254-265
+    # reliability_output.txt:227-232
     item_total = rbind(trust_government      = c(15.99, 5.037,  0.039, -0.326),
                        trust_media           = c(16.17, 5.006,  0.051, -0.343),
                        trust_science         = c(15.01, 5.417,  0.019, -0.278),
@@ -149,31 +149,31 @@ spss_values <- list(
   # ---- Scenario 3: Unweighted / Grouped by region -------------------------
   test_3a_trust_grouped = list(
     East = list(
-      # reliability_output.txt:278
+      # reliability_output.txt:246
       alpha = 0.037, alpha_std = 0.042, n_items = 3L, negative_alpha = FALSE,
-      # reliability_output.txt:284-286
+      # reliability_output.txt:252-254
       n = 422L,
       item_stats = rbind(trust_government = c(2.62, 1.165),
                          trust_media      = c(2.40, 1.091),
                          trust_science    = c(3.66, 1.009)),
-      # reliability_output.txt:295-299
+      # reliability_output.txt:262-264
       inter_item = c(-0.017, 0.001, 0.060),
-      # reliability_output.txt:313-320
+      # reliability_output.txt:272-274
       item_total = rbind(trust_government = c(6.06, 2.339, -0.012,  0.112),
                          trust_media      = c(6.28, 2.378,  0.026,  0.002),
                          trust_science    = c(5.01, 2.503,  0.042, -0.035))
     ),
     West = list(
-      # reliability_output.txt:279
+      # reliability_output.txt:247
       alpha = 0.050, alpha_std = 0.050, n_items = 3L, negative_alpha = FALSE,
-      # reliability_output.txt:287-289
+      # reliability_output.txt:255-257
       n = 1713L,
       item_stats = rbind(trust_government = c(2.62, 1.161),
                          trust_media      = c(2.44, 1.172),
                          trust_science    = c(3.62, 1.040)),
-      # reliability_output.txt:301-305
+      # reliability_output.txt:265-267
       inter_item = c(0.021, 0.025, 0.005),
-      # reliability_output.txt:323-330
+      # reliability_output.txt:275-277
       item_total = rbind(trust_government = c(6.05, 2.467, 0.032, 0.010),
                          trust_media      = c(6.24, 2.491, 0.019, 0.049),
                          trust_science    = c(5.06, 2.779, 0.021, 0.041))
@@ -181,31 +181,31 @@ spss_values <- list(
   ),
   test_3b_attitude_grouped = list(
     East = list(
-      # reliability_output.txt:342, 344 (footnote a: negative alpha)
+      # reliability_output.txt:289, 291 (footnote a: negative alpha)
       alpha = -0.855, alpha_std = -0.934, n_items = 3L, negative_alpha = TRUE,
-      # reliability_output.txt:349-351
+      # reliability_output.txt:296-298
       n = 411L,
       item_stats = rbind(life_satisfaction     = c(3.61, 1.219),
                          environmental_concern = c(3.59, 1.189),
                          political_orientation = c(2.73, 1.088)),
-      # reliability_output.txt:361-366
+      # reliability_output.txt:306-308
       inter_item = c(0.014, 0.016, -0.606),
-      # reliability_output.txt:381-387
+      # reliability_output.txt:316-318
       item_total = rbind(life_satisfaction     = c(6.32, 1.028,  0.034, -3.049),
                          environmental_concern = c(6.34, 2.713, -0.390,  0.032),
                          political_orientation = c(7.20, 2.942, -0.409,  0.029))
     ),
     West = list(
-      # reliability_output.txt:343-344 (footnote a: negative alpha)
+      # reliability_output.txt:290-291 (footnote a: negative alpha)
       alpha = -0.948, alpha_std = -0.964, n_items = 3L, negative_alpha = TRUE,
-      # reliability_output.txt:352-354
+      # reliability_output.txt:299-301
       n = 1728L,
       item_stats = rbind(life_satisfaction     = c(3.62, 1.148),
                          environmental_concern = c(3.58, 1.189),
                          political_orientation = c(2.72, 1.083)),
-      # reliability_output.txt:368-373
+      # reliability_output.txt:309-311
       inter_item = c(-0.001, -0.002, -0.584),
-      # reliability_output.txt:390-396
+      # reliability_output.txt:319-321
       item_total = rbind(life_satisfaction     = c(6.30, 1.083, -0.003, -2.780),
                          environmental_concern = c(6.34, 2.486, -0.402, -0.004),
                          political_orientation = c(7.20, 2.729, -0.422, -0.002))
@@ -215,31 +215,31 @@ spss_values <- list(
   # ---- Scenario 4: Weighted / Grouped by region ---------------------------
   test_4a_trust_weighted_grouped = list(
     East = list(
-      # reliability_output.txt:410
+      # reliability_output.txt:335
       alpha = 0.061, alpha_std = 0.066, n_items = 3L, negative_alpha = FALSE,
-      # reliability_output.txt:416-418
+      # reliability_output.txt:341-343
       n = 443.65,
       item_stats = rbind(trust_government = c(2.61, 1.166),
                          trust_media      = c(2.40, 1.092),
                          trust_science    = c(3.66, 1.007)),
-      # reliability_output.txt:427-431
+      # reliability_output.txt:351-353
       inter_item = c(-0.014, 0.016, 0.068),
-      # reliability_output.txt:445-452
+      # reliability_output.txt:361-363
       item_total = rbind(trust_government = c(6.06, 2.356, 0.000,  0.127),
                          trust_media      = c(6.27, 2.412, 0.034,  0.030),
                          trust_science    = c(5.01, 2.517, 0.058, -0.028))
     ),
     West = list(
-      # reliability_output.txt:411
+      # reliability_output.txt:336
       alpha = 0.051, alpha_std = 0.050, n_items = 3L, negative_alpha = FALSE,
-      # reliability_output.txt:419-421
+      # reliability_output.txt:344-346
       n = 1706.55,
       item_stats = rbind(trust_government = c(2.62, 1.161),
                          trust_media      = c(2.44, 1.175),
                          trust_science    = c(3.61, 1.040)),
-      # reliability_output.txt:433-437
+      # reliability_output.txt:354-356
       inter_item = c(0.024, 0.023, 0.006),
-      # reliability_output.txt:455-462
+      # reliability_output.txt:364-366
       item_total = rbind(trust_government = c(6.06, 2.477, 0.033, 0.011),
                          trust_media      = c(6.24, 2.485, 0.021, 0.044),
                          trust_science    = c(5.07, 2.795, 0.020, 0.047))
@@ -247,31 +247,31 @@ spss_values <- list(
   ),
   test_4b_attitude_weighted_grouped = list(
     East = list(
-      # reliability_output.txt:474, 476 (footnote a: negative alpha)
+      # reliability_output.txt:378, 380 (footnote a: negative alpha)
       alpha = -0.882, alpha_std = -0.956, n_items = 3L, negative_alpha = TRUE,
-      # reliability_output.txt:481-483
+      # reliability_output.txt:385-387
       n = 429.65,
       item_stats = rbind(life_satisfaction     = c(3.62, 1.214),
                          environmental_concern = c(3.59, 1.194),
                          political_orientation = c(2.74, 1.088)),
-      # reliability_output.txt:493-498
+      # reliability_output.txt:395-397
       inter_item = c(0.012, 0.011, -0.606),
-      # reliability_output.txt:513-519
+      # reliability_output.txt:405-407
       item_total = rbind(life_satisfaction     = c(6.33, 1.033,  0.025, -3.047),
                          environmental_concern = c(6.35, 2.686, -0.394,  0.021),
                          political_orientation = c(7.21, 2.934, -0.415,  0.024))
     ),
     West = list(
-      # reliability_output.txt:475-476 (footnote a: negative alpha)
+      # reliability_output.txt:379-380 (footnote a: negative alpha)
       alpha = -0.942, alpha_std = -0.958, n_items = 3L, negative_alpha = TRUE,
-      # reliability_output.txt:484-486
+      # reliability_output.txt:388-390
       n = 1722.24,
       item_stats = rbind(life_satisfaction     = c(3.62, 1.147),
                          environmental_concern = c(3.58, 1.185),
                          political_orientation = c(2.73, 1.084)),
-      # reliability_output.txt:500-505
+      # reliability_output.txt:398-400
       inter_item = c(0.000, -0.004, -0.580),
-      # reliability_output.txt:522-528. SPSS prints the political_orientation
+      # reliability_output.txt:408-410. SPSS prints the political_orientation
       # alpha if deleted as -2.13E-005: three significant digits, i.e. the
       # 7th decimal (precision override below).
       item_total = rbind(life_satisfaction     = c(6.31, 1.089, -0.004, -2.741),

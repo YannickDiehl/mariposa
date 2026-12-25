@@ -47,95 +47,95 @@ spss_values <- list(
 
   # ---- Scenario 1: Unweighted / Ungrouped --------------------------------
   test_1a_life_by_gender = list(
-    male   = list(n = 1149, rank_mean = 1196.71, rank_sum = 1375022.00),   # mann_whitney_output.txt:28
-    female = list(n = 1272, rank_mean = 1223.91, rank_sum = 1556809.00),   # mann_whitney_output.txt:29
-    u = 714347.000,    # mann_whitney_output.txt:35
-    w = 1375022.000,   # mann_whitney_output.txt:36
-    z = -0.989,        # mann_whitney_output.txt:37
-    p = 0.323          # mann_whitney_output.txt:38
+    male   = list(n = 1149, rank_mean = 1196.71, rank_sum = 1375022.00),   # mann_whitney_output.txt:6
+    female = list(n = 1272, rank_mean = 1223.91, rank_sum = 1556809.00),   # mann_whitney_output.txt:7
+    u = 714347.000,    # mann_whitney_output.txt:13
+    w = 1375022.000,   # mann_whitney_output.txt:14
+    z = -0.989,        # mann_whitney_output.txt:15
+    p = 0.323          # mann_whitney_output.txt:16
   ),
 
   test_1b_income_by_gender = list(
-    male   = list(n = 1046, rank_mean = 1103.31, rank_sum = 1154058.00),   # mann_whitney_output.txt:68
-    female = list(n = 1140, rank_mean = 1084.50, rank_sum = 1236333.00),   # mann_whitney_output.txt:69
-    u = 585963.000,    # mann_whitney_output.txt:75
-    w = 1236333.000,   # mann_whitney_output.txt:76
-    z = -0.696,        # mann_whitney_output.txt:77
-    p = 0.486          # mann_whitney_output.txt:78
+    male   = list(n = 1046, rank_mean = 1103.31, rank_sum = 1154058.00),   # mann_whitney_output.txt:24
+    female = list(n = 1140, rank_mean = 1084.50, rank_sum = 1236333.00),   # mann_whitney_output.txt:25
+    u = 585963.000,    # mann_whitney_output.txt:31
+    w = 1236333.000,   # mann_whitney_output.txt:32
+    z = -0.696,        # mann_whitney_output.txt:33
+    p = 0.486          # mann_whitney_output.txt:34
   ),
 
   test_1c_age_by_gender = list(
-    male   = list(n = 1194, rank_mean = 1248.03, rank_sum = 1490147.00),   # mann_whitney_output.txt:108
-    female = list(n = 1306, rank_mean = 1252.76, rank_sum = 1636103.00),   # mann_whitney_output.txt:109
-    u = 776732.000,    # mann_whitney_output.txt:115
-    w = 1490147.000,   # mann_whitney_output.txt:116
-    z = -0.164,        # mann_whitney_output.txt:117
-    p = 0.870          # mann_whitney_output.txt:118
+    male   = list(n = 1194, rank_mean = 1248.03, rank_sum = 1490147.00),   # mann_whitney_output.txt:42
+    female = list(n = 1306, rank_mean = 1252.76, rank_sum = 1636103.00),   # mann_whitney_output.txt:43
+    u = 776732.000,    # mann_whitney_output.txt:49
+    w = 1490147.000,   # mann_whitney_output.txt:50
+    z = -0.164,        # mann_whitney_output.txt:51
+    p = 0.870          # mann_whitney_output.txt:52
   ),
 
   # ---- Scenario 3: Unweighted / Grouped by region ------------------------
   test_3a_life_by_gender_grouped = list(
     East = list(
-      male   = list(n = 228, rank_mean = 237.05, rank_sum = 54046.50),    # mann_whitney_output.txt:268
-      female = list(n = 237, rank_mean = 229.11, rank_sum = 54298.50),    # mann_whitney_output.txt:269
-      u = 26095.500,    # mann_whitney_output.txt:278
-      w = 54298.500,    # mann_whitney_output.txt:279
-      z = -0.658,       # mann_whitney_output.txt:280
-      p = 0.510         # mann_whitney_output.txt:281
+      male   = list(n = 228, rank_mean = 237.05, rank_sum = 54046.50),    # mann_whitney_output.txt:114
+      female = list(n = 237, rank_mean = 229.11, rank_sum = 54298.50),    # mann_whitney_output.txt:115
+      u = 26095.500,    # mann_whitney_output.txt:124
+      w = 54298.500,    # mann_whitney_output.txt:125
+      z = -0.658,       # mann_whitney_output.txt:126
+      p = 0.510         # mann_whitney_output.txt:127
     ),
     West = list(
-      male   = list(n = 921,  rank_mean = 959.57, rank_sum = 883762.00),   # mann_whitney_output.txt:271
-      female = list(n = 1035, rank_mean = 995.35, rank_sum = 1030184.00),  # mann_whitney_output.txt:272
-      u = 459181.000,   # mann_whitney_output.txt:282
-      w = 883762.000,   # mann_whitney_output.txt:283
-      z = -1.447,       # mann_whitney_output.txt:284
-      p = 0.148         # mann_whitney_output.txt:285
+      male   = list(n = 921,  rank_mean = 959.57, rank_sum = 883762.00),   # mann_whitney_output.txt:117
+      female = list(n = 1035, rank_mean = 995.35, rank_sum = 1030184.00),  # mann_whitney_output.txt:118
+      u = 459181.000,   # mann_whitney_output.txt:128
+      w = 883762.000,   # mann_whitney_output.txt:129
+      z = -1.447,       # mann_whitney_output.txt:130
+      p = 0.148         # mann_whitney_output.txt:131
     )
   ),
 
   test_3b_income_by_gender_grouped = list(
     East = list(
-      male   = list(n = 207, rank_mean = 223.46, rank_sum = 46255.50),    # mann_whitney_output.txt:315
-      female = list(n = 222, rank_mean = 207.11, rank_sum = 45979.50),    # mann_whitney_output.txt:316
-      u = 21226.500,    # mann_whitney_output.txt:325
-      w = 45979.500,    # mann_whitney_output.txt:326
-      z = -1.365,       # mann_whitney_output.txt:327
-      p = 0.172         # mann_whitney_output.txt:328
+      male   = list(n = 207, rank_mean = 223.46, rank_sum = 46255.50),    # mann_whitney_output.txt:139
+      female = list(n = 222, rank_mean = 207.11, rank_sum = 45979.50),    # mann_whitney_output.txt:140
+      u = 21226.500,    # mann_whitney_output.txt:149
+      w = 45979.500,    # mann_whitney_output.txt:150
+      z = -1.365,       # mann_whitney_output.txt:151
+      p = 0.172         # mann_whitney_output.txt:152
     ),
     West = list(
-      male   = list(n = 839, rank_mean = 880.58, rank_sum = 738810.00),   # mann_whitney_output.txt:318
-      female = list(n = 918, rank_mean = 877.55, rank_sum = 805593.00),   # mann_whitney_output.txt:319
-      u = 383772.000,   # mann_whitney_output.txt:329
-      w = 805593.000,   # mann_whitney_output.txt:330
-      z = -0.125,       # mann_whitney_output.txt:331
-      p = 0.900         # mann_whitney_output.txt:332
+      male   = list(n = 839, rank_mean = 880.58, rank_sum = 738810.00),   # mann_whitney_output.txt:142
+      female = list(n = 918, rank_mean = 877.55, rank_sum = 805593.00),   # mann_whitney_output.txt:143
+      u = 383772.000,   # mann_whitney_output.txt:153
+      w = 805593.000,   # mann_whitney_output.txt:154
+      z = -0.125,       # mann_whitney_output.txt:155
+      p = 0.900         # mann_whitney_output.txt:156
     )
   ),
 
   test_3c_age_by_gender_grouped = list(
     East = list(
-      male   = list(n = 238, rank_mean = 237.11, rank_sum = 56433.00),    # mann_whitney_output.txt:362
-      female = list(n = 247, rank_mean = 248.67, rank_sum = 61422.00),    # mann_whitney_output.txt:363
-      u = 27992.000,    # mann_whitney_output.txt:372
-      w = 56433.000,    # mann_whitney_output.txt:373
-      z = -0.908,       # mann_whitney_output.txt:374
-      p = 0.364         # mann_whitney_output.txt:375
+      male   = list(n = 238, rank_mean = 237.11, rank_sum = 56433.00),    # mann_whitney_output.txt:164
+      female = list(n = 247, rank_mean = 248.67, rank_sum = 61422.00),    # mann_whitney_output.txt:165
+      u = 27992.000,    # mann_whitney_output.txt:174
+      w = 56433.000,    # mann_whitney_output.txt:175
+      z = -0.908,       # mann_whitney_output.txt:176
+      p = 0.364         # mann_whitney_output.txt:177
     ),
     West = list(
-      male   = list(n = 956,  rank_mean = 1011.36, rank_sum = 966859.00),  # mann_whitney_output.txt:365
-      female = list(n = 1059, rank_mean = 1004.97, rank_sum = 1064261.00), # mann_whitney_output.txt:366
-      u = 502991.000,   # mann_whitney_output.txt:376
-      w = 1064261.000,  # mann_whitney_output.txt:377
-      z = -0.246,       # mann_whitney_output.txt:378
-      p = 0.805         # mann_whitney_output.txt:379
+      male   = list(n = 956,  rank_mean = 1011.36, rank_sum = 966859.00),  # mann_whitney_output.txt:167
+      female = list(n = 1059, rank_mean = 1004.97, rank_sum = 1064261.00), # mann_whitney_output.txt:168
+      u = 502991.000,   # mann_whitney_output.txt:178
+      w = 1064261.000,  # mann_whitney_output.txt:179
+      z = -0.246,       # mann_whitney_output.txt:180
+      p = 0.805         # mann_whitney_output.txt:181
     )
   )
 )
 
 # Row order of every SPSS Ranks table: the grouping codes ascending, Male
-# before Female (mann_whitney_output.txt:28-29, 68-69, 108-109, 268-272,
-# 315-319, 362-366); split files East before West (268, 271; 315, 318; 362,
-# 365). mariposa's group_stats (group1, group2) and grouped result rows
+# before Female (mann_whitney_output.txt:6-7, 24-25, 42-43, 114-118,
+# 139-143, 164-168); split files East before West (114, 117; 139, 142; 164,
+# 167). mariposa's group_stats (group1, group2) and grouped result rows
 # must follow the same order, since print()/summary() list them that way.
 spss_group_order <- c("Male", "Female")
 spss_split_order <- c("East", "West")
@@ -303,8 +303,8 @@ test_that("Test 3c: Mann-Whitney age by gender, grouped by region — matches SP
 # SCENARIOS 2 AND 4 — WEIGHTED (WEIGHT BY sampling_weight)
 # =============================================================================
 # SPSS rounds each case weight; sampling_weight (0.70-1.40) always rounds to
-# 1, so the weighted tables 2a-2c and 4a-4c (mann_whitney_output.txt:121-240,
-# 382-522) repeat 1a-1c and 3a-3c value by value.
+# 1, so the weighted tables 2a-2c and 4a-4c (mann_whitney_output.txt:55-107,
+# 184-257) repeat 1a-1c and 3a-3c value by value.
 
 weighted_mw <- function(data, ...) {
   expect_warning(

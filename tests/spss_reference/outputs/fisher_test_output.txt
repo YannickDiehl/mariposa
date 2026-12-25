@@ -242,21 +242,19 @@ Gender * Region (East/West) Crosstabulation
 
 Chi-Square Tests
 
- Highest educational                                      Value   df Asymptotic           Exact Sig. (2-sided) Exact Sig. (1-sided) 
- attainment                                                          Significance                                                   
-                                                                     (2-sided)                                                      
- Basic Secondary             Pearson Chi-Square           .026(a) 1  .871                                                           
-                             Continuity Correction(c)     .006    1  .939                                                           
-                             Likelihood Ratio             .026    1  .871                                                           
-                             Fisher's Exact Test                                          .932                 .469                 
-                             Linear-by-Linear Association .026    1  .871                                                           
-                             N of Valid Cases             841                                                                       
- University                  Pearson Chi-Square           .021(b) 1  .886                                                           
-                             Continuity Correction(c)     .000    1  .986                                                           
-                             Likelihood Ratio             .021    1  .886                                                           
-                             Fisher's Exact Test                                          .900                 .492                 
-                             Linear-by-Linear Association .021    1  .886                                                           
-                             N of Valid Cases             399                                                                       
+ Highest educational attainment                              Value   df Asymptotic Significance (2-sided) Exact Sig. (2-sided) Exact Sig. (1-sided) 
+ Basic Secondary                Pearson Chi-Square           .026(a) 1  .871                                                                        
+                                Continuity Correction(c)     .006    1  .939                                                                        
+                                Likelihood Ratio             .026    1  .871                                                                        
+                                Fisher's Exact Test                                                       .932                 .469                 
+                                Linear-by-Linear Association .026    1  .871                                                                        
+                                N of Valid Cases             841                                                                                    
+ University                     Pearson Chi-Square           .021(b) 1  .886                                                                        
+                                Continuity Correction(c)     .000    1  .986                                                                        
+                                Likelihood Ratio             .021    1  .886                                                                        
+                                Fisher's Exact Test                                                       .900                 .492                 
+                                Linear-by-Linear Association .021    1  .886                                                                        
+                                N of Valid Cases             399                                                                                    
 a 0 cells (.0%) have expected count less than 5. The minimum expected count is 81.06.
 b 0 cells (.0%) have expected count less than 5. The minimum expected count is 36.43.
 c Computed only for a 2x2 table
@@ -311,21 +309,19 @@ Gender * Region (East/West) Crosstabulation
 
 Chi-Square Tests
 
- Highest educational                                      Value   df Asymptotic           Exact Sig. (2-sided) Exact Sig. (1-sided) 
- attainment                                                          Significance                                                   
-                                                                     (2-sided)                                                      
- Basic Secondary             Pearson Chi-Square           .002(a) 1  .967                                                           
-                             Continuity Correction(c)     .000    1  1.000                                                          
-                             Likelihood Ratio             .002    1  .967                                                           
-                             Fisher's Exact Test                                          1.000                .517                 
-                             Linear-by-Linear Association .002    1  .967                                                           
-                             N of Valid Cases             848                                                                       
- University                  Pearson Chi-Square           .143(b) 1  .705                                                           
-                             Continuity Correction(c)     .064    1  .800                                                           
-                             Likelihood Ratio             .143    1  .705                                                           
-                             Fisher's Exact Test                                          .710                 .399                 
-                             Linear-by-Linear Association .143    1  .706                                                           
-                             N of Valid Cases             385                                                                       
+ Highest educational attainment                              Value   df Asymptotic Significance (2-sided) Exact Sig. (2-sided) Exact Sig. (1-sided) 
+ Basic Secondary                Pearson Chi-Square           .002(a) 1  .967                                                                        
+                                Continuity Correction(c)     .000    1  1.000                                                                       
+                                Likelihood Ratio             .002    1  .967                                                                        
+                                Fisher's Exact Test                                                       1.000                .517                 
+                                Linear-by-Linear Association .002    1  .967                                                                        
+                                N of Valid Cases             848                                                                                    
+ University                     Pearson Chi-Square           .143(b) 1  .705                                                                        
+                                Continuity Correction(c)     .064    1  .800                                                                        
+                                Likelihood Ratio             .143    1  .705                                                                        
+                                Fisher's Exact Test                                                       .710                 .399                 
+                                Linear-by-Linear Association .143    1  .706                                                                        
+                                N of Valid Cases             385                                                                                    
 a 0 cells (.0%) have expected count less than 5. The minimum expected count is 82.75.
 b 0 cells (.0%) have expected count less than 5. The minimum expected count is 37.49.
 c Computed only for a 2x2 table

@@ -26,13 +26,13 @@ library(mariposa)
 spss_values <- list(
   # SPSS Test 1a: income ~ age + education (covariate = age, factor = education)
   test_1a_income_age_education = list(
-    "Corrected Model" = list(ss = 1752821002.875, df = 4L, ms = 438205250.719, f = 349.723, p = "<.001", eta2 = 0.391),    # ancova_output.txt:55
-    "Intercept"       = list(ss = 3472400779.184, df = 1L, ms = 3472400779.184, f = 2771.252, p = "<.001", eta2 = 0.560),  # ancova_output.txt:56
-    "age"             = list(ss = 37721.406,      df = 1L, ms = 37721.406, f = 0.030, p = 0.862, eta2 = 0.000),            # ancova_output.txt:57
-    "education"       = list(ss = 1752630664.966, df = 3L, ms = 584210221.656, f = 466.246, p = "<.001", eta2 = 0.391),    # ancova_output.txt:58
-    "Error"           = list(ss = 2732810163.640, df = 2181L, ms = 1253007.870),   # ancova_output.txt:59
-    "Total"           = list(ss = 35290790000.000, df = 2186L),                    # ancova_output.txt:60
-    "Corrected Total" = list(ss = 4485631166.515, df = 2185L)                      # ancova_output.txt:61
+    "Corrected Model" = list(ss = 1752821002.875, df = 4L, ms = 438205250.719, f = 349.723, p = "<.001", eta2 = 0.391),    # ancova_output.txt:32
+    "Intercept"       = list(ss = 3472400779.184, df = 1L, ms = 3472400779.184, f = 2771.252, p = "<.001", eta2 = 0.560),  # ancova_output.txt:33
+    "age"             = list(ss = 37721.406,      df = 1L, ms = 37721.406, f = 0.030, p = 0.862, eta2 = 0.000),            # ancova_output.txt:34
+    "education"       = list(ss = 1752630664.966, df = 3L, ms = 584210221.656, f = 466.246, p = "<.001", eta2 = 0.391),    # ancova_output.txt:35
+    "Error"           = list(ss = 2732810163.640, df = 2181L, ms = 1253007.870),   # ancova_output.txt:36
+    "Total"           = list(ss = 35290790000.000, df = 2186L),                    # ancova_output.txt:37
+    "Corrected Total" = list(ss = 4485631166.515, df = 2185L)                      # ancova_output.txt:38
   )
 )
 
@@ -91,23 +91,23 @@ test_that("Test 1a: ancova income ~ age (covariate) + education — matches SPSS
 # p printed as ".000" by SPSS -> Spec sentinel "<.001" (Charter §4).
 
 spss_levene <- list(
-  # ancova_output.txt:47 (Test 1a: income BY education WITH age)
+  # ancova_output.txt:24 (Test 1a: income BY education WITH age)
   t1a = list(dv = "income", between = "education", cov = "age",
              f = 103.953, df1 = 3L, df2 = 2182L, p = "<.001"),
-  # ancova_output.txt:131 (Test 1b: life_satisfaction BY gender WITH age)
+  # ancova_output.txt:85 (Test 1b: life_satisfaction BY gender WITH age)
   t1b = list(dv = "life_satisfaction", between = "gender", cov = "age",
              f = 1.306, df1 = 1L, df2 = 2419L, p = 0.253),
-  # ancova_output.txt:215 (Test 1c: life_satisfaction BY education WITH political_orientation)
+  # ancova_output.txt:146 (Test 1c: life_satisfaction BY education WITH political_orientation)
   t1c = list(dv = "life_satisfaction", between = "education",
              cov = "political_orientation",
              f = 24.350, df1 = 3L, df2 = 2224L, p = "<.001"),
-  # ancova_output.txt:495 (Test 3a: income BY gender education WITH age)
+  # ancova_output.txt:355 (Test 3a: income BY gender education WITH age)
   t3a = list(dv = "income", between = c("gender", "education"), cov = "age",
              f = 45.006, df1 = 7L, df2 = 2178L, p = "<.001"),
-  # ancova_output.txt:603 (Test 3b: life_satisfaction BY gender region WITH age)
+  # ancova_output.txt:440 (Test 3b: life_satisfaction BY gender region WITH age)
   t3b = list(dv = "life_satisfaction", between = c("gender", "region"), cov = "age",
              f = 1.562, df1 = 3L, df2 = 2417L, p = 0.197),
-  # ancova_output.txt:923 (Test 5a: income BY education WITH age political_orientation)
+  # ancova_output.txt:689 (Test 5a: income BY education WITH age political_orientation)
   t5a = list(dv = "income", between = "education",
              cov = c("age", "political_orientation"),
              f = 97.401, df1 = 3L, df2 = 2004L, p = "<.001")
@@ -155,38 +155,38 @@ spss_values$unweighted <- list(
     dv = "income", between = c("education"), covariate = c("age"),
     # Between-Subjects Factors: factor, level, N
     bsf = list(
-      c("education", "Basic Secondary", "735"),  # ancova_output.txt:28
-      c("education", "Intermediate Secondary", "548"),  # ancova_output.txt:29
-      c("education", "Academic Secondary", "548"),  # ancova_output.txt:30
-      c("education", "University", "355")   # ancova_output.txt:31
+      c("education", "Basic Secondary", "735"),  # ancova_output.txt:5
+      c("education", "Intermediate Secondary", "548"),  # ancova_output.txt:6
+      c("education", "Academic Secondary", "548"),  # ancova_output.txt:7
+      c("education", "University", "355")   # ancova_output.txt:8
     ),
     # Descriptive Statistics: education, Mean, Std. Deviation, N
     cells = list(
-      c("Basic Secondary", "2759.0476", "786.56752", "735"),  # ancova_output.txt:37
-      c("Intermediate Secondary", "3592.5182", "995.63887", "548"),  # ancova_output.txt:38
-      c("Academic Secondary", "4224.0876", "1178.63526", "548"),  # ancova_output.txt:39
-      c("University", "5337.1831", "1660.95846", "355")   # ancova_output.txt:40
+      c("Basic Secondary", "2759.0476", "786.56752", "735"),  # ancova_output.txt:14
+      c("Intermediate Secondary", "3592.5182", "995.63887", "548"),  # ancova_output.txt:15
+      c("Academic Secondary", "4224.0876", "1178.63526", "548"),  # ancova_output.txt:16
+      c("University", "5337.1831", "1660.95846", "355")   # ancova_output.txt:17
     ),
     # (Type III table: asserted by the Test 1a block above)
-    r2 = c(".391", ".390"),  # ancova_output.txt:62
+    r2 = c(".391", ".390"),  # ancova_output.txt:39
     # Parameter Estimates: parameter, B, SE, t, Sig., CI lower, CI upper, partial eta^2
     # ("0" = redundant parameter set to zero; level codes mapped to labels)
     params = list(
-      c("Intercept", "5349.320", "91.774", "58.288", ".000", "5169.346", "5529.293", ".609"),  # ancova_output.txt:69
-      c("age", "-.245", "1.412", "-.174", ".862", "-3.014", "2.524", ".000"),  # ancova_output.txt:70
-      c("[education=Basic Secondary]", "-2577.931", "72.359", "-35.627", ".000", "-2719.830", "-2436.032", ".368"),  # ancova_output.txt:71
-      c("[education=Intermediate Secondary]", "-1744.236", "76.304", "-22.859", ".000", "-1893.871", "-1594.600", ".193"),  # ancova_output.txt:72
-      c("[education=Academic Secondary]", "-1112.550", "76.328", "-14.576", ".000", "-1262.233", "-962.866", ".089"),  # ancova_output.txt:73
-      c("[education=University]", "0")   # ancova_output.txt:74
+      c("Intercept", "5349.320", "91.774", "58.288", ".000", "5169.346", "5529.293", ".609"),  # ancova_output.txt:46
+      c("age", "-.245", "1.412", "-.174", ".862", "-3.014", "2.524", ".000"),  # ancova_output.txt:47
+      c("[education=Basic Secondary]", "-2577.931", "72.359", "-35.627", ".000", "-2719.830", "-2436.032", ".368"),  # ancova_output.txt:48
+      c("[education=Intermediate Secondary]", "-1744.236", "76.304", "-22.859", ".000", "-1893.871", "-1594.600", ".193"),  # ancova_output.txt:49
+      c("[education=Academic Secondary]", "-1112.550", "76.328", "-14.576", ".000", "-1262.233", "-962.866", ".089"),  # ancova_output.txt:50
+      c("[education=University]", "0")   # ancova_output.txt:51
     ),
     # Estimated Marginal Means: education, Mean, SE, CI lower, CI upper
     emm = list(
-      c("Basic Secondary", "2758.939", "41.294", "2677.960", "2839.918"),  # ancova_output.txt:83
-      c("Intermediate Secondary", "3592.634", "47.822", "3498.852", "3686.416"),  # ancova_output.txt:84
-      c("Academic Secondary", "4224.320", "47.836", "4130.511", "4318.130"),  # ancova_output.txt:85
-      c("University", "5336.870", "59.438", "5220.309", "5453.431")   # ancova_output.txt:86
+      c("Basic Secondary", "2758.939", "41.294", "2677.960", "2839.918"),  # ancova_output.txt:60
+      c("Intermediate Secondary", "3592.634", "47.822", "3498.852", "3686.416"),  # ancova_output.txt:61
+      c("Academic Secondary", "4224.320", "47.836", "4130.511", "4318.130"),  # ancova_output.txt:62
+      c("University", "5336.870", "59.438", "5220.309", "5453.431")   # ancova_output.txt:63
     ),
-    covariate_at = c(age = "50.8170")  # ancova_output.txt:87
+    covariate_at = c(age = "50.8170")  # ancova_output.txt:64
   ),
 
   # ---- Test 1b: UNIANOVA life_satisfaction BY gender WITH age
@@ -194,39 +194,39 @@ spss_values$unweighted <- list(
     dv = "life_satisfaction", between = c("gender"), covariate = c("age"),
     # Between-Subjects Factors: factor, level, N
     bsf = list(
-      c("gender", "Male", "1149"),  # ancova_output.txt:116
-      c("gender", "Female", "1272")   # ancova_output.txt:117
+      c("gender", "Male", "1149"),  # ancova_output.txt:70
+      c("gender", "Female", "1272")   # ancova_output.txt:71
     ),
     # Descriptive Statistics: gender, Mean, Std. Deviation, N
     cells = list(
-      c("Male", "3.60", "1.165", "1149"),  # ancova_output.txt:123
-      c("Female", "3.65", "1.142", "1272")   # ancova_output.txt:124
+      c("Male", "3.60", "1.165", "1149"),  # ancova_output.txt:77
+      c("Female", "3.65", "1.142", "1272")   # ancova_output.txt:78
     ),
     # Tests of Between-Subjects Effects: source, SS, df, MS, F, Sig., partial eta^2
     effects = list(
-      c("Corrected Model", "4.071", "2", "2.036", "1.532", ".216", ".001"),  # ancova_output.txt:139
-      c("Intercept", "3410.020", "1", "3410.020", "2565.986", ".000", ".515"),  # ancova_output.txt:140
-      c("age", "2.691", "1", "2.691", "2.025", ".155", ".001"),  # ancova_output.txt:141
-      c("gender", "1.418", "1", "1.418", "1.067", ".302", ".000"),  # ancova_output.txt:142
-      c("Error", "3213.356", "2418", "1.329"),  # ancova_output.txt:143
-      c("Total", "35088.000", "2421"),  # ancova_output.txt:144
-      c("Corrected Total", "3217.428", "2420")   # ancova_output.txt:145
+      c("Corrected Model", "4.071", "2", "2.036", "1.532", ".216", ".001"),  # ancova_output.txt:93
+      c("Intercept", "3410.020", "1", "3410.020", "2565.986", ".000", ".515"),  # ancova_output.txt:94
+      c("age", "2.691", "1", "2.691", "2.025", ".155", ".001"),  # ancova_output.txt:95
+      c("gender", "1.418", "1", "1.418", "1.067", ".302", ".000"),  # ancova_output.txt:96
+      c("Error", "3213.356", "2418", "1.329"),  # ancova_output.txt:97
+      c("Total", "35088.000", "2421"),  # ancova_output.txt:98
+      c("Corrected Total", "3217.428", "2420")   # ancova_output.txt:99
     ),
-    r2 = c(".001", ".000"),  # ancova_output.txt:146
+    r2 = c(".001", ".000"),  # ancova_output.txt:100
     # Parameter Estimates: parameter, B, SE, t, Sig., CI lower, CI upper, partial eta^2
     # ("0" = redundant parameter set to zero; level codes mapped to labels)
     params = list(
-      c("Intercept", "3.750", ".077", "48.670", ".000", "3.599", "3.902", ".495"),  # ancova_output.txt:153
-      c("age", "-.002", ".001", "-1.423", ".155", "-.005", ".001", ".001"),  # ancova_output.txt:154
-      c("[gender=Male]", "-.048", ".047", "-1.033", ".302", "-.140", ".044", ".000"),  # ancova_output.txt:155
-      c("[gender=Female]", "0")   # ancova_output.txt:156
+      c("Intercept", "3.750", ".077", "48.670", ".000", "3.599", "3.902", ".495"),  # ancova_output.txt:107
+      c("age", "-.002", ".001", "-1.423", ".155", "-.005", ".001", ".001"),  # ancova_output.txt:108
+      c("[gender=Male]", "-.048", ".047", "-1.033", ".302", "-.140", ".044", ".000"),  # ancova_output.txt:109
+      c("[gender=Female]", "0")   # ancova_output.txt:110
     ),
     # Estimated Marginal Means: gender, Mean, SE, CI lower, CI upper
     emm = list(
-      c("Male", "3.603", ".034", "3.536", "3.669"),  # ancova_output.txt:165
-      c("Female", "3.651", ".032", "3.588", "3.715")   # ancova_output.txt:166
+      c("Male", "3.603", ".034", "3.536", "3.669"),  # ancova_output.txt:119
+      c("Female", "3.651", ".032", "3.588", "3.715")   # ancova_output.txt:120
     ),
-    covariate_at = c(age = "50.5832")  # ancova_output.txt:167
+    covariate_at = c(age = "50.5832")  # ancova_output.txt:121
   ),
 
   # ---- Test 1c: UNIANOVA life_satisfaction BY education WITH political_orientation
@@ -234,47 +234,47 @@ spss_values$unweighted <- list(
     dv = "life_satisfaction", between = c("education"), covariate = c("political_orientation"),
     # Between-Subjects Factors: factor, level, N
     bsf = list(
-      c("education", "Basic Secondary", "739"),  # ancova_output.txt:196
-      c("education", "Intermediate Secondary", "573"),  # ancova_output.txt:197
-      c("education", "Academic Secondary", "559"),  # ancova_output.txt:198
-      c("education", "University", "357")   # ancova_output.txt:199
+      c("education", "Basic Secondary", "739"),  # ancova_output.txt:127
+      c("education", "Intermediate Secondary", "573"),  # ancova_output.txt:128
+      c("education", "Academic Secondary", "559"),  # ancova_output.txt:129
+      c("education", "University", "357")   # ancova_output.txt:130
     ),
     # Descriptive Statistics: education, Mean, Std. Deviation, N
     cells = list(
-      c("Basic Secondary", "3.17", "1.237", "739"),  # ancova_output.txt:205
-      c("Intermediate Secondary", "3.71", "1.115", "573"),  # ancova_output.txt:206
-      c("Academic Secondary", "3.86", "1.006", "559"),  # ancova_output.txt:207
-      c("University", "4.04", ".975", "357")   # ancova_output.txt:208
+      c("Basic Secondary", "3.17", "1.237", "739"),  # ancova_output.txt:136
+      c("Intermediate Secondary", "3.71", "1.115", "573"),  # ancova_output.txt:137
+      c("Academic Secondary", "3.86", "1.006", "559"),  # ancova_output.txt:138
+      c("University", "4.04", ".975", "357")   # ancova_output.txt:139
     ),
     # Tests of Between-Subjects Effects: source, SS, df, MS, F, Sig., partial eta^2
     effects = list(
-      c("Corrected Model", "250.020", "4", "62.505", "50.633", ".000", ".083"),  # ancova_output.txt:223
-      c("Intercept", "4137.304", "1", "4137.304", "3351.442", ".000", ".601"),  # ancova_output.txt:224
-      c("political_orientation", ".004", "1", ".004", ".004", ".952", ".000"),  # ancova_output.txt:225
-      c("education", "250.017", "3", "83.339", "67.509", ".000", ".083"),  # ancova_output.txt:226
-      c("Error", "2744.260", "2223", "1.234"),  # ancova_output.txt:227
-      c("Total", "32210.000", "2228"),  # ancova_output.txt:228
-      c("Corrected Total", "2994.280", "2227")   # ancova_output.txt:229
+      c("Corrected Model", "250.020", "4", "62.505", "50.633", ".000", ".083"),  # ancova_output.txt:154
+      c("Intercept", "4137.304", "1", "4137.304", "3351.442", ".000", ".601"),  # ancova_output.txt:155
+      c("political_orientation", ".004", "1", ".004", ".004", ".952", ".000"),  # ancova_output.txt:156
+      c("education", "250.017", "3", "83.339", "67.509", ".000", ".083"),  # ancova_output.txt:157
+      c("Error", "2744.260", "2223", "1.234"),  # ancova_output.txt:158
+      c("Total", "32210.000", "2228"),  # ancova_output.txt:159
+      c("Corrected Total", "2994.280", "2227")   # ancova_output.txt:160
     ),
-    r2 = c(".083", ".082"),  # ancova_output.txt:230
+    r2 = c(".083", ".082"),  # ancova_output.txt:161
     # Parameter Estimates: parameter, B, SE, t, Sig., CI lower, CI upper, partial eta^2
     # ("0" = redundant parameter set to zero; level codes mapped to labels)
     params = list(
-      c("Intercept", "4.039", ".082", "49.128", ".000", "3.877", "4.200", ".521"),  # ancova_output.txt:237
-      c("political_orientation", ".001", ".022", ".060", ".952", "-.041", ".044", ".000"),  # ancova_output.txt:238
-      c("[education=Basic Secondary]", "-.873", ".072", "-12.187", ".000", "-1.013", "-.732", ".063"),  # ancova_output.txt:239
-      c("[education=Intermediate Secondary]", "-.330", ".075", "-4.404", ".000", "-.477", "-.183", ".009"),  # ancova_output.txt:240
-      c("[education=Academic Secondary]", "-.185", ".075", "-2.460", ".014", "-.333", "-.038", ".003"),  # ancova_output.txt:241
-      c("[education=University]", "0")   # ancova_output.txt:242
+      c("Intercept", "4.039", ".082", "49.128", ".000", "3.877", "4.200", ".521"),  # ancova_output.txt:168
+      c("political_orientation", ".001", ".022", ".060", ".952", "-.041", ".044", ".000"),  # ancova_output.txt:169
+      c("[education=Basic Secondary]", "-.873", ".072", "-12.187", ".000", "-1.013", "-.732", ".063"),  # ancova_output.txt:170
+      c("[education=Intermediate Secondary]", "-.330", ".075", "-4.404", ".000", "-.477", "-.183", ".009"),  # ancova_output.txt:171
+      c("[education=Academic Secondary]", "-.185", ".075", "-2.460", ".014", "-.333", "-.038", ".003"),  # ancova_output.txt:172
+      c("[education=University]", "0")   # ancova_output.txt:173
     ),
     # Estimated Marginal Means: education, Mean, SE, CI lower, CI upper
     emm = list(
-      c("Basic Secondary", "3.169", ".041", "3.089", "3.249"),  # ancova_output.txt:251
-      c("Intermediate Secondary", "3.712", ".046", "3.621", "3.803"),  # ancova_output.txt:252
-      c("Academic Secondary", "3.857", ".047", "3.765", "3.949"),  # ancova_output.txt:253
-      c("University", "4.042", ".059", "3.927", "4.157")   # ancova_output.txt:254
+      c("Basic Secondary", "3.169", ".041", "3.089", "3.249"),  # ancova_output.txt:182
+      c("Intermediate Secondary", "3.712", ".046", "3.621", "3.803"),  # ancova_output.txt:183
+      c("Academic Secondary", "3.857", ".047", "3.765", "3.949"),  # ancova_output.txt:184
+      c("University", "4.042", ".059", "3.927", "4.157")   # ancova_output.txt:185
     ),
-    covariate_at = c(political_orientation = "2.73")  # ancova_output.txt:255
+    covariate_at = c(political_orientation = "2.73")  # ancova_output.txt:186
   ),
 
   # ---- Test 3a: UNIANOVA income BY gender education WITH age
@@ -282,69 +282,69 @@ spss_values$unweighted <- list(
     dv = "income", between = c("gender", "education"), covariate = c("age"),
     # Between-Subjects Factors: factor, level, N
     bsf = list(
-      c("gender", "Male", "1046"),  # ancova_output.txt:464
-      c("gender", "Female", "1140"),  # ancova_output.txt:465
-      c("education", "Basic Secondary", "735"),  # ancova_output.txt:466
-      c("education", "Intermediate Secondary", "548"),  # ancova_output.txt:467
-      c("education", "Academic Secondary", "548"),  # ancova_output.txt:468
-      c("education", "University", "355")   # ancova_output.txt:469
+      c("gender", "Male", "1046"),  # ancova_output.txt:324
+      c("gender", "Female", "1140"),  # ancova_output.txt:325
+      c("education", "Basic Secondary", "735"),  # ancova_output.txt:326
+      c("education", "Intermediate Secondary", "548"),  # ancova_output.txt:327
+      c("education", "Academic Secondary", "548"),  # ancova_output.txt:328
+      c("education", "University", "355")   # ancova_output.txt:329
     ),
     # Descriptive Statistics: gender, education, Mean, Std. Deviation, N
     cells = list(
-      c("Male", "Basic Secondary", "2803.4286", "774.95889", "350"),  # ancova_output.txt:475
-      c("Male", "Intermediate Secondary", "3574.0891", "996.64920", "247"),  # ancova_output.txt:476
-      c("Male", "Academic Secondary", "4246.4539", "1180.77942", "282"),  # ancova_output.txt:477
-      c("Male", "University", "5318.5629", "1718.80537", "167"),  # ancova_output.txt:478
-      c("Female", "Basic Secondary", "2718.7013", "795.83118", "385"),  # ancova_output.txt:480
-      c("Female", "Intermediate Secondary", "3607.6412", "996.21354", "301"),  # ancova_output.txt:481
-      c("Female", "Academic Secondary", "4200.3759", "1178.11804", "266"),  # ancova_output.txt:482
-      c("Female", "University", "5353.7234", "1612.26481", "188")   # ancova_output.txt:483
+      c("Male", "Basic Secondary", "2803.4286", "774.95889", "350"),  # ancova_output.txt:335
+      c("Male", "Intermediate Secondary", "3574.0891", "996.64920", "247"),  # ancova_output.txt:336
+      c("Male", "Academic Secondary", "4246.4539", "1180.77942", "282"),  # ancova_output.txt:337
+      c("Male", "University", "5318.5629", "1718.80537", "167"),  # ancova_output.txt:338
+      c("Female", "Basic Secondary", "2718.7013", "795.83118", "385"),  # ancova_output.txt:340
+      c("Female", "Intermediate Secondary", "3607.6412", "996.21354", "301"),  # ancova_output.txt:341
+      c("Female", "Academic Secondary", "4200.3759", "1178.11804", "266"),  # ancova_output.txt:342
+      c("Female", "University", "5353.7234", "1612.26481", "188")   # ancova_output.txt:343
     ),
     # Tests of Between-Subjects Effects: source, SS, df, MS, F, Sig., partial eta^2
     effects = list(
-      c("Corrected Model", "1754673974.673", "8", "219334246.834", "174.844", ".000", ".391"),  # ancova_output.txt:503
-      c("Intercept", "3459603648.688", "1", "3459603648.688", "2757.845", ".000", ".559"),  # ancova_output.txt:504
-      c("age", "21904.825", "1", "21904.825", ".017", ".895", ".000"),  # ancova_output.txt:505
-      c("gender", "121746.808", "1", "121746.808", ".097", ".755", ".000"),  # ancova_output.txt:506
-      c("education", "1743507542.109", "3", "581169180.703", "463.283", ".000", ".390"),  # ancova_output.txt:507
-      c("gender * education", "1486565.745", "3", "495521.915", ".395", ".757", ".001"),  # ancova_output.txt:508
-      c("Error", "2730957191.842", "2177", "1254458.977"),  # ancova_output.txt:509
-      c("Total", "35290790000.000", "2186"),  # ancova_output.txt:510
-      c("Corrected Total", "4485631166.515", "2185")   # ancova_output.txt:511
+      c("Corrected Model", "1754673974.673", "8", "219334246.834", "174.844", ".000", ".391"),  # ancova_output.txt:363
+      c("Intercept", "3459603648.688", "1", "3459603648.688", "2757.845", ".000", ".559"),  # ancova_output.txt:364
+      c("age", "21904.825", "1", "21904.825", ".017", ".895", ".000"),  # ancova_output.txt:365
+      c("gender", "121746.808", "1", "121746.808", ".097", ".755", ".000"),  # ancova_output.txt:366
+      c("education", "1743507542.109", "3", "581169180.703", "463.283", ".000", ".390"),  # ancova_output.txt:367
+      c("gender * education", "1486565.745", "3", "495521.915", ".395", ".757", ".001"),  # ancova_output.txt:368
+      c("Error", "2730957191.842", "2177", "1254458.977"),  # ancova_output.txt:369
+      c("Total", "35290790000.000", "2186"),  # ancova_output.txt:370
+      c("Corrected Total", "4485631166.515", "2185")   # ancova_output.txt:371
     ),
-    r2 = c(".391", ".389"),  # ancova_output.txt:512
+    r2 = c(".391", ".389"),  # ancova_output.txt:372
     # Parameter Estimates: parameter, B, SE, t, Sig., CI lower, CI upper, partial eta^2
     # ("0" = redundant parameter set to zero; level codes mapped to labels)
     params = list(
-      c("Intercept", "5363.034", "107.875", "49.715", ".000", "5151.485", "5574.583", ".532"),  # ancova_output.txt:519
-      c("age", "-.187", "1.414", "-.132", ".895", "-2.960", "2.586", ".000"),  # ancova_output.txt:520
-      c("[gender=Male]", "-35.274", "119.101", "-.296", ".767", "-268.838", "198.290", ".000"),  # ancova_output.txt:521
-      c("[gender=Female]", "0"),  # ancova_output.txt:522
-      c("[education=Basic Secondary]", "-2634.729", "99.679", "-26.432", ".000", "-2830.205", "-2439.253", ".243"),  # ancova_output.txt:523
-      c("[education=Intermediate Secondary]", "-1745.926", "104.123", "-16.768", ".000", "-1950.118", "-1541.734", ".114"),  # ancova_output.txt:524
-      c("[education=Academic Secondary]", "-1153.000", "106.750", "-10.801", ".000", "-1362.343", "-943.657", ".051"),  # ancova_output.txt:525
-      c("[education=University]", "0"),  # ancova_output.txt:526
-      c("[gender=Male] * [education=Basic Secondary]", "119.601", "145.023", ".825", ".410", "-164.796", "403.999", ".000"),  # ancova_output.txt:527
-      c("[gender=Male] * [education=Intermediate Secondary]", "1.983", "153.097", ".013", ".990", "-298.250", "302.215", ".000"),  # ancova_output.txt:528
-      c("[gender=Male] * [education=Academic Secondary]", "81.382", "152.807", ".533", ".594", "-218.281", "381.045", ".000"),  # ancova_output.txt:529
-      c("[gender=Male] * [education=University]", "0"),  # ancova_output.txt:530
-      c("[gender=Female] * [education=Basic Secondary]", "0"),  # ancova_output.txt:531
-      c("[gender=Female] * [education=Intermediate Secondary]", "0"),  # ancova_output.txt:532
-      c("[gender=Female] * [education=Academic Secondary]", "0"),  # ancova_output.txt:533
-      c("[gender=Female] * [education=University]", "0")   # ancova_output.txt:534
+      c("Intercept", "5363.034", "107.875", "49.715", ".000", "5151.485", "5574.583", ".532"),  # ancova_output.txt:379
+      c("age", "-.187", "1.414", "-.132", ".895", "-2.960", "2.586", ".000"),  # ancova_output.txt:380
+      c("[gender=Male]", "-35.274", "119.101", "-.296", ".767", "-268.838", "198.290", ".000"),  # ancova_output.txt:381
+      c("[gender=Female]", "0"),  # ancova_output.txt:382
+      c("[education=Basic Secondary]", "-2634.729", "99.679", "-26.432", ".000", "-2830.205", "-2439.253", ".243"),  # ancova_output.txt:383
+      c("[education=Intermediate Secondary]", "-1745.926", "104.123", "-16.768", ".000", "-1950.118", "-1541.734", ".114"),  # ancova_output.txt:384
+      c("[education=Academic Secondary]", "-1153.000", "106.750", "-10.801", ".000", "-1362.343", "-943.657", ".051"),  # ancova_output.txt:385
+      c("[education=University]", "0"),  # ancova_output.txt:386
+      c("[gender=Male] * [education=Basic Secondary]", "119.601", "145.023", ".825", ".410", "-164.796", "403.999", ".000"),  # ancova_output.txt:387
+      c("[gender=Male] * [education=Intermediate Secondary]", "1.983", "153.097", ".013", ".990", "-298.250", "302.215", ".000"),  # ancova_output.txt:388
+      c("[gender=Male] * [education=Academic Secondary]", "81.382", "152.807", ".533", ".594", "-218.281", "381.045", ".000"),  # ancova_output.txt:389
+      c("[gender=Male] * [education=University]", "0"),  # ancova_output.txt:390
+      c("[gender=Female] * [education=Basic Secondary]", "0"),  # ancova_output.txt:391
+      c("[gender=Female] * [education=Intermediate Secondary]", "0"),  # ancova_output.txt:392
+      c("[gender=Female] * [education=Academic Secondary]", "0"),  # ancova_output.txt:393
+      c("[gender=Female] * [education=University]", "0")   # ancova_output.txt:394
     ),
     # Estimated Marginal Means: gender, education, Mean, SE, CI lower, CI upper
     emm = list(
-      c("Male", "Basic Secondary", "2803.136", "59.909", "2685.652", "2920.621"),  # ancova_output.txt:543
-      c("Male", "Intermediate Secondary", "3574.321", "71.287", "3434.523", "3714.119"),  # ancova_output.txt:544
-      c("Male", "Academic Secondary", "4246.646", "66.712", "4115.819", "4377.472"),  # ancova_output.txt:545
-      c("Male", "University", "5318.264", "86.700", "5148.241", "5488.287"),  # ancova_output.txt:546
-      c("Female", "Basic Secondary", "2718.809", "57.088", "2606.857", "2830.761"),  # ancova_output.txt:547
-      c("Female", "Intermediate Secondary", "3607.612", "64.558", "3481.011", "3734.213"),  # ancova_output.txt:548
-      c("Female", "Academic Secondary", "4200.538", "68.684", "4065.845", "4335.231"),  # ancova_output.txt:549
-      c("Female", "University", "5353.538", "81.698", "5193.323", "5513.753")   # ancova_output.txt:550
+      c("Male", "Basic Secondary", "2803.136", "59.909", "2685.652", "2920.621"),  # ancova_output.txt:403
+      c("Male", "Intermediate Secondary", "3574.321", "71.287", "3434.523", "3714.119"),  # ancova_output.txt:404
+      c("Male", "Academic Secondary", "4246.646", "66.712", "4115.819", "4377.472"),  # ancova_output.txt:405
+      c("Male", "University", "5318.264", "86.700", "5148.241", "5488.287"),  # ancova_output.txt:406
+      c("Female", "Basic Secondary", "2718.809", "57.088", "2606.857", "2830.761"),  # ancova_output.txt:407
+      c("Female", "Intermediate Secondary", "3607.612", "64.558", "3481.011", "3734.213"),  # ancova_output.txt:408
+      c("Female", "Academic Secondary", "4200.538", "68.684", "4065.845", "4335.231"),  # ancova_output.txt:409
+      c("Female", "University", "5353.538", "81.698", "5193.323", "5513.753")   # ancova_output.txt:410
     ),
-    covariate_at = c(age = "50.8170")  # ancova_output.txt:551
+    covariate_at = c(age = "50.8170")  # ancova_output.txt:411
   ),
 
   # ---- Test 3b: UNIANOVA life_satisfaction BY gender region WITH age
@@ -352,53 +352,53 @@ spss_values$unweighted <- list(
     dv = "life_satisfaction", between = c("gender", "region"), covariate = c("age"),
     # Between-Subjects Factors: factor, level, N
     bsf = list(
-      c("gender", "Male", "1149"),  # ancova_output.txt:580
-      c("gender", "Female", "1272"),  # ancova_output.txt:581
-      c("region", "East", "465"),  # ancova_output.txt:582
-      c("region", "West", "1956")   # ancova_output.txt:583
+      c("gender", "Male", "1149"),  # ancova_output.txt:417
+      c("gender", "Female", "1272"),  # ancova_output.txt:418
+      c("region", "East", "465"),  # ancova_output.txt:419
+      c("region", "West", "1956")   # ancova_output.txt:420
     ),
     # Descriptive Statistics: gender, region, Mean, Std. Deviation, N
     cells = list(
-      c("Male", "East", "3.65", "1.209", "228"),  # ancova_output.txt:589
-      c("Male", "West", "3.59", "1.154", "921"),  # ancova_output.txt:590
-      c("Female", "East", "3.59", "1.206", "237"),  # ancova_output.txt:592
-      c("Female", "West", "3.67", "1.127", "1035")   # ancova_output.txt:593
+      c("Male", "East", "3.65", "1.209", "228"),  # ancova_output.txt:426
+      c("Male", "West", "3.59", "1.154", "921"),  # ancova_output.txt:427
+      c("Female", "East", "3.59", "1.206", "237"),  # ancova_output.txt:429
+      c("Female", "West", "3.67", "1.127", "1035")   # ancova_output.txt:430
     ),
     # Tests of Between-Subjects Effects: source, SS, df, MS, F, Sig., partial eta^2
     effects = list(
-      c("Corrected Model", "5.879", "4", "1.470", "1.106", ".352", ".002"),  # ancova_output.txt:611
-      c("Intercept", "3146.242", "1", "3146.242", "2366.870", ".000", ".495"),  # ancova_output.txt:612
-      c("age", "2.567", "1", "2.567", "1.931", ".165", ".001"),  # ancova_output.txt:613
-      c("gender", ".013", "1", ".013", ".010", ".921", ".000"),  # ancova_output.txt:614
-      c("region", ".010", "1", ".010", ".007", ".931", ".000"),  # ancova_output.txt:615
-      c("gender * region", "1.789", "1", "1.789", "1.346", ".246", ".001"),  # ancova_output.txt:616
-      c("Error", "3211.549", "2416", "1.329"),  # ancova_output.txt:617
-      c("Total", "35088.000", "2421"),  # ancova_output.txt:618
-      c("Corrected Total", "3217.428", "2420")   # ancova_output.txt:619
+      c("Corrected Model", "5.879", "4", "1.470", "1.106", ".352", ".002"),  # ancova_output.txt:448
+      c("Intercept", "3146.242", "1", "3146.242", "2366.870", ".000", ".495"),  # ancova_output.txt:449
+      c("age", "2.567", "1", "2.567", "1.931", ".165", ".001"),  # ancova_output.txt:450
+      c("gender", ".013", "1", ".013", ".010", ".921", ".000"),  # ancova_output.txt:451
+      c("region", ".010", "1", ".010", ".007", ".931", ".000"),  # ancova_output.txt:452
+      c("gender * region", "1.789", "1", "1.789", "1.346", ".246", ".001"),  # ancova_output.txt:453
+      c("Error", "3211.549", "2416", "1.329"),  # ancova_output.txt:454
+      c("Total", "35088.000", "2421"),  # ancova_output.txt:455
+      c("Corrected Total", "3217.428", "2420")   # ancova_output.txt:456
     ),
-    r2 = c(".002", ".000"),  # ancova_output.txt:620
+    r2 = c(".002", ".000"),  # ancova_output.txt:457
     # Parameter Estimates: parameter, B, SE, t, Sig., CI lower, CI upper, partial eta^2
     # ("0" = redundant parameter set to zero; level codes mapped to labels)
     params = list(
-      c("Intercept", "3.762", ".078", "48.188", ".000", "3.609", "3.915", ".490"),  # ancova_output.txt:627
-      c("age", "-.002", ".001", "-1.390", ".165", "-.005", ".001", ".001"),  # ancova_output.txt:628
-      c("[gender=Male]", "-.075", ".052", "-1.435", ".151", "-.177", ".027", ".001"),  # ancova_output.txt:629
-      c("[gender=Female]", "0"),  # ancova_output.txt:630
-      c("[region=East]", "-.074", ".083", "-.893", ".372", "-.237", ".089", ".000"),  # ancova_output.txt:631
-      c("[region=West]", "0"),  # ancova_output.txt:632
-      c("[gender=Male] * [region=East]", ".138", ".119", "1.160", ".246", "-.095", ".372", ".001"),  # ancova_output.txt:633
-      c("[gender=Male] * [region=West]", "0"),  # ancova_output.txt:634
-      c("[gender=Female] * [region=East]", "0"),  # ancova_output.txt:635
-      c("[gender=Female] * [region=West]", "0")   # ancova_output.txt:636
+      c("Intercept", "3.762", ".078", "48.188", ".000", "3.609", "3.915", ".490"),  # ancova_output.txt:464
+      c("age", "-.002", ".001", "-1.390", ".165", "-.005", ".001", ".001"),  # ancova_output.txt:465
+      c("[gender=Male]", "-.075", ".052", "-1.435", ".151", "-.177", ".027", ".001"),  # ancova_output.txt:466
+      c("[gender=Female]", "0"),  # ancova_output.txt:467
+      c("[region=East]", "-.074", ".083", "-.893", ".372", "-.237", ".089", ".000"),  # ancova_output.txt:468
+      c("[region=West]", "0"),  # ancova_output.txt:469
+      c("[gender=Male] * [region=East]", ".138", ".119", "1.160", ".246", "-.095", ".372", ".001"),  # ancova_output.txt:470
+      c("[gender=Male] * [region=West]", "0"),  # ancova_output.txt:471
+      c("[gender=Female] * [region=East]", "0"),  # ancova_output.txt:472
+      c("[gender=Female] * [region=West]", "0")   # ancova_output.txt:473
     ),
     # Estimated Marginal Means: gender, region, Mean, SE, CI lower, CI upper
     emm = list(
-      c("Male", "East", "3.654", ".076", "3.504", "3.804"),  # ancova_output.txt:645
-      c("Male", "West", "3.590", ".038", "3.516", "3.665"),  # ancova_output.txt:646
-      c("Female", "East", "3.591", ".075", "3.444", "3.738"),  # ancova_output.txt:647
-      c("Female", "West", "3.665", ".036", "3.595", "3.735")   # ancova_output.txt:648
+      c("Male", "East", "3.654", ".076", "3.504", "3.804"),  # ancova_output.txt:482
+      c("Male", "West", "3.590", ".038", "3.516", "3.665"),  # ancova_output.txt:483
+      c("Female", "East", "3.591", ".075", "3.444", "3.738"),  # ancova_output.txt:484
+      c("Female", "West", "3.665", ".036", "3.595", "3.735")   # ancova_output.txt:485
     ),
-    covariate_at = c(age = "50.5832")  # ancova_output.txt:649
+    covariate_at = c(age = "50.5832")  # ancova_output.txt:486
   ),
 
   # ---- Test 5a: UNIANOVA income BY education WITH age political_orientation
@@ -406,49 +406,49 @@ spss_values$unweighted <- list(
     dv = "income", between = c("education"), covariate = c("age", "political_orientation"),
     # Between-Subjects Factors: factor, level, N
     bsf = list(
-      c("education", "Basic Secondary", "671"),  # ancova_output.txt:904
-      c("education", "Intermediate Secondary", "510"),  # ancova_output.txt:905
-      c("education", "Academic Secondary", "501"),  # ancova_output.txt:906
-      c("education", "University", "326")   # ancova_output.txt:907
+      c("education", "Basic Secondary", "671"),  # ancova_output.txt:670
+      c("education", "Intermediate Secondary", "510"),  # ancova_output.txt:671
+      c("education", "Academic Secondary", "501"),  # ancova_output.txt:672
+      c("education", "University", "326")   # ancova_output.txt:673
     ),
     # Descriptive Statistics: education, Mean, Std. Deviation, N
     cells = list(
-      c("Basic Secondary", "2735.7675", "777.21429", "671"),  # ancova_output.txt:913
-      c("Intermediate Secondary", "3595.4902", "1003.94079", "510"),  # ancova_output.txt:914
-      c("Academic Secondary", "4215.5689", "1173.71084", "501"),  # ancova_output.txt:915
-      c("University", "5286.5031", "1668.42221", "326")   # ancova_output.txt:916
+      c("Basic Secondary", "2735.7675", "777.21429", "671"),  # ancova_output.txt:679
+      c("Intermediate Secondary", "3595.4902", "1003.94079", "510"),  # ancova_output.txt:680
+      c("Academic Secondary", "4215.5689", "1173.71084", "501"),  # ancova_output.txt:681
+      c("University", "5286.5031", "1668.42221", "326")   # ancova_output.txt:682
     ),
     # Tests of Between-Subjects Effects: source, SS, df, MS, F, Sig., partial eta^2
     effects = list(
-      c("Corrected Model", "1582046608.943", "5", "316409321.789", "252.422", ".000", ".387"),  # ancova_output.txt:931
-      c("Intercept", "1958785035.087", "1", "1958785035.087", "1562.659", ".000", ".438"),  # ancova_output.txt:932
-      c("age", "21945.241", "1", "21945.241", ".018", ".895", ".000"),  # ancova_output.txt:933
-      c("political_orientation", "1712167.106", "1", "1712167.106", "1.366", ".243", ".001"),  # ancova_output.txt:934
-      c("education", "1576957660.342", "3", "525652553.448", "419.350", ".000", ".386"),  # ancova_output.txt:935
-      c("Error", "2509497136.078", "2002", "1253495.073"),  # ancova_output.txt:936
-      c("Total", "32140360000.000", "2008"),  # ancova_output.txt:937
-      c("Corrected Total", "4091543745.020", "2007")   # ancova_output.txt:938
+      c("Corrected Model", "1582046608.943", "5", "316409321.789", "252.422", ".000", ".387"),  # ancova_output.txt:697
+      c("Intercept", "1958785035.087", "1", "1958785035.087", "1562.659", ".000", ".438"),  # ancova_output.txt:698
+      c("age", "21945.241", "1", "21945.241", ".018", ".895", ".000"),  # ancova_output.txt:699
+      c("political_orientation", "1712167.106", "1", "1712167.106", "1.366", ".243", ".001"),  # ancova_output.txt:700
+      c("education", "1576957660.342", "3", "525652553.448", "419.350", ".000", ".386"),  # ancova_output.txt:701
+      c("Error", "2509497136.078", "2002", "1253495.073"),  # ancova_output.txt:702
+      c("Total", "32140360000.000", "2008"),  # ancova_output.txt:703
+      c("Corrected Total", "4091543745.020", "2007")   # ancova_output.txt:704
     ),
-    r2 = c(".387", ".385"),  # ancova_output.txt:939
+    r2 = c(".387", ".385"),  # ancova_output.txt:705
     # Parameter Estimates: parameter, B, SE, t, Sig., CI lower, CI upper, partial eta^2
     # ("0" = redundant parameter set to zero; level codes mapped to labels)
     params = list(
-      c("Intercept", "5366.554", "114.485", "46.876", ".000", "5142.033", "5591.075", ".523"),  # ancova_output.txt:946
-      c("age", "-.196", "1.479", "-.132", ".895", "-3.096", "2.704", ".000"),  # ancova_output.txt:947
-      c("political_orientation", "-26.771", "22.906", "-1.169", ".243", "-71.693", "18.151", ".001"),  # ancova_output.txt:948
-      c("[education=Basic Secondary]", "-2548.205", "75.621", "-33.697", ".000", "-2696.509", "-2399.900", ".362"),  # ancova_output.txt:949
-      c("[education=Intermediate Secondary]", "-1686.928", "79.501", "-21.219", ".000", "-1842.841", "-1531.015", ".184"),  # ancova_output.txt:950
-      c("[education=Academic Secondary]", "-1067.765", "79.794", "-13.382", ".000", "-1224.254", "-911.277", ".082"),  # ancova_output.txt:951
-      c("[education=University]", "0")   # ancova_output.txt:952
+      c("Intercept", "5366.554", "114.485", "46.876", ".000", "5142.033", "5591.075", ".523"),  # ancova_output.txt:712
+      c("age", "-.196", "1.479", "-.132", ".895", "-3.096", "2.704", ".000"),  # ancova_output.txt:713
+      c("political_orientation", "-26.771", "22.906", "-1.169", ".243", "-71.693", "18.151", ".001"),  # ancova_output.txt:714
+      c("[education=Basic Secondary]", "-2548.205", "75.621", "-33.697", ".000", "-2696.509", "-2399.900", ".362"),  # ancova_output.txt:715
+      c("[education=Intermediate Secondary]", "-1686.928", "79.501", "-21.219", ".000", "-1842.841", "-1531.015", ".184"),  # ancova_output.txt:716
+      c("[education=Academic Secondary]", "-1067.765", "79.794", "-13.382", ".000", "-1224.254", "-911.277", ".082"),  # ancova_output.txt:717
+      c("[education=University]", "0")   # ancova_output.txt:718
     ),
     # Estimated Marginal Means: education, Mean, SE, CI lower, CI upper
     emm = list(
-      c("Basic Secondary", "2735.624", "43.231", "2650.841", "2820.408"),  # ancova_output.txt:961
-      c("Intermediate Secondary", "3596.901", "49.594", "3499.640", "3694.163"),  # ancova_output.txt:962
-      c("Academic Secondary", "4216.064", "50.054", "4117.900", "4314.228"),  # ancova_output.txt:963
-      c("University", "5283.829", "62.076", "5162.090", "5405.569")   # ancova_output.txt:964
+      c("Basic Secondary", "2735.624", "43.231", "2650.841", "2820.408"),  # ancova_output.txt:727
+      c("Intermediate Secondary", "3596.901", "49.594", "3499.640", "3694.163"),  # ancova_output.txt:728
+      c("Academic Secondary", "4216.064", "50.054", "4117.900", "4314.228"),  # ancova_output.txt:729
+      c("University", "5283.829", "62.076", "5162.090", "5405.569")   # ancova_output.txt:730
     ),
-    covariate_at = c(age = "50.7629", political_orientation = "2.72")  # ancova_output.txt:965
+    covariate_at = c(age = "50.7629", political_orientation = "2.72")  # ancova_output.txt:731
   )
 )
 

@@ -82,64 +82,64 @@ spss_values <- list(
   # ---- Test 3: gender × region, SPLIT FILE education (levels 1 and 4) ----
   test_3 = list(
     `Basic Secondary` = list(
-      chi_squared = 0.026,    # fisher_test_output.txt:248
-      df = 1L,                # fisher_test_output.txt:248
-      chi_p = 0.871,          # fisher_test_output.txt:248
-      continuity = 0.006,     # fisher_test_output.txt:249
-      continuity_p = 0.939,   # fisher_test_output.txt:249
-      p_exact_2sided = 0.932, # fisher_test_output.txt:251
-      n = 841L,               # fisher_test_output.txt:253
-      min_expected = 81.06,   # fisher_test_output.txt:260
-      phi = 0.006,            # fisher_test_output.txt:267
-      phi_p = 0.871,          # fisher_test_output.txt:267
-      cramers_v = 0.006,      # fisher_test_output.txt:268
-      cramers_v_p = 0.871     # fisher_test_output.txt:268
+      chi_squared = 0.026,    # fisher_test_output.txt:246
+      df = 1L,                # fisher_test_output.txt:246
+      chi_p = 0.871,          # fisher_test_output.txt:246
+      continuity = 0.006,     # fisher_test_output.txt:247
+      continuity_p = 0.939,   # fisher_test_output.txt:247
+      p_exact_2sided = 0.932, # fisher_test_output.txt:249
+      n = 841L,               # fisher_test_output.txt:251
+      min_expected = 81.06,   # fisher_test_output.txt:258
+      phi = 0.006,            # fisher_test_output.txt:265
+      phi_p = 0.871,          # fisher_test_output.txt:265
+      cramers_v = 0.006,      # fisher_test_output.txt:266
+      cramers_v_p = 0.871     # fisher_test_output.txt:266
     ),
     University = list(
-      chi_squared = 0.021,    # fisher_test_output.txt:254
-      df = 1L,                # fisher_test_output.txt:254
-      chi_p = 0.886,          # fisher_test_output.txt:254
-      continuity = 0.000,     # fisher_test_output.txt:255
-      continuity_p = 0.986,   # fisher_test_output.txt:255
-      p_exact_2sided = 0.900, # fisher_test_output.txt:257
-      n = 399L,               # fisher_test_output.txt:259
-      min_expected = 36.43,   # fisher_test_output.txt:261
-      phi = 0.007,            # fisher_test_output.txt:270
-      phi_p = 0.886,          # fisher_test_output.txt:270
-      cramers_v = 0.007,      # fisher_test_output.txt:271
-      cramers_v_p = 0.886     # fisher_test_output.txt:271
+      chi_squared = 0.021,    # fisher_test_output.txt:252
+      df = 1L,                # fisher_test_output.txt:252
+      chi_p = 0.886,          # fisher_test_output.txt:252
+      continuity = 0.000,     # fisher_test_output.txt:253
+      continuity_p = 0.986,   # fisher_test_output.txt:253
+      p_exact_2sided = 0.900, # fisher_test_output.txt:255
+      n = 399L,               # fisher_test_output.txt:257
+      min_expected = 36.43,   # fisher_test_output.txt:259
+      phi = 0.007,            # fisher_test_output.txt:268
+      phi_p = 0.886,          # fisher_test_output.txt:268
+      cramers_v = 0.007,      # fisher_test_output.txt:269
+      cramers_v_p = 0.886     # fisher_test_output.txt:269
     )
   ),
 
   # ---- Test 4: weighted, SPLIT FILE education (levels 1 and 4) ----
   test_4 = list(
     `Basic Secondary` = list(
-      chi_squared = 0.002,    # fisher_test_output.txt:317
-      df = 1L,                # fisher_test_output.txt:317
-      chi_p = 0.967,          # fisher_test_output.txt:317
-      continuity = 0.000,     # fisher_test_output.txt:318
-      continuity_p = 1.000,   # fisher_test_output.txt:318
-      p_exact_2sided = 1.000, # fisher_test_output.txt:320
-      n = 848L,               # fisher_test_output.txt:322
-      min_expected = 82.75,   # fisher_test_output.txt:329
-      phi = 0.001,            # fisher_test_output.txt:336
-      phi_p = 0.967,          # fisher_test_output.txt:336
-      cramers_v = 0.001,      # fisher_test_output.txt:337
-      cramers_v_p = 0.967     # fisher_test_output.txt:337
+      chi_squared = 0.002,    # fisher_test_output.txt:313
+      df = 1L,                # fisher_test_output.txt:313
+      chi_p = 0.967,          # fisher_test_output.txt:313
+      continuity = 0.000,     # fisher_test_output.txt:314
+      continuity_p = 1.000,   # fisher_test_output.txt:314
+      p_exact_2sided = 1.000, # fisher_test_output.txt:316
+      n = 848L,               # fisher_test_output.txt:318
+      min_expected = 82.75,   # fisher_test_output.txt:325
+      phi = 0.001,            # fisher_test_output.txt:332
+      phi_p = 0.967,          # fisher_test_output.txt:332
+      cramers_v = 0.001,      # fisher_test_output.txt:333
+      cramers_v_p = 0.967     # fisher_test_output.txt:333
     ),
     University = list(
-      chi_squared = 0.143,    # fisher_test_output.txt:323
-      df = 1L,                # fisher_test_output.txt:323
-      chi_p = 0.705,          # fisher_test_output.txt:323
-      continuity = 0.064,     # fisher_test_output.txt:324
-      continuity_p = 0.800,   # fisher_test_output.txt:324
-      p_exact_2sided = 0.710, # fisher_test_output.txt:326
-      n = 385L,               # fisher_test_output.txt:328
-      min_expected = 37.49,   # fisher_test_output.txt:330
-      phi = 0.019,            # fisher_test_output.txt:339
-      phi_p = 0.705,          # fisher_test_output.txt:339
-      cramers_v = 0.019,      # fisher_test_output.txt:340
-      cramers_v_p = 0.705     # fisher_test_output.txt:340
+      chi_squared = 0.143,    # fisher_test_output.txt:319
+      df = 1L,                # fisher_test_output.txt:319
+      chi_p = 0.705,          # fisher_test_output.txt:319
+      continuity = 0.064,     # fisher_test_output.txt:320
+      continuity_p = 0.800,   # fisher_test_output.txt:320
+      p_exact_2sided = 0.710, # fisher_test_output.txt:322
+      n = 385L,               # fisher_test_output.txt:324
+      min_expected = 37.49,   # fisher_test_output.txt:326
+      phi = 0.019,            # fisher_test_output.txt:335
+      phi_p = 0.705,          # fisher_test_output.txt:335
+      cramers_v = 0.019,      # fisher_test_output.txt:336
+      cramers_v_p = 0.705     # fisher_test_output.txt:336
     )
   ),
 
@@ -280,34 +280,34 @@ spss_values <- list(
   # ---- Test 4 crosstabulation (weighted, SPLIT FILE education) ----
   cells_4 = list(
     `Basic Secondary` = list(
-      count = c(83, 318, 401,    # fisher_test_output.txt:281
-                92, 355, 447,    # fisher_test_output.txt:286
-                175, 673, 848),  # fisher_test_output.txt:291
-      expected = c(82.8, 318.2,   # fisher_test_output.txt:282
-                   92.2, 354.8),  # fisher_test_output.txt:287
-      row_pct = c(20.7, 79.3,   # fisher_test_output.txt:283
-                  20.6, 79.4,   # fisher_test_output.txt:288
-                  20.6, 79.4),  # fisher_test_output.txt:293
-      col_pct = c(47.4, 47.3, 47.3,   # fisher_test_output.txt:284
-                  52.6, 52.7, 52.7),  # fisher_test_output.txt:289
-      total_pct = c(9.8, 37.5, 47.3,   # fisher_test_output.txt:285
-                    10.8, 41.9, 52.7,  # fisher_test_output.txt:290
-                    20.6, 79.4)        # fisher_test_output.txt:295
+      count = c(83, 318, 401,    # fisher_test_output.txt:279
+                92, 355, 447,    # fisher_test_output.txt:284
+                175, 673, 848),  # fisher_test_output.txt:289
+      expected = c(82.8, 318.2,   # fisher_test_output.txt:280
+                   92.2, 354.8),  # fisher_test_output.txt:285
+      row_pct = c(20.7, 79.3,   # fisher_test_output.txt:281
+                  20.6, 79.4,   # fisher_test_output.txt:286
+                  20.6, 79.4),  # fisher_test_output.txt:291
+      col_pct = c(47.4, 47.3, 47.3,   # fisher_test_output.txt:282
+                  52.6, 52.7, 52.7),  # fisher_test_output.txt:287
+      total_pct = c(9.8, 37.5, 47.3,   # fisher_test_output.txt:283
+                    10.8, 41.9, 52.7,  # fisher_test_output.txt:288
+                    20.6, 79.4)        # fisher_test_output.txt:293
     ),
     University = list(
-      count = c(39, 137, 176,   # fisher_test_output.txt:296
-                43, 166, 209,   # fisher_test_output.txt:301
-                82, 303, 385),  # fisher_test_output.txt:306
-      expected = c(37.5, 138.5,   # fisher_test_output.txt:297
-                   44.5, 164.5),  # fisher_test_output.txt:302
-      row_pct = c(22.2, 77.8,   # fisher_test_output.txt:298
-                  20.6, 79.4,   # fisher_test_output.txt:303
-                  21.3, 78.7),  # fisher_test_output.txt:308
-      col_pct = c(47.6, 45.2, 45.7,   # fisher_test_output.txt:299
-                  52.4, 54.8, 54.3),  # fisher_test_output.txt:304
-      total_pct = c(10.1, 35.6, 45.7,  # fisher_test_output.txt:300
-                    11.2, 43.1, 54.3,  # fisher_test_output.txt:305
-                    21.3, 78.7)        # fisher_test_output.txt:310
+      count = c(39, 137, 176,   # fisher_test_output.txt:294
+                43, 166, 209,   # fisher_test_output.txt:299
+                82, 303, 385),  # fisher_test_output.txt:304
+      expected = c(37.5, 138.5,   # fisher_test_output.txt:295
+                   44.5, 164.5),  # fisher_test_output.txt:300
+      row_pct = c(22.2, 77.8,   # fisher_test_output.txt:296
+                  20.6, 79.4,   # fisher_test_output.txt:301
+                  21.3, 78.7),  # fisher_test_output.txt:306
+      col_pct = c(47.6, 45.2, 45.7,   # fisher_test_output.txt:297
+                  52.4, 54.8, 54.3),  # fisher_test_output.txt:302
+      total_pct = c(10.1, 35.6, 45.7,  # fisher_test_output.txt:298
+                    11.2, 43.1, 54.3,  # fisher_test_output.txt:303
+                    21.3, 78.7)        # fisher_test_output.txt:308
     )
   )
 )

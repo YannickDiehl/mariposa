@@ -31,127 +31,127 @@ spss_values <- list(
   # ---- Test 1a: trust_government WITH trust_media ----------------------
   # SPSS computes diff = trust_media - trust_government
   test_1a_gov_media = list(
-    n_neg = 955L, mean_rank_neg = 887.53, sum_rank_neg = 847592.50,  # wilcoxon_test_output.txt:28
-    n_pos = 770L, mean_rank_pos = 832.57, sum_rank_pos = 641082.50,  # wilcoxon_test_output.txt:29
-    n_ties = 502L,                                                    # wilcoxon_test_output.txt:30
-    n_total = 2227L,                                                  # wilcoxon_test_output.txt:31
-    z = -5.097,                                                       # wilcoxon_test_output.txt:39
-    p = "<.001",                                                      # wilcoxon_test_output.txt:40
-    based_on = "positive ranks"                                       # wilcoxon_test_output.txt:42
+    n_neg = 955L, mean_rank_neg = 887.53, sum_rank_neg = 847592.50,  # wilcoxon_test_output.txt:6
+    n_pos = 770L, mean_rank_pos = 832.57, sum_rank_pos = 641082.50,  # wilcoxon_test_output.txt:7
+    n_ties = 502L,                                                    # wilcoxon_test_output.txt:8
+    n_total = 2227L,                                                  # wilcoxon_test_output.txt:9
+    z = -5.097,                                                       # wilcoxon_test_output.txt:17
+    p = "<.001",                                                      # wilcoxon_test_output.txt:18
+    based_on = "positive ranks"                                       # wilcoxon_test_output.txt:20
   ),
 
   # ---- Test 1b: trust_government WITH trust_science ---------------------
   test_1b_gov_science = list(
-    n_neg = 355L,  mean_rank_neg = 671.62, sum_rank_neg = 238424.00,   # wilcoxon_test_output.txt:71
-    n_pos = 1424L, mean_rank_pos = 944.44, sum_rank_pos = 1344886.00,  # wilcoxon_test_output.txt:72
-    n_ties = 476L,                                                     # wilcoxon_test_output.txt:73
-    n_total = 2255L,                                                   # wilcoxon_test_output.txt:74
-    z = -25.945,                                                       # wilcoxon_test_output.txt:82
-    p = "<.001",                                                       # wilcoxon_test_output.txt:83
-    based_on = "negative ranks"                                        # wilcoxon_test_output.txt:85
+    n_neg = 355L,  mean_rank_neg = 671.62, sum_rank_neg = 238424.00,   # wilcoxon_test_output.txt:27
+    n_pos = 1424L, mean_rank_pos = 944.44, sum_rank_pos = 1344886.00,  # wilcoxon_test_output.txt:28
+    n_ties = 476L,                                                     # wilcoxon_test_output.txt:29
+    n_total = 2255L,                                                   # wilcoxon_test_output.txt:30
+    z = -25.945,                                                       # wilcoxon_test_output.txt:38
+    p = "<.001",                                                       # wilcoxon_test_output.txt:39
+    based_on = "negative ranks"                                        # wilcoxon_test_output.txt:41
   ),
 
   # ---- Test 1c: trust_media WITH trust_science --------------------------
   test_1c_media_science = list(
-    n_neg = 322L,  mean_rank_neg = 648.09,  sum_rank_neg = 208685.50,   # wilcoxon_test_output.txt:114
-    n_pos = 1558L, mean_rank_pos = 1000.93, sum_rank_pos = 1559454.50,  # wilcoxon_test_output.txt:115
-    n_ties = 392L,                                                      # wilcoxon_test_output.txt:116
-    n_total = 2272L,                                                    # wilcoxon_test_output.txt:117
-    z = -29.091,                                                        # wilcoxon_test_output.txt:125
-    p = "<.001",                                                        # wilcoxon_test_output.txt:126
-    based_on = "negative ranks"                                         # wilcoxon_test_output.txt:128
+    n_neg = 322L,  mean_rank_neg = 648.09,  sum_rank_neg = 208685.50,   # wilcoxon_test_output.txt:48
+    n_pos = 1558L, mean_rank_pos = 1000.93, sum_rank_pos = 1559454.50,  # wilcoxon_test_output.txt:49
+    n_ties = 392L,                                                      # wilcoxon_test_output.txt:50
+    n_total = 2272L,                                                    # wilcoxon_test_output.txt:51
+    z = -29.091,                                                        # wilcoxon_test_output.txt:59
+    p = "<.001",                                                        # wilcoxon_test_output.txt:60
+    based_on = "negative ranks"                                         # wilcoxon_test_output.txt:62
   ),
 
   # ---- Test 3a: trust_gov WITH trust_media, grouped by region ----------
   test_3a_gov_media_grouped = list(
     East = list(
-      n_neg = 191L, mean_rank_neg = 183.16, sum_rank_neg = 34983.50,    # wilcoxon_test_output.txt:243
-      n_pos = 155L, mean_rank_pos = 161.60, sum_rank_pos = 25047.50,    # wilcoxon_test_output.txt:244
-      n_ties = 89L,                                                     # wilcoxon_test_output.txt:245
-      n_total = 435L,                                                   # row total at line 246
-      z = -2.727,                                                       # wilcoxon_test_output.txt:258
-      p = 0.006,                                                        # wilcoxon_test_output.txt:259
-      based_on = "positive ranks"                                       # wilcoxon_test_output.txt:263
+      n_neg = 191L, mean_rank_neg = 183.16, sum_rank_neg = 34983.50,    # wilcoxon_test_output.txt:111
+      n_pos = 155L, mean_rank_pos = 161.60, sum_rank_pos = 25047.50,    # wilcoxon_test_output.txt:112
+      n_ties = 89L,                                                     # wilcoxon_test_output.txt:113
+      n_total = 435L,                                                   # wilcoxon_test_output.txt:114
+      z = -2.727,                                                       # wilcoxon_test_output.txt:126
+      p = 0.006,                                                        # wilcoxon_test_output.txt:127
+      based_on = "positive ranks"                                       # wilcoxon_test_output.txt:131
     ),
     West = list(
-      n_neg = 764L, mean_rank_neg = 705.10, sum_rank_neg = 538697.50,   # wilcoxon_test_output.txt:247
-      n_pos = 615L, mean_rank_pos = 671.24, sum_rank_pos = 412812.50,   # wilcoxon_test_output.txt:248
-      n_ties = 413L,                                                    # wilcoxon_test_output.txt:249
-      n_total = 1792L,                                                  # row total at line 250
-      z = -4.346,                                                       # wilcoxon_test_output.txt:260
-      p = "<.001",                                                      # wilcoxon_test_output.txt:261
-      based_on = "positive ranks"                                       # wilcoxon_test_output.txt:263
+      n_neg = 764L, mean_rank_neg = 705.10, sum_rank_neg = 538697.50,   # wilcoxon_test_output.txt:115
+      n_pos = 615L, mean_rank_pos = 671.24, sum_rank_pos = 412812.50,   # wilcoxon_test_output.txt:116
+      n_ties = 413L,                                                    # wilcoxon_test_output.txt:117
+      n_total = 1792L,                                                  # wilcoxon_test_output.txt:118
+      z = -4.346,                                                       # wilcoxon_test_output.txt:128
+      p = "<.001",                                                      # wilcoxon_test_output.txt:129
+      based_on = "positive ranks"                                       # wilcoxon_test_output.txt:131
     )
   ),
 
   # ---- Test 3b: trust_gov WITH trust_science, grouped by region --------
   test_3b_gov_science_grouped = list(
     East = list(
-      n_neg = 64L,  mean_rank_neg = 142.14, sum_rank_neg = 9097.00,     # wilcoxon_test_output.txt:292
-      n_pos = 287L, mean_rank_pos = 183.55, sum_rank_pos = 52679.00,    # wilcoxon_test_output.txt:293
-      n_ties = 93L,                                                     # wilcoxon_test_output.txt:294
-      n_total = 444L,                                                   # wilcoxon_test_output.txt:295
-      z = -11.635,                                                      # wilcoxon_test_output.txt:307
-      p = "<.001",                                                      # wilcoxon_test_output.txt:308
-      based_on = "negative ranks"                                       # wilcoxon_test_output.txt:312
+      n_neg = 64L,  mean_rank_neg = 142.14, sum_rank_neg = 9097.00,     # wilcoxon_test_output.txt:138
+      n_pos = 287L, mean_rank_pos = 183.55, sum_rank_pos = 52679.00,    # wilcoxon_test_output.txt:139
+      n_ties = 93L,                                                     # wilcoxon_test_output.txt:140
+      n_total = 444L,                                                   # wilcoxon_test_output.txt:141
+      z = -11.635,                                                      # wilcoxon_test_output.txt:153
+      p = "<.001",                                                      # wilcoxon_test_output.txt:154
+      based_on = "negative ranks"                                       # wilcoxon_test_output.txt:158
     ),
     West = list(
-      n_neg = 291L,  mean_rank_neg = 531.02, sum_rank_neg = 154526.50,  # wilcoxon_test_output.txt:296
-      n_pos = 1137L, mean_rank_pos = 761.46, sum_rank_pos = 865779.50,  # wilcoxon_test_output.txt:297
-      n_ties = 383L,                                                    # wilcoxon_test_output.txt:298
-      n_total = 1811L,                                                  # wilcoxon_test_output.txt:299
-      z = -23.191,                                                      # wilcoxon_test_output.txt:309
-      p = "<.001",                                                      # wilcoxon_test_output.txt:310
-      based_on = "negative ranks"                                       # wilcoxon_test_output.txt:312
+      n_neg = 291L,  mean_rank_neg = 531.02, sum_rank_neg = 154526.50,  # wilcoxon_test_output.txt:142
+      n_pos = 1137L, mean_rank_pos = 761.46, sum_rank_pos = 865779.50,  # wilcoxon_test_output.txt:143
+      n_ties = 383L,                                                    # wilcoxon_test_output.txt:144
+      n_total = 1811L,                                                  # wilcoxon_test_output.txt:145
+      z = -23.191,                                                      # wilcoxon_test_output.txt:155
+      p = "<.001",                                                      # wilcoxon_test_output.txt:156
+      based_on = "negative ranks"                                       # wilcoxon_test_output.txt:158
     )
   ),
 
   # ======================================================================
-  # Part B — longitudinal_data_wide (wilcoxon_test_output.txt:412-547),
+  # Part B — longitudinal_data_wide (wilcoxon_test_output.txt:214-282),
   # SPSS computes diff = score_Tj - score_Ti; no tied pairs
   # ======================================================================
 
   # ---- Test 5a: score_T1 WITH score_T2 ----------------------------------
   test_5a_T1_T2 = list(
-    n_neg = 27, mean_rank_neg = 40.19, sum_rank_neg = 1085.00,          # wilcoxon_test_output.txt:440
-    n_pos = 78, mean_rank_pos = 57.44, sum_rank_pos = 4480.00,          # wilcoxon_test_output.txt:441
-    n_ties = 0,                                                         # wilcoxon_test_output.txt:442
-    n_total = 105,                                                      # wilcoxon_test_output.txt:443
-    z = -5.427,                                                         # wilcoxon_test_output.txt:451
-    p = "<.001",                                                        # wilcoxon_test_output.txt:452
-    based_on = "negative ranks"                                         # wilcoxon_test_output.txt:454
+    n_neg = 27, mean_rank_neg = 40.19, sum_rank_neg = 1085.00,          # wilcoxon_test_output.txt:220
+    n_pos = 78, mean_rank_pos = 57.44, sum_rank_pos = 4480.00,          # wilcoxon_test_output.txt:221
+    n_ties = 0,                                                         # wilcoxon_test_output.txt:222
+    n_total = 105,                                                      # wilcoxon_test_output.txt:223
+    z = -5.427,                                                         # wilcoxon_test_output.txt:231
+    p = "<.001",                                                        # wilcoxon_test_output.txt:232
+    based_on = "negative ranks"                                         # wilcoxon_test_output.txt:234
   ),
 
   # ---- Test 5b: score_T1 WITH score_T3 ----------------------------------
   test_5b_T1_T3 = list(
-    n_neg = 21, mean_rank_neg = 30.95, sum_rank_neg = 650.00,           # wilcoxon_test_output.txt:483
-    n_pos = 75, mean_rank_pos = 53.41, sum_rank_pos = 4006.00,          # wilcoxon_test_output.txt:484
-    n_ties = 0,                                                         # wilcoxon_test_output.txt:485
-    n_total = 96,                                                       # wilcoxon_test_output.txt:486
-    z = -6.132,                                                         # wilcoxon_test_output.txt:494
-    p = "<.001",                                                        # wilcoxon_test_output.txt:495
-    based_on = "negative ranks"                                         # wilcoxon_test_output.txt:497
+    n_neg = 21, mean_rank_neg = 30.95, sum_rank_neg = 650.00,           # wilcoxon_test_output.txt:241
+    n_pos = 75, mean_rank_pos = 53.41, sum_rank_pos = 4006.00,          # wilcoxon_test_output.txt:242
+    n_ties = 0,                                                         # wilcoxon_test_output.txt:243
+    n_total = 96,                                                       # wilcoxon_test_output.txt:244
+    z = -6.132,                                                         # wilcoxon_test_output.txt:252
+    p = "<.001",                                                        # wilcoxon_test_output.txt:253
+    based_on = "negative ranks"                                         # wilcoxon_test_output.txt:255
   ),
 
   # ---- Test 5c: score_T1 WITH score_T2, split by group ------------------
   test_5c_T1_T2_grouped = list(
     Control = list(
-      n_neg = 18, mean_rank_neg = 21.94, sum_rank_neg = 395.00,         # wilcoxon_test_output.txt:526
-      n_pos = 33, mean_rank_pos = 28.21, sum_rank_pos = 931.00,         # wilcoxon_test_output.txt:527
-      n_ties = 0,                                                       # wilcoxon_test_output.txt:528
-      n_total = 51,                                                     # wilcoxon_test_output.txt:529
-      z = -2.512,                                                       # wilcoxon_test_output.txt:541
-      p = 0.012,                                                        # wilcoxon_test_output.txt:542
-      based_on = "negative ranks"                                       # wilcoxon_test_output.txt:546
+      n_neg = 18, mean_rank_neg = 21.94, sum_rank_neg = 395.00,         # wilcoxon_test_output.txt:262
+      n_pos = 33, mean_rank_pos = 28.21, sum_rank_pos = 931.00,         # wilcoxon_test_output.txt:263
+      n_ties = 0,                                                       # wilcoxon_test_output.txt:264
+      n_total = 51,                                                     # wilcoxon_test_output.txt:265
+      z = -2.512,                                                       # wilcoxon_test_output.txt:277
+      p = 0.012,                                                        # wilcoxon_test_output.txt:278
+      based_on = "negative ranks"                                       # wilcoxon_test_output.txt:282
     ),
     Treatment = list(
-      n_neg = 9,  mean_rank_neg = 17.89, sum_rank_neg = 161.00,         # wilcoxon_test_output.txt:530
-      n_pos = 45, mean_rank_pos = 29.42, sum_rank_pos = 1324.00,        # wilcoxon_test_output.txt:531
-      n_ties = 0,                                                       # wilcoxon_test_output.txt:532
-      n_total = 54,                                                     # wilcoxon_test_output.txt:533
-      z = -5.007,                                                       # wilcoxon_test_output.txt:543
-      p = "<.001",                                                      # wilcoxon_test_output.txt:544
-      based_on = "negative ranks"                                       # wilcoxon_test_output.txt:546
+      n_neg = 9,  mean_rank_neg = 17.89, sum_rank_neg = 161.00,         # wilcoxon_test_output.txt:266
+      n_pos = 45, mean_rank_pos = 29.42, sum_rank_pos = 1324.00,        # wilcoxon_test_output.txt:267
+      n_ties = 0,                                                       # wilcoxon_test_output.txt:268
+      n_total = 54,                                                     # wilcoxon_test_output.txt:269
+      z = -5.007,                                                       # wilcoxon_test_output.txt:279
+      p = "<.001",                                                      # wilcoxon_test_output.txt:280
+      based_on = "negative ranks"                                       # wilcoxon_test_output.txt:282
     )
   )
 )
@@ -305,8 +305,8 @@ test_that("Test 5c: Wilcoxon score_T1 / score_T2, grouped by group — matches S
 # SCENARIOS 2 AND 4 — WEIGHTED (WEIGHT BY sampling_weight)
 # =============================================================================
 # SPSS rounds each case weight; sampling_weight (0.70-1.40) always rounds to
-# 1, so the weighted tables 2a-2b and 4a-4b (wilcoxon_test_output.txt:130-215,
-# 314-411) repeat 1a-1b and 3a-3b value by value.
+# 1, so the weighted tables 2a-2b and 4a-4b (wilcoxon_test_output.txt:64-104,
+# 160-212) repeat 1a-1b and 3a-3b value by value.
 
 weighted_wx <- function(data, ...) {
   expect_warning(r <- wilcoxon_test(data, ..., weights = sampling_weight),

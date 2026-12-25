@@ -1,27 +1,4 @@
 ﻿Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:23:38                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA income BY education WITH age                                                 
-                                               /METHOD=SSTYPE(3)                                                                    
-                                               /INTERCEPT=INCLUDE                                                                   
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY PARAMETER                                       
-                                               /EMMEANS=TABLES(education) WITH(age=MEAN)                                            
-                                               /CRITERIA=ALPHA(.05)                                                                 
-                                               /DESIGN=age education.                                                               
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.03                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label            N   
@@ -87,29 +64,6 @@ Dependent Variable Monthly household income (EUR)
 a Covariates appearing in the model are evaluated at the following values: Age in years = 50.8170.
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:23:38                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA life_satisfaction BY gender WITH age                                         
-                                               /METHOD=SSTYPE(3)                                                                    
-                                               /INTERCEPT=INCLUDE                                                                   
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY PARAMETER                                       
-                                               /EMMEANS=TABLES(gender) WITH(age=MEAN)                                               
-                                               /CRITERIA=ALPHA(.05)                                                                 
-                                               /DESIGN=age gender.                                                                  
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.03                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
              Value Label N    
@@ -167,29 +121,6 @@ Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied)
 a Covariates appearing in the model are evaluated at the following values: Age in years = 50.5832.
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:23:38                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA life_satisfaction BY education WITH political_orientation                    
-                                               /METHOD=SSTYPE(3)                                                                    
-                                               /INTERCEPT=INCLUDE                                                                   
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY PARAMETER                                       
-                                               /EMMEANS=TABLES(education) WITH(political_orientation=MEAN)                          
-                                               /CRITERIA=ALPHA(.05)                                                                 
-                                               /DESIGN=political_orientation education.                                             
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.03                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label            N   
@@ -255,30 +186,6 @@ Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied)
 a Covariates appearing in the model are evaluated at the following values: Political orientation (1=left, 5=right) = 2.73.
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:23:38                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA income BY education WITH age                                                 
-                                               /REGWGT=sampling_weight                                                              
-                                               /METHOD=SSTYPE(3)                                                                    
-                                               /INTERCEPT=INCLUDE                                                                   
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY PARAMETER                                       
-                                               /EMMEANS=TABLES(education) WITH(age=MEAN)                                            
-                                               /CRITERIA=ALPHA(.05)                                                                 
-                                               /DESIGN=age education.                                                               
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.03                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label            N   
@@ -349,30 +256,6 @@ a Weighted Least Squares Regression - Weighted by Weighting factor
 b Covariates appearing in the model are evaluated at the following values: Age in years = 50.7928.
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:23:38                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA life_satisfaction BY gender WITH age                                         
-                                               /REGWGT=sampling_weight                                                              
-                                               /METHOD=SSTYPE(3)                                                                    
-                                               /INTERCEPT=INCLUDE                                                                   
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY PARAMETER                                       
-                                               /EMMEANS=TABLES(gender) WITH(age=MEAN)                                               
-                                               /CRITERIA=ALPHA(.05)                                                                 
-                                               /DESIGN=age gender.                                                                  
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.03                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
              Value Label N    
@@ -435,29 +318,6 @@ a Weighted Least Squares Regression - Weighted by Weighting factor
 b Covariates appearing in the model are evaluated at the following values: Age in years = 50.5524.
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:23:38                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA income BY gender education WITH age                                          
-                                               /METHOD=SSTYPE(3)                                                                    
-                                               /INTERCEPT=INCLUDE                                                                   
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY PARAMETER                                       
-                                               /EMMEANS=TABLES(gender*education) WITH(age=MEAN)                                     
-                                               /CRITERIA=ALPHA(.05)                                                                 
-                                               /DESIGN=age gender education gender*education.                                       
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.06                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label            N    
@@ -551,29 +411,6 @@ Dependent Variable Monthly household income (EUR)
 a Covariates appearing in the model are evaluated at the following values: Age in years = 50.8170.
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:23:38                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA life_satisfaction BY gender region WITH age                                  
-                                               /METHOD=SSTYPE(3)                                                                    
-                                               /INTERCEPT=INCLUDE                                                                   
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY PARAMETER                                       
-                                               /EMMEANS=TABLES(gender*region) WITH(age=MEAN)                                        
-                                               /CRITERIA=ALPHA(.05)                                                                 
-                                               /DESIGN=age gender region gender*region.                                             
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.04                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label N    
@@ -649,30 +486,6 @@ Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied)
 a Covariates appearing in the model are evaluated at the following values: Age in years = 50.5832.
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:23:38                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA income BY gender education WITH age                                          
-                                               /REGWGT=sampling_weight                                                              
-                                               /METHOD=SSTYPE(3)                                                                    
-                                               /INTERCEPT=INCLUDE                                                                   
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY PARAMETER                                       
-                                               /EMMEANS=TABLES(gender*education) WITH(age=MEAN)                                     
-                                               /CRITERIA=ALPHA(.05)                                                                 
-                                               /DESIGN=age gender education gender*education.                                       
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.06                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label            N    
@@ -771,30 +584,6 @@ a Weighted Least Squares Regression - Weighted by Weighting factor
 b Covariates appearing in the model are evaluated at the following values: Age in years = 50.7928.
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:23:38                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA life_satisfaction BY gender region WITH age                                  
-                                               /REGWGT=sampling_weight                                                              
-                                               /METHOD=SSTYPE(3)                                                                    
-                                               /INTERCEPT=INCLUDE                                                                   
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY PARAMETER                                       
-                                               /EMMEANS=TABLES(gender*region) WITH(age=MEAN)                                        
-                                               /CRITERIA=ALPHA(.05)                                                                 
-                                               /DESIGN=age gender region gender*region.                                             
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.05                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label N    
@@ -875,29 +664,6 @@ a Weighted Least Squares Regression - Weighted by Weighting factor
 b Covariates appearing in the model are evaluated at the following values: Age in years = 50.5524.
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:23:38                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA income BY education WITH age political_orientation                      
-                                               /METHOD=SSTYPE(3)                                                               
-                                               /INTERCEPT=INCLUDE                                                              
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY PARAMETER                                  
-                                               /EMMEANS=TABLES(education) WITH(age=MEAN political_orientation=MEAN)            
-                                               /CRITERIA=ALPHA(.05)                                                            
-                                               /DESIGN=age political_orientation education.                                    
-                                                                                                                               
- Resources     Processor Time                 00:00:00.03                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label            N   
@@ -965,30 +731,6 @@ Dependent Variable Monthly household income (EUR)
 a Covariates appearing in the model are evaluated at the following values: Age in years = 50.7629, Political orientation (1=left, 5=right) = 2.72.
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:23:38                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA income BY education WITH age political_orientation                      
-                                               /REGWGT=sampling_weight                                                         
-                                               /METHOD=SSTYPE(3)                                                               
-                                               /INTERCEPT=INCLUDE                                                              
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY PARAMETER                                  
-                                               /EMMEANS=TABLES(education) WITH(age=MEAN political_orientation=MEAN)            
-                                               /CRITERIA=ALPHA(.05)                                                            
-                                               /DESIGN=age political_orientation education.                                    
-                                                                                                                               
- Resources     Processor Time                 00:00:00.03                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label            N   

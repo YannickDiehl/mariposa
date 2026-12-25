@@ -33,23 +33,23 @@ spss_values <- list(
   test_1 = list(
     cells = list(
       # life_satisfaction vs political_orientation
-      "life_political"  = list(r = -0.001, p = 0.962, n = 2228),  # pearson_cor_output.txt:9-11 column 2
+      "life_political"  = list(r = -0.001, p = 0.962, n = 2228),  # pearson_cor_output.txt:7-9 column 2
       # life_satisfaction vs trust_media
-      "life_trust"      = list(r = 0.021,  p = 0.312, n = 2291),  # pearson_cor_output.txt:9-11 column 3
+      "life_trust"      = list(r = 0.021,  p = 0.312, n = 2291),  # pearson_cor_output.txt:7-9 column 3
       # political_orientation vs trust_media
-      "political_trust" = list(r = 0.002,  p = 0.909, n = 2177)   # pearson_cor_output.txt:12-14 column 3
+      "political_trust" = list(r = 0.002,  p = 0.909, n = 2177)   # pearson_cor_output.txt:10-12 column 3
     ),
-    diag_n = c(life_satisfaction = 2421L,                          # pearson_cor_output.txt:11
-               political_orientation = 2299L,                       # pearson_cor_output.txt:14
-               trust_media = 2367L)                                 # pearson_cor_output.txt:17
+    diag_n = c(life_satisfaction = 2421L,                          # pearson_cor_output.txt:9
+               political_orientation = 2299L,                       # pearson_cor_output.txt:12
+               trust_media = 2367L)                                 # pearson_cor_output.txt:15
   ),
 
   # ---- Test 2: Weighted / Ungrouped ------------------------------------
   test_2 = list(
     cells = list(
-      "life_political"  = list(r = -0.004, p = 0.836, n = 2241),   # pearson_cor_output.txt:27-29
-      "life_trust"      = list(r = 0.020,  p = 0.330, n = 2305),   # pearson_cor_output.txt:27-29
-      "political_trust" = list(r = 0.004,  p = 0.835, n = 2190)    # pearson_cor_output.txt:30-32
+      "life_political"  = list(r = -0.004, p = 0.836, n = 2241),   # pearson_cor_output.txt:23-25
+      "life_trust"      = list(r = 0.020,  p = 0.330, n = 2305),   # pearson_cor_output.txt:23-25
+      "political_trust" = list(r = 0.004,  p = 0.835, n = 2190)    # pearson_cor_output.txt:26-28
     ),
     diag_n = c(life_satisfaction = 2437L, political_orientation = 2312L,
                trust_media = 2382L)
@@ -59,7 +59,7 @@ spss_values <- list(
   test_3 = list(
     East = list(
       cells = list(
-        "life_political"  = list(r = 0.008,  p = 0.876, n = 427),   # pearson_cor_output.txt:45-47
+        "life_political"  = list(r = 0.008,  p = 0.876, n = 427),   # pearson_cor_output.txt:39-41
         "life_trust"      = list(r = -0.062, p = 0.197, n = 440),
         "political_trust" = list(r = 0.087,  p = 0.074, n = 420)
       ),
@@ -68,7 +68,7 @@ spss_values <- list(
     ),
     West = list(
       cells = list(
-        "life_political"  = list(r = -0.003, p = 0.894, n = 1801),  # pearson_cor_output.txt:54-56
+        "life_political"  = list(r = -0.003, p = 0.894, n = 1801),  # pearson_cor_output.txt:48-50
         "life_trust"      = list(r = 0.041,  p = 0.080, n = 1851),
         "political_trust" = list(r = -0.017, p = 0.480, n = 1757)
       ),

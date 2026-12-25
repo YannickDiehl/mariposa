@@ -39,84 +39,84 @@ spss_values <- list(
   # (same total, same p-value, labels swapped). Reference counts here are
   # the R-level (mariposa) values; the p-value matches SPSS exactly.
   test_1a_gender = list(
-    group1 = "Female",                           # binomial_test_output.txt:9 (swapped label "Male")
-    counts = c(Male = 1194L, Female = 1306L),   # swapped from SPSS line 9-10
-    n_total = 2500L,                             # binomial_test_output.txt:11
-    test_prop = 0.50,                            # binomial_test_output.txt:9
-    obs_prop1 = 0.52,                            # binomial_test_output.txt:9
-    obs_prop2 = 0.48,                            # binomial_test_output.txt:10
-    p = 0.026                                    # binomial_test_output.txt:9 (matches)
+    group1 = "Female",                           # binomial_test_output.txt:11 (swapped label "Male")
+    counts = c(Male = 1194L, Female = 1306L),   # swapped from binomial_test_output.txt:11-12
+    n_total = 2500L,                             # binomial_test_output.txt:13
+    test_prop = 0.50,                            # binomial_test_output.txt:11
+    obs_prop1 = 0.52,                            # binomial_test_output.txt:11
+    obs_prop2 = 0.48,                            # binomial_test_output.txt:12
+    p = 0.026                                    # binomial_test_output.txt:11 (matches)
   ),
 
   # ---- Test 1b: region East/West, test against 0.5 ----------------------
   test_1b_east = list(
-    group1 = "East",                             # binomial_test_output.txt:19
-    counts = c(East = 485L, West = 2015L),       # binomial_test_output.txt:19-20
-    n_total = 2500L,                             # binomial_test_output.txt:21
-    test_prop = 0.50,                            # binomial_test_output.txt:19
-    obs_prop1 = 0.19,                            # binomial_test_output.txt:19
-    obs_prop2 = 0.81,                            # binomial_test_output.txt:20
-    p = "<.001"                                  # binomial_test_output.txt:19 (".000")
+    group1 = "East",                             # binomial_test_output.txt:23
+    counts = c(East = 485L, West = 2015L),       # binomial_test_output.txt:23-24
+    n_total = 2500L,                             # binomial_test_output.txt:25
+    test_prop = 0.50,                            # binomial_test_output.txt:23
+    obs_prop1 = 0.19,                            # binomial_test_output.txt:23
+    obs_prop2 = 0.81,                            # binomial_test_output.txt:24
+    p = "<.001"                                  # binomial_test_output.txt:23 (".000")
   ),
 
   # ---- Test 1c: derived High Life Satisfaction (life_sat >= 4) ---------
   # SPSS coding: 0 = Low (life_sat < 4), 1 = High (life_sat >= 4)
   test_1c_high_life = list(
-    group1 = "High",                             # binomial_test_output.txt:29
-    counts = c(High = 1397L, Low = 1024L),       # binomial_test_output.txt:29-30
-    n_total = 2421L,                             # binomial_test_output.txt:31
-    test_prop = 0.50,                            # binomial_test_output.txt:29
-    obs_prop1 = 0.58,                            # binomial_test_output.txt:29
-    obs_prop2 = 0.42,                            # binomial_test_output.txt:30
-    p = "<.001"                                  # binomial_test_output.txt:29
+    group1 = "High",                             # binomial_test_output.txt:35
+    counts = c(High = 1397L, Low = 1024L),       # binomial_test_output.txt:35-36
+    n_total = 2421L,                             # binomial_test_output.txt:37
+    test_prop = 0.50,                            # binomial_test_output.txt:35
+    obs_prop1 = 0.58,                            # binomial_test_output.txt:35
+    obs_prop2 = 0.42,                            # binomial_test_output.txt:36
+    p = "<.001"                                  # binomial_test_output.txt:35
   ),
 
   # ---- Test 1d: high_life_sat against 0.60 (1-tailed) --------------------
   # With a test proportion other than .5 SPSS reports the exact one-tailed
   # p of Group 1 in the direction of the observed proportion (footnote a).
   test_1d_high_life_p60 = list(
-    group1 = "High",                             # binomial_test_output.txt:39
-    counts = c(High = 1397L, Low = 1024L),       # binomial_test_output.txt:39-40
-    n_total = 2421L,                             # binomial_test_output.txt:41
-    test_prop = 0.6,                             # binomial_test_output.txt:39
-    obs_prop1 = 0.6,                             # binomial_test_output.txt:39
-    obs_prop2 = 0.4,                             # binomial_test_output.txt:40
+    group1 = "High",                             # binomial_test_output.txt:47
+    counts = c(High = 1397L, Low = 1024L),       # binomial_test_output.txt:47-48
+    n_total = 2421L,                             # binomial_test_output.txt:49
+    test_prop = 0.6,                             # binomial_test_output.txt:47
+    obs_prop1 = 0.6,                             # binomial_test_output.txt:47
+    obs_prop2 = 0.4,                             # binomial_test_output.txt:48
     prop_precision = 1,                          # SPSS prints the proportions with 1 decimal here
-    p = 0.011,                                   # binomial_test_output.txt:39 (Exact Sig. 1-tailed)
-    alternative = "less"                         # binomial_test_output.txt:42
+    p = 0.011,                                   # binomial_test_output.txt:47 (Exact Sig. 1-tailed)
+    alternative = "less"                         # binomial_test_output.txt:50
   ),
 
   # ---- Test 3a: gender grouped by region (2-tailed, p=0.5) -------------
   # Same gender-label swap as Test 1a — counts here are R-level (mariposa).
   test_3a_gender_by_region = list(
-    East = list(group1 = "Female",                                          # binomial_test_output.txt:74 (swapped label "Male")
+    East = list(group1 = "Female",                                          # binomial_test_output.txt:88 (swapped label "Male")
                 counts = c(Male = 238L, Female = 247L), n_total = 485L,
-                test_prop = 0.50,                                           # binomial_test_output.txt:74
-                obs_prop1 = 0.51,                                           # binomial_test_output.txt:74
-                obs_prop2 = 0.49,                                           # binomial_test_output.txt:75
+                test_prop = 0.50,                                           # binomial_test_output.txt:88
+                obs_prop1 = 0.51,                                           # binomial_test_output.txt:88
+                obs_prop2 = 0.49,                                           # binomial_test_output.txt:89
                 p = 0.716),
-    West = list(group1 = "Male",                                            # binomial_test_output.txt:77 (swapped label "Female")
+    West = list(group1 = "Male",                                            # binomial_test_output.txt:91 (swapped label "Female")
                 counts = c(Male = 956L, Female = 1059L), n_total = 2015L,
-                test_prop = 0.50,                                           # binomial_test_output.txt:77
-                obs_prop1 = 0.47,                                           # binomial_test_output.txt:77
-                obs_prop2 = 0.53,                                           # binomial_test_output.txt:78
+                test_prop = 0.50,                                           # binomial_test_output.txt:91
+                obs_prop1 = 0.47,                                           # binomial_test_output.txt:91
+                obs_prop2 = 0.53,                                           # binomial_test_output.txt:92
                 p = 0.023)
   ),
 
   # ---- Test 3b: high_life grouped by region -----------------------------
   test_3b_high_life_by_region = list(
-    East = list(group1 = "High",                                            # binomial_test_output.txt:87
-                counts = c(High = 271L, Low = 194L), n_total = 465L,       # binomial_test_output.txt:87-89
-                test_prop = 0.50,                                           # binomial_test_output.txt:87
-                obs_prop1 = 0.58,                                           # binomial_test_output.txt:87
-                obs_prop2 = 0.42,                                           # binomial_test_output.txt:88
-                p = "<.001"),                                                # binomial_test_output.txt:87
-    West = list(group1 = "Low",                                             # binomial_test_output.txt:90
-                counts = c(High = 1126L, Low = 830L), n_total = 1956L,     # binomial_test_output.txt:90-92
-                test_prop = 0.50,                                           # binomial_test_output.txt:90
-                obs_prop1 = 0.42,                                           # binomial_test_output.txt:90
-                obs_prop2 = 0.58,                                           # binomial_test_output.txt:91
-                p = "<.001")                                                 # binomial_test_output.txt:90
+    East = list(group1 = "High",                                            # binomial_test_output.txt:103
+                counts = c(High = 271L, Low = 194L), n_total = 465L,       # binomial_test_output.txt:103-105
+                test_prop = 0.50,                                           # binomial_test_output.txt:103
+                obs_prop1 = 0.58,                                           # binomial_test_output.txt:103
+                obs_prop2 = 0.42,                                           # binomial_test_output.txt:104
+                p = "<.001"),                                                # binomial_test_output.txt:103
+    West = list(group1 = "Low",                                             # binomial_test_output.txt:106
+                counts = c(High = 1126L, Low = 830L), n_total = 1956L,     # binomial_test_output.txt:106-108
+                test_prop = 0.50,                                           # binomial_test_output.txt:106
+                obs_prop1 = 0.42,                                           # binomial_test_output.txt:106
+                obs_prop2 = 0.58,                                           # binomial_test_output.txt:107
+                p = "<.001")                                                 # binomial_test_output.txt:106
   )
 )
 
@@ -261,7 +261,7 @@ test_that("Test 3b: Binomial high_life_sat, grouped by region — matches SPSS",
 # SCENARIOS 2 AND 4 — WEIGHTED (WEIGHT BY sampling_weight)
 # =============================================================================
 # SPSS rounds each case weight; sampling_weight (0.70-1.40) always rounds to
-# 1, so the weighted tables 2a/2b/4a/4b (binomial_test_output.txt:44-121)
+# 1, so the weighted tables 2a/2b/4a/4b (binomial_test_output.txt:52-140)
 # repeat 1a/1c/3a/3b value by value. Rounding each category total instead
 # would give 1195/1321 for 2a, where SPSS prints 1194/1306.
 # =============================================================================

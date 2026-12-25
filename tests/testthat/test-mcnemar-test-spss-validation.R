@@ -32,109 +32,109 @@ spss_values <- list(
   # ---- Test 1: trust_gov_high vs trust_media_high ----
   test_1_gov_media = list(
     n = 2227L, b = 338L, c = 448L,
-    table = c(1342, 338, 1680,     # mcnemar_test_output.txt:38
-              448,  99,  547,      # mcnemar_test_output.txt:39
-              1790, 437, 2227),    # mcnemar_test_output.txt:40
-    exact_p = "<.001"      # mcnemar_test_output.txt:45
+    table = c(1342, 338, 1680,     # mcnemar_test_output.txt:14
+              448,  99,  547,      # mcnemar_test_output.txt:15
+              1790, 437, 2227),    # mcnemar_test_output.txt:16
+    exact_p = "<.001"      # mcnemar_test_output.txt:21
   ),
   # ---- Test 2: trust_gov_high vs trust_sci_high ----
   test_2_gov_sci = list(
     n = 2255L, b = 1016L, c = 203L,
-    table = c(675, 1016, 1691,     # mcnemar_test_output.txt:86
-              203, 361,  564,      # mcnemar_test_output.txt:87
-              878, 1377, 2255),    # mcnemar_test_output.txt:88
-    exact_p = "<.001"      # mcnemar_test_output.txt:93
+    table = c(675, 1016, 1691,     # mcnemar_test_output.txt:38
+              203, 361,  564,      # mcnemar_test_output.txt:39
+              878, 1377, 2255),    # mcnemar_test_output.txt:40
+    exact_p = "<.001"      # mcnemar_test_output.txt:45
   ),
   # ---- Test 3: trust_media_high vs trust_sci_high ----
   test_3_media_sci = list(
     n = 2272L, b = 1128L, c = 169L,
-    table = c(701, 1128, 1829,     # mcnemar_test_output.txt:134
-              169, 274,  443,      # mcnemar_test_output.txt:135
-              870, 1402, 2272),    # mcnemar_test_output.txt:136
-    exact_p = "<.001"      # mcnemar_test_output.txt:141
+    table = c(701, 1128, 1829,     # mcnemar_test_output.txt:62
+              169, 274,  443,      # mcnemar_test_output.txt:63
+              870, 1402, 2272),    # mcnemar_test_output.txt:64
+    exact_p = "<.001"      # mcnemar_test_output.txt:69
   ),
 
   # ---- Weighted (WEIGHT BY sampling_weight), ungrouped ----
   weighted_gov_media = list(
-    table = c(1351, 342, 1693,     # mcnemar_test_output.txt:182
-              449,  102, 551,      # mcnemar_test_output.txt:183
-              1800, 444, 2244),    # mcnemar_test_output.txt:184
-    b = 342L,                      # mcnemar_test_output.txt:182
-    c = 449L,                      # mcnemar_test_output.txt:183
-    exact_p = "<.001",             # mcnemar_test_output.txt:189
-    n = 2244L                      # mcnemar_test_output.txt:190
+    table = c(1351, 342, 1693,     # mcnemar_test_output.txt:141
+              449,  102, 551,      # mcnemar_test_output.txt:142
+              1800, 444, 2244),    # mcnemar_test_output.txt:143
+    b = 342L,                      # mcnemar_test_output.txt:141
+    c = 449L,                      # mcnemar_test_output.txt:142
+    exact_p = "<.001",             # mcnemar_test_output.txt:148
+    n = 2244L                      # mcnemar_test_output.txt:149
   ),
   weighted_gov_sci = list(
-    table = c(681, 1024, 1705,     # mcnemar_test_output.txt:230
-              203, 364,  567,      # mcnemar_test_output.txt:231
-              884, 1388, 2272),    # mcnemar_test_output.txt:232
-    b = 1024L,                     # mcnemar_test_output.txt:230
-    c = 203L,                      # mcnemar_test_output.txt:231
-    exact_p = "<.001",             # mcnemar_test_output.txt:237
-    n = 2272L                      # mcnemar_test_output.txt:238
+    table = c(681, 1024, 1705,     # mcnemar_test_output.txt:165
+              203, 364,  567,      # mcnemar_test_output.txt:166
+              884, 1388, 2272),    # mcnemar_test_output.txt:167
+    b = 1024L,                     # mcnemar_test_output.txt:165
+    c = 203L,                      # mcnemar_test_output.txt:166
+    exact_p = "<.001",             # mcnemar_test_output.txt:172
+    n = 2272L                      # mcnemar_test_output.txt:173
   ),
 
   # ---- Unweighted, SPLIT FILE region ----
   grouped_gov_media = list(
     East = list(
-      table = c(264, 60, 324,      # mcnemar_test_output.txt:279
-                97,  14, 111,      # mcnemar_test_output.txt:280
-                361, 74, 435),     # mcnemar_test_output.txt:281
-      b = 60L,                     # mcnemar_test_output.txt:279
-      c = 97L,                     # mcnemar_test_output.txt:280
-      exact_p = 0.004,             # mcnemar_test_output.txt:289
-      n = 435L                     # mcnemar_test_output.txt:290
+      table = c(264, 60, 324,      # mcnemar_test_output.txt:190
+                97,  14, 111,      # mcnemar_test_output.txt:191
+                361, 74, 435),     # mcnemar_test_output.txt:192
+      b = 60L,                     # mcnemar_test_output.txt:190
+      c = 97L,                     # mcnemar_test_output.txt:191
+      exact_p = 0.004,             # mcnemar_test_output.txt:200
+      n = 435L                     # mcnemar_test_output.txt:201
     ),
     West = list(
-      table = c(1078, 278, 1356,   # mcnemar_test_output.txt:282
-                351,  85,  436,    # mcnemar_test_output.txt:283
-                1429, 363, 1792),  # mcnemar_test_output.txt:284
-      b = 278L,                    # mcnemar_test_output.txt:282
-      c = 351L,                    # mcnemar_test_output.txt:283
-      exact_p = 0.004,             # mcnemar_test_output.txt:291
-      n = 1792L                    # mcnemar_test_output.txt:292
+      table = c(1078, 278, 1356,   # mcnemar_test_output.txt:193
+                351,  85,  436,    # mcnemar_test_output.txt:194
+                1429, 363, 1792),  # mcnemar_test_output.txt:195
+      b = 278L,                    # mcnemar_test_output.txt:193
+      c = 351L,                    # mcnemar_test_output.txt:194
+      exact_p = 0.004,             # mcnemar_test_output.txt:202
+      n = 1792L                    # mcnemar_test_output.txt:203
     )
   ),
   grouped_gov_sci = list(
     East = list(
-      table = c(130, 202, 332,     # mcnemar_test_output.txt:333
-                44,  68,  112,     # mcnemar_test_output.txt:334
-                174, 270, 444),    # mcnemar_test_output.txt:335
-      b = 202L,                    # mcnemar_test_output.txt:333
-      c = 44L,                     # mcnemar_test_output.txt:334
-      exact_p = "<.001",           # mcnemar_test_output.txt:343
-      n = 444L                     # mcnemar_test_output.txt:344
+      table = c(130, 202, 332,     # mcnemar_test_output.txt:220
+                44,  68,  112,     # mcnemar_test_output.txt:221
+                174, 270, 444),    # mcnemar_test_output.txt:222
+      b = 202L,                    # mcnemar_test_output.txt:220
+      c = 44L,                     # mcnemar_test_output.txt:221
+      exact_p = "<.001",           # mcnemar_test_output.txt:230
+      n = 444L                     # mcnemar_test_output.txt:231
     ),
     West = list(
-      table = c(545, 814,  1359,   # mcnemar_test_output.txt:336
-                159, 293,  452,    # mcnemar_test_output.txt:337
-                704, 1107, 1811),  # mcnemar_test_output.txt:338
-      b = 814L,                    # mcnemar_test_output.txt:336
-      c = 159L,                    # mcnemar_test_output.txt:337
-      exact_p = "<.001",           # mcnemar_test_output.txt:345
-      n = 1811L                    # mcnemar_test_output.txt:346
+      table = c(545, 814,  1359,   # mcnemar_test_output.txt:223
+                159, 293,  452,    # mcnemar_test_output.txt:224
+                704, 1107, 1811),  # mcnemar_test_output.txt:225
+      b = 814L,                    # mcnemar_test_output.txt:223
+      c = 159L,                    # mcnemar_test_output.txt:224
+      exact_p = "<.001",           # mcnemar_test_output.txt:232
+      n = 1811L                    # mcnemar_test_output.txt:233
     )
   ),
 
   # ---- Weighted, SPLIT FILE region ----
   weighted_grouped_gov_media = list(
     East = list(
-      table = c(278, 64, 342,      # mcnemar_test_output.txt:387
-                101, 15, 116,      # mcnemar_test_output.txt:388
-                379, 79, 458),     # mcnemar_test_output.txt:389
-      b = 64L,                     # mcnemar_test_output.txt:387
-      c = 101L,                    # mcnemar_test_output.txt:388
-      exact_p = 0.005,             # mcnemar_test_output.txt:397
-      n = 458L                     # mcnemar_test_output.txt:398
+      table = c(278, 64, 342,      # mcnemar_test_output.txt:250
+                101, 15, 116,      # mcnemar_test_output.txt:251
+                379, 79, 458),     # mcnemar_test_output.txt:252
+      b = 64L,                     # mcnemar_test_output.txt:250
+      c = 101L,                    # mcnemar_test_output.txt:251
+      exact_p = 0.005,             # mcnemar_test_output.txt:260
+      n = 458L                     # mcnemar_test_output.txt:261
     ),
     West = list(
-      table = c(1073, 278, 1351,   # mcnemar_test_output.txt:390
-                348,  87,  435,    # mcnemar_test_output.txt:391
-                1421, 365, 1786),  # mcnemar_test_output.txt:392
-      b = 278L,                    # mcnemar_test_output.txt:390
-      c = 348L,                    # mcnemar_test_output.txt:391
-      exact_p = 0.006,             # mcnemar_test_output.txt:399
-      n = 1786L                    # mcnemar_test_output.txt:400
+      table = c(1073, 278, 1351,   # mcnemar_test_output.txt:253
+                348,  87,  435,    # mcnemar_test_output.txt:254
+                1421, 365, 1786),  # mcnemar_test_output.txt:255
+      b = 278L,                    # mcnemar_test_output.txt:253
+      c = 348L,                    # mcnemar_test_output.txt:254
+      exact_p = 0.006,             # mcnemar_test_output.txt:262
+      n = 1786L                    # mcnemar_test_output.txt:263
     )
   )
 )

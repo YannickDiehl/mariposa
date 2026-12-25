@@ -40,71 +40,71 @@ spss_values <- list(
   # ---- Test 1a: life_satisfaction by education --------------------------
   test_1a_life_by_education = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 809, rank_mean = 974.29),    # kruskal_wallis_output.txt:28
-      "Intermediate Secondary" = list(n = 618, rank_mean = 1250.73),   # kruskal_wallis_output.txt:29
-      "Academic Secondary"     = list(n = 607, rank_mean = 1329.56),   # kruskal_wallis_output.txt:30
-      "University"             = list(n = 387, rank_mean = 1456.42)    # kruskal_wallis_output.txt:31
+      "Basic Secondary"        = list(n = 809, rank_mean = 974.29),    # kruskal_wallis_output.txt:6
+      "Intermediate Secondary" = list(n = 618, rank_mean = 1250.73),   # kruskal_wallis_output.txt:7
+      "Academic Secondary"     = list(n = 607, rank_mean = 1329.56),   # kruskal_wallis_output.txt:8
+      "University"             = list(n = 387, rank_mean = 1456.42)    # kruskal_wallis_output.txt:9
     ),
-    total_n = 2421,         # kruskal_wallis_output.txt:32
-    h_stat  = 171.178,      # kruskal_wallis_output.txt:37
-    df      = 3,            # kruskal_wallis_output.txt:38
-    p       = "<.001"       # kruskal_wallis_output.txt:39 (SPSS ".000")
+    total_n = 2421,         # kruskal_wallis_output.txt:10
+    h_stat  = 171.178,      # kruskal_wallis_output.txt:15
+    df      = 3,            # kruskal_wallis_output.txt:16
+    p       = "<.001"       # kruskal_wallis_output.txt:17 (SPSS ".000")
   ),
 
   # ---- Test 1b: income by employment ------------------------------------
   test_1b_income_by_employment = list(
     descriptives = list(
-      "Student"    = list(n = 65,   rank_mean = 1495.58),   # kruskal_wallis_output.txt:70
-      "Employed"   = list(n = 1390, rank_mean = 1075.60),   # kruskal_wallis_output.txt:71
-      "Unemployed" = list(n = 159,  rank_mean = 1073.29),   # kruskal_wallis_output.txt:72
-      "Retired"    = list(n = 471,  rank_mean = 1089.83),   # kruskal_wallis_output.txt:73
-      "Other"      = list(n = 101,  rank_mean = 1129.95)    # kruskal_wallis_output.txt:74
+      "Student"    = list(n = 65,   rank_mean = 1495.58),   # kruskal_wallis_output.txt:26
+      "Employed"   = list(n = 1390, rank_mean = 1075.60),   # kruskal_wallis_output.txt:27
+      "Unemployed" = list(n = 159,  rank_mean = 1073.29),   # kruskal_wallis_output.txt:28
+      "Retired"    = list(n = 471,  rank_mean = 1089.83),   # kruskal_wallis_output.txt:29
+      "Other"      = list(n = 101,  rank_mean = 1129.95)    # kruskal_wallis_output.txt:30
     ),
-    total_n = 2186,         # kruskal_wallis_output.txt:75
-    h_stat  = 28.026,       # kruskal_wallis_output.txt:80
-    df      = 4,            # kruskal_wallis_output.txt:81
-    p       = "<.001"       # kruskal_wallis_output.txt:82
+    total_n = 2186,         # kruskal_wallis_output.txt:31
+    h_stat  = 28.026,       # kruskal_wallis_output.txt:36
+    df      = 4,            # kruskal_wallis_output.txt:37
+    p       = "<.001"       # kruskal_wallis_output.txt:38
   ),
 
   # ---- Test 1c: trust_government by education ---------------------------
   test_1c_trust_gov_by_education = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 791, rank_mean = 1191.27),   # kruskal_wallis_output.txt:113
-      "Intermediate Secondary" = list(n = 592, rank_mean = 1156.01),   # kruskal_wallis_output.txt:114
-      "Academic Secondary"     = list(n = 595, rank_mean = 1170.90),   # kruskal_wallis_output.txt:115
-      "University"             = list(n = 376, rank_mean = 1192.82)    # kruskal_wallis_output.txt:116
+      "Basic Secondary"        = list(n = 791, rank_mean = 1191.27),   # kruskal_wallis_output.txt:47
+      "Intermediate Secondary" = list(n = 592, rank_mean = 1156.01),   # kruskal_wallis_output.txt:48
+      "Academic Secondary"     = list(n = 595, rank_mean = 1170.90),   # kruskal_wallis_output.txt:49
+      "University"             = list(n = 376, rank_mean = 1192.82)    # kruskal_wallis_output.txt:50
     ),
-    total_n = 2354,         # kruskal_wallis_output.txt:117
-    h_stat  = 1.235,        # kruskal_wallis_output.txt:122
-    df      = 3,            # kruskal_wallis_output.txt:123
-    p       = 0.745         # kruskal_wallis_output.txt:124
+    total_n = 2354,         # kruskal_wallis_output.txt:51
+    h_stat  = 1.235,        # kruskal_wallis_output.txt:56
+    df      = 3,            # kruskal_wallis_output.txt:57
+    p       = 0.745         # kruskal_wallis_output.txt:58
   ),
 
   # ---- Test 3a: life_satisfaction by education, grouped by region -------
   test_3a_life_by_education_grouped = list(
     East = list(
       descriptives = list(
-        "Basic Secondary"        = list(n = 161, rank_mean = 202.35),   # kruskal_wallis_output.txt:282
-        "Intermediate Secondary" = list(n = 119, rank_mean = 232.99),   # kruskal_wallis_output.txt:283
-        "Academic Secondary"     = list(n = 110, rank_mean = 254.85),   # kruskal_wallis_output.txt:284
-        "University"             = list(n = 75,  rank_mean = 266.77)    # kruskal_wallis_output.txt:285
+        "Basic Secondary"        = list(n = 161, rank_mean = 202.35),   # kruskal_wallis_output.txt:128
+        "Intermediate Secondary" = list(n = 119, rank_mean = 232.99),   # kruskal_wallis_output.txt:129
+        "Academic Secondary"     = list(n = 110, rank_mean = 254.85),   # kruskal_wallis_output.txt:130
+        "University"             = list(n = 75,  rank_mean = 266.77)    # kruskal_wallis_output.txt:131
       ),
-      total_n = 465,        # kruskal_wallis_output.txt:286
-      h_stat  = 17.105,     # kruskal_wallis_output.txt:296
-      df      = 3,          # kruskal_wallis_output.txt:297
-      p       = 0.001       # kruskal_wallis_output.txt:298
+      total_n = 465,        # kruskal_wallis_output.txt:132
+      h_stat  = 17.105,     # kruskal_wallis_output.txt:142
+      df      = 3,          # kruskal_wallis_output.txt:143
+      p       = 0.001       # kruskal_wallis_output.txt:144
     ),
     West = list(
       descriptives = list(
-        "Basic Secondary"        = list(n = 648, rank_mean = 771.38),    # kruskal_wallis_output.txt:287
-        "Intermediate Secondary" = list(n = 499, rank_mean = 1018.44),   # kruskal_wallis_output.txt:288
-        "Academic Secondary"     = list(n = 497, rank_mean = 1075.24),   # kruskal_wallis_output.txt:289
-        "University"             = list(n = 312, rank_mean = 1190.70)    # kruskal_wallis_output.txt:290
+        "Basic Secondary"        = list(n = 648, rank_mean = 771.38),    # kruskal_wallis_output.txt:133
+        "Intermediate Secondary" = list(n = 499, rank_mean = 1018.44),   # kruskal_wallis_output.txt:134
+        "Academic Secondary"     = list(n = 497, rank_mean = 1075.24),   # kruskal_wallis_output.txt:135
+        "University"             = list(n = 312, rank_mean = 1190.70)    # kruskal_wallis_output.txt:136
       ),
-      total_n = 1956,       # kruskal_wallis_output.txt:291
-      h_stat  = 158.807,    # kruskal_wallis_output.txt:299
-      df      = 3,          # kruskal_wallis_output.txt:300
-      p       = "<.001"     # kruskal_wallis_output.txt:301
+      total_n = 1956,       # kruskal_wallis_output.txt:137
+      h_stat  = 158.807,    # kruskal_wallis_output.txt:145
+      df      = 3,          # kruskal_wallis_output.txt:146
+      p       = "<.001"     # kruskal_wallis_output.txt:147
     )
   ),
 
@@ -112,29 +112,29 @@ spss_values <- list(
   test_3b_income_by_employment_grouped = list(
     East = list(
       descriptives = list(
-        "Student"    = list(n = 8,   rank_mean = 294.19),   # kruskal_wallis_output.txt:332
-        "Employed"   = list(n = 273, rank_mean = 213.94),   # kruskal_wallis_output.txt:333
-        "Unemployed" = list(n = 28,  rank_mean = 170.63),   # kruskal_wallis_output.txt:334
-        "Retired"    = list(n = 100, rank_mean = 230.44),   # kruskal_wallis_output.txt:335
-        "Other"      = list(n = 20,  rank_mean = 182.68)    # kruskal_wallis_output.txt:336
+        "Student"    = list(n = 8,   rank_mean = 294.19),   # kruskal_wallis_output.txt:156
+        "Employed"   = list(n = 273, rank_mean = 213.94),   # kruskal_wallis_output.txt:157
+        "Unemployed" = list(n = 28,  rank_mean = 170.63),   # kruskal_wallis_output.txt:158
+        "Retired"    = list(n = 100, rank_mean = 230.44),   # kruskal_wallis_output.txt:159
+        "Other"      = list(n = 20,  rank_mean = 182.68)    # kruskal_wallis_output.txt:160
       ),
-      total_n = 429,        # kruskal_wallis_output.txt:337
-      h_stat  = 9.787,      # kruskal_wallis_output.txt:348
-      df      = 4,          # kruskal_wallis_output.txt:349
-      p       = 0.044       # kruskal_wallis_output.txt:350
+      total_n = 429,        # kruskal_wallis_output.txt:161
+      h_stat  = 9.787,      # kruskal_wallis_output.txt:172
+      df      = 4,          # kruskal_wallis_output.txt:173
+      p       = 0.044       # kruskal_wallis_output.txt:174
     ),
     West = list(
       descriptives = list(
-        "Student"    = list(n = 57,   rank_mean = 1201.74),  # kruskal_wallis_output.txt:338
-        "Employed"   = list(n = 1117, rank_mean = 862.13),   # kruskal_wallis_output.txt:339
-        "Unemployed" = list(n = 131,  rank_mean = 898.09),   # kruskal_wallis_output.txt:340
-        "Retired"    = list(n = 371,  rank_mean = 858.55),   # kruskal_wallis_output.txt:341
-        "Other"      = list(n = 81,   rank_mean = 947.28)    # kruskal_wallis_output.txt:342
+        "Student"    = list(n = 57,   rank_mean = 1201.74),  # kruskal_wallis_output.txt:162
+        "Employed"   = list(n = 1117, rank_mean = 862.13),   # kruskal_wallis_output.txt:163
+        "Unemployed" = list(n = 131,  rank_mean = 898.09),   # kruskal_wallis_output.txt:164
+        "Retired"    = list(n = 371,  rank_mean = 858.55),   # kruskal_wallis_output.txt:165
+        "Other"      = list(n = 81,   rank_mean = 947.28)    # kruskal_wallis_output.txt:166
       ),
-      total_n = 1757,       # kruskal_wallis_output.txt:343
-      h_stat  = 26.570,     # kruskal_wallis_output.txt:351
-      df      = 4,          # kruskal_wallis_output.txt:352
-      p       = "<.001"     # kruskal_wallis_output.txt:353
+      total_n = 1757,       # kruskal_wallis_output.txt:167
+      h_stat  = 26.570,     # kruskal_wallis_output.txt:175
+      df      = 4,          # kruskal_wallis_output.txt:176
+      p       = "<.001"     # kruskal_wallis_output.txt:177
     )
   )
 )
@@ -272,8 +272,8 @@ test_that("Test 3b: KW income by employment, grouped by region — matches SPSS"
 # SCENARIOS 2 AND 4 — WEIGHTED (WEIGHT BY sampling_weight)
 # =============================================================================
 # SPSS rounds each case weight; sampling_weight (0.70-1.40) always rounds to
-# 1, so the weighted tables 2a-2c and 4a-4b (kruskal_wallis_output.txt:128-254,
-# 357-458) repeat 1a-1c and 3a-3b value by value.
+# 1, so the weighted tables 2a-2c and 4a-4b (kruskal_wallis_output.txt:62-120,
+# 181-237) repeat 1a-1c and 3a-3b value by value.
 
 weighted_kw <- function(data, ...) {
   expect_warning(r <- kruskal_wallis(data, ..., weights = sampling_weight),

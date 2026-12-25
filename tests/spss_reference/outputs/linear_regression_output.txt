@@ -2,6 +2,8 @@
 
 =========== Test 1a ===========
 
+=========== Test 1a ===========
+Linear Regression: life_satisfaction ~ age (unweighted, ungrouped)
 Regression
 Descriptive Statistics
 
@@ -40,6 +42,8 @@ a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
 
 =========== Test 1b ===========
 
+=========== Test 1b ===========
+Linear Regression: life_satisfaction ~ trust items (unweighted, ungrouped)
 Regression
 Descriptive Statistics
 
@@ -51,18 +55,11 @@ Descriptive Statistics
 
 Correlations
 
-                                   Life satisfaction     Trust in government      Trust in media (1=none,  Trust in science         
-                                   (1=dissatisfied,      (1=none, 5=complete)     5=complete)              (1=none, 5=complete)     
-                                   5=satisfied)                                                                                     
- Pearson     Life satisfaction     1.000                 -.008                    .035                     -.020                    
- Correlation (1=dissatisfied,                                                                                                       
-             5=satisfied)                                                                                                           
-             Trust in government   -.008                 1.000                    .017                     .020                     
-             (1=none, 5=complete)                                                                                                   
-             Trust in media        .035                  .017                     1.000                    .019                     
-             (1=none, 5=complete)                                                                                                   
-             Trust in science      -.020                 .020                     .019                     1.000                    
-             (1=none, 5=complete)                                                                                                   
+                                                             Life satisfaction (1=dissatisfied, 5=satisfied) Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.008                                    .035                                -.020                                 
+ Correlation Trust in government (1=none, 5=complete)        -.008                                           1.000                                    .017                                .020                                  
+             Trust in media (1=none, 5=complete)             .035                                            .017                                     1.000                               .019                                  
+             Trust in science (1=none, 5=complete)           -.020                                           .020                                     .019                                1.000                                 
 
 Model Summary
 
@@ -91,6 +88,8 @@ a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
 
 =========== Test 1c ===========
 
+=========== Test 1c ===========
+Linear Regression: income ~ age + education + life_satisfaction (unweighted, ungrouped)
 Regression
 Descriptive Statistics
 
@@ -102,17 +101,11 @@ Descriptive Statistics
 
 Correlations
 
-                                     Monthly household income    Age in years Highest educational           Life satisfaction       
-                                     (EUR)                                    attainment                    (1=dissatisfied,        
-                                                                                                            5=satisfied)            
- Pearson     Monthly household       1.000                       -.009        .621                          .448                    
- Correlation income (EUR)                                                                                                           
-             Age in years            -.009                       1.000        -.004                         -.014                   
-             Highest educational     .621                        -.004        1.000                         .270                    
-             attainment                                                                                                             
-             Life satisfaction       .448                        -.014        .270                          1.000                   
-             (1=dissatisfied,                                                                                                       
-             5=satisfied)                                                                                                           
+                                                             Monthly household income (EUR) Age in years Highest educational attainment Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Pearson     Monthly household income (EUR)                  1.000                          -.009        .621                           .448                                            
+ Correlation Age in years                                    -.009                          1.000        -.004                          -.014                                           
+             Highest educational attainment                  .621                           -.004        1.000                          .270                                            
+             Life satisfaction (1=dissatisfied, 5=satisfied) .448                           -.014        .270                           1.000                                           
 
 Model Summary
 
@@ -141,6 +134,8 @@ a Dependent Variable: Monthly household income (EUR)
 
 =========== Test 1d ===========
 
+=========== Test 1d ===========
+Linear Regression: life_satisfaction ~ 4 predictors (unweighted, ungrouped)
 Regression
 Descriptive Statistics
 
@@ -153,23 +148,12 @@ Descriptive Statistics
 
 Correlations
 
-                               Life satisfaction     Age in years Environmental concern Political orientation Trust in government   
-                               (1=dissatisfied,                   (1=low, 5=high)       (1=left, 5=right)     (1=none, 5=complete)  
-                               5=satisfied)                                                                                         
- Pearson     Life satisfaction 1.000                 -.024        .013                  -.004                 .027                  
- Correlation (1=dissatisfied,                                                                                                       
-             5=satisfied)                                                                                                           
-             Age in years      -.024                 1.000        .016                  -.019                 -.016                 
-             Environmental     .013                  .016         1.000                 -.590                 .063                  
-             concern (1=low,                                                                                                        
-             5=high)                                                                                                                
-             Political         -.004                 -.019        -.590                 1.000                 -.060                 
-             orientation                                                                                                            
-             (1=left, 5=right)                                                                                                      
-             Trust in          .027                  -.016        .063                  -.060                 1.000                 
-             government                                                                                                             
-             (1=none,                                                                                                               
-             5=complete)                                                                                                            
+                                                             Life satisfaction (1=dissatisfied, 5=satisfied) Age in years Environmental concern (1=low, 5=high) Political orientation (1=left, 5=right) Trust in government (1=none, 5=complete) 
+ Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.024        .013                                  -.004                                   .027                                     
+ Correlation Age in years                                    -.024                                           1.000        .016                                  -.019                                   -.016                                    
+             Environmental concern (1=low, 5=high)           .013                                            .016         1.000                                 -.590                                   .063                                     
+             Political orientation (1=left, 5=right)         -.004                                           -.019        -.590                                 1.000                                   -.060                                    
+             Trust in government (1=none, 5=complete)        .027                                            -.016        .063                                  -.060                                   1.000                                    
 
 Model Summary
 
@@ -201,6 +185,8 @@ a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
 
 =========== Test 2a ===========
 
+=========== Test 2a ===========
+Linear Regression: life_satisfaction ~ age (weighted, ungrouped)
 Regression
 Descriptive Statistics
 
@@ -239,6 +225,8 @@ a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
 
 =========== Test 2b ===========
 
+=========== Test 2b ===========
+Linear Regression: life_satisfaction ~ trust items (weighted, ungrouped)
 Regression
 Descriptive Statistics
 
@@ -250,18 +238,11 @@ Descriptive Statistics
 
 Correlations
 
-                                   Life satisfaction     Trust in government      Trust in media (1=none,  Trust in science         
-                                   (1=dissatisfied,      (1=none, 5=complete)     5=complete)              (1=none, 5=complete)     
-                                   5=satisfied)                                                                                     
- Pearson     Life satisfaction     1.000                 -.003                    .034                     -.024                    
- Correlation (1=dissatisfied,                                                                                                       
-             5=satisfied)                                                                                                           
-             Trust in government   -.003                 1.000                    .019                     .021                     
-             (1=none, 5=complete)                                                                                                   
-             Trust in media        .034                  .019                     1.000                    .021                     
-             (1=none, 5=complete)                                                                                                   
-             Trust in science      -.024                 .021                     .021                     1.000                    
-             (1=none, 5=complete)                                                                                                   
+                                                             Life satisfaction (1=dissatisfied, 5=satisfied) Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.003                                    .034                                -.024                                 
+ Correlation Trust in government (1=none, 5=complete)        -.003                                           1.000                                    .019                                .021                                  
+             Trust in media (1=none, 5=complete)             .034                                            .019                                     1.000                               .021                                  
+             Trust in science (1=none, 5=complete)           -.024                                           .021                                     .021                                1.000                                 
 
 Model Summary
 
@@ -290,6 +271,8 @@ a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
 
 =========== Test 2c ===========
 
+=========== Test 2c ===========
+Linear Regression: income ~ age + education + life_satisfaction (weighted, ungrouped)
 Regression
 Descriptive Statistics
 
@@ -301,17 +284,11 @@ Descriptive Statistics
 
 Correlations
 
-                                     Monthly household income    Age in years Highest educational           Life satisfaction       
-                                     (EUR)                                    attainment                    (1=dissatisfied,        
-                                                                                                            5=satisfied)            
- Pearson     Monthly household       1.000                       -.006        .618                          .450                    
- Correlation income (EUR)                                                                                                           
-             Age in years            -.006                       1.000        -.001                         -.013                   
-             Highest educational     .618                        -.001        1.000                         .266                    
-             attainment                                                                                                             
-             Life satisfaction       .450                        -.013        .266                          1.000                   
-             (1=dissatisfied,                                                                                                       
-             5=satisfied)                                                                                                           
+                                                             Monthly household income (EUR) Age in years Highest educational attainment Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Pearson     Monthly household income (EUR)                  1.000                          -.006        .618                           .450                                            
+ Correlation Age in years                                    -.006                          1.000        -.001                          -.013                                           
+             Highest educational attainment                  .618                           -.001        1.000                          .266                                            
+             Life satisfaction (1=dissatisfied, 5=satisfied) .450                           -.013        .266                           1.000                                           
 
 Model Summary
 
@@ -342,6 +319,8 @@ a Dependent Variable: Monthly household income (EUR)
 
 =========== Test 3a ===========
 
+=========== Test 3a ===========
+Linear Regression: life_satisfaction ~ age (unweighted, grouped by region)
 Regression
 Descriptive Statistics
 
@@ -353,13 +332,11 @@ Descriptive Statistics
 
 Correlations
 
- Region (East/West)                                                    Life satisfaction (1=dissatisfied, 5=satisfied) Age in years 
- East               Pearson     Life satisfaction (1=dissatisfied,     1.000                                           -.043        
-                    Correlation 5=satisfied)                                                                                        
-                                Age in years                           -.043                                           1.000        
- West               Pearson     Life satisfaction (1=dissatisfied,     1.000                                           -.025        
-                    Correlation 5=satisfied)                                                                                        
-                                Age in years                           -.025                                           1.000        
+ Region (East/West)                                                             Life satisfaction (1=dissatisfied, 5=satisfied) Age in years 
+ East               Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.043        
+                    Correlation Age in years                                    -.043                                           1.000        
+ West               Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.025        
+                    Correlation Age in years                                    -.025                                           1.000        
 
 Model Summary
 
@@ -392,6 +369,8 @@ a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
 
 =========== Test 3b ===========
 
+=========== Test 3b ===========
+Linear Regression: life_satisfaction ~ trust items (unweighted, grouped by region)
 Regression
 Descriptive Statistics
 
@@ -407,35 +386,15 @@ Descriptive Statistics
 
 Correlations
 
- Region (East/West)                                Life satisfaction Trust in government  Trust in media       Trust in science     
-                                                   (1=dissatisfied,  (1=none, 5=complete) (1=none, 5=complete) (1=none, 5=complete) 
-                                                   5=satisfied)                                                                     
- East               Pearson     Life satisfaction  1.000             -.033                -.062                -.068                
-                    Correlation (1=dissatisfied,                                                                                    
-                                5=satisfied)                                                                                        
-                                Trust in           -.033             1.000                -.010                .008                 
-                                government                                                                                          
-                                (1=none,                                                                                            
-                                5=complete)                                                                                         
-                                Trust in media     -.062             -.010                1.000                .061                 
-                                (1=none,                                                                                            
-                                5=complete)                                                                                         
-                                Trust in science   -.068             .008                 .061                 1.000                
-                                (1=none,                                                                                            
-                                5=complete)                                                                                         
- West               Pearson     Life satisfaction  1.000             -.001                .058                 -.008                
-                    Correlation (1=dissatisfied,                                                                                    
-                                5=satisfied)                                                                                        
-                                Trust in           -.001             1.000                .023                 .023                 
-                                government                                                                                          
-                                (1=none,                                                                                            
-                                5=complete)                                                                                         
-                                Trust in media     .058              .023                 1.000                .010                 
-                                (1=none,                                                                                            
-                                5=complete)                                                                                         
-                                Trust in science   -.008             .023                 .010                 1.000                
-                                (1=none,                                                                                            
-                                5=complete)                                                                                         
+ Region (East/West)                                                             Life satisfaction (1=dissatisfied, 5=satisfied) Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ East               Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.033                                    -.062                               -.068                                 
+                    Correlation Trust in government (1=none, 5=complete)        -.033                                           1.000                                    -.010                               .008                                  
+                                Trust in media (1=none, 5=complete)             -.062                                           -.010                                    1.000                               .061                                  
+                                Trust in science (1=none, 5=complete)           -.068                                           .008                                     .061                                1.000                                 
+ West               Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.001                                    .058                                -.008                                 
+                    Correlation Trust in government (1=none, 5=complete)        -.001                                           1.000                                    .023                                .023                                  
+                                Trust in media (1=none, 5=complete)             .058                                            .023                                     1.000                               .010                                  
+                                Trust in science (1=none, 5=complete)           -.008                                           .023                                     .010                                1.000                                 
 
 Model Summary
 
@@ -476,6 +435,8 @@ a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
 
 =========== Test 4a ===========
 
+=========== Test 4a ===========
+Linear Regression: life_satisfaction ~ age (weighted, grouped by region)
 Regression
 Descriptive Statistics
 
@@ -487,13 +448,11 @@ Descriptive Statistics
 
 Correlations
 
- Region (East/West)                                                    Life satisfaction (1=dissatisfied, 5=satisfied) Age in years 
- East               Pearson     Life satisfaction (1=dissatisfied,     1.000                                           -.046        
-                    Correlation 5=satisfied)                                                                                        
-                                Age in years                           -.046                                           1.000        
- West               Pearson     Life satisfaction (1=dissatisfied,     1.000                                           -.025        
-                    Correlation 5=satisfied)                                                                                        
-                                Age in years                           -.025                                           1.000        
+ Region (East/West)                                                             Life satisfaction (1=dissatisfied, 5=satisfied) Age in years 
+ East               Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.046        
+                    Correlation Age in years                                    -.046                                           1.000        
+ West               Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.025        
+                    Correlation Age in years                                    -.025                                           1.000        
 
 Model Summary
 
@@ -526,6 +485,8 @@ a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
 
 =========== Test 4b ===========
 
+=========== Test 4b ===========
+Linear Regression: life_satisfaction ~ trust items (weighted, grouped by region)
 Regression
 Descriptive Statistics
 
@@ -541,35 +502,15 @@ Descriptive Statistics
 
 Correlations
 
- Region (East/West)                                Life satisfaction Trust in government  Trust in media       Trust in science     
-                                                   (1=dissatisfied,  (1=none, 5=complete) (1=none, 5=complete) (1=none, 5=complete) 
-                                                   5=satisfied)                                                                     
- East               Pearson     Life satisfaction  1.000             -.039                -.060                -.077                
-                    Correlation (1=dissatisfied,                                                                                    
-                                5=satisfied)                                                                                        
-                                Trust in           -.039             1.000                -.007                .023                 
-                                government                                                                                          
-                                (1=none,                                                                                            
-                                5=complete)                                                                                         
-                                Trust in media     -.060             -.007                1.000                .067                 
-                                (1=none,                                                                                            
-                                5=complete)                                                                                         
-                                Trust in science   -.077             .023                 .067                 1.000                
-                                (1=none,                                                                                            
-                                5=complete)                                                                                         
- West               Pearson     Life satisfaction  1.000             .007                 .058                 -.010                
-                    Correlation (1=dissatisfied,                                                                                    
-                                5=satisfied)                                                                                        
-                                Trust in           .007              1.000                .025                 .021                 
-                                government                                                                                          
-                                (1=none,                                                                                            
-                                5=complete)                                                                                         
-                                Trust in media     .058              .025                 1.000                .011                 
-                                (1=none,                                                                                            
-                                5=complete)                                                                                         
-                                Trust in science   -.010             .021                 .011                 1.000                
-                                (1=none,                                                                                            
-                                5=complete)                                                                                         
+ Region (East/West)                                                             Life satisfaction (1=dissatisfied, 5=satisfied) Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ East               Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.039                                    -.060                               -.077                                 
+                    Correlation Trust in government (1=none, 5=complete)        -.039                                           1.000                                    -.007                               .023                                  
+                                Trust in media (1=none, 5=complete)             -.060                                           -.007                                    1.000                               .067                                  
+                                Trust in science (1=none, 5=complete)           -.077                                           .023                                     .067                                1.000                                 
+ West               Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           .007                                     .058                                -.010                                 
+                    Correlation Trust in government (1=none, 5=complete)        .007                                            1.000                                    .025                                .021                                  
+                                Trust in media (1=none, 5=complete)             .058                                            .025                                     1.000                               .011                                  
+                                Trust in science (1=none, 5=complete)           -.010                                           .021                                     .011                                1.000                                 
 
 Model Summary
 

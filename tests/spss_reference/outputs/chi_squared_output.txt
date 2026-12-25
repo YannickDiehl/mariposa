@@ -2,99 +2,105 @@
 
 =========== Test 1a ===========
 
+=========== Test 1a ===========
+Gender by Region
 Crosstabs
 Gender * Region (East/West) Crosstabulation
  Count 
 
                Region (East/West) Total 
                East          West       
- Gender Male   249           945  1194  
-        Female 260           1062 1322  
- Total         509           2007 2516  
+ Gender Male   238           956  1194  
+        Female 247           1059 1306  
+ Total         485           2015 2500  
 
 Chi-Square Tests
 
                               Value   df Asymptotic Significance (2-sided) Exact Sig. (2-sided) Exact Sig. (1-sided) 
- Pearson Chi-Square           .548(a) 1  .459                                                                        
- Continuity Correction(b)     .477    1  .490                                                                        
- Likelihood Ratio             .548    1  .459                                                                        
- Fisher's Exact Test                                                       .487                 .245                 
- Linear-by-Linear Association .548    1  .459                                                                        
- N of Valid Cases             2516                                                                                   
-a 0 cells (.0%) have expected count less than 5. The minimum expected count is 241.55.
+ Pearson Chi-Square           .415(a) 1  .519                                                                        
+ Continuity Correction(b)     .353    1  .553                                                                        
+ Likelihood Ratio             .415    1  .519                                                                        
+ Fisher's Exact Test                                                       .544                 .276                 
+ Linear-by-Linear Association .415    1  .519                                                                        
+ N of Valid Cases             2500                                                                                   
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 231.64.
 b Computed only for a 2x2 table
 
 Symmetric Measures
 
                                Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
- Nominal by Nominal Phi        .015                                                .459                     
-                    Cramer's V .015                                                .459                     
- Ordinal by Ordinal Gamma      .037  .050                         .739             .460                     
- N of Valid Cases              2516                                                                         
+ Nominal by Nominal Phi        .013                                                .519                     
+                    Cramer's V .013                                                .519                     
+ Ordinal by Ordinal Gamma      .033  .051                         .644             .520                     
+ N of Valid Cases              2500                                                                         
 a Using the asymptotic standard error assuming the null hypothesis.
 b Not assuming the null hypothesis.
 
 =========== Test 1b ===========
 
+=========== Test 1b ===========
+Education by Employment
 Crosstabs
 Highest educational attainment * Employment status Crosstabulation
  Count 
 
                                     Employment status                         Total 
                                     Student Employed Unemployed Retired Other       
- Highest     Basic Secondary        0       573      66         175     34    848   
- educational Intermediate Secondary 0       420      52         139     29    640   
- attainment  Academic Secondary     46      370      45         149     33    643   
-             University             34      240      21         72      20    387   
- Total                              80      1603     184        535     116   2518  
+ Highest     Basic Secondary        0       571      65         171     34    841   
+ educational Intermediate Secondary 0       412      51         137     29    629   
+ attainment  Academic Secondary     44      366      44         145     32    631   
+             University             34      251      22         72      20    399   
+ Total                              78      1600     182        525     115   2500  
 
 Chi-Square Tests
 
                               Value      df Asymptotic Significance (2-sided) 
- Pearson Chi-Square           130.696(a) 12 .000                              
- Likelihood Ratio             157.216    12 .000                              
- Linear-by-Linear Association 2.410      1  .121                              
- N of Valid Cases             2518                                            
-a 0 cells (.0%) have expected count less than 5. The minimum expected count is 12.30.
+ Pearson Chi-Square           125.867(a) 12 .000                              
+ Likelihood Ratio             152.030    12 .000                              
+ Linear-by-Linear Association 2.865      1  .091                              
+ N of Valid Cases             2500                                            
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 12.45.
 
 Symmetric Measures
 
                                Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
- Nominal by Nominal Phi        .228                                                .000                     
-                    Cramer's V .132                                                .000                     
- Ordinal by Ordinal Gamma      -.062 .028                         -2.212           .027                     
- N of Valid Cases              2518                                                                         
+ Nominal by Nominal Phi        .224                                                .000                     
+                    Cramer's V .130                                                .000                     
+ Ordinal by Ordinal Gamma      -.065 .028                         -2.321           .020                     
+ N of Valid Cases              2500                                                                         
 a Using the asymptotic standard error assuming the null hypothesis.
 b Not assuming the null hypothesis.
 
 =========== Test 1c ===========
 
+=========== Test 1c ===========
+Gender by Education
 Crosstabs
 Gender * Highest educational attainment Crosstabulation
  Count 
 
                Highest educational attainment                                       Total 
                Basic Secondary Intermediate Secondary Academic Secondary University       
- Gender Male   402             291                    326                176        1195  
-        Female 447             350                    316                209        1322  
- Total         849             641                    642                385        2517  
+ Gender Male   401             289                    320                184        1194  
+        Female 440             340                    311                215        1306  
+ Total         841             629                    631                399        2500  
 
 Chi-Square Tests
 
                               Value    df Asymptotic Significance (2-sided) 
- Pearson Chi-Square           4.403(a) 3  .221                              
- Likelihood Ratio             4.402    3  .221                              
- Linear-by-Linear Association .105     1  .746                              
- N of Valid Cases             2517                                          
-a 0 cells (.0%) have expected count less than 5. The minimum expected count is 182.79.
+ Pearson Chi-Square           3.470(a) 3  .325                              
+ Likelihood Ratio             3.469    3  .325                              
+ Linear-by-Linear Association .052     1  .819                              
+ N of Valid Cases             2500                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 190.56.
 
 Symmetric Measures
 
                                Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
- Nominal by Nominal Phi        .042                                                .221                     
-                    Cramer's V .042                                                .221                     
- Ordinal by Ordinal Gamma      -.011 .030                         -.375            .708                     
- N of Valid Cases              2517                                                                         
+ Nominal by Nominal Phi        .037                                                .325                     
+                    Cramer's V .037                                                .325                     
+ Ordinal by Ordinal Gamma      -.008 .030                         -.272            .786                     
+ N of Valid Cases              2500                                                                         
 a Using the asymptotic standard error assuming the null hypothesis.
 b Not assuming the null hypothesis.
 
@@ -102,6 +108,8 @@ b Not assuming the null hypothesis.
 
 =========== Test 2a ===========
 
+=========== Test 2a ===========
+Gender by Region (weighted)
 Crosstabs
 Gender * Region (East/West) Crosstabulation
  Count 
@@ -136,6 +144,8 @@ b Not assuming the null hypothesis.
 
 =========== Test 2b ===========
 
+=========== Test 2b ===========
+Education by Employment (weighted)
 Crosstabs
 Highest educational attainment * Employment status Crosstabulation
  Count 
@@ -169,6 +179,8 @@ b Not assuming the null hypothesis.
 
 =========== Test 2c ===========
 
+=========== Test 2c ===========
+Gender by Education (weighted)
 Crosstabs
 Gender * Highest educational attainment Crosstabulation
  Count 
@@ -202,6 +214,8 @@ b Not assuming the null hypothesis.
 
 =========== Test 3a ===========
 
+=========== Test 3a ===========
+Gender by Education (grouped by region)
 Crosstabs
 Gender * Highest educational attainment Crosstabulation
  Count 
@@ -245,6 +259,8 @@ b Not assuming the null hypothesis.
 
 =========== Test 3b ===========
 
+=========== Test 3b ===========
+Gender by Employment (grouped by region)
 Crosstabs
 Gender * Employment status Crosstabulation
  Count 
@@ -288,6 +304,8 @@ b Not assuming the null hypothesis.
 
 =========== WEIGHTED / GROUPED ===========
 
+=========== WEIGHTED / GROUPED ===========
+Gender by Education (weighted, grouped by region)
 =========== Test 4a ===========
 
 Crosstabs
@@ -333,6 +351,8 @@ b Not assuming the null hypothesis.
 
 =========== Test 4b ===========
 
+=========== Test 4b ===========
+Gender by Employment (weighted, grouped by region)
 Crosstabs
 Gender * Employment status Crosstabulation
  Count 

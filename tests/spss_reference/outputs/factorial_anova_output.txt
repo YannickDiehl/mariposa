@@ -1,26 +1,4 @@
 ﻿Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:24:00                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA life_satisfaction BY gender region                                           
-                                               /METHOD=SSTYPE(3)                                                                    
-                                               /INTERCEPT=INCLUDE                                                                   
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY                                                 
-                                               /CRITERIA=ALPHA(.05)                                                                 
-                                               /DESIGN=gender region gender*region.                                                 
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.03                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label N    
@@ -45,14 +23,15 @@ Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied)
 
 Levene's Test of Equality of Error Variances(a,b)
 
-                                                       Levene Statistic df1 df2      Sig. 
- Life             Based on Mean                        1.586            3   2417     .191 
- satisfaction     Based on Median                      1.405            3   2417     .240 
- (1=dissatisfied, Based on Median and with adjusted df 1.405            3   2411.573 .240 
- 5=satisfied)     Based on trimmed mean                1.612            3   2417     .185 
+                                                       Levene Statistic df1 df2      Sig.(c) 
+ Life             Based on Mean                        1.586            3   2417     .191    
+ satisfaction     Based on Median                      1.405            3   2417     .240    
+ (1=dissatisfied, Based on Median and with adjusted df 1.405            3   2411.573 .240    
+ 5=satisfied)     Based on trimmed mean                1.612            3   2417     .185    
 Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
 a Dependent variable: Life satisfaction (1=dissatisfied, 5=satisfied)
 b Design: Intercept + gender + region + gender * region
+c Confidence Interval: 0%
 
 Tests of Between-Subjects Effects
 Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
@@ -69,28 +48,6 @@ Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied)
 a R Squared = .001 (Adjusted R Squared = .000)
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:24:00                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA income BY gender education                                                   
-                                               /METHOD=SSTYPE(3)                                                                    
-                                               /INTERCEPT=INCLUDE                                                                   
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY                                                 
-                                               /CRITERIA=ALPHA(.05)                                                                 
-                                               /DESIGN=gender education gender*education.                                           
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.03                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label            N    
@@ -123,14 +80,15 @@ Dependent Variable Monthly household income (EUR)
 
 Levene's Test of Equality of Error Variances(a,b)
 
-                                                Levene Statistic df1 df2      Sig. 
- Monthly   Based on Mean                        44.988           7   2178     .000 
- household Based on Median                      44.534           7   2178     .000 
- income    Based on Median and with adjusted df 44.534           7   1687.574 .000 
- (EUR)     Based on trimmed mean                44.953           7   2178     .000 
+                                                Levene Statistic df1 df2      Sig.(c) 
+ Monthly   Based on Mean                        44.988           7   2178     .000    
+ household Based on Median                      44.534           7   2178     .000    
+ income    Based on Median and with adjusted df 44.534           7   1687.574 .000    
+ (EUR)     Based on trimmed mean                44.953           7   2178     .000    
 Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
 a Dependent variable: Monthly household income (EUR)
 b Design: Intercept + gender + education + gender * education
+c Confidence Interval: 0%
 
 Tests of Between-Subjects Effects
 Dependent Variable Monthly household income (EUR) 
@@ -147,28 +105,6 @@ Dependent Variable Monthly household income (EUR)
 a R Squared = .391 (Adjusted R Squared = .389)
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:24:00                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA trust_government BY gender region                                            
-                                               /METHOD=SSTYPE(3)                                                                    
-                                               /INTERCEPT=INCLUDE                                                                   
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY                                                 
-                                               /CRITERIA=ALPHA(.05)                                                                 
-                                               /DESIGN=gender region gender*region.                                                 
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.03                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label N    
@@ -193,14 +129,15 @@ Dependent Variable Trust in government (1=none, 5=complete)
 
 Levene's Test of Equality of Error Variances(a,b)
 
-                                                  Levene Statistic df1 df2      Sig. 
- Trust in    Based on Mean                        1.241            3   2350     .293 
- government  Based on Median                      .773             3   2350     .509 
- (1=none,    Based on Median and with adjusted df .773             3   2331.928 .509 
- 5=complete) Based on trimmed mean                1.263            3   2350     .285 
+                                                  Levene Statistic df1 df2      Sig.(c) 
+ Trust in    Based on Mean                        1.241            3   2350     .293    
+ government  Based on Median                      .773             3   2350     .509    
+ (1=none,    Based on Median and with adjusted df .773             3   2331.928 .509    
+ 5=complete) Based on trimmed mean                1.263            3   2350     .285    
 Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
 a Dependent variable: Trust in government (1=none, 5=complete)
 b Design: Intercept + gender + region + gender * region
+c Confidence Interval: 0%
 
 Tests of Between-Subjects Effects
 Dependent Variable Trust in government (1=none, 5=complete) 
@@ -217,29 +154,6 @@ Dependent Variable Trust in government (1=none, 5=complete)
 a R Squared = .000 (Adjusted R Squared = -.001)
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:24:00                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA life_satisfaction BY gender region                                           
-                                               /REGWGT=sampling_weight                                                              
-                                               /METHOD=SSTYPE(3)                                                                    
-                                               /INTERCEPT=INCLUDE                                                                   
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY                                                 
-                                               /CRITERIA=ALPHA(.05)                                                                 
-                                               /DESIGN=gender region gender*region.                                                 
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.03                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label N    
@@ -288,29 +202,6 @@ a Weighted Least Squares Regression - Weighted by Weighting factor
 b R Squared = .001 (Adjusted R Squared = .000)
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:24:00                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA income BY gender education                                                   
-                                               /REGWGT=sampling_weight                                                              
-                                               /METHOD=SSTYPE(3)                                                                    
-                                               /INTERCEPT=INCLUDE                                                                   
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY                                                 
-                                               /CRITERIA=ALPHA(.05)                                                                 
-                                               /DESIGN=gender education gender*education.                                           
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.03                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label            N    
@@ -367,28 +258,6 @@ a Weighted Least Squares Regression - Weighted by Weighting factor
 b R Squared = .387 (Adjusted R Squared = .385)
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:24:00                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA life_satisfaction BY gender region education                          
-                                               /METHOD=SSTYPE(3)                                                             
-                                               /INTERCEPT=INCLUDE                                                            
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY                                          
-                                               /CRITERIA=ALPHA(.05)                                                          
-                                               /DESIGN=gender region education gender*region gender*education region*education gender*region*education. 
-                                                                                                                             
- Resources     Processor Time                 00:00:00.05                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label            N    
@@ -453,14 +322,15 @@ Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied)
 
 Levene's Test of Equality of Error Variances(a,b)
 
-                                                       Levene Statistic df1 df2      Sig. 
- Life             Based on Mean                        7.061            15  2405     .000 
- satisfaction     Based on Median                      5.560            15  2405     .000 
- (1=dissatisfied, Based on Median and with adjusted df 5.560            15  2320.629 .000 
- 5=satisfied)     Based on trimmed mean                7.189            15  2405     .000 
+                                                       Levene Statistic df1 df2      Sig.(c) 
+ Life             Based on Mean                        7.061            15  2405     .000    
+ satisfaction     Based on Median                      5.560            15  2405     .000    
+ (1=dissatisfied, Based on Median and with adjusted df 5.560            15  2320.629 .000    
+ 5=satisfied)     Based on trimmed mean                7.189            15  2405     .000    
 Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
 a Dependent variable: Life satisfaction (1=dissatisfied, 5=satisfied)
 b Design: Intercept + gender + region + education + gender * region + gender * education + region * education + gender * region * education
+c Confidence Interval: 0%
 
 Tests of Between-Subjects Effects
 Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
@@ -481,28 +351,6 @@ Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied)
 a R Squared = .080 (Adjusted R Squared = .075)
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:24:00                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA income BY gender region education                          
-                                               /METHOD=SSTYPE(3)                                                  
-                                               /INTERCEPT=INCLUDE                                                 
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY                               
-                                               /CRITERIA=ALPHA(.05)                                               
-                                               /DESIGN=gender region education gender*region gender*education region*education gender*region*education. 
-                                                                                                                  
- Resources     Processor Time                 00:00:00.06                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label            N    
@@ -567,14 +415,15 @@ Dependent Variable Monthly household income (EUR)
 
 Levene's Test of Equality of Error Variances(a,b)
 
-                                                Levene Statistic df1 df2      Sig. 
- Monthly   Based on Mean                        21.493           15  2170     .000 
- household Based on Median                      21.150           15  2170     .000 
- income    Based on Median and with adjusted df 21.150           15  1657.457 .000 
- (EUR)     Based on trimmed mean                21.462           15  2170     .000 
+                                                Levene Statistic df1 df2      Sig.(c) 
+ Monthly   Based on Mean                        21.493           15  2170     .000    
+ household Based on Median                      21.150           15  2170     .000    
+ income    Based on Median and with adjusted df 21.150           15  1657.457 .000    
+ (EUR)     Based on trimmed mean                21.462           15  2170     .000    
 Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
 a Dependent variable: Monthly household income (EUR)
 b Design: Intercept + gender + region + education + gender * region + gender * education + region * education + gender * region * education
+c Confidence Interval: 0%
 
 Tests of Between-Subjects Effects
 Dependent Variable Monthly household income (EUR) 
@@ -595,29 +444,6 @@ Dependent Variable Monthly household income (EUR)
 a R Squared = .396 (Adjusted R Squared = .392)
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:24:00                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA life_satisfaction BY gender region education                          
-                                               /REGWGT=sampling_weight                                                       
-                                               /METHOD=SSTYPE(3)                                                             
-                                               /INTERCEPT=INCLUDE                                                            
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY                                          
-                                               /CRITERIA=ALPHA(.05)                                                          
-                                               /DESIGN=gender region education gender*region gender*education region*education gender*region*education. 
-                                                                                                                             
- Resources     Processor Time                 00:00:00.05                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label            N    
@@ -710,29 +536,6 @@ a Weighted Least Squares Regression - Weighted by Weighting factor
 b R Squared = .078 (Adjusted R Squared = .073)
 
 Univariate Analysis of Variance
-Notes
-
- Output Created                               02-MAR-2026 16:24:00                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics are based on all cases with valid data for all variables in the model.     
- Syntax                                       UNIANOVA income BY gender region education                          
-                                               /REGWGT=sampling_weight                                            
-                                               /METHOD=SSTYPE(3)                                                  
-                                               /INTERCEPT=INCLUDE                                                 
-                                               /PRINT=DESCRIPTIVE ETASQ HOMOGENEITY                               
-                                               /CRITERIA=ALPHA(.05)                                               
-                                               /DESIGN=gender region education gender*region gender*education region*education gender*region*education. 
-                                                                                                                  
- Resources     Processor Time                 00:00:00.05                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-
 Between-Subjects Factors
 
                   Value Label            N    

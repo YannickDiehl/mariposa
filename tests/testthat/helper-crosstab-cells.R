@@ -56,15 +56,12 @@ xt_spss_grid <- function(r) {
 # (exact rounding ties such as 412 / 1600 = 25.75%, printed 25.8, sit on the
 # inclusive tolerance boundary; assert_spss()'s floating-point slack keeps
 # them there).
-# `truncated = TRUE` compares the leading cells only (an SPSS output file that
-# ends mid-table).
-assert_xt_cells <- function(r, spss, label, truncated = FALSE) {
+assert_xt_cells <- function(r, spss, label) {
   got <- xt_spss_grid(r)
   for (stat in names(spss)) {
     expected <- spss[[stat]]
     actual <- got[[stat]]
     if (is.null(actual)) stop(sprintf("assert_xt_cells(): unknown statistic %s", stat))
-    if (truncated) actual <- actual[seq_len(min(length(actual), length(expected)))]
     testthat::expect_equal(length(actual), length(expected),
                            label = sprintf("%s %s: number of cells", label, stat))
     for (i in seq_len(min(length(actual), length(expected)))) {

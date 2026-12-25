@@ -42,236 +42,236 @@ spss_values <- list(
   # ---- Test 1a (kendall_tau_output.txt:3): Life satisfaction, Political orientation, Trust media
   test_1a = list(
     cells = list(
-      np_cell("life_satisfaction",     "political_orientation", -0.004,   0.832, 2228),  # kendall_tau_output.txt:13-15
-      np_cell("life_satisfaction",     "trust_media",            0.023,   0.176, 2291),  # kendall_tau_output.txt:13-15
-      np_cell("political_orientation", "trust_media",            0.003,   0.883, 2177)   # kendall_tau_output.txt:16-18
+      np_cell("life_satisfaction",     "political_orientation", -0.004,   0.832, 2228),  # kendall_tau_output.txt:11-13
+      np_cell("life_satisfaction",     "trust_media",            0.023,   0.176, 2291),  # kendall_tau_output.txt:11-13
+      np_cell("political_orientation", "trust_media",            0.003,   0.883, 2177)   # kendall_tau_output.txt:14-16
     ),
     diag_n = c(
-      life_satisfaction     = 2421,  # kendall_tau_output.txt:15
-      political_orientation = 2299,  # kendall_tau_output.txt:18
-      trust_media           = 2367   # kendall_tau_output.txt:21
+      life_satisfaction     = 2421,  # kendall_tau_output.txt:13
+      political_orientation = 2299,  # kendall_tau_output.txt:16
+      trust_media           = 2367   # kendall_tau_output.txt:19
     )
   ),
 
-  # ---- Test 1b (kendall_tau_output.txt:23): Income, Age, Life satisfaction
+  # ---- Test 1b (kendall_tau_output.txt:21): Income, Age, Life satisfaction
   test_1b = list(
     cells = list(
-      np_cell("income",                "age",                    0.002,   0.867, 2186),  # kendall_tau_output.txt:32-34
-      np_cell("income",                "life_satisfaction",      0.353, "<.001", 2115),  # kendall_tau_output.txt:32-34
-      np_cell("age",                   "life_satisfaction",     -0.018,   0.232, 2421)   # kendall_tau_output.txt:35-37
+      np_cell("income",                "age",                    0.002,   0.867, 2186),  # kendall_tau_output.txt:29-31
+      np_cell("income",                "life_satisfaction",      0.353, "<.001", 2115),  # kendall_tau_output.txt:29-31
+      np_cell("age",                   "life_satisfaction",     -0.018,   0.232, 2421)   # kendall_tau_output.txt:32-34
     ),
     diag_n = c(
-      income                = 2186,  # kendall_tau_output.txt:34
-      age                   = 2500,  # kendall_tau_output.txt:37
-      life_satisfaction     = 2421   # kendall_tau_output.txt:40
+      income                = 2186,  # kendall_tau_output.txt:31
+      age                   = 2500,  # kendall_tau_output.txt:34
+      life_satisfaction     = 2421   # kendall_tau_output.txt:37
     )
   ),
 
-  # ---- Test 1c (kendall_tau_output.txt:43): Trust government, Trust media, Trust science
+  # ---- Test 1c (kendall_tau_output.txt:40): Trust government, Trust media, Trust science
   test_1c = list(
     cells = list(
-      np_cell("trust_government",      "trust_media",            0.006,   0.722, 2227),  # kendall_tau_output.txt:52-54
-      np_cell("trust_government",      "trust_science",          0.022,   0.205, 2255),  # kendall_tau_output.txt:52-54
-      np_cell("trust_media",           "trust_science",          0.013,   0.455, 2272)   # kendall_tau_output.txt:55-57
+      np_cell("trust_government",      "trust_media",            0.006,   0.722, 2227),  # kendall_tau_output.txt:48-50
+      np_cell("trust_government",      "trust_science",          0.022,   0.205, 2255),  # kendall_tau_output.txt:48-50
+      np_cell("trust_media",           "trust_science",          0.013,   0.455, 2272)   # kendall_tau_output.txt:51-53
     ),
     diag_n = c(
-      trust_government      = 2354,  # kendall_tau_output.txt:54
-      trust_media           = 2367,  # kendall_tau_output.txt:57
-      trust_science         = 2398   # kendall_tau_output.txt:60
+      trust_government      = 2354,  # kendall_tau_output.txt:50
+      trust_media           = 2367,  # kendall_tau_output.txt:53
+      trust_science         = 2398   # kendall_tau_output.txt:56
     )
   ),
 
-  # ---- Test 1d (kendall_tau_output.txt:62): Political orientation with trust variables
+  # ---- Test 1d (kendall_tau_output.txt:58): Political orientation with trust variables
   test_1d = list(
     cells = list(
-      np_cell("political_orientation", "trust_government",      -0.045,   0.011, 2168),  # kendall_tau_output.txt:73-76
-      np_cell("political_orientation", "trust_media",            0.003,   0.883, 2177),  # kendall_tau_output.txt:73-76
-      np_cell("political_orientation", "trust_science",          0.027,   0.129, 2202),  # kendall_tau_output.txt:73-76
-      np_cell("trust_government",      "trust_media",            0.006,   0.722, 2227),  # kendall_tau_output.txt:77-80
-      np_cell("trust_government",      "trust_science",          0.022,   0.205, 2255),  # kendall_tau_output.txt:77-80
-      np_cell("trust_media",           "trust_science",          0.013,   0.455, 2272)   # kendall_tau_output.txt:81-84
+      np_cell("political_orientation", "trust_government",      -0.045,   0.011, 2168),  # kendall_tau_output.txt:66-68
+      np_cell("political_orientation", "trust_media",            0.003,   0.883, 2177),  # kendall_tau_output.txt:66-68
+      np_cell("political_orientation", "trust_science",          0.027,   0.129, 2202),  # kendall_tau_output.txt:66-68
+      np_cell("trust_government",      "trust_media",            0.006,   0.722, 2227),  # kendall_tau_output.txt:69-71
+      np_cell("trust_government",      "trust_science",          0.022,   0.205, 2255),  # kendall_tau_output.txt:69-71
+      np_cell("trust_media",           "trust_science",          0.013,   0.455, 2272)   # kendall_tau_output.txt:72-74
     ),
     diag_n = c(
-      political_orientation = 2299,  # kendall_tau_output.txt:76
-      trust_government      = 2354,  # kendall_tau_output.txt:80
-      trust_media           = 2367,  # kendall_tau_output.txt:84
-      trust_science         = 2398   # kendall_tau_output.txt:88
+      political_orientation = 2299,  # kendall_tau_output.txt:68
+      trust_government      = 2354,  # kendall_tau_output.txt:71
+      trust_media           = 2367,  # kendall_tau_output.txt:74
+      trust_science         = 2398   # kendall_tau_output.txt:77
     )
   ),
 
-  # ---- Test 1e (kendall_tau_output.txt:91): Income and Age
+  # ---- Test 1e (kendall_tau_output.txt:80): Income and Age
   test_1e = list(
     cells = list(
-      np_cell("income",                "age",                    0.002,   0.867, 2186)   # kendall_tau_output.txt:99-101
+      np_cell("income",                "age",                    0.002,   0.867, 2186)   # kendall_tau_output.txt:88-90
     ),
     diag_n = c(
-      income                = 2186,  # kendall_tau_output.txt:101
-      age                   = 2500   # kendall_tau_output.txt:104
+      income                = 2186,  # kendall_tau_output.txt:90
+      age                   = 2500   # kendall_tau_output.txt:93
     )
   ),
 
-  # ---- Test 1f (kendall_tau_output.txt:106): Comprehensive variable set
+  # ---- Test 1f (kendall_tau_output.txt:95): Comprehensive variable set
   test_1f = list(
     cells = list(
-      np_cell("life_satisfaction",     "income",                 0.353, "<.001", 2115),  # kendall_tau_output.txt:116-119
-      np_cell("life_satisfaction",     "age",                   -0.018,   0.232, 2421),  # kendall_tau_output.txt:116-119
-      np_cell("life_satisfaction",     "political_orientation", -0.004,   0.832, 2228),  # kendall_tau_output.txt:116-119
-      np_cell("life_satisfaction",     "environmental_concern",  0.002,   0.903, 2324),  # kendall_tau_output.txt:116-119
-      np_cell("income",                "age",                    0.002,   0.867, 2186),  # kendall_tau_output.txt:120-123
-      np_cell("income",                "political_orientation", -0.022,   0.189, 2008),  # kendall_tau_output.txt:120-123
-      np_cell("income",                "environmental_concern",  0.003,   0.868, 2097),  # kendall_tau_output.txt:120-123
-      np_cell("age",                   "political_orientation", -0.027,   0.079, 2299),  # kendall_tau_output.txt:124-127
-      np_cell("age",                   "environmental_concern",  0.015,   0.321, 2400),  # kendall_tau_output.txt:124-127
-      np_cell("political_orientation", "environmental_concern", -0.486, "<.001", 2207)   # kendall_tau_output.txt:128-131
+      np_cell("life_satisfaction",     "income",                 0.353, "<.001", 2115),  # kendall_tau_output.txt:103-105
+      np_cell("life_satisfaction",     "age",                   -0.018,   0.232, 2421),  # kendall_tau_output.txt:103-105
+      np_cell("life_satisfaction",     "political_orientation", -0.004,   0.832, 2228),  # kendall_tau_output.txt:103-105
+      np_cell("life_satisfaction",     "environmental_concern",  0.002,   0.903, 2324),  # kendall_tau_output.txt:103-105
+      np_cell("income",                "age",                    0.002,   0.867, 2186),  # kendall_tau_output.txt:106-108
+      np_cell("income",                "political_orientation", -0.022,   0.189, 2008),  # kendall_tau_output.txt:106-108
+      np_cell("income",                "environmental_concern",  0.003,   0.868, 2097),  # kendall_tau_output.txt:106-108
+      np_cell("age",                   "political_orientation", -0.027,   0.079, 2299),  # kendall_tau_output.txt:109-111
+      np_cell("age",                   "environmental_concern",  0.015,   0.321, 2400),  # kendall_tau_output.txt:109-111
+      np_cell("political_orientation", "environmental_concern", -0.486, "<.001", 2207)   # kendall_tau_output.txt:112-114
     ),
     diag_n = c(
-      life_satisfaction     = 2421,  # kendall_tau_output.txt:119
-      income                = 2186,  # kendall_tau_output.txt:123
-      age                   = 2500,  # kendall_tau_output.txt:127
-      political_orientation = 2299,  # kendall_tau_output.txt:131
-      environmental_concern = 2400   # kendall_tau_output.txt:135
+      life_satisfaction     = 2421,  # kendall_tau_output.txt:105
+      income                = 2186,  # kendall_tau_output.txt:108
+      age                   = 2500,  # kendall_tau_output.txt:111
+      political_orientation = 2299,  # kendall_tau_output.txt:114
+      environmental_concern = 2400   # kendall_tau_output.txt:117
     )
   ),
 
-  # ---- Test 3a (kendall_tau_output.txt:277): Life satisfaction, Political orientation, Trust media -- by region
+  # ---- Test 3a (kendall_tau_output.txt:241): Life satisfaction, Political orientation, Trust media -- by region
   test_3a = list(
     East = list(
       cells = list(
-        np_cell("life_satisfaction",     "political_orientation",  0.007,   0.851,  427),  # kendall_tau_output.txt:287-290
-        np_cell("life_satisfaction",     "trust_media",           -0.049,   0.216,  440),  # kendall_tau_output.txt:287-290
-        np_cell("political_orientation", "trust_media",            0.058,   0.153,  420)   # kendall_tau_output.txt:291-294
+        np_cell("life_satisfaction",     "political_orientation",  0.007,   0.851,  427),  # kendall_tau_output.txt:249-251
+        np_cell("life_satisfaction",     "trust_media",           -0.049,   0.216,  440),  # kendall_tau_output.txt:249-251
+        np_cell("political_orientation", "trust_media",            0.058,   0.153,  420)   # kendall_tau_output.txt:252-254
       ),
       diag_n = c(
-        life_satisfaction     =  465,  # kendall_tau_output.txt:290
-        political_orientation =  443,  # kendall_tau_output.txt:294
-        trust_media           =  460   # kendall_tau_output.txt:298
+        life_satisfaction     =  465,  # kendall_tau_output.txt:251
+        political_orientation =  443,  # kendall_tau_output.txt:254
+        trust_media           =  460   # kendall_tau_output.txt:257
       )
     ),
     West = list(
       cells = list(
-        np_cell("life_satisfaction",     "political_orientation", -0.007,   0.733, 1801),  # kendall_tau_output.txt:299-302
-        np_cell("life_satisfaction",     "trust_media",            0.040,   0.037, 1851),  # kendall_tau_output.txt:299-302
-        np_cell("political_orientation", "trust_media",           -0.010,   0.608, 1757)   # kendall_tau_output.txt:303-306
+        np_cell("life_satisfaction",     "political_orientation", -0.007,   0.733, 1801),  # kendall_tau_output.txt:258-260
+        np_cell("life_satisfaction",     "trust_media",            0.040,   0.037, 1851),  # kendall_tau_output.txt:258-260
+        np_cell("political_orientation", "trust_media",           -0.010,   0.608, 1757)   # kendall_tau_output.txt:261-263
       ),
       diag_n = c(
-        life_satisfaction     = 1956,  # kendall_tau_output.txt:302
-        political_orientation = 1856,  # kendall_tau_output.txt:306
-        trust_media           = 1907   # kendall_tau_output.txt:310
+        life_satisfaction     = 1956,  # kendall_tau_output.txt:260
+        political_orientation = 1856,  # kendall_tau_output.txt:263
+        trust_media           = 1907   # kendall_tau_output.txt:266
       )
     )
   ),
 
-  # ---- Test 3b (kendall_tau_output.txt:313): Income, Age, Life satisfaction -- by region
+  # ---- Test 3b (kendall_tau_output.txt:269): Income, Age, Life satisfaction -- by region
   test_3b = list(
     East = list(
       cells = list(
-        np_cell("income",                "age",                    0.040,   0.227,  429),  # kendall_tau_output.txt:323-325
-        np_cell("income",                "life_satisfaction",      0.338, "<.001",  410),  # kendall_tau_output.txt:323-325
-        np_cell("age",                   "life_satisfaction",     -0.030,   0.380,  465)   # kendall_tau_output.txt:326-328
+        np_cell("income",                "age",                    0.040,   0.227,  429),  # kendall_tau_output.txt:277-279
+        np_cell("income",                "life_satisfaction",      0.338, "<.001",  410),  # kendall_tau_output.txt:277-279
+        np_cell("age",                   "life_satisfaction",     -0.030,   0.380,  465)   # kendall_tau_output.txt:280-282
       ),
       diag_n = c(
-        income                =  429,  # kendall_tau_output.txt:325
-        age                   =  485,  # kendall_tau_output.txt:328
-        life_satisfaction     =  465   # kendall_tau_output.txt:331
+        income                =  429,  # kendall_tau_output.txt:279
+        age                   =  485,  # kendall_tau_output.txt:282
+        life_satisfaction     =  465   # kendall_tau_output.txt:285
       )
     ),
     West = list(
       cells = list(
-        np_cell("income",                "age",                   -0.006,   0.726, 1757),  # kendall_tau_output.txt:332-334
-        np_cell("income",                "life_satisfaction",      0.357, "<.001", 1705),  # kendall_tau_output.txt:332-334
-        np_cell("age",                   "life_satisfaction",     -0.015,   0.377, 1956)   # kendall_tau_output.txt:335-337
+        np_cell("income",                "age",                   -0.006,   0.726, 1757),  # kendall_tau_output.txt:286-288
+        np_cell("income",                "life_satisfaction",      0.357, "<.001", 1705),  # kendall_tau_output.txt:286-288
+        np_cell("age",                   "life_satisfaction",     -0.015,   0.377, 1956)   # kendall_tau_output.txt:289-291
       ),
       diag_n = c(
-        income                = 1757,  # kendall_tau_output.txt:334
-        age                   = 2015,  # kendall_tau_output.txt:337
-        life_satisfaction     = 1956   # kendall_tau_output.txt:340
+        income                = 1757,  # kendall_tau_output.txt:288
+        age                   = 2015,  # kendall_tau_output.txt:291
+        life_satisfaction     = 1956   # kendall_tau_output.txt:294
       )
     )
   ),
 
-  # ---- Test 3c (kendall_tau_output.txt:343): Trust variables -- by region
+  # ---- Test 3c (kendall_tau_output.txt:297): Trust variables -- by region
   test_3c = list(
     East = list(
       cells = list(
-        np_cell("trust_government",      "trust_media",           -0.022,   0.570,  435),  # kendall_tau_output.txt:354-357
-        np_cell("trust_government",      "trust_science",          0.003,   0.937,  444),  # kendall_tau_output.txt:354-357
-        np_cell("trust_media",           "trust_science",          0.042,   0.284,  447)   # kendall_tau_output.txt:358-361
+        np_cell("trust_government",      "trust_media",           -0.022,   0.570,  435),  # kendall_tau_output.txt:305-307
+        np_cell("trust_government",      "trust_science",          0.003,   0.937,  444),  # kendall_tau_output.txt:305-307
+        np_cell("trust_media",           "trust_science",          0.042,   0.284,  447)   # kendall_tau_output.txt:308-310
       ),
       diag_n = c(
-        trust_government      =  460,  # kendall_tau_output.txt:357
-        trust_media           =  460,  # kendall_tau_output.txt:361
-        trust_science         =  469   # kendall_tau_output.txt:365
+        trust_government      =  460,  # kendall_tau_output.txt:307
+        trust_media           =  460,  # kendall_tau_output.txt:310
+        trust_science         =  469   # kendall_tau_output.txt:313
       )
     ),
     West = list(
       cells = list(
-        np_cell("trust_government",      "trust_media",            0.013,   0.505, 1792),  # kendall_tau_output.txt:366-369
-        np_cell("trust_government",      "trust_science",          0.027,   0.168, 1811),  # kendall_tau_output.txt:366-369
-        np_cell("trust_media",           "trust_science",          0.006,   0.749, 1825)   # kendall_tau_output.txt:370-373
+        np_cell("trust_government",      "trust_media",            0.013,   0.505, 1792),  # kendall_tau_output.txt:314-316
+        np_cell("trust_government",      "trust_science",          0.027,   0.168, 1811),  # kendall_tau_output.txt:314-316
+        np_cell("trust_media",           "trust_science",          0.006,   0.749, 1825)   # kendall_tau_output.txt:317-319
       ),
       diag_n = c(
-        trust_government      = 1894,  # kendall_tau_output.txt:369
-        trust_media           = 1907,  # kendall_tau_output.txt:373
-        trust_science         = 1929   # kendall_tau_output.txt:377
+        trust_government      = 1894,  # kendall_tau_output.txt:316
+        trust_media           = 1907,  # kendall_tau_output.txt:319
+        trust_science         = 1929   # kendall_tau_output.txt:322
       )
     )
   ),
 
-  # ---- Test 3d (kendall_tau_output.txt:379): Income and Age -- by region
+  # ---- Test 3d (kendall_tau_output.txt:324): Income and Age -- by region
   test_3d = list(
     East = list(
       cells = list(
-        np_cell("income",                "age",                    0.040,   0.227,  429)   # kendall_tau_output.txt:387-389
+        np_cell("income",                "age",                    0.040,   0.227,  429)   # kendall_tau_output.txt:332-334
       ),
       diag_n = c(
-        income                =  429,  # kendall_tau_output.txt:389
-        age                   =  485   # kendall_tau_output.txt:392
+        income                =  429,  # kendall_tau_output.txt:334
+        age                   =  485   # kendall_tau_output.txt:337
       )
     ),
     West = list(
       cells = list(
-        np_cell("income",                "age",                   -0.006,   0.726, 1757)   # kendall_tau_output.txt:393-395
+        np_cell("income",                "age",                   -0.006,   0.726, 1757)   # kendall_tau_output.txt:338-340
       ),
       diag_n = c(
-        income                = 1757,  # kendall_tau_output.txt:395
-        age                   = 2015   # kendall_tau_output.txt:398
+        income                = 1757,  # kendall_tau_output.txt:340
+        age                   = 2015   # kendall_tau_output.txt:343
       )
     )
   ),
 
-  # ---- Test 5a (kendall_tau_output.txt:527): Single pair correlation
+  # ---- Test 5a (kendall_tau_output.txt:453): Single pair correlation
   test_5a = list(
     cells = list(
-      np_cell("life_satisfaction",     "political_orientation", -0.004,   0.832, 2228)   # kendall_tau_output.txt:536-538
+      np_cell("life_satisfaction",     "political_orientation", -0.004,   0.832, 2228)   # kendall_tau_output.txt:461-463
     ),
     diag_n = c(
-      life_satisfaction     = 2421,  # kendall_tau_output.txt:538
-      political_orientation = 2299   # kendall_tau_output.txt:541
+      life_satisfaction     = 2421,  # kendall_tau_output.txt:463
+      political_orientation = 2299   # kendall_tau_output.txt:466
     )
   ),
 
-  # ---- Test 5b (kendall_tau_output.txt:543): Listwise deletion
+  # ---- Test 5b (kendall_tau_output.txt:468): Listwise deletion
   test_5b_listwise = list(
     cells = list(
-      np_cell("life_satisfaction",     "political_orientation",  0.000,   0.989, 2109),  # kendall_tau_output.txt:553-555, N :560
-      np_cell("life_satisfaction",     "trust_media",            0.024,   0.173, 2109),  # kendall_tau_output.txt:553-555, N :560
-      np_cell("political_orientation", "trust_media",            0.006,   0.745, 2109)   # kendall_tau_output.txt:556-557, N :560
+      np_cell("life_satisfaction",     "political_orientation",  0.000,   0.989, 2109),  # kendall_tau_output.txt:476-477, N :482
+      np_cell("life_satisfaction",     "trust_media",            0.024,   0.173, 2109),  # kendall_tau_output.txt:476-477, N :482
+      np_cell("political_orientation", "trust_media",            0.006,   0.745, 2109)   # kendall_tau_output.txt:478-479, N :482
     ),
     diag_n = c(
-      life_satisfaction     = 2109,  # kendall_tau_output.txt:560
-      political_orientation = 2109,  # kendall_tau_output.txt:560
-      trust_media           = 2109   # kendall_tau_output.txt:560
+      life_satisfaction     = 2109,  # kendall_tau_output.txt:482
+      political_orientation = 2109,  # kendall_tau_output.txt:482
+      trust_media           = 2109   # kendall_tau_output.txt:482
     )
   ),
 
-  # ---- Test 5c (kendall_tau_output.txt:562): One-tailed test
+  # ---- Test 5c (kendall_tau_output.txt:484): One-tailed test
   test_5c_one_tailed = list(
     cells = list(
-      np_cell("income",                "age",                    0.002,   0.433, 2186)   # kendall_tau_output.txt:570-572
+      np_cell("income",                "age",                    0.002,   0.433, 2186)   # kendall_tau_output.txt:492-494
     ),
     diag_n = c(
-      income                = 2186,  # kendall_tau_output.txt:572
-      age                   = 2500   # kendall_tau_output.txt:575
+      income                = 2186,  # kendall_tau_output.txt:494
+      age                   = 2500   # kendall_tau_output.txt:497
     )
   )
 )

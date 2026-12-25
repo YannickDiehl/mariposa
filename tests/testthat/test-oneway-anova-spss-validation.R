@@ -81,10 +81,10 @@ spss_values <- list(
       df_total   = 2420        # oneway_anova_output.txt:25
     ),
     welch = list(
-      f_stat = 64.489,         # oneway_anova_output.txt:31
-      df1    = 3,              # oneway_anova_output.txt:31
-      df2    = 1229.456,       # oneway_anova_output.txt:31
-      p      = "<.001"         # oneway_anova_output.txt:31
+      f_stat = 64.489,         # oneway_anova_output.txt:32
+      df1    = 3,              # oneway_anova_output.txt:32
+      df2    = 1229.456,       # oneway_anova_output.txt:32
+      p      = "<.001"         # oneway_anova_output.txt:32
     ),
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
   ),
@@ -92,28 +92,28 @@ spss_values <- list(
   # ---- Test 1b: income by education -------------------------------------
   test_1b_income_by_education = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 735, mean = 2759.0476, sd = 786.56752,  se = 29.01298, ci_lower = 2702.0893, ci_upper = 2816.0059),   # oneway_anova_output.txt:45
-      "Intermediate Secondary" = list(n = 548, mean = 3592.5182, sd = 995.63887,  se = 42.53158, ci_lower = 3508.9730, ci_upper = 3676.0635),   # oneway_anova_output.txt:46
-      "Academic Secondary"     = list(n = 548, mean = 4224.0876, sd = 1178.63526, se = 50.34880, ci_lower = 4125.1869, ci_upper = 4322.9883),   # oneway_anova_output.txt:47
-      "University"             = list(n = 355, mean = 5337.1831, sd = 1660.95846, se = 88.15452, ci_lower = 5163.8107, ci_upper = 5510.5555)    # oneway_anova_output.txt:48
+      "Basic Secondary"        = list(n = 735, mean = 2759.0476, sd = 786.56752,  se = 29.01298, ci_lower = 2702.0893, ci_upper = 2816.0059),   # oneway_anova_output.txt:47
+      "Intermediate Secondary" = list(n = 548, mean = 3592.5182, sd = 995.63887,  se = 42.53158, ci_lower = 3508.9730, ci_upper = 3676.0635),   # oneway_anova_output.txt:48
+      "Academic Secondary"     = list(n = 548, mean = 4224.0876, sd = 1178.63526, se = 50.34880, ci_lower = 4125.1869, ci_upper = 4322.9883),   # oneway_anova_output.txt:49
+      "University"             = list(n = 355, mean = 5337.1831, sd = 1660.95846, se = 88.15452, ci_lower = 5163.8107, ci_upper = 5510.5555)    # oneway_anova_output.txt:50
     ),
     anova = list(
-      ss_between = 1752783281.470,  # oneway_anova_output.txt:55
-      df_between = 3,                # oneway_anova_output.txt:55
-      ms_between = 584261093.824,    # oneway_anova_output.txt:55
-      f_stat     = 466.494,          # oneway_anova_output.txt:55
-      p_value    = "<.001",          # oneway_anova_output.txt:55
-      ss_within  = 2732847885.046,   # oneway_anova_output.txt:56
-      df_within  = 2182,             # oneway_anova_output.txt:56
-      ms_within  = 1252450.910,      # oneway_anova_output.txt:56
-      ss_total   = 4485631166.515,   # oneway_anova_output.txt:57
-      df_total   = 2185              # oneway_anova_output.txt:57
+      ss_between = 1752783281.470,  # oneway_anova_output.txt:57
+      df_between = 3,                # oneway_anova_output.txt:57
+      ms_between = 584261093.824,    # oneway_anova_output.txt:57
+      f_stat     = 466.494,          # oneway_anova_output.txt:57
+      p_value    = "<.001",          # oneway_anova_output.txt:57
+      ss_within  = 2732847885.046,   # oneway_anova_output.txt:58
+      df_within  = 2182,             # oneway_anova_output.txt:58
+      ms_within  = 1252450.910,      # oneway_anova_output.txt:58
+      ss_total   = 4485631166.515,   # oneway_anova_output.txt:59
+      df_total   = 2185              # oneway_anova_output.txt:59
     ),
     welch = list(
-      f_stat = 418.250,    # oneway_anova_output.txt:63
-      df1    = 3,          # oneway_anova_output.txt:63
-      df2    = 978.181,    # oneway_anova_output.txt:63
-      p      = "<.001"     # oneway_anova_output.txt:63
+      f_stat = 418.250,    # oneway_anova_output.txt:66
+      df1    = 3,          # oneway_anova_output.txt:66
+      df2    = 978.181,    # oneway_anova_output.txt:66
+      p      = "<.001"     # oneway_anova_output.txt:66
     ),
     var_precision = list(mean = 4, sd = 5, se = 5, ci = 4)
   ),
@@ -121,28 +121,28 @@ spss_values <- list(
   # ---- Test 1c: age by education ----------------------------------------
   test_1c_age_by_education = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 841, mean = 50.1165, sd = 16.86658, se = 0.58161, ci_lower = 48.9750, ci_upper = 51.2581),   # oneway_anova_output.txt:77
-      "Intermediate Secondary" = list(n = 629, mean = 51.1924, sd = 17.23894, se = 0.68736, ci_lower = 49.8426, ci_upper = 52.5422),   # oneway_anova_output.txt:78
-      "Academic Secondary"     = list(n = 631, mean = 51.2266, sd = 17.04358, se = 0.67849, ci_lower = 49.8942, ci_upper = 52.5590),   # oneway_anova_output.txt:79
-      "University"             = list(n = 399, mean = 49.3784, sd = 16.64904, se = 0.83349, ci_lower = 47.7398, ci_upper = 51.0170)    # oneway_anova_output.txt:80
+      "Basic Secondary"        = list(n = 841, mean = 50.1165, sd = 16.86658, se = 0.58161, ci_lower = 48.9750, ci_upper = 51.2581),   # oneway_anova_output.txt:81
+      "Intermediate Secondary" = list(n = 629, mean = 51.1924, sd = 17.23894, se = 0.68736, ci_lower = 49.8426, ci_upper = 52.5422),   # oneway_anova_output.txt:82
+      "Academic Secondary"     = list(n = 631, mean = 51.2266, sd = 17.04358, se = 0.67849, ci_lower = 49.8942, ci_upper = 52.5590),   # oneway_anova_output.txt:83
+      "University"             = list(n = 399, mean = 49.3784, sd = 16.64904, se = 0.83349, ci_lower = 47.7398, ci_upper = 51.0170)    # oneway_anova_output.txt:84
     ),
     anova = list(
-      ss_between = 1254.099,     # oneway_anova_output.txt:87
-      df_between = 3,             # oneway_anova_output.txt:87
-      ms_between = 418.033,       # oneway_anova_output.txt:87
-      f_stat     = 1.451,         # oneway_anova_output.txt:87
-      p_value    = 0.226,         # oneway_anova_output.txt:87
-      ss_within  = 718920.751,    # oneway_anova_output.txt:88
-      df_within  = 2496,          # oneway_anova_output.txt:88
-      ms_within  = 288.029,       # oneway_anova_output.txt:88
-      ss_total   = 720174.850,    # oneway_anova_output.txt:89
-      df_total   = 2499           # oneway_anova_output.txt:89
+      ss_between = 1254.099,     # oneway_anova_output.txt:91
+      df_between = 3,             # oneway_anova_output.txt:91
+      ms_between = 418.033,       # oneway_anova_output.txt:91
+      f_stat     = 1.451,         # oneway_anova_output.txt:91
+      p_value    = 0.226,         # oneway_anova_output.txt:91
+      ss_within  = 718920.751,    # oneway_anova_output.txt:92
+      df_within  = 2496,          # oneway_anova_output.txt:92
+      ms_within  = 288.029,       # oneway_anova_output.txt:92
+      ss_total   = 720174.850,    # oneway_anova_output.txt:93
+      df_total   = 2499           # oneway_anova_output.txt:93
     ),
     welch = list(
-      f_stat = 1.464,     # oneway_anova_output.txt:95
-      df1    = 3,         # oneway_anova_output.txt:95
-      df2    = 1228.520,  # oneway_anova_output.txt:95
-      p      = 0.223      # oneway_anova_output.txt:95
+      f_stat = 1.464,     # oneway_anova_output.txt:100
+      df1    = 3,         # oneway_anova_output.txt:100
+      df2    = 1228.520,  # oneway_anova_output.txt:100
+      p      = 0.223      # oneway_anova_output.txt:100
     ),
     var_precision = list(mean = 4, sd = 5, se = 5, ci = 4)
   ),
@@ -154,28 +154,28 @@ spss_values <- list(
   # ---- Test 2a: life_satisfaction by education, weighted ----------------
   test_2a_life_by_education_weighted = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 816, mean = 3.21, sd = 1.243, se = 0.044, ci_lower = 3.12, ci_upper = 3.29),   # oneway_anova_output.txt:226
-      "Intermediate Secondary" = list(n = 630, mean = 3.70, sd = 1.110, se = 0.044, ci_lower = 3.61, ci_upper = 3.78),   # oneway_anova_output.txt:227
-      "Academic Secondary"     = list(n = 618, mean = 3.85, sd = 0.997, se = 0.040, ci_lower = 3.77, ci_upper = 3.93),   # oneway_anova_output.txt:228
-      "University"             = list(n = 373, mean = 4.04, sd = 0.962, se = 0.050, ci_lower = 3.94, ci_upper = 4.14)    # oneway_anova_output.txt:229
+      "Basic Secondary"        = list(n = 816, mean = 3.21, sd = 1.243, se = 0.044, ci_lower = 3.12, ci_upper = 3.29),   # oneway_anova_output.txt:238
+      "Intermediate Secondary" = list(n = 630, mean = 3.70, sd = 1.110, se = 0.044, ci_lower = 3.61, ci_upper = 3.78),   # oneway_anova_output.txt:239
+      "Academic Secondary"     = list(n = 618, mean = 3.85, sd = 0.997, se = 0.040, ci_lower = 3.77, ci_upper = 3.93),   # oneway_anova_output.txt:240
+      "University"             = list(n = 373, mean = 4.04, sd = 0.962, se = 0.050, ci_lower = 3.94, ci_upper = 4.14)    # oneway_anova_output.txt:241
     ),
     anova = list(
-      ss_between = 241.130,    # oneway_anova_output.txt:236
-      df_between = 3,           # oneway_anova_output.txt:236
-      ms_between = 80.377,      # oneway_anova_output.txt:236
-      f_stat     = 65.333,      # oneway_anova_output.txt:236
-      p_value    = "<.001",     # oneway_anova_output.txt:236
-      ss_within  = 2992.019,    # oneway_anova_output.txt:237
-      df_within  = 2432,        # oneway_anova_output.txt:237  (SPSS rounds display)
-      ms_within  = 1.230,       # oneway_anova_output.txt:237
-      ss_total   = 3233.149,    # oneway_anova_output.txt:238
-      df_total   = 2435         # oneway_anova_output.txt:238
+      ss_between = 241.130,    # oneway_anova_output.txt:248
+      df_between = 3,           # oneway_anova_output.txt:248
+      ms_between = 80.377,      # oneway_anova_output.txt:248
+      f_stat     = 65.333,      # oneway_anova_output.txt:248
+      p_value    = "<.001",     # oneway_anova_output.txt:248
+      ss_within  = 2992.019,    # oneway_anova_output.txt:249
+      df_within  = 2432,        # oneway_anova_output.txt:249  (SPSS rounds display)
+      ms_within  = 1.230,       # oneway_anova_output.txt:249
+      ss_total   = 3233.149,    # oneway_anova_output.txt:250
+      df_total   = 2435         # oneway_anova_output.txt:250
     ),
     welch = list(
-      f_stat = 62.636,    # oneway_anova_output.txt:244
-      df1    = 3,         # oneway_anova_output.txt:244
-      df2    = 1216.114,  # oneway_anova_output.txt:244
-      p      = "<.001"    # oneway_anova_output.txt:244
+      f_stat = 62.636,    # oneway_anova_output.txt:257
+      df1    = 3,         # oneway_anova_output.txt:257
+      df2    = 1216.114,  # oneway_anova_output.txt:257
+      p      = "<.001"    # oneway_anova_output.txt:257
     ),
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
   ),
@@ -183,28 +183,28 @@ spss_values <- list(
   # ---- Test 2b: income by education, weighted ---------------------------
   test_2b_income_by_education_weighted = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 741, mean = 2759.2606, sd = 787.77480,  se = 28.93759, ci_lower = 2702.4511, ci_upper = 2816.0701),   # oneway_anova_output.txt:258
-      "Intermediate Secondary" = list(n = 558, mean = 3590.2177, sd = 994.46762,  se = 42.08720, ci_lower = 3507.5488, ci_upper = 3672.8867),   # oneway_anova_output.txt:259
-      "Academic Secondary"     = list(n = 558, mean = 4225.3255, sd = 1180.12280, se = 49.95106, ci_lower = 4127.2101, ci_upper = 4323.4409),   # oneway_anova_output.txt:260
-      "University"             = list(n = 343, mean = 5331.3370, sd = 1664.10362, se = 89.80740, ci_lower = 5154.6932, ci_upper = 5507.9807)    # oneway_anova_output.txt:261
+      "Basic Secondary"        = list(n = 741, mean = 2759.2606, sd = 787.77480,  se = 28.93759, ci_lower = 2702.4511, ci_upper = 2816.0701),   # oneway_anova_output.txt:272
+      "Intermediate Secondary" = list(n = 558, mean = 3590.2177, sd = 994.46762,  se = 42.08720, ci_lower = 3507.5488, ci_upper = 3672.8867),   # oneway_anova_output.txt:273
+      "Academic Secondary"     = list(n = 558, mean = 4225.3255, sd = 1180.12280, se = 49.95106, ci_lower = 4127.2101, ci_upper = 4323.4409),   # oneway_anova_output.txt:274
+      "University"             = list(n = 343, mean = 5331.3370, sd = 1664.10362, se = 89.80740, ci_lower = 5154.6932, ci_upper = 5507.9807)    # oneway_anova_output.txt:275
     ),
     anova = list(
-      ss_between = 1726289512.505,   # oneway_anova_output.txt:268
-      df_between = 3,                 # oneway_anova_output.txt:268
-      ms_between = 575429837.502,     # oneway_anova_output.txt:268
-      f_stat     = 462.115,           # oneway_anova_output.txt:268
-      p_value    = "<.001",           # oneway_anova_output.txt:268
-      ss_within  = 2734479255.792,    # oneway_anova_output.txt:269
-      df_within  = 2196,              # oneway_anova_output.txt:269
-      ms_within  = 1245209.133,       # oneway_anova_output.txt:269
-      ss_total   = 4460768768.296,    # oneway_anova_output.txt:270
-      df_total   = 2199               # oneway_anova_output.txt:270
+      ss_between = 1726289512.505,   # oneway_anova_output.txt:282
+      df_between = 3,                 # oneway_anova_output.txt:282
+      ms_between = 575429837.502,     # oneway_anova_output.txt:282
+      f_stat     = 462.115,           # oneway_anova_output.txt:282
+      p_value    = "<.001",           # oneway_anova_output.txt:282
+      ss_within  = 2734479255.792,    # oneway_anova_output.txt:283
+      df_within  = 2196,              # oneway_anova_output.txt:283
+      ms_within  = 1245209.133,       # oneway_anova_output.txt:283
+      ss_total   = 4460768768.296,    # oneway_anova_output.txt:284
+      df_total   = 2199               # oneway_anova_output.txt:284
     ),
     welch = list(
-      f_stat = 413.705,    # oneway_anova_output.txt:276
-      df1    = 3,          # oneway_anova_output.txt:276
-      df2    = 969.609,    # oneway_anova_output.txt:276
-      p      = "<.001"     # oneway_anova_output.txt:276
+      f_stat = 413.705,    # oneway_anova_output.txt:291
+      df1    = 3,          # oneway_anova_output.txt:291
+      df2    = 969.609,    # oneway_anova_output.txt:291
+      p      = "<.001"     # oneway_anova_output.txt:291
     ),
     var_precision = list(mean = 4, sd = 5, se = 5, ci = 4)
   ),
@@ -212,28 +212,28 @@ spss_values <- list(
   # ---- Test 2c: age by education, weighted ------------------------------
   test_2c_age_by_education_weighted = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 848, mean = 50.1260, sd = 16.94224, se = 0.58176, ci_lower = 48.9842, ci_upper = 51.2679),   # oneway_anova_output.txt:290
-      "Intermediate Secondary" = list(n = 641, mean = 50.9696, sd = 17.33275, se = 0.68466, ci_lower = 49.6252, ci_upper = 52.3141),   # oneway_anova_output.txt:291
-      "Academic Secondary"     = list(n = 642, mean = 51.1916, sd = 17.17437, se = 0.67786, ci_lower = 49.8605, ci_upper = 52.5227),   # oneway_anova_output.txt:292
-      "University"             = list(n = 385, mean = 49.4834, sd = 16.81672, se = 0.85687, ci_lower = 47.7987, ci_upper = 51.1682)    # oneway_anova_output.txt:293
+      "Basic Secondary"        = list(n = 848, mean = 50.1260, sd = 16.94224, se = 0.58176, ci_lower = 48.9842, ci_upper = 51.2679),   # oneway_anova_output.txt:306
+      "Intermediate Secondary" = list(n = 641, mean = 50.9696, sd = 17.33275, se = 0.68466, ci_lower = 49.6252, ci_upper = 52.3141),   # oneway_anova_output.txt:307
+      "Academic Secondary"     = list(n = 642, mean = 51.1916, sd = 17.17437, se = 0.67786, ci_lower = 49.8605, ci_upper = 52.5227),   # oneway_anova_output.txt:308
+      "University"             = list(n = 385, mean = 49.4834, sd = 16.81672, se = 0.85687, ci_lower = 47.7987, ci_upper = 51.1682)    # oneway_anova_output.txt:309
     ),
     anova = list(
-      ss_between = 964.501,        # oneway_anova_output.txt:300
-      df_between = 3,               # oneway_anova_output.txt:300
-      ms_between = 321.500,         # oneway_anova_output.txt:300
-      f_stat     = 1.102,           # oneway_anova_output.txt:300
-      p_value    = 0.347,           # oneway_anova_output.txt:300
-      ss_within  = 733082.646,      # oneway_anova_output.txt:301
-      df_within  = 2512,            # oneway_anova_output.txt:301
-      ms_within  = 291.832,         # oneway_anova_output.txt:301
-      ss_total   = 734047.147,      # oneway_anova_output.txt:302
-      df_total   = 2515             # oneway_anova_output.txt:302
+      ss_between = 964.501,        # oneway_anova_output.txt:316
+      df_between = 3,               # oneway_anova_output.txt:316
+      ms_between = 321.500,         # oneway_anova_output.txt:316
+      f_stat     = 1.102,           # oneway_anova_output.txt:316
+      p_value    = 0.347,           # oneway_anova_output.txt:316
+      ss_within  = 733082.646,      # oneway_anova_output.txt:317
+      df_within  = 2512,            # oneway_anova_output.txt:317
+      ms_within  = 291.832,         # oneway_anova_output.txt:317
+      ss_total   = 734047.147,      # oneway_anova_output.txt:318
+      df_total   = 2515             # oneway_anova_output.txt:318
     ),
     welch = list(
-      f_stat = 1.109,     # oneway_anova_output.txt:308
-      df1    = 3,         # oneway_anova_output.txt:308
-      df2    = 1215.388,  # oneway_anova_output.txt:308
-      p      = 0.344      # oneway_anova_output.txt:308
+      f_stat = 1.109,     # oneway_anova_output.txt:325
+      df1    = 3,         # oneway_anova_output.txt:325
+      df2    = 1215.388,  # oneway_anova_output.txt:325
+      p      = 0.344      # oneway_anova_output.txt:325
     ),
     var_precision = list(mean = 4, sd = 5, se = 5, ci = 4)
   ),
@@ -246,55 +246,55 @@ spss_values <- list(
   test_3a_life_by_education_grouped = list(
     East = list(
       descriptives = list(
-        "Basic Secondary"        = list(n = 161, mean = 3.30, sd = 1.337, se = 0.105, ci_lower = 3.10, ci_upper = 3.51),   # oneway_anova_output.txt:439
-        "Intermediate Secondary" = list(n = 119, mean = 3.64, sd = 1.140, se = 0.105, ci_lower = 3.43, ci_upper = 3.85),   # oneway_anova_output.txt:440
-        "Academic Secondary"     = list(n = 110, mean = 3.84, sd = 1.088, se = 0.104, ci_lower = 3.63, ci_upper = 4.04),   # oneway_anova_output.txt:441
-        "University"             = list(n = 75,  mean = 3.95, sd = 1.025, se = 0.118, ci_lower = 3.71, ci_upper = 4.18)    # oneway_anova_output.txt:442
+        "Basic Secondary"        = list(n = 161, mean = 3.30, sd = 1.337, se = 0.105, ci_lower = 3.10, ci_upper = 3.51),   # oneway_anova_output.txt:463
+        "Intermediate Secondary" = list(n = 119, mean = 3.64, sd = 1.140, se = 0.105, ci_lower = 3.43, ci_upper = 3.85),   # oneway_anova_output.txt:464
+        "Academic Secondary"     = list(n = 110, mean = 3.84, sd = 1.088, se = 0.104, ci_lower = 3.63, ci_upper = 4.04),   # oneway_anova_output.txt:465
+        "University"             = list(n = 75,  mean = 3.95, sd = 1.025, se = 0.118, ci_lower = 3.71, ci_upper = 4.18)    # oneway_anova_output.txt:466
       ),
       anova = list(
-        ss_between = 29.235,     # oneway_anova_output.txt:454
-        df_between = 3,           # oneway_anova_output.txt:454
-        ms_between = 9.745,       # oneway_anova_output.txt:454
-        f_stat     = 6.950,       # oneway_anova_output.txt:454
-        p_value    = "<.001",     # oneway_anova_output.txt:454
-        ss_within  = 646.390,     # oneway_anova_output.txt:455
-        df_within  = 461,         # oneway_anova_output.txt:455
-        ms_within  = 1.402,       # oneway_anova_output.txt:455
-        ss_total   = 675.626,     # oneway_anova_output.txt:456
-        df_total   = 464          # oneway_anova_output.txt:456
+        ss_between = 29.235,     # oneway_anova_output.txt:478
+        df_between = 3,           # oneway_anova_output.txt:478
+        ms_between = 9.745,       # oneway_anova_output.txt:478
+        f_stat     = 6.950,       # oneway_anova_output.txt:478
+        p_value    = "<.001",     # oneway_anova_output.txt:478
+        ss_within  = 646.390,     # oneway_anova_output.txt:479
+        df_within  = 461,         # oneway_anova_output.txt:479
+        ms_within  = 1.402,       # oneway_anova_output.txt:479
+        ss_total   = 675.626,     # oneway_anova_output.txt:480
+        df_total   = 464          # oneway_anova_output.txt:480
       ),
       welch = list(
-        f_stat = 6.682,    # oneway_anova_output.txt:465
-        df1    = 3,        # oneway_anova_output.txt:465
-        df2    = 233.415,  # oneway_anova_output.txt:465
-        p      = "<.001"   # oneway_anova_output.txt:465
+        f_stat = 6.682,    # oneway_anova_output.txt:490
+        df1    = 3,        # oneway_anova_output.txt:490
+        df2    = 233.415,  # oneway_anova_output.txt:490
+        p      = "<.001"   # oneway_anova_output.txt:490
       ),
       var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
     ),
     West = list(
       descriptives = list(
-        "Basic Secondary"        = list(n = 648, mean = 3.18, sd = 1.219, se = 0.048, ci_lower = 3.08, ci_upper = 3.27),   # oneway_anova_output.txt:444
-        "Intermediate Secondary" = list(n = 499, mean = 3.72, sd = 1.106, se = 0.050, ci_lower = 3.62, ci_upper = 3.81),   # oneway_anova_output.txt:445
-        "Academic Secondary"     = list(n = 497, mean = 3.86, sd = 0.978, se = 0.044, ci_lower = 3.77, ci_upper = 3.94),   # oneway_anova_output.txt:446
-        "University"             = list(n = 312, mean = 4.07, sd = 0.939, se = 0.053, ci_lower = 3.97, ci_upper = 4.18)    # oneway_anova_output.txt:447
+        "Basic Secondary"        = list(n = 648, mean = 3.18, sd = 1.219, se = 0.048, ci_lower = 3.08, ci_upper = 3.27),   # oneway_anova_output.txt:468
+        "Intermediate Secondary" = list(n = 499, mean = 3.72, sd = 1.106, se = 0.050, ci_lower = 3.62, ci_upper = 3.81),   # oneway_anova_output.txt:469
+        "Academic Secondary"     = list(n = 497, mean = 3.86, sd = 0.978, se = 0.044, ci_lower = 3.77, ci_upper = 3.94),   # oneway_anova_output.txt:470
+        "University"             = list(n = 312, mean = 4.07, sd = 0.939, se = 0.053, ci_lower = 3.97, ci_upper = 4.18)    # oneway_anova_output.txt:471
       ),
       anova = list(
-        ss_between = 221.625,     # oneway_anova_output.txt:457
-        df_between = 3,            # oneway_anova_output.txt:457
-        ms_between = 73.875,       # oneway_anova_output.txt:457
-        f_stat     = 62.153,       # oneway_anova_output.txt:457
-        p_value    = "<.001",      # oneway_anova_output.txt:457
-        ss_within  = 2320.132,     # oneway_anova_output.txt:458
-        df_within  = 1952,         # oneway_anova_output.txt:458
-        ms_within  = 1.189,        # oneway_anova_output.txt:458
-        ss_total   = 2541.756,     # oneway_anova_output.txt:459
-        df_total   = 1955          # oneway_anova_output.txt:459
+        ss_between = 221.625,     # oneway_anova_output.txt:481
+        df_between = 3,            # oneway_anova_output.txt:481
+        ms_between = 73.875,       # oneway_anova_output.txt:481
+        f_stat     = 62.153,       # oneway_anova_output.txt:481
+        p_value    = "<.001",      # oneway_anova_output.txt:481
+        ss_within  = 2320.132,     # oneway_anova_output.txt:482
+        df_within  = 1952,         # oneway_anova_output.txt:482
+        ms_within  = 1.189,        # oneway_anova_output.txt:482
+        ss_total   = 2541.756,     # oneway_anova_output.txt:483
+        df_total   = 1955          # oneway_anova_output.txt:483
       ),
       welch = list(
-        f_stat = 59.852,    # oneway_anova_output.txt:467
-        df1    = 3,         # oneway_anova_output.txt:467
-        df2    = 992.905,   # oneway_anova_output.txt:467
-        p      = "<.001"    # oneway_anova_output.txt:467
+        f_stat = 59.852,    # oneway_anova_output.txt:492
+        df1    = 3,         # oneway_anova_output.txt:492
+        df2    = 992.905,   # oneway_anova_output.txt:492
+        p      = "<.001"    # oneway_anova_output.txt:492
       ),
       var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
     )
@@ -308,55 +308,55 @@ spss_values <- list(
   test_4a_life_by_education_weighted_grouped = list(
     East = list(
       descriptives = list(
-        "Basic Secondary"        = list(n = 165, mean = 3.31, sd = 1.334, se = 0.104, ci_lower = 3.11, ci_upper = 3.52),   # oneway_anova_output.txt:611
-        "Intermediate Secondary" = list(n = 127, mean = 3.64, sd = 1.134, se = 0.101, ci_lower = 3.44, ci_upper = 3.84),   # oneway_anova_output.txt:612
-        "Academic Secondary"     = list(n = 118, mean = 3.82, sd = 1.100, se = 0.101, ci_lower = 3.62, ci_upper = 4.02),   # oneway_anova_output.txt:613
-        "University"             = list(n = 78,  mean = 3.95, sd = 1.024, se = 0.116, ci_lower = 3.72, ci_upper = 4.18)    # oneway_anova_output.txt:614
+        "Basic Secondary"        = list(n = 165, mean = 3.31, sd = 1.334, se = 0.104, ci_lower = 3.11, ci_upper = 3.52),   # oneway_anova_output.txt:643
+        "Intermediate Secondary" = list(n = 127, mean = 3.64, sd = 1.134, se = 0.101, ci_lower = 3.44, ci_upper = 3.84),   # oneway_anova_output.txt:644
+        "Academic Secondary"     = list(n = 118, mean = 3.82, sd = 1.100, se = 0.101, ci_lower = 3.62, ci_upper = 4.02),   # oneway_anova_output.txt:645
+        "University"             = list(n = 78,  mean = 3.95, sd = 1.024, se = 0.116, ci_lower = 3.72, ci_upper = 4.18)    # oneway_anova_output.txt:646
       ),
       anova = list(
-        ss_between = 28.855,     # oneway_anova_output.txt:626
-        df_between = 3,           # oneway_anova_output.txt:626
-        ms_between = 9.618,       # oneway_anova_output.txt:626
-        f_stat     = 6.868,       # oneway_anova_output.txt:626
-        p_value    = "<.001",     # oneway_anova_output.txt:626
-        ss_within  = 676.447,     # oneway_anova_output.txt:627
-        df_within  = 483,         # oneway_anova_output.txt:627
-        ms_within  = 1.401,       # oneway_anova_output.txt:627
-        ss_total   = 705.302,     # oneway_anova_output.txt:628
-        df_total   = 486          # oneway_anova_output.txt:628
+        ss_between = 28.855,     # oneway_anova_output.txt:658
+        df_between = 3,           # oneway_anova_output.txt:658
+        ms_between = 9.618,       # oneway_anova_output.txt:658
+        f_stat     = 6.868,       # oneway_anova_output.txt:658
+        p_value    = "<.001",     # oneway_anova_output.txt:658
+        ss_within  = 676.447,     # oneway_anova_output.txt:659
+        df_within  = 483,         # oneway_anova_output.txt:659
+        ms_within  = 1.401,       # oneway_anova_output.txt:659
+        ss_total   = 705.302,     # oneway_anova_output.txt:660
+        df_total   = 486          # oneway_anova_output.txt:660
       ),
       welch = list(
-        f_stat = 6.621,    # oneway_anova_output.txt:637
-        df1    = 3,        # oneway_anova_output.txt:637
-        df2    = 245.073,  # oneway_anova_output.txt:637
-        p      = "<.001"   # oneway_anova_output.txt:637
+        f_stat = 6.621,    # oneway_anova_output.txt:670
+        df1    = 3,        # oneway_anova_output.txt:670
+        df2    = 245.073,  # oneway_anova_output.txt:670
+        p      = "<.001"   # oneway_anova_output.txt:670
       ),
       var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
     ),
     West = list(
       descriptives = list(
-        "Basic Secondary"        = list(n = 650, mean = 3.18, sd = 1.219, se = 0.048, ci_lower = 3.09, ci_upper = 3.27),   # oneway_anova_output.txt:616
-        "Intermediate Secondary" = list(n = 503, mean = 3.71, sd = 1.104, se = 0.049, ci_lower = 3.62, ci_upper = 3.81),   # oneway_anova_output.txt:617
-        "Academic Secondary"     = list(n = 500, mean = 3.86, sd = 0.973, se = 0.043, ci_lower = 3.77, ci_upper = 3.94),   # oneway_anova_output.txt:618
-        "University"             = list(n = 295, mean = 4.06, sd = 0.946, se = 0.055, ci_lower = 3.95, ci_upper = 4.17)    # oneway_anova_output.txt:619
+        "Basic Secondary"        = list(n = 650, mean = 3.18, sd = 1.219, se = 0.048, ci_lower = 3.09, ci_upper = 3.27),   # oneway_anova_output.txt:648
+        "Intermediate Secondary" = list(n = 503, mean = 3.71, sd = 1.104, se = 0.049, ci_lower = 3.62, ci_upper = 3.81),   # oneway_anova_output.txt:649
+        "Academic Secondary"     = list(n = 500, mean = 3.86, sd = 0.973, se = 0.043, ci_lower = 3.77, ci_upper = 3.94),   # oneway_anova_output.txt:650
+        "University"             = list(n = 295, mean = 4.06, sd = 0.946, se = 0.055, ci_lower = 3.95, ci_upper = 4.17)    # oneway_anova_output.txt:651
       ),
       anova = list(
-        ss_between = 216.014,     # oneway_anova_output.txt:629
-        df_between = 3,            # oneway_anova_output.txt:629
-        ms_between = 72.005,       # oneway_anova_output.txt:629
-        f_stat     = 60.548,       # oneway_anova_output.txt:629
-        p_value    = "<.001",      # oneway_anova_output.txt:629
-        ss_within  = 2311.831,     # oneway_anova_output.txt:630
-        df_within  = 1944,         # oneway_anova_output.txt:630  (display; internal non-integer)
-        ms_within  = 1.189,        # oneway_anova_output.txt:630
-        ss_total   = 2527.845,     # oneway_anova_output.txt:631
-        df_total   = 1947          # oneway_anova_output.txt:631
+        ss_between = 216.014,     # oneway_anova_output.txt:661
+        df_between = 3,            # oneway_anova_output.txt:661
+        ms_between = 72.005,       # oneway_anova_output.txt:661
+        f_stat     = 60.548,       # oneway_anova_output.txt:661
+        p_value    = "<.001",      # oneway_anova_output.txt:661
+        ss_within  = 2311.831,     # oneway_anova_output.txt:662
+        df_within  = 1944,         # oneway_anova_output.txt:662  (display; internal non-integer)
+        ms_within  = 1.189,        # oneway_anova_output.txt:662
+        ss_total   = 2527.845,     # oneway_anova_output.txt:663
+        df_total   = 1947          # oneway_anova_output.txt:663
       ),
       welch = list(
-        f_stat = 58.124,    # oneway_anova_output.txt:639
-        df1    = 3,         # oneway_anova_output.txt:639
-        df2    = 967.680,   # oneway_anova_output.txt:639
-        p      = "<.001"    # oneway_anova_output.txt:639
+        f_stat = 58.124,    # oneway_anova_output.txt:672
+        df1    = 3,         # oneway_anova_output.txt:672
+        df2    = 967.680,   # oneway_anova_output.txt:672
+        p      = "<.001"    # oneway_anova_output.txt:672
       ),
       var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
     )
@@ -370,15 +370,15 @@ spss_values <- list(
   # ANOVA table identical to Test 1a; only CI bounds change.
   test_6a_life_by_education_90ci = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 809, mean = 3.20, sd = 1.243, se = 0.044, ci_lower = 3.13, ci_upper = 3.28),   # oneway_anova_output.txt:828
-      "Intermediate Secondary" = list(n = 618, mean = 3.70, sd = 1.112, se = 0.045, ci_lower = 3.63, ci_upper = 3.77),   # oneway_anova_output.txt:829
-      "Academic Secondary"     = list(n = 607, mean = 3.85, sd = 0.998, se = 0.041, ci_lower = 3.79, ci_upper = 3.92),   # oneway_anova_output.txt:830
-      "University"             = list(n = 387, mean = 4.05, sd = 0.957, se = 0.049, ci_lower = 3.97, ci_upper = 4.13)    # oneway_anova_output.txt:831
+      "Basic Secondary"        = list(n = 809, mean = 3.20, sd = 1.243, se = 0.044, ci_lower = 3.13, ci_upper = 3.28),   # oneway_anova_output.txt:869
+      "Intermediate Secondary" = list(n = 618, mean = 3.70, sd = 1.112, se = 0.045, ci_lower = 3.63, ci_upper = 3.77),   # oneway_anova_output.txt:870
+      "Academic Secondary"     = list(n = 607, mean = 3.85, sd = 0.998, se = 0.041, ci_lower = 3.79, ci_upper = 3.92),   # oneway_anova_output.txt:871
+      "University"             = list(n = 387, mean = 4.05, sd = 0.957, se = 0.049, ci_lower = 3.97, ci_upper = 4.13)    # oneway_anova_output.txt:872
     ),
     anova = list(
-      ss_between = 247.347, df_between = 3, ms_between = 82.449, f_stat = 67.096, p_value = "<.001",  # oneway_anova_output.txt:838
-      ss_within  = 2970.080, df_within  = 2417, ms_within  = 1.229,  # oneway_anova_output.txt:839
-      ss_total   = 3217.428, df_total   = 2420   # oneway_anova_output.txt:840
+      ss_between = 247.347, df_between = 3, ms_between = 82.449, f_stat = 67.096, p_value = "<.001",  # oneway_anova_output.txt:879
+      ss_within  = 2970.080, df_within  = 2417, ms_within  = 1.229,  # oneway_anova_output.txt:880
+      ss_total   = 3217.428, df_total   = 2420   # oneway_anova_output.txt:881
     ),
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
   ),
@@ -386,15 +386,15 @@ spss_values <- list(
   # ---- Test 6b: 99% CI for life_sat by education (unweighted) -----------
   test_6b_life_by_education_99ci = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 809, mean = 3.20, sd = 1.243, se = 0.044, ci_lower = 3.09, ci_upper = 3.32),   # oneway_anova_output.txt:852
-      "Intermediate Secondary" = list(n = 618, mean = 3.70, sd = 1.112, se = 0.045, ci_lower = 3.59, ci_upper = 3.82),   # oneway_anova_output.txt:853
-      "Academic Secondary"     = list(n = 607, mean = 3.85, sd = 0.998, se = 0.041, ci_lower = 3.75, ci_upper = 3.96),   # oneway_anova_output.txt:854
-      "University"             = list(n = 387, mean = 4.05, sd = 0.957, se = 0.049, ci_lower = 3.92, ci_upper = 4.17)    # oneway_anova_output.txt:855
+      "Basic Secondary"        = list(n = 809, mean = 3.20, sd = 1.243, se = 0.044, ci_lower = 3.09, ci_upper = 3.32),   # oneway_anova_output.txt:894
+      "Intermediate Secondary" = list(n = 618, mean = 3.70, sd = 1.112, se = 0.045, ci_lower = 3.59, ci_upper = 3.82),   # oneway_anova_output.txt:895
+      "Academic Secondary"     = list(n = 607, mean = 3.85, sd = 0.998, se = 0.041, ci_lower = 3.75, ci_upper = 3.96),   # oneway_anova_output.txt:896
+      "University"             = list(n = 387, mean = 4.05, sd = 0.957, se = 0.049, ci_lower = 3.92, ci_upper = 4.17)    # oneway_anova_output.txt:897
     ),
     anova = list(
-      ss_between = 247.347, df_between = 3, ms_between = 82.449, f_stat = 67.096, p_value = "<.001",  # oneway_anova_output.txt:862
-      ss_within  = 2970.080, df_within  = 2417, ms_within  = 1.229,  # oneway_anova_output.txt:863
-      ss_total   = 3217.428, df_total   = 2420   # oneway_anova_output.txt:864
+      ss_between = 247.347, df_between = 3, ms_between = 82.449, f_stat = 67.096, p_value = "<.001",  # oneway_anova_output.txt:904
+      ss_within  = 2970.080, df_within  = 2417, ms_within  = 1.229,  # oneway_anova_output.txt:905
+      ss_total   = 3217.428, df_total   = 2420   # oneway_anova_output.txt:906
     ),
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
   ),
@@ -405,56 +405,56 @@ spss_values <- list(
   # environmental_concern: their descriptives, ANOVA and Welch rows.
   test_7_political = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 768, mean = 2.72, sd = 1.074, se = 0.039, ci_lower = 2.65, ci_upper = 2.80),  # oneway_anova_output.txt:890
-      "Intermediate Secondary" = list(n = 582, mean = 2.75, sd = 1.078, se = 0.045, ci_lower = 2.66, ci_upper = 2.84),  # oneway_anova_output.txt:891
-      "Academic Secondary"     = list(n = 582, mean = 2.74, sd = 1.096, se = 0.045, ci_lower = 2.65, ci_upper = 2.83),  # oneway_anova_output.txt:892
-      "University"             = list(n = 367, mean = 2.65, sd = 1.108, se = 0.058, ci_lower = 2.53, ci_upper = 2.76)   # oneway_anova_output.txt:893
+      "Basic Secondary"        = list(n = 768, mean = 2.72, sd = 1.074, se = 0.039, ci_lower = 2.65, ci_upper = 2.80),  # oneway_anova_output.txt:933
+      "Intermediate Secondary" = list(n = 582, mean = 2.75, sd = 1.078, se = 0.045, ci_lower = 2.66, ci_upper = 2.84),  # oneway_anova_output.txt:934
+      "Academic Secondary"     = list(n = 582, mean = 2.74, sd = 1.096, se = 0.045, ci_lower = 2.65, ci_upper = 2.83),  # oneway_anova_output.txt:935
+      "University"             = list(n = 367, mean = 2.65, sd = 1.108, se = 0.058, ci_lower = 2.53, ci_upper = 2.76)   # oneway_anova_output.txt:936
     ),
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2),
     anova = list(
-      ss_between = 2.632,         # oneway_anova_output.txt:913
-      df_between = 3,              # oneway_anova_output.txt:913
-      ms_between = 0.877,          # oneway_anova_output.txt:913
-      f_stat     = 0.744,          # oneway_anova_output.txt:913
-      p_value    = 0.526,          # oneway_anova_output.txt:913
-      ss_within  = 2707.203,       # oneway_anova_output.txt:914
-      df_within  = 2295,           # oneway_anova_output.txt:914
-      ms_within  = 1.180,          # oneway_anova_output.txt:914
-      ss_total   = 2709.836,       # oneway_anova_output.txt:915
-      df_total   = 2298            # oneway_anova_output.txt:915
+      ss_between = 2.632,         # oneway_anova_output.txt:956
+      df_between = 3,              # oneway_anova_output.txt:956
+      ms_between = 0.877,          # oneway_anova_output.txt:956
+      f_stat     = 0.744,          # oneway_anova_output.txt:956
+      p_value    = 0.526,          # oneway_anova_output.txt:956
+      ss_within  = 2707.203,       # oneway_anova_output.txt:957
+      df_within  = 2295,           # oneway_anova_output.txt:957
+      ms_within  = 1.180,          # oneway_anova_output.txt:957
+      ss_total   = 2709.836,       # oneway_anova_output.txt:958
+      df_total   = 2298            # oneway_anova_output.txt:958
     ),
     welch = list(
-      f_stat = 0.722,     # oneway_anova_output.txt:926
-      df1    = 3,         # oneway_anova_output.txt:926
-      df2    = 1124.261,  # oneway_anova_output.txt:926
-      p      = 0.539      # oneway_anova_output.txt:926
+      f_stat = 0.722,     # oneway_anova_output.txt:970
+      df1    = 3,         # oneway_anova_output.txt:970
+      df2    = 1124.261,  # oneway_anova_output.txt:970
+      p      = 0.539      # oneway_anova_output.txt:970
     )
   ),
   test_7_environmental = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 808, mean = 3.60, sd = 1.188, se = 0.042, ci_lower = 3.52, ci_upper = 3.68),  # oneway_anova_output.txt:895
-      "Intermediate Secondary" = list(n = 606, mean = 3.55, sd = 1.218, se = 0.049, ci_lower = 3.45, ci_upper = 3.65),  # oneway_anova_output.txt:896
-      "Academic Secondary"     = list(n = 606, mean = 3.53, sd = 1.158, se = 0.047, ci_lower = 3.43, ci_upper = 3.62),  # oneway_anova_output.txt:897
-      "University"             = list(n = 380, mean = 3.63, sd = 1.223, se = 0.063, ci_lower = 3.51, ci_upper = 3.75)   # oneway_anova_output.txt:898
+      "Basic Secondary"        = list(n = 808, mean = 3.60, sd = 1.188, se = 0.042, ci_lower = 3.52, ci_upper = 3.68),  # oneway_anova_output.txt:938
+      "Intermediate Secondary" = list(n = 606, mean = 3.55, sd = 1.218, se = 0.049, ci_lower = 3.45, ci_upper = 3.65),  # oneway_anova_output.txt:939
+      "Academic Secondary"     = list(n = 606, mean = 3.53, sd = 1.158, se = 0.047, ci_lower = 3.43, ci_upper = 3.62),  # oneway_anova_output.txt:940
+      "University"             = list(n = 380, mean = 3.63, sd = 1.223, se = 0.063, ci_lower = 3.51, ci_upper = 3.75)   # oneway_anova_output.txt:941
     ),
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2),
     anova = list(
-      ss_between = 3.550,          # oneway_anova_output.txt:916
-      df_between = 3,               # oneway_anova_output.txt:916
-      ms_between = 1.183,           # oneway_anova_output.txt:916
-      f_stat     = 0.830,           # oneway_anova_output.txt:916
-      p_value    = 0.477,           # oneway_anova_output.txt:916
-      ss_within  = 3413.690,        # oneway_anova_output.txt:917
-      df_within  = 2396,            # oneway_anova_output.txt:917
-      ms_within  = 1.425,           # oneway_anova_output.txt:917
-      ss_total   = 3417.240,        # oneway_anova_output.txt:918
-      df_total   = 2399             # oneway_anova_output.txt:918
+      ss_between = 3.550,          # oneway_anova_output.txt:959
+      df_between = 3,               # oneway_anova_output.txt:959
+      ms_between = 1.183,           # oneway_anova_output.txt:959
+      f_stat     = 0.830,           # oneway_anova_output.txt:959
+      p_value    = 0.477,           # oneway_anova_output.txt:959
+      ss_within  = 3413.690,        # oneway_anova_output.txt:960
+      df_within  = 2396,            # oneway_anova_output.txt:960
+      ms_within  = 1.425,           # oneway_anova_output.txt:960
+      ss_total   = 3417.240,        # oneway_anova_output.txt:961
+      df_total   = 2399             # oneway_anova_output.txt:961
     ),
     welch = list(
-      f_stat = 0.832,     # oneway_anova_output.txt:927
-      df1    = 3,         # oneway_anova_output.txt:927
-      df2    = 1168.306,  # oneway_anova_output.txt:927
-      p      = 0.476      # oneway_anova_output.txt:927
+      f_stat = 0.832,     # oneway_anova_output.txt:971
+      df1    = 3,         # oneway_anova_output.txt:971
+      df2    = 1168.306,  # oneway_anova_output.txt:971
+      p      = 0.476      # oneway_anova_output.txt:971
     )
   )
 )
@@ -470,196 +470,196 @@ spss_values <- list(
 spss_values$test_1d_trust_by_education <- list(
   trust_government = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 791, mean = 2.65, sd = 1.149, se = 0.041, ci_lower = 2.57, ci_upper = 2.73),  # oneway_anova_output.txt:108
-      "Intermediate Secondary" = list(n = 592, mean = 2.58, sd = 1.175, se = 0.048, ci_lower = 2.49, ci_upper = 2.68),  # oneway_anova_output.txt:109
-      "Academic Secondary"     = list(n = 595, mean = 2.61, sd = 1.183, se = 0.049, ci_lower = 2.51, ci_upper = 2.71),  # oneway_anova_output.txt:110
-      "University"             = list(n = 376, mean = 2.64, sd = 1.146, se = 0.059, ci_lower = 2.53, ci_upper = 2.76)   # oneway_anova_output.txt:111
+      "Basic Secondary"        = list(n = 791, mean = 2.65, sd = 1.149, se = 0.041, ci_lower = 2.57, ci_upper = 2.73),  # oneway_anova_output.txt:114
+      "Intermediate Secondary" = list(n = 592, mean = 2.58, sd = 1.175, se = 0.048, ci_lower = 2.49, ci_upper = 2.68),  # oneway_anova_output.txt:115
+      "Academic Secondary"     = list(n = 595, mean = 2.61, sd = 1.183, se = 0.049, ci_lower = 2.51, ci_upper = 2.71),  # oneway_anova_output.txt:116
+      "University"             = list(n = 376, mean = 2.64, sd = 1.146, se = 0.059, ci_lower = 2.53, ci_upper = 2.76)   # oneway_anova_output.txt:117
     ),
     anova = list(
-      ss_between = 1.753, df_between = 3, ms_between = 0.584, f_stat = 0.431, p_value = 0.731,  # oneway_anova_output.txt:127
-      ss_within  = 3182.484, df_within  = 2350, ms_within  = 1.354,  # oneway_anova_output.txt:128
-      ss_total   = 3184.237, df_total   = 2353   # oneway_anova_output.txt:129
+      ss_between = 1.753, df_between = 3, ms_between = 0.584, f_stat = 0.431, p_value = 0.731,  # oneway_anova_output.txt:133
+      ss_within  = 3182.484, df_within  = 2350, ms_within  = 1.354,  # oneway_anova_output.txt:134
+      ss_total   = 3184.237, df_total   = 2353   # oneway_anova_output.txt:135
     ),
-    welch = list(f_stat = 0.431, df1 = 3, df2 = 1155.612, p = 0.731),  # oneway_anova_output.txt:140
+    welch = list(f_stat = 0.431, df1 = 3, df2 = 1155.612, p = 0.731),  # oneway_anova_output.txt:147
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
   ),
   trust_media = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 797, mean = 2.44, sd = 1.163, se = 0.041, ci_lower = 2.36, ci_upper = 2.52),  # oneway_anova_output.txt:113
-      "Intermediate Secondary" = list(n = 594, mean = 2.50, sd = 1.188, se = 0.049, ci_lower = 2.40, ci_upper = 2.60),  # oneway_anova_output.txt:114
-      "Academic Secondary"     = list(n = 599, mean = 2.46, sd = 1.149, se = 0.047, ci_lower = 2.37, ci_upper = 2.56),  # oneway_anova_output.txt:115
-      "University"             = list(n = 377, mean = 2.38, sd = 1.149, se = 0.059, ci_lower = 2.26, ci_upper = 2.49)   # oneway_anova_output.txt:116
+      "Basic Secondary"        = list(n = 797, mean = 2.44, sd = 1.163, se = 0.041, ci_lower = 2.36, ci_upper = 2.52),  # oneway_anova_output.txt:119
+      "Intermediate Secondary" = list(n = 594, mean = 2.50, sd = 1.188, se = 0.049, ci_lower = 2.40, ci_upper = 2.60),  # oneway_anova_output.txt:120
+      "Academic Secondary"     = list(n = 599, mean = 2.46, sd = 1.149, se = 0.047, ci_lower = 2.37, ci_upper = 2.56),  # oneway_anova_output.txt:121
+      "University"             = list(n = 377, mean = 2.38, sd = 1.149, se = 0.059, ci_lower = 2.26, ci_upper = 2.49)   # oneway_anova_output.txt:122
     ),
     anova = list(
-      ss_between = 3.662, df_between = 3, ms_between = 1.221, f_stat = 0.902, p_value = 0.439,  # oneway_anova_output.txt:130
-      ss_within  = 3198.645, df_within  = 2363, ms_within  = 1.354,  # oneway_anova_output.txt:131
-      ss_total   = 3202.308, df_total   = 2366   # oneway_anova_output.txt:132
+      ss_between = 3.662, df_between = 3, ms_between = 1.221, f_stat = 0.902, p_value = 0.439,  # oneway_anova_output.txt:136
+      ss_within  = 3198.645, df_within  = 2363, ms_within  = 1.354,  # oneway_anova_output.txt:137
+      ss_total   = 3202.308, df_total   = 2366   # oneway_anova_output.txt:138
     ),
-    welch = list(f_stat = 0.901, df1 = 3, df2 = 1161.543, p = 0.440),  # oneway_anova_output.txt:142
+    welch = list(f_stat = 0.901, df1 = 3, df2 = 1161.543, p = 0.440),  # oneway_anova_output.txt:149
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
   ),
   trust_science = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 807, mean = 3.64, sd = 1.051, se = 0.037, ci_lower = 3.57, ci_upper = 3.71),  # oneway_anova_output.txt:118
-      "Intermediate Secondary" = list(n = 610, mean = 3.61, sd = 1.005, se = 0.041, ci_lower = 3.53, ci_upper = 3.69),  # oneway_anova_output.txt:119
-      "Academic Secondary"     = list(n = 597, mean = 3.69, sd = 1.040, se = 0.043, ci_lower = 3.60, ci_upper = 3.77),  # oneway_anova_output.txt:120
-      "University"             = list(n = 384, mean = 3.63, sd = 0.996, se = 0.051, ci_lower = 3.53, ci_upper = 3.73)   # oneway_anova_output.txt:121
+      "Basic Secondary"        = list(n = 807, mean = 3.64, sd = 1.051, se = 0.037, ci_lower = 3.57, ci_upper = 3.71),  # oneway_anova_output.txt:124
+      "Intermediate Secondary" = list(n = 610, mean = 3.61, sd = 1.005, se = 0.041, ci_lower = 3.53, ci_upper = 3.69),  # oneway_anova_output.txt:125
+      "Academic Secondary"     = list(n = 597, mean = 3.69, sd = 1.040, se = 0.043, ci_lower = 3.60, ci_upper = 3.77),  # oneway_anova_output.txt:126
+      "University"             = list(n = 384, mean = 3.63, sd = 0.996, se = 0.051, ci_lower = 3.53, ci_upper = 3.73)   # oneway_anova_output.txt:127
     ),
     anova = list(
-      ss_between = 1.918, df_between = 3, ms_between = 0.639, f_stat = 0.605, p_value = 0.612,  # oneway_anova_output.txt:133
-      ss_within  = 2529.658, df_within  = 2394, ms_within  = 1.057,  # oneway_anova_output.txt:134
-      ss_total   = 2531.576, df_total   = 2397   # oneway_anova_output.txt:135
+      ss_between = 1.918, df_between = 3, ms_between = 0.639, f_stat = 0.605, p_value = 0.612,  # oneway_anova_output.txt:139
+      ss_within  = 2529.658, df_within  = 2394, ms_within  = 1.057,  # oneway_anova_output.txt:140
+      ss_total   = 2531.576, df_total   = 2397   # oneway_anova_output.txt:141
     ),
-    welch = list(f_stat = 0.605, df1 = 3, df2 = 1185.828, p = 0.612),  # oneway_anova_output.txt:144
+    welch = list(f_stat = 0.605, df1 = 3, df2 = 1185.828, p = 0.612),  # oneway_anova_output.txt:151
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
   )
 )
 
 spss_values$test_1e_life_by_employment <- list(
   descriptives = list(
-    "Student"    = list(n = 75, mean = 3.95, sd = 0.943, se = 0.109, ci_lower = 3.73, ci_upper = 4.16),  # oneway_anova_output.txt:158
-    "Employed"   = list(n = 1545, mean = 3.63, sd = 1.173, se = 0.030, ci_lower = 3.57, ci_upper = 3.68),  # oneway_anova_output.txt:159
-    "Unemployed" = list(n = 178, mean = 3.66, sd = 1.099, se = 0.082, ci_lower = 3.50, ci_upper = 3.83),  # oneway_anova_output.txt:160
-    "Retired"    = list(n = 511, mean = 3.56, sd = 1.146, se = 0.051, ci_lower = 3.46, ci_upper = 3.66),  # oneway_anova_output.txt:161
-    "Other"      = list(n = 112, mean = 3.71, sd = 1.094, se = 0.103, ci_lower = 3.51, ci_upper = 3.92)   # oneway_anova_output.txt:162
+    "Student"    = list(n = 75, mean = 3.95, sd = 0.943, se = 0.109, ci_lower = 3.73, ci_upper = 4.16),  # oneway_anova_output.txt:166
+    "Employed"   = list(n = 1545, mean = 3.63, sd = 1.173, se = 0.030, ci_lower = 3.57, ci_upper = 3.68),  # oneway_anova_output.txt:167
+    "Unemployed" = list(n = 178, mean = 3.66, sd = 1.099, se = 0.082, ci_lower = 3.50, ci_upper = 3.83),  # oneway_anova_output.txt:168
+    "Retired"    = list(n = 511, mean = 3.56, sd = 1.146, se = 0.051, ci_lower = 3.46, ci_upper = 3.66),  # oneway_anova_output.txt:169
+    "Other"      = list(n = 112, mean = 3.71, sd = 1.094, se = 0.103, ci_lower = 3.51, ci_upper = 3.92)   # oneway_anova_output.txt:170
   ),
   anova = list(
-    ss_between = 11.197, df_between = 4, ms_between = 2.799, f_stat = 2.109, p_value = 0.077,  # oneway_anova_output.txt:169
-    ss_within  = 3206.230, df_within  = 2416, ms_within  = 1.327,  # oneway_anova_output.txt:170
-    ss_total   = 3217.428, df_total   = 2420   # oneway_anova_output.txt:171
+    ss_between = 11.197, df_between = 4, ms_between = 2.799, f_stat = 2.109, p_value = 0.077,  # oneway_anova_output.txt:177
+    ss_within  = 3206.230, df_within  = 2416, ms_within  = 1.327,  # oneway_anova_output.txt:178
+    ss_total   = 3217.428, df_total   = 2420   # oneway_anova_output.txt:179
   ),
-  welch = list(f_stat = 2.809, df1 = 4, df2 = 301.749, p = 0.026),  # oneway_anova_output.txt:177
+  welch = list(f_stat = 2.809, df1 = 4, df2 = 301.749, p = 0.026),  # oneway_anova_output.txt:186
   var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
 )
 
 spss_values$test_1f_income_by_employment <- list(
   descriptives = list(
-    "Student"    = list(n = 65, mean = 4632.3077, sd = 1397.77811, se = 173.37304, ci_lower = 4285.9552, ci_upper = 4978.6602),  # oneway_anova_output.txt:191
-    "Employed"   = list(n = 1390, mean = 3724.6763, sd = 1446.05011, se = 38.78608, ci_lower = 3648.5906, ci_upper = 3800.7619),  # oneway_anova_output.txt:192
-    "Unemployed" = list(n = 159, mean = 3644.6541, sd = 1220.58545, se = 96.79872, ci_lower = 3453.4677, ci_upper = 3835.8405),  # oneway_anova_output.txt:193
-    "Retired"    = list(n = 471, mean = 3746.2845, sd = 1435.81173, se = 66.15871, ci_lower = 3616.2810, ci_upper = 3876.2880),  # oneway_anova_output.txt:194
-    "Other"      = list(n = 101, mean = 3799.0099, sd = 1408.22548, se = 140.12367, ci_lower = 3521.0085, ci_upper = 4077.0113)   # oneway_anova_output.txt:195
+    "Student"    = list(n = 65, mean = 4632.3077, sd = 1397.77811, se = 173.37304, ci_lower = 4285.9552, ci_upper = 4978.6602),  # oneway_anova_output.txt:201
+    "Employed"   = list(n = 1390, mean = 3724.6763, sd = 1446.05011, se = 38.78608, ci_lower = 3648.5906, ci_upper = 3800.7619),  # oneway_anova_output.txt:202
+    "Unemployed" = list(n = 159, mean = 3644.6541, sd = 1220.58545, se = 96.79872, ci_lower = 3453.4677, ci_upper = 3835.8405),  # oneway_anova_output.txt:203
+    "Retired"    = list(n = 471, mean = 3746.2845, sd = 1435.81173, se = 66.15871, ci_lower = 3616.2810, ci_upper = 3876.2880),  # oneway_anova_output.txt:204
+    "Other"      = list(n = 101, mean = 3799.0099, sd = 1408.22548, se = 140.12367, ci_lower = 3521.0085, ci_upper = 4077.0113)   # oneway_anova_output.txt:205
   ),
   anova = list(
-    ss_between = 53471553.510, df_between = 4, ms_between = 13367888.377, f_stat = 6.578, p_value = "<.001",  # oneway_anova_output.txt:202
-    ss_within  = 4432159613.005, df_within  = 2181, ms_within  = 2032168.553,  # oneway_anova_output.txt:203
-    ss_total   = 4485631166.515, df_total   = 2185   # oneway_anova_output.txt:204
+    ss_between = 53471553.510, df_between = 4, ms_between = 13367888.377, f_stat = 6.578, p_value = "<.001",  # oneway_anova_output.txt:212
+    ss_within  = 4432159613.005, df_within  = 2181, ms_within  = 2032168.553,  # oneway_anova_output.txt:213
+    ss_total   = 4485631166.515, df_total   = 2185   # oneway_anova_output.txt:214
   ),
-  welch = list(f_stat = 6.855, df1 = 4, df2 = 263.672, p = "<.001"),  # oneway_anova_output.txt:210
+  welch = list(f_stat = 6.855, df1 = 4, df2 = 263.672, p = "<.001"),  # oneway_anova_output.txt:221
   var_precision = list(mean = 4, sd = 5, se = 5, ci = 4)
 )
 
 spss_values$test_2d_trust_by_education_weighted <- list(
   trust_government = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 799, mean = 2.65, sd = 1.146, se = 0.041, ci_lower = 2.57, ci_upper = 2.73),  # oneway_anova_output.txt:321
-      "Intermediate Secondary" = list(n = 603, mean = 2.58, sd = 1.178, se = 0.048, ci_lower = 2.49, ci_upper = 2.68),  # oneway_anova_output.txt:322
-      "Academic Secondary"     = list(n = 606, mean = 2.61, sd = 1.188, se = 0.048, ci_lower = 2.51, ci_upper = 2.70),  # oneway_anova_output.txt:323
-      "University"             = list(n = 363, mean = 2.64, sd = 1.139, se = 0.060, ci_lower = 2.52, ci_upper = 2.76)   # oneway_anova_output.txt:324
+      "Basic Secondary"        = list(n = 799, mean = 2.65, sd = 1.146, se = 0.041, ci_lower = 2.57, ci_upper = 2.73),  # oneway_anova_output.txt:339
+      "Intermediate Secondary" = list(n = 603, mean = 2.58, sd = 1.178, se = 0.048, ci_lower = 2.49, ci_upper = 2.68),  # oneway_anova_output.txt:340
+      "Academic Secondary"     = list(n = 606, mean = 2.61, sd = 1.188, se = 0.048, ci_lower = 2.51, ci_upper = 2.70),  # oneway_anova_output.txt:341
+      "University"             = list(n = 363, mean = 2.64, sd = 1.139, se = 0.060, ci_lower = 2.52, ci_upper = 2.76)   # oneway_anova_output.txt:342
     ),
     anova = list(
-      ss_between = 1.649, df_between = 3, ms_between = 0.550, f_stat = 0.406, p_value = 0.749,  # oneway_anova_output.txt:340
-      ss_within  = 3206.580, df_within  = 2366, ms_within  = 1.355,  # oneway_anova_output.txt:341
-      ss_total   = 3208.229, df_total   = 2369   # oneway_anova_output.txt:342
+      ss_between = 1.649, df_between = 3, ms_between = 0.550, f_stat = 0.406, p_value = 0.749,  # oneway_anova_output.txt:358
+      ss_within  = 3206.580, df_within  = 2366, ms_within  = 1.355,  # oneway_anova_output.txt:359
+      ss_total   = 3208.229, df_total   = 2369   # oneway_anova_output.txt:360
     ),
-    welch = list(f_stat = 0.406, df1 = 3, df2 = 1145.159, p = 0.749),  # oneway_anova_output.txt:353
+    welch = list(f_stat = 0.406, df1 = 3, df2 = 1145.159, p = 0.749),  # oneway_anova_output.txt:372
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
   ),
   trust_media = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 803, mean = 2.44, sd = 1.166, se = 0.041, ci_lower = 2.36, ci_upper = 2.53),  # oneway_anova_output.txt:326
-      "Intermediate Secondary" = list(n = 606, mean = 2.50, sd = 1.184, se = 0.048, ci_lower = 2.41, ci_upper = 2.60),  # oneway_anova_output.txt:327
-      "Academic Secondary"     = list(n = 609, mean = 2.46, sd = 1.155, se = 0.047, ci_lower = 2.37, ci_upper = 2.55),  # oneway_anova_output.txt:328
-      "University"             = list(n = 364, mean = 2.39, sd = 1.156, se = 0.061, ci_lower = 2.27, ci_upper = 2.51)   # oneway_anova_output.txt:329
+      "Basic Secondary"        = list(n = 803, mean = 2.44, sd = 1.166, se = 0.041, ci_lower = 2.36, ci_upper = 2.53),  # oneway_anova_output.txt:344
+      "Intermediate Secondary" = list(n = 606, mean = 2.50, sd = 1.184, se = 0.048, ci_lower = 2.41, ci_upper = 2.60),  # oneway_anova_output.txt:345
+      "Academic Secondary"     = list(n = 609, mean = 2.46, sd = 1.155, se = 0.047, ci_lower = 2.37, ci_upper = 2.55),  # oneway_anova_output.txt:346
+      "University"             = list(n = 364, mean = 2.39, sd = 1.156, se = 0.061, ci_lower = 2.27, ci_upper = 2.51)   # oneway_anova_output.txt:347
     ),
     anova = list(
-      ss_between = 3.233, df_between = 3, ms_between = 1.078, f_stat = 0.792, p_value = 0.498,  # oneway_anova_output.txt:343
-      ss_within  = 3235.507, df_within  = 2377, ms_within  = 1.361,  # oneway_anova_output.txt:344
-      ss_total   = 3238.740, df_total   = 2380   # oneway_anova_output.txt:345
+      ss_between = 3.233, df_between = 3, ms_between = 1.078, f_stat = 0.792, p_value = 0.498,  # oneway_anova_output.txt:361
+      ss_within  = 3235.507, df_within  = 2377, ms_within  = 1.361,  # oneway_anova_output.txt:362
+      ss_total   = 3238.740, df_total   = 2380   # oneway_anova_output.txt:363
     ),
-    welch = list(f_stat = 0.788, df1 = 3, df2 = 1149.996, p = 0.501),  # oneway_anova_output.txt:355
+    welch = list(f_stat = 0.788, df1 = 3, df2 = 1149.996, p = 0.501),  # oneway_anova_output.txt:374
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
   ),
   trust_science = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 813, mean = 3.64, sd = 1.048, se = 0.037, ci_lower = 3.57, ci_upper = 3.71),  # oneway_anova_output.txt:331
-      "Intermediate Secondary" = list(n = 622, mean = 3.61, sd = 1.010, se = 0.040, ci_lower = 3.53, ci_upper = 3.69),  # oneway_anova_output.txt:332
-      "Academic Secondary"     = list(n = 608, mean = 3.68, sd = 1.037, se = 0.042, ci_lower = 3.60, ci_upper = 3.77),  # oneway_anova_output.txt:333
-      "University"             = list(n = 370, mean = 3.62, sd = 0.994, se = 0.052, ci_lower = 3.52, ci_upper = 3.72)   # oneway_anova_output.txt:334
+      "Basic Secondary"        = list(n = 813, mean = 3.64, sd = 1.048, se = 0.037, ci_lower = 3.57, ci_upper = 3.71),  # oneway_anova_output.txt:349
+      "Intermediate Secondary" = list(n = 622, mean = 3.61, sd = 1.010, se = 0.040, ci_lower = 3.53, ci_upper = 3.69),  # oneway_anova_output.txt:350
+      "Academic Secondary"     = list(n = 608, mean = 3.68, sd = 1.037, se = 0.042, ci_lower = 3.60, ci_upper = 3.77),  # oneway_anova_output.txt:351
+      "University"             = list(n = 370, mean = 3.62, sd = 0.994, se = 0.052, ci_lower = 3.52, ci_upper = 3.72)   # oneway_anova_output.txt:352
     ),
     anova = list(
-      ss_between = 1.777, df_between = 3, ms_between = 0.592, f_stat = 0.561, p_value = 0.641,  # oneway_anova_output.txt:346
-      ss_within  = 2543.405, df_within  = 2409, ms_within  = 1.056,  # oneway_anova_output.txt:347
-      ss_total   = 2545.183, df_total   = 2412   # oneway_anova_output.txt:348
+      ss_between = 1.777, df_between = 3, ms_between = 0.592, f_stat = 0.561, p_value = 0.641,  # oneway_anova_output.txt:364
+      ss_within  = 2543.405, df_within  = 2409, ms_within  = 1.056,  # oneway_anova_output.txt:365
+      ss_total   = 2545.183, df_total   = 2412   # oneway_anova_output.txt:366
     ),
-    welch = list(f_stat = 0.563, df1 = 3, df2 = 1174.013, p = 0.639),  # oneway_anova_output.txt:357
+    welch = list(f_stat = 0.563, df1 = 3, df2 = 1174.013, p = 0.639),  # oneway_anova_output.txt:376
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
   )
 )
 
 spss_values$test_2e_life_by_employment_weighted <- list(
   descriptives = list(
-    "Student"    = list(n = 77, mean = 3.93, sd = 0.949, se = 0.108, ci_lower = 3.71, ci_upper = 4.14),  # oneway_anova_output.txt:371
-    "Employed"   = list(n = 1548, mean = 3.62, sd = 1.171, se = 0.030, ci_lower = 3.56, ci_upper = 3.68),  # oneway_anova_output.txt:372
-    "Unemployed" = list(n = 180, mean = 3.67, sd = 1.095, se = 0.082, ci_lower = 3.50, ci_upper = 3.83),  # oneway_anova_output.txt:373
-    "Retired"    = list(n = 519, mean = 3.55, sd = 1.149, se = 0.050, ci_lower = 3.45, ci_upper = 3.65),  # oneway_anova_output.txt:374
-    "Other"      = list(n = 112, mean = 3.72, sd = 1.093, se = 0.103, ci_lower = 3.52, ci_upper = 3.92)   # oneway_anova_output.txt:375
+    "Student"    = list(n = 77, mean = 3.93, sd = 0.949, se = 0.108, ci_lower = 3.71, ci_upper = 4.14),  # oneway_anova_output.txt:391
+    "Employed"   = list(n = 1548, mean = 3.62, sd = 1.171, se = 0.030, ci_lower = 3.56, ci_upper = 3.68),  # oneway_anova_output.txt:392
+    "Unemployed" = list(n = 180, mean = 3.67, sd = 1.095, se = 0.082, ci_lower = 3.50, ci_upper = 3.83),  # oneway_anova_output.txt:393
+    "Retired"    = list(n = 519, mean = 3.55, sd = 1.149, se = 0.050, ci_lower = 3.45, ci_upper = 3.65),  # oneway_anova_output.txt:394
+    "Other"      = list(n = 112, mean = 3.72, sd = 1.093, se = 0.103, ci_lower = 3.52, ci_upper = 3.92)   # oneway_anova_output.txt:395
   ),
   anova = list(
-    ss_between = 11.176, df_between = 4, ms_between = 2.794, f_stat = 2.108, p_value = 0.077,  # oneway_anova_output.txt:382
-    ss_within  = 3221.973, df_within  = 2431, ms_within  = 1.325,  # oneway_anova_output.txt:383
-    ss_total   = 3233.149, df_total   = 2435   # oneway_anova_output.txt:384
+    ss_between = 11.176, df_between = 4, ms_between = 2.794, f_stat = 2.108, p_value = 0.077,  # oneway_anova_output.txt:402
+    ss_within  = 3221.973, df_within  = 2431, ms_within  = 1.325,  # oneway_anova_output.txt:403
+    ss_total   = 3233.149, df_total   = 2435   # oneway_anova_output.txt:404
   ),
-  welch = list(f_stat = 2.737, df1 = 4, df2 = 305.915, p = 0.029),  # oneway_anova_output.txt:390
+  welch = list(f_stat = 2.737, df1 = 4, df2 = 305.915, p = 0.029),  # oneway_anova_output.txt:411
   var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
 )
 
 spss_values$test_2f_income_by_employment_weighted <- list(
   descriptives = list(
-    "Student"    = list(n = 66, mean = 4648.7778, sd = 1388.26184, se = 170.31453, ci_lower = 4308.6796, ci_upper = 4988.8759),  # oneway_anova_output.txt:404
-    "Employed"   = list(n = 1393, mean = 3709.5855, sd = 1434.35369, se = 38.42651, ci_lower = 3634.2054, ci_upper = 3784.9656),  # oneway_anova_output.txt:405
-    "Unemployed" = list(n = 161, mean = 3634.6663, sd = 1196.23529, se = 94.31317, ci_lower = 3448.4060, ci_upper = 3820.9267),  # oneway_anova_output.txt:406
-    "Retired"    = list(n = 479, mean = 3742.6560, sd = 1433.91694, se = 65.52860, ci_lower = 3613.8962, ci_upper = 3871.4158),  # oneway_anova_output.txt:407
-    "Other"      = list(n = 101, mean = 3784.2688, sd = 1413.51332, se = 140.32491, ci_lower = 3505.8840, ci_upper = 4062.6535)   # oneway_anova_output.txt:408
+    "Student"    = list(n = 66, mean = 4648.7778, sd = 1388.26184, se = 170.31453, ci_lower = 4308.6796, ci_upper = 4988.8759),  # oneway_anova_output.txt:426
+    "Employed"   = list(n = 1393, mean = 3709.5855, sd = 1434.35369, se = 38.42651, ci_lower = 3634.2054, ci_upper = 3784.9656),  # oneway_anova_output.txt:427
+    "Unemployed" = list(n = 161, mean = 3634.6663, sd = 1196.23529, se = 94.31317, ci_lower = 3448.4060, ci_upper = 3820.9267),  # oneway_anova_output.txt:428
+    "Retired"    = list(n = 479, mean = 3742.6560, sd = 1433.91694, se = 65.52860, ci_lower = 3613.8962, ci_upper = 3871.4158),  # oneway_anova_output.txt:429
+    "Other"      = list(n = 101, mean = 3784.2688, sd = 1413.51332, se = 140.32491, ci_lower = 3505.8840, ci_upper = 4062.6535)   # oneway_anova_output.txt:430
   ),
   anova = list(
-    ss_between = 58127400.293, df_between = 4, ms_between = 14531850.073, f_stat = 7.245, p_value = "<.001",  # oneway_anova_output.txt:415
-    ss_within  = 4402641368.002, df_within  = 2195, ms_within  = 2005759.165,  # oneway_anova_output.txt:416
-    ss_total   = 4460768768.296, df_total   = 2199   # oneway_anova_output.txt:417
+    ss_between = 58127400.293, df_between = 4, ms_between = 14531850.073, f_stat = 7.245, p_value = "<.001",  # oneway_anova_output.txt:437
+    ss_within  = 4402641368.002, df_within  = 2195, ms_within  = 2005759.165,  # oneway_anova_output.txt:438
+    ss_total   = 4460768768.296, df_total   = 2199   # oneway_anova_output.txt:439
   ),
-  welch = list(f_stat = 7.555, df1 = 4, df2 = 267.828, p = "<.001"),  # oneway_anova_output.txt:423
+  welch = list(f_stat = 7.555, df1 = 4, df2 = 267.828, p = "<.001"),  # oneway_anova_output.txt:446
   var_precision = list(mean = 4, sd = 5, se = 5, ci = 4)
 )
 
 spss_values$test_3b_income_by_education_grouped <- list(
   East = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 154, mean = 2897.4026, sd = 782.56726, se = 63.06107, ci_lower = 2772.8198, ci_upper = 3021.9854),  # oneway_anova_output.txt:481
-      "Intermediate Secondary" = list(n = 107, mean = 3609.3458, sd = 981.29032, se = 94.86492, ci_lower = 3421.2669, ci_upper = 3797.4247),  # oneway_anova_output.txt:482
-      "Academic Secondary"     = list(n = 98, mean = 4200.0000, sd = 1264.66653, se = 127.75061, ci_lower = 3946.4504, ci_upper = 4453.5496),  # oneway_anova_output.txt:483
-      "University"             = list(n = 70, mean = 5225.7143, sd = 1641.72812, se = 196.22404, ci_lower = 4834.2580, ci_upper = 5617.1705)   # oneway_anova_output.txt:484
+      "Basic Secondary"        = list(n = 154, mean = 2897.4026, sd = 782.56726, se = 63.06107, ci_lower = 2772.8198, ci_upper = 3021.9854),  # oneway_anova_output.txt:507
+      "Intermediate Secondary" = list(n = 107, mean = 3609.3458, sd = 981.29032, se = 94.86492, ci_lower = 3421.2669, ci_upper = 3797.4247),  # oneway_anova_output.txt:508
+      "Academic Secondary"     = list(n = 98, mean = 4200.0000, sd = 1264.66653, se = 127.75061, ci_lower = 3946.4504, ci_upper = 4453.5496),  # oneway_anova_output.txt:509
+      "University"             = list(n = 70, mean = 5225.7143, sd = 1641.72812, se = 196.22404, ci_lower = 4834.2580, ci_upper = 5617.1705)   # oneway_anova_output.txt:510
     ),
     anova = list(
-      ss_between = 286346600.540, df_between = 3, ms_between = 95448866.847, f_stat = 75.558, p_value = "<.001",  # oneway_anova_output.txt:496
-      ss_within  = 536883329.531, df_within  = 425, ms_within  = 1263254.893,  # oneway_anova_output.txt:497
-      ss_total   = 823229930.070, df_total   = 428   # oneway_anova_output.txt:498
+      ss_between = 286346600.540, df_between = 3, ms_between = 95448866.847, f_stat = 75.558, p_value = "<.001",  # oneway_anova_output.txt:522
+      ss_within  = 536883329.531, df_within  = 425, ms_within  = 1263254.893,  # oneway_anova_output.txt:523
+      ss_total   = 823229930.070, df_total   = 428   # oneway_anova_output.txt:524
     ),
-    welch = list(f_stat = 64.226, df1 = 3, df2 = 183.963, p = "<.001"),  # oneway_anova_output.txt:507
+    welch = list(f_stat = 64.226, df1 = 3, df2 = 183.963, p = "<.001"),  # oneway_anova_output.txt:534
     var_precision = list(mean = 4, sd = 5, se = 5, ci = 4)
   ),
   West = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 581, mean = 2722.3752, sd = 784.20740, se = 32.53441, ci_lower = 2658.4756, ci_upper = 2786.2748),  # oneway_anova_output.txt:486
-      "Intermediate Secondary" = list(n = 441, mean = 3588.4354, sd = 1000.14888, se = 47.62614, ci_lower = 3494.8324, ci_upper = 3682.0384),  # oneway_anova_output.txt:487
-      "Academic Secondary"     = list(n = 450, mean = 4229.3333, sd = 1160.47836, se = 54.70547, ci_lower = 4121.8228, ci_upper = 4336.8439),  # oneway_anova_output.txt:488
-      "University"             = list(n = 285, mean = 5364.5614, sd = 1667.36706, se = 98.76630, ci_lower = 5170.1545, ci_upper = 5558.9683)   # oneway_anova_output.txt:489
+      "Basic Secondary"        = list(n = 581, mean = 2722.3752, sd = 784.20740, se = 32.53441, ci_lower = 2658.4756, ci_upper = 2786.2748),  # oneway_anova_output.txt:512
+      "Intermediate Secondary" = list(n = 441, mean = 3588.4354, sd = 1000.14888, se = 47.62614, ci_lower = 3494.8324, ci_upper = 3682.0384),  # oneway_anova_output.txt:513
+      "Academic Secondary"     = list(n = 450, mean = 4229.3333, sd = 1160.47836, se = 54.70547, ci_lower = 4121.8228, ci_upper = 4336.8439),  # oneway_anova_output.txt:514
+      "University"             = list(n = 285, mean = 5364.5614, sd = 1667.36706, se = 98.76630, ci_lower = 5170.1545, ci_upper = 5558.9683)   # oneway_anova_output.txt:515
     ),
     anova = list(
-      ss_between = 1471355044.129, df_between = 3, ms_between = 490451681.376, f_stat = 392.398, p_value = "<.001",  # oneway_anova_output.txt:499
-      ss_within  = 2191045012.787, df_within  = 1753, ms_within  = 1249883.065,  # oneway_anova_output.txt:500
-      ss_total   = 3662400056.916, df_total   = 1756   # oneway_anova_output.txt:501
+      ss_between = 1471355044.129, df_between = 3, ms_between = 490451681.376, f_stat = 392.398, p_value = "<.001",  # oneway_anova_output.txt:525
+      ss_within  = 2191045012.787, df_within  = 1753, ms_within  = 1249883.065,  # oneway_anova_output.txt:526
+      ss_total   = 3662400056.916, df_total   = 1756   # oneway_anova_output.txt:527
     ),
-    welch = list(f_stat = 356.580, df1 = 3, df2 = 790.232, p = "<.001"),  # oneway_anova_output.txt:509
+    welch = list(f_stat = 356.580, df1 = 3, df2 = 790.232, p = "<.001"),  # oneway_anova_output.txt:536
     var_precision = list(mean = 4, sd = 5, se = 5, ci = 4)
   )
 )
@@ -667,33 +667,33 @@ spss_values$test_3b_income_by_education_grouped <- list(
 spss_values$test_3c_age_by_education_grouped <- list(
   East = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 170, mean = 50.9529, sd = 16.76281, se = 1.28565, ci_lower = 48.4149, ci_upper = 53.4909),  # oneway_anova_output.txt:523
-      "Intermediate Secondary" = list(n = 121, mean = 50.9091, sd = 18.19295, se = 1.65390, ci_lower = 47.6345, ci_upper = 54.1837),  # oneway_anova_output.txt:524
-      "Academic Secondary"     = list(n = 115, mean = 54.1739, sd = 17.59349, se = 1.64060, ci_lower = 50.9239, ci_upper = 57.4239),  # oneway_anova_output.txt:525
-      "University"             = list(n = 79, mean = 51.9494, sd = 17.36479, se = 1.95369, ci_lower = 48.0599, ci_upper = 55.8389)   # oneway_anova_output.txt:526
+      "Basic Secondary"        = list(n = 170, mean = 50.9529, sd = 16.76281, se = 1.28565, ci_lower = 48.4149, ci_upper = 53.4909),  # oneway_anova_output.txt:551
+      "Intermediate Secondary" = list(n = 121, mean = 50.9091, sd = 18.19295, se = 1.65390, ci_lower = 47.6345, ci_upper = 54.1837),  # oneway_anova_output.txt:552
+      "Academic Secondary"     = list(n = 115, mean = 54.1739, sd = 17.59349, se = 1.64060, ci_lower = 50.9239, ci_upper = 57.4239),  # oneway_anova_output.txt:553
+      "University"             = list(n = 79, mean = 51.9494, sd = 17.36479, se = 1.95369, ci_lower = 48.0599, ci_upper = 55.8389)   # oneway_anova_output.txt:554
     ),
     anova = list(
-      ss_between = 865.612, df_between = 3, ms_between = 288.537, f_stat = 0.951, p_value = 0.416,  # oneway_anova_output.txt:538
-      ss_within  = 146011.943, df_within  = 481, ms_within  = 303.559,  # oneway_anova_output.txt:539
-      ss_total   = 146877.555, df_total   = 484   # oneway_anova_output.txt:540
+      ss_between = 865.612, df_between = 3, ms_between = 288.537, f_stat = 0.951, p_value = 0.416,  # oneway_anova_output.txt:566
+      ss_within  = 146011.943, df_within  = 481, ms_within  = 303.559,  # oneway_anova_output.txt:567
+      ss_total   = 146877.555, df_total   = 484   # oneway_anova_output.txt:568
     ),
-    welch = list(f_stat = 0.935, df1 = 3, df2 = 233.459, p = 0.425),  # oneway_anova_output.txt:549
+    welch = list(f_stat = 0.935, df1 = 3, df2 = 233.459, p = 0.425),  # oneway_anova_output.txt:578
     var_precision = list(mean = 4, sd = 5, se = 5, ci = 4)
   ),
   West = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 671, mean = 49.9046, sd = 16.89864, se = 0.65236, ci_lower = 48.6237, ci_upper = 51.1855),  # oneway_anova_output.txt:528
-      "Intermediate Secondary" = list(n = 508, mean = 51.2598, sd = 17.02184, se = 0.75522, ci_lower = 49.7761, ci_upper = 52.7436),  # oneway_anova_output.txt:529
-      "Academic Secondary"     = list(n = 516, mean = 50.5698, sd = 16.86592, se = 0.74248, ci_lower = 49.1111, ci_upper = 52.0284),  # oneway_anova_output.txt:530
+      "Basic Secondary"        = list(n = 671, mean = 49.9046, sd = 16.89864, se = 0.65236, ci_lower = 48.6237, ci_upper = 51.1855),  # oneway_anova_output.txt:556
+      "Intermediate Secondary" = list(n = 508, mean = 51.2598, sd = 17.02184, se = 0.75522, ci_lower = 49.7761, ci_upper = 52.7436),  # oneway_anova_output.txt:557
+      "Academic Secondary"     = list(n = 516, mean = 50.5698, sd = 16.86592, se = 0.74248, ci_lower = 49.1111, ci_upper = 52.0284),  # oneway_anova_output.txt:558
       # mean 15598 / 320 = 48.74375 exactly, printed half up by SPSS
-      "University"             = list(n = 320, mean = 48.7438, sd = 16.43368, se = 0.91867, ci_lower = 46.9363, ci_upper = 50.5512)   # oneway_anova_output.txt:531
+      "University"             = list(n = 320, mean = 48.7438, sd = 16.43368, se = 0.91867, ci_lower = 46.9363, ci_upper = 50.5512)   # oneway_anova_output.txt:559
     ),
     anova = list(
-      ss_between = 1376.231, df_between = 3, ms_between = 458.744, f_stat = 1.616, p_value = 0.184,  # oneway_anova_output.txt:541
-      ss_within  = 570875.072, df_within  = 2011, ms_within  = 283.876,  # oneway_anova_output.txt:542
-      ss_total   = 572251.303, df_total   = 2014   # oneway_anova_output.txt:543
+      ss_between = 1376.231, df_between = 3, ms_between = 458.744, f_stat = 1.616, p_value = 0.184,  # oneway_anova_output.txt:569
+      ss_within  = 570875.072, df_within  = 2011, ms_within  = 283.876,  # oneway_anova_output.txt:570
+      ss_total   = 572251.303, df_total   = 2014   # oneway_anova_output.txt:571
     ),
-    welch = list(f_stat = 1.642, df1 = 3, df2 = 992.155, p = 0.178),  # oneway_anova_output.txt:551
+    welch = list(f_stat = 1.642, df1 = 3, df2 = 992.155, p = 0.178),  # oneway_anova_output.txt:580
     var_precision = list(mean = 4, sd = 5, se = 5, ci = 4)
   )
 )
@@ -701,34 +701,34 @@ spss_values$test_3c_age_by_education_grouped <- list(
 spss_values$test_3d_life_by_employment_grouped <- list(
   East = list(
     descriptives = list(
-      "Student"    = list(n = 10, mean = 3.70, sd = 1.418, se = 0.448, ci_lower = 2.69, ci_upper = 4.71),  # oneway_anova_output.txt:565
-      "Employed"   = list(n = 299, mean = 3.63, sd = 1.198, se = 0.069, ci_lower = 3.49, ci_upper = 3.76),  # oneway_anova_output.txt:566
-      "Unemployed" = list(n = 30, mean = 3.63, sd = 1.351, se = 0.247, ci_lower = 3.13, ci_upper = 4.14),  # oneway_anova_output.txt:567
-      "Retired"    = list(n = 105, mean = 3.51, sd = 1.186, se = 0.116, ci_lower = 3.28, ci_upper = 3.74),  # oneway_anova_output.txt:568
-      "Other"      = list(n = 21, mean = 4.00, sd = 1.140, se = 0.249, ci_lower = 3.48, ci_upper = 4.52)   # oneway_anova_output.txt:569
+      "Student"    = list(n = 10, mean = 3.70, sd = 1.418, se = 0.448, ci_lower = 2.69, ci_upper = 4.71),  # oneway_anova_output.txt:595
+      "Employed"   = list(n = 299, mean = 3.63, sd = 1.198, se = 0.069, ci_lower = 3.49, ci_upper = 3.76),  # oneway_anova_output.txt:596
+      "Unemployed" = list(n = 30, mean = 3.63, sd = 1.351, se = 0.247, ci_lower = 3.13, ci_upper = 4.14),  # oneway_anova_output.txt:597
+      "Retired"    = list(n = 105, mean = 3.51, sd = 1.186, se = 0.116, ci_lower = 3.28, ci_upper = 3.74),  # oneway_anova_output.txt:598
+      "Other"      = list(n = 21, mean = 4.00, sd = 1.140, se = 0.249, ci_lower = 3.48, ci_upper = 4.52)   # oneway_anova_output.txt:599
     ),
     anova = list(
-      ss_between = 4.284, df_between = 4, ms_between = 1.071, f_stat = 0.734, p_value = 0.569,  # oneway_anova_output.txt:582
-      ss_within  = 671.342, df_within  = 460, ms_within  = 1.459,  # oneway_anova_output.txt:583
-      ss_total   = 675.626, df_total   = 464   # oneway_anova_output.txt:584
+      ss_between = 4.284, df_between = 4, ms_between = 1.071, f_stat = 0.734, p_value = 0.569,  # oneway_anova_output.txt:612
+      ss_within  = 671.342, df_within  = 460, ms_within  = 1.459,  # oneway_anova_output.txt:613
+      ss_total   = 675.626, df_total   = 464   # oneway_anova_output.txt:614
     ),
-    welch = list(f_stat = 0.766, df1 = 4, df2 = 42.132, p = 0.554),  # oneway_anova_output.txt:593
+    welch = list(f_stat = 0.766, df1 = 4, df2 = 42.132, p = 0.554),  # oneway_anova_output.txt:624
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
   ),
   West = list(
     descriptives = list(
-      "Student"    = list(n = 65, mean = 3.98, sd = 0.857, se = 0.106, ci_lower = 3.77, ci_upper = 4.20),  # oneway_anova_output.txt:571
-      "Employed"   = list(n = 1246, mean = 3.63, sd = 1.167, se = 0.033, ci_lower = 3.56, ci_upper = 3.69),  # oneway_anova_output.txt:572
-      "Unemployed" = list(n = 148, mean = 3.67, sd = 1.046, se = 0.086, ci_lower = 3.50, ci_upper = 3.84),  # oneway_anova_output.txt:573
-      "Retired"    = list(n = 406, mean = 3.57, sd = 1.137, se = 0.056, ci_lower = 3.46, ci_upper = 3.68),  # oneway_anova_output.txt:574
-      "Other"      = list(n = 91, mean = 3.65, sd = 1.079, se = 0.113, ci_lower = 3.42, ci_upper = 3.87)   # oneway_anova_output.txt:575
+      "Student"    = list(n = 65, mean = 3.98, sd = 0.857, se = 0.106, ci_lower = 3.77, ci_upper = 4.20),  # oneway_anova_output.txt:601
+      "Employed"   = list(n = 1246, mean = 3.63, sd = 1.167, se = 0.033, ci_lower = 3.56, ci_upper = 3.69),  # oneway_anova_output.txt:602
+      "Unemployed" = list(n = 148, mean = 3.67, sd = 1.046, se = 0.086, ci_lower = 3.50, ci_upper = 3.84),  # oneway_anova_output.txt:603
+      "Retired"    = list(n = 406, mean = 3.57, sd = 1.137, se = 0.056, ci_lower = 3.46, ci_upper = 3.68),  # oneway_anova_output.txt:604
+      "Other"      = list(n = 91, mean = 3.65, sd = 1.079, se = 0.113, ci_lower = 3.42, ci_upper = 3.87)   # oneway_anova_output.txt:605
     ),
     anova = list(
-      ss_between = 9.961, df_between = 4, ms_between = 2.490, f_stat = 1.919, p_value = 0.105,  # oneway_anova_output.txt:585
-      ss_within  = 2531.795, df_within  = 1951, ms_within  = 1.298,  # oneway_anova_output.txt:586
-      ss_total   = 2541.756, df_total   = 1955   # oneway_anova_output.txt:587
+      ss_between = 9.961, df_between = 4, ms_between = 2.490, f_stat = 1.919, p_value = 0.105,  # oneway_anova_output.txt:615
+      ss_within  = 2531.795, df_within  = 1951, ms_within  = 1.298,  # oneway_anova_output.txt:616
+      ss_total   = 2541.756, df_total   = 1955   # oneway_anova_output.txt:617
     ),
-    welch = list(f_stat = 3.075, df1 = 4, df2 = 256.259, p = 0.017),  # oneway_anova_output.txt:595
+    welch = list(f_stat = 3.075, df1 = 4, df2 = 256.259, p = 0.017),  # oneway_anova_output.txt:626
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
   )
 )
@@ -736,32 +736,32 @@ spss_values$test_3d_life_by_employment_grouped <- list(
 spss_values$test_4b_income_by_education_weighted_grouped <- list(
   East = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 158, mean = 2899.6797, sd = 789.33868, se = 62.73662, ci_lower = 2775.7648, ci_upper = 3023.5945),  # oneway_anova_output.txt:653
-      "Intermediate Secondary" = list(n = 114, mean = 3626.2774, sd = 970.29703, se = 90.99553, ci_lower = 3445.9937, ci_upper = 3806.5611),  # oneway_anova_output.txt:654
-      "Academic Secondary"     = list(n = 105, mean = 4190.4290, sd = 1269.96243, se = 123.91044, ci_lower = 3944.7111, ci_upper = 4436.1469),  # oneway_anova_output.txt:655
-      "University"             = list(n = 72, mean = 5229.8556, sd = 1661.94283, se = 195.25394, ci_lower = 4840.5727, ci_upper = 5619.1385)   # oneway_anova_output.txt:656
+      "Basic Secondary"        = list(n = 158, mean = 2899.6797, sd = 789.33868, se = 62.73662, ci_lower = 2775.7648, ci_upper = 3023.5945),  # oneway_anova_output.txt:687
+      "Intermediate Secondary" = list(n = 114, mean = 3626.2774, sd = 970.29703, se = 90.99553, ci_lower = 3445.9937, ci_upper = 3806.5611),  # oneway_anova_output.txt:688
+      "Academic Secondary"     = list(n = 105, mean = 4190.4290, sd = 1269.96243, se = 123.91044, ci_lower = 3944.7111, ci_upper = 4436.1469),  # oneway_anova_output.txt:689
+      "University"             = list(n = 72, mean = 5229.8556, sd = 1661.94283, se = 195.25394, ci_lower = 4840.5727, ci_upper = 5619.1385)   # oneway_anova_output.txt:690
     ),
     anova = list(
-      ss_between = 295185395.664, df_between = 3, ms_between = 98395131.888, f_stat = 76.917, p_value = "<.001",  # oneway_anova_output.txt:668
-      ss_within  = 569260669.071, df_within  = 445, ms_within  = 1279237.459,  # oneway_anova_output.txt:669
-      ss_total   = 864446064.734, df_total   = 448   # oneway_anova_output.txt:670
+      ss_between = 295185395.664, df_between = 3, ms_between = 98395131.888, f_stat = 76.917, p_value = "<.001",  # oneway_anova_output.txt:702
+      ss_within  = 569260669.071, df_within  = 445, ms_within  = 1279237.459,  # oneway_anova_output.txt:703
+      ss_total   = 864446064.734, df_total   = 448   # oneway_anova_output.txt:704
     ),
-    welch = list(f_stat = 65.650, df1 = 3, df2 = 194.051, p = "<.001"),  # oneway_anova_output.txt:679
+    welch = list(f_stat = 65.650, df1 = 3, df2 = 194.051, p = "<.001"),  # oneway_anova_output.txt:714
     var_precision = list(mean = 4, sd = 5, se = 5, ci = 4)
   ),
   West = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 583, mean = 2721.1199, sd = 783.68799, se = 32.46252, ci_lower = 2657.3619, ci_upper = 2784.8779),  # oneway_anova_output.txt:658
-      "Intermediate Secondary" = list(n = 445, mean = 3580.9961, sd = 1001.41978, se = 47.49240, ci_lower = 3487.6581, ci_upper = 3674.3342),  # oneway_anova_output.txt:659
-      "Academic Secondary"     = list(n = 453, mean = 4233.4151, sd = 1159.64176, se = 54.47719, ci_lower = 4126.3552, ci_upper = 4340.4750),  # oneway_anova_output.txt:660
-      "University"             = list(n = 271, mean = 5358.4769, sd = 1666.70330, se = 101.26360, ci_lower = 5159.1099, ci_upper = 5557.8439)   # oneway_anova_output.txt:661
+      "Basic Secondary"        = list(n = 583, mean = 2721.1199, sd = 783.68799, se = 32.46252, ci_lower = 2657.3619, ci_upper = 2784.8779),  # oneway_anova_output.txt:692
+      "Intermediate Secondary" = list(n = 445, mean = 3580.9961, sd = 1001.41978, se = 47.49240, ci_lower = 3487.6581, ci_upper = 3674.3342),  # oneway_anova_output.txt:693
+      "Academic Secondary"     = list(n = 453, mean = 4233.4151, sd = 1159.64176, se = 54.47719, ci_lower = 4126.3552, ci_upper = 4340.4750),  # oneway_anova_output.txt:694
+      "University"             = list(n = 271, mean = 5358.4769, sd = 1666.70330, se = 101.26360, ci_lower = 5159.1099, ci_upper = 5557.8439)   # oneway_anova_output.txt:695
     ),
     anova = list(
-      ss_between = 1436187402.137, df_between = 3, ms_between = 478729134.046, f_stat = 387.201, p_value = "<.001",  # oneway_anova_output.txt:671
-      ss_within  = 2159960586.534, df_within  = 1747, ms_within  = 1236382.706,  # oneway_anova_output.txt:672
-      ss_total   = 3596147988.671, df_total   = 1750   # oneway_anova_output.txt:673
+      ss_between = 1436187402.137, df_between = 3, ms_between = 478729134.046, f_stat = 387.201, p_value = "<.001",  # oneway_anova_output.txt:705
+      ss_within  = 2159960586.534, df_within  = 1747, ms_within  = 1236382.706,  # oneway_anova_output.txt:706
+      ss_total   = 3596147988.671, df_total   = 1750   # oneway_anova_output.txt:707
     ),
-    welch = list(f_stat = 351.163, df1 = 3, df2 = 771.507, p = "<.001"),  # oneway_anova_output.txt:681
+    welch = list(f_stat = 351.163, df1 = 3, df2 = 771.507, p = "<.001"),  # oneway_anova_output.txt:716
     var_precision = list(mean = 4, sd = 5, se = 5, ci = 4)
   )
 )
@@ -769,32 +769,32 @@ spss_values$test_4b_income_by_education_weighted_grouped <- list(
 spss_values$test_4c_age_by_education_weighted_grouped <- list(
   East = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 175, mean = 51.2003, sd = 16.88029, se = 1.27606, ci_lower = 48.6817, ci_upper = 53.7189),  # oneway_anova_output.txt:695
-      "Intermediate Secondary" = list(n = 129, mean = 51.0399, sd = 18.37052, se = 1.61840, ci_lower = 47.8376, ci_upper = 54.2422),  # oneway_anova_output.txt:696
-      "Academic Secondary"     = list(n = 123, mean = 54.7787, sd = 17.60817, se = 1.58752, ci_lower = 51.6360, ci_upper = 57.9213),  # oneway_anova_output.txt:697
-      "University"             = list(n = 82, mean = 52.7692, sd = 17.73869, se = 1.95687, ci_lower = 48.8758, ci_upper = 56.6626)   # oneway_anova_output.txt:698
+      "Basic Secondary"        = list(n = 175, mean = 51.2003, sd = 16.88029, se = 1.27606, ci_lower = 48.6817, ci_upper = 53.7189),  # oneway_anova_output.txt:731
+      "Intermediate Secondary" = list(n = 129, mean = 51.0399, sd = 18.37052, se = 1.61840, ci_lower = 47.8376, ci_upper = 54.2422),  # oneway_anova_output.txt:732
+      "Academic Secondary"     = list(n = 123, mean = 54.7787, sd = 17.60817, se = 1.58752, ci_lower = 51.6360, ci_upper = 57.9213),  # oneway_anova_output.txt:733
+      "University"             = list(n = 82, mean = 52.7692, sd = 17.73869, se = 1.95687, ci_lower = 48.8758, ci_upper = 56.6626)   # oneway_anova_output.txt:734
     ),
     anova = list(
-      ss_between = 1189.911, df_between = 3, ms_between = 396.637, f_stat = 1.283, p_value = 0.279,  # oneway_anova_output.txt:710
-      ss_within  = 156097.339, df_within  = 505, ms_within  = 309.104,  # oneway_anova_output.txt:711
-      ss_total   = 157287.250, df_total   = 508   # oneway_anova_output.txt:712
+      ss_between = 1189.911, df_between = 3, ms_between = 396.637, f_stat = 1.283, p_value = 0.279,  # oneway_anova_output.txt:746
+      ss_within  = 156097.339, df_within  = 505, ms_within  = 309.104,  # oneway_anova_output.txt:747
+      ss_total   = 157287.250, df_total   = 508   # oneway_anova_output.txt:748
     ),
-    welch = list(f_stat = 1.274, df1 = 3, df2 = 245.463, p = 0.284),  # oneway_anova_output.txt:721
+    welch = list(f_stat = 1.274, df1 = 3, df2 = 245.463, p = 0.284),  # oneway_anova_output.txt:758
     var_precision = list(mean = 4, sd = 5, se = 5, ci = 4)
   ),
   West = list(
     descriptives = list(
-      "Basic Secondary"        = list(n = 673, mean = 49.8468, sd = 16.95967, se = 0.65369, ci_lower = 48.5632, ci_upper = 51.1303),  # oneway_anova_output.txt:700
-      "Intermediate Secondary" = list(n = 512, mean = 50.9520, sd = 17.08045, se = 0.75482, ci_lower = 49.4690, ci_upper = 52.4349),  # oneway_anova_output.txt:701
-      "Academic Secondary"     = list(n = 519, mean = 50.3411, sd = 16.97622, se = 0.74525, ci_lower = 48.8771, ci_upper = 51.8052),  # oneway_anova_output.txt:702
-      "University"             = list(n = 303, mean = 48.5924, sd = 16.47548, se = 0.94649, ci_lower = 46.7298, ci_upper = 50.4549)   # oneway_anova_output.txt:703
+      "Basic Secondary"        = list(n = 673, mean = 49.8468, sd = 16.95967, se = 0.65369, ci_lower = 48.5632, ci_upper = 51.1303),  # oneway_anova_output.txt:736
+      "Intermediate Secondary" = list(n = 512, mean = 50.9520, sd = 17.08045, se = 0.75482, ci_lower = 49.4690, ci_upper = 52.4349),  # oneway_anova_output.txt:737
+      "Academic Secondary"     = list(n = 519, mean = 50.3411, sd = 16.97622, se = 0.74525, ci_lower = 48.8771, ci_upper = 51.8052),  # oneway_anova_output.txt:738
+      "University"             = list(n = 303, mean = 48.5924, sd = 16.47548, se = 0.94649, ci_lower = 46.7298, ci_upper = 50.4549)   # oneway_anova_output.txt:739
     ),
     anova = list(
-      ss_between = 1131.554, df_between = 3, ms_between = 377.185, f_stat = 1.317, p_value = 0.267,  # oneway_anova_output.txt:713
-      ss_within  = 573644.048, df_within  = 2003, ms_within  = 286.392,  # oneway_anova_output.txt:714
-      ss_total   = 574775.602, df_total   = 2006   # oneway_anova_output.txt:715
+      ss_between = 1131.554, df_between = 3, ms_between = 377.185, f_stat = 1.317, p_value = 0.267,  # oneway_anova_output.txt:749
+      ss_within  = 573644.048, df_within  = 2003, ms_within  = 286.392,  # oneway_anova_output.txt:750
+      ss_total   = 574775.602, df_total   = 2006   # oneway_anova_output.txt:751
     ),
-    welch = list(f_stat = 1.348, df1 = 3, df2 = 967.532, p = 0.257),  # oneway_anova_output.txt:723
+    welch = list(f_stat = 1.348, df1 = 3, df2 = 967.532, p = 0.257),  # oneway_anova_output.txt:760
     var_precision = list(mean = 4, sd = 5, se = 5, ci = 4)
   )
 )
@@ -802,49 +802,49 @@ spss_values$test_4c_age_by_education_weighted_grouped <- list(
 spss_values$test_4d_life_by_employment_weighted_grouped <- list(
   East = list(
     descriptives = list(
-      "Student"    = list(n = 10, mean = 3.65, sd = 1.431, se = 0.442, ci_lower = 2.65, ci_upper = 4.64),  # oneway_anova_output.txt:737
-      "Employed"   = list(n = 308, mean = 3.64, sd = 1.189, se = 0.068, ci_lower = 3.50, ci_upper = 3.77),  # oneway_anova_output.txt:738
-      "Unemployed" = list(n = 32, mean = 3.66, sd = 1.342, se = 0.238, ci_lower = 3.17, ci_upper = 4.14),  # oneway_anova_output.txt:739
-      "Retired"    = list(n = 116, mean = 3.50, sd = 1.196, se = 0.111, ci_lower = 3.28, ci_upper = 3.72),  # oneway_anova_output.txt:740
-      "Other"      = list(n = 21, mean = 4.04, sd = 1.120, se = 0.243, ci_lower = 3.54, ci_upper = 4.55)   # oneway_anova_output.txt:741
+      "Student"    = list(n = 10, mean = 3.65, sd = 1.431, se = 0.442, ci_lower = 2.65, ci_upper = 4.64),  # oneway_anova_output.txt:775
+      "Employed"   = list(n = 308, mean = 3.64, sd = 1.189, se = 0.068, ci_lower = 3.50, ci_upper = 3.77),  # oneway_anova_output.txt:776
+      "Unemployed" = list(n = 32, mean = 3.66, sd = 1.342, se = 0.238, ci_lower = 3.17, ci_upper = 4.14),  # oneway_anova_output.txt:777
+      "Retired"    = list(n = 116, mean = 3.50, sd = 1.196, se = 0.111, ci_lower = 3.28, ci_upper = 3.72),  # oneway_anova_output.txt:778
+      "Other"      = list(n = 21, mean = 4.04, sd = 1.120, se = 0.243, ci_lower = 3.54, ci_upper = 4.55)   # oneway_anova_output.txt:779
     ),
     anova = list(
-      ss_between = 5.568, df_between = 4, ms_between = 1.392, f_stat = 0.959, p_value = 0.430,  # oneway_anova_output.txt:754
-      ss_within  = 699.734, df_within  = 482, ms_within  = 1.452,  # oneway_anova_output.txt:755
-      ss_total   = 705.302, df_total   = 486   # oneway_anova_output.txt:756
+      ss_between = 5.568, df_between = 4, ms_between = 1.392, f_stat = 0.959, p_value = 0.430,  # oneway_anova_output.txt:792
+      ss_within  = 699.734, df_within  = 482, ms_within  = 1.452,  # oneway_anova_output.txt:793
+      ss_total   = 705.302, df_total   = 486   # oneway_anova_output.txt:794
     ),
-    welch = list(f_stat = 1.017, df1 = 4, df2 = 44.066, p = 0.409),  # oneway_anova_output.txt:765
+    welch = list(f_stat = 1.017, df1 = 4, df2 = 44.066, p = 0.409),  # oneway_anova_output.txt:804
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
   ),
   West = list(
     descriptives = list(
-      "Student"    = list(n = 66, mean = 3.97, sd = 0.856, se = 0.105, ci_lower = 3.76, ci_upper = 4.18),  # oneway_anova_output.txt:743
-      "Employed"   = list(n = 1240, mean = 3.62, sd = 1.167, se = 0.033, ci_lower = 3.55, ci_upper = 3.68),  # oneway_anova_output.txt:744
-      "Unemployed" = list(n = 148, mean = 3.67, sd = 1.039, se = 0.085, ci_lower = 3.50, ci_upper = 3.84),  # oneway_anova_output.txt:745
-      "Retired"    = list(n = 404, mean = 3.57, sd = 1.136, se = 0.057, ci_lower = 3.46, ci_upper = 3.68),  # oneway_anova_output.txt:746
-      "Other"      = list(n = 91, mean = 3.64, sd = 1.079, se = 0.113, ci_lower = 3.42, ci_upper = 3.87)   # oneway_anova_output.txt:747
+      "Student"    = list(n = 66, mean = 3.97, sd = 0.856, se = 0.105, ci_lower = 3.76, ci_upper = 4.18),  # oneway_anova_output.txt:781
+      "Employed"   = list(n = 1240, mean = 3.62, sd = 1.167, se = 0.033, ci_lower = 3.55, ci_upper = 3.68),  # oneway_anova_output.txt:782
+      "Unemployed" = list(n = 148, mean = 3.67, sd = 1.039, se = 0.085, ci_lower = 3.50, ci_upper = 3.84),  # oneway_anova_output.txt:783
+      "Retired"    = list(n = 404, mean = 3.57, sd = 1.136, se = 0.057, ci_lower = 3.46, ci_upper = 3.68),  # oneway_anova_output.txt:784
+      "Other"      = list(n = 91, mean = 3.64, sd = 1.079, se = 0.113, ci_lower = 3.42, ci_upper = 3.87)   # oneway_anova_output.txt:785
     ),
     anova = list(
-      ss_between = 9.778, df_between = 4, ms_between = 2.444, f_stat = 1.886, p_value = 0.110,  # oneway_anova_output.txt:757
-      ss_within  = 2518.068, df_within  = 1943, ms_within  = 1.296,  # oneway_anova_output.txt:758
-      ss_total   = 2527.845, df_total   = 1947   # oneway_anova_output.txt:759
+      ss_between = 9.778, df_between = 4, ms_between = 2.444, f_stat = 1.886, p_value = 0.110,  # oneway_anova_output.txt:795
+      ss_within  = 2518.068, df_within  = 1943, ms_within  = 1.296,  # oneway_anova_output.txt:796
+      ss_total   = 2527.845, df_total   = 1947   # oneway_anova_output.txt:797
     ),
-    welch = list(f_stat = 3.028, df1 = 4, df2 = 258.609, p = 0.018),  # oneway_anova_output.txt:767
+    welch = list(f_stat = 3.028, df1 = 4, df2 = 258.609, p = 0.018),  # oneway_anova_output.txt:806
     var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
   )
 )
 
 spss_values$test_5a_life_by_education_posthoc_run <- list(
   descriptives = list(
-    "Basic Secondary"        = list(n = 809, mean = 3.20, sd = 1.243, se = 0.044, ci_lower = 3.12, ci_upper = 3.29),  # oneway_anova_output.txt:783
-    "Intermediate Secondary" = list(n = 618, mean = 3.70, sd = 1.112, se = 0.045, ci_lower = 3.61, ci_upper = 3.79),  # oneway_anova_output.txt:784
-    "Academic Secondary"     = list(n = 607, mean = 3.85, sd = 0.998, se = 0.041, ci_lower = 3.77, ci_upper = 3.93),  # oneway_anova_output.txt:785
-    "University"             = list(n = 387, mean = 4.05, sd = 0.957, se = 0.049, ci_lower = 3.95, ci_upper = 4.14)   # oneway_anova_output.txt:786
+    "Basic Secondary"        = list(n = 809, mean = 3.20, sd = 1.243, se = 0.044, ci_lower = 3.12, ci_upper = 3.29),  # oneway_anova_output.txt:823
+    "Intermediate Secondary" = list(n = 618, mean = 3.70, sd = 1.112, se = 0.045, ci_lower = 3.61, ci_upper = 3.79),  # oneway_anova_output.txt:824
+    "Academic Secondary"     = list(n = 607, mean = 3.85, sd = 0.998, se = 0.041, ci_lower = 3.77, ci_upper = 3.93),  # oneway_anova_output.txt:825
+    "University"             = list(n = 387, mean = 4.05, sd = 0.957, se = 0.049, ci_lower = 3.95, ci_upper = 4.14)   # oneway_anova_output.txt:826
   ),
   anova = list(
-    ss_between = 247.347, df_between = 3, ms_between = 82.449, f_stat = 67.096, p_value = "<.001",  # oneway_anova_output.txt:793
-    ss_within  = 2970.080, df_within  = 2417, ms_within  = 1.229,  # oneway_anova_output.txt:794
-    ss_total   = 3217.428, df_total   = 2420   # oneway_anova_output.txt:795
+    ss_between = 247.347, df_between = 3, ms_between = 82.449, f_stat = 67.096, p_value = "<.001",  # oneway_anova_output.txt:833
+    ss_within  = 2970.080, df_within  = 2417, ms_within  = 1.229,  # oneway_anova_output.txt:834
+    ss_total   = 3217.428, df_total   = 2420   # oneway_anova_output.txt:835
   ),
   var_precision = list(mean = 2, sd = 3, se = 3, ci = 2)
 )

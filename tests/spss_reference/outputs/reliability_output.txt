@@ -2,6 +2,8 @@
 
 =========== Test 1a ===========
 
+=========== Test 1a ===========
+Reliability Analysis: Trust Scale (unweighted, ungrouped)
 Reliability
 Scale: Trust Scale
 Reliability Statistics
@@ -18,27 +20,22 @@ Item Statistics
 
 Inter-Item Correlation Matrix
 
-                                     Trust in government (1=none,        Trust in media (1=none, 5=complete) Trust in science (1=none,           
-                                     5=complete)                                                             5=complete)                         
- Trust in government (1=none,        1.000                               .014                                .020                                
- 5=complete)                                                                                                                                     
- Trust in media (1=none, 5=complete) .014                                1.000                               .015                                
- Trust in science (1=none,           .020                                .015                                1.000                               
- 5=complete)                                                                                                                                     
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.000                                    .014                                .020                                  
+ Trust in media (1=none, 5=complete)      .014                                     1.000                               .015                                  
+ Trust in science (1=none, 5=complete)    .020                                     .015                                1.000                                 
 
 Item-Total Statistics
 
-                            Scale Mean if Item Deleted Scale Variance if Item     Corrected Item-Total       Squared Multiple           Cronbach's Alpha if Item   
-                                                       Deleted                    Correlation                Correlation                Deleted                    
- Trust in government        6.05                       2.440                      .024                       .001                       .029                       
- (1=none, 5=complete)                                                                                                                                              
- Trust in media (1=none,    6.25                       2.467                      .020                       .000                       .040                       
- 5=complete)                                                                                                                                                       
- Trust in science (1=none,  5.05                       2.723                      .025                       .001                       .027                       
- 5=complete)                                                                                                                                                       
+                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete) 6.05                       2.440                          .024                             .001                         .029                             
+ Trust in media (1=none, 5=complete)      6.25                       2.467                          .020                             .000                         .040                             
+ Trust in science (1=none, 5=complete)    5.05                       2.723                          .025                             .001                         .027                             
 
 =========== Test 1b ===========
 
+=========== Test 1b ===========
+Reliability Analysis: Attitude Scale (unweighted, ungrouped)
 Reliability
 Scale: Attitude Scale
 Reliability Statistics
@@ -56,29 +53,23 @@ Item Statistics
 
 Inter-Item Correlation Matrix
 
-                                       Life satisfaction (1=dissatisfied,    Environmental concern (1=low, 5=high) Political orientation (1=left,        
-                                       5=satisfied)                                                                5=right)                              
- Life satisfaction (1=dissatisfied,    1.000                                 .002                                  .002                                  
- 5=satisfied)                                                                                                                                            
- Environmental concern (1=low, 5=high) .002                                  1.000                                 -.588                                 
- Political orientation (1=left,        .002                                  -.588                                 1.000                                 
- 5=right)                                                                                                                                                
+                                                 Life satisfaction (1=dissatisfied, 5=satisfied) Environmental concern (1=low, 5=high) Political orientation (1=left, 5=right) 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           .002                                  .002                                    
+ Environmental concern (1=low, 5=high)           .002                                            1.000                                 -.588                                   
+ Political orientation (1=left, 5=right)         .002                                            -.588                                 1.000                                   
 
 Item-Total Statistics
 
-                            Scale Mean if Item Deleted Scale Variance if Item     Corrected Item-Total       Squared Multiple           Cronbach's Alpha if Item   
-                                                       Deleted                    Correlation                Correlation                Deleted                    
- Life satisfaction          6.30                       1.072                      .004                       1.77E-005                  -2.829(a)                  
- (1=dissatisfied,                                                                                                                                                  
- 5=satisfied)                                                                                                                                                      
- Environmental concern      6.34                       2.529                      -.399                      .346                       .003                       
- (1=low, 5=high)                                                                                                                                                   
- Political orientation      7.20                       2.769                      -.419                      .346                       .004                       
- (1=left, 5=right)                                                                                                                                                 
+                                                 Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 6.30                       1.072                          .004                             1.77E-005                    -2.829(a)                        
+ Environmental concern (1=low, 5=high)           6.34                       2.529                          -.399                            .346                         .003                             
+ Political orientation (1=left, 5=right)         7.20                       2.769                          -.419                            .346                         .004                             
 a The value is negative due to a negative average covariance among items. This violates reliability model assumptions. You may want to check item codings.
 
 =========== Test 1c ===========
 
+=========== Test 1c ===========
+Reliability Analysis: Full Scale (unweighted, ungrouped)
 Reliability
 Scale: Full Scale
 Reliability Statistics
@@ -99,43 +90,37 @@ Item Statistics
 
 Inter-Item Correlation Matrix
 
-                                     Trust in government (1=none,        Trust in media (1=none, 5=complete) Trust in science (1=none,           Life satisfaction (1=dissatisfied,  Environmental concern (1=low,       Political orientation (1=left,      
-                                     5=complete)                                                             5=complete)                         5=satisfied)                        5=high)                             5=right)                            
- Trust in government (1=none,        1.000                               .022                                .024                                .012                                .064                                -.060                               
- 5=complete)                                                                                                                                                                                                                                                 
- Trust in media (1=none, 5=complete) .022                                1.000                               .017                                .044                                .005                                .011                                
- Trust in science (1=none,           .024                                .017                                1.000                               -.016                               -.033                               .050                                
- 5=complete)                                                                                                                                                                                                                                                 
- Life satisfaction (1=dissatisfied,  .012                                .044                                -.016                               1.000                               .025                                -.006                               
- 5=satisfied)                                                                                                                                                                                                                                                
- Environmental concern (1=low,       .064                                .005                                -.033                               .025                                1.000                               -.594                               
- 5=high)                                                                                                                                                                                                                                                     
- Political orientation (1=left,      -.060                               .011                                .050                                -.006                               -.594                               1.000                               
- 5=right)                                                                                                                                                                                                                                                    
+                                     Trust in government (1=none,       Trust in media (1=none, 5=complete) Trust in science (1=none,            Life satisfaction (1=dissatisfied,  Environmental concern (1=low,        Political orientation (1=left,       
+                                     5=complete)                                                            5=complete)                          5=satisfied)                        5=high)                              5=right)                             
+ Trust in government (1=none,        1.000                              .022                                .024                                 .012                                .064                                 -.060                                
+ 5=complete)                                                                                                                                                                                                                                                   
+ Trust in media (1=none, 5=complete) .022                               1.000                               .017                                 .044                                .005                                 .011                                 
+ Trust in science (1=none,           .024                               .017                                1.000                                -.016                               -.033                                .050                                 
+ 5=complete)                                                                                                                                                                                                                                                   
+ Life satisfaction (1=dissatisfied,  .012                               .044                                -.016                                1.000                               .025                                 -.006                                
+ 5=satisfied)                                                                                                                                                                                                                                                  
+ Environmental concern (1=low,       .064                               .005                                -.033                                .025                                1.000                                -.594                                
+ 5=high)                                                                                                                                                                                                                                                       
+ Political orientation (1=left,      -.060                              .011                                .050                                 -.006                               -.594                                1.000                                
+ 5=right)                                                                                                                                                                                                                                                      
 
 Item-Total Statistics
 
-                            Scale Mean if Item Deleted Scale Variance if Item     Corrected Item-Total       Squared Multiple           Cronbach's Alpha if Item   
-                                                       Deleted                    Correlation                Correlation                Deleted                    
- Trust in government        15.98                      5.042                      .034                       .006                       -.326(a)                   
- (1=none, 5=complete)                                                                                                                                              
- Trust in media (1=none,    16.16                      4.998                      .050                       .003                       -.348(a)                   
- 5=complete)                                                                                                                                                       
- Trust in science (1=none,  15.00                      5.403                      .018                       .004                       -.283(a)                   
- 5=complete)                                                                                                                                                       
- Life satisfaction          14.95                      5.076                      .031                       .003                       -.320(a)                   
- (1=dissatisfied,                                                                                                                                                  
- 5=satisfied)                                                                                                                                                      
- Environmental concern      15.02                      6.503                      -.225                      .354                       .046                       
- (1=low, 5=high)                                                                                                                                                   
- Political orientation      15.88                      6.967                      -.275                      .355                       .080                       
- (1=left, 5=right)                                                                                                                                                 
+                                                 Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete)        15.98                      5.042                          .034                             .006                         -.326(a)                         
+ Trust in media (1=none, 5=complete)             16.16                      4.998                          .050                             .003                         -.348(a)                         
+ Trust in science (1=none, 5=complete)           15.00                      5.403                          .018                             .004                         -.283(a)                         
+ Life satisfaction (1=dissatisfied, 5=satisfied) 14.95                      5.076                          .031                             .003                         -.320(a)                         
+ Environmental concern (1=low, 5=high)           15.02                      6.503                          -.225                            .354                         .046                             
+ Political orientation (1=left, 5=right)         15.88                      6.967                          -.275                            .355                         .080                             
 a The value is negative due to a negative average covariance among items. This violates reliability model assumptions. You may want to check item codings.
 
 =========== WEIGHTED / UNGROUPED ===========
 
 =========== Test 2a ===========
 
+=========== Test 2a ===========
+Reliability Analysis: Trust Scale (weighted, ungrouped)
 Reliability
 Scale: Trust Scale
 Reliability Statistics
@@ -152,27 +137,22 @@ Item Statistics
 
 Inter-Item Correlation Matrix
 
-                                     Trust in government (1=none,        Trust in media (1=none, 5=complete) Trust in science (1=none,           
-                                     5=complete)                                                             5=complete)                         
- Trust in government (1=none,        1.000                               .017                                .021                                
- 5=complete)                                                                                                                                     
- Trust in media (1=none, 5=complete) .017                                1.000                               .017                                
- Trust in science (1=none,           .021                                .017                                1.000                               
- 5=complete)                                                                                                                                     
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.000                                    .017                                .021                                  
+ Trust in media (1=none, 5=complete)      .017                                     1.000                               .017                                  
+ Trust in science (1=none, 5=complete)    .021                                     .017                                1.000                                 
 
 Item-Total Statistics
 
-                            Scale Mean if Item Deleted Scale Variance if Item     Corrected Item-Total       Squared Multiple           Cronbach's Alpha if Item   
-                                                       Deleted                    Correlation                Correlation                Deleted                    
- Trust in government        6.06                       2.451                      .026                       .001                       .033                       
- (1=none, 5=complete)                                                                                                                                              
- Trust in media (1=none,    6.25                       2.469                      .023                       .001                       .041                       
- 5=complete)                                                                                                                                                       
- Trust in science (1=none,  5.05                       2.737                      .027                       .001                       .033                       
- 5=complete)                                                                                                                                                       
+                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete) 6.06                       2.451                          .026                             .001                         .033                             
+ Trust in media (1=none, 5=complete)      6.25                       2.469                          .023                             .001                         .041                             
+ Trust in science (1=none, 5=complete)    5.05                       2.737                          .027                             .001                         .033                             
 
 =========== Test 2b ===========
 
+=========== Test 2b ===========
+Reliability Analysis: Attitude Scale (weighted, ungrouped)
 Reliability
 Scale: Attitude Scale
 Reliability Statistics
@@ -190,29 +170,23 @@ Item Statistics
 
 Inter-Item Correlation Matrix
 
-                                       Life satisfaction (1=dissatisfied,    Environmental concern (1=low, 5=high) Political orientation (1=left,        
-                                       5=satisfied)                                                                5=right)                              
- Life satisfaction (1=dissatisfied,    1.000                                 .002                                  -.001                                 
- 5=satisfied)                                                                                                                                            
- Environmental concern (1=low, 5=high) .002                                  1.000                                 -.586                                 
- Political orientation (1=left,        -.001                                 -.586                                 1.000                                 
- 5=right)                                                                                                                                                
+                                                 Life satisfaction (1=dissatisfied, 5=satisfied) Environmental concern (1=low, 5=high) Political orientation (1=left, 5=right) 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           .002                                  -.001                                   
+ Environmental concern (1=low, 5=high)           .002                                            1.000                                 -.586                                   
+ Political orientation (1=left, 5=right)         -.001                                           -.586                                 1.000                                   
 
 Item-Total Statistics
 
-                            Scale Mean if Item Deleted Scale Variance if Item     Corrected Item-Total       Squared Multiple           Cronbach's Alpha if Item   
-                                                       Deleted                    Correlation                Correlation                Deleted                    
- Life satisfaction          6.31                       1.077                      .002                       6.37E-006                  -2.799(a)                  
- (1=dissatisfied,                                                                                                                                                  
- 5=satisfied)                                                                                                                                                      
- Environmental concern      6.34                       2.520                      -.398                      .343                       -.002(a)                   
- (1=low, 5=high)                                                                                                                                                   
- Political orientation      7.20                       2.762                      -.419                      .343                       .005                       
- (1=left, 5=right)                                                                                                                                                 
+                                                 Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 6.31                       1.077                          .002                             6.37E-006                    -2.799(a)                        
+ Environmental concern (1=low, 5=high)           6.34                       2.520                          -.398                            .343                         -.002(a)                         
+ Political orientation (1=left, 5=right)         7.20                       2.762                          -.419                            .343                         .005                             
 a The value is negative due to a negative average covariance among items. This violates reliability model assumptions. You may want to check item codings.
 
 =========== Test 2c ===========
 
+=========== Test 2c ===========
+Reliability Analysis: Full Scale (weighted, ungrouped)
 Reliability
 Scale: Full Scale
 Reliability Statistics
@@ -233,43 +207,37 @@ Item Statistics
 
 Inter-Item Correlation Matrix
 
-                                     Trust in government (1=none,        Trust in media (1=none, 5=complete) Trust in science (1=none,           Life satisfaction (1=dissatisfied,  Environmental concern (1=low,       Political orientation (1=left,      
-                                     5=complete)                                                             5=complete)                         5=satisfied)                        5=high)                             5=right)                            
- Trust in government (1=none,        1.000                               .024                                .025                                .017                                .067                                -.061                               
- 5=complete)                                                                                                                                                                                                                                                 
- Trust in media (1=none, 5=complete) .024                                1.000                               .020                                .043                                .002                                .013                                
- Trust in science (1=none,           .025                                .020                                1.000                               -.021                               -.036                               .054                                
- 5=complete)                                                                                                                                                                                                                                                 
- Life satisfaction (1=dissatisfied,  .017                                .043                                -.021                               1.000                               .025                                -.010                               
- 5=satisfied)                                                                                                                                                                                                                                                
- Environmental concern (1=low,       .067                                .002                                -.036                               .025                                1.000                               -.591                               
- 5=high)                                                                                                                                                                                                                                                     
- Political orientation (1=left,      -.061                               .013                                .054                                -.010                               -.591                               1.000                               
- 5=right)                                                                                                                                                                                                                                                    
+                                     Trust in government (1=none,       Trust in media (1=none, 5=complete) Trust in science (1=none,            Life satisfaction (1=dissatisfied,  Environmental concern (1=low,        Political orientation (1=left,       
+                                     5=complete)                                                            5=complete)                          5=satisfied)                        5=high)                              5=right)                             
+ Trust in government (1=none,        1.000                              .024                                .025                                 .017                                .067                                 -.061                                
+ 5=complete)                                                                                                                                                                                                                                                   
+ Trust in media (1=none, 5=complete) .024                               1.000                               .020                                 .043                                .002                                 .013                                 
+ Trust in science (1=none,           .025                               .020                                1.000                                -.021                               -.036                                .054                                 
+ 5=complete)                                                                                                                                                                                                                                                   
+ Life satisfaction (1=dissatisfied,  .017                               .043                                -.021                                1.000                               .025                                 -.010                                
+ 5=satisfied)                                                                                                                                                                                                                                                  
+ Environmental concern (1=low,       .067                               .002                                -.036                                .025                                1.000                                -.591                                
+ 5=high)                                                                                                                                                                                                                                                       
+ Political orientation (1=left,      -.061                              .013                                .054                                 -.010                               -.591                                1.000                                
+ 5=right)                                                                                                                                                                                                                                                      
 
 Item-Total Statistics
 
-                            Scale Mean if Item Deleted Scale Variance if Item     Corrected Item-Total       Squared Multiple           Cronbach's Alpha if Item   
-                                                       Deleted                    Correlation                Correlation                Deleted                    
- Trust in government        15.99                      5.037                      .039                       .007                       -.326(a)                   
- (1=none, 5=complete)                                                                                                                                              
- Trust in media (1=none,    16.17                      5.006                      .051                       .003                       -.343(a)                   
- 5=complete)                                                                                                                                                       
- Trust in science (1=none,  15.01                      5.417                      .019                       .005                       -.278(a)                   
- 5=complete)                                                                                                                                                       
- Life satisfaction          14.96                      5.105                      .030                       .003                       -.311(a)                   
- (1=dissatisfied,                                                                                                                                                  
- 5=satisfied)                                                                                                                                                      
- Environmental concern      15.03                      6.525                      -.224                      .351                       .050                       
- (1=low, 5=high)                                                                                                                                                   
- Political orientation      15.89                      6.973                      -.273                      .351                       .081                       
- (1=left, 5=right)                                                                                                                                                 
+                                                 Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete)        15.99                      5.037                          .039                             .007                         -.326(a)                         
+ Trust in media (1=none, 5=complete)             16.17                      5.006                          .051                             .003                         -.343(a)                         
+ Trust in science (1=none, 5=complete)           15.01                      5.417                          .019                             .005                         -.278(a)                         
+ Life satisfaction (1=dissatisfied, 5=satisfied) 14.96                      5.105                          .030                             .003                         -.311(a)                         
+ Environmental concern (1=low, 5=high)           15.03                      6.525                          -.224                            .351                         .050                             
+ Political orientation (1=left, 5=right)         15.89                      6.973                          -.273                            .351                         .081                             
 a The value is negative due to a negative average covariance among items. This violates reliability model assumptions. You may want to check item codings.
 
 =========== UNWEIGHTED / GROUPED ===========
 
 =========== Test 3a ===========
 
+=========== Test 3a ===========
+Reliability Analysis: Trust Scale (unweighted, grouped by region)
 Reliability
 Scale: Trust Scale
 Reliability Statistics
@@ -290,50 +258,29 @@ Item Statistics
 
 Inter-Item Correlation Matrix
 
- Region (East/West)                             Trust in government         Trust in media (1=none,     Trust in science (1=none,   
-                                                (1=none, 5=complete)        5=complete)                 5=complete)                 
- East               Trust in government         1.000                       -.017                       .001                        
-                    (1=none, 5=complete)                                                                                            
-                    Trust in media (1=none,     -.017                       1.000                       .060                        
-                    5=complete)                                                                                                     
-                    Trust in science (1=none,   .001                        .060                        1.000                       
-                    5=complete)                                                                                                     
- West               Trust in government         1.000                       .021                        .025                        
-                    (1=none, 5=complete)                                                                                            
-                    Trust in media (1=none,     .021                        1.000                       .005                        
-                    5=complete)                                                                                                     
-                    Trust in science (1=none,   .025                        .005                        1.000                       
-                    5=complete)                                                                                                     
+ Region (East/West)                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ East               Trust in government (1=none, 5=complete) 1.000                                    -.017                               .001                                  
+                    Trust in media (1=none, 5=complete)      -.017                                    1.000                               .060                                  
+                    Trust in science (1=none, 5=complete)    .001                                     .060                                1.000                                 
+ West               Trust in government (1=none, 5=complete) 1.000                                    .021                                .025                                  
+                    Trust in media (1=none, 5=complete)      .021                                     1.000                               .005                                  
+                    Trust in science (1=none, 5=complete)    .025                                     .005                                1.000                                 
 
 Item-Total Statistics
 
- Region (East/West)                    Scale Mean if Item Scale Variance if  Corrected          Squared Multiple   Cronbach's Alpha   
-                                       Deleted            Item Deleted       Item-Total         Correlation        if Item Deleted    
-                                                                             Correlation                                              
- East               Trust in           6.06               2.339              -.012              .000               .112               
-                    government                                                                                                        
-                    (1=none,                                                                                                          
-                    5=complete)                                                                                                       
-                    Trust in media     6.28               2.378              .026               .004               .002               
-                    (1=none,                                                                                                          
-                    5=complete)                                                                                                       
-                    Trust in science   5.01               2.503              .042               .004               -.035(a)           
-                    (1=none,                                                                                                          
-                    5=complete)                                                                                                       
- West               Trust in           6.05               2.467              .032               .001               .010               
-                    government                                                                                                        
-                    (1=none,                                                                                                          
-                    5=complete)                                                                                                       
-                    Trust in media     6.24               2.491              .019               .000               .049               
-                    (1=none,                                                                                                          
-                    5=complete)                                                                                                       
-                    Trust in science   5.06               2.779              .021               .001               .041               
-                    (1=none,                                                                                                          
-                    5=complete)                                                                                                       
+ Region (East/West)                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ East               Trust in government (1=none, 5=complete) 6.06                       2.339                          -.012                            .000                         .112                             
+                    Trust in media (1=none, 5=complete)      6.28                       2.378                          .026                             .004                         .002                             
+                    Trust in science (1=none, 5=complete)    5.01                       2.503                          .042                             .004                         -.035(a)                         
+ West               Trust in government (1=none, 5=complete) 6.05                       2.467                          .032                             .001                         .010                             
+                    Trust in media (1=none, 5=complete)      6.24                       2.491                          .019                             .000                         .049                             
+                    Trust in science (1=none, 5=complete)    5.06                       2.779                          .021                             .001                         .041                             
 a The value is negative due to a negative average covariance among items. This violates reliability model assumptions. You may want to check item codings.
 
 =========== Test 3b ===========
 
+=========== Test 3b ===========
+Reliability Analysis: Attitude Scale (unweighted, grouped by region)
 Reliability
 Scale: Attitude Scale
 Reliability Statistics
@@ -355,53 +302,31 @@ Item Statistics
 
 Inter-Item Correlation Matrix
 
- Region (East/West)                             Life satisfaction           Environmental concern       Political orientation       
-                                                (1=dissatisfied,            (1=low, 5=high)             (1=left, 5=right)           
-                                                5=satisfied)                                                                        
- East               Life satisfaction           1.000                       .014                        .016                        
-                    (1=dissatisfied,                                                                                                
-                    5=satisfied)                                                                                                    
-                    Environmental concern       .014                        1.000                       -.606                       
-                    (1=low, 5=high)                                                                                                 
-                    Political orientation       .016                        -.606                       1.000                       
-                    (1=left, 5=right)                                                                                               
- West               Life satisfaction           1.000                       -.001                       -.002                       
-                    (1=dissatisfied,                                                                                                
-                    5=satisfied)                                                                                                    
-                    Environmental concern       -.001                       1.000                       -.584                       
-                    (1=low, 5=high)                                                                                                 
-                    Political orientation       -.002                       -.584                       1.000                       
-                    (1=left, 5=right)                                                                                               
+ Region (East/West)                                                 Life satisfaction (1=dissatisfied, 5=satisfied) Environmental concern (1=low, 5=high) Political orientation (1=left, 5=right) 
+ East               Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           .014                                  .016                                    
+                    Environmental concern (1=low, 5=high)           .014                                            1.000                                 -.606                                   
+                    Political orientation (1=left, 5=right)         .016                                            -.606                                 1.000                                   
+ West               Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.001                                 -.002                                   
+                    Environmental concern (1=low, 5=high)           -.001                                           1.000                                 -.584                                   
+                    Political orientation (1=left, 5=right)         -.002                                           -.584                                 1.000                                   
 
 Item-Total Statistics
 
- Region (East/West)                    Scale Mean if Item Scale Variance if  Corrected          Squared Multiple   Cronbach's Alpha   
-                                       Deleted            Item Deleted       Item-Total         Correlation        if Item Deleted    
-                                                                             Correlation                                              
- East               Life satisfaction  6.32               1.028              .034               .001               -3.049(a)          
-                    (1=dissatisfied,                                                                                                  
-                    5=satisfied)                                                                                                      
-                    Environmental      6.34               2.713              -.390              .368               .032               
-                    concern (1=low,                                                                                                   
-                    5=high)                                                                                                           
-                    Political          7.20               2.942              -.409              .368               .029               
-                    orientation                                                                                                       
-                    (1=left, 5=right)                                                                                                 
- West               Life satisfaction  6.30               1.083              -.003              1.08E-005          -2.780(a)          
-                    (1=dissatisfied,                                                                                                  
-                    5=satisfied)                                                                                                      
-                    Environmental      6.34               2.486              -.402              .341               -.004(a)           
-                    concern (1=low,                                                                                                   
-                    5=high)                                                                                                           
-                    Political          7.20               2.729              -.422              .341               -.002(a)           
-                    orientation                                                                                                       
-                    (1=left, 5=right)                                                                                                 
+ Region (East/West)                                                 Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ East               Life satisfaction (1=dissatisfied, 5=satisfied) 6.32                       1.028                          .034                             .001                         -3.049(a)                        
+                    Environmental concern (1=low, 5=high)           6.34                       2.713                          -.390                            .368                         .032                             
+                    Political orientation (1=left, 5=right)         7.20                       2.942                          -.409                            .368                         .029                             
+ West               Life satisfaction (1=dissatisfied, 5=satisfied) 6.30                       1.083                          -.003                            1.08E-005                    -2.780(a)                        
+                    Environmental concern (1=low, 5=high)           6.34                       2.486                          -.402                            .341                         -.004(a)                         
+                    Political orientation (1=left, 5=right)         7.20                       2.729                          -.422                            .341                         -.002(a)                         
 a The value is negative due to a negative average covariance among items. This violates reliability model assumptions. You may want to check item codings.
 
 =========== WEIGHTED / GROUPED ===========
 
 =========== Test 4a ===========
 
+=========== Test 4a ===========
+Reliability Analysis: Trust Scale (weighted, grouped by region)
 Reliability
 Scale: Trust Scale
 Reliability Statistics
@@ -422,50 +347,29 @@ Item Statistics
 
 Inter-Item Correlation Matrix
 
- Region (East/West)                             Trust in government         Trust in media (1=none,     Trust in science (1=none,   
-                                                (1=none, 5=complete)        5=complete)                 5=complete)                 
- East               Trust in government         1.000                       -.014                       .016                        
-                    (1=none, 5=complete)                                                                                            
-                    Trust in media (1=none,     -.014                       1.000                       .068                        
-                    5=complete)                                                                                                     
-                    Trust in science (1=none,   .016                        .068                        1.000                       
-                    5=complete)                                                                                                     
- West               Trust in government         1.000                       .024                        .023                        
-                    (1=none, 5=complete)                                                                                            
-                    Trust in media (1=none,     .024                        1.000                       .006                        
-                    5=complete)                                                                                                     
-                    Trust in science (1=none,   .023                        .006                        1.000                       
-                    5=complete)                                                                                                     
+ Region (East/West)                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ East               Trust in government (1=none, 5=complete) 1.000                                    -.014                               .016                                  
+                    Trust in media (1=none, 5=complete)      -.014                                    1.000                               .068                                  
+                    Trust in science (1=none, 5=complete)    .016                                     .068                                1.000                                 
+ West               Trust in government (1=none, 5=complete) 1.000                                    .024                                .023                                  
+                    Trust in media (1=none, 5=complete)      .024                                     1.000                               .006                                  
+                    Trust in science (1=none, 5=complete)    .023                                     .006                                1.000                                 
 
 Item-Total Statistics
 
- Region (East/West)                    Scale Mean if Item Scale Variance if  Corrected          Squared Multiple   Cronbach's Alpha   
-                                       Deleted            Item Deleted       Item-Total         Correlation        if Item Deleted    
-                                                                             Correlation                                              
- East               Trust in           6.06               2.356              .000               .000               .127               
-                    government                                                                                                        
-                    (1=none,                                                                                                          
-                    5=complete)                                                                                                       
-                    Trust in media     6.27               2.412              .034               .005               .030               
-                    (1=none,                                                                                                          
-                    5=complete)                                                                                                       
-                    Trust in science   5.01               2.517              .058               .005               -.028(a)           
-                    (1=none,                                                                                                          
-                    5=complete)                                                                                                       
- West               Trust in           6.06               2.477              .033               .001               .011               
-                    government                                                                                                        
-                    (1=none,                                                                                                          
-                    5=complete)                                                                                                       
-                    Trust in media     6.24               2.485              .021               .001               .044               
-                    (1=none,                                                                                                          
-                    5=complete)                                                                                                       
-                    Trust in science   5.07               2.795              .020               .001               .047               
-                    (1=none,                                                                                                          
-                    5=complete)                                                                                                       
+ Region (East/West)                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ East               Trust in government (1=none, 5=complete) 6.06                       2.356                          .000                             .000                         .127                             
+                    Trust in media (1=none, 5=complete)      6.27                       2.412                          .034                             .005                         .030                             
+                    Trust in science (1=none, 5=complete)    5.01                       2.517                          .058                             .005                         -.028(a)                         
+ West               Trust in government (1=none, 5=complete) 6.06                       2.477                          .033                             .001                         .011                             
+                    Trust in media (1=none, 5=complete)      6.24                       2.485                          .021                             .001                         .044                             
+                    Trust in science (1=none, 5=complete)    5.07                       2.795                          .020                             .001                         .047                             
 a The value is negative due to a negative average covariance among items. This violates reliability model assumptions. You may want to check item codings.
 
 =========== Test 4b ===========
 
+=========== Test 4b ===========
+Reliability Analysis: Attitude Scale (weighted, grouped by region)
 Reliability
 Scale: Attitude Scale
 Reliability Statistics
@@ -487,46 +391,22 @@ Item Statistics
 
 Inter-Item Correlation Matrix
 
- Region (East/West)                             Life satisfaction           Environmental concern       Political orientation       
-                                                (1=dissatisfied,            (1=low, 5=high)             (1=left, 5=right)           
-                                                5=satisfied)                                                                        
- East               Life satisfaction           1.000                       .012                        .011                        
-                    (1=dissatisfied,                                                                                                
-                    5=satisfied)                                                                                                    
-                    Environmental concern       .012                        1.000                       -.606                       
-                    (1=low, 5=high)                                                                                                 
-                    Political orientation       .011                        -.606                       1.000                       
-                    (1=left, 5=right)                                                                                               
- West               Life satisfaction           1.000                       .000                        -.004                       
-                    (1=dissatisfied,                                                                                                
-                    5=satisfied)                                                                                                    
-                    Environmental concern       .000                        1.000                       -.580                       
-                    (1=low, 5=high)                                                                                                 
-                    Political orientation       -.004                       -.580                       1.000                       
-                    (1=left, 5=right)                                                                                               
+ Region (East/West)                                                 Life satisfaction (1=dissatisfied, 5=satisfied) Environmental concern (1=low, 5=high) Political orientation (1=left, 5=right) 
+ East               Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           .012                                  .011                                    
+                    Environmental concern (1=low, 5=high)           .012                                            1.000                                 -.606                                   
+                    Political orientation (1=left, 5=right)         .011                                            -.606                                 1.000                                   
+ West               Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           .000                                  -.004                                   
+                    Environmental concern (1=low, 5=high)           .000                                            1.000                                 -.580                                   
+                    Political orientation (1=left, 5=right)         -.004                                           -.580                                 1.000                                   
 
 Item-Total Statistics
 
- Region (East/West)                    Scale Mean if Item Scale Variance if  Corrected          Squared Multiple   Cronbach's Alpha   
-                                       Deleted            Item Deleted       Item-Total         Correlation        if Item Deleted    
-                                                                             Correlation                                              
- East               Life satisfaction  6.33               1.033              .025               .001               -3.047(a)          
-                    (1=dissatisfied,                                                                                                  
-                    5=satisfied)                                                                                                      
-                    Environmental      6.35               2.686              -.394              .368               .021               
-                    concern (1=low,                                                                                                   
-                    5=high)                                                                                                           
-                    Political          7.21               2.934              -.415              .368               .024               
-                    orientation                                                                                                       
-                    (1=left, 5=right)                                                                                                 
- West               Life satisfaction  6.31               1.089              -.004              2.76E-005          -2.741(a)          
-                    (1=dissatisfied,                                                                                                  
-                    5=satisfied)                                                                                                      
-                    Environmental      6.34               2.480              -.400              .337               -.009(a)           
-                    concern (1=low,                                                                                                   
-                    5=high)                                                                                                           
-                    Political          7.20               2.721              -.420              .337               -2.13E-005(a)      
-                    orientation                                                                                                       
-                    (1=left, 5=right)                                                                                                 
+ Region (East/West)                                                 Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ East               Life satisfaction (1=dissatisfied, 5=satisfied) 6.33                       1.033                          .025                             .001                         -3.047(a)                        
+                    Environmental concern (1=low, 5=high)           6.35                       2.686                          -.394                            .368                         .021                             
+                    Political orientation (1=left, 5=right)         7.21                       2.934                          -.415                            .368                         .024                             
+ West               Life satisfaction (1=dissatisfied, 5=satisfied) 6.31                       1.089                          -.004                            2.76E-005                    -2.741(a)                        
+                    Environmental concern (1=low, 5=high)           6.34                       2.480                          -.400                            .337                         -.009(a)                         
+                    Political orientation (1=left, 5=right)         7.20                       2.721                          -.420                            .337                         -2.13E-005(a)                    
 a The value is negative due to a negative average covariance among items. This violates reliability model assumptions. You may want to check item codings.
 

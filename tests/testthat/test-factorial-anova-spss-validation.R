@@ -30,7 +30,7 @@ library(mariposa)
 spss_values <- list(
   test_1a_life_gender_region = list(
     rows = list(
-      "Corrected Model"  = list(ss = 3.311,    df = 3L,    ms = 1.104,    f = 0.830,    p = 0.477, eta2 = 0.001),    # factorial_anova_output.txt:61
+      "Corrected Model"  = list(ss = 3.311,    df = 3L,    ms = 1.104,    f = 0.830,    p = 0.477, eta2 = 0.001),    # factorial_anova_output.txt:40
       "Intercept"        = list(ss = 19718.320, df = 1L,   ms = 19718.320, f = 14828.083, p = "<.001", eta2 = 0.860),
       "gender"           = list(ss = 0.006,    df = 1L,    ms = 0.006,    f = 0.005,    p = 0.946, eta2 = 0.000),
       "region"           = list(ss = 0.025,    df = 1L,    ms = 0.025,    f = 0.019,    p = 0.891, eta2 = 0.000),
@@ -108,22 +108,22 @@ spss_values$unweighted <- list(
     dv = "life_satisfaction", between = c("gender", "region"),
     # Between-Subjects Factors: factor, level, N
     bsf = list(
-      c("gender", "Male", "1149"),  # factorial_anova_output.txt:27
-      c("gender", "Female", "1272"),  # factorial_anova_output.txt:28
-      c("region", "East", "465"),  # factorial_anova_output.txt:29
-      c("region", "West", "1956")   # factorial_anova_output.txt:30
+      c("gender", "Male", "1149"),  # factorial_anova_output.txt:5
+      c("gender", "Female", "1272"),  # factorial_anova_output.txt:6
+      c("region", "East", "465"),  # factorial_anova_output.txt:7
+      c("region", "West", "1956")   # factorial_anova_output.txt:8
     ),
     # Descriptive Statistics: gender, region, Mean, Std. Deviation, N
     cells = list(
-      c("Male", "East", "3.65", "1.209", "228"),  # factorial_anova_output.txt:36
-      c("Male", "West", "3.59", "1.154", "921"),  # factorial_anova_output.txt:37
-      c("Female", "East", "3.59", "1.206", "237"),  # factorial_anova_output.txt:39
-      c("Female", "West", "3.67", "1.127", "1035")   # factorial_anova_output.txt:40
+      c("Male", "East", "3.65", "1.209", "228"),  # factorial_anova_output.txt:14
+      c("Male", "West", "3.59", "1.154", "921"),  # factorial_anova_output.txt:15
+      c("Female", "East", "3.59", "1.206", "237"),  # factorial_anova_output.txt:17
+      c("Female", "West", "3.67", "1.127", "1035")   # factorial_anova_output.txt:18
     ),
-    levene_mean   = c("1.586", "3", "2417", ".191"),  # factorial_anova_output.txt:49
-    levene_median = c("1.405", "3", "2417", ".240"),  # factorial_anova_output.txt:50
+    levene_mean   = c("1.586", "3", "2417", ".191"),  # factorial_anova_output.txt:27
+    levene_median = c("1.405", "3", "2417", ".240"),  # factorial_anova_output.txt:28
     # (Type III table: asserted by the Test 1a block above)
-    r2 = c(".001", ".000")  # factorial_anova_output.txt:69
+    r2 = c(".001", ".000")  # factorial_anova_output.txt:48
   ),
 
   # ---- Test 1b: UNIANOVA income BY gender education
@@ -131,38 +131,38 @@ spss_values$unweighted <- list(
     dv = "income", between = c("gender", "education"),
     # Between-Subjects Factors: factor, level, N
     bsf = list(
-      c("gender", "Male", "1046"),  # factorial_anova_output.txt:97
-      c("gender", "Female", "1140"),  # factorial_anova_output.txt:98
-      c("education", "Basic Secondary", "735"),  # factorial_anova_output.txt:99
-      c("education", "Intermediate Secondary", "548"),  # factorial_anova_output.txt:100
-      c("education", "Academic Secondary", "548"),  # factorial_anova_output.txt:101
-      c("education", "University", "355")   # factorial_anova_output.txt:102
+      c("gender", "Male", "1046"),  # factorial_anova_output.txt:54
+      c("gender", "Female", "1140"),  # factorial_anova_output.txt:55
+      c("education", "Basic Secondary", "735"),  # factorial_anova_output.txt:56
+      c("education", "Intermediate Secondary", "548"),  # factorial_anova_output.txt:57
+      c("education", "Academic Secondary", "548"),  # factorial_anova_output.txt:58
+      c("education", "University", "355")   # factorial_anova_output.txt:59
     ),
     # Descriptive Statistics: gender, education, Mean, Std. Deviation, N
     cells = list(
-      c("Male", "Basic Secondary", "2803.4286", "774.95889", "350"),  # factorial_anova_output.txt:108
-      c("Male", "Intermediate Secondary", "3574.0891", "996.64920", "247"),  # factorial_anova_output.txt:109
-      c("Male", "Academic Secondary", "4246.4539", "1180.77942", "282"),  # factorial_anova_output.txt:110
-      c("Male", "University", "5318.5629", "1718.80537", "167"),  # factorial_anova_output.txt:111
-      c("Female", "Basic Secondary", "2718.7013", "795.83118", "385"),  # factorial_anova_output.txt:113
-      c("Female", "Intermediate Secondary", "3607.6412", "996.21354", "301"),  # factorial_anova_output.txt:114
-      c("Female", "Academic Secondary", "4200.3759", "1178.11804", "266"),  # factorial_anova_output.txt:115
-      c("Female", "University", "5353.7234", "1612.26481", "188")   # factorial_anova_output.txt:116
+      c("Male", "Basic Secondary", "2803.4286", "774.95889", "350"),  # factorial_anova_output.txt:65
+      c("Male", "Intermediate Secondary", "3574.0891", "996.64920", "247"),  # factorial_anova_output.txt:66
+      c("Male", "Academic Secondary", "4246.4539", "1180.77942", "282"),  # factorial_anova_output.txt:67
+      c("Male", "University", "5318.5629", "1718.80537", "167"),  # factorial_anova_output.txt:68
+      c("Female", "Basic Secondary", "2718.7013", "795.83118", "385"),  # factorial_anova_output.txt:70
+      c("Female", "Intermediate Secondary", "3607.6412", "996.21354", "301"),  # factorial_anova_output.txt:71
+      c("Female", "Academic Secondary", "4200.3759", "1178.11804", "266"),  # factorial_anova_output.txt:72
+      c("Female", "University", "5353.7234", "1612.26481", "188")   # factorial_anova_output.txt:73
     ),
-    levene_mean   = c("44.988", "7", "2178", ".000"),  # factorial_anova_output.txt:127
-    levene_median = c("44.534", "7", "2178", ".000"),  # factorial_anova_output.txt:128
+    levene_mean   = c("44.988", "7", "2178", ".000"),  # factorial_anova_output.txt:84
+    levene_median = c("44.534", "7", "2178", ".000"),  # factorial_anova_output.txt:85
     # Tests of Between-Subjects Effects: source, SS, df, MS, F, Sig., partial eta^2
     effects = list(
-      c("Corrected Model", "1754652069.848", "7", "250664581.407", "199.909", ".000", ".391"),  # factorial_anova_output.txt:139
-      c("Intercept", "32212607064.511", "1", "32212607064.511", "25690.075", ".000", ".922"),  # factorial_anova_output.txt:140
-      c("gender", "122637.601", "1", "122637.601", ".098", ".755", ".000"),  # factorial_anova_output.txt:141
-      c("education", "1743617622.524", "3", "581205874.175", "463.521", ".000", ".390"),  # factorial_anova_output.txt:142
-      c("gender * education", "1499440.759", "3", "499813.586", ".399", ".754", ".001"),  # factorial_anova_output.txt:143
-      c("Error", "2730979096.667", "2178", "1253893.066"),  # factorial_anova_output.txt:144
-      c("Total", "35290790000.000", "2186"),  # factorial_anova_output.txt:145
-      c("Corrected Total", "4485631166.515", "2185")   # factorial_anova_output.txt:146
+      c("Corrected Model", "1754652069.848", "7", "250664581.407", "199.909", ".000", ".391"),  # factorial_anova_output.txt:97
+      c("Intercept", "32212607064.511", "1", "32212607064.511", "25690.075", ".000", ".922"),  # factorial_anova_output.txt:98
+      c("gender", "122637.601", "1", "122637.601", ".098", ".755", ".000"),  # factorial_anova_output.txt:99
+      c("education", "1743617622.524", "3", "581205874.175", "463.521", ".000", ".390"),  # factorial_anova_output.txt:100
+      c("gender * education", "1499440.759", "3", "499813.586", ".399", ".754", ".001"),  # factorial_anova_output.txt:101
+      c("Error", "2730979096.667", "2178", "1253893.066"),  # factorial_anova_output.txt:102
+      c("Total", "35290790000.000", "2186"),  # factorial_anova_output.txt:103
+      c("Corrected Total", "4485631166.515", "2185")   # factorial_anova_output.txt:104
     ),
-    r2 = c(".391", ".389")  # factorial_anova_output.txt:147
+    r2 = c(".391", ".389")  # factorial_anova_output.txt:105
   ),
 
   # ---- Test 1c: UNIANOVA trust_government BY gender region
@@ -170,32 +170,32 @@ spss_values$unweighted <- list(
     dv = "trust_government", between = c("gender", "region"),
     # Between-Subjects Factors: factor, level, N
     bsf = list(
-      c("gender", "Male", "1123"),  # factorial_anova_output.txt:175
-      c("gender", "Female", "1231"),  # factorial_anova_output.txt:176
-      c("region", "East", "460"),  # factorial_anova_output.txt:177
-      c("region", "West", "1894")   # factorial_anova_output.txt:178
+      c("gender", "Male", "1123"),  # factorial_anova_output.txt:111
+      c("gender", "Female", "1231"),  # factorial_anova_output.txt:112
+      c("region", "East", "460"),  # factorial_anova_output.txt:113
+      c("region", "West", "1894")   # factorial_anova_output.txt:114
     ),
     # Descriptive Statistics: gender, region, Mean, Std. Deviation, N
     cells = list(
-      c("Male", "East", "2.57", "1.172", "223"),  # factorial_anova_output.txt:184
-      c("Male", "West", "2.61", "1.189", "900"),  # factorial_anova_output.txt:185
-      c("Female", "East", "2.65", "1.168", "237"),  # factorial_anova_output.txt:187
-      c("Female", "West", "2.63", "1.138", "994")   # factorial_anova_output.txt:188
+      c("Male", "East", "2.57", "1.172", "223"),  # factorial_anova_output.txt:120
+      c("Male", "West", "2.61", "1.189", "900"),  # factorial_anova_output.txt:121
+      c("Female", "East", "2.65", "1.168", "237"),  # factorial_anova_output.txt:123
+      c("Female", "West", "2.63", "1.138", "994")   # factorial_anova_output.txt:124
     ),
-    levene_mean   = c("1.241", "3", "2350", ".293"),  # factorial_anova_output.txt:197
-    levene_median = c(".773", "3", "2350", ".509"),  # factorial_anova_output.txt:198
+    levene_mean   = c("1.241", "3", "2350", ".293"),  # factorial_anova_output.txt:133
+    levene_median = c(".773", "3", "2350", ".509"),  # factorial_anova_output.txt:134
     # Tests of Between-Subjects Effects: source, SS, df, MS, F, Sig., partial eta^2
     effects = list(
-      c("Corrected Model", "1.086", "3", ".362", ".267", ".849", ".000"),  # factorial_anova_output.txt:209
-      c("Intercept", "10112.993", "1", "10112.993", "7466.042", ".000", ".761"),  # factorial_anova_output.txt:210
-      c("gender", "1.004", "1", "1.004", ".741", ".389", ".000"),  # factorial_anova_output.txt:211
-      c("region", ".091", "1", ".091", ".067", ".796", ".000"),  # factorial_anova_output.txt:212
-      c("gender * region", ".394", "1", ".394", ".291", ".590", ".000"),  # factorial_anova_output.txt:213
-      c("Error", "3183.150", "2350", "1.355"),  # factorial_anova_output.txt:214
-      c("Total", "19351.000", "2354"),  # factorial_anova_output.txt:215
-      c("Corrected Total", "3184.237", "2353")   # factorial_anova_output.txt:216
+      c("Corrected Model", "1.086", "3", ".362", ".267", ".849", ".000"),  # factorial_anova_output.txt:146
+      c("Intercept", "10112.993", "1", "10112.993", "7466.042", ".000", ".761"),  # factorial_anova_output.txt:147
+      c("gender", "1.004", "1", "1.004", ".741", ".389", ".000"),  # factorial_anova_output.txt:148
+      c("region", ".091", "1", ".091", ".067", ".796", ".000"),  # factorial_anova_output.txt:149
+      c("gender * region", ".394", "1", ".394", ".291", ".590", ".000"),  # factorial_anova_output.txt:150
+      c("Error", "3183.150", "2350", "1.355"),  # factorial_anova_output.txt:151
+      c("Total", "19351.000", "2354"),  # factorial_anova_output.txt:152
+      c("Corrected Total", "3184.237", "2353")   # factorial_anova_output.txt:153
     ),
-    r2 = c(".000", "-.001")  # factorial_anova_output.txt:217
+    r2 = c(".000", "-.001")  # factorial_anova_output.txt:154
   ),
 
   # ---- Test 3a: UNIANOVA life_satisfaction BY gender region education
@@ -203,52 +203,52 @@ spss_values$unweighted <- list(
     dv = "life_satisfaction", between = c("gender", "region", "education"),
     # Between-Subjects Factors: factor, level, N
     bsf = list(
-      c("gender", "Male", "1149"),  # factorial_anova_output.txt:395
-      c("gender", "Female", "1272"),  # factorial_anova_output.txt:396
-      c("region", "East", "465"),  # factorial_anova_output.txt:397
-      c("region", "West", "1956"),  # factorial_anova_output.txt:398
-      c("education", "Basic Secondary", "809"),  # factorial_anova_output.txt:399
-      c("education", "Intermediate Secondary", "618"),  # factorial_anova_output.txt:400
-      c("education", "Academic Secondary", "607"),  # factorial_anova_output.txt:401
-      c("education", "University", "387")   # factorial_anova_output.txt:402
+      c("gender", "Male", "1149"),  # factorial_anova_output.txt:264
+      c("gender", "Female", "1272"),  # factorial_anova_output.txt:265
+      c("region", "East", "465"),  # factorial_anova_output.txt:266
+      c("region", "West", "1956"),  # factorial_anova_output.txt:267
+      c("education", "Basic Secondary", "809"),  # factorial_anova_output.txt:268
+      c("education", "Intermediate Secondary", "618"),  # factorial_anova_output.txt:269
+      c("education", "Academic Secondary", "607"),  # factorial_anova_output.txt:270
+      c("education", "University", "387")   # factorial_anova_output.txt:271
     ),
     # Descriptive Statistics: gender, region, education, Mean, Std. Deviation, N
     cells = list(
-      c("Male", "East", "Basic Secondary", "3.32", "1.329", "76"),  # factorial_anova_output.txt:408
-      c("Male", "East", "Intermediate Secondary", "3.66", "1.183", "59"),  # factorial_anova_output.txt:409
-      c("Male", "East", "Academic Secondary", "3.86", "1.135", "56"),  # factorial_anova_output.txt:410
-      c("Male", "East", "University", "4.03", ".928", "37"),  # factorial_anova_output.txt:411
-      c("Male", "West", "Basic Secondary", "3.17", "1.212", "306"),  # factorial_anova_output.txt:413
-      c("Male", "West", "Intermediate Secondary", "3.64", "1.135", "222"),  # factorial_anova_output.txt:414
-      c("Male", "West", "Academic Secondary", "3.86", ".981", "249"),  # factorial_anova_output.txt:415
-      c("Male", "West", "University", "3.94", "1.072", "144"),  # factorial_anova_output.txt:416
-      c("Female", "East", "Basic Secondary", "3.29", "1.352", "85"),  # factorial_anova_output.txt:423
-      c("Female", "East", "Intermediate Secondary", "3.62", "1.106", "60"),  # factorial_anova_output.txt:424
-      c("Female", "East", "Academic Secondary", "3.81", "1.047", "54"),  # factorial_anova_output.txt:425
-      c("Female", "East", "University", "3.87", "1.119", "38"),  # factorial_anova_output.txt:426
-      c("Female", "West", "Basic Secondary", "3.18", "1.227", "342"),  # factorial_anova_output.txt:428
-      c("Female", "West", "Intermediate Secondary", "3.77", "1.081", "277"),  # factorial_anova_output.txt:429
-      c("Female", "West", "Academic Secondary", "3.86", ".978", "248"),  # factorial_anova_output.txt:430
-      c("Female", "West", "University", "4.18", ".794", "168")   # factorial_anova_output.txt:431
+      c("Male", "East", "Basic Secondary", "3.32", "1.329", "76"),  # factorial_anova_output.txt:277
+      c("Male", "East", "Intermediate Secondary", "3.66", "1.183", "59"),  # factorial_anova_output.txt:278
+      c("Male", "East", "Academic Secondary", "3.86", "1.135", "56"),  # factorial_anova_output.txt:279
+      c("Male", "East", "University", "4.03", ".928", "37"),  # factorial_anova_output.txt:280
+      c("Male", "West", "Basic Secondary", "3.17", "1.212", "306"),  # factorial_anova_output.txt:282
+      c("Male", "West", "Intermediate Secondary", "3.64", "1.135", "222"),  # factorial_anova_output.txt:283
+      c("Male", "West", "Academic Secondary", "3.86", ".981", "249"),  # factorial_anova_output.txt:284
+      c("Male", "West", "University", "3.94", "1.072", "144"),  # factorial_anova_output.txt:285
+      c("Female", "East", "Basic Secondary", "3.29", "1.352", "85"),  # factorial_anova_output.txt:292
+      c("Female", "East", "Intermediate Secondary", "3.62", "1.106", "60"),  # factorial_anova_output.txt:293
+      c("Female", "East", "Academic Secondary", "3.81", "1.047", "54"),  # factorial_anova_output.txt:294
+      c("Female", "East", "University", "3.87", "1.119", "38"),  # factorial_anova_output.txt:295
+      c("Female", "West", "Basic Secondary", "3.18", "1.227", "342"),  # factorial_anova_output.txt:297
+      c("Female", "West", "Intermediate Secondary", "3.77", "1.081", "277"),  # factorial_anova_output.txt:298
+      c("Female", "West", "Academic Secondary", "3.86", ".978", "248"),  # factorial_anova_output.txt:299
+      c("Female", "West", "University", "4.18", ".794", "168")   # factorial_anova_output.txt:300
     ),
-    levene_mean   = c("7.061", "15", "2405", ".000"),  # factorial_anova_output.txt:457
-    levene_median = c("5.560", "15", "2405", ".000"),  # factorial_anova_output.txt:458
+    levene_mean   = c("7.061", "15", "2405", ".000"),  # factorial_anova_output.txt:326
+    levene_median = c("5.560", "15", "2405", ".000"),  # factorial_anova_output.txt:327
     # Tests of Between-Subjects Effects: source, SS, df, MS, F, Sig., partial eta^2
     effects = list(
-      c("Corrected Model", "258.289", "15", "17.219", "13.995", ".000", ".080"),  # factorial_anova_output.txt:469
-      c("Intercept", "19011.236", "1", "19011.236", "15451.124", ".000", ".865"),  # factorial_anova_output.txt:470
-      c("gender", ".082", "1", ".082", ".067", ".796", ".000"),  # factorial_anova_output.txt:471
-      c("region", ".132", "1", ".132", ".107", ".744", ".000"),  # factorial_anova_output.txt:472
-      c("education", "128.816", "3", "42.939", "34.898", ".000", ".042"),  # factorial_anova_output.txt:473
-      c("gender * region", "2.351", "1", "2.351", "1.911", ".167", ".001"),  # factorial_anova_output.txt:474
-      c("gender * education", ".277", "3", ".092", ".075", ".973", ".000"),  # factorial_anova_output.txt:475
-      c("region * education", "3.326", "3", "1.109", ".901", ".440", ".001"),  # factorial_anova_output.txt:476
-      c("gender * region * education", "1.655", "3", ".552", ".448", ".719", ".001"),  # factorial_anova_output.txt:477
-      c("Error", "2959.139", "2405", "1.230"),  # factorial_anova_output.txt:478
-      c("Total", "35088.000", "2421"),  # factorial_anova_output.txt:479
-      c("Corrected Total", "3217.428", "2420")   # factorial_anova_output.txt:480
+      c("Corrected Model", "258.289", "15", "17.219", "13.995", ".000", ".080"),  # factorial_anova_output.txt:339
+      c("Intercept", "19011.236", "1", "19011.236", "15451.124", ".000", ".865"),  # factorial_anova_output.txt:340
+      c("gender", ".082", "1", ".082", ".067", ".796", ".000"),  # factorial_anova_output.txt:341
+      c("region", ".132", "1", ".132", ".107", ".744", ".000"),  # factorial_anova_output.txt:342
+      c("education", "128.816", "3", "42.939", "34.898", ".000", ".042"),  # factorial_anova_output.txt:343
+      c("gender * region", "2.351", "1", "2.351", "1.911", ".167", ".001"),  # factorial_anova_output.txt:344
+      c("gender * education", ".277", "3", ".092", ".075", ".973", ".000"),  # factorial_anova_output.txt:345
+      c("region * education", "3.326", "3", "1.109", ".901", ".440", ".001"),  # factorial_anova_output.txt:346
+      c("gender * region * education", "1.655", "3", ".552", ".448", ".719", ".001"),  # factorial_anova_output.txt:347
+      c("Error", "2959.139", "2405", "1.230"),  # factorial_anova_output.txt:348
+      c("Total", "35088.000", "2421"),  # factorial_anova_output.txt:349
+      c("Corrected Total", "3217.428", "2420")   # factorial_anova_output.txt:350
     ),
-    r2 = c(".080", ".075")  # factorial_anova_output.txt:481
+    r2 = c(".080", ".075")  # factorial_anova_output.txt:351
   ),
 
   # ---- Test 3b: UNIANOVA income BY gender region education
@@ -256,52 +256,52 @@ spss_values$unweighted <- list(
     dv = "income", between = c("gender", "region", "education"),
     # Between-Subjects Factors: factor, level, N
     bsf = list(
-      c("gender", "Male", "1046"),  # factorial_anova_output.txt:509
-      c("gender", "Female", "1140"),  # factorial_anova_output.txt:510
-      c("region", "East", "429"),  # factorial_anova_output.txt:511
-      c("region", "West", "1757"),  # factorial_anova_output.txt:512
-      c("education", "Basic Secondary", "735"),  # factorial_anova_output.txt:513
-      c("education", "Intermediate Secondary", "548"),  # factorial_anova_output.txt:514
-      c("education", "Academic Secondary", "548"),  # factorial_anova_output.txt:515
-      c("education", "University", "355")   # factorial_anova_output.txt:516
+      c("gender", "Male", "1046"),  # factorial_anova_output.txt:357
+      c("gender", "Female", "1140"),  # factorial_anova_output.txt:358
+      c("region", "East", "429"),  # factorial_anova_output.txt:359
+      c("region", "West", "1757"),  # factorial_anova_output.txt:360
+      c("education", "Basic Secondary", "735"),  # factorial_anova_output.txt:361
+      c("education", "Intermediate Secondary", "548"),  # factorial_anova_output.txt:362
+      c("education", "Academic Secondary", "548"),  # factorial_anova_output.txt:363
+      c("education", "University", "355")   # factorial_anova_output.txt:364
     ),
     # Descriptive Statistics: gender, region, education, Mean, Std. Deviation, N
     cells = list(
-      c("Male", "East", "Basic Secondary", "2839.7260", "806.69761", "73"),  # factorial_anova_output.txt:522
-      c("Male", "East", "Intermediate Secondary", "3739.2157", "1081.86477", "51"),  # factorial_anova_output.txt:523
-      c("Male", "East", "Academic Secondary", "4280.0000", "1307.90376", "50"),  # factorial_anova_output.txt:524
-      c("Male", "East", "University", "5612.1212", "1446.71127", "33"),  # factorial_anova_output.txt:525
-      c("Male", "West", "Basic Secondary", "2793.8628", "767.59451", "277"),  # factorial_anova_output.txt:527
-      c("Male", "West", "Intermediate Secondary", "3531.1224", "971.59703", "196"),  # factorial_anova_output.txt:528
-      c("Male", "West", "Academic Secondary", "4239.2241", "1154.50006", "232"),  # factorial_anova_output.txt:529
-      c("Male", "West", "University", "5246.2687", "1776.82054", "134"),  # factorial_anova_output.txt:530
-      c("Female", "East", "Basic Secondary", "2949.3827", "761.43343", "81"),  # factorial_anova_output.txt:537
-      c("Female", "East", "Intermediate Secondary", "3491.0714", "872.87962", "56"),  # factorial_anova_output.txt:538
-      c("Female", "East", "Academic Secondary", "4116.6667", "1226.19171", "48"),  # factorial_anova_output.txt:539
-      c("Female", "East", "University", "4881.0811", "1745.44452", "37"),  # factorial_anova_output.txt:540
-      c("Female", "West", "Basic Secondary", "2657.2368", "794.71040", "304"),  # factorial_anova_output.txt:542
-      c("Female", "West", "Intermediate Secondary", "3634.2857", "1022.07600", "245"),  # factorial_anova_output.txt:543
-      c("Female", "West", "Academic Secondary", "4218.8073", "1169.37277", "218"),  # factorial_anova_output.txt:544
-      c("Female", "West", "University", "5469.5364", "1562.30571", "151")   # factorial_anova_output.txt:545
+      c("Male", "East", "Basic Secondary", "2839.7260", "806.69761", "73"),  # factorial_anova_output.txt:370
+      c("Male", "East", "Intermediate Secondary", "3739.2157", "1081.86477", "51"),  # factorial_anova_output.txt:371
+      c("Male", "East", "Academic Secondary", "4280.0000", "1307.90376", "50"),  # factorial_anova_output.txt:372
+      c("Male", "East", "University", "5612.1212", "1446.71127", "33"),  # factorial_anova_output.txt:373
+      c("Male", "West", "Basic Secondary", "2793.8628", "767.59451", "277"),  # factorial_anova_output.txt:375
+      c("Male", "West", "Intermediate Secondary", "3531.1224", "971.59703", "196"),  # factorial_anova_output.txt:376
+      c("Male", "West", "Academic Secondary", "4239.2241", "1154.50006", "232"),  # factorial_anova_output.txt:377
+      c("Male", "West", "University", "5246.2687", "1776.82054", "134"),  # factorial_anova_output.txt:378
+      c("Female", "East", "Basic Secondary", "2949.3827", "761.43343", "81"),  # factorial_anova_output.txt:385
+      c("Female", "East", "Intermediate Secondary", "3491.0714", "872.87962", "56"),  # factorial_anova_output.txt:386
+      c("Female", "East", "Academic Secondary", "4116.6667", "1226.19171", "48"),  # factorial_anova_output.txt:387
+      c("Female", "East", "University", "4881.0811", "1745.44452", "37"),  # factorial_anova_output.txt:388
+      c("Female", "West", "Basic Secondary", "2657.2368", "794.71040", "304"),  # factorial_anova_output.txt:390
+      c("Female", "West", "Intermediate Secondary", "3634.2857", "1022.07600", "245"),  # factorial_anova_output.txt:391
+      c("Female", "West", "Academic Secondary", "4218.8073", "1169.37277", "218"),  # factorial_anova_output.txt:392
+      c("Female", "West", "University", "5469.5364", "1562.30571", "151")   # factorial_anova_output.txt:393
     ),
-    levene_mean   = c("21.493", "15", "2170", ".000"),  # factorial_anova_output.txt:571
-    levene_median = c("21.150", "15", "2170", ".000"),  # factorial_anova_output.txt:572
+    levene_mean   = c("21.493", "15", "2170", ".000"),  # factorial_anova_output.txt:419
+    levene_median = c("21.150", "15", "2170", ".000"),  # factorial_anova_output.txt:420
     # Tests of Between-Subjects Effects: source, SS, df, MS, F, Sig., partial eta^2
     effects = list(
-      c("Corrected Model", "1777233472.651", "15", "118482231.510", "94.929", ".000", ".396"),  # factorial_anova_output.txt:583
-      c("Intercept", "20213547861.158", "1", "20213547861.158", "16195.332", ".000", ".882"),  # factorial_anova_output.txt:584
-      c("gender", "3714208.739", "1", "3714208.739", "2.976", ".085", ".001"),  # factorial_anova_output.txt:585
-      c("region", "70450.166", "1", "70450.166", ".056", ".812", ".000"),  # factorial_anova_output.txt:586
-      c("education", "1045824300.441", "3", "348608100.147", "279.309", ".000", ".279"),  # factorial_anova_output.txt:587
-      c("gender * region", "7200424.027", "1", "7200424.027", "5.769", ".016", ".003"),  # factorial_anova_output.txt:588
-      c("gender * education", "2235577.666", "3", "745192.555", ".597", ".617", ".001"),  # factorial_anova_output.txt:589
-      c("region * education", "3707480.291", "3", "1235826.764", ".990", ".396", ".001"),  # factorial_anova_output.txt:590
-      c("gender * region * education", "14559992.317", "3", "4853330.772", "3.889", ".009", ".005"),  # factorial_anova_output.txt:591
-      c("Error", "2708397693.864", "2170", "1248109.536"),  # factorial_anova_output.txt:592
-      c("Total", "35290790000.000", "2186"),  # factorial_anova_output.txt:593
-      c("Corrected Total", "4485631166.515", "2185")   # factorial_anova_output.txt:594
+      c("Corrected Model", "1777233472.651", "15", "118482231.510", "94.929", ".000", ".396"),  # factorial_anova_output.txt:432
+      c("Intercept", "20213547861.158", "1", "20213547861.158", "16195.332", ".000", ".882"),  # factorial_anova_output.txt:433
+      c("gender", "3714208.739", "1", "3714208.739", "2.976", ".085", ".001"),  # factorial_anova_output.txt:434
+      c("region", "70450.166", "1", "70450.166", ".056", ".812", ".000"),  # factorial_anova_output.txt:435
+      c("education", "1045824300.441", "3", "348608100.147", "279.309", ".000", ".279"),  # factorial_anova_output.txt:436
+      c("gender * region", "7200424.027", "1", "7200424.027", "5.769", ".016", ".003"),  # factorial_anova_output.txt:437
+      c("gender * education", "2235577.666", "3", "745192.555", ".597", ".617", ".001"),  # factorial_anova_output.txt:438
+      c("region * education", "3707480.291", "3", "1235826.764", ".990", ".396", ".001"),  # factorial_anova_output.txt:439
+      c("gender * region * education", "14559992.317", "3", "4853330.772", "3.889", ".009", ".005"),  # factorial_anova_output.txt:440
+      c("Error", "2708397693.864", "2170", "1248109.536"),  # factorial_anova_output.txt:441
+      c("Total", "35290790000.000", "2186"),  # factorial_anova_output.txt:442
+      c("Corrected Total", "4485631166.515", "2185")   # factorial_anova_output.txt:443
     ),
-    r2 = c(".396", ".392")  # factorial_anova_output.txt:595
+    r2 = c(".396", ".392")  # factorial_anova_output.txt:444
   )
 )
 

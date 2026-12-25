@@ -1,7 +1,7 @@
 ﻿=========== SCENARIO 1: UNWEIGHTED / UNGROUPED ===========
 
+=========== SCENARIO 1: UNWEIGHTED / UNGROUPED ===========
 Test 1.1: Gender × Region (2×2 table)
-
 Crosstabs
 Gender * Region (East/West) Crosstabulation
 
@@ -13,20 +13,76 @@ Gender * Region (East/West) Crosstabulation
                % within Region (East/West) 49.1%       47.4%  47.8%  
                % of Total                  9.5%        38.2%  47.8%  
                Residual                    6.4         -6.4          
+               Standardized Residual       .4          -.2           
+               Adjusted Residual           .6          -.6           
         Female Count                       247         1059   1306   
                Expected Count              253.4       1052.6 1306.0 
                % within Gender             18.9%       81.1%  100.0% 
                % within Region (East/West) 50.9%       52.6%  52.2%  
                % of Total                  9.9%        42.4%  52.2%  
                Residual                    -6.4        6.4           
+               Standardized Residual       -.4         .2            
+               Adjusted Residual           -.6         .6            
  Total         Count                       485         2015   2500   
                Expected Count              485.0       2015.0 2500.0 
                % within Gender             19.4%       80.6%  100.0% 
                % within Region (East/West) 100.0%      100.0% 100.0% 
                % of Total                  19.4%       80.6%  100.0% 
 
-Test 1.2: Education × Employment Status (4×5 table)
+Chi-Square Tests
 
+                              Value   df Asymptotic Significance (2-sided) Exact Sig. (2-sided) Exact Sig. (1-sided) 
+ Pearson Chi-Square           .415(a) 1  .519                                                                        
+ Continuity Correction(b)     .353    1  .553                                                                        
+ Likelihood Ratio             .415    1  .519                                                                        
+ Fisher's Exact Test                                                       .544                 .276                 
+ Linear-by-Linear Association .415    1  .519                                                                        
+ N of Valid Cases             2500                                                                                   
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 231.64.
+b Computed only for a 2x2 table
+
+Directional Measures
+
+                                                  Value Asymptotic Standard Error(d) Approximate T(c) Approximate Significance 
+ Nominal Lambda      Symmetric                    .000  .000                         .(a)             .(a)                     
+ by                  Gender Dependent             .000  .000                         .(a)             .(a)                     
+ Nominal             Region (East/West) Dependent .000  .000                         .(a)             .(a)                     
+         Goodman and Gender Dependent             .000  .001                                          .519(b)                  
+         Kruskal tau Region (East/West) Dependent .000  .001                                          .519(b)                  
+ Ordinal Somers' d   Symmetric                    .013  .019                         .644             .520                     
+ by                  Gender Dependent             .016  .025                         .644             .520                     
+ Ordinal             Region (East/West) Dependent .010  .016                         .644             .520                     
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Using the asymptotic standard error assuming the null hypothesis.
+d Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                                           Value Asymptotic Standard Error(c) Approximate T(b) Approximate Significance 
+ Nominal by Nominal   Phi                  .013                                                .519                     
+                      Cramer's V           .013                                                .519                     
+ Ordinal by Ordinal   Kendall's tau-b      .013  .020                         .644             .520                     
+                      Kendall's tau-c      .010  .016                         .644             .520                     
+                      Gamma                .033  .051                         .644             .520                     
+                      Spearman Correlation .013  .020                         .644             .520(a)                  
+ Interval by Interval Pearson's R          .013  .020                         .644             .520(a)                  
+ N of Valid Cases                          2500                                                                         
+a Based on normal approximation.
+b Using the asymptotic standard error assuming the null hypothesis.
+c Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                       Value 95% Confidence Interval 
+                                             Lower             Upper 
+ Odds Ratio for Gender (Male / Female) 1.067 .875              1.302 
+ For cohort Region (East/West) = East  1.054 .898              1.237 
+ For cohort Region (East/West) = West  .987  .950              1.026 
+ N of Valid Cases                      2500                          
+
+=========== SCENARIO 1: UNWEIGHTED / UNGROUPED ===========
+Test 1.2: Education × Employment Status (4×5 table)
 Crosstabs
 Highest educational attainment * Employment status Crosstabulation
 
@@ -62,8 +118,45 @@ Highest educational attainment * Employment status Crosstabulation
                           % within Employment status              100.0%  100.0%   100.0%     100.0%  100.0% 100.0% 
                           % of Total                              3.1%    64.0%    7.3%       21.0%   4.6%   100.0% 
 
-Test 1.3: Life Satisfaction × Gender × Region (3-way)
+Chi-Square Tests
 
+                              Value      df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           125.867(a) 12 .000                              
+ Likelihood Ratio             152.030    12 .000                              
+ Linear-by-Linear Association 2.865      1  .091                              
+ N of Valid Cases             2500                                            
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 12.45.
+
+Directional Measures
+
+                                                              Value Asymptotic Standard Error(d) Approximate T(c) Approximate Significance 
+ Nominal Lambda      Symmetric                                .017  .003                         6.692            .000                     
+ by                  Highest educational attainment Dependent .027  .004                         6.692            .000                     
+ Nominal             Employment status Dependent              .000  .000                         .(a)             .(a)                     
+         Goodman and Highest educational attainment Dependent .017  .001                                          .000(b)                  
+         Kruskal tau Employment status Dependent              .006  .002                                          .000(b)                  
+ Ordinal Somers' d   Symmetric                                -.040 .017                         -2.321           .020                     
+ by                  Highest educational attainment Dependent -.048 .021                         -2.321           .020                     
+ Ordinal             Employment status Dependent              -.035 .015                         -2.321           .020                     
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Using the asymptotic standard error assuming the null hypothesis.
+d Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                            Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ Nominal by Phi             .224                                                .000                     
+ Nominal    Cramer's V      .130                                                .000                     
+ Ordinal by Kendall's tau-b -.041 .018                         -2.321           .020                     
+ Ordinal    Kendall's tau-c -.034 .015                         -2.321           .020                     
+            Gamma           -.065 .028                         -2.321           .020                     
+ N of Valid Cases           2500                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+=========== SCENARIO 1: UNWEIGHTED / UNGROUPED ===========
+Test 1.3: Life Satisfaction × Gender × Region (3-way)
 Crosstabs
 Life satisfaction (1=dissatisfied, 5=satisfied) * Gender * Region (East/West) Crosstabulation
 
@@ -106,8 +199,46 @@ Life satisfaction (1=dissatisfied, 5=satisfied) * Gender * Region (East/West) Cr
              Total              Count           1149   1272   2421   
                                 % within Gender 100.0% 100.0% 100.0% 
 
-Test 1.4: Life Satisfaction × Region × Gender (3-way reordered)
+Chi-Square Tests
 
+ Region (East/West)                              Value    df Asymptotic Significance (2-sided) 
+ East               Pearson Chi-Square           .970(a)  4  .914                              
+                    Likelihood Ratio             .971     4  .914                              
+                    Linear-by-Linear Association .358     1  .549                              
+                    N of Valid Cases             465                                           
+ West               Pearson Chi-Square           6.300(b) 4  .178                              
+                    Likelihood Ratio             6.300    4  .178                              
+                    Linear-by-Linear Association 2.111    1  .146                              
+                    N of Valid Cases             1956                                          
+ Total              Pearson Chi-Square           3.677(c) 4  .451                              
+                    Likelihood Ratio             3.679    4  .451                              
+                    Linear-by-Linear Association 1.038    1  .308                              
+                    N of Valid Cases             2421                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 14.71.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 41.44.
+c 0 cells (.0%) have expected count less than 5. The minimum expected count is 56.00.
+
+Symmetric Measures
+
+ Region (East/West)                                              Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ East               Nominal by Nominal Phi                       .046                                                .914                     
+                                       Cramer's V                .046                                                .914                     
+                    Ordinal by Ordinal Gamma Zero-Order          -.045 .068                         -.659            .510                     
+                    N of Valid Cases                             465                                                                          
+ West               Nominal by Nominal Phi                       .057                                                .178                     
+                                       Cramer's V                .057                                                .178                     
+                    Ordinal by Ordinal Gamma Zero-Order          .049  .034                         1.447            .148                     
+                    N of Valid Cases                             1956                                                                         
+ Total              Nominal by Nominal Phi                       .039                                                .451                     
+                                       Cramer's V                .039                                                .451                     
+                    Ordinal by Ordinal Gamma Zero-Order          .030  .030                         .988             .323                     
+                                             First-Order Partial .044                                                                         
+                    N of Valid Cases                             2421                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+=========== SCENARIO 1: UNWEIGHTED / UNGROUPED ===========
+Test 1.4: Life Satisfaction × Region × Gender (3-way reordered)
 Crosstabs
 Life satisfaction (1=dissatisfied, 5=satisfied) * Region (East/West) * Gender Crosstabulation
 
@@ -150,10 +281,57 @@ Life satisfaction (1=dissatisfied, 5=satisfied) * Region (East/West) * Gender Cr
         Total              Count                       465         1956   2421   
                            % within Region (East/West) 100.0%      100.0% 100.0% 
 
+Chi-Square Tests
+
+ Gender                              Value    df Asymptotic Significance (2-sided) 
+ Male   Pearson Chi-Square           4.142(a) 4  .387                              
+        Likelihood Ratio             4.246    4  .374                              
+        Linear-by-Linear Association .532     1  .466                              
+        N of Valid Cases             1149                                          
+ Female Pearson Chi-Square           3.963(b) 4  .411                              
+        Likelihood Ratio             3.680    4  .451                              
+        Linear-by-Linear Association .927     1  .336                              
+        N of Valid Cases             1272                                          
+ Total  Pearson Chi-Square           4.525(c) 4  .340                              
+        Likelihood Ratio             4.333    4  .363                              
+        Linear-by-Linear Association .034     1  .853                              
+        N of Valid Cases             2421                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 11.91.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 10.81.
+c 0 cells (.0%) have expected count less than 5. The minimum expected count is 22.66.
+
+Symmetric Measures
+
+ Gender                                              Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ Male   Nominal by Nominal Phi                       .060                                                .387                     
+                           Cramer's V                .060                                                .387                     
+        Ordinal by Ordinal Gamma Zero-Order          -.054 .056                         -.971            .332                     
+        N of Valid Cases                             1149                                                                         
+ Female Nominal by Nominal Phi                       .056                                                .411                     
+                           Cramer's V                .056                                                .411                     
+        Ordinal by Ordinal Gamma Zero-Order          .038  .054                         .707             .480                     
+        N of Valid Cases                             1272                                                                         
+ Total  Nominal by Nominal Phi                       .043                                                .340                     
+                           Cramer's V                .043                                                .340                     
+        Ordinal by Ordinal Gamma Zero-Order          -.006 .039                         -.165            .869                     
+                                 First-Order Partial -.004                                                                        
+        N of Valid Cases                             2421                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+=========== SCENARIO 1: UNWEIGHTED / UNGROUPED ===========
+Test 1.5: Age Group × Life Satisfaction (ordinal)
+Crosstabs
+Warnings
+
+ Text: age_group Command: CROSSTABS                                                          
+ An undefined variable name, or a scratch or system variable was specified in a variable list which accepts only standard variables. 
+ Check spelling and verify the existence of this variable. Execution of this command stops.  
+
 =========== SCENARIO 2: WEIGHTED / UNGROUPED ===========
 
+=========== SCENARIO 2: WEIGHTED / UNGROUPED ===========
 Test 2.1: Gender × Region (weighted, 2×2)
-
 Crosstabs
 Gender * Region (East/West) Crosstabulation
 
@@ -165,20 +343,76 @@ Gender * Region (East/West) Crosstabulation
                % within Region (East/West) 48.9%       47.1%  47.5%  
                % of Total                  9.9%        37.6%  47.5%  
                Residual                    7.4         -7.4          
+               Standardized Residual       .5          -.2           
+               Adjusted Residual           .7          -.7           
         Female Count                       260         1062   1322   
                Expected Count              267.4       1054.6 1322.0 
                % within Gender             19.7%       80.3%  100.0% 
                % within Region (East/West) 51.1%       52.9%  52.5%  
                % of Total                  10.3%       42.2%  52.5%  
                Residual                    -7.4        7.4           
+               Standardized Residual       -.5         .2            
+               Adjusted Residual           -.7         .7            
  Total         Count                       509         2007   2516   
                Expected Count              509.0       2007.0 2516.0 
                % within Gender             20.2%       79.8%  100.0% 
                % within Region (East/West) 100.0%      100.0% 100.0% 
                % of Total                  20.2%       79.8%  100.0% 
 
-Test 2.2: Education × Employment Status (weighted, 4×5)
+Chi-Square Tests
 
+                              Value   df Asymptotic Significance (2-sided) Exact Sig. (2-sided) Exact Sig. (1-sided) 
+ Pearson Chi-Square           .548(a) 1  .459                                                                        
+ Continuity Correction(b)     .477    1  .490                                                                        
+ Likelihood Ratio             .548    1  .459                                                                        
+ Fisher's Exact Test                                                       .487                 .245                 
+ Linear-by-Linear Association .548    1  .459                                                                        
+ N of Valid Cases             2516                                                                                   
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 241.55.
+b Computed only for a 2x2 table
+
+Directional Measures
+
+                                                  Value Asymptotic Standard Error(d) Approximate T(c) Approximate Significance 
+ Nominal Lambda      Symmetric                    .000  .000                         .(a)             .(a)                     
+ by                  Gender Dependent             .000  .000                         .(a)             .(a)                     
+ Nominal             Region (East/West) Dependent .000  .000                         .(a)             .(a)                     
+         Goodman and Gender Dependent             .000  .001                                          .459(b)                  
+         Kruskal tau Region (East/West) Dependent .000  .001                                          .459(b)                  
+ Ordinal Somers' d   Symmetric                    .014  .019                         .739             .460                     
+ by                  Gender Dependent             .018  .025                         .739             .460                     
+ Ordinal             Region (East/West) Dependent .012  .016                         .739             .460                     
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Using the asymptotic standard error assuming the null hypothesis.
+d Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                                           Value Asymptotic Standard Error(c) Approximate T(b) Approximate Significance 
+ Nominal by Nominal   Phi                  .015                                                .459                     
+                      Cramer's V           .015                                                .459                     
+ Ordinal by Ordinal   Kendall's tau-b      .015  .020                         .739             .460                     
+                      Kendall's tau-c      .012  .016                         .739             .460                     
+                      Gamma                .037  .050                         .739             .460                     
+                      Spearman Correlation .015  .020                         .740             .459(a)                  
+ Interval by Interval Pearson's R          .015  .020                         .740             .459(a)                  
+ N of Valid Cases                          2516                                                                         
+a Based on normal approximation.
+b Using the asymptotic standard error assuming the null hypothesis.
+c Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                       Value 95% Confidence Interval 
+                                             Lower             Upper 
+ Odds Ratio for Gender (Male / Female) 1.076 .886              1.308 
+ For cohort Region (East/West) = East  1.060 .908              1.238 
+ For cohort Region (East/West) = West  .985  .947              1.025 
+ N of Valid Cases                      2516                          
+
+=========== SCENARIO 2: WEIGHTED / UNGROUPED ===========
+Test 2.2: Education × Employment Status (weighted, 4×5)
 Crosstabs
 Highest educational attainment * Employment status Crosstabulation
 
@@ -214,8 +448,45 @@ Highest educational attainment * Employment status Crosstabulation
                           % within Employment status              100.0%  100.0%   100.0%     100.0%  100.0% 100.0% 
                           % of Total                              3.2%    63.7%    7.3%       21.2%   4.6%   100.0% 
 
-Test 2.3: Life Satisfaction × Gender × Region (weighted, 3-way)
+Chi-Square Tests
 
+                              Value      df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           130.696(a) 12 .000                              
+ Likelihood Ratio             157.216    12 .000                              
+ Linear-by-Linear Association 2.410      1  .121                              
+ N of Valid Cases             2518                                            
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 12.30.
+
+Directional Measures
+
+                                                              Value Asymptotic Standard Error(d) Approximate T(c) Approximate Significance 
+ Nominal Lambda      Symmetric                                .018  .003                         6.845            .000                     
+ by                  Highest educational attainment Dependent .028  .004                         6.845            .000                     
+ Nominal             Employment status Dependent              .000  .000                         .(a)             .(a)                     
+         Goodman and Highest educational attainment Dependent .017  .001                                          .000(b)                  
+         Kruskal tau Employment status Dependent              .006  .002                                          .000(b)                  
+ Ordinal Somers' d   Symmetric                                -.039 .017                         -2.212           .027                     
+ by                  Highest educational attainment Dependent -.045 .020                         -2.212           .027                     
+ Ordinal             Employment status Dependent              -.034 .015                         -2.212           .027                     
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Using the asymptotic standard error assuming the null hypothesis.
+d Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                            Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ Nominal by Phi             .228                                                .000                     
+ Nominal    Cramer's V      .132                                                .000                     
+ Ordinal by Kendall's tau-b -.039 .018                         -2.212           .027                     
+ Ordinal    Kendall's tau-c -.033 .015                         -2.212           .027                     
+            Gamma           -.062 .028                         -2.212           .027                     
+ N of Valid Cases           2518                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+=========== SCENARIO 2: WEIGHTED / UNGROUPED ===========
+Test 2.3: Life Satisfaction × Gender × Region (weighted, 3-way)
 Crosstabs
 Life satisfaction (1=dissatisfied, 5=satisfied) * Gender * Region (East/West) Crosstabulation
 
@@ -258,8 +529,46 @@ Life satisfaction (1=dissatisfied, 5=satisfied) * Gender * Region (East/West) Cr
              Total              Count           1152   1287   2439   
                                 % within Gender 100.0% 100.0% 100.0% 
 
-Test 2.4: Life Satisfaction × Region × Gender (weighted, 3-way reordered)
+Chi-Square Tests
 
+ Region (East/West)                              Value    df Asymptotic Significance (2-sided) 
+ East               Pearson Chi-Square           1.265(a) 4  .867                              
+                    Likelihood Ratio             1.267    4  .867                              
+                    Linear-by-Linear Association .346     1  .556                              
+                    N of Valid Cases             489                                           
+ West               Pearson Chi-Square           6.187(b) 4  .186                              
+                    Likelihood Ratio             6.187    4  .186                              
+                    Linear-by-Linear Association 2.557    1  .110                              
+                    N of Valid Cases             1950                                          
+ Total              Pearson Chi-Square           3.527(c) 4  .474                              
+                    Likelihood Ratio             3.527    4  .474                              
+                    Linear-by-Linear Association 1.294    1  .255                              
+                    N of Valid Cases             2439                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 15.21.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 41.16.
+c 0 cells (.0%) have expected count less than 5. The minimum expected count is 56.21.
+
+Symmetric Measures
+
+ Region (East/West)                                              Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ East               Nominal by Nominal Phi                       .051                                                .867                     
+                                       Cramer's V                .051                                                .867                     
+                    Ordinal by Ordinal Gamma Zero-Order          -.046 .067                         -.693            .488                     
+                    N of Valid Cases                             489                                                                          
+ West               Nominal by Nominal Phi                       .056                                                .186                     
+                                       Cramer's V                .056                                                .186                     
+                    Ordinal by Ordinal Gamma Zero-Order          .053  .034                         1.587            .113                     
+                    N of Valid Cases                             1950                                                                         
+ Total              Nominal by Nominal Phi                       .038                                                .474                     
+                                       Cramer's V                .038                                                .474                     
+                    Ordinal by Ordinal Gamma Zero-Order          .032  .030                         1.079            .280                     
+                                             First-Order Partial .047                                                                         
+                    N of Valid Cases                             2439                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+=========== SCENARIO 2: WEIGHTED / UNGROUPED ===========
+Test 2.4: Life Satisfaction × Region × Gender (weighted, 3-way reordered)
 Crosstabs
 Life satisfaction (1=dissatisfied, 5=satisfied) * Region (East/West) * Gender Crosstabulation
 
@@ -302,48 +611,117 @@ Life satisfaction (1=dissatisfied, 5=satisfied) * Region (East/West) * Gender Cr
         Total              Count                       489         1950   2439   
                            % within Region (East/West) 100.0%      100.0% 100.0% 
 
+Chi-Square Tests
+
+ Gender                              Value    df Asymptotic Significance (2-sided) 
+ Male   Pearson Chi-Square           5.042(a) 4  .283                              
+        Likelihood Ratio             5.161    4  .271                              
+        Linear-by-Linear Association .834     1  .361                              
+        N of Valid Cases             1152                                          
+ Female Pearson Chi-Square           3.387(b) 4  .495                              
+        Likelihood Ratio             3.180    4  .528                              
+        Linear-by-Linear Association .746     1  .388                              
+        N of Valid Cases             1287                                          
+ Total  Pearson Chi-Square           4.573(c) 4  .334                              
+        Likelihood Ratio             4.414    4  .353                              
+        Linear-by-Linear Association .000     1  .991                              
+        N of Valid Cases             2439                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 12.71.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 11.22.
+c 0 cells (.0%) have expected count less than 5. The minimum expected count is 23.86.
+
+Symmetric Measures
+
+ Gender                                              Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ Male   Nominal by Nominal Phi                       .066                                                .283                     
+                           Cramer's V                .066                                                .283                     
+        Ordinal by Ordinal Gamma Zero-Order          -.064 .055                         -1.175           .240                     
+        N of Valid Cases                             1152                                                                         
+ Female Nominal by Nominal Phi                       .051                                                .495                     
+                           Cramer's V                .051                                                .495                     
+        Ordinal by Ordinal Gamma Zero-Order          .034  .053                         .638             .523                     
+        N of Valid Cases                             1287                                                                         
+ Total  Nominal by Nominal Phi                       .043                                                .334                     
+                           Cramer's V                .043                                                .334                     
+        Ordinal by Ordinal Gamma Zero-Order          -.014 .038                         -.357            .721                     
+                                 First-Order Partial -.011                                                                        
+        N of Valid Cases                             2439                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+=========== SCENARIO 2: WEIGHTED / UNGROUPED ===========
+Test 2.5: Age Group × Life Satisfaction (weighted, ordinal)
+Crosstabs
+Warnings
+
+ Text: age_group Command: CROSSTABS                                                          
+ An undefined variable name, or a scratch or system variable was specified in a variable list which accepts only standard variables. 
+ Check spelling and verify the existence of this variable. Execution of this command stops.  
+
 =========== SCENARIO 3: UNWEIGHTED / GROUPED BY REGION ===========
 
+=========== SCENARIO 3: UNWEIGHTED / GROUPED BY REGION ===========
 Test 3.1: Gender × Education by Region (unweighted, grouped)
-
 Crosstabs
 Gender * Highest educational attainment Crosstabulation
 
- Region                                                 Highest educational attainment                                       Total  
- (East/West)                                            Basic Secondary Intermediate Secondary Academic Secondary University        
- East        Gender Male   Count                        82              60                     59                 37         238    
-                           % within Gender              34.5%           25.2%                  24.8%              15.5%      100.0% 
-                           % within Highest educational 48.2%           49.6%                  51.3%              46.8%      49.1%  
-                           attainment                                                                                               
-                           % of Total                   16.9%           12.4%                  12.2%              7.6%       49.1%  
-                    Female Count                        88              61                     56                 42         247    
-                           % within Gender              35.6%           24.7%                  22.7%              17.0%      100.0% 
-                           % within Highest educational 51.8%           50.4%                  48.7%              53.2%      50.9%  
-                           attainment                                                                                               
-                           % of Total                   18.1%           12.6%                  11.5%              8.7%       50.9%  
-             Total         Count                        170             121                    115                79         485    
-                           % within Gender              35.1%           24.9%                  23.7%              16.3%      100.0% 
-                           % within Highest educational 100.0%          100.0%                 100.0%             100.0%     100.0% 
-                           attainment                                                                                               
-                           % of Total                   35.1%           24.9%                  23.7%              16.3%      100.0% 
- West        Gender Male   Count                        319             229                    261                147        956    
-                           % within Gender              33.4%           24.0%                  27.3%              15.4%      100.0% 
-                           % within Highest educational 47.5%           45.1%                  50.6%              45.9%      47.4%  
-                           attainment                                                                                               
-                           % of Total                   15.8%           11.4%                  13.0%              7.3%       47.4%  
-                    Female Count                        352             279                    255                173        1059   
-                           % within Gender              33.2%           26.3%                  24.1%              16.3%      100.0% 
-                           % within Highest educational 52.5%           54.9%                  49.4%              54.1%      52.6%  
-                           attainment                                                                                               
-                           % of Total                   17.5%           13.8%                  12.7%              8.6%       52.6%  
-             Total         Count                        671             508                    516                320        2015   
-                           % within Gender              33.3%           25.2%                  25.6%              15.9%      100.0% 
-                           % within Highest educational 100.0%          100.0%                 100.0%             100.0%     100.0% 
-                           attainment                                                                                               
-                           % of Total                   33.3%           25.2%                  25.6%              15.9%      100.0% 
+ Region                                                            Highest educational attainment                                       Total  
+ (East/West)                                                       Basic Secondary Intermediate Secondary Academic Secondary University        
+ East        Gender Male   Count                                   82              60                     59                 37         238    
+                           % within Gender                         34.5%           25.2%                  24.8%              15.5%      100.0% 
+                           % within Highest educational attainment 48.2%           49.6%                  51.3%              46.8%      49.1%  
+                           % of Total                              16.9%           12.4%                  12.2%              7.6%       49.1%  
+                    Female Count                                   88              61                     56                 42         247    
+                           % within Gender                         35.6%           24.7%                  22.7%              17.0%      100.0% 
+                           % within Highest educational attainment 51.8%           50.4%                  48.7%              53.2%      50.9%  
+                           % of Total                              18.1%           12.6%                  11.5%              8.7%       50.9%  
+             Total         Count                                   170             121                    115                79         485    
+                           % within Gender                         35.1%           24.9%                  23.7%              16.3%      100.0% 
+                           % within Highest educational attainment 100.0%          100.0%                 100.0%             100.0%     100.0% 
+                           % of Total                              35.1%           24.9%                  23.7%              16.3%      100.0% 
+ West        Gender Male   Count                                   319             229                    261                147        956    
+                           % within Gender                         33.4%           24.0%                  27.3%              15.4%      100.0% 
+                           % within Highest educational attainment 47.5%           45.1%                  50.6%              45.9%      47.4%  
+                           % of Total                              15.8%           11.4%                  13.0%              7.3%       47.4%  
+                    Female Count                                   352             279                    255                173        1059   
+                           % within Gender                         33.2%           26.3%                  24.1%              16.3%      100.0% 
+                           % within Highest educational attainment 52.5%           54.9%                  49.4%              54.1%      52.6%  
+                           % of Total                              17.5%           13.8%                  12.7%              8.6%       52.6%  
+             Total         Count                                   671             508                    516                320        2015   
+                           % within Gender                         33.3%           25.2%                  25.6%              15.9%      100.0% 
+                           % within Highest educational attainment 100.0%          100.0%                 100.0%             100.0%     100.0% 
+                           % of Total                              33.3%           25.2%                  25.6%              15.9%      100.0% 
 
+Chi-Square Tests
+
+ Region (East/West)                              Value    df Asymptotic Significance (2-sided) 
+ East               Pearson Chi-Square           .448(a)  3  .930                              
+                    Likelihood Ratio             .448     3  .930                              
+                    Linear-by-Linear Association .001     1  .970                              
+                    N of Valid Cases             485                                           
+ West               Pearson Chi-Square           3.471(b) 3  .325                              
+                    Likelihood Ratio             3.470    3  .325                              
+                    Linear-by-Linear Association .059     1  .808                              
+                    N of Valid Cases             2015                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 38.77.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 151.82.
+
+Symmetric Measures
+
+ Region (East/West)                               Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ East               Nominal by Nominal Phi        .030                                                .930                     
+                                       Cramer's V .030                                                .930                     
+                    Ordinal by Ordinal Gamma      -.006 .069                         -.088            .930                     
+                    N of Valid Cases              485                                                                          
+ West               Nominal by Nominal Phi        .042                                                .325                     
+                                       Cramer's V .042                                                .325                     
+                    Ordinal by Ordinal Gamma      -.009 .034                         -.273            .785                     
+                    N of Valid Cases              2015                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+=========== SCENARIO 3: UNWEIGHTED / GROUPED BY REGION ===========
 Test 3.2: Life Satisfaction × Gender by Region (unweighted, grouped)
-
 Crosstabs
 Life satisfaction (1=dissatisfied, 5=satisfied) * Gender Crosstabulation
 
@@ -386,8 +764,48 @@ Life satisfaction (1=dissatisfied, 5=satisfied) * Gender Crosstabulation
                                 Expected Count  921.0  1035.0 1956.0 
                                 % within Gender 100.0% 100.0% 100.0% 
 
-Test 3.3: Education × Employment × Gender by Region (unweighted, grouped, 3-way)
+Chi-Square Tests
 
+ Region (East/West)                              Value    df Asymptotic Significance (2-sided) 
+ East               Pearson Chi-Square           .970(a)  4  .914                              
+                    Likelihood Ratio             .971     4  .914                              
+                    Linear-by-Linear Association .358     1  .549                              
+                    N of Valid Cases             465                                           
+ West               Pearson Chi-Square           6.300(b) 4  .178                              
+                    Likelihood Ratio             6.300    4  .178                              
+                    Linear-by-Linear Association 2.111    1  .146                              
+                    N of Valid Cases             1956                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 14.71.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 41.44.
+
+Directional Measures
+
+ Region (East/West)                                                                           Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ East               Ordinal Somers' Symmetric                                                 -.027 .041                         -.659            .510                     
+                    by      d       Life satisfaction (1=dissatisfied, 5=satisfied) Dependent -.034 .052                         -.659            .510                     
+                    Ordinal         Gender Dependent                                          -.022 .034                         -.659            .510                     
+ West               Ordinal Somers' Symmetric                                                 .029  .020                         1.447            .148                     
+                    by      d       Life satisfaction (1=dissatisfied, 5=satisfied) Dependent .037  .025                         1.447            .148                     
+                    Ordinal         Gender Dependent                                          .024  .017                         1.447            .148                     
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+Symmetric Measures
+
+ Region (East/West)                               Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ East               Nominal by Nominal Phi        .046                                                .914                     
+                                       Cramer's V .046                                                .914                     
+                    Ordinal by Ordinal Gamma      -.045 .068                         -.659            .510                     
+                    N of Valid Cases              465                                                                          
+ West               Nominal by Nominal Phi        .057                                                .178                     
+                                       Cramer's V .057                                                .178                     
+                    Ordinal by Ordinal Gamma      .049  .034                         1.447            .148                     
+                    N of Valid Cases              1956                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+=========== SCENARIO 3: UNWEIGHTED / GROUPED BY REGION ===========
+Test 3.3: Education × Employment × Gender by Region (unweighted, grouped, 3-way)
 Crosstabs
 Highest educational attainment * Employment status * Gender Crosstabulation
 
@@ -454,48 +872,126 @@ Highest educational attainment * Employment status * Gender Crosstabulation
                     Total                    Count                      67      1289     151        414     94     2015   
                                              % within Employment status 100.0%  100.0%   100.0%     100.0%  100.0% 100.0% 
 
+Chi-Square Tests
+
+ Region (East/West) Gender                              Value      df Asymptotic Significance (2-sided) 
+ East               Male   Pearson Chi-Square           28.123(a)  12 .005                              
+                           Likelihood Ratio             31.125     12 .002                              
+                           Linear-by-Linear Association 2.732      1  .098                              
+                           N of Valid Cases             238                                             
+                    Female Pearson Chi-Square           12.565(b)  12 .401                              
+                           Likelihood Ratio             14.479     12 .271                              
+                           Linear-by-Linear Association .027       1  .869                              
+                           N of Valid Cases             247                                             
+                    Total  Pearson Chi-Square           30.883(c)  12 .002                              
+                           Likelihood Ratio             36.710     12 .000                              
+                           Linear-by-Linear Association 1.746      1  .186                              
+                           N of Valid Cases             485                                             
+ West               Male   Pearson Chi-Square           46.512(d)  12 .000                              
+                           Likelihood Ratio             56.955     12 .000                              
+                           Linear-by-Linear Association 1.121      1  .290                              
+                           N of Valid Cases             956                                             
+                    Female Pearson Chi-Square           74.029(e)  12 .000                              
+                           Likelihood Ratio             86.904     12 .000                              
+                           Linear-by-Linear Association .474       1  .491                              
+                           N of Valid Cases             1059                                            
+                    Total  Pearson Chi-Square           110.424(f) 12 .000                              
+                           Likelihood Ratio             133.124    12 .000                              
+                           Linear-by-Linear Association 1.502      1  .220                              
+                           N of Valid Cases             2015                                            
+a 10 cells (50.0%) have expected count less than 5. The minimum expected count is 1.09.
+b 11 cells (55.0%) have expected count less than 5. The minimum expected count is .68.
+c 6 cells (30.0%) have expected count less than 5. The minimum expected count is 1.79.
+d 1 cells (5.0%) have expected count less than 5. The minimum expected count is 4.46.
+e 0 cells (.0%) have expected count less than 5. The minimum expected count is 6.21.
+f 0 cells (.0%) have expected count less than 5. The minimum expected count is 10.64.
+
+Symmetric Measures
+
+ Region (East/West) Gender                       Value Approximate Significance 
+ East               Male   Nominal by Phi        .344  .005                     
+                           Nominal    Cramer's V .198  .005                     
+                           N of Valid Cases      238                            
+                    Female Nominal by Phi        .226  .401                     
+                           Nominal    Cramer's V .130  .401                     
+                           N of Valid Cases      247                            
+                    Total  Nominal by Phi        .252  .002                     
+                           Nominal    Cramer's V .146  .002                     
+                           N of Valid Cases      485                            
+ West               Male   Nominal by Phi        .221  .000                     
+                           Nominal    Cramer's V .127  .000                     
+                           N of Valid Cases      956                            
+                    Female Nominal by Phi        .264  .000                     
+                           Nominal    Cramer's V .153  .000                     
+                           N of Valid Cases      1059                           
+                    Total  Nominal by Phi        .234  .000                     
+                           Nominal    Cramer's V .135  .000                     
+                           N of Valid Cases      2015                           
+
 =========== SCENARIO 4: WEIGHTED / GROUPED BY REGION ===========
 
+=========== SCENARIO 4: WEIGHTED / GROUPED BY REGION ===========
 Test 4.1: Gender × Education by Region (weighted, grouped)
-
 Crosstabs
 Gender * Highest educational attainment Crosstabulation
 
- Region                                                 Highest educational attainment                                       Total  
- (East/West)                                            Basic Secondary Intermediate Secondary Academic Secondary University        
- East        Gender Male   Count                        83              63                     64                 39         249    
-                           % within Gender              33.3%           25.3%                  25.7%              15.7%      100.0% 
-                           % within Highest educational 47.4%           48.8%                  52.0%              47.6%      48.9%  
-                           attainment                                                                                               
-                           % of Total                   16.3%           12.4%                  12.6%              7.7%       48.9%  
-                    Female Count                        92              66                     59                 43         260    
-                           % within Gender              35.4%           25.4%                  22.7%              16.5%      100.0% 
-                           % within Highest educational 52.6%           51.2%                  48.0%              52.4%      51.1%  
-                           attainment                                                                                               
-                           % of Total                   18.1%           13.0%                  11.6%              8.4%       51.1%  
-             Total         Count                        175             129                    123                82         509    
-                           % within Gender              34.4%           25.3%                  24.2%              16.1%      100.0% 
-                           % within Highest educational 100.0%          100.0%                 100.0%             100.0%     100.0% 
-                           attainment                                                                                               
-                           % of Total                   34.4%           25.3%                  24.2%              16.1%      100.0% 
- West        Gender Male   Count                        318             228                    262                137        945    
-                           % within Gender              33.7%           24.1%                  27.7%              14.5%      100.0% 
-                           % within Highest educational 47.3%           44.5%                  50.5%              45.2%      47.1%  
-                           attainment                                                                                               
-                           % of Total                   15.8%           11.4%                  13.1%              6.8%       47.1%  
-                    Female Count                        355             284                    257                166        1062   
-                           % within Gender              33.4%           26.7%                  24.2%              15.6%      100.0% 
-                           % within Highest educational 52.7%           55.5%                  49.5%              54.8%      52.9%  
-                           attainment                                                                                               
-                           % of Total                   17.7%           14.2%                  12.8%              8.3%       52.9%  
-             Total         Count                        673             512                    519                303        2007   
-                           % within Gender              33.5%           25.5%                  25.9%              15.1%      100.0% 
-                           % within Highest educational 100.0%          100.0%                 100.0%             100.0%     100.0% 
-                           attainment                                                                                               
-                           % of Total                   33.5%           25.5%                  25.9%              15.1%      100.0% 
+ Region                                                            Highest educational attainment                                       Total  
+ (East/West)                                                       Basic Secondary Intermediate Secondary Academic Secondary University        
+ East        Gender Male   Count                                   83              63                     64                 39         249    
+                           % within Gender                         33.3%           25.3%                  25.7%              15.7%      100.0% 
+                           % within Highest educational attainment 47.4%           48.8%                  52.0%              47.6%      48.9%  
+                           % of Total                              16.3%           12.4%                  12.6%              7.7%       48.9%  
+                    Female Count                                   92              66                     59                 43         260    
+                           % within Gender                         35.4%           25.4%                  22.7%              16.5%      100.0% 
+                           % within Highest educational attainment 52.6%           51.2%                  48.0%              52.4%      51.1%  
+                           % of Total                              18.1%           13.0%                  11.6%              8.4%       51.1%  
+             Total         Count                                   175             129                    123                82         509    
+                           % within Gender                         34.4%           25.3%                  24.2%              16.1%      100.0% 
+                           % within Highest educational attainment 100.0%          100.0%                 100.0%             100.0%     100.0% 
+                           % of Total                              34.4%           25.3%                  24.2%              16.1%      100.0% 
+ West        Gender Male   Count                                   318             228                    262                137        945    
+                           % within Gender                         33.7%           24.1%                  27.7%              14.5%      100.0% 
+                           % within Highest educational attainment 47.3%           44.5%                  50.5%              45.2%      47.1%  
+                           % of Total                              15.8%           11.4%                  13.1%              6.8%       47.1%  
+                    Female Count                                   355             284                    257                166        1062   
+                           % within Gender                         33.4%           26.7%                  24.2%              15.6%      100.0% 
+                           % within Highest educational attainment 52.7%           55.5%                  49.5%              54.8%      52.9%  
+                           % of Total                              17.7%           14.2%                  12.8%              8.3%       52.9%  
+             Total         Count                                   673             512                    519                303        2007   
+                           % within Gender                         33.5%           25.5%                  25.9%              15.1%      100.0% 
+                           % within Highest educational attainment 100.0%          100.0%                 100.0%             100.0%     100.0% 
+                           % of Total                              33.5%           25.5%                  25.9%              15.1%      100.0% 
 
+Chi-Square Tests
+
+ Region (East/West)                              Value    df Asymptotic Significance (2-sided) 
+ East               Pearson Chi-Square           .694(a)  3  .875                              
+                    Likelihood Ratio             .694     3  .875                              
+                    Linear-by-Linear Association .118     1  .732                              
+                    N of Valid Cases             509                                           
+ West               Pearson Chi-Square           4.176(b) 3  .243                              
+                    Likelihood Ratio             4.176    3  .243                              
+                    Linear-by-Linear Association .047     1  .829                              
+                    N of Valid Cases             2007                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 40.11.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 142.67.
+
+Symmetric Measures
+
+ Region (East/West)                               Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ East               Nominal by Nominal Phi        .037                                                .875                     
+                                       Cramer's V .037                                                .875                     
+                    Ordinal by Ordinal Gamma      -.026 .067                         -.392            .695                     
+                    N of Valid Cases              509                                                                          
+ West               Nominal by Nominal Phi        .046                                                .243                     
+                                       Cramer's V .046                                                .243                     
+                    Ordinal by Ordinal Gamma      -.009 .034                         -.255            .799                     
+                    N of Valid Cases              2007                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+=========== SCENARIO 4: WEIGHTED / GROUPED BY REGION ===========
 Test 4.2: Life Satisfaction × Gender by Region (weighted, grouped)
-
 Crosstabs
 Life satisfaction (1=dissatisfied, 5=satisfied) * Gender Crosstabulation
 
@@ -538,8 +1034,48 @@ Life satisfaction (1=dissatisfied, 5=satisfied) * Gender Crosstabulation
                                 Expected Count  912.0  1038.0 1950.0 
                                 % within Gender 100.0% 100.0% 100.0% 
 
-Test 4.3: Education × Employment × Gender by Region (weighted, grouped, 3-way)
+Chi-Square Tests
 
+ Region (East/West)                              Value    df Asymptotic Significance (2-sided) 
+ East               Pearson Chi-Square           1.265(a) 4  .867                              
+                    Likelihood Ratio             1.267    4  .867                              
+                    Linear-by-Linear Association .346     1  .556                              
+                    N of Valid Cases             489                                           
+ West               Pearson Chi-Square           6.187(b) 4  .186                              
+                    Likelihood Ratio             6.187    4  .186                              
+                    Linear-by-Linear Association 2.557    1  .110                              
+                    N of Valid Cases             1950                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 15.21.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 41.16.
+
+Directional Measures
+
+ Region (East/West)                                                                           Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ East               Ordinal Somers' Symmetric                                                 -.028 .040                         -.693            .488                     
+                    by      d       Life satisfaction (1=dissatisfied, 5=satisfied) Dependent -.035 .051                         -.693            .488                     
+                    Ordinal         Gender Dependent                                          -.023 .033                         -.693            .488                     
+ West               Ordinal Somers' Symmetric                                                 .032  .020                         1.587            .113                     
+                    by      d       Life satisfaction (1=dissatisfied, 5=satisfied) Dependent .040  .025                         1.587            .113                     
+                    Ordinal         Gender Dependent                                          .027  .017                         1.587            .113                     
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+Symmetric Measures
+
+ Region (East/West)                               Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ East               Nominal by Nominal Phi        .051                                                .867                     
+                                       Cramer's V .051                                                .867                     
+                    Ordinal by Ordinal Gamma      -.046 .067                         -.693            .488                     
+                    N of Valid Cases              489                                                                          
+ West               Nominal by Nominal Phi        .056                                                .186                     
+                                       Cramer's V .056                                                .186                     
+                    Ordinal by Ordinal Gamma      .053  .034                         1.587            .113                     
+                    N of Valid Cases              1950                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+=========== SCENARIO 4: WEIGHTED / GROUPED BY REGION ===========
+Test 4.3: Education × Employment × Gender by Region (weighted, grouped, 3-way)
 Crosstabs
 Highest educational attainment * Employment status * Gender Crosstabulation
 
@@ -606,10 +1142,66 @@ Highest educational attainment * Employment status * Gender Crosstabulation
                     Total                    Count                      68      1282     152        412     94     2008   
                                              % within Employment status 100.0%  100.0%   100.0%     100.0%  100.0% 100.0% 
 
+Chi-Square Tests
+
+ Region (East/West) Gender                              Value      df Asymptotic Significance (2-sided) 
+ East               Male   Pearson Chi-Square           28.540(a)  12 .005                              
+                           Likelihood Ratio             31.839     12 .001                              
+                           Linear-by-Linear Association 2.768      1  .096                              
+                           N of Valid Cases             250                                             
+                    Female Pearson Chi-Square           12.947(b)  12 .373                              
+                           Likelihood Ratio             14.825     12 .251                              
+                           Linear-by-Linear Association .000       1  .993                              
+                           N of Valid Cases             257                                             
+                    Total  Pearson Chi-Square           30.961(c)  12 .002                              
+                           Likelihood Ratio             36.988     12 .000                              
+                           Linear-by-Linear Association 1.447      1  .229                              
+                           N of Valid Cases             507                                             
+ West               Male   Pearson Chi-Square           46.998(d)  12 .000                              
+                           Likelihood Ratio             57.354     12 .000                              
+                           Linear-by-Linear Association .710       1  .399                              
+                           N of Valid Cases             947                                             
+                    Female Pearson Chi-Square           77.977(e)  12 .000                              
+                           Likelihood Ratio             90.733     12 .000                              
+                           Linear-by-Linear Association .729       1  .393                              
+                           N of Valid Cases             1061                                            
+                    Total  Pearson Chi-Square           113.496(f) 12 .000                              
+                           Likelihood Ratio             136.319    12 .000                              
+                           Linear-by-Linear Association 1.415      1  .234                              
+                           N of Valid Cases             2008                                            
+a 11 cells (55.0%) have expected count less than 5. The minimum expected count is 1.09.
+b 11 cells (55.0%) have expected count less than 5. The minimum expected count is .67.
+c 5 cells (25.0%) have expected count less than 5. The minimum expected count is 1.78.
+d 1 cells (5.0%) have expected count less than 5. The minimum expected count is 4.20.
+e 0 cells (.0%) have expected count less than 5. The minimum expected count is 6.07.
+f 0 cells (.0%) have expected count less than 5. The minimum expected count is 10.23.
+
+Symmetric Measures
+
+ Region (East/West) Gender                       Value Approximate Significance 
+ East               Male   Nominal by Phi        .338  .005                     
+                           Nominal    Cramer's V .195  .005                     
+                           N of Valid Cases      250                            
+                    Female Nominal by Phi        .224  .373                     
+                           Nominal    Cramer's V .130  .373                     
+                           N of Valid Cases      257                            
+                    Total  Nominal by Phi        .247  .002                     
+                           Nominal    Cramer's V .143  .002                     
+                           N of Valid Cases      507                            
+ West               Male   Nominal by Phi        .223  .000                     
+                           Nominal    Cramer's V .129  .000                     
+                           N of Valid Cases      947                            
+                    Female Nominal by Phi        .271  .000                     
+                           Nominal    Cramer's V .157  .000                     
+                           N of Valid Cases      1061                           
+                    Total  Nominal by Phi        .238  .000                     
+                           Nominal    Cramer's V .137  .000                     
+                           N of Valid Cases      2008                           
+
 =========== SCENARIO 5: SPECIAL CASES ===========
 
+=========== SCENARIO 5: SPECIAL CASES ===========
 Test 5.1: Variables with Missing Values
-
 Crosstabs
 Monthly household income (EUR) * Life satisfaction (1=dissatisfied, 5=satisfied) Crosstabulation
 
@@ -838,8 +1430,36 @@ Monthly household income (EUR) * Life satisfaction (1=dissatisfied, 5=satisfied)
                    % within Monthly household income (EUR)                  4.7%                12.4%  24.8%  30.4%  27.7%  100.0% 
                    % within Life satisfaction (1=dissatisfied, 5=satisfied) 100.0%              100.0% 100.0% 100.0% 100.0% 100.0% 
 
-Test 5.2: Large Dimensions (if available)
+Chi-Square Tests
 
+                              Value       df  Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           1240.208(a) 288 .000                              
+ Likelihood Ratio             1196.602    288 .000                              
+ Linear-by-Linear Association 424.639     1   .000                              
+ N of Valid Cases             2115                                              
+a 215 cells (58.9%) have expected count less than 5. The minimum expected count is .05.
+
+Symmetric Measures
+
+                               Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ Nominal by Nominal Phi        .766                                                .000                     
+                    Cramer's V .383                                                .000                     
+ Ordinal by Ordinal Gamma      .411  .016                         24.282           .000                     
+ N of Valid Cases              2115                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+=========== SCENARIO 5: SPECIAL CASES ===========
+Test 5.2: Sparse Table (age_group × employment)
+Crosstabs
+Warnings
+
+ Text: age_group Command: CROSSTABS                                                          
+ An undefined variable name, or a scratch or system variable was specified in a variable list which accepts only standard variables. 
+ Check spelling and verify the existence of this variable. Execution of this command stops.  
+
+=========== SCENARIO 5: SPECIAL CASES ===========
+Test 5.3: Large Dimensions (if available)
 Crosstabs
 Political orientation (1=left, 5=right) * Life satisfaction (1=dissatisfied, 5=satisfied) Crosstabulation
 
@@ -858,10 +1478,29 @@ Political orientation (1=left, 5=right) * Life satisfaction (1=dissatisfied, 5=s
  Total         Count      111                     288   549   666   614   2228   
                % of Total 5.0%                    12.9% 24.6% 29.9% 27.6% 100.0% 
 
+Chi-Square Tests
+
+                              Value     df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           12.720(a) 16 .693                              
+ Likelihood Ratio             12.958    16 .676                              
+ Linear-by-Linear Association .002      1  .962                              
+ N of Valid Cases             2228                                           
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 5.33.
+
+Symmetric Measures
+
+                               Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ Nominal by Nominal Phi        .076                                                .693                     
+                    Cramer's V .038                                                .693                     
+ Ordinal by Ordinal Gamma      -.005 .023                         -.212            .832                     
+ N of Valid Cases              2228                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
 =========== SCENARIO 6: PERCENTAGE COMPARISON PATTERNS ===========
 
+=========== SCENARIO 6: PERCENTAGE COMPARISON PATTERNS ===========
 Test 6.1: Political Orientation × Region × Gender
-
 Crosstabs
 Political orientation (1=left, 5=right) * Region (East/West) * Gender Crosstabulation
 
@@ -904,8 +1543,21 @@ Political orientation (1=left, 5=right) * Region (East/West) * Gender Crosstabul
         Total         Count                       443         1856   2299   
                       % within Region (East/West) 100.0%      100.0% 100.0% 
 
-Test 6.2: Political Orientation × Gender × Region
+Symmetric Measures
 
+ Gender                       Value Approximate Significance 
+ Male   Nominal by Phi        .048  .645                     
+        Nominal    Cramer's V .048  .645                     
+        N of Valid Cases      1101                           
+ Female Nominal by Phi        .087  .060                     
+        Nominal    Cramer's V .087  .060                     
+        N of Valid Cases      1198                           
+ Total  Nominal by Phi        .029  .756                     
+        Nominal    Cramer's V .029  .756                     
+        N of Valid Cases      2299                           
+
+=========== SCENARIO 6: PERCENTAGE COMPARISON PATTERNS ===========
+Test 6.2: Political Orientation × Gender × Region
 Crosstabs
 Political orientation (1=left, 5=right) * Gender * Region (East/West) Crosstabulation
 
@@ -948,8 +1600,21 @@ Political orientation (1=left, 5=right) * Gender * Region (East/West) Crosstabul
              Total         Count           1101   1198   2299   
                            % within Gender 100.0% 100.0% 100.0% 
 
-Test 6.3: Weighted Political Orientation × Region × Gender
+Symmetric Measures
 
+ Region (East/West)                       Value Approximate Significance 
+ East               Nominal by Phi        .146  .051                     
+                    Nominal    Cramer's V .146  .051                     
+                    N of Valid Cases      443                            
+ West               Nominal by Phi        .013  .989                     
+                    Nominal    Cramer's V .013  .989                     
+                    N of Valid Cases      1856                           
+ Total              Nominal by Phi        .020  .924                     
+                    Nominal    Cramer's V .020  .924                     
+                    N of Valid Cases      2299                           
+
+=========== SCENARIO 6: PERCENTAGE COMPARISON PATTERNS ===========
+Test 6.3: Weighted Political Orientation × Region × Gender
 Crosstabs
 Political orientation (1=left, 5=right) * Region (East/West) * Gender Crosstabulation
 
@@ -992,8 +1657,21 @@ Political orientation (1=left, 5=right) * Region (East/West) * Gender Crosstabul
         Total         Count                       466         1849   2315   
                       % within Region (East/West) 100.0%      100.0% 100.0% 
 
-Test 6.4: Weighted Political Orientation × Gender × Region
+Symmetric Measures
 
+ Gender                       Value Approximate Significance 
+ Male   Nominal by Phi        .052  .557                     
+        Nominal    Cramer's V .052  .557                     
+        N of Valid Cases      1100                           
+ Female Nominal by Phi        .093  .032                     
+        Nominal    Cramer's V .093  .032                     
+        N of Valid Cases      1215                           
+ Total  Nominal by Phi        .030  .725                     
+        Nominal    Cramer's V .030  .725                     
+        N of Valid Cases      2315                           
+
+=========== SCENARIO 6: PERCENTAGE COMPARISON PATTERNS ===========
+Test 6.4: Weighted Political Orientation × Gender × Region
 Crosstabs
 Political orientation (1=left, 5=right) * Gender * Region (East/West) Crosstabulation
 
@@ -1016,4 +1694,36 @@ Political orientation (1=left, 5=right) * Gender * Region (East/West) Crosstabul
              (1=left,    2 Count           214    246    460    
              5=right)      % within Gender 24.5%  25.2%  24.9%  
                          3 Count           310    349    659    
-     
+                           % within Gender 35.5%  35.8%  35.6%  
+                         4 Count           168    189    357    
+                           % within Gender 19.2%  19.4%  19.3%  
+                         5 Count           43     42     85     
+                           % within Gender 4.9%   4.3%   4.6%   
+             Total         Count           873    976    1849   
+                           % within Gender 100.0% 100.0% 100.0% 
+ Total       Political   1 Count           170    194    364    
+             orientation   % within Gender 15.5%  16.0%  15.7%  
+             (1=left,    2 Count           274    299    573    
+             5=right)      % within Gender 24.9%  24.6%  24.8%  
+                         3 Count           396    432    828    
+                           % within Gender 36.0%  35.6%  35.8%  
+                         4 Count           211    227    438    
+                           % within Gender 19.2%  18.7%  18.9%  
+                         5 Count           49     63     112    
+                           % within Gender 4.5%   5.2%   4.8%   
+             Total         Count           1100   1215   2315   
+                           % within Gender 100.0% 100.0% 100.0% 
+
+Symmetric Measures
+
+ Region (East/West)                       Value Approximate Significance 
+ East               Nominal by Phi        .152  .030                     
+                    Nominal    Cramer's V .152  .030                     
+                    N of Valid Cases      466                            
+ West               Nominal by Phi        .017  .969                     
+                    Nominal    Cramer's V .017  .969                     
+                    N of Valid Cases      1849                           
+ Total              Nominal by Phi        .019  .930                     
+                    Nominal    Cramer's V .019  .930                     
+                    N of Valid Cases      2315                           
+

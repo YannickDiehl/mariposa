@@ -354,7 +354,7 @@ test_that("EDGE-23: section titles without a suffix end without a blank", {
 test_that("fmt_num rounds halves up like SPSS, not to the even digit", {
   # Was: formatC() rounds an exact .xx5 to the even digit: a mean rank of
   # 306/16 = 19.125 printed as 19.12 where SPSS shows 19.13
-  # (pairwise_wilcoxon_output.txt:744).
+  # (pairwise_wilcoxon_output.txt:625).
   expect_identical(mariposa:::fmt_num(19.125, 2), "19.13")
   expect_identical(mariposa:::fmt_num(-19.125, 2), "-19.13")
   expect_identical(mariposa:::fmt_num(0.5, 0), "1")

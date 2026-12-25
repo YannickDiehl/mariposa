@@ -13,15 +13,11 @@
 # only the omnibus test; NPTESTS prints Dunn's pairwise comparisons, but
 # only in the Model Viewer, which OMS cannot export (see
 # tests/spss_reference/syntax/dunn_test.sps). The reference file
-# tests/spss_reference/outputs/dunn_test_output.txt is therefore not empty
-# but holds no Dunn values:
-#   lines 1-52:   a stale fragment of an earlier run (22:21:04: the Test 4
-#                 tables, weighted + split by region) left at the top of
-#                 the file when the later run overwrote it
-#   lines 54-337: the NPAR TESTS /K-W Ranks and Test Statistics tables of
-#                 Tests 1a-1c, 2a-2b, 3 and 4 (22:22:57), identical to
-#                 kruskal_wallis_output.txt and asserted in
-#                 test-kruskal-wallis-spss-validation.R
+# tests/spss_reference/outputs/dunn_test_output.txt (SPSS Statistics 32)
+# therefore holds no Dunn values, only the NPAR TESTS /K-W Ranks and Test
+# Statistics tables of Tests 1a-1c, 2a-2b, 3 and 4, identical to
+# kruskal_wallis_output.txt and asserted in
+# test-kruskal-wallis-spss-validation.R.
 # Per Charter §4 Tier-4 we validate against the established R-side reference
 # (PMCMRplus), not against a missing SPSS output.
 # =============================================================================

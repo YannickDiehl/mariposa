@@ -1,26 +1,4 @@
 ﻿NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:48:53                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for all tests are based on cases with no missing data for any variables    
-                                              used.                                                                                 
- Syntax                                       NPAR TESTS                                                                            
-                                               /FRIEDMAN=trust_government trust_media trust_science                                 
-                                               /MISSING LISTWISE.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     393216                                                                                
-a Based on availability of workspace memory.
-
 Friedman Test
 Ranks
 
@@ -38,28 +16,6 @@ Test Statistics(a)
 a Friedman Test
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:48:53                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for all tests are based on cases with no missing data for any variables    
-                                              used.                                                                                 
- Syntax                                       NPAR TESTS                                                                            
-                                               /FRIEDMAN=life_satisfaction environmental_concern political_orientation              
-                                               /MISSING LISTWISE.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     393216                                                                                
-a Based on availability of workspace memory.
-
 Friedman Test
 Ranks
 
@@ -77,28 +33,6 @@ Test Statistics(a)
 a Friedman Test
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:48:54                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         Weighting factor                                                                      
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for all tests are based on cases with no missing data for any variables    
-                                              used.                                                                                 
- Syntax                                       NPAR TESTS                                                                            
-                                               /FRIEDMAN=trust_government trust_media trust_science                                 
-                                               /MISSING LISTWISE.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     393216                                                                                
-a Based on availability of workspace memory.
-
 Friedman Test
 Ranks
 
@@ -116,28 +50,6 @@ Test Statistics(a)
 a Friedman Test
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:48:54                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         Weighting factor                                                                      
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for all tests are based on cases with no missing data for any variables    
-                                              used.                                                                                 
- Syntax                                       NPAR TESTS                                                                            
-                                               /FRIEDMAN=life_satisfaction environmental_concern political_orientation              
-                                               /MISSING LISTWISE.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     393216                                                                                
-a Based on availability of workspace memory.
-
 Friedman Test
 Ranks
 
@@ -155,28 +67,6 @@ Test Statistics(a)
 a Friedman Test
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:48:54                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     Region (East/West)                                                                    
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for all tests are based on cases with no missing data for any variables    
-                                              used.                                                                                 
- Syntax                                       NPAR TESTS                                                                            
-                                               /FRIEDMAN=trust_government trust_media trust_science                                 
-                                               /MISSING LISTWISE.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     393216                                                                                
-a Based on availability of workspace memory.
-
 Friedman Test
 Ranks
 
@@ -201,28 +91,6 @@ Test Statistics(a)
 a Friedman Test
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:48:54                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         Weighting factor                                                                      
-               Split File                     Region (East/West)                                                                    
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for all tests are based on cases with no missing data for any variables    
-                                              used.                                                                                 
- Syntax                                       NPAR TESTS                                                                            
-                                               /FRIEDMAN=trust_government trust_media trust_science                                 
-                                               /MISSING LISTWISE.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     393216                                                                                
-a Based on availability of workspace memory.
-
 Friedman Test
 Ranks
 
@@ -247,28 +115,6 @@ Test Statistics(a)
 a Friedman Test
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:48:54                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/longitudinal_data_wide.sav                                                       
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 120                                                                                   
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for all tests are based on cases with no missing data for any variables    
-                                              used.                                                                                 
- Syntax                                       NPAR TESTS                                                                            
-                                               /FRIEDMAN=score_T1 score_T2 score_T3 score_T4                                        
-                                               /MISSING LISTWISE.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     349525                                                                                
-a Based on availability of workspace memory.
-
 /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/longitudinal_data_wide.sav
 Friedman Test
 Ranks
@@ -288,28 +134,6 @@ Test Statistics(a)
 a Friedman Test
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:48:54                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/longitudinal_data_wide.sav                                                       
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     Treatment group (Control/Treatment)                                                   
-               N of Rows in Working Data File 120                                                                                   
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for all tests are based on cases with no missing data for any variables    
-                                              used.                                                                                 
- Syntax                                       NPAR TESTS                                                                            
-                                               /FRIEDMAN=score_T1 score_T2 score_T3 score_T4                                        
-                                               /MISSING LISTWISE.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     349525                                                                                
-a Based on availability of workspace memory.
-
 Friedman Test
 Ranks
 

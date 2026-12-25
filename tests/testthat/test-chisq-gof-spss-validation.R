@@ -7,7 +7,7 @@
 # WEIGHT BY: NPAR TESTS replicates each case as many times as its rounded
 # weight indicates (IBM SPSS Statistics Algorithms). sampling_weight
 # (0.70-1.40) always rounds to 1, so the weighted tables 2a-2c and 4
-# (chisq_gof_output.txt:249, 285, 324, 450) repeat 1a, 1b, 1f and 3 value by
+# (chisq_gof_output.txt:122, 140, 160, 232) repeat 1a, 1b, 1f and 3 value by
 # value. Weights other than 1 are covered by
 # tests/testthat/test-rounded-case-weights.R (replicated cases).
 #
@@ -23,97 +23,97 @@ library(mariposa)
 
 
 spss_values <- list(
-  test_gender       = list(chi_sq = 5.018,    df = 1L, p = 0.025, n = 2500L),    # chisq_gof_output.txt:32
-  test_education    = list(chi_sq = 156.454,  df = 3L, p = "<.001", n = 2500L),  # chisq_gof_output.txt:70
-  test_region       = list(chi_sq = 936.360,  df = 1L, p = "<.001", n = 2500L),  # chisq_gof_output.txt:106
-  test_employment   = list(chi_sq = 3276.116, df = 4L, p = "<.001", n = 2500L),  # chisq_gof_output.txt:145
-  test_interview    = list(chi_sq = 816.620,  df = 2L, p = "<.001", n = 2500L),  # chisq_gof_output.txt:182
+  test_gender       = list(chi_sq = 5.018,    df = 1L, p = 0.025, n = 2500L),    # chisq_gof_output.txt:14
+  test_education    = list(chi_sq = 156.454,  df = 3L, p = "<.001", n = 2500L),  # chisq_gof_output.txt:34
+  test_region       = list(chi_sq = 936.360,  df = 1L, p = "<.001", n = 2500L),  # chisq_gof_output.txt:52
+  test_employment   = list(chi_sq = 3276.116, df = 4L, p = "<.001", n = 2500L),  # chisq_gof_output.txt:73
+  test_interview    = list(chi_sq = 816.620,  df = 2L, p = "<.001", n = 2500L),  # chisq_gof_output.txt:92
 
   # ---- Test 1f: interview_mode /EXPECTED=5 3 2 ----
   test_interview_532 = list(
-    chi_sq = 95.413,          # chisq_gof_output.txt:220
-    df = 2L,                  # chisq_gof_output.txt:221
-    p = "<.001",              # chisq_gof_output.txt:222
-    n = 2500L                 # chisq_gof_output.txt:215
+    chi_sq = 95.413,          # chisq_gof_output.txt:111
+    df = 2L,                  # chisq_gof_output.txt:112
+    p = "<.001",              # chisq_gof_output.txt:113
+    n = 2500L                 # chisq_gof_output.txt:106
   ),
 
   # ---- Frequencies tables: one row per category, SPSS order ----
   # columns: Observed N, Expected N, Residual
   freq_gender = rbind(
-    Male   = c(1194, 1250.0, -56.0),    # chisq_gof_output.txt:25
-    Female = c(1306, 1250.0, 56.0)      # chisq_gof_output.txt:26
+    Male   = c(1194, 1250.0, -56.0),    # chisq_gof_output.txt:7
+    Female = c(1306, 1250.0, 56.0)      # chisq_gof_output.txt:8
   ),
   freq_education = rbind(
-    `Basic Secondary`        = c(841, 625.0, 216.0),    # chisq_gof_output.txt:61
-    `Intermediate Secondary` = c(629, 625.0, 4.0),      # chisq_gof_output.txt:62
-    `Academic Secondary`     = c(631, 625.0, 6.0),      # chisq_gof_output.txt:63
-    University               = c(399, 625.0, -226.0)    # chisq_gof_output.txt:64
+    `Basic Secondary`        = c(841, 625.0, 216.0),    # chisq_gof_output.txt:25
+    `Intermediate Secondary` = c(629, 625.0, 4.0),      # chisq_gof_output.txt:26
+    `Academic Secondary`     = c(631, 625.0, 6.0),      # chisq_gof_output.txt:27
+    University               = c(399, 625.0, -226.0)    # chisq_gof_output.txt:28
   ),
   freq_region = rbind(
-    East = c(485,  1250.0, -765.0),     # chisq_gof_output.txt:99
-    West = c(2015, 1250.0, 765.0)       # chisq_gof_output.txt:100
+    East = c(485,  1250.0, -765.0),     # chisq_gof_output.txt:45
+    West = c(2015, 1250.0, 765.0)       # chisq_gof_output.txt:46
   ),
   freq_employment = rbind(
-    Student    = c(78,   500.0, -422.0),    # chisq_gof_output.txt:135
-    Employed   = c(1600, 500.0, 1100.0),    # chisq_gof_output.txt:136
-    Unemployed = c(182,  500.0, -318.0),    # chisq_gof_output.txt:137
-    Retired    = c(525,  500.0, 25.0),      # chisq_gof_output.txt:138
-    Other      = c(115,  500.0, -385.0)     # chisq_gof_output.txt:139
+    Student    = c(78,   500.0, -422.0),    # chisq_gof_output.txt:63
+    Employed   = c(1600, 500.0, 1100.0),    # chisq_gof_output.txt:64
+    Unemployed = c(182,  500.0, -318.0),    # chisq_gof_output.txt:65
+    Retired    = c(525,  500.0, 25.0),      # chisq_gof_output.txt:66
+    Other      = c(115,  500.0, -385.0)     # chisq_gof_output.txt:67
   ),
   freq_interview = rbind(
-    `Face-to-face` = c(1485, 833.3, 651.7),     # chisq_gof_output.txt:174
-    Telephone      = c(655,  833.3, -178.3),    # chisq_gof_output.txt:175
-    Online         = c(360,  833.3, -473.3)     # chisq_gof_output.txt:176
+    `Face-to-face` = c(1485, 833.3, 651.7),     # chisq_gof_output.txt:84
+    Telephone      = c(655,  833.3, -178.3),    # chisq_gof_output.txt:85
+    Online         = c(360,  833.3, -473.3)     # chisq_gof_output.txt:86
   ),
   freq_interview_532 = rbind(
-    `Face-to-face` = c(1485, 1250.0, 235.0),    # chisq_gof_output.txt:212
-    Telephone      = c(655,  750.0,  -95.0),    # chisq_gof_output.txt:213
-    Online         = c(360,  500.0,  -140.0)    # chisq_gof_output.txt:214
+    `Face-to-face` = c(1485, 1250.0, 235.0),    # chisq_gof_output.txt:103
+    Telephone      = c(655,  750.0,  -95.0),    # chisq_gof_output.txt:104
+    Online         = c(360,  500.0,  -140.0)    # chisq_gof_output.txt:105
   ),
 
   # ---- Test 3: SPLIT FILE region (unweighted) ----
   grouped_education = list(
-    East = list(chi_sq = 34.645,     # chisq_gof_output.txt:375
-                df = 3L,             # chisq_gof_output.txt:376
-                p = "<.001",         # chisq_gof_output.txt:377
-                n = 485L),           # chisq_gof_output.txt:365
-    West = list(chi_sq = 122.888,    # chisq_gof_output.txt:378
-                df = 3L,             # chisq_gof_output.txt:379
-                p = "<.001",         # chisq_gof_output.txt:380
-                n = 2015L)           # chisq_gof_output.txt:370
+    East = list(chi_sq = 34.645,     # chisq_gof_output.txt:193
+                df = 3L,             # chisq_gof_output.txt:194
+                p = "<.001",         # chisq_gof_output.txt:195
+                n = 485L),           # chisq_gof_output.txt:183
+    West = list(chi_sq = 122.888,    # chisq_gof_output.txt:196
+                df = 3L,             # chisq_gof_output.txt:197
+                p = "<.001",         # chisq_gof_output.txt:198
+                n = 2015L)           # chisq_gof_output.txt:188
   ),
   grouped_gender = list(
-    East = list(chi_sq = 0.167,      # chisq_gof_output.txt:418
-                df = 1L,             # chisq_gof_output.txt:419
-                p = 0.683,           # chisq_gof_output.txt:420
-                n = 485L),           # chisq_gof_output.txt:410
-    West = list(chi_sq = 5.265,      # chisq_gof_output.txt:421
-                df = 1L,             # chisq_gof_output.txt:422
-                p = 0.022,           # chisq_gof_output.txt:423
-                n = 2015L)           # chisq_gof_output.txt:413
+    East = list(chi_sq = 0.167,      # chisq_gof_output.txt:218
+                df = 1L,             # chisq_gof_output.txt:219
+                p = 0.683,           # chisq_gof_output.txt:220
+                n = 485L),           # chisq_gof_output.txt:210
+    West = list(chi_sq = 5.265,      # chisq_gof_output.txt:221
+                df = 1L,             # chisq_gof_output.txt:222
+                p = 0.022,           # chisq_gof_output.txt:223
+                n = 2015L)           # chisq_gof_output.txt:213
   ),
   grouped_freq_education = list(
     East = rbind(
-      `Basic Secondary`        = c(170, 121.3, 48.8),     # chisq_gof_output.txt:360
-      `Intermediate Secondary` = c(121, 121.3, -0.3),     # chisq_gof_output.txt:361
-      `Academic Secondary`     = c(115, 121.3, -6.3),     # chisq_gof_output.txt:362
-      University               = c(79, 121.3, -42.3)      # chisq_gof_output.txt:363
+      `Basic Secondary`        = c(170, 121.3, 48.8),     # chisq_gof_output.txt:178
+      `Intermediate Secondary` = c(121, 121.3, -0.3),     # chisq_gof_output.txt:179
+      `Academic Secondary`     = c(115, 121.3, -6.3),     # chisq_gof_output.txt:180
+      University               = c(79, 121.3, -42.3)      # chisq_gof_output.txt:181
     ),
     West = rbind(
-      `Basic Secondary`        = c(671, 503.8, 167.3),    # chisq_gof_output.txt:365
-      `Intermediate Secondary` = c(508, 503.8, 4.3),      # chisq_gof_output.txt:366
-      `Academic Secondary`     = c(516, 503.8, 12.3),     # chisq_gof_output.txt:367
-      University               = c(320, 503.8, -183.8)    # chisq_gof_output.txt:368
+      `Basic Secondary`        = c(671, 503.8, 167.3),    # chisq_gof_output.txt:183
+      `Intermediate Secondary` = c(508, 503.8, 4.3),      # chisq_gof_output.txt:184
+      `Academic Secondary`     = c(516, 503.8, 12.3),     # chisq_gof_output.txt:185
+      University               = c(320, 503.8, -183.8)    # chisq_gof_output.txt:186
     )
   ),
   grouped_freq_gender = list(
     East = rbind(
-      Male   = c(238, 242.5, -4.5),     # chisq_gof_output.txt:409
-      Female = c(247, 242.5, 4.5)       # chisq_gof_output.txt:410
+      Male   = c(238, 242.5, -4.5),     # chisq_gof_output.txt:209
+      Female = c(247, 242.5, 4.5)       # chisq_gof_output.txt:210
     ),
     West = rbind(
-      Male   = c(956, 1007.5, -51.5),   # chisq_gof_output.txt:412
-      Female = c(1059, 1007.5, 51.5)    # chisq_gof_output.txt:413
+      Male   = c(956, 1007.5, -51.5),   # chisq_gof_output.txt:212
+      Female = c(1059, 1007.5, 51.5)    # chisq_gof_output.txt:213
     )
   )
 )

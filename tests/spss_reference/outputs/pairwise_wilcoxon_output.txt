@@ -1,22 +1,4 @@
 ﻿NPar Tests
-Notes
-
- Output Created                           01-MAR-2026 22:08:46                                                                      
- Comments                                                                                                                           
- Input     Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data 
-                                          /survey_data.sav                                                                          
-           Filter                         <none>                                                                                    
-           Weight                         <none>                                                                                    
-           Split File                     <none>                                                                                    
-           N of Rows in Working Data File 2500                                                                                      
- Syntax                                   NPAR TESTS                                                                                
-                                           /FRIEDMAN = trust_government trust_media trust_science.                                  
-                                                                                                                                    
- Resources Processor Time                 00:00:00.01                                                                               
-           Elapsed Time                   00:00:00.00                                                                               
-           Number of Cases Allowed(a)     393216                                                                                    
-a Based on availability of workspace memory.
-
 Friedman Test
 Ranks
 
@@ -34,142 +16,6 @@ Test Statistics(a)
 a Friedman Test
 
 NPar Tests
-Notes
-
- Output Created                           01-MAR-2026 22:08:46                                                                      
- Comments                                                                                                                           
- Input     Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data 
-                                          /survey_data.sav                                                                          
-           Filter                         <none>                                                                                    
-           Weight                         <none>                                                                                    
-           Split File                     <none>                                                                                    
-           N of Rows in Working Data File 2500                                                                                      
- Syntax                                   NPAR TESTS                                                                                
-                                           /FRIEDMAN = life_satisfaction environmental_concern political_orientation.               
-                                                                                                                                    
- Resources Processor Time                 00:00:00.01                                                                               
-           Elapsed Time                   00:00:00.00                                                                               
-           Number of Cases Allowed(a)     393216                                                                                    
-a Based on availability of workspace memory.
-
-Friedman Test
-Ranks
-
-                                                 Mean Rank 
- Life satisfaction (1=dissatisfied, 5=satisfied) 2.21      
- Environmental concern (1=low, 5=high)           2.17      
- Political orientation (1=left, 5=right)         1.62      
-
-Test Statistics(a)
-
- N           2139    
- Chi-Square  553.909 
- df          2       
- Asymp. Sig. .000    
-a Friedman Test
-
-NPar Tests
-Notes
-
- Output Created                           01-MAR-2026 22:08:46                                                                      
- Comments                                                                                                                           
- Input     Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data 
-                                          /survey_data.sav                                                                          
-           Filter                         <none>                                                                                    
-           Weight                         <none>                                                                                    
-           Split File                     <none>                                                                                    
-           N of Rows in Working Data File 2500                                                                                      
- Syntax                                   NPAR TESTS                                                                                
-                                           /WILCOXON = life_satisfaction WITH environmental_concern (PAIRED)                        
-                                           /WILCOXON = life_satisfaction WITH political_orientation (PAIRED)                        
-                                           /WILCOXON = environmental_concern WITH political_orientation (PAIRED).                   
-                                                                                                                                    
- Resources Processor Time                 00:00:00.01                                                                               
-           Elapsed Time                   00:00:00.00                                                                               
-           Number of Cases Allowed(a)     393216                                                                                    
-a Based on availability of workspace memory.
-
-Wilcoxon Signed Ranks Test
-Ranks
-
-                                              N      Mean Rank Sum of Ranks 
- Environmental concern (1=low, Negative Ranks 901(a) 882.20    794858.50    
- 5=high) - Life satisfaction   Positive Ranks 852(b) 871.51    742522.50    
- (1=dissatisfied, 5=satisfied) Ties           571(c)                        
-                               Total          2324                          
-a Environmental concern (1=low, 5=high) < Life satisfaction (1=dissatisfied, 5=satisfied)
-b Environmental concern (1=low, 5=high) > Life satisfaction (1=dissatisfied, 5=satisfied)
-c Environmental concern (1=low, 5=high) = Life satisfaction (1=dissatisfied, 5=satisfied)
-
-Test Statistics(a)
-
-                        Environmental concern (1=low, 5=high) - Life satisfaction (1=dissatisfied, 5=satisfied) 
- Z                      -1.260(b)                                                                               
- Asymp. Sig. (2-tailed) .207                                                                                    
-a Wilcoxon Signed Ranks Test
-b Based on positive ranks.
-
-Wilcoxon Signed Ranks Test 2
-Ranks
-
-                                              N       Mean Rank Sum of Ranks 
- Political orientation         Negative Ranks 1338(a) 942.70    1261336.00   
- (1=left, 5=right) - Life      Positive Ranks 423(b)  685.83    290105.00    
- satisfaction (1=dissatisfied, Ties           467(c)                         
- 5=satisfied)                  Total          2228                           
-a Political orientation (1=left, 5=right) < Life satisfaction (1=dissatisfied, 5=satisfied)
-b Political orientation (1=left, 5=right) > Life satisfaction (1=dissatisfied, 5=satisfied)
-c Political orientation (1=left, 5=right) = Life satisfaction (1=dissatisfied, 5=satisfied)
-
-Test Statistics(a)
-
-                        Political orientation (1=left, 5=right) - Life satisfaction (1=dissatisfied, 5=satisfied) 
- Z                      -23.129(b)                                                                                
- Asymp. Sig. (2-tailed) .000                                                                                      
-a Wilcoxon Signed Ranks Test
-b Based on positive ranks.
-
-Wilcoxon Signed Ranks Test 3
-Ranks
-
-                                        N       Mean Rank Sum of Ranks 
- Political orientation   Negative Ranks 1380(a) 1037.84   1432219.50   
- (1=left, 5=right) -     Positive Ranks 593(b)  868.69    515131.50    
- Environmental concern   Ties           234(c)                         
- (1=low, 5=high)         Total          2207                           
-a Political orientation (1=left, 5=right) < Environmental concern (1=low, 5=high)
-b Political orientation (1=left, 5=right) > Environmental concern (1=low, 5=high)
-c Political orientation (1=left, 5=right) = Environmental concern (1=low, 5=high)
-
-Test Statistics(a)
-
-                        Political orientation (1=left, 5=right) - Environmental concern (1=low, 5=high) 
- Z                      -18.316(b)                                                                      
- Asymp. Sig. (2-tailed) .000                                                                            
-a Wilcoxon Signed Ranks Test
-b Based on positive ranks.
-
-NPar Tests
-Notes
-
- Output Created                           01-MAR-2026 22:08:46                                                                      
- Comments                                                                                                                           
- Input     Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data 
-                                          /survey_data.sav                                                                          
-           Filter                         <none>                                                                                    
-           Weight                         Weighting factor                                                                          
-           Split File                     <none>                                                                                    
-           N of Rows in Working Data File 2500                                                                                      
- Syntax                                   NPAR TESTS                                                                                
-                                           /WILCOXON = trust_government WITH trust_media (PAIRED)                                   
-                                           /WILCOXON = trust_government WITH trust_science (PAIRED)                                 
-                                           /WILCOXON = trust_media WITH trust_science (PAIRED).                                     
-                                                                                                                                    
- Resources Processor Time                 00:00:00.01                                                                               
-           Elapsed Time                   00:00:00.00                                                                               
-           Number of Cases Allowed(a)     393216                                                                                    
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 
@@ -231,26 +77,145 @@ a Wilcoxon Signed Ranks Test
 b Based on negative ranks.
 
 NPar Tests
-Notes
+Friedman Test
+Ranks
 
- Output Created                           01-MAR-2026 22:08:46                                                                      
- Comments                                                                                                                           
- Input     Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data 
-                                          /survey_data.sav                                                                          
-           Filter                         <none>                                                                                    
-           Weight                         <none>                                                                                    
-           Split File                     Region (East/West)                                                                        
-           N of Rows in Working Data File 2500                                                                                      
- Syntax                                   NPAR TESTS                                                                                
-                                           /WILCOXON = trust_government WITH trust_media (PAIRED)                                   
-                                           /WILCOXON = trust_government WITH trust_science (PAIRED)                                 
-                                           /WILCOXON = trust_media WITH trust_science (PAIRED).                                     
-                                                                                                                                    
- Resources Processor Time                 00:00:00.02                                                                               
-           Elapsed Time                   00:00:00.00                                                                               
-           Number of Cases Allowed(a)     393216                                                                                    
-a Based on availability of workspace memory.
+                                                 Mean Rank 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 2.21      
+ Environmental concern (1=low, 5=high)           2.17      
+ Political orientation (1=left, 5=right)         1.62      
 
+Test Statistics(a)
+
+ N           2139    
+ Chi-Square  553.909 
+ df          2       
+ Asymp. Sig. .000    
+a Friedman Test
+
+NPar Tests
+Wilcoxon Signed Ranks Test
+Ranks
+
+                                              N      Mean Rank Sum of Ranks 
+ Environmental concern (1=low, Negative Ranks 901(a) 882.20    794858.50    
+ 5=high) - Life satisfaction   Positive Ranks 852(b) 871.51    742522.50    
+ (1=dissatisfied, 5=satisfied) Ties           571(c)                        
+                               Total          2324                          
+a Environmental concern (1=low, 5=high) < Life satisfaction (1=dissatisfied, 5=satisfied)
+b Environmental concern (1=low, 5=high) > Life satisfaction (1=dissatisfied, 5=satisfied)
+c Environmental concern (1=low, 5=high) = Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Test Statistics(a)
+
+                        Environmental concern (1=low, 5=high) - Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Z                      -1.260(b)                                                                               
+ Asymp. Sig. (2-tailed) .207                                                                                    
+a Wilcoxon Signed Ranks Test
+b Based on positive ranks.
+
+Wilcoxon Signed Ranks Test 2
+Ranks
+
+                                              N       Mean Rank Sum of Ranks 
+ Political orientation         Negative Ranks 1338(a) 942.70    1261336.00   
+ (1=left, 5=right) - Life      Positive Ranks 423(b)  685.83    290105.00    
+ satisfaction (1=dissatisfied, Ties           467(c)                         
+ 5=satisfied)                  Total          2228                           
+a Political orientation (1=left, 5=right) < Life satisfaction (1=dissatisfied, 5=satisfied)
+b Political orientation (1=left, 5=right) > Life satisfaction (1=dissatisfied, 5=satisfied)
+c Political orientation (1=left, 5=right) = Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Test Statistics(a)
+
+                        Political orientation (1=left, 5=right) - Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Z                      -23.129(b)                                                                                
+ Asymp. Sig. (2-tailed) .000                                                                                      
+a Wilcoxon Signed Ranks Test
+b Based on positive ranks.
+
+Wilcoxon Signed Ranks Test 3
+Ranks
+
+                                        N       Mean Rank Sum of Ranks 
+ Political orientation   Negative Ranks 1380(a) 1037.84   1432219.50   
+ (1=left, 5=right) -     Positive Ranks 593(b)  868.69    515131.50    
+ Environmental concern   Ties           234(c)                         
+ (1=low, 5=high)         Total          2207                           
+a Political orientation (1=left, 5=right) < Environmental concern (1=low, 5=high)
+b Political orientation (1=left, 5=right) > Environmental concern (1=low, 5=high)
+c Political orientation (1=left, 5=right) = Environmental concern (1=low, 5=high)
+
+Test Statistics(a)
+
+                        Political orientation (1=left, 5=right) - Environmental concern (1=low, 5=high) 
+ Z                      -18.316(b)                                                                      
+ Asymp. Sig. (2-tailed) .000                                                                            
+a Wilcoxon Signed Ranks Test
+b Based on positive ranks.
+
+NPar Tests
+Wilcoxon Signed Ranks Test
+Ranks
+
+                                               N      Mean Rank Sum of Ranks 
+ Trust in media (1=none,        Negative Ranks 955(a) 887.53    847592.50    
+ 5=complete) - Trust in         Positive Ranks 770(b) 832.57    641082.50    
+ government (1=none,            Ties           502(c)                        
+ 5=complete)                    Total          2227                          
+a Trust in media (1=none, 5=complete) < Trust in government (1=none, 5=complete)
+b Trust in media (1=none, 5=complete) > Trust in government (1=none, 5=complete)
+c Trust in media (1=none, 5=complete) = Trust in government (1=none, 5=complete)
+
+Test Statistics(a)
+
+                        Trust in media (1=none, 5=complete) - Trust in government (1=none, 5=complete) 
+ Z                      -5.097(b)                                                                      
+ Asymp. Sig. (2-tailed) .000                                                                           
+a Wilcoxon Signed Ranks Test
+b Based on positive ranks.
+
+Wilcoxon Signed Ranks Test 2
+Ranks
+
+                                               N       Mean Rank Sum of Ranks 
+ Trust in science (1=none,      Negative Ranks 355(a)  671.62    238424.00    
+ 5=complete) - Trust in         Positive Ranks 1424(b) 944.44    1344886.00   
+ government (1=none,            Ties           476(c)                         
+ 5=complete)                    Total          2255                           
+a Trust in science (1=none, 5=complete) < Trust in government (1=none, 5=complete)
+b Trust in science (1=none, 5=complete) > Trust in government (1=none, 5=complete)
+c Trust in science (1=none, 5=complete) = Trust in government (1=none, 5=complete)
+
+Test Statistics(a)
+
+                        Trust in science (1=none, 5=complete) - Trust in government (1=none, 5=complete) 
+ Z                      -25.945(b)                                                                       
+ Asymp. Sig. (2-tailed) .000                                                                             
+a Wilcoxon Signed Ranks Test
+b Based on negative ranks.
+
+Wilcoxon Signed Ranks Test 3
+Ranks
+
+                                     N       Mean Rank Sum of Ranks 
+ Trust in science     Negative Ranks 322(a)  648.09    208685.50    
+ (1=none, 5=complete) Positive Ranks 1558(b) 1000.93   1559454.50   
+ - Trust in media     Ties           392(c)                         
+ (1=none, 5=complete) Total          2272                           
+a Trust in science (1=none, 5=complete) < Trust in media (1=none, 5=complete)
+b Trust in science (1=none, 5=complete) > Trust in media (1=none, 5=complete)
+c Trust in science (1=none, 5=complete) = Trust in media (1=none, 5=complete)
+
+Test Statistics(a)
+
+                        Trust in science (1=none, 5=complete) - Trust in media (1=none, 5=complete) 
+ Z                      -29.091(b)                                                                  
+ Asymp. Sig. (2-tailed) .000                                                                        
+a Wilcoxon Signed Ranks Test
+b Based on negative ranks.
+
+NPar Tests
 Wilcoxon Signed Ranks Test
 Ranks
 
@@ -330,26 +295,6 @@ a Wilcoxon Signed Ranks Test
 b Based on negative ranks.
 
 NPar Tests
-Notes
-
- Output Created                           01-MAR-2026 22:08:46                                                                      
- Comments                                                                                                                           
- Input     Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data 
-                                          /survey_data.sav                                                                          
-           Filter                         <none>                                                                                    
-           Weight                         Weighting factor                                                                          
-           Split File                     Region (East/West)                                                                        
-           N of Rows in Working Data File 2500                                                                                      
- Syntax                                   NPAR TESTS                                                                                
-                                           /WILCOXON = trust_government WITH trust_media (PAIRED)                                   
-                                           /WILCOXON = trust_government WITH trust_science (PAIRED)                                 
-                                           /WILCOXON = trust_media WITH trust_science (PAIRED).                                     
-                                                                                                                                    
- Resources Processor Time                 00:00:00.02                                                                               
-           Elapsed Time                   00:00:00.00                                                                               
-           Number of Cases Allowed(a)     393216                                                                                    
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 
@@ -429,24 +374,6 @@ a Wilcoxon Signed Ranks Test
 b Based on negative ranks.
 
 NPar Tests
-Notes
-
- Output Created                           01-MAR-2026 22:08:46                                                                      
- Comments                                                                                                                           
- Input     Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data 
-                                          /longitudinal_data_wide.sav                                                               
-           Filter                         <none>                                                                                    
-           Weight                         <none>                                                                                    
-           Split File                     <none>                                                                                    
-           N of Rows in Working Data File 120                                                                                       
- Syntax                                   NPAR TESTS                                                                                
-                                           /FRIEDMAN = score_T1 score_T2 score_T3 score_T4.                                         
-                                                                                                                                    
- Resources Processor Time                 00:00:00.01                                                                               
-           Elapsed Time                   00:00:00.00                                                                               
-           Number of Cases Allowed(a)     349525                                                                                    
-a Based on availability of workspace memory.
-
 /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/longitudinal_data_wide.sav
 Friedman Test
 Ranks
@@ -466,29 +393,6 @@ Test Statistics(a)
 a Friedman Test
 
 NPar Tests
-Notes
-
- Output Created                           01-MAR-2026 22:08:46                                                                      
- Comments                                                                                                                           
- Input     Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data 
-                                          /longitudinal_data_wide.sav                                                               
-           Filter                         <none>                                                                                    
-           Weight                         <none>                                                                                    
-           Split File                     <none>                                                                                    
-           N of Rows in Working Data File 120                                                                                       
- Syntax                                   NPAR TESTS                                                                                
-                                           /WILCOXON = score_T1 WITH score_T2 (PAIRED)                                              
-                                           /WILCOXON = score_T1 WITH score_T3 (PAIRED)                                              
-                                           /WILCOXON = score_T1 WITH score_T4 (PAIRED)                                              
-                                           /WILCOXON = score_T2 WITH score_T3 (PAIRED)                                              
-                                           /WILCOXON = score_T2 WITH score_T4 (PAIRED)                                              
-                                           /WILCOXON = score_T3 WITH score_T4 (PAIRED).                                             
-                                                                                                                                    
- Resources Processor Time                 00:00:00.02                                                                               
-           Elapsed Time                   00:00:00.00                                                                               
-           Number of Cases Allowed(a)     349525                                                                                    
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 
@@ -610,29 +514,6 @@ a Wilcoxon Signed Ranks Test
 b Based on negative ranks.
 
 NPar Tests
-Notes
-
- Output Created                           01-MAR-2026 22:08:46                                                                      
- Comments                                                                                                                           
- Input     Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data 
-                                          /longitudinal_data_wide.sav                                                               
-           Filter                         <none>                                                                                    
-           Weight                         <none>                                                                                    
-           Split File                     Treatment group (Control/Treatment)                                                       
-           N of Rows in Working Data File 120                                                                                       
- Syntax                                   NPAR TESTS                                                                                
-                                           /WILCOXON = score_T1 WITH score_T2 (PAIRED)                                              
-                                           /WILCOXON = score_T1 WITH score_T3 (PAIRED)                                              
-                                           /WILCOXON = score_T1 WITH score_T4 (PAIRED)                                              
-                                           /WILCOXON = score_T2 WITH score_T3 (PAIRED)                                              
-                                           /WILCOXON = score_T2 WITH score_T4 (PAIRED)                                              
-                                           /WILCOXON = score_T3 WITH score_T4 (PAIRED).                                             
-                                                                                                                                    
- Resources Processor Time                 00:00:00.03                                                                               
-           Elapsed Time                   00:00:00.00                                                                               
-           Number of Cases Allowed(a)     349525                                                                                    
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 

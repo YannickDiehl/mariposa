@@ -1,26 +1,4 @@
 ﻿NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:49:14                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /WILCOXON=trust_government WITH trust_media (PAIRED)                                 
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 
@@ -42,28 +20,6 @@ a Wilcoxon Signed Ranks Test
 b Based on positive ranks.
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:49:14                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /WILCOXON=trust_government WITH trust_science (PAIRED)                               
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 
@@ -85,28 +41,6 @@ a Wilcoxon Signed Ranks Test
 b Based on negative ranks.
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:49:14                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /WILCOXON=trust_media WITH trust_science (PAIRED)                                    
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 
@@ -128,28 +62,6 @@ a Wilcoxon Signed Ranks Test
 b Based on negative ranks.
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:49:14                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         Weighting factor                                                                      
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /WILCOXON=trust_government WITH trust_media (PAIRED)                                 
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 
@@ -171,28 +83,6 @@ a Wilcoxon Signed Ranks Test
 b Based on positive ranks.
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:49:14                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         Weighting factor                                                                      
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /WILCOXON=trust_government WITH trust_science (PAIRED)                               
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 
@@ -214,28 +104,6 @@ a Wilcoxon Signed Ranks Test
 b Based on negative ranks.
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:49:14                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     Region (East/West)                                                                    
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /WILCOXON=trust_government WITH trust_media (PAIRED)                                 
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 
@@ -263,28 +131,6 @@ a Wilcoxon Signed Ranks Test
 b Based on positive ranks.
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:49:14                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     Region (East/West)                                                                    
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /WILCOXON=trust_government WITH trust_science (PAIRED)                               
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:01.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 
@@ -312,28 +158,6 @@ a Wilcoxon Signed Ranks Test
 b Based on negative ranks.
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:49:15                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         Weighting factor                                                                      
-               Split File                     Region (East/West)                                                                    
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /WILCOXON=trust_government WITH trust_media (PAIRED)                                 
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 
@@ -361,28 +185,6 @@ a Wilcoxon Signed Ranks Test
 b Based on positive ranks.
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:49:15                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         Weighting factor                                                                      
-               Split File                     Region (East/West)                                                                    
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /WILCOXON=trust_government WITH trust_science (PAIRED)                               
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 
@@ -410,28 +212,6 @@ a Wilcoxon Signed Ranks Test
 b Based on negative ranks.
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:49:15                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/longitudinal_data_wide.sav                                                       
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 120                                                                                   
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /WILCOXON=score_T1 WITH score_T2 (PAIRED)                                            
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/longitudinal_data_wide.sav
 Wilcoxon Signed Ranks Test
 Ranks
@@ -454,28 +234,6 @@ a Wilcoxon Signed Ranks Test
 b Based on negative ranks.
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:49:15                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/longitudinal_data_wide.sav                                                       
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 120                                                                                   
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /WILCOXON=score_T1 WITH score_T3 (PAIRED)                                            
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 
@@ -497,28 +255,6 @@ a Wilcoxon Signed Ranks Test
 b Based on negative ranks.
 
 NPar Tests
-Notes
-
- Output Created                               01-MAR-2026 14:49:15                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/longitudinal_data_wide.sav                                                       
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     Treatment group (Control/Treatment)                                                   
-               N of Rows in Working Data File 120                                                                                   
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /WILCOXON=score_T1 WITH score_T2 (PAIRED)                                            
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Wilcoxon Signed Ranks Test
 Ranks
 

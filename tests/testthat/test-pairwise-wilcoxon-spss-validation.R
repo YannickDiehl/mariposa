@@ -38,181 +38,181 @@ spss_values <- list(
 
   # ---- Test 1a: trust triplet (tables in wilcoxon_test_output.txt 1a-1c) --
   trust_pairs = list(
-    list(var1 = "trust_government", var2 = "trust_media", n = 2227,          # wilcoxon_test_output.txt:31
-         z = -5.097, p = "<.001",                                             # wilcoxon_test_output.txt:39
-         based_on = "positive ranks"),                                        # wilcoxon_test_output.txt:42
-    list(var1 = "trust_government", var2 = "trust_science", n = 2255,        # wilcoxon_test_output.txt:74
-         z = -25.945, p = "<.001",                                            # wilcoxon_test_output.txt:82
-         based_on = "negative ranks"),                                        # wilcoxon_test_output.txt:85
-    list(var1 = "trust_media", var2 = "trust_science", n = 2272,             # wilcoxon_test_output.txt:117
-         z = -29.091, p = "<.001",                                            # wilcoxon_test_output.txt:125
-         based_on = "negative ranks")                                         # wilcoxon_test_output.txt:128
+    list(var1 = "trust_government", var2 = "trust_media", n = 2227,          # wilcoxon_test_output.txt:9
+         z = -5.097, p = "<.001",                                             # wilcoxon_test_output.txt:17
+         based_on = "positive ranks"),                                        # wilcoxon_test_output.txt:20
+    list(var1 = "trust_government", var2 = "trust_science", n = 2255,        # wilcoxon_test_output.txt:30
+         z = -25.945, p = "<.001",                                            # wilcoxon_test_output.txt:38
+         based_on = "negative ranks"),                                        # wilcoxon_test_output.txt:41
+    list(var1 = "trust_media", var2 = "trust_science", n = 2272,             # wilcoxon_test_output.txt:51
+         z = -29.091, p = "<.001",                                            # wilcoxon_test_output.txt:59
+         based_on = "negative ranks")                                         # wilcoxon_test_output.txt:62
   ),
 
   # ---- Test 1b: lifestyle triplet -----------------------------------------
   lifestyle = list(
     list(var1 = "life_satisfaction", var2 = "environmental_concern",
-         n_neg = 901, mean_rank_neg = 882.20, sum_rank_neg = 794858.50,      # pairwise_wilcoxon_output.txt:96
-         n_pos = 852, mean_rank_pos = 871.51, sum_rank_pos = 742522.50,      # pairwise_wilcoxon_output.txt:97
-         n_ties = 571, n = 2324,                                             # pairwise_wilcoxon_output.txt:98
-         z = -1.260, p = 0.207,                                              # pairwise_wilcoxon_output.txt:107
-         based_on = "positive ranks"),                                       # pairwise_wilcoxon_output.txt:110
+         n_neg = 901, mean_rank_neg = 882.20, sum_rank_neg = 794858.50,      # pairwise_wilcoxon_output.txt:101
+         n_pos = 852, mean_rank_pos = 871.51, sum_rank_pos = 742522.50,      # pairwise_wilcoxon_output.txt:102
+         n_ties = 571, n = 2324,                                             # pairwise_wilcoxon_output.txt:103
+         z = -1.260, p = 0.207,                                              # pairwise_wilcoxon_output.txt:112
+         based_on = "positive ranks"),                                       # pairwise_wilcoxon_output.txt:115
     list(var1 = "life_satisfaction", var2 = "political_orientation",
-         n_neg = 1338, mean_rank_neg = 942.70, sum_rank_neg = 1261336.00,    # pairwise_wilcoxon_output.txt:116
-         n_pos = 423,  mean_rank_pos = 685.83, sum_rank_pos = 290105.00,     # pairwise_wilcoxon_output.txt:117
-         n_ties = 467, n = 2228,                                             # pairwise_wilcoxon_output.txt:118
-         z = -23.129, p = "<.001",                                           # pairwise_wilcoxon_output.txt:127
-         based_on = "positive ranks"),                                       # pairwise_wilcoxon_output.txt:130
+         n_neg = 1338, mean_rank_neg = 942.70, sum_rank_neg = 1261336.00,    # pairwise_wilcoxon_output.txt:121
+         n_pos = 423,  mean_rank_pos = 685.83, sum_rank_pos = 290105.00,     # pairwise_wilcoxon_output.txt:122
+         n_ties = 467, n = 2228,                                             # pairwise_wilcoxon_output.txt:123
+         z = -23.129, p = "<.001",                                           # pairwise_wilcoxon_output.txt:132
+         based_on = "positive ranks"),                                       # pairwise_wilcoxon_output.txt:135
     list(var1 = "environmental_concern", var2 = "political_orientation",
-         n_neg = 1380, mean_rank_neg = 1037.84, sum_rank_neg = 1432219.50,   # pairwise_wilcoxon_output.txt:136
-         n_pos = 593,  mean_rank_pos = 868.69,  sum_rank_pos = 515131.50,    # pairwise_wilcoxon_output.txt:137
-         n_ties = 234, n = 2207,                                             # pairwise_wilcoxon_output.txt:138
-         z = -18.316, p = "<.001",                                           # pairwise_wilcoxon_output.txt:147
-         based_on = "positive ranks")                                        # pairwise_wilcoxon_output.txt:150
+         n_neg = 1380, mean_rank_neg = 1037.84, sum_rank_neg = 1432219.50,   # pairwise_wilcoxon_output.txt:141
+         n_pos = 593,  mean_rank_pos = 868.69,  sum_rank_pos = 515131.50,    # pairwise_wilcoxon_output.txt:142
+         n_ties = 234, n = 2207,                                             # pairwise_wilcoxon_output.txt:143
+         z = -18.316, p = "<.001",                                           # pairwise_wilcoxon_output.txt:152
+         based_on = "positive ranks")                                        # pairwise_wilcoxon_output.txt:155
   ),
 
   # ---- Test 3: trust triplet split by region ------------------------------
   # gov/media and gov/science Ranks tables: wilcoxon Tests 3a/3b
   region = list(
     list(grp = "East", var1 = "trust_government", var2 = "trust_media",
-         n = 435,                                                            # pairwise_wilcoxon_output.txt:261
-         z = -2.727, p = 0.006,                                              # pairwise_wilcoxon_output.txt:273
-         based_on = "positive ranks"),                                       # pairwise_wilcoxon_output.txt:278
+         n = 435,                                                            # pairwise_wilcoxon_output.txt:226
+         z = -2.727, p = 0.006,                                              # pairwise_wilcoxon_output.txt:238
+         based_on = "positive ranks"),                                       # pairwise_wilcoxon_output.txt:243
     list(grp = "West", var1 = "trust_government", var2 = "trust_media",
-         n = 1792,                                                           # pairwise_wilcoxon_output.txt:265
-         z = -4.346, p = "<.001",                                            # pairwise_wilcoxon_output.txt:275
-         based_on = "positive ranks"),                                       # pairwise_wilcoxon_output.txt:278
+         n = 1792,                                                           # pairwise_wilcoxon_output.txt:230
+         z = -4.346, p = "<.001",                                            # pairwise_wilcoxon_output.txt:240
+         based_on = "positive ranks"),                                       # pairwise_wilcoxon_output.txt:243
     list(grp = "East", var1 = "trust_government", var2 = "trust_science",
-         n = 444,                                                            # pairwise_wilcoxon_output.txt:287
-         z = -11.635, p = "<.001",                                           # pairwise_wilcoxon_output.txt:299
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:304
+         n = 444,                                                            # pairwise_wilcoxon_output.txt:252
+         z = -11.635, p = "<.001",                                           # pairwise_wilcoxon_output.txt:264
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:269
     list(grp = "West", var1 = "trust_government", var2 = "trust_science",
-         n = 1811,                                                           # pairwise_wilcoxon_output.txt:291
-         z = -23.191, p = "<.001",                                           # pairwise_wilcoxon_output.txt:301
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:304
+         n = 1811,                                                           # pairwise_wilcoxon_output.txt:256
+         z = -23.191, p = "<.001",                                           # pairwise_wilcoxon_output.txt:266
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:269
     list(grp = "East", var1 = "trust_media", var2 = "trust_science",
-         n_neg = 60,  mean_rank_neg = 107.15, sum_rank_neg = 6429.00,        # pairwise_wilcoxon_output.txt:310
-         n_pos = 312, mean_rank_pos = 201.76, sum_rank_pos = 62949.00,       # pairwise_wilcoxon_output.txt:311
-         n_ties = 75, n = 447,                                               # pairwise_wilcoxon_output.txt:312
-         z = -13.820, p = "<.001",                                           # pairwise_wilcoxon_output.txt:325
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:330
+         n_neg = 60,  mean_rank_neg = 107.15, sum_rank_neg = 6429.00,        # pairwise_wilcoxon_output.txt:275
+         n_pos = 312, mean_rank_pos = 201.76, sum_rank_pos = 62949.00,       # pairwise_wilcoxon_output.txt:276
+         n_ties = 75, n = 447,                                               # pairwise_wilcoxon_output.txt:277
+         z = -13.820, p = "<.001",                                           # pairwise_wilcoxon_output.txt:290
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:295
     list(grp = "West", var1 = "trust_media", var2 = "trust_science",
-         n_neg = 262,  mean_rank_neg = 539.23, sum_rank_neg = 141277.00,     # pairwise_wilcoxon_output.txt:314
-         n_pos = 1246, mean_rank_pos = 799.77, sum_rank_pos = 996509.00,     # pairwise_wilcoxon_output.txt:315
-         n_ties = 317, n = 1825,                                             # pairwise_wilcoxon_output.txt:316
-         z = -25.630, p = "<.001",                                           # pairwise_wilcoxon_output.txt:327
-         based_on = "negative ranks")                                        # pairwise_wilcoxon_output.txt:330
+         n_neg = 262,  mean_rank_neg = 539.23, sum_rank_neg = 141277.00,     # pairwise_wilcoxon_output.txt:279
+         n_pos = 1246, mean_rank_pos = 799.77, sum_rank_pos = 996509.00,     # pairwise_wilcoxon_output.txt:280
+         n_ties = 317, n = 1825,                                             # pairwise_wilcoxon_output.txt:281
+         z = -25.630, p = "<.001",                                           # pairwise_wilcoxon_output.txt:292
+         based_on = "negative ranks")                                        # pairwise_wilcoxon_output.txt:295
   ),
 
   # ---- Test 5a: longitudinal_data_wide, 6 pairs (T_j - T_i) ---------------
   # T1/T2 and T1/T3 Ranks tables: wilcoxon Tests 5a/5b
   longitudinal = list(
-    list(var1 = "score_T1", var2 = "score_T2", n = 105,                      # pairwise_wilcoxon_output.txt:499
-         z = -5.427, p = "<.001",                                            # pairwise_wilcoxon_output.txt:507
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:510
-    list(var1 = "score_T1", var2 = "score_T3", n = 96,                       # pairwise_wilcoxon_output.txt:519
-         z = -6.132, p = "<.001",                                            # pairwise_wilcoxon_output.txt:527
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:530
+    list(var1 = "score_T1", var2 = "score_T2", n = 105,                      # pairwise_wilcoxon_output.txt:403
+         z = -5.427, p = "<.001",                                            # pairwise_wilcoxon_output.txt:411
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:414
+    list(var1 = "score_T1", var2 = "score_T3", n = 96,                       # pairwise_wilcoxon_output.txt:423
+         z = -6.132, p = "<.001",                                            # pairwise_wilcoxon_output.txt:431
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:434
     list(var1 = "score_T1", var2 = "score_T4",
-         n_neg = 14, mean_rank_neg = 18.57, sum_rank_neg = 260.00,           # pairwise_wilcoxon_output.txt:536
-         n_pos = 64, mean_rank_pos = 44.08, sum_rank_pos = 2821.00,          # pairwise_wilcoxon_output.txt:537
-         n_ties = 0, n = 78,                                                 # pairwise_wilcoxon_output.txt:538
-         z = -6.378, p = "<.001",                                            # pairwise_wilcoxon_output.txt:547
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:550
+         n_neg = 14, mean_rank_neg = 18.57, sum_rank_neg = 260.00,           # pairwise_wilcoxon_output.txt:440
+         n_pos = 64, mean_rank_pos = 44.08, sum_rank_pos = 2821.00,          # pairwise_wilcoxon_output.txt:441
+         n_ties = 0, n = 78,                                                 # pairwise_wilcoxon_output.txt:442
+         z = -6.378, p = "<.001",                                            # pairwise_wilcoxon_output.txt:451
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:454
     list(var1 = "score_T2", var2 = "score_T3",
-         n_neg = 28, mean_rank_neg = 38.96, sum_rank_neg = 1091.00,          # pairwise_wilcoxon_output.txt:556
-         n_pos = 67, mean_rank_pos = 51.78, sum_rank_pos = 3469.00,          # pairwise_wilcoxon_output.txt:557
-         n_ties = 0, n = 95,                                                 # pairwise_wilcoxon_output.txt:558
-         z = -4.413, p = "<.001",                                            # pairwise_wilcoxon_output.txt:567
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:570
+         n_neg = 28, mean_rank_neg = 38.96, sum_rank_neg = 1091.00,          # pairwise_wilcoxon_output.txt:460
+         n_pos = 67, mean_rank_pos = 51.78, sum_rank_pos = 3469.00,          # pairwise_wilcoxon_output.txt:461
+         n_ties = 0, n = 95,                                                 # pairwise_wilcoxon_output.txt:462
+         z = -4.413, p = "<.001",                                            # pairwise_wilcoxon_output.txt:471
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:474
     list(var1 = "score_T2", var2 = "score_T4",
-         n_neg = 18, mean_rank_neg = 27.50, sum_rank_neg = 495.00,           # pairwise_wilcoxon_output.txt:576
-         n_pos = 58, mean_rank_pos = 41.91, sum_rank_pos = 2431.00,          # pairwise_wilcoxon_output.txt:577
-         n_ties = 0, n = 76,                                                 # pairwise_wilcoxon_output.txt:578
-         z = -5.012, p = "<.001",                                            # pairwise_wilcoxon_output.txt:587
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:590
+         n_neg = 18, mean_rank_neg = 27.50, sum_rank_neg = 495.00,           # pairwise_wilcoxon_output.txt:480
+         n_pos = 58, mean_rank_pos = 41.91, sum_rank_pos = 2431.00,          # pairwise_wilcoxon_output.txt:481
+         n_ties = 0, n = 76,                                                 # pairwise_wilcoxon_output.txt:482
+         z = -5.012, p = "<.001",                                            # pairwise_wilcoxon_output.txt:491
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:494
     list(var1 = "score_T3", var2 = "score_T4",
-         n_neg = 31, mean_rank_neg = 28.84, sum_rank_neg = 894.00,           # pairwise_wilcoxon_output.txt:596
-         n_pos = 46, mean_rank_pos = 45.85, sum_rank_pos = 2109.00,          # pairwise_wilcoxon_output.txt:597
-         n_ties = 0, n = 77,                                                 # pairwise_wilcoxon_output.txt:598
-         z = -3.085, p = 0.002,                                              # pairwise_wilcoxon_output.txt:607
-         based_on = "negative ranks")                                        # pairwise_wilcoxon_output.txt:610
+         n_neg = 31, mean_rank_neg = 28.84, sum_rank_neg = 894.00,           # pairwise_wilcoxon_output.txt:500
+         n_pos = 46, mean_rank_pos = 45.85, sum_rank_pos = 2109.00,          # pairwise_wilcoxon_output.txt:501
+         n_ties = 0, n = 77,                                                 # pairwise_wilcoxon_output.txt:502
+         z = -3.085, p = 0.002,                                              # pairwise_wilcoxon_output.txt:511
+         based_on = "negative ranks")                                        # pairwise_wilcoxon_output.txt:514
   ),
 
   # ---- Test 5b: longitudinal split by group -------------------------------
   # T1/T2 Ranks tables: wilcoxon Test 5c
   longitudinal_by_group = list(
     list(grp = "Control", var1 = "score_T1", var2 = "score_T2",
-         n = 51,                                                             # pairwise_wilcoxon_output.txt:643
-         z = -2.512, p = 0.012,                                              # pairwise_wilcoxon_output.txt:655
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:660
+         n = 51,                                                             # pairwise_wilcoxon_output.txt:524
+         z = -2.512, p = 0.012,                                              # pairwise_wilcoxon_output.txt:536
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:541
     list(grp = "Treatment", var1 = "score_T1", var2 = "score_T2",
-         n = 54,                                                             # pairwise_wilcoxon_output.txt:647
-         z = -5.007, p = "<.001",                                            # pairwise_wilcoxon_output.txt:657
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:660
+         n = 54,                                                             # pairwise_wilcoxon_output.txt:528
+         z = -5.007, p = "<.001",                                            # pairwise_wilcoxon_output.txt:538
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:541
     list(grp = "Control", var1 = "score_T1", var2 = "score_T3",
-         n_neg = 18, mean_rank_neg = 20.56, sum_rank_neg = 370.00,           # pairwise_wilcoxon_output.txt:666
-         n_pos = 31, mean_rank_pos = 27.58, sum_rank_pos = 855.00,           # pairwise_wilcoxon_output.txt:667
-         n_ties = 0, n = 49,                                                 # pairwise_wilcoxon_output.txt:668
-         z = -2.412, p = 0.016,                                              # pairwise_wilcoxon_output.txt:681
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:686
+         n_neg = 18, mean_rank_neg = 20.56, sum_rank_neg = 370.00,           # pairwise_wilcoxon_output.txt:547
+         n_pos = 31, mean_rank_pos = 27.58, sum_rank_pos = 855.00,           # pairwise_wilcoxon_output.txt:548
+         n_ties = 0, n = 49,                                                 # pairwise_wilcoxon_output.txt:549
+         z = -2.412, p = 0.016,                                              # pairwise_wilcoxon_output.txt:562
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:567
     list(grp = "Treatment", var1 = "score_T1", var2 = "score_T3",
-         n_neg = 3,  mean_rank_neg = 6.00,  sum_rank_neg = 18.00,            # pairwise_wilcoxon_output.txt:670
-         n_pos = 44, mean_rank_pos = 25.23, sum_rank_pos = 1110.00,          # pairwise_wilcoxon_output.txt:671
-         n_ties = 0, n = 47,                                                 # pairwise_wilcoxon_output.txt:672
-         z = -5.778, p = "<.001",                                            # pairwise_wilcoxon_output.txt:683
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:686
+         n_neg = 3,  mean_rank_neg = 6.00,  sum_rank_neg = 18.00,            # pairwise_wilcoxon_output.txt:551
+         n_pos = 44, mean_rank_pos = 25.23, sum_rank_pos = 1110.00,          # pairwise_wilcoxon_output.txt:552
+         n_ties = 0, n = 47,                                                 # pairwise_wilcoxon_output.txt:553
+         z = -5.778, p = "<.001",                                            # pairwise_wilcoxon_output.txt:564
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:567
     list(grp = "Control", var1 = "score_T1", var2 = "score_T4",
-         n_neg = 14, mean_rank_neg = 15.36, sum_rank_neg = 215.00,           # pairwise_wilcoxon_output.txt:692
-         n_pos = 27, mean_rank_pos = 23.93, sum_rank_pos = 646.00,           # pairwise_wilcoxon_output.txt:693
-         n_ties = 0, n = 41,                                                 # pairwise_wilcoxon_output.txt:694
-         z = -2.793, p = 0.005,                                              # pairwise_wilcoxon_output.txt:707
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:712
+         n_neg = 14, mean_rank_neg = 15.36, sum_rank_neg = 215.00,           # pairwise_wilcoxon_output.txt:573
+         n_pos = 27, mean_rank_pos = 23.93, sum_rank_pos = 646.00,           # pairwise_wilcoxon_output.txt:574
+         n_ties = 0, n = 41,                                                 # pairwise_wilcoxon_output.txt:575
+         z = -2.793, p = 0.005,                                              # pairwise_wilcoxon_output.txt:588
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:593
     # empty negative-rank category: SPSS prints mean rank and sum as .00
     list(grp = "Treatment", var1 = "score_T1", var2 = "score_T4",
-         n_neg = 0,  mean_rank_neg = 0.00,  sum_rank_neg = 0.00,             # pairwise_wilcoxon_output.txt:696
-         n_pos = 37, mean_rank_pos = 19.00, sum_rank_pos = 703.00,           # pairwise_wilcoxon_output.txt:697
-         n_ties = 0, n = 37,                                                 # pairwise_wilcoxon_output.txt:698
-         z = -5.303, p = "<.001",                                            # pairwise_wilcoxon_output.txt:709
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:712
+         n_neg = 0,  mean_rank_neg = 0.00,  sum_rank_neg = 0.00,             # pairwise_wilcoxon_output.txt:577
+         n_pos = 37, mean_rank_pos = 19.00, sum_rank_pos = 703.00,           # pairwise_wilcoxon_output.txt:578
+         n_ties = 0, n = 37,                                                 # pairwise_wilcoxon_output.txt:579
+         z = -5.303, p = "<.001",                                            # pairwise_wilcoxon_output.txt:590
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:593
     list(grp = "Control", var1 = "score_T2", var2 = "score_T3",
-         n_neg = 21, mean_rank_neg = 23.81, sum_rank_neg = 500.00,           # pairwise_wilcoxon_output.txt:718
-         n_pos = 26, mean_rank_pos = 24.15, sum_rank_pos = 628.00,           # pairwise_wilcoxon_output.txt:719
-         n_ties = 0, n = 47,                                                 # pairwise_wilcoxon_output.txt:720
-         z = -0.677, p = 0.498,                                              # pairwise_wilcoxon_output.txt:733
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:738
+         n_neg = 21, mean_rank_neg = 23.81, sum_rank_neg = 500.00,           # pairwise_wilcoxon_output.txt:599
+         n_pos = 26, mean_rank_pos = 24.15, sum_rank_pos = 628.00,           # pairwise_wilcoxon_output.txt:600
+         n_ties = 0, n = 47,                                                 # pairwise_wilcoxon_output.txt:601
+         z = -0.677, p = 0.498,                                              # pairwise_wilcoxon_output.txt:614
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:619
     list(grp = "Treatment", var1 = "score_T2", var2 = "score_T3",
-         n_neg = 7,  mean_rank_neg = 17.00, sum_rank_neg = 119.00,           # pairwise_wilcoxon_output.txt:722
-         n_pos = 41, mean_rank_pos = 25.78, sum_rank_pos = 1057.00,          # pairwise_wilcoxon_output.txt:723
-         n_ties = 0, n = 48,                                                 # pairwise_wilcoxon_output.txt:724
-         z = -4.810, p = "<.001",                                            # pairwise_wilcoxon_output.txt:735
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:738
+         n_neg = 7,  mean_rank_neg = 17.00, sum_rank_neg = 119.00,           # pairwise_wilcoxon_output.txt:603
+         n_pos = 41, mean_rank_pos = 25.78, sum_rank_pos = 1057.00,          # pairwise_wilcoxon_output.txt:604
+         n_ties = 0, n = 48,                                                 # pairwise_wilcoxon_output.txt:605
+         z = -4.810, p = "<.001",                                            # pairwise_wilcoxon_output.txt:616
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:619
     # 306 / 16 = 19.125 exactly, which SPSS prints as 19.13: |19.125 -
     # 19.13| sits on the inclusive half-unit boundary of precision 2
     list(grp = "Control", var1 = "score_T2", var2 = "score_T4",
-         n_neg = 16, mean_rank_neg = 19.13, sum_rank_neg = 306.00,           # pairwise_wilcoxon_output.txt:744
-         n_pos = 23, mean_rank_pos = 20.61, sum_rank_pos = 474.00,           # pairwise_wilcoxon_output.txt:745
-         n_ties = 0, n = 39,                                                 # pairwise_wilcoxon_output.txt:746
-         z = -1.172, p = 0.241,                                              # pairwise_wilcoxon_output.txt:759
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:764
+         n_neg = 16, mean_rank_neg = 19.13, sum_rank_neg = 306.00,           # pairwise_wilcoxon_output.txt:625
+         n_pos = 23, mean_rank_pos = 20.61, sum_rank_pos = 474.00,           # pairwise_wilcoxon_output.txt:626
+         n_ties = 0, n = 39,                                                 # pairwise_wilcoxon_output.txt:627
+         z = -1.172, p = 0.241,                                              # pairwise_wilcoxon_output.txt:640
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:645
     list(grp = "Treatment", var1 = "score_T2", var2 = "score_T4",
-         n_neg = 2,  mean_rank_neg = 8.50,  sum_rank_neg = 17.00,            # pairwise_wilcoxon_output.txt:748
-         n_pos = 35, mean_rank_pos = 19.60, sum_rank_pos = 686.00,           # pairwise_wilcoxon_output.txt:749
-         n_ties = 0, n = 37,                                                 # pairwise_wilcoxon_output.txt:750
-         z = -5.046, p = "<.001",                                            # pairwise_wilcoxon_output.txt:761
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:764
+         n_neg = 2,  mean_rank_neg = 8.50,  sum_rank_neg = 17.00,            # pairwise_wilcoxon_output.txt:629
+         n_pos = 35, mean_rank_pos = 19.60, sum_rank_pos = 686.00,           # pairwise_wilcoxon_output.txt:630
+         n_ties = 0, n = 37,                                                 # pairwise_wilcoxon_output.txt:631
+         z = -5.046, p = "<.001",                                            # pairwise_wilcoxon_output.txt:642
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:645
     list(grp = "Control", var1 = "score_T3", var2 = "score_T4",
-         n_neg = 20, mean_rank_neg = 18.40, sum_rank_neg = 368.00,           # pairwise_wilcoxon_output.txt:770
-         n_pos = 21, mean_rank_pos = 23.48, sum_rank_pos = 493.00,           # pairwise_wilcoxon_output.txt:771
-         n_ties = 0, n = 41,                                                 # pairwise_wilcoxon_output.txt:772
-         z = -0.810, p = 0.418,                                              # pairwise_wilcoxon_output.txt:785
-         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:790
+         n_neg = 20, mean_rank_neg = 18.40, sum_rank_neg = 368.00,           # pairwise_wilcoxon_output.txt:651
+         n_pos = 21, mean_rank_pos = 23.48, sum_rank_pos = 493.00,           # pairwise_wilcoxon_output.txt:652
+         n_ties = 0, n = 41,                                                 # pairwise_wilcoxon_output.txt:653
+         z = -0.810, p = 0.418,                                              # pairwise_wilcoxon_output.txt:666
+         based_on = "negative ranks"),                                       # pairwise_wilcoxon_output.txt:671
     list(grp = "Treatment", var1 = "score_T3", var2 = "score_T4",
-         n_neg = 11, mean_rank_neg = 10.00, sum_rank_neg = 110.00,           # pairwise_wilcoxon_output.txt:774
-         n_pos = 25, mean_rank_pos = 22.24, sum_rank_pos = 556.00,           # pairwise_wilcoxon_output.txt:775
-         n_ties = 0, n = 36,                                                 # pairwise_wilcoxon_output.txt:776
-         z = -3.503, p = "<.001",                                            # pairwise_wilcoxon_output.txt:787
-         based_on = "negative ranks")                                        # pairwise_wilcoxon_output.txt:790
+         n_neg = 11, mean_rank_neg = 10.00, sum_rank_neg = 110.00,           # pairwise_wilcoxon_output.txt:655
+         n_pos = 25, mean_rank_pos = 22.24, sum_rank_pos = 556.00,           # pairwise_wilcoxon_output.txt:656
+         n_ties = 0, n = 36,                                                 # pairwise_wilcoxon_output.txt:657
+         z = -3.503, p = "<.001",                                            # pairwise_wilcoxon_output.txt:668
+         based_on = "negative ranks")                                        # pairwise_wilcoxon_output.txt:671
   )
 )
 

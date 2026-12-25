@@ -34,61 +34,61 @@ spss_values <- list(
 
   # ---- Test 2a: weighted gender x region (SPSS "Test 1a" repeats it) -----
   weighted_gender_region = list(
-    observed = rbind(Male   = c(East = 249, West = 945),   # chi_squared_output.txt:111
-                     Female = c(East = 260, West = 1062)), # chi_squared_output.txt:112
-    chi_squared = 0.548,    # chi_squared_output.txt:118
-    df = 1L,                # chi_squared_output.txt:118
-    p = 0.459,              # chi_squared_output.txt:118
-    continuity = 0.477,     # chi_squared_output.txt:119
-    continuity_p = 0.490,   # chi_squared_output.txt:119
-    n = 2516L,              # chi_squared_output.txt:123
-    min_expected = 241.55,  # chi_squared_output.txt:124
-    phi = 0.015,            # chi_squared_output.txt:130
-    phi_p = 0.459,          # chi_squared_output.txt:130
-    cramers_v = 0.015,      # chi_squared_output.txt:131
-    cramers_v_p = 0.459,    # chi_squared_output.txt:131
-    gamma = 0.037,          # chi_squared_output.txt:132
-    gamma_p = 0.460         # chi_squared_output.txt:132
+    observed = rbind(Male   = c(East = 249, West = 945),   # chi_squared_output.txt:119
+                     Female = c(East = 260, West = 1062)), # chi_squared_output.txt:120
+    chi_squared = 0.548,    # chi_squared_output.txt:126
+    df = 1L,                # chi_squared_output.txt:126
+    p = 0.459,              # chi_squared_output.txt:126
+    continuity = 0.477,     # chi_squared_output.txt:127
+    continuity_p = 0.490,   # chi_squared_output.txt:127
+    n = 2516L,              # chi_squared_output.txt:131
+    min_expected = 241.55,  # chi_squared_output.txt:132
+    phi = 0.015,            # chi_squared_output.txt:138
+    phi_p = 0.459,          # chi_squared_output.txt:138
+    cramers_v = 0.015,      # chi_squared_output.txt:139
+    cramers_v_p = 0.459,    # chi_squared_output.txt:139
+    gamma = 0.037,          # chi_squared_output.txt:140
+    gamma_p = 0.460         # chi_squared_output.txt:140
   ),
 
   # ---- Test 2b: weighted education x employment (4 x 5) -------------------
   weighted_education_employment = list(
     observed = rbind(
-      `Basic Secondary`        = c(Student = 0,  Employed = 573, Unemployed = 66,   # chi_squared_output.txt:145
+      `Basic Secondary`        = c(Student = 0,  Employed = 573, Unemployed = 66,   # chi_squared_output.txt:155
                                    Retired = 175, Other = 34),
-      `Intermediate Secondary` = c(0,  420, 52, 139, 29),                         # chi_squared_output.txt:146
-      `Academic Secondary`     = c(46, 370, 45, 149, 33),                         # chi_squared_output.txt:147
-      University               = c(34, 240, 21, 72,  20)),                        # chi_squared_output.txt:148
-    chi_squared = 130.696,  # chi_squared_output.txt:154
-    df = 12L,               # chi_squared_output.txt:154
-    p = "<.001",            # chi_squared_output.txt:154
-    n = 2518L,              # chi_squared_output.txt:157
-    min_expected = 12.30,   # chi_squared_output.txt:158
-    phi = 0.228,            # chi_squared_output.txt:163
-    phi_p = "<.001",        # chi_squared_output.txt:163
-    cramers_v = 0.132,      # chi_squared_output.txt:164
-    cramers_v_p = "<.001",  # chi_squared_output.txt:164
-    gamma = -0.062,         # chi_squared_output.txt:165
-    gamma_p = 0.027         # chi_squared_output.txt:165
+      `Intermediate Secondary` = c(0,  420, 52, 139, 29),                         # chi_squared_output.txt:156
+      `Academic Secondary`     = c(46, 370, 45, 149, 33),                         # chi_squared_output.txt:157
+      University               = c(34, 240, 21, 72,  20)),                        # chi_squared_output.txt:158
+    chi_squared = 130.696,  # chi_squared_output.txt:164
+    df = 12L,               # chi_squared_output.txt:164
+    p = "<.001",            # chi_squared_output.txt:164
+    n = 2518L,              # chi_squared_output.txt:167
+    min_expected = 12.30,   # chi_squared_output.txt:168
+    phi = 0.228,            # chi_squared_output.txt:173
+    phi_p = "<.001",        # chi_squared_output.txt:173
+    cramers_v = 0.132,      # chi_squared_output.txt:174
+    cramers_v_p = "<.001",  # chi_squared_output.txt:174
+    gamma = -0.062,         # chi_squared_output.txt:175
+    gamma_p = 0.027         # chi_squared_output.txt:175
   ),
 
   # ---- Test 2c: weighted gender x education (2 x 4) -----------------------
   weighted_gender_education = list(
     observed = rbind(
-      Male   = c(`Basic Secondary` = 402, `Intermediate Secondary` = 291,   # chi_squared_output.txt:178
+      Male   = c(`Basic Secondary` = 402, `Intermediate Secondary` = 291,   # chi_squared_output.txt:190
                  `Academic Secondary` = 326, University = 176),
-      Female = c(447, 350, 316, 209)),                                      # chi_squared_output.txt:179
-    chi_squared = 4.403,    # chi_squared_output.txt:185
-    df = 3L,                # chi_squared_output.txt:185
-    p = 0.221,              # chi_squared_output.txt:185
-    n = 2517L,              # chi_squared_output.txt:188
-    min_expected = 182.79,  # chi_squared_output.txt:189
-    phi = 0.042,            # chi_squared_output.txt:194
-    phi_p = 0.221,          # chi_squared_output.txt:194
-    cramers_v = 0.042,      # chi_squared_output.txt:195
-    cramers_v_p = 0.221,    # chi_squared_output.txt:195
-    gamma = -0.011,         # chi_squared_output.txt:196
-    gamma_p = 0.708         # chi_squared_output.txt:196
+      Female = c(447, 350, 316, 209)),                                      # chi_squared_output.txt:191
+    chi_squared = 4.403,    # chi_squared_output.txt:197
+    df = 3L,                # chi_squared_output.txt:197
+    p = 0.221,              # chi_squared_output.txt:197
+    n = 2517L,              # chi_squared_output.txt:200
+    min_expected = 182.79,  # chi_squared_output.txt:201
+    phi = 0.042,            # chi_squared_output.txt:206
+    phi_p = 0.221,          # chi_squared_output.txt:206
+    cramers_v = 0.042,      # chi_squared_output.txt:207
+    cramers_v_p = 0.221,    # chi_squared_output.txt:207
+    gamma = -0.011,         # chi_squared_output.txt:208
+    gamma_p = 0.708         # chi_squared_output.txt:208
   ),
 
   # ---- Unweighted gender x region (CROSSTABS in the Fisher reference) ---
@@ -107,37 +107,37 @@ spss_values <- list(
   grouped_gender_education = list(
     East = list(
       observed = rbind(
-        Male   = c(`Basic Secondary` = 82, `Intermediate Secondary` = 60,  # chi_squared_output.txt:211
+        Male   = c(`Basic Secondary` = 82, `Intermediate Secondary` = 60,  # chi_squared_output.txt:225
                    `Academic Secondary` = 59, University = 37),
-        Female = c(88, 61, 56, 42)),                                       # chi_squared_output.txt:212
-      chi_squared = 0.448,    # chi_squared_output.txt:221
-      df = 3L,                # chi_squared_output.txt:221
-      p = 0.930,              # chi_squared_output.txt:221
-      n = 485L,               # chi_squared_output.txt:224
-      min_expected = 38.77,   # chi_squared_output.txt:229
-      phi = 0.030,            # chi_squared_output.txt:235
-      phi_p = 0.930,          # chi_squared_output.txt:235
-      cramers_v = 0.030,      # chi_squared_output.txt:236
-      cramers_v_p = 0.930,    # chi_squared_output.txt:236
-      gamma = -0.006,         # chi_squared_output.txt:237
-      gamma_p = 0.930         # chi_squared_output.txt:237
+        Female = c(88, 61, 56, 42)),                                       # chi_squared_output.txt:226
+      chi_squared = 0.448,    # chi_squared_output.txt:235
+      df = 3L,                # chi_squared_output.txt:235
+      p = 0.930,              # chi_squared_output.txt:235
+      n = 485L,               # chi_squared_output.txt:238
+      min_expected = 38.77,   # chi_squared_output.txt:243
+      phi = 0.030,            # chi_squared_output.txt:249
+      phi_p = 0.930,          # chi_squared_output.txt:249
+      cramers_v = 0.030,      # chi_squared_output.txt:250
+      cramers_v_p = 0.930,    # chi_squared_output.txt:250
+      gamma = -0.006,         # chi_squared_output.txt:251
+      gamma_p = 0.930         # chi_squared_output.txt:251
     ),
     West = list(
       observed = rbind(
-        Male   = c(`Basic Secondary` = 319, `Intermediate Secondary` = 229,  # chi_squared_output.txt:214
+        Male   = c(`Basic Secondary` = 319, `Intermediate Secondary` = 229,  # chi_squared_output.txt:228
                    `Academic Secondary` = 261, University = 147),
-        Female = c(352, 279, 255, 173)),                                     # chi_squared_output.txt:215
-      chi_squared = 3.471,    # chi_squared_output.txt:225
-      df = 3L,                # chi_squared_output.txt:225
-      p = 0.325,              # chi_squared_output.txt:225
-      n = 2015L,              # chi_squared_output.txt:228
-      min_expected = 151.82,  # chi_squared_output.txt:230
-      phi = 0.042,            # chi_squared_output.txt:239
-      phi_p = 0.325,          # chi_squared_output.txt:239
-      cramers_v = 0.042,      # chi_squared_output.txt:240
-      cramers_v_p = 0.325,    # chi_squared_output.txt:240
-      gamma = -0.009,         # chi_squared_output.txt:241
-      gamma_p = 0.785         # chi_squared_output.txt:241
+        Female = c(352, 279, 255, 173)),                                     # chi_squared_output.txt:229
+      chi_squared = 3.471,    # chi_squared_output.txt:239
+      df = 3L,                # chi_squared_output.txt:239
+      p = 0.325,              # chi_squared_output.txt:239
+      n = 2015L,              # chi_squared_output.txt:242
+      min_expected = 151.82,  # chi_squared_output.txt:244
+      phi = 0.042,            # chi_squared_output.txt:253
+      phi_p = 0.325,          # chi_squared_output.txt:253
+      cramers_v = 0.042,      # chi_squared_output.txt:254
+      cramers_v_p = 0.325,    # chi_squared_output.txt:254
+      gamma = -0.009,         # chi_squared_output.txt:255
+      gamma_p = 0.785         # chi_squared_output.txt:255
     )
   ),
 
@@ -145,37 +145,37 @@ spss_values <- list(
   grouped_gender_employment = list(
     East = list(
       observed = rbind(
-        Male   = c(Student = 7, Employed = 145, Unemployed = 16,   # chi_squared_output.txt:254
+        Male   = c(Student = 7, Employed = 145, Unemployed = 16,   # chi_squared_output.txt:270
                    Retired = 55, Other = 15),
-        Female = c(4, 166, 15, 56, 6)),                            # chi_squared_output.txt:255
-      chi_squared = 5.970,    # chi_squared_output.txt:264
-      df = 4L,                # chi_squared_output.txt:264
-      p = 0.201,              # chi_squared_output.txt:264
-      n = 485L,               # chi_squared_output.txt:267
-      min_expected = 5.40,    # chi_squared_output.txt:272
-      phi = 0.111,            # chi_squared_output.txt:278
-      phi_p = 0.201,          # chi_squared_output.txt:278
-      cramers_v = 0.111,      # chi_squared_output.txt:279
-      cramers_v_p = 0.201,    # chi_squared_output.txt:279
-      gamma = -0.093,         # chi_squared_output.txt:280
-      gamma_p = 0.269         # chi_squared_output.txt:280
+        Female = c(4, 166, 15, 56, 6)),                            # chi_squared_output.txt:271
+      chi_squared = 5.970,    # chi_squared_output.txt:280
+      df = 4L,                # chi_squared_output.txt:280
+      p = 0.201,              # chi_squared_output.txt:280
+      n = 485L,               # chi_squared_output.txt:283
+      min_expected = 5.40,    # chi_squared_output.txt:288
+      phi = 0.111,            # chi_squared_output.txt:294
+      phi_p = 0.201,          # chi_squared_output.txt:294
+      cramers_v = 0.111,      # chi_squared_output.txt:295
+      cramers_v_p = 0.201,    # chi_squared_output.txt:295
+      gamma = -0.093,         # chi_squared_output.txt:296
+      gamma_p = 0.269         # chi_squared_output.txt:296
     ),
     West = list(
       observed = rbind(
-        Male   = c(Student = 29, Employed = 605, Unemployed = 68,  # chi_squared_output.txt:257
+        Male   = c(Student = 29, Employed = 605, Unemployed = 68,  # chi_squared_output.txt:273
                    Retired = 201, Other = 53),
-        Female = c(38, 684, 83, 213, 41)),                         # chi_squared_output.txt:258
-      chi_squared = 4.166,    # chi_squared_output.txt:268
-      df = 4L,                # chi_squared_output.txt:268
-      p = 0.384,              # chi_squared_output.txt:268
-      n = 2015L,              # chi_squared_output.txt:271
-      min_expected = 31.79,   # chi_squared_output.txt:273
-      phi = 0.045,            # chi_squared_output.txt:282
-      phi_p = 0.384,          # chi_squared_output.txt:282
-      cramers_v = 0.045,      # chi_squared_output.txt:283
-      cramers_v_p = 0.384,    # chi_squared_output.txt:283
-      gamma = -0.053,         # chi_squared_output.txt:284
-      gamma_p = 0.196         # chi_squared_output.txt:284
+        Female = c(38, 684, 83, 213, 41)),                         # chi_squared_output.txt:274
+      chi_squared = 4.166,    # chi_squared_output.txt:284
+      df = 4L,                # chi_squared_output.txt:284
+      p = 0.384,              # chi_squared_output.txt:284
+      n = 2015L,              # chi_squared_output.txt:287
+      min_expected = 31.79,   # chi_squared_output.txt:289
+      phi = 0.045,            # chi_squared_output.txt:298
+      phi_p = 0.384,          # chi_squared_output.txt:298
+      cramers_v = 0.045,      # chi_squared_output.txt:299
+      cramers_v_p = 0.384,    # chi_squared_output.txt:299
+      gamma = -0.053,         # chi_squared_output.txt:300
+      gamma_p = 0.196         # chi_squared_output.txt:300
     )
   ),
 
@@ -183,37 +183,37 @@ spss_values <- list(
   weighted_grouped_gender_education = list(
     East = list(
       observed = rbind(
-        Male   = c(`Basic Secondary` = 83, `Intermediate Secondary` = 63,  # chi_squared_output.txt:299
+        Male   = c(`Basic Secondary` = 83, `Intermediate Secondary` = 63,  # chi_squared_output.txt:317
                    `Academic Secondary` = 64, University = 39),
-        Female = c(92, 66, 59, 43)),                                       # chi_squared_output.txt:300
-      chi_squared = 0.694,    # chi_squared_output.txt:309
-      df = 3L,                # chi_squared_output.txt:309
-      p = 0.875,              # chi_squared_output.txt:309
-      n = 509L,               # chi_squared_output.txt:312
-      min_expected = 40.11,   # chi_squared_output.txt:317
-      phi = 0.037,            # chi_squared_output.txt:323
-      phi_p = 0.875,          # chi_squared_output.txt:323
-      cramers_v = 0.037,      # chi_squared_output.txt:324
-      cramers_v_p = 0.875,    # chi_squared_output.txt:324
-      gamma = -0.026,         # chi_squared_output.txt:325
-      gamma_p = 0.695         # chi_squared_output.txt:325
+        Female = c(92, 66, 59, 43)),                                       # chi_squared_output.txt:318
+      chi_squared = 0.694,    # chi_squared_output.txt:327
+      df = 3L,                # chi_squared_output.txt:327
+      p = 0.875,              # chi_squared_output.txt:327
+      n = 509L,               # chi_squared_output.txt:330
+      min_expected = 40.11,   # chi_squared_output.txt:335
+      phi = 0.037,            # chi_squared_output.txt:341
+      phi_p = 0.875,          # chi_squared_output.txt:341
+      cramers_v = 0.037,      # chi_squared_output.txt:342
+      cramers_v_p = 0.875,    # chi_squared_output.txt:342
+      gamma = -0.026,         # chi_squared_output.txt:343
+      gamma_p = 0.695         # chi_squared_output.txt:343
     ),
     West = list(
       observed = rbind(
-        Male   = c(`Basic Secondary` = 318, `Intermediate Secondary` = 228,  # chi_squared_output.txt:302
+        Male   = c(`Basic Secondary` = 318, `Intermediate Secondary` = 228,  # chi_squared_output.txt:320
                    `Academic Secondary` = 262, University = 137),
-        Female = c(355, 284, 257, 166)),                                     # chi_squared_output.txt:303
-      chi_squared = 4.176,    # chi_squared_output.txt:313
-      df = 3L,                # chi_squared_output.txt:313
-      p = 0.243,              # chi_squared_output.txt:313
-      n = 2007L,              # chi_squared_output.txt:316
-      min_expected = 142.67,  # chi_squared_output.txt:318
-      phi = 0.046,            # chi_squared_output.txt:327
-      phi_p = 0.243,          # chi_squared_output.txt:327
-      cramers_v = 0.046,      # chi_squared_output.txt:328
-      cramers_v_p = 0.243,    # chi_squared_output.txt:328
-      gamma = -0.009,         # chi_squared_output.txt:329
-      gamma_p = 0.799         # chi_squared_output.txt:329
+        Female = c(355, 284, 257, 166)),                                     # chi_squared_output.txt:321
+      chi_squared = 4.176,    # chi_squared_output.txt:331
+      df = 3L,                # chi_squared_output.txt:331
+      p = 0.243,              # chi_squared_output.txt:331
+      n = 2007L,              # chi_squared_output.txt:334
+      min_expected = 142.67,  # chi_squared_output.txt:336
+      phi = 0.046,            # chi_squared_output.txt:345
+      phi_p = 0.243,          # chi_squared_output.txt:345
+      cramers_v = 0.046,      # chi_squared_output.txt:346
+      cramers_v_p = 0.243,    # chi_squared_output.txt:346
+      gamma = -0.009,         # chi_squared_output.txt:347
+      gamma_p = 0.799         # chi_squared_output.txt:347
     )
   ),
 
@@ -221,37 +221,37 @@ spss_values <- list(
   weighted_grouped_gender_employment = list(
     East = list(
       observed = rbind(
-        Male   = c(Student = 7, Employed = 149, Unemployed = 17,   # chi_squared_output.txt:342
+        Male   = c(Student = 7, Employed = 149, Unemployed = 17,   # chi_squared_output.txt:362
                    Retired = 61, Other = 15),
-        Female = c(4, 172, 16, 61, 6)),                            # chi_squared_output.txt:343
-      chi_squared = 6.159,    # chi_squared_output.txt:352
-      df = 4L,                # chi_squared_output.txt:352
-      p = 0.188,              # chi_squared_output.txt:352
-      n = 508L,               # chi_squared_output.txt:355
-      min_expected = 5.39,    # chi_squared_output.txt:360
-      phi = 0.110,            # chi_squared_output.txt:366
-      phi_p = 0.188,          # chi_squared_output.txt:366
-      cramers_v = 0.110,      # chi_squared_output.txt:367
-      cramers_v_p = 0.188,    # chi_squared_output.txt:367
-      gamma = -0.099,         # chi_squared_output.txt:368
-      gamma_p = 0.225         # chi_squared_output.txt:368
+        Female = c(4, 172, 16, 61, 6)),                            # chi_squared_output.txt:363
+      chi_squared = 6.159,    # chi_squared_output.txt:372
+      df = 4L,                # chi_squared_output.txt:372
+      p = 0.188,              # chi_squared_output.txt:372
+      n = 508L,               # chi_squared_output.txt:375
+      min_expected = 5.39,    # chi_squared_output.txt:380
+      phi = 0.110,            # chi_squared_output.txt:386
+      phi_p = 0.188,          # chi_squared_output.txt:386
+      cramers_v = 0.110,      # chi_squared_output.txt:387
+      cramers_v_p = 0.188,    # chi_squared_output.txt:387
+      gamma = -0.099,         # chi_squared_output.txt:388
+      gamma_p = 0.225         # chi_squared_output.txt:388
     ),
     West = list(
       observed = rbind(
-        Male   = c(Student = 29, Employed = 599, Unemployed = 66,  # chi_squared_output.txt:345
+        Male   = c(Student = 29, Employed = 599, Unemployed = 66,  # chi_squared_output.txt:365
                    Retired = 199, Other = 53),
-        Female = c(40, 683, 85, 212, 41)),                         # chi_squared_output.txt:346
-      chi_squared = 5.018,    # chi_squared_output.txt:356
-      df = 4L,                # chi_squared_output.txt:356
-      p = 0.285,              # chi_squared_output.txt:356
-      n = 2007L,              # chi_squared_output.txt:359
-      min_expected = 32.52,   # chi_squared_output.txt:361
-      phi = 0.050,            # chi_squared_output.txt:370
-      phi_p = 0.285,          # chi_squared_output.txt:370
-      cramers_v = 0.050,      # chi_squared_output.txt:371
-      cramers_v_p = 0.285,    # chi_squared_output.txt:371
-      gamma = -0.054,         # chi_squared_output.txt:372
-      gamma_p = 0.182         # chi_squared_output.txt:372
+        Female = c(40, 683, 85, 212, 41)),                         # chi_squared_output.txt:366
+      chi_squared = 5.018,    # chi_squared_output.txt:376
+      df = 4L,                # chi_squared_output.txt:376
+      p = 0.285,              # chi_squared_output.txt:376
+      n = 2007L,              # chi_squared_output.txt:379
+      min_expected = 32.52,   # chi_squared_output.txt:381
+      phi = 0.050,            # chi_squared_output.txt:390
+      phi_p = 0.285,          # chi_squared_output.txt:390
+      cramers_v = 0.050,      # chi_squared_output.txt:391
+      cramers_v_p = 0.285,    # chi_squared_output.txt:391
+      gamma = -0.054,         # chi_squared_output.txt:392
+      gamma_p = 0.182         # chi_squared_output.txt:392
     )
   )
 )

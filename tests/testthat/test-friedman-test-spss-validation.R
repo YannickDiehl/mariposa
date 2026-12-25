@@ -25,77 +25,77 @@ spss_values <- list(
 
   # ---- Test 1a: trust_government, trust_media, trust_science ----------
   test_1a_trust = list(
-    mean_ranks = c(trust_government = 1.81,        # friedman_test_output.txt:28
-                   trust_media       = 1.68,        # friedman_test_output.txt:29
-                   trust_science     = 2.51),       # friedman_test_output.txt:30
-    n  = 2135L,        # friedman_test_output.txt:34
-    chi_sq = 1009.035, # friedman_test_output.txt:35
-    df = 2L,           # friedman_test_output.txt:36
-    p  = "<.001"       # friedman_test_output.txt:37
+    mean_ranks = c(trust_government = 1.81,        # friedman_test_output.txt:6
+                   trust_media       = 1.68,        # friedman_test_output.txt:7
+                   trust_science     = 2.51),       # friedman_test_output.txt:8
+    n  = 2135L,        # friedman_test_output.txt:12
+    chi_sq = 1009.035, # friedman_test_output.txt:13
+    df = 2L,           # friedman_test_output.txt:14
+    p  = "<.001"       # friedman_test_output.txt:15
   ),
 
   # ---- Test 1b: life_satisfaction, environmental_concern, political_orientation
   test_1b_lifestyle = list(
-    mean_ranks = c(life_satisfaction     = 2.21,    # friedman_test_output.txt:67
-                   environmental_concern = 2.17,    # friedman_test_output.txt:68
-                   political_orientation = 1.62),   # friedman_test_output.txt:69
-    n  = 2139L,        # friedman_test_output.txt:73
-    chi_sq = 553.909,  # friedman_test_output.txt:74
-    df = 2L,           # friedman_test_output.txt:75
-    p  = "<.001"       # friedman_test_output.txt:76
+    mean_ranks = c(life_satisfaction     = 2.21,    # friedman_test_output.txt:23
+                   environmental_concern = 2.17,    # friedman_test_output.txt:24
+                   political_orientation = 1.62),   # friedman_test_output.txt:25
+    n  = 2139L,        # friedman_test_output.txt:29
+    chi_sq = 553.909,  # friedman_test_output.txt:30
+    df = 2L,           # friedman_test_output.txt:31
+    p  = "<.001"       # friedman_test_output.txt:32
   ),
 
   # ---- Test 3a: trust variables, grouped by region --------------------
   test_3a_trust_grouped = list(
     East = list(
-      mean_ranks = c(trust_government = 1.80,      # friedman_test_output.txt:184
-                     trust_media       = 1.67,      # friedman_test_output.txt:185
-                     trust_science     = 2.53),     # friedman_test_output.txt:186
-      n  = 422L,        # friedman_test_output.txt:193
-      chi_sq = 217.100, # friedman_test_output.txt:194
-      df = 2L,          # friedman_test_output.txt:195
-      p  = "<.001"      # friedman_test_output.txt:196
+      mean_ranks = c(trust_government = 1.80,      # friedman_test_output.txt:74
+                     trust_media       = 1.67,      # friedman_test_output.txt:75
+                     trust_science     = 2.53),     # friedman_test_output.txt:76
+      n  = 422L,        # friedman_test_output.txt:83
+      chi_sq = 217.100, # friedman_test_output.txt:84
+      df = 2L,          # friedman_test_output.txt:85
+      p  = "<.001"      # friedman_test_output.txt:86
     ),
     West = list(
-      mean_ranks = c(trust_government = 1.81,      # friedman_test_output.txt:187
-                     trust_media       = 1.68,      # friedman_test_output.txt:188
-                     trust_science     = 2.50),     # friedman_test_output.txt:189
-      n  = 1713L,       # friedman_test_output.txt:197
-      chi_sq = 792.344, # friedman_test_output.txt:198
-      df = 2L,          # friedman_test_output.txt:199
-      p  = "<.001"      # friedman_test_output.txt:200
+      mean_ranks = c(trust_government = 1.81,      # friedman_test_output.txt:77
+                     trust_media       = 1.68,      # friedman_test_output.txt:78
+                     trust_science     = 2.50),     # friedman_test_output.txt:79
+      n  = 1713L,       # friedman_test_output.txt:87
+      chi_sq = 792.344, # friedman_test_output.txt:88
+      df = 2L,          # friedman_test_output.txt:89
+      p  = "<.001"      # friedman_test_output.txt:90
     )
   ),
 
   # ---- Test 5: longitudinal_data_wide score_T1..T4 --------------------
   test_5_longitudinal = list(
-    mean_ranks = c(score_T1 = 1.65,   # friedman_test_output.txt:277
-                   score_T2 = 2.31,   # friedman_test_output.txt:278
-                   score_T3 = 2.84,   # friedman_test_output.txt:279
-                   score_T4 = 3.20),  # friedman_test_output.txt:280
-    n  = 75L,         # friedman_test_output.txt:284
-    chi_sq = 61.192,  # friedman_test_output.txt:285
-    df = 3L,          # friedman_test_output.txt:286
-    p  = "<.001"      # friedman_test_output.txt:287
+    mean_ranks = c(score_T1 = 1.65,   # friedman_test_output.txt:123
+                   score_T2 = 2.31,   # friedman_test_output.txt:124
+                   score_T3 = 2.84,   # friedman_test_output.txt:125
+                   score_T4 = 3.20),  # friedman_test_output.txt:126
+    n  = 75L,         # friedman_test_output.txt:130
+    chi_sq = 61.192,  # friedman_test_output.txt:131
+    df = 3L,          # friedman_test_output.txt:132
+    p  = "<.001"      # friedman_test_output.txt:133
   ),
 
   # ---- Test 5b: longitudinal grouped by treatment group --------------
   test_5b_longitudinal_grouped = list(
     Control = list(
-      mean_ranks = c(score_T1 = 2.08, score_T2 = 2.51,         # friedman_test_output.txt:317-318
-                     score_T3 = 2.62, score_T4 = 2.79),         # friedman_test_output.txt:319-320
-      n  = 39L,          # friedman_test_output.txt:328
-      chi_sq = 6.538,    # friedman_test_output.txt:329
-      df = 3L,           # friedman_test_output.txt:330
-      p  = 0.088         # friedman_test_output.txt:331
+      mean_ranks = c(score_T1 = 2.08, score_T2 = 2.51,         # friedman_test_output.txt:141-142
+                     score_T3 = 2.62, score_T4 = 2.79),         # friedman_test_output.txt:143-144
+      n  = 39L,          # friedman_test_output.txt:152
+      chi_sq = 6.538,    # friedman_test_output.txt:153
+      df = 3L,           # friedman_test_output.txt:154
+      p  = 0.088         # friedman_test_output.txt:155
     ),
     Treatment = list(
-      mean_ranks = c(score_T1 = 1.19, score_T2 = 2.08,         # friedman_test_output.txt:321-322
-                     score_T3 = 3.08, score_T4 = 3.64),         # friedman_test_output.txt:323-324
-      n  = 36L,          # friedman_test_output.txt:332
-      chi_sq = 75.933,   # friedman_test_output.txt:333
-      df = 3L,           # friedman_test_output.txt:334
-      p  = "<.001"       # friedman_test_output.txt:335
+      mean_ranks = c(score_T1 = 1.19, score_T2 = 2.08,         # friedman_test_output.txt:145-146
+                     score_T3 = 3.08, score_T4 = 3.64),         # friedman_test_output.txt:147-148
+      n  = 36L,          # friedman_test_output.txt:156
+      chi_sq = 75.933,   # friedman_test_output.txt:157
+      df = 3L,           # friedman_test_output.txt:158
+      p  = "<.001"       # friedman_test_output.txt:159
     )
   )
 )
@@ -215,8 +215,8 @@ test_that("Test 5b: Friedman longitudinal, grouped by treatment group — matche
 # SCENARIOS 2 AND 4 — WEIGHTED (WEIGHT BY sampling_weight)
 # =============================================================================
 # SPSS rounds each case weight; sampling_weight (0.70-1.40) always rounds to
-# 1, so the weighted tables 2a, 2b and 4 (friedman_test_output.txt:79-156,
-# 203-248) repeat 1a, 1b and 3 value by value.
+# 1, so the weighted tables 2a, 2b and 4 (friedman_test_output.txt:35-67,
+# 93-115) repeat 1a, 1b and 3 value by value.
 
 weighted_fr <- function(data, ...) {
   expect_warning(r <- friedman_test(data, ..., weights = sampling_weight),

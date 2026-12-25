@@ -1,26 +1,4 @@
 ﻿NPar Tests
-Notes
-
- Output Created                               26-FEB-2026 10:34:41                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /M-W= life_satisfaction BY gender(1 2)                                               
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Mann-Whitney Test
 Ranks
 
@@ -39,28 +17,6 @@ Test Statistics(a)
 a Grouping Variable: Gender
 
 NPar Tests
-Notes
-
- Output Created                               26-FEB-2026 10:34:41                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /M-W= income BY gender(1 2)                                                          
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Mann-Whitney Test
 Ranks
 
@@ -79,28 +35,6 @@ Test Statistics(a)
 a Grouping Variable: Gender
 
 NPar Tests
-Notes
-
- Output Created                               26-FEB-2026 10:34:41                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /M-W= age BY gender(1 2)                                                             
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Mann-Whitney Test
 Ranks
 
@@ -119,28 +53,6 @@ Test Statistics(a)
 a Grouping Variable: Gender
 
 NPar Tests
-Notes
-
- Output Created                               26-FEB-2026 10:34:41                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         Weighting factor                                                                      
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /M-W= life_satisfaction BY gender(1 2)                                               
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Mann-Whitney Test
 Ranks
 
@@ -159,28 +71,6 @@ Test Statistics(a)
 a Grouping Variable: Gender
 
 NPar Tests
-Notes
-
- Output Created                               26-FEB-2026 10:34:41                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         Weighting factor                                                                      
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /M-W= income BY gender(1 2)                                                          
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Mann-Whitney Test
 Ranks
 
@@ -199,28 +89,6 @@ Test Statistics(a)
 a Grouping Variable: Gender
 
 NPar Tests
-Notes
-
- Output Created                               26-FEB-2026 10:34:41                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         Weighting factor                                                                      
-               Split File                     <none>                                                                                
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /M-W= age BY gender(1 2)                                                             
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Mann-Whitney Test
 Ranks
 
@@ -239,28 +107,6 @@ Test Statistics(a)
 a Grouping Variable: Gender
 
 NPar Tests
-Notes
-
- Output Created                               26-FEB-2026 10:34:41                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     Region (East/West)                                                                    
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /M-W= life_satisfaction BY gender(1 2)                                               
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Mann-Whitney Test
 Ranks
 
@@ -286,28 +132,6 @@ Test Statistics(a)
 a Grouping Variable: Gender
 
 NPar Tests
-Notes
-
- Output Created                               26-FEB-2026 10:34:41                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     Region (East/West)                                                                    
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /M-W= income BY gender(1 2)                                                          
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Mann-Whitney Test
 Ranks
 
@@ -333,28 +157,6 @@ Test Statistics(a)
 a Grouping Variable: Gender
 
 NPar Tests
-Notes
-
- Output Created                               26-FEB-2026 10:34:41                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         <none>                                                                                
-               Split File                     Region (East/West)                                                                    
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /M-W= age BY gender(1 2)                                                             
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Mann-Whitney Test
 Ranks
 
@@ -380,28 +182,6 @@ Test Statistics(a)
 a Grouping Variable: Gender
 
 NPar Tests
-Notes
-
- Output Created                               26-FEB-2026 10:34:41                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         Weighting factor                                                                      
-               Split File                     Region (East/West)                                                                    
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /M-W= life_satisfaction BY gender(1 2)                                               
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Mann-Whitney Test
 Ranks
 
@@ -427,28 +207,6 @@ Test Statistics(a)
 a Grouping Variable: Gender
 
 NPar Tests
-Notes
-
- Output Created                               26-FEB-2026 10:34:41                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         Weighting factor                                                                      
-               Split File                     Region (East/West)                                                                    
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /M-W= income BY gender(1 2)                                                          
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Mann-Whitney Test
 Ranks
 
@@ -474,28 +232,6 @@ Test Statistics(a)
 a Grouping Variable: Gender
 
 NPar Tests
-Notes
-
- Output Created                               26-FEB-2026 10:34:41                                                                  
- Comments                                                                                                                           
- Input         Data                           /Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/ 
-                                              data/survey_data.sav                                                                  
-               Filter                         <none>                                                                                
-               Weight                         Weighting factor                                                                      
-               Split File                     Region (East/West)                                                                    
-               N of Rows in Working Data File 2500                                                                                  
- Missing Value Definition of Missing          User-defined missing values are treated as missing.                                   
- Handling      Cases Used                     Statistics for each test are based on all cases with valid data for the variable(s)   
-                                              used in that test.                                                                    
- Syntax                                       NPAR TESTS                                                                            
-                                               /M-W= age BY gender(1 2)                                                             
-                                               /MISSING ANALYSIS.                                                                   
-                                                                                                                                    
- Resources     Processor Time                 00:00:00.01                                                                           
-               Elapsed Time                   00:00:00.00                                                                           
-               Number of Cases Allowed(a)     449389                                                                                
-a Based on availability of workspace memory.
-
 Mann-Whitney Test
 Ranks
 

@@ -73,24 +73,24 @@ spss_values <- list(
   test_1b_life_by_gender = list(
     dp = 3L,  # decimals printed: Mean/SE Difference, CI
     equal_var = list(
-      t_stat      = -1.019,    # t_test_output.txt:33
-      df          = 2419,      # t_test_output.txt:33
-      p_one_sided = 0.154,     # t_test_output.txt:33
-      p_two_sided = 0.308,     # t_test_output.txt:33
-      mean_diff   = -0.048,    # t_test_output.txt:33
-      se_diff     = 0.047,     # t_test_output.txt:33
-      ci_lower    = -0.140,    # t_test_output.txt:33
-      ci_upper    = 0.044      # t_test_output.txt:33
+      t_stat      = -1.019,    # t_test_output.txt:36
+      df          = 2419,      # t_test_output.txt:36
+      p_one_sided = 0.154,     # t_test_output.txt:36
+      p_two_sided = 0.308,     # t_test_output.txt:36
+      mean_diff   = -0.048,    # t_test_output.txt:36
+      se_diff     = 0.047,     # t_test_output.txt:36
+      ci_lower    = -0.140,    # t_test_output.txt:36
+      ci_upper    = 0.044      # t_test_output.txt:36
     ),
     welch = list(
-      t_stat      = -1.018,    # t_test_output.txt:35
-      df          = 2384.147,  # t_test_output.txt:35
-      p_one_sided = 0.154,     # t_test_output.txt:35
-      p_two_sided = 0.309,     # t_test_output.txt:35
-      mean_diff   = -0.048,    # t_test_output.txt:35
-      se_diff     = 0.047,     # t_test_output.txt:35
-      ci_lower    = -0.140,    # t_test_output.txt:35
-      ci_upper    = 0.044      # t_test_output.txt:35
+      t_stat      = -1.018,    # t_test_output.txt:37
+      df          = 2384.147,  # t_test_output.txt:37
+      p_one_sided = 0.154,     # t_test_output.txt:37
+      p_two_sided = 0.309,     # t_test_output.txt:37
+      mean_diff   = -0.048,    # t_test_output.txt:37
+      se_diff     = 0.047,     # t_test_output.txt:37
+      ci_lower    = -0.140,    # t_test_output.txt:37
+      ci_upper    = 0.044      # t_test_output.txt:37
     )
   ),
 
@@ -98,24 +98,24 @@ spss_values <- list(
   test_1c_income_by_gender = list(
     dp = 5L,  # decimals printed: Mean/SE Difference, CI
     equal_var = list(
-      t_stat      = 0.690,     # t_test_output.txt:48
-      df          = 2184,      # t_test_output.txt:48
-      p_one_sided = 0.245,     # t_test_output.txt:48
-      p_two_sided = 0.490,     # t_test_output.txt:48
-      mean_diff   = 42.31961,  # t_test_output.txt:48  (5-decimal precision)
-      se_diff     = 61.35430,  # t_test_output.txt:48
-      ci_lower    = -77.99928, # t_test_output.txt:48
-      ci_upper    = 162.63850  # t_test_output.txt:48
+      t_stat      = 0.690,     # t_test_output.txt:55
+      df          = 2184,      # t_test_output.txt:55
+      p_one_sided = 0.245,     # t_test_output.txt:55
+      p_two_sided = 0.490,     # t_test_output.txt:55
+      mean_diff   = 42.31961,  # t_test_output.txt:55  (5-decimal precision)
+      se_diff     = 61.35430,  # t_test_output.txt:55
+      ci_lower    = -77.99928, # t_test_output.txt:55
+      ci_upper    = 162.63850  # t_test_output.txt:55
     ),
     welch = list(
-      t_stat      = 0.690,     # t_test_output.txt:49
-      df          = 2169.337,  # t_test_output.txt:49
-      p_one_sided = 0.245,     # t_test_output.txt:49
-      p_two_sided = 0.490,     # t_test_output.txt:49
-      mean_diff   = 42.31961,  # t_test_output.txt:49
-      se_diff     = 61.34398,  # t_test_output.txt:49
-      ci_lower    = -77.97949, # t_test_output.txt:49
-      ci_upper    = 162.61872  # t_test_output.txt:49
+      t_stat      = 0.690,     # t_test_output.txt:56
+      df          = 2169.337,  # t_test_output.txt:56
+      p_one_sided = 0.245,     # t_test_output.txt:56
+      p_two_sided = 0.490,     # t_test_output.txt:56
+      mean_diff   = 42.31961,  # t_test_output.txt:56
+      se_diff     = 61.34398,  # t_test_output.txt:56
+      ci_lower    = -77.97949, # t_test_output.txt:56
+      ci_upper    = 162.61872  # t_test_output.txt:56
     )
   ),
 
@@ -123,24 +123,24 @@ spss_values <- list(
   test_1d_age_by_gender = list(
     dp = 5L,  # decimals printed: Mean/SE Difference, CI
     equal_var = list(
-      t_stat      = -0.229,    # t_test_output.txt:62
-      df          = 2498,      # t_test_output.txt:62
-      p_one_sided = 0.409,     # t_test_output.txt:62
-      p_two_sided = 0.819,     # t_test_output.txt:62
-      mean_diff   = -0.15587,  # t_test_output.txt:62
-      se_diff     = 0.67985,   # t_test_output.txt:62
-      ci_lower    = -1.48900,  # t_test_output.txt:62
-      ci_upper    = 1.17726    # t_test_output.txt:62
+      t_stat      = -0.229,    # t_test_output.txt:74
+      df          = 2498,      # t_test_output.txt:74
+      p_one_sided = 0.409,     # t_test_output.txt:74
+      p_two_sided = 0.819,     # t_test_output.txt:74
+      mean_diff   = -0.15587,  # t_test_output.txt:74
+      se_diff     = 0.67985,   # t_test_output.txt:74
+      ci_lower    = -1.48900,  # t_test_output.txt:74
+      ci_upper    = 1.17726    # t_test_output.txt:74
     ),
     welch = list(
-      t_stat      = -0.229,    # t_test_output.txt:63
-      df          = 2468.094,  # t_test_output.txt:63
-      p_one_sided = 0.409,     # t_test_output.txt:63
-      p_two_sided = 0.819,     # t_test_output.txt:63
-      mean_diff   = -0.15587,  # t_test_output.txt:63
-      se_diff     = 0.68047,   # t_test_output.txt:63
-      ci_lower    = -1.49023,  # t_test_output.txt:63
-      ci_upper    = 1.17849    # t_test_output.txt:63
+      t_stat      = -0.229,    # t_test_output.txt:75
+      df          = 2468.094,  # t_test_output.txt:75
+      p_one_sided = 0.409,     # t_test_output.txt:75
+      p_two_sided = 0.819,     # t_test_output.txt:75
+      mean_diff   = -0.15587,  # t_test_output.txt:75
+      se_diff     = 0.68047,   # t_test_output.txt:75
+      ci_lower    = -1.49023,  # t_test_output.txt:75
+      ci_upper    = 1.17849    # t_test_output.txt:75
     )
   ),
 
@@ -151,41 +151,41 @@ spss_values <- list(
   # ---- Test 2a: one-sample weighted, life_satisfaction, mu = 3.0 --------
   test_2a_one_sample_weighted = list(
     dp = c(mean = 2L, sd = 3L, se = 3L, mean_diff = 3L, ci = 2L),  # decimals printed
-    n           = 2437,        # t_test_output.txt:75  (rounded sum of weights)
-    mean        = 3.62,        # t_test_output.txt:75
-    sd          = 1.152,       # t_test_output.txt:75
-    se          = 0.023,       # t_test_output.txt:75
-    t_stat      = 26.771,      # t_test_output.txt:82
-    df          = 2436,        # t_test_output.txt:82
-    p_one_sided = "<.001",     # t_test_output.txt:82
-    p_two_sided = "<.001",     # t_test_output.txt:82
-    mean_diff   = 0.625,       # t_test_output.txt:82
-    ci_lower    = 0.58,        # t_test_output.txt:82
-    ci_upper    = 0.67         # t_test_output.txt:82
+    n           = 2437,        # t_test_output.txt:87  (rounded sum of weights)
+    mean        = 3.62,        # t_test_output.txt:87
+    sd          = 1.152,       # t_test_output.txt:87
+    se          = 0.023,       # t_test_output.txt:87
+    t_stat      = 26.771,      # t_test_output.txt:94
+    df          = 2436,        # t_test_output.txt:94
+    p_one_sided = "<.001",     # t_test_output.txt:94
+    p_two_sided = "<.001",     # t_test_output.txt:94
+    mean_diff   = 0.625,       # t_test_output.txt:94
+    ci_lower    = 0.58,        # t_test_output.txt:94
+    ci_upper    = 0.67         # t_test_output.txt:94
   ),
 
   # ---- Test 2b: two-sample weighted, life_satisfaction by gender --------
   test_2b_life_by_gender_weighted = list(
     dp = 3L,  # decimals printed: Mean/SE Difference, CI
     equal_var = list(
-      t_stat      = -1.070,    # t_test_output.txt:97
-      df          = 2435,      # t_test_output.txt:97
-      p_one_sided = 0.142,     # t_test_output.txt:97
-      p_two_sided = 0.285,     # t_test_output.txt:97
-      mean_diff   = -0.050,    # t_test_output.txt:97
-      se_diff     = 0.047,     # t_test_output.txt:97
-      ci_lower    = -0.142,    # t_test_output.txt:97
-      ci_upper    = 0.042      # t_test_output.txt:97
+      t_stat      = -1.070,    # t_test_output.txt:112
+      df          = 2435,      # t_test_output.txt:112
+      p_one_sided = 0.142,     # t_test_output.txt:112
+      p_two_sided = 0.285,     # t_test_output.txt:112
+      mean_diff   = -0.050,    # t_test_output.txt:112
+      se_diff     = 0.047,     # t_test_output.txt:112
+      ci_lower    = -0.142,    # t_test_output.txt:112
+      ci_upper    = 0.042      # t_test_output.txt:112
     ),
     welch = list(
-      t_stat      = -1.069,    # t_test_output.txt:99
-      df          = 2391.291,  # t_test_output.txt:99
-      p_one_sided = 0.143,     # t_test_output.txt:99
-      p_two_sided = 0.285,     # t_test_output.txt:99
-      mean_diff   = -0.050,    # t_test_output.txt:99
-      se_diff     = 0.047,     # t_test_output.txt:99
-      ci_lower    = -0.142,    # t_test_output.txt:99
-      ci_upper    = 0.042      # t_test_output.txt:99
+      t_stat      = -1.069,    # t_test_output.txt:113
+      df          = 2391.291,  # t_test_output.txt:113
+      p_one_sided = 0.143,     # t_test_output.txt:113
+      p_two_sided = 0.285,     # t_test_output.txt:113
+      mean_diff   = -0.050,    # t_test_output.txt:113
+      se_diff     = 0.047,     # t_test_output.txt:113
+      ci_lower    = -0.142,    # t_test_output.txt:113
+      ci_upper    = 0.042      # t_test_output.txt:113
     )
   ),
 
@@ -193,24 +193,24 @@ spss_values <- list(
   test_2c_income_by_gender_weighted = list(
     dp = 5L,  # decimals printed: Mean/SE Difference, CI
     equal_var = list(
-      t_stat      = 0.751,     # t_test_output.txt:112
-      df          = 2199,      # t_test_output.txt:112
-      p_one_sided = 0.226,     # t_test_output.txt:112
-      p_two_sided = 0.453,     # t_test_output.txt:112
-      mean_diff   = 45.61972,  # t_test_output.txt:112
-      se_diff     = 60.78060,  # t_test_output.txt:112
-      ci_lower    = -73.57366, # t_test_output.txt:112
-      ci_upper    = 164.81311  # t_test_output.txt:112
+      t_stat      = 0.751,     # t_test_output.txt:131
+      df          = 2199,      # t_test_output.txt:131
+      p_one_sided = 0.226,     # t_test_output.txt:131
+      p_two_sided = 0.453,     # t_test_output.txt:131
+      mean_diff   = 45.61972,  # t_test_output.txt:131
+      se_diff     = 60.78060,  # t_test_output.txt:131
+      ci_lower    = -73.57366, # t_test_output.txt:131
+      ci_upper    = 164.81311  # t_test_output.txt:131
     ),
     welch = list(
-      t_stat      = 0.751,     # t_test_output.txt:113
-      df          = 2178.724,  # t_test_output.txt:113
-      p_one_sided = 0.227,     # t_test_output.txt:113
-      p_two_sided = 0.453,     # t_test_output.txt:113
-      mean_diff   = 45.61972,  # t_test_output.txt:113
-      se_diff     = 60.78235,  # t_test_output.txt:113
-      ci_lower    = -73.57770, # t_test_output.txt:113
-      ci_upper    = 164.81715  # t_test_output.txt:113
+      t_stat      = 0.751,     # t_test_output.txt:132
+      df          = 2178.724,  # t_test_output.txt:132
+      p_one_sided = 0.227,     # t_test_output.txt:132
+      p_two_sided = 0.453,     # t_test_output.txt:132
+      mean_diff   = 45.61972,  # t_test_output.txt:132
+      se_diff     = 60.78235,  # t_test_output.txt:132
+      ci_lower    = -73.57770, # t_test_output.txt:132
+      ci_upper    = 164.81715  # t_test_output.txt:132
     )
   ),
 
@@ -218,24 +218,24 @@ spss_values <- list(
   test_2d_age_by_gender_weighted = list(
     dp = 5L,  # decimals printed: Mean/SE Difference, CI
     equal_var = list(
-      t_stat      = 0.138,     # t_test_output.txt:126
-      df          = 2514,      # t_test_output.txt:126
-      p_one_sided = 0.445,     # t_test_output.txt:126
-      p_two_sided = 0.890,     # t_test_output.txt:126
-      mean_diff   = 0.09444,   # t_test_output.txt:126
-      se_diff     = 0.68216,   # t_test_output.txt:126
-      ci_lower    = -1.24322,  # t_test_output.txt:126
-      ci_upper    = 1.43210    # t_test_output.txt:126
+      t_stat      = 0.138,     # t_test_output.txt:150
+      df          = 2514,      # t_test_output.txt:150
+      p_one_sided = 0.445,     # t_test_output.txt:150
+      p_two_sided = 0.890,     # t_test_output.txt:150
+      mean_diff   = 0.09444,   # t_test_output.txt:150
+      se_diff     = 0.68216,   # t_test_output.txt:150
+      ci_lower    = -1.24322,  # t_test_output.txt:150
+      ci_upper    = 1.43210    # t_test_output.txt:150
     ),
     welch = list(
-      t_stat      = 0.138,     # t_test_output.txt:127
-      df          = 2483.483,  # t_test_output.txt:127
-      p_one_sided = 0.445,     # t_test_output.txt:127
-      p_two_sided = 0.890,     # t_test_output.txt:127
-      mean_diff   = 0.09444,   # t_test_output.txt:127
-      se_diff     = 0.68251,   # t_test_output.txt:127
-      ci_lower    = -1.24391,  # t_test_output.txt:127
-      ci_upper    = 1.43279    # t_test_output.txt:127
+      t_stat      = 0.138,     # t_test_output.txt:151
+      df          = 2483.483,  # t_test_output.txt:151
+      p_one_sided = 0.445,     # t_test_output.txt:151
+      p_two_sided = 0.890,     # t_test_output.txt:151
+      mean_diff   = 0.09444,   # t_test_output.txt:151
+      se_diff     = 0.68251,   # t_test_output.txt:151
+      ci_lower    = -1.24391,  # t_test_output.txt:151
+      ci_upper    = 1.43279    # t_test_output.txt:151
     )
   ),
 
@@ -248,47 +248,47 @@ spss_values <- list(
     East = list(
       dp = 3L,
       equal_var = list(
-        t_stat      = 0.598,   # t_test_output.txt:143
-        df          = 463,     # t_test_output.txt:143
-        p_one_sided = 0.275,   # t_test_output.txt:143
-        p_two_sided = 0.550,   # t_test_output.txt:143
-        mean_diff   = 0.067,   # t_test_output.txt:143
-        se_diff     = 0.112,   # t_test_output.txt:143
-        ci_lower    = -0.153,  # t_test_output.txt:143
-        ci_upper    = 0.287    # t_test_output.txt:143
+        t_stat      = 0.598,   # t_test_output.txt:173
+        df          = 463,     # t_test_output.txt:173
+        p_one_sided = 0.275,   # t_test_output.txt:173
+        p_two_sided = 0.550,   # t_test_output.txt:173
+        mean_diff   = 0.067,   # t_test_output.txt:173
+        se_diff     = 0.112,   # t_test_output.txt:173
+        ci_lower    = -0.153,  # t_test_output.txt:173
+        ci_upper    = 0.287    # t_test_output.txt:173
       ),
       welch = list(
-        t_stat      = 0.598,   # t_test_output.txt:146
-        df          = 462.235, # t_test_output.txt:146
-        p_one_sided = 0.275,   # t_test_output.txt:146
-        p_two_sided = 0.550,   # t_test_output.txt:146
-        mean_diff   = 0.067,   # t_test_output.txt:146
-        se_diff     = 0.112,   # t_test_output.txt:146
-        ci_lower    = -0.153,  # t_test_output.txt:146
-        ci_upper    = 0.287    # t_test_output.txt:146
+        t_stat      = 0.598,   # t_test_output.txt:174
+        df          = 462.235, # t_test_output.txt:174
+        p_one_sided = 0.275,   # t_test_output.txt:174
+        p_two_sided = 0.550,   # t_test_output.txt:174
+        mean_diff   = 0.067,   # t_test_output.txt:174
+        se_diff     = 0.112,   # t_test_output.txt:174
+        ci_lower    = -0.153,  # t_test_output.txt:174
+        ci_upper    = 0.287    # t_test_output.txt:174
       )
     ),
     West = list(
       dp = 3L,
       equal_var = list(
-        t_stat      = -1.453,  # t_test_output.txt:148
-        df          = 1954,    # t_test_output.txt:148
-        p_one_sided = 0.073,   # t_test_output.txt:148
-        p_two_sided = 0.146,   # t_test_output.txt:148
-        mean_diff   = -0.075,  # t_test_output.txt:148
-        se_diff     = 0.052,   # t_test_output.txt:148
-        ci_lower    = -0.176,  # t_test_output.txt:148
-        ci_upper    = 0.026    # t_test_output.txt:148
+        t_stat      = -1.453,  # t_test_output.txt:175
+        df          = 1954,    # t_test_output.txt:175
+        p_one_sided = 0.073,   # t_test_output.txt:175
+        p_two_sided = 0.146,   # t_test_output.txt:175
+        mean_diff   = -0.075,  # t_test_output.txt:175
+        se_diff     = 0.052,   # t_test_output.txt:175
+        ci_lower    = -0.176,  # t_test_output.txt:175
+        ci_upper    = 0.026    # t_test_output.txt:175
       ),
       welch = list(
-        t_stat      = -1.451,  # t_test_output.txt:151
-        df          = 1916.526,# t_test_output.txt:151
-        p_one_sided = 0.073,   # t_test_output.txt:151
-        p_two_sided = 0.147,   # t_test_output.txt:151
-        mean_diff   = -0.075,  # t_test_output.txt:151
-        se_diff     = 0.052,   # t_test_output.txt:151
-        ci_lower    = -0.176,  # t_test_output.txt:151
-        ci_upper    = 0.026    # t_test_output.txt:151
+        t_stat      = -1.451,  # t_test_output.txt:176
+        df          = 1916.526,# t_test_output.txt:176
+        p_one_sided = 0.073,   # t_test_output.txt:176
+        p_two_sided = 0.147,   # t_test_output.txt:176
+        mean_diff   = -0.075,  # t_test_output.txt:176
+        se_diff     = 0.052,   # t_test_output.txt:176
+        ci_lower    = -0.176,  # t_test_output.txt:176
+        ci_upper    = 0.026    # t_test_output.txt:176
       )
     )
   ),
@@ -298,47 +298,47 @@ spss_values <- list(
     East = list(
       dp = 5L,
       equal_var = list(
-        t_stat      = 1.426,        # t_test_output.txt:165
-        df          = 427,          # t_test_output.txt:165
-        p_one_sided = 0.077,        # t_test_output.txt:165
-        p_two_sided = 0.155,        # t_test_output.txt:165
-        mean_diff   = 190.84737,    # t_test_output.txt:165
-        se_diff     = 133.83880,    # t_test_output.txt:165
-        ci_lower    = -72.21751,    # t_test_output.txt:165
-        ci_upper    = 453.91224     # t_test_output.txt:165
+        t_stat      = 1.426,        # t_test_output.txt:196
+        df          = 427,          # t_test_output.txt:196
+        p_one_sided = 0.077,        # t_test_output.txt:196
+        p_two_sided = 0.155,        # t_test_output.txt:196
+        mean_diff   = 190.84737,    # t_test_output.txt:196
+        se_diff     = 133.83880,    # t_test_output.txt:196
+        ci_lower    = -72.21751,    # t_test_output.txt:196
+        ci_upper    = 453.91224     # t_test_output.txt:196
       ),
       welch = list(
-        t_stat      = 1.420,        # t_test_output.txt:167
-        df          = 412.750,      # t_test_output.txt:167
-        p_one_sided = 0.078,        # t_test_output.txt:167
-        p_two_sided = 0.156,        # t_test_output.txt:167
-        mean_diff   = 190.84737,    # t_test_output.txt:167
-        se_diff     = 134.38503,    # t_test_output.txt:167
-        ci_lower    = -73.31706,    # t_test_output.txt:167
-        ci_upper    = 455.01180     # t_test_output.txt:167
+        t_stat      = 1.420,        # t_test_output.txt:197
+        df          = 412.750,      # t_test_output.txt:197
+        p_one_sided = 0.078,        # t_test_output.txt:197
+        p_two_sided = 0.156,        # t_test_output.txt:197
+        mean_diff   = 190.84737,    # t_test_output.txt:197
+        se_diff     = 134.38503,    # t_test_output.txt:197
+        ci_lower    = -73.31706,    # t_test_output.txt:197
+        ci_upper    = 455.01180     # t_test_output.txt:197
       )
     ),
     West = list(
       dp = 5L,
       equal_var = list(
-        t_stat      = 0.087,        # t_test_output.txt:169
-        df          = 1755,         # t_test_output.txt:169
-        p_one_sided = 0.465,        # t_test_output.txt:169
-        p_two_sided = 0.930,        # t_test_output.txt:169
-        mean_diff   = 6.03322,      # t_test_output.txt:169
-        se_diff     = 68.99648,     # t_test_output.txt:169
-        ci_lower    = -129.29072,   # t_test_output.txt:169
-        ci_upper    = 141.35717     # t_test_output.txt:169
+        t_stat      = 0.087,        # t_test_output.txt:198
+        df          = 1755,         # t_test_output.txt:198
+        p_one_sided = 0.465,        # t_test_output.txt:198
+        p_two_sided = 0.930,        # t_test_output.txt:198
+        mean_diff   = 6.03322,      # t_test_output.txt:198
+        se_diff     = 68.99648,     # t_test_output.txt:198
+        ci_lower    = -129.29072,   # t_test_output.txt:198
+        ci_upper    = 141.35717     # t_test_output.txt:198
       ),
       welch = list(
-        t_stat      = 0.088,        # t_test_output.txt:171
-        df          = 1748.855,     # t_test_output.txt:171
-        p_one_sided = 0.465,        # t_test_output.txt:171
-        p_two_sided = 0.930,        # t_test_output.txt:171
-        mean_diff   = 6.03322,      # t_test_output.txt:171
-        se_diff     = 68.90101,     # t_test_output.txt:171
-        ci_lower    = -129.10379,   # t_test_output.txt:171
-        ci_upper    = 141.17024     # t_test_output.txt:171
+        t_stat      = 0.088,        # t_test_output.txt:199
+        df          = 1748.855,     # t_test_output.txt:199
+        p_one_sided = 0.465,        # t_test_output.txt:199
+        p_two_sided = 0.930,        # t_test_output.txt:199
+        mean_diff   = 6.03322,      # t_test_output.txt:199
+        se_diff     = 68.90101,     # t_test_output.txt:199
+        ci_lower    = -129.10379,   # t_test_output.txt:199
+        ci_upper    = 141.17024     # t_test_output.txt:199
       )
     )
   ),
@@ -348,47 +348,47 @@ spss_values <- list(
     East = list(
       dp = 5L,
       equal_var = list(
-        t_stat      = -0.942,       # t_test_output.txt:186
-        df          = 483,          # t_test_output.txt:186
-        p_one_sided = 0.173,        # t_test_output.txt:186
-        p_two_sided = 0.347,        # t_test_output.txt:186
-        mean_diff   = -1.48995,     # t_test_output.txt:186
-        se_diff     = 1.58249,      # t_test_output.txt:186
-        ci_lower    = -4.59935,     # t_test_output.txt:186
-        ci_upper    = 1.61946       # t_test_output.txt:186
+        t_stat      = -0.942,       # t_test_output.txt:219
+        df          = 483,          # t_test_output.txt:219
+        p_one_sided = 0.173,        # t_test_output.txt:219
+        p_two_sided = 0.347,        # t_test_output.txt:219
+        mean_diff   = -1.48995,     # t_test_output.txt:219
+        se_diff     = 1.58249,      # t_test_output.txt:219
+        ci_lower    = -4.59935,     # t_test_output.txt:219
+        ci_upper    = 1.61946       # t_test_output.txt:219
       ),
       welch = list(
-        t_stat      = -0.940,       # t_test_output.txt:187
-        df          = 477.409,      # t_test_output.txt:187
-        p_one_sided = 0.174,        # t_test_output.txt:187
-        p_two_sided = 0.348,        # t_test_output.txt:187
-        mean_diff   = -1.48995,     # t_test_output.txt:187
-        se_diff     = 1.58458,      # t_test_output.txt:187
-        ci_lower    = -4.60356,     # t_test_output.txt:187
-        ci_upper    = 1.62367       # t_test_output.txt:187
+        t_stat      = -0.940,       # t_test_output.txt:220
+        df          = 477.409,      # t_test_output.txt:220
+        p_one_sided = 0.174,        # t_test_output.txt:220
+        p_two_sided = 0.348,        # t_test_output.txt:220
+        mean_diff   = -1.48995,     # t_test_output.txt:220
+        se_diff     = 1.58458,      # t_test_output.txt:220
+        ci_lower    = -4.60356,     # t_test_output.txt:220
+        ci_upper    = 1.62367       # t_test_output.txt:220
       )
     ),
     West = list(
       dp = 5L,
       equal_var = list(
-        t_stat      = 0.193,        # t_test_output.txt:188
-        df          = 2013,         # t_test_output.txt:188
-        p_one_sided = 0.423,        # t_test_output.txt:188
-        p_two_sided = 0.847,        # t_test_output.txt:188
-        mean_diff   = 0.14522,      # t_test_output.txt:188
-        se_diff     = 0.75219,      # t_test_output.txt:188
-        ci_lower    = -1.32994,     # t_test_output.txt:188
-        ci_upper    = 1.62037       # t_test_output.txt:188
+        t_stat      = 0.193,        # t_test_output.txt:221
+        df          = 2013,         # t_test_output.txt:221
+        p_one_sided = 0.423,        # t_test_output.txt:221
+        p_two_sided = 0.847,        # t_test_output.txt:221
+        mean_diff   = 0.14522,      # t_test_output.txt:221
+        se_diff     = 0.75219,      # t_test_output.txt:221
+        ci_lower    = -1.32994,     # t_test_output.txt:221
+        ci_upper    = 1.62037       # t_test_output.txt:221
       ),
       welch = list(
-        t_stat      = 0.193,        # t_test_output.txt:189
-        df          = 1988.415,     # t_test_output.txt:189
-        p_one_sided = 0.424,        # t_test_output.txt:189
-        p_two_sided = 0.847,        # t_test_output.txt:189
-        mean_diff   = 0.14522,      # t_test_output.txt:189
-        se_diff     = 0.75253,      # t_test_output.txt:189
-        ci_lower    = -1.33061,     # t_test_output.txt:189
-        ci_upper    = 1.62104       # t_test_output.txt:189
+        t_stat      = 0.193,        # t_test_output.txt:222
+        df          = 1988.415,     # t_test_output.txt:222
+        p_one_sided = 0.424,        # t_test_output.txt:222
+        p_two_sided = 0.847,        # t_test_output.txt:222
+        mean_diff   = 0.14522,      # t_test_output.txt:222
+        se_diff     = 0.75253,      # t_test_output.txt:222
+        ci_lower    = -1.33061,     # t_test_output.txt:222
+        ci_upper    = 1.62104       # t_test_output.txt:222
       )
     )
   ),
@@ -402,47 +402,47 @@ spss_values <- list(
     East = list(
       dp = 3L,
       equal_var = list(
-        t_stat      = 0.641,        # t_test_output.txt:205
-        df          = 486,          # t_test_output.txt:205
-        p_one_sided = 0.261,        # t_test_output.txt:205
-        p_two_sided = 0.522,        # t_test_output.txt:205
-        mean_diff   = 0.070,        # t_test_output.txt:205
-        se_diff     = 0.109,        # t_test_output.txt:205
-        ci_lower    = -0.144,       # t_test_output.txt:205
-        ci_upper    = 0.284         # t_test_output.txt:205
+        t_stat      = 0.641,        # t_test_output.txt:244
+        df          = 486,          # t_test_output.txt:244
+        p_one_sided = 0.261,        # t_test_output.txt:244
+        p_two_sided = 0.522,        # t_test_output.txt:244
+        mean_diff   = 0.070,        # t_test_output.txt:244
+        se_diff     = 0.109,        # t_test_output.txt:244
+        ci_lower    = -0.144,       # t_test_output.txt:244
+        ci_upper    = 0.284         # t_test_output.txt:244
       ),
       welch = list(
-        t_stat      = 0.641,        # t_test_output.txt:208
-        df          = 484.658,      # t_test_output.txt:208
-        p_one_sided = 0.261,        # t_test_output.txt:208
-        p_two_sided = 0.522,        # t_test_output.txt:208
-        mean_diff   = 0.070,        # t_test_output.txt:208
-        se_diff     = 0.109,        # t_test_output.txt:208
-        ci_lower    = -0.144,       # t_test_output.txt:208
-        ci_upper    = 0.284         # t_test_output.txt:208
+        t_stat      = 0.641,        # t_test_output.txt:245
+        df          = 484.658,      # t_test_output.txt:245
+        p_one_sided = 0.261,        # t_test_output.txt:245
+        p_two_sided = 0.522,        # t_test_output.txt:245
+        mean_diff   = 0.070,        # t_test_output.txt:245
+        se_diff     = 0.109,        # t_test_output.txt:245
+        ci_lower    = -0.144,       # t_test_output.txt:245
+        ci_upper    = 0.284         # t_test_output.txt:245
       )
     ),
     West = list(
       dp = 3L,
       equal_var = list(
-        t_stat      = -1.550,       # t_test_output.txt:210
-        df          = 1947,         # t_test_output.txt:210
-        p_one_sided = 0.061,        # t_test_output.txt:210
-        p_two_sided = 0.121,        # t_test_output.txt:210
-        mean_diff   = -0.080,       # t_test_output.txt:210
-        se_diff     = 0.052,        # t_test_output.txt:210
-        ci_lower    = -0.182,       # t_test_output.txt:210
-        ci_upper    = 0.021         # t_test_output.txt:210
+        t_stat      = -1.550,       # t_test_output.txt:246
+        df          = 1947,         # t_test_output.txt:246
+        p_one_sided = 0.061,        # t_test_output.txt:246
+        p_two_sided = 0.121,        # t_test_output.txt:246
+        mean_diff   = -0.080,       # t_test_output.txt:246
+        se_diff     = 0.052,        # t_test_output.txt:246
+        ci_lower    = -0.182,       # t_test_output.txt:246
+        ci_upper    = 0.021         # t_test_output.txt:246
       ),
       welch = list(
-        t_stat      = -1.548,       # t_test_output.txt:213
-        df          = 1901.144,     # t_test_output.txt:213
-        p_one_sided = 0.061,        # t_test_output.txt:213
-        p_two_sided = 0.122,        # t_test_output.txt:213
-        mean_diff   = -0.080,       # t_test_output.txt:213
-        se_diff     = 0.052,        # t_test_output.txt:213
-        ci_lower    = -0.182,       # t_test_output.txt:213
-        ci_upper    = 0.021         # t_test_output.txt:213
+        t_stat      = -1.548,       # t_test_output.txt:247
+        df          = 1901.144,     # t_test_output.txt:247
+        p_one_sided = 0.061,        # t_test_output.txt:247
+        p_two_sided = 0.122,        # t_test_output.txt:247
+        mean_diff   = -0.080,       # t_test_output.txt:247
+        se_diff     = 0.052,        # t_test_output.txt:247
+        ci_lower    = -0.182,       # t_test_output.txt:247
+        ci_upper    = 0.021         # t_test_output.txt:247
       )
     )
   ),
@@ -452,47 +452,47 @@ spss_values <- list(
     East = list(
       dp = 5L,
       equal_var = list(
-        t_stat      = 1.681,        # t_test_output.txt:227
-        df          = 447,          # t_test_output.txt:227
-        p_one_sided = 0.047,        # t_test_output.txt:227
-        p_two_sided = 0.093,        # t_test_output.txt:227
-        mean_diff   = 219.82616,    # t_test_output.txt:227
-        se_diff     = 130.76218,    # t_test_output.txt:227
-        ci_lower    = -37.15804,    # t_test_output.txt:227
-        ci_upper    = 476.81037     # t_test_output.txt:227
+        t_stat      = 1.681,        # t_test_output.txt:267
+        df          = 447,          # t_test_output.txt:267
+        p_one_sided = 0.047,        # t_test_output.txt:267
+        p_two_sided = 0.093,        # t_test_output.txt:267
+        mean_diff   = 219.82616,    # t_test_output.txt:267
+        se_diff     = 130.76218,    # t_test_output.txt:267
+        ci_lower    = -37.15804,    # t_test_output.txt:267
+        ci_upper    = 476.81037     # t_test_output.txt:267
       ),
       welch = list(
-        t_stat      = 1.674,        # t_test_output.txt:229
-        df          = 431.197,      # t_test_output.txt:229
-        p_one_sided = 0.047,        # t_test_output.txt:229
-        p_two_sided = 0.095,        # t_test_output.txt:229
-        mean_diff   = 219.82616,    # t_test_output.txt:229
-        se_diff     = 131.30194,    # t_test_output.txt:229
-        ci_lower    = -38.24528,    # t_test_output.txt:229
-        ci_upper    = 477.89761     # t_test_output.txt:229
+        t_stat      = 1.674,        # t_test_output.txt:268
+        df          = 431.197,      # t_test_output.txt:268
+        p_one_sided = 0.047,        # t_test_output.txt:268
+        p_two_sided = 0.095,        # t_test_output.txt:268
+        mean_diff   = 219.82616,    # t_test_output.txt:268
+        se_diff     = 131.30194,    # t_test_output.txt:268
+        ci_lower    = -38.24528,    # t_test_output.txt:268
+        ci_upper    = 477.89761     # t_test_output.txt:268
       )
     ),
     West = list(
       dp = 5L,
       equal_var = list(
-        t_stat      = 0.009,        # t_test_output.txt:231
-        df          = 1749,         # t_test_output.txt:231
-        p_one_sided = 0.496,        # t_test_output.txt:231
-        p_two_sided = 0.993,        # t_test_output.txt:231
-        mean_diff   = 0.64379,      # t_test_output.txt:231
-        se_diff     = 68.61062,     # t_test_output.txt:231
-        ci_lower    = -133.92366,   # t_test_output.txt:231
-        ci_upper    = 135.21124     # t_test_output.txt:231
+        t_stat      = 0.009,        # t_test_output.txt:269
+        df          = 1749,         # t_test_output.txt:269
+        p_one_sided = 0.496,        # t_test_output.txt:269
+        p_two_sided = 0.993,        # t_test_output.txt:269
+        mean_diff   = 0.64379,      # t_test_output.txt:269
+        se_diff     = 68.61062,     # t_test_output.txt:269
+        ci_lower    = -133.92366,   # t_test_output.txt:269
+        ci_upper    = 135.21124     # t_test_output.txt:269
       ),
       welch = list(
-        t_stat      = 0.009,        # t_test_output.txt:233
-        df          = 1740.190,     # t_test_output.txt:233
-        p_one_sided = 0.496,        # t_test_output.txt:233
-        p_two_sided = 0.993,        # t_test_output.txt:233
-        mean_diff   = 0.64379,      # t_test_output.txt:233
-        se_diff     = 68.49794,     # t_test_output.txt:233
-        ci_lower    = -133.70315,   # t_test_output.txt:233
-        ci_upper    = 134.99072     # t_test_output.txt:233
+        t_stat      = 0.009,        # t_test_output.txt:270
+        df          = 1740.190,     # t_test_output.txt:270
+        p_one_sided = 0.496,        # t_test_output.txt:270
+        p_two_sided = 0.993,        # t_test_output.txt:270
+        mean_diff   = 0.64379,      # t_test_output.txt:270
+        se_diff     = 68.49794,     # t_test_output.txt:270
+        ci_lower    = -133.70315,   # t_test_output.txt:270
+        ci_upper    = 134.99072     # t_test_output.txt:270
       )
     )
   ),
@@ -502,47 +502,47 @@ spss_values <- list(
     East = list(
       dp = 5L,
       equal_var = list(
-        t_stat      = -0.669,       # t_test_output.txt:248
-        df          = 507,          # t_test_output.txt:248
-        p_one_sided = 0.252,        # t_test_output.txt:248
-        p_two_sided = 0.503,        # t_test_output.txt:248
-        mean_diff   = -1.04503,     # t_test_output.txt:248
-        se_diff     = 1.56092,      # t_test_output.txt:248
-        ci_lower    = -4.11170,     # t_test_output.txt:248
-        ci_upper    = 2.02163       # t_test_output.txt:248
+        t_stat      = -0.669,       # t_test_output.txt:290
+        df          = 507,          # t_test_output.txt:290
+        p_one_sided = 0.252,        # t_test_output.txt:290
+        p_two_sided = 0.503,        # t_test_output.txt:290
+        mean_diff   = -1.04503,     # t_test_output.txt:290
+        se_diff     = 1.56092,      # t_test_output.txt:290
+        ci_lower    = -4.11170,     # t_test_output.txt:290
+        ci_upper    = 2.02163       # t_test_output.txt:290
       ),
       welch = list(
-        t_stat      = -0.669,       # t_test_output.txt:249
-        df          = 502.251,      # t_test_output.txt:249
-        p_one_sided = 0.252,        # t_test_output.txt:249
-        p_two_sided = 0.504,        # t_test_output.txt:249
-        mean_diff   = -1.04503,     # t_test_output.txt:249
-        se_diff     = 1.56272,      # t_test_output.txt:249
-        ci_lower    = -4.11530,     # t_test_output.txt:249
-        ci_upper    = 2.02524       # t_test_output.txt:249
+        t_stat      = -0.669,       # t_test_output.txt:291
+        df          = 502.251,      # t_test_output.txt:291
+        p_one_sided = 0.252,        # t_test_output.txt:291
+        p_two_sided = 0.504,        # t_test_output.txt:291
+        mean_diff   = -1.04503,     # t_test_output.txt:291
+        se_diff     = 1.56272,      # t_test_output.txt:291
+        ci_lower    = -4.11530,     # t_test_output.txt:291
+        ci_upper    = 2.02524       # t_test_output.txt:291
       )
     ),
     West = list(
       dp = 5L,
       equal_var = list(
-        t_stat      = 0.462,        # t_test_output.txt:250
-        df          = 2005,         # t_test_output.txt:250
-        p_one_sided = 0.322,        # t_test_output.txt:250
-        p_two_sided = 0.644,        # t_test_output.txt:250
-        mean_diff   = 0.34999,      # t_test_output.txt:250
-        se_diff     = 0.75709,      # t_test_output.txt:250
-        ci_lower    = -1.13478,     # t_test_output.txt:250
-        ci_upper    = 1.83475       # t_test_output.txt:250
+        t_stat      = 0.462,        # t_test_output.txt:292
+        df          = 2005,         # t_test_output.txt:292
+        p_one_sided = 0.322,        # t_test_output.txt:292
+        p_two_sided = 0.644,        # t_test_output.txt:292
+        mean_diff   = 0.34999,      # t_test_output.txt:292
+        se_diff     = 0.75709,      # t_test_output.txt:292
+        ci_lower    = -1.13478,     # t_test_output.txt:292
+        ci_upper    = 1.83475       # t_test_output.txt:292
       ),
       welch = list(
-        t_stat      = 0.462,        # t_test_output.txt:251
-        df          = 1978.869,     # t_test_output.txt:251
-        p_one_sided = 0.322,        # t_test_output.txt:251
-        p_two_sided = 0.644,        # t_test_output.txt:251
-        mean_diff   = 0.34999,      # t_test_output.txt:251
-        se_diff     = 0.75702,      # t_test_output.txt:251
-        ci_lower    = -1.13466,     # t_test_output.txt:251
-        ci_upper    = 1.83463       # t_test_output.txt:251
+        t_stat      = 0.462,        # t_test_output.txt:293
+        df          = 1978.869,     # t_test_output.txt:293
+        p_one_sided = 0.322,        # t_test_output.txt:293
+        p_two_sided = 0.644,        # t_test_output.txt:293
+        mean_diff   = 0.34999,      # t_test_output.txt:293
+        se_diff     = 0.75702,      # t_test_output.txt:293
+        ci_lower    = -1.13466,     # t_test_output.txt:293
+        ci_upper    = 1.83463       # t_test_output.txt:293
       )
     )
   ),
@@ -554,33 +554,33 @@ spss_values <- list(
   # ---- Test 5a: one-sample, income, mu = 5000 ---------------------------
   test_5a_income_one_sample = list(
     dp = c(mean = 4L, sd = 5L, se = 5L, mean_diff = 5L, ci = 4L),  # decimals printed
-    n           = 2186,                # t_test_output.txt:263
-    mean        = 3753.9341,           # t_test_output.txt:263
-    sd          = 1432.80161,          # t_test_output.txt:263
-    se          = 30.64510,            # t_test_output.txt:263
-    t_stat      = -40.661,             # t_test_output.txt:270
-    df          = 2185,                # t_test_output.txt:270
-    p_one_sided = "<.001",             # t_test_output.txt:270
-    p_two_sided = "<.001",             # t_test_output.txt:270
-    mean_diff   = -1246.06587,         # t_test_output.txt:270
-    ci_lower    = -1306.1624,          # t_test_output.txt:270
-    ci_upper    = -1185.9693           # t_test_output.txt:270
+    n           = 2186,                # t_test_output.txt:305
+    mean        = 3753.9341,           # t_test_output.txt:305
+    sd          = 1432.80161,          # t_test_output.txt:305
+    se          = 30.64510,            # t_test_output.txt:305
+    t_stat      = -40.661,             # t_test_output.txt:312
+    df          = 2185,                # t_test_output.txt:312
+    p_one_sided = "<.001",             # t_test_output.txt:312
+    p_two_sided = "<.001",             # t_test_output.txt:312
+    mean_diff   = -1246.06587,         # t_test_output.txt:312
+    ci_lower    = -1306.1624,          # t_test_output.txt:312
+    ci_upper    = -1185.9693           # t_test_output.txt:312
   ),
 
   # ---- Test 5b: one-sample, age, mu = 45 --------------------------------
   test_5b_age_one_sample = list(
     dp = c(mean = 4L, sd = 5L, se = 5L, mean_diff = 5L, ci = 4L),  # decimals printed
-    n           = 2500,                # t_test_output.txt:280
-    mean        = 50.5496,             # t_test_output.txt:280
-    sd          = 16.97602,            # t_test_output.txt:280
-    se          = 0.33952,             # t_test_output.txt:280
-    t_stat      = 16.345,              # t_test_output.txt:287
-    df          = 2499,                # t_test_output.txt:287
-    p_one_sided = "<.001",             # t_test_output.txt:287
-    p_two_sided = "<.001",             # t_test_output.txt:287
-    mean_diff   = 5.54960,             # t_test_output.txt:287
-    ci_lower    = 4.8838,              # t_test_output.txt:287
-    ci_upper    = 6.2154               # t_test_output.txt:287
+    n           = 2500,                # t_test_output.txt:322
+    mean        = 50.5496,             # t_test_output.txt:322
+    sd          = 16.97602,            # t_test_output.txt:322
+    se          = 0.33952,             # t_test_output.txt:322
+    t_stat      = 16.345,              # t_test_output.txt:329
+    df          = 2499,                # t_test_output.txt:329
+    p_one_sided = "<.001",             # t_test_output.txt:329
+    p_two_sided = "<.001",             # t_test_output.txt:329
+    mean_diff   = 5.54960,             # t_test_output.txt:329
+    ci_lower    = 4.8838,              # t_test_output.txt:329
+    ci_upper    = 6.2154               # t_test_output.txt:329
   ),
 
   # ---- Test 6: multiple variables at once -------------------------------
@@ -590,70 +590,70 @@ spss_values <- list(
     trust_government = list(
       dp = 3L,
       equal_var = list(
-        t_stat      = -0.673,           # t_test_output.txt:310
-        df          = 2352,             # t_test_output.txt:310
-        p_one_sided = 0.250,            # t_test_output.txt:310
-        p_two_sided = 0.501,            # t_test_output.txt:310
-        mean_diff   = -0.032,           # t_test_output.txt:310
-        se_diff     = 0.048,            # t_test_output.txt:310
-        ci_lower    = -0.126,           # t_test_output.txt:310
-        ci_upper    = 0.062             # t_test_output.txt:310
+        t_stat      = -0.673,           # t_test_output.txt:363
+        df          = 2352,             # t_test_output.txt:363
+        p_one_sided = 0.250,            # t_test_output.txt:363
+        p_two_sided = 0.501,            # t_test_output.txt:363
+        mean_diff   = -0.032,           # t_test_output.txt:363
+        se_diff     = 0.048,            # t_test_output.txt:363
+        ci_lower    = -0.126,           # t_test_output.txt:363
+        ci_upper    = 0.062             # t_test_output.txt:363
       ),
       welch = list(
-        t_stat      = -0.672,           # t_test_output.txt:313
-        df          = 2313.961,         # t_test_output.txt:313
-        p_one_sided = 0.251,            # t_test_output.txt:313
-        p_two_sided = 0.501,            # t_test_output.txt:313
-        mean_diff   = -0.032,           # t_test_output.txt:313
-        se_diff     = 0.048,            # t_test_output.txt:313
-        ci_lower    = -0.127,           # t_test_output.txt:313
-        ci_upper    = 0.062             # t_test_output.txt:313
+        t_stat      = -0.672,           # t_test_output.txt:364
+        df          = 2313.961,         # t_test_output.txt:364
+        p_one_sided = 0.251,            # t_test_output.txt:364
+        p_two_sided = 0.501,            # t_test_output.txt:364
+        mean_diff   = -0.032,           # t_test_output.txt:364
+        se_diff     = 0.048,            # t_test_output.txt:364
+        ci_lower    = -0.127,           # t_test_output.txt:364
+        ci_upper    = 0.062             # t_test_output.txt:364
       )
     ),
     trust_media = list(
       dp = 3L,
       equal_var = list(
-        t_stat      = -2.172,           # t_test_output.txt:314
-        df          = 2365,             # t_test_output.txt:314
-        p_one_sided = 0.015,            # t_test_output.txt:314
-        p_two_sided = 0.030,            # t_test_output.txt:314
-        mean_diff   = -0.104,           # t_test_output.txt:314
-        se_diff     = 0.048,            # t_test_output.txt:314
-        ci_lower    = -0.198,           # t_test_output.txt:314
-        ci_upper    = -0.010            # t_test_output.txt:314
+        t_stat      = -2.172,           # t_test_output.txt:365
+        df          = 2365,             # t_test_output.txt:365
+        p_one_sided = 0.015,            # t_test_output.txt:365
+        p_two_sided = 0.030,            # t_test_output.txt:365
+        mean_diff   = -0.104,           # t_test_output.txt:365
+        se_diff     = 0.048,            # t_test_output.txt:365
+        ci_lower    = -0.198,           # t_test_output.txt:365
+        ci_upper    = -0.010            # t_test_output.txt:365
       ),
       welch = list(
-        t_stat      = -2.172,           # t_test_output.txt:316
-        df          = 2342.242,         # t_test_output.txt:316
-        p_one_sided = 0.015,            # t_test_output.txt:316
-        p_two_sided = 0.030,            # t_test_output.txt:316
-        mean_diff   = -0.104,           # t_test_output.txt:316
-        se_diff     = 0.048,            # t_test_output.txt:316
-        ci_lower    = -0.198,           # t_test_output.txt:316
-        ci_upper    = -0.010            # t_test_output.txt:316
+        t_stat      = -2.172,           # t_test_output.txt:366
+        df          = 2342.242,         # t_test_output.txt:366
+        p_one_sided = 0.015,            # t_test_output.txt:366
+        p_two_sided = 0.030,            # t_test_output.txt:366
+        mean_diff   = -0.104,           # t_test_output.txt:366
+        se_diff     = 0.048,            # t_test_output.txt:366
+        ci_lower    = -0.198,           # t_test_output.txt:366
+        ci_upper    = -0.010            # t_test_output.txt:366
       )
     ),
     trust_science = list(
       dp = 3L,
       equal_var = list(
-        t_stat      = -1.490,           # t_test_output.txt:317
-        df          = 2396,             # t_test_output.txt:317
-        p_one_sided = 0.068,            # t_test_output.txt:317
-        p_two_sided = 0.136,            # t_test_output.txt:317
-        mean_diff   = -0.063,           # t_test_output.txt:317
-        se_diff     = 0.042,            # t_test_output.txt:317
-        ci_lower    = -0.145,           # t_test_output.txt:317
-        ci_upper    = 0.020             # t_test_output.txt:317
+        t_stat      = -1.490,           # t_test_output.txt:367
+        df          = 2396,             # t_test_output.txt:367
+        p_one_sided = 0.068,            # t_test_output.txt:367
+        p_two_sided = 0.136,            # t_test_output.txt:367
+        mean_diff   = -0.063,           # t_test_output.txt:367
+        se_diff     = 0.042,            # t_test_output.txt:367
+        ci_lower    = -0.145,           # t_test_output.txt:367
+        ci_upper    = 0.020             # t_test_output.txt:367
       ),
       welch = list(
-        t_stat      = -1.487,           # t_test_output.txt:320
-        df          = 2350.552,         # t_test_output.txt:320
-        p_one_sided = 0.069,            # t_test_output.txt:320
-        p_two_sided = 0.137,            # t_test_output.txt:320
-        mean_diff   = -0.063,           # t_test_output.txt:320
-        se_diff     = 0.042,            # t_test_output.txt:320
-        ci_lower    = -0.145,           # t_test_output.txt:320
-        ci_upper    = 0.020             # t_test_output.txt:320
+        t_stat      = -1.487,           # t_test_output.txt:368
+        df          = 2350.552,         # t_test_output.txt:368
+        p_one_sided = 0.069,            # t_test_output.txt:368
+        p_two_sided = 0.137,            # t_test_output.txt:368
+        mean_diff   = -0.063,           # t_test_output.txt:368
+        se_diff     = 0.042,            # t_test_output.txt:368
+        ci_lower    = -0.145,           # t_test_output.txt:368
+        ci_upper    = 0.020             # t_test_output.txt:368
       )
     )
   ),
@@ -663,24 +663,24 @@ spss_values <- list(
   test_7a_life_by_gender_90ci = list(
     dp = 3L,
     equal_var = list(
-      t_stat      = -1.019,           # t_test_output.txt:334
-      df          = 2419,             # t_test_output.txt:334
-      p_one_sided = 0.154,            # t_test_output.txt:334
-      p_two_sided = 0.308,            # t_test_output.txt:334
-      mean_diff   = -0.048,           # t_test_output.txt:334
-      se_diff     = 0.047,            # t_test_output.txt:334
-      ci_lower    = -0.125,           # t_test_output.txt:334
-      ci_upper    = 0.029             # t_test_output.txt:334
+      t_stat      = -1.019,           # t_test_output.txt:386
+      df          = 2419,             # t_test_output.txt:386
+      p_one_sided = 0.154,            # t_test_output.txt:386
+      p_two_sided = 0.308,            # t_test_output.txt:386
+      mean_diff   = -0.048,           # t_test_output.txt:386
+      se_diff     = 0.047,            # t_test_output.txt:386
+      ci_lower    = -0.125,           # t_test_output.txt:386
+      ci_upper    = 0.029             # t_test_output.txt:386
     ),
     welch = list(
-      t_stat      = -1.018,           # t_test_output.txt:336
-      df          = 2384.147,         # t_test_output.txt:336
-      p_one_sided = 0.154,            # t_test_output.txt:336
-      p_two_sided = 0.309,            # t_test_output.txt:336
-      mean_diff   = -0.048,           # t_test_output.txt:336
-      se_diff     = 0.047,            # t_test_output.txt:336
-      ci_lower    = -0.125,           # t_test_output.txt:336
-      ci_upper    = 0.029             # t_test_output.txt:336
+      t_stat      = -1.018,           # t_test_output.txt:387
+      df          = 2384.147,         # t_test_output.txt:387
+      p_one_sided = 0.154,            # t_test_output.txt:387
+      p_two_sided = 0.309,            # t_test_output.txt:387
+      mean_diff   = -0.048,           # t_test_output.txt:387
+      se_diff     = 0.047,            # t_test_output.txt:387
+      ci_lower    = -0.125,           # t_test_output.txt:387
+      ci_upper    = 0.029             # t_test_output.txt:387
     )
   ),
 
@@ -688,24 +688,24 @@ spss_values <- list(
   test_7b_life_by_gender_99ci = list(
     dp = 3L,
     equal_var = list(
-      t_stat      = -1.019,           # t_test_output.txt:350
-      df          = 2419,             # t_test_output.txt:350
-      p_one_sided = 0.154,            # t_test_output.txt:350
-      p_two_sided = 0.308,            # t_test_output.txt:350
-      mean_diff   = -0.048,           # t_test_output.txt:350
-      se_diff     = 0.047,            # t_test_output.txt:350
-      ci_lower    = -0.169,           # t_test_output.txt:350
-      ci_upper    = 0.073             # t_test_output.txt:350
+      t_stat      = -1.019,           # t_test_output.txt:405
+      df          = 2419,             # t_test_output.txt:405
+      p_one_sided = 0.154,            # t_test_output.txt:405
+      p_two_sided = 0.308,            # t_test_output.txt:405
+      mean_diff   = -0.048,           # t_test_output.txt:405
+      se_diff     = 0.047,            # t_test_output.txt:405
+      ci_lower    = -0.169,           # t_test_output.txt:405
+      ci_upper    = 0.073             # t_test_output.txt:405
     ),
     welch = list(
-      t_stat      = -1.018,           # t_test_output.txt:352
-      df          = 2384.147,         # t_test_output.txt:352
-      p_one_sided = 0.154,            # t_test_output.txt:352
-      p_two_sided = 0.309,            # t_test_output.txt:352
-      mean_diff   = -0.048,           # t_test_output.txt:352
-      se_diff     = 0.047,            # t_test_output.txt:352
-      ci_lower    = -0.169,           # t_test_output.txt:352
-      ci_upper    = 0.073             # t_test_output.txt:352
+      t_stat      = -1.018,           # t_test_output.txt:406
+      df          = 2384.147,         # t_test_output.txt:406
+      p_one_sided = 0.154,            # t_test_output.txt:406
+      p_two_sided = 0.309,            # t_test_output.txt:406
+      mean_diff   = -0.048,           # t_test_output.txt:406
+      se_diff     = 0.047,            # t_test_output.txt:406
+      ci_lower    = -0.169,           # t_test_output.txt:406
+      ci_upper    = 0.073             # t_test_output.txt:406
     )
   )
 )
@@ -1082,7 +1082,7 @@ test_that("Test 5b: one-sample, age, mu = 45", {
 
 test_that("Test 6: multiple variables simultaneously", {
   # SPSS Test 6 runs t-tests on six DVs at once. The life_satisfaction /
-  # income / age rows (t_test_output.txt:300-309) print exactly the values
+  # income / age rows (t_test_output.txt:357-362) print exactly the values
   # of Tests 1b-1d and are compared with those entries; the trust_* rows
   # have their own entries.
   run <- function(alternative = "two.sided") {
