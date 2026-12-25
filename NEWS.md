@@ -171,6 +171,17 @@
   unweighted median, so the statistic differed from SPSS (an example from
   the SPSS checks: F = 12.938 instead of 13.399).
 
+* Infinite weights, for example from `1 / p` with p = 0, are an error with
+  an explanation. They gave `NaN` results or failed inside base R.
+
+* A warning points out weights that sum to far less than the number of
+  cases, such as weights normalised to sum to 1 or selection probabilities.
+  mariposa treats weights as SPSS frequency weights, so their sum is the
+  sample size behind standard errors, degrees of freedom and p-values; the
+  warning suggests rescaling them to the number of cases. Results do not
+  change. Design weights around 1, filter weights of 0 and 1 and population
+  weights give no warning.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

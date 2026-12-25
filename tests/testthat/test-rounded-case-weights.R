@@ -97,7 +97,10 @@ test_that("cases whose weight rounds to 0 are reported", {
 
 test_that("weights that all round to 0 are an error, not p = 1 with N = 0", {
   d <- mutate(survey_data, w = sampling_weight / sum(sampling_weight))
-  expect_error(binomial_test(d, gender, weights = w), "round to 0")
+  # weights normalised to sum to 1 are also flagged before the error
+  expect_warning(
+    expect_error(binomial_test(d, gender, weights = w), "round to 0"),
+    "sum to 1")
 })
 
 test_that("the weights variable itself stays unrounded as a test variable", {

@@ -127,7 +127,7 @@ NULL
 #' Enforce the package-wide weights policy
 #'
 #' Single policy applied by every weighted entry point: weights must be
-#' numeric and non-negative, otherwise the call errors. Zero weights are
+#' numeric, finite and non-negative, otherwise the call errors. Zero weights are
 #' allowed (the case contributes nothing to weighted sums; SPSS likewise
 #' excludes zero-weighted cases), NA weights are handled by each caller's
 #' na.rm logic. This replaces the historical mix of silent
@@ -146,6 +146,14 @@ NULL
     cli_abort(paste0(label, " must be numeric, not {.cls {class(weights)[1]}}."),
               call = call)
   }
+  n_inf <- sum(is.infinite(.plain_numeric(weights)))
+  if (n_inf > 0) {
+    cli_abort(c(
+      paste0(label, " must be finite numbers."),
+      "x" = "{n_inf} infinite weight{?s} found.",
+      "i" = "An infinite weight usually comes from dividing by 0, e.g. {.code 1 / p} with p = 0."
+    ), call = call)
+  }
   n_neg <- sum(.plain_numeric(weights) < 0, na.rm = TRUE)
   if (n_neg > 0) {
     cli_abort(c(
@@ -155,6 +163,33 @@ NULL
     ), call = call)
   }
   invisible(TRUE)
+}
+
+#' Warn about weights that sum to far less than the number of cases
+#'
+#' mariposa uses SPSS frequency-weight semantics: the sum of the weights is
+#' the sample size N (standard errors, degrees of freedom, p-values). Weights
+#' normalised to sum to 1, or probabilities used as weights, make N tiny
+#' and the results meaningless, without any error. Design weights average
+#' about 1 and filter weights are 0 or 1, so the check uses the mean of the
+#' positive weights; a mean below 0.2 means the weights sum to less than a
+#' fifth of the cases that carry weight. Results are not changed.
+#'
+#' @param weights Bare numeric weights (already checked by .check_weights())
+#' @param name Display name of the weights variable
+#' @return invisible(NULL)
+#' @noRd
+.warn_low_weight_sum <- function(weights, name, call = rlang::caller_env()) {
+  pos <- weights[!is.na(weights) & weights > 0]
+  if (length(pos) < 2 || mean(pos) >= 0.2) return(invisible(NULL))
+  total <- format(signif(sum(pos), 3), big.mark = ",")
+  n_cases <- format(length(pos), big.mark = ",")
+  cli_warn(c(
+    "The weights in {.var {name}} sum to {total} for {n_cases} cases.",
+    "i" = "As in SPSS, weights count as frequency weights: their sum is the sample size used for standard errors, degrees of freedom and p-values.",
+    "i" = "Rescale them to the number of cases, e.g. {.code {name} / mean({name})}."
+  ), call = call)
+  invisible(NULL)
 }
 
 # Data Processing Functions
@@ -300,6 +335,7 @@ NULL
       "x" = "All weights are zero or missing, so every case would be excluded."
     ), call = call)
   }
+  .warn_low_weight_sum(weights_vec, weights_name, call = call)
 
   list(vector = weights_vec, name = weights_name, data = data)
 }

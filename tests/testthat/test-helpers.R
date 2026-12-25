@@ -245,6 +245,54 @@ test_that(".process_weights works with survey_data sampling_weight", {
   expect_equal(result$name, "sampling_weight")
 })
 
+test_that("infinite weights are an error with an explanation", {
+  d <- data.frame(x = 1:5, w = c(1, 2, Inf, 1, 1))
+  expect_error(describe(d, x, weights = w), "must be finite")
+  expect_error(t_test(d, x, mu = 2, weights = w), "1 infinite weight")
+  expect_error(w_mean(d$x, weights = d$w), "must be finite")
+  expect_error(w_mean(d, x, weights = w), "must be finite")
+  # -Inf is infinite as well (not reported as negative only)
+  d$w[3] <- -Inf
+  expect_error(describe(d, x, weights = w), "must be finite")
+})
+
+test_that("weights that sum to far less than the cases are flagged, results unchanged", {
+  data(survey_data)
+  d <- survey_data
+  d$w_sum1 <- d$sampling_weight / sum(d$sampling_weight)   # normalised to 1
+  d$w_prob <- 1 / (d$sampling_weight * 20)                 # probabilities
+  expect_warning(r1 <- describe(d, age, weights = w_sum1), "sum to 1 for 2,500 cases")
+  expect_warning(describe(d, age, weights = w_prob), "frequency weights")
+  # exactly one warning per call, also for grouped data and other analyses
+  w <- character()
+  withCallingHandlers(
+    dplyr::group_by(d, region) |> describe(age, weights = w_sum1),
+    warning = function(cnd) {
+      w <<- c(w, conditionMessage(cnd))
+      invokeRestart("muffleWarning")
+    })
+  expect_equal(sum(grepl("sum to", w)), 1)
+  expect_warning(frequency(d, gender, weights = w_sum1), "w_sum1 / mean\\(w_sum1\\)")
+  # the warning changes nothing: same values as without it
+  r0 <- suppressWarnings(describe(d, age, weights = w_sum1))
+  expect_equal(r1$results, r0$results)
+  expect_equal(r1$results$age_Mean,
+               describe(d, age, weights = sampling_weight)$results$age_Mean)
+})
+
+test_that("design weights, filter weights and population weights are not flagged", {
+  data(survey_data)
+  d <- survey_data
+  d$filter01 <- rep(c(0, 1), length.out = nrow(d))          # selects half
+  d$expansion <- d$sampling_weight * 3000                    # population totals
+  d$low_design <- d$sampling_weight * 0.5                    # mean about .5
+  expect_no_warning(describe(d, age, weights = sampling_weight))
+  expect_no_warning(describe(d, age, weights = filter01))
+  expect_no_warning(describe(d, age, weights = expansion))
+  expect_no_warning(describe(d, age, weights = low_design))
+  expect_no_warning(t_test(d, age, group = gender, weights = sampling_weight))
+})
+
 # ============================================================================
 # .effective_n() TESTS
 # ============================================================================
