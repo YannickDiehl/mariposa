@@ -5,7 +5,7 @@
 #          UNIANOVA /POSTHOC=... (TUKEY).
 # Reference: tests/spss_reference/outputs/audit_checks_output.txt
 #            (syntax: tests/spss_reference/syntax/audit_checks.sps)
-#   X5: UNIANOVA y BY A B /POSTHOC=A B(TUKEY) on data/audit/tukey2f.csv
+#   X5: UNIANOVA y BY A B /POSTHOC=A B(TUKEY) on tests/testthat/fixtures/spss/audit/tukey2f.csv
 #   X6: UNIANOVA life_satisfaction BY education gender /POSTHOC=education(TUKEY)
 #
 # SPSS compares the observed level means with the error term of the full
@@ -22,7 +22,7 @@ library(mariposa)
 
 data(survey_data, envir = environment())
 
-tukey2f <- read.csv(test_path("..", "spss_reference", "data", "audit", "tukey2f.csv"))
+tukey2f <- read.csv(test_path("fixtures", "spss", "audit", "tukey2f.csv"))
 tukey2f$A <- factor(tukey2f$A)
 tukey2f$B <- factor(tukey2f$B)
 

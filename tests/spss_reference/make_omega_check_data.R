@@ -35,7 +35,7 @@ omega_check$id <- seq_len(n)
 # wide-range frequency weight as in the 0.7.4 reference syntax (never x.5)
 omega_check$w <- 0.35 + (omega_check$id %% 10) * 0.30
 
-haven::write_sav(omega_check, "tests/spss_reference/data/omega_check.sav")
+haven::write_sav(omega_check, "tests/testthat/fixtures/spss/omega_check.sav")
 
 # --- Candidate values (unweighted) -------------------------------------------
 x <- omega_check[, paste0("item", 1:7)]

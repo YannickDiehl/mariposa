@@ -7,7 +7,8 @@ holds everything needed to regenerate those references:
 | Folder / file | Content |
 |---|---|
 | `syntax/` | SPSS syntax, one file per function (plus `spss32_pending_references.sps` and `audit_checks.sps` for the 2026-12-25 runs) |
-| `data/` | Input data (`survey_data.sav`, `longitudinal_data_wide.sav`, `omega_check.sav`, `audit/*.csv`) |
+| `data/` | Input data (`survey_data.sav`, `longitudinal_data_wide.sav`) |
+| `../testthat/fixtures/spss/` | Small check data sets (`omega_check.sav`, `audit/*.csv`), kept with the tests so that their SPSS assertions also run in `R CMD check` |
 | `outputs/` | Text output written by the OMS commands in the syntax files |
 | `run_all_spss32.py` | Runs every syntax file headless and rewrites `outputs/` |
 

@@ -11,7 +11,7 @@
 SET OLANG=ENGLISH.
 SET DECIMAL=DOT.
 
-GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/omega_check.sav'.
+GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/testthat/fixtures/spss/omega_check.sav'.
 
 OMS
   /SELECT TABLES

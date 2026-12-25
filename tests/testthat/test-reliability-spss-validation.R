@@ -528,7 +528,7 @@ assert_omega_case <- function(res, ref, case) {
   }
 }
 
-omega_check_path <- test_path("..", "spss_reference", "data", "omega_check.sav")
+omega_check_path <- test_path("fixtures", "spss", "omega_check.sav")
 
 test_that("Omega check data: unweighted omega and omega if deleted match SPSS 32", {
   skip_if_not(file.exists(omega_check_path), "omega_check.sav not available")

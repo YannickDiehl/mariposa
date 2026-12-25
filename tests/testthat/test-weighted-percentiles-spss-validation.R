@@ -7,7 +7,7 @@
 #          WEIGHT BY.
 # Reference: tests/spss_reference/outputs/audit_checks_output.txt, sections
 #            X1-X4 (syntax: tests/spss_reference/syntax/audit_checks.sps,
-#            data: tests/spss_reference/data/audit/pct_*.csv)
+#            data: tests/testthat/fixtures/spss/audit/pct_*.csv)
 #
 # SPSS rule (frequency weights): distinct values x_j with summed weights
 # c_j and cumulative weights cc_j, W = sum(w), tp = (W + 1) p.
@@ -28,7 +28,7 @@ library(mariposa)
 data(survey_data, envir = environment())
 
 audit_csv <- function(name) {
-  read.csv(test_path("..", "spss_reference", "data", "audit", name))
+  read.csv(test_path("fixtures", "spss", "audit", name))
 }
 
 # Every value of an SPSS Statistics table: N (valid), median and the
