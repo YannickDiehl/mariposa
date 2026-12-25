@@ -249,6 +249,10 @@
   the contingency table of the test, which is stored in
   `$hosmer_lemeshow$table`.
 
+* `logistic_regression()` with weights rounds each cell of the
+  classification table on its own, as SPSS does. The wrong-prediction cells
+  were derived from rounded totals and could be off by one.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

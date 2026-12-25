@@ -759,3 +759,25 @@ test_that("summary() prints the Hosmer-Lemeshow contingency table", {
   out_off <- capture.output(print(summary(r, hosmer_lemeshow = FALSE)))
   expect_false(any(grepl("Contingency Table", out_off, fixed = TRUE)))
 })
+
+
+test_that("SPSS 32: classification table, each weighted cell rounded", {
+  for (id in names(spss_logit)) {
+    for (g in seq_along(spss_logit[[id]]$g)) {
+      s <- spss_logit[[id]]$g[[g]]$cls
+      cl <- spss_logit_fits[[id]][[g]]$classification
+      lab <- sprintf("%s group %d classification", id, g)
+      cells <- c(cl$correct_0, cl$incorrect_0, cl$incorrect_1, cl$correct_1)
+      names(cells) <- c("obs 0 pred 0", "obs 0 pred 1", "obs 1 pred 0",
+                        "obs 1 pred 1")
+      spss_cells <- as.integer(s[c(1, 2, 4, 5)])
+      for (j in seq_along(cells)) {
+        assert_spss_count(cells[[j]], spss_cells[j],
+                          label = paste(lab, names(cells)[j]))
+      }
+      assert_printed(cl$pct_correct_0, s[3], paste(lab, "% correct 0"))
+      assert_printed(cl$pct_correct_1, s[6], paste(lab, "% correct 1"))
+      assert_printed(cl$overall_pct, s[7], paste(lab, "overall %"))
+    }
+  }
+})

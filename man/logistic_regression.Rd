@@ -62,7 +62,10 @@ For ungrouped data, an object of class
 \item{coef_table}{Tibble with B, S.E., Wald, df, Sig., Exp(B), CI_lower, CI_upper}
 \item{model_summary}{List with minus2LL, cox_snell_r2, nagelkerke_r2, mcfadden_r2}
 \item{omnibus_test}{List with chi_sq, df, p for overall model test}
-\item{classification}{List with table, overall_pct, pct_correct_0, pct_correct_1}
+\item{classification}{List with the cells of the classification table
+(correct_0, incorrect_0, incorrect_1, correct_1; weighted counts rounded
+per cell), the row totals n_0 and n_1, pct_correct_0, pct_correct_1,
+overall_pct and the cutoff}
 \item{hosmer_lemeshow}{List with chi_sq, df, p (goodness-of-fit test) and
 table (its contingency table: observed and expected counts per group)}
 \item{dv_encoding}{Tibble Original -> Internal (0/1) of the outcome

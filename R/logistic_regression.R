@@ -52,7 +52,10 @@
 #'   \item{coef_table}{Tibble with B, S.E., Wald, df, Sig., Exp(B), CI_lower, CI_upper}
 #'   \item{model_summary}{List with minus2LL, cox_snell_r2, nagelkerke_r2, mcfadden_r2}
 #'   \item{omnibus_test}{List with chi_sq, df, p for overall model test}
-#'   \item{classification}{List with table, overall_pct, pct_correct_0, pct_correct_1}
+#'   \item{classification}{List with the cells of the classification table
+#'     (correct_0, incorrect_0, incorrect_1, correct_1; weighted counts rounded
+#'     per cell), the row totals n_0 and n_1, pct_correct_0, pct_correct_1,
+#'     overall_pct and the cutoff}
 #'   \item{hosmer_lemeshow}{List with chi_sq, df, p (goodness-of-fit test) and
 #'     table (its contingency table: observed and expected counts per group)}
 #'   \item{dv_encoding}{Tibble Original -> Internal (0/1) of the outcome
@@ -558,29 +561,30 @@ logistic_regression <- function(data, formula = NULL,
   predicted_class <- ifelse(predicted_probs >= 0.5, 1, 0)
   actual <- data_complete[[dep_name]]
 
-  if (!is.null(weights_vec)) {
-    # Weighted classification counts
-    w <- weights_vec
-    n0 <- sum(w[actual == 0])
-    n1 <- sum(w[actual == 1])
-    correct_0 <- sum(w[actual == 0 & predicted_class == 0])
-    correct_1 <- sum(w[actual == 1 & predicted_class == 1])
-  } else {
-    n0 <- sum(actual == 0)
-    n1 <- sum(actual == 1)
-    correct_0 <- sum(actual == 0 & predicted_class == 0)
-    correct_1 <- sum(actual == 1 & predicted_class == 1)
-  }
+  # Cell counts: sums of the weights (case counts without weights). SPSS
+  # shows each weighted cell rounded half up on its own; the percentages
+  # come from the unrounded cells.
+  w <- if (!is.null(weights_vec)) weights_vec else rep(1, length(actual))
+  cell <- function(obs, pred) sum(w[actual == obs & predicted_class == pred])
+  correct_0 <- cell(0, 0)
+  incorrect_0 <- cell(0, 1)
+  incorrect_1 <- cell(1, 0)
+  correct_1 <- cell(1, 1)
+  n0 <- correct_0 + incorrect_0
+  n1 <- incorrect_1 + correct_1
 
   pct_correct_0 <- if (n0 > 0) correct_0 / n0 * 100 else NA_real_
   pct_correct_1 <- if (n1 > 0) correct_1 / n1 * 100 else NA_real_
   overall_pct <- (correct_0 + correct_1) / (n0 + n1) * 100
 
+  half_up <- function(x) floor(x + 0.5)
   classification <- list(
-    n_0 = round(n0),
-    n_1 = round(n1),
-    correct_0 = round(correct_0),
-    correct_1 = round(correct_1),
+    n_0 = half_up(n0),
+    n_1 = half_up(n1),
+    correct_0 = half_up(correct_0),
+    incorrect_0 = half_up(incorrect_0),
+    incorrect_1 = half_up(incorrect_1),
+    correct_1 = half_up(correct_1),
     pct_correct_0 = pct_correct_0,
     pct_correct_1 = pct_correct_1,
     overall_pct = overall_pct,
@@ -1119,8 +1123,9 @@ print.summary.logistic_regression <- function(x, ...) {
     "  Classification Table (cutoff = %.2f; rows: observed, columns: predicted)\n",
     cls$cutoff))
   labels <- labels %||% c("0", "1")
-  incorrect_0 <- cls$n_0 - cls$correct_0
-  incorrect_1 <- cls$n_1 - cls$correct_1
+  # Results saved before 0.7.6 have no off-diagonal cells
+  incorrect_0 <- cls$incorrect_0 %||% (cls$n_0 - cls$correct_0)
+  incorrect_1 <- cls$incorrect_1 %||% (cls$n_1 - cls$correct_1)
   pct <- function(v) ifelse(is.na(v), "", sprintf("%.1f", v))
   # Counts as text (.fmt_n): weighted counts can exceed the integer range
   tab <- data.frame(
