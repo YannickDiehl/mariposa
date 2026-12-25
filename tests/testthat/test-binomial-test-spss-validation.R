@@ -1,7 +1,7 @@
 # =============================================================================
 # binomial_test — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::binomial_test() against SPSS v29 NPAR /BINOMIAL.
+# Purpose: Validate mariposa::binomial_test() against SPSS Statistics 32 NPAR /BINOMIAL.
 # Reference output: tests/spss_reference/outputs/binomial_test_output.txt
 #
 # WEIGHT BY: NPAR TESTS replicates each case as many times as its rounded

@@ -1,7 +1,7 @@
 # =============================================================================
 # crosstab — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::crosstab() against SPSS v29 CROSSTABS.
+# Purpose: Validate mariposa::crosstab() against SPSS Statistics 32 CROSSTABS.
 # Reference output: tests/spss_reference/outputs/crosstab_output.txt
 #
 # CROSSTABS family honors WEIGHT BY. The reference syntax runs every table

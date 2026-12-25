@@ -1,7 +1,7 @@
 # =============================================================================
 # describe — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::describe() against SPSS v29 FREQUENCIES /STATS.
+# Purpose: Validate mariposa::describe() against SPSS Statistics 32 FREQUENCIES /STATS.
 # Reference output: tests/spss_reference/outputs/describe_output.txt
 #
 # Tests show = "all" mode, which exposes every statistic SPSS prints in the

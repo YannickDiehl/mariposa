@@ -1,7 +1,7 @@
 # =============================================================================
 # mann_whitney — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::mann_whitney() against SPSS v29 NPAR TESTS /M-W.
+# Purpose: Validate mariposa::mann_whitney() against SPSS Statistics 32 NPAR TESTS /M-W.
 # Reference syntax:  tests/spss_reference/syntax/mann_whitney_test.sps (if any)
 # Reference output:  tests/spss_reference/outputs/mann_whitney_output.txt
 #

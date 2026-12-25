@@ -1,7 +1,7 @@
 # =============================================================================
 # tukey_test — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::tukey_test() against SPSS v29 ONEWAY POSTHOC
+# Purpose: Validate mariposa::tukey_test() against SPSS Statistics 32 ONEWAY POSTHOC
 #          TUKEY pairwise comparisons.
 # Reference output: tests/spss_reference/outputs/tukey_test_output.txt
 #

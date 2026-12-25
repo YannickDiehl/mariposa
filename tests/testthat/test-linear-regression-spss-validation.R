@@ -1,7 +1,7 @@
 # =============================================================================
 # linear_regression — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::linear_regression() against SPSS v29 REGRESSION.
+# Purpose: Validate mariposa::linear_regression() against SPSS Statistics 32 REGRESSION.
 # Reference: tests/spss_reference/outputs/linear_regression_output.txt
 #
 # Coverage (Charter §8 four-scenario rule):

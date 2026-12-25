@@ -1,7 +1,7 @@
 # =============================================================================
 # kendall_tau — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::kendall_tau() against SPSS v29 NONPAR CORR
+# Purpose: Validate mariposa::kendall_tau() against SPSS Statistics 32 NONPAR CORR
 # (Kendall's tau-b). Reference: kendall_tau_output.txt
 #
 # Coverage (unweighted, every cell SPSS prints: tau, Sig. and pair N of the

@@ -1,7 +1,7 @@
 # =============================================================================
 # t_test — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::t_test() against SPSS v29 T-TEST procedure.
+# Purpose: Validate mariposa::t_test() against SPSS Statistics 32 T-TEST procedure.
 # Reference syntax:  tests/spss_reference/syntax/t_test.sps
 # Reference output:  tests/spss_reference/outputs/t_test_output.txt
 #

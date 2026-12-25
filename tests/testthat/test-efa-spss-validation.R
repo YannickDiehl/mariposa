@@ -1,7 +1,7 @@
 # =============================================================================
 # efa — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::efa() against SPSS v29 FACTOR.
+# Purpose: Validate mariposa::efa() against SPSS Statistics 32 FACTOR.
 # Reference: efa_output.txt
 #
 # Validates KMO, Bartlett's, eigenvalues, variance explained, communalities

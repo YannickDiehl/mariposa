@@ -1,7 +1,7 @@
 # =============================================================================
 # reliability — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::reliability() (Cronbach's alpha) against SPSS v29
+# Purpose: Validate mariposa::reliability() (Cronbach's alpha) against SPSS Statistics 32
 #          RELIABILITY procedure.
 # Reference: reliability_output.txt
 #

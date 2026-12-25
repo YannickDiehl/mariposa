@@ -1,7 +1,7 @@
 # =============================================================================
 # fisher_test — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::fisher_test() against SPSS v29 CROSSTABS
+# Purpose: Validate mariposa::fisher_test() against SPSS Statistics 32 CROSSTABS
 #          Fisher's Exact row, and the CROSSTABS tables printed with it
 #          (Count / Expected Count / row, column and total percentages via
 #          crosstab(); Pearson chi², Continuity Correction, Phi, Cramer's V
@@ -13,7 +13,7 @@
 # only, so the 2x3 Fisher p (Test 1b/2b) has no reference value. CROSSTABS
 # honors WEIGHT BY (/COUNT ROUND CELL), so all 4 scenarios are validatable.
 # Test 1a's Pearson/continuity/Phi/V values are asserted in
-# test-chi-squared-spss-validation.R (unweighted_gender_region).
+# test-chi-squared-spss-validation.R as well (its Test 1a, same table).
 # =============================================================================
 
 library(testthat)

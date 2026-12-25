@@ -1,7 +1,7 @@
 # =============================================================================
 # wilcoxon_test — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::wilcoxon_test() against SPSS v29 NPAR /WILCOXON.
+# Purpose: Validate mariposa::wilcoxon_test() against SPSS Statistics 32 NPAR /WILCOXON.
 # Reference output: tests/spss_reference/outputs/wilcoxon_test_output.txt
 #   Part A (survey_data):            Tests 1a-1c, 3a-3b (unweighted)
 #                                    Tests 2a-2b, 4a-4b (weighted)

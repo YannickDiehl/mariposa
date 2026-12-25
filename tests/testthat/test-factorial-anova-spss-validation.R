@@ -3,7 +3,7 @@
 # =============================================================================
 # Purpose: Validate mariposa::factorial_anova() against SPSS UNIANOVA
 #          (Type III SS).
-# Reference: factorial_anova_output.txt (SPSS v29, unweighted),
+# Reference: factorial_anova_output.txt (SPSS Statistics 32, unweighted),
 #            weights_parity_output.txt S5a/S5b/S5d (SPSS 32, WEIGHT BY)
 #            (post-hoc tests: test-factorial-posthoc-spss-validation.R)
 #

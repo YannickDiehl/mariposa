@@ -2,7 +2,7 @@
 # ancova — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
 # Purpose: Validate mariposa::ancova() against SPSS UNIANOVA with WITH.
-# Reference: ancova_output.txt (SPSS v29, unweighted),
+# Reference: ancova_output.txt (SPSS Statistics 32, unweighted),
 #            weights_parity_output.txt S5c/S5e (SPSS 32, WEIGHT BY)
 #
 # Coverage:

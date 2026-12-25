@@ -1,7 +1,7 @@
 # =============================================================================
 # pearson_cor — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::pearson_cor() against SPSS v29 CORRELATIONS.
+# Purpose: Validate mariposa::pearson_cor() against SPSS Statistics 32 CORRELATIONS.
 # Reference output: tests/spss_reference/outputs/pearson_cor_output.txt
 #
 # Charter reference: .claude/VALIDATION_CHARTER.md

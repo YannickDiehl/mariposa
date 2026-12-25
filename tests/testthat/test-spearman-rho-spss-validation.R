@@ -1,7 +1,7 @@
 # =============================================================================
 # spearman_rho — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::spearman_rho() against SPSS v29 NONPAR CORR.
+# Purpose: Validate mariposa::spearman_rho() against SPSS Statistics 32 NONPAR CORR.
 # Reference output: tests/spss_reference/outputs/spearman_rho_output.txt
 #
 # Coverage (unweighted, every cell SPSS prints: rho, Sig. and pair N of the

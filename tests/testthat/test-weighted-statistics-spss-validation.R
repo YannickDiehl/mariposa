@@ -3,7 +3,7 @@
 # =============================================================================
 # Purpose: Validate mariposa::w_mean, w_sd, w_var, w_median, w_modus,
 #          w_quantile, w_iqr, w_range, w_se, w_skew, w_kurtosis against
-#          SPSS v29 DESCRIPTIVES / FREQUENCIES.
+#          SPSS Statistics 32 DESCRIPTIVES / FREQUENCIES.
 # Reference: weighted_statistics_output.txt
 #
 # Each scenario ran DESCRIPTIVES (N, Range, Minimum, Maximum, Mean, SE, SD,

@@ -1,7 +1,7 @@
 # =============================================================================
 # friedman_test — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::friedman_test() against SPSS v29 NPAR /FRIEDMAN.
+# Purpose: Validate mariposa::friedman_test() against SPSS Statistics 32 NPAR /FRIEDMAN.
 # Reference output: tests/spss_reference/outputs/friedman_test_output.txt
 #
 # Charter reference: .claude/VALIDATION_CHARTER.md

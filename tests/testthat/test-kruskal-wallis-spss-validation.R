@@ -1,7 +1,7 @@
 # =============================================================================
 # kruskal_wallis — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::kruskal_wallis() against SPSS v29 NPAR TESTS /K-W.
+# Purpose: Validate mariposa::kruskal_wallis() against SPSS Statistics 32 NPAR TESTS /K-W.
 # Reference output: tests/spss_reference/outputs/kruskal_wallis_output.txt
 #
 # Charter reference: .claude/VALIDATION_CHARTER.md

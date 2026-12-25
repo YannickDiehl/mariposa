@@ -1,7 +1,7 @@
 # =============================================================================
 # levene_test — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::levene_test() against SPSS v29 Levene's Test
+# Purpose: Validate mariposa::levene_test() against SPSS Statistics 32 Levene's Test
 # Reference syntax:  tests/spss_reference/syntax/levene_test.sps  (if present)
 # Reference output:  tests/spss_reference/outputs/levene_test_output.txt
 #

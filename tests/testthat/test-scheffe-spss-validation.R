@@ -1,7 +1,7 @@
 # =============================================================================
 # scheffe_test — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::scheffe_test() against SPSS v29 ONEWAY POSTHOC
+# Purpose: Validate mariposa::scheffe_test() against SPSS Statistics 32 ONEWAY POSTHOC
 #          SCHEFFE.
 # Reference output: tests/spss_reference/outputs/scheffe_test_output.txt
 # =============================================================================

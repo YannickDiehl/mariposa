@@ -1,7 +1,7 @@
 # =============================================================================
 # chisq_gof — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::chisq_gof() against SPSS v29 NPAR /CHISQUARE.
+# Purpose: Validate mariposa::chisq_gof() against SPSS Statistics 32 NPAR /CHISQUARE.
 # Reference output: tests/spss_reference/outputs/chisq_gof_output.txt
 #
 # WEIGHT BY: NPAR TESTS replicates each case as many times as its rounded

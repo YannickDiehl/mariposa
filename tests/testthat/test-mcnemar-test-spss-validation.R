@@ -1,7 +1,7 @@
 # =============================================================================
 # mcnemar_test — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::mcnemar_test() against SPSS v29 CROSSTABS
+# Purpose: Validate mariposa::mcnemar_test() against SPSS Statistics 32 CROSSTABS
 #          /STATISTICS=MCNEMAR.
 # Reference output: tests/spss_reference/outputs/mcnemar_test_output.txt
 #

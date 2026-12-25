@@ -1,7 +1,7 @@
 # =============================================================================
 # oneway_anova — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::oneway_anova() against SPSS v29 ONEWAY procedure.
+# Purpose: Validate mariposa::oneway_anova() against SPSS Statistics 32 ONEWAY procedure.
 # Reference syntax:  tests/spss_reference/syntax/oneway_anova_test.sps
 # Reference output:  tests/spss_reference/outputs/oneway_anova_output.txt
 #
@@ -1488,11 +1488,11 @@ test_that("unweighted oneway_anova export keeps the number of cases as N", {
 # 1. Brown-Forsythe statistic: SPSS prints it; mariposa does not expose it
 #    on result$results. Adding it to the output (and to welch_result or a new
 #    brown_forsythe field) would close this gap. Phase 2 work.
-# 2. Effect sizes (eta², epsilon², omega²): SPSS ONEWAY does not print these
-#    by default in v29; mariposa computes them. They are R-only here and not
-#    validated against SPSS. The values are exposed on result$results$
-#    eta_squared / epsilon_squared / omega_squared if needed for Tier-4
-#    snapshot tests later.
+# 2. Effect sizes (eta², epsilon², omega²): the reference ONEWAY syntax does
+#    not request them, so SPSS does not print them; mariposa computes them.
+#    They are R-only here and not validated against SPSS. The values are
+#    exposed on result$results$eta_squared / epsilon_squared / omega_squared
+#    if needed for Tier-4 snapshot tests later.
 # 3. ANOVA Total Mean_Square: SPSS leaves blank; mariposa likewise stores "".
 #    No assertion needed.
 # =============================================================================

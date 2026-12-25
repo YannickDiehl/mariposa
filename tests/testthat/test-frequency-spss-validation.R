@@ -1,7 +1,7 @@
 # =============================================================================
 # frequency — SPSS VALIDATION (Charter-compliant)
 # =============================================================================
-# Purpose: Validate mariposa::frequency() against SPSS v29 FREQUENCIES.
+# Purpose: Validate mariposa::frequency() against SPSS Statistics 32 FREQUENCIES.
 # Reference output: tests/spss_reference/outputs/frequencies_output.txt
 #
 # SPSS FREQUENCIES honors WEIGHT BY: weighted counts and percentages differ.
