@@ -135,3 +135,19 @@ test_that("write_stata() checks variable names before writing", {
     write_stata(data.frame(integer = 1:2, long_term = 1:2, strength = 1:2), f)
   ))
 })
+
+test_that("writing through a symbolic link updates its target and keeps permissions", {
+  skip_on_os("windows")
+  dir <- withr::local_tempdir()
+  real <- file.path(dir, "real.sav")
+  link <- file.path(dir, "link.sav")
+  write_spss(data.frame(x = 1:3), real)
+  file.symlink(real, link)
+  write_spss(data.frame(x = 4:6), link)
+  expect_true(nzchar(Sys.readlink(link)))
+  expect_equal(as.numeric(read_spss(real)$x), 4:6)
+
+  Sys.chmod(real, "0664", use_umask = FALSE)
+  write_spss(data.frame(x = 7:9), real)
+  expect_equal(format(file.info(real)$mode), "664")
+})

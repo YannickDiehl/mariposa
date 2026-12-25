@@ -493,6 +493,10 @@
   as tied, which gave slightly wrong exact p-values and a different result
   for weights of 1 than for no weights.
 
+* Writing to a symbolic link (`write_spss()`, `write_stata()`, `write_xpt()`,
+  `write_xlsx()`) updates the file the link points to and keeps the link;
+  replacing an existing file keeps its permissions.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

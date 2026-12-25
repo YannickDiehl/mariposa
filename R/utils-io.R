@@ -18,6 +18,11 @@
 #' @noRd
 .write_atomically <- function(path, write_fun, call = rlang::caller_env()) {
   path <- path.expand(path)
+  # Write through a symbolic link to its target: renaming onto the link
+  # would replace the link and leave the target unchanged
+  if (nzchar(Sys.readlink(path))) {
+    path <- normalizePath(path, mustWork = FALSE)
+  }
   dir <- dirname(path)
   if (!dir.exists(dir)) {
     cli::cli_abort(c(
@@ -34,7 +39,9 @@
     ), call = call)
   }
 
-  if (file.access(dir, 2L) != 0L) {
+  # file.access() is unreliable on Windows and ACL-based shares; there the
+  # write itself reports a missing permission
+  if (.Platform$OS.type != "windows" && file.access(dir, 2L) != 0L) {
     cli::cli_abort(c(
       "Cannot write {.file {path}}.",
       "x" = "You have no permission to write to {.path {dir}}.",
@@ -51,6 +58,10 @@
 
   if (!file.exists(tmp)) {
     cli::cli_abort("Writing {.file {path}} failed.", call = call)
+  }
+  # Keep the permissions of the file being replaced
+  if (file.exists(path)) {
+    suppressWarnings(Sys.chmod(tmp, file.info(path)$mode, use_umask = FALSE))
   }
   # rename() replaces the target in one step; copy as a fallback where it
   # cannot (some network or Windows file systems)
