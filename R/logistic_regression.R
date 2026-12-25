@@ -923,6 +923,16 @@ summary.logistic_regression <- function(object, omnibus_test = TRUE,
   if (isTRUE(object$is_grouped) || !inherits(object, "glm")) return(out)
   s <- .glm_quiet_weights(summary(.glr_strip_class(object)))
   for (nm in names(s)) out[nm] <- list(s[[nm]])
+  if (!is.null(object$weight_sum)) {
+    # Weighted: SPSS frequency weights, as glance() and nobs(): N = sum(w),
+    # AIC from the deviance (glm's AIC rounds fractional weights)
+    sw <- object$weight_sum
+    k <- object$rank
+    out$df.null <- sw - 1
+    out$df.residual <- sw - k
+    if (length(out$df) >= 2) out$df[2] <- sw - k
+    out$aic <- object$deviance + 2 * k
+  }
   class(out) <- c(class(out), "summary.glm")
   out
 }

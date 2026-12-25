@@ -233,3 +233,18 @@ test_that("conf.level is checked", {
   r <- linear_regression(reg_data, life_satisfaction ~ age, conf.level = 0.9)
   expect_equal(r$conf.level, 0.9)
 })
+
+test_that("summary() of a weighted logistic model agrees with glance()", {
+  d <- survey_data
+  d$hi <- as.integer(d$life_satisfaction > 3)
+  m <- suppressWarnings(logistic_regression(d, hi ~ age + income, weights = sampling_weight))
+  s <- summary(m)
+  g <- broom::glance(m)
+  expect_equal(s$aic, g$AIC)
+  expect_equal(s$df.residual, g$df.residual)
+  expect_equal(s$df.null, g$df.null)
+  expect_equal(s$df[2], g$df.residual)
+  # Unweighted summaries keep glm's own values
+  m0 <- logistic_regression(d, hi ~ age + income)
+  expect_equal(summary(m0)$aic, stats::AIC(m0))
+})

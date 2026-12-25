@@ -497,6 +497,11 @@
   `write_xlsx()`) updates the file the link points to and keeps the link;
   replacing an existing file keeps its permissions.
 
+* For weighted models, the `summary.glm` fields of `summary()` on a
+  `logistic_regression()` (AIC and residual degrees of freedom, read by
+  packages such as parameters or performance) follow the frequency-weight
+  convention of `glance()` and the printed output.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations
