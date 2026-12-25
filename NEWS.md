@@ -334,6 +334,13 @@
   computed value. The new column `n_missing` gives the excluded cases of
   SPSS's Case Processing Summary.
 
+* `t_test()` computes Glass's delta with the standard deviation of the
+  second group, SPSS's control group; it used the first group. Hedges' g
+  uses the exact correction factor instead of its approximation, and with
+  weights the sum of the weights as the sample size, as the t-test itself
+  does; it used the effective sample size. Cohen's d, Hedges' g and Glass's
+  delta now match SPSS `T-TEST /ES DISPLAY(TRUE)`, weighted and unweighted.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

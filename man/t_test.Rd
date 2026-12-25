@@ -93,7 +93,7 @@ The test tells you:
 \item |d| > 0.8: Large difference
 }
 \item \strong{Hedges' g}: Corrected for small samples
-\item \strong{Glass' Delta}: Uses control group SD only
+\item \strong{Glass' Delta}: Uses the SD of the second (control) group only
 }
 
 \strong{Confidence Interval}: Range where the true difference likely falls

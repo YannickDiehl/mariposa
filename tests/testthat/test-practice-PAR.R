@@ -197,7 +197,7 @@ test_that("PAR-17: zero-variance groups: no NaN Welch rows, no infinite Glass' D
     expect_true(any(grepl("zero variance", out)))
   }
   d2 <- survey_data
-  d2$life_satisfaction[d2$gender == "Male"] <- 3
+  d2$life_satisfaction[d2$gender == "Female"] <- 3  # control group
   tt <- t_test(d2, life_satisfaction, group = gender)
   expect_true(is.na(tt$results$glass_delta))
   expect_false(any(grepl("Inf", capture.output(print(summary(tt))))))

@@ -1161,3 +1161,67 @@ test_that("Edge case: tidyselect helper selects three trust_* variables", {
   expect_setequal(result$results$Variable,
                   c("trust_government", "trust_media", "trust_science"))
 })
+
+
+# =============================================================================
+# Effect sizes — SPSS 32 T-TEST /ES DISPLAY(TRUE)
+# =============================================================================
+# References: reference_gaps_output.txt S9b (unweighted, life_satisfaction
+# and income by gender), audit_checks_output.txt X12 (integer weights
+# wi = 1 + MOD(id, 3)). SPSS prints a standardizer (the denominator) and a
+# point estimate for each effect size: Cohen's d (pooled SD), Hedges'
+# correction (pooled SD / J, J = exact gamma-function factor) and Glass's
+# delta (SD of the second, i.e. control, group). The standardizers are
+# recovered as mean difference / effect size. SPSS's confidence intervals
+# for the effect sizes are not computed by t_test() and not asserted.
+# =============================================================================
+
+# Per variable: standardizer d | g | delta, point estimate d | g | delta
+effect_size_ref <- list(
+  # reference_gaps_output.txt:156-163
+  S9b_life_satisfaction = list(std = c(1.153, 1.153, 1.142), dec = 3,
+                               est = c(-0.041, -0.041, -0.042)),
+  S9b_income = list(std = c(1432.97352, 1433.46585, 1435.65121), dec = 5,
+                    est = c(0.030, 0.030, 0.029)),
+  # audit_checks_output.txt:903-909
+  X12_life_satisfaction = list(std = c(1.159, 1.159, 1.152), dec = 3,
+                               est = c(-0.022, -0.022, -0.022))
+)
+
+assert_effect_sizes <- function(row, ref, case) {
+  es <- c(row$cohens_d, row$hedges_g, row$glass_delta)
+  nm <- c("Cohen's d", "Hedges' correction", "Glass's delta")
+  for (j in 1:3) {
+    assert_spss(row$mean_diff / es[j], ref$std[j], tier = "display",
+                precision = ref$dec, label = sprintf("%s %s standardizer", case, nm[j]))
+    assert_spss(es[j], ref$est[j], tier = "display", precision = 3,
+                label = sprintf("%s %s point estimate", case, nm[j]))
+  }
+}
+
+test_that("S9b: Cohen's d, Hedges' correction and Glass's delta match SPSS 32", {
+  r <- t_test(survey_data, life_satisfaction, income, group = gender)$results
+  assert_effect_sizes(r[r$Variable == "life_satisfaction", ],
+                      effect_size_ref$S9b_life_satisfaction, "S9b life_satisfaction")
+  assert_effect_sizes(r[r$Variable == "income", ],
+                      effect_size_ref$S9b_income, "S9b income")
+})
+
+test_that("X12: weighted effect sizes match SPSS 32 (frequency weights)", {
+  d <- survey_data
+  d$wi <- 1 + d$id %% 3
+  r <- t_test(d, life_satisfaction, group = gender, weights = wi)$results
+  assert_effect_sizes(r, effect_size_ref$X12_life_satisfaction,
+                      "X12 life_satisfaction")
+})
+
+test_that("Hedges' correction uses the exact gamma-function factor", {
+  # small samples, where the approximation 1 - 3/(4m - 1) differs visibly
+  d <- data.frame(y = c(1, 3, 4, 2, 6, 5, 7, 9), g = rep(c("a", "b"), each = 4))
+  r <- t_test(d, y, group = g)$results
+  m <- 6
+  J <- gamma(m / 2) / (sqrt(m / 2) * gamma((m - 1) / 2))
+  expect_equal(r$hedges_g, r$cohens_d * J, tolerance = 1e-12)
+  # Glass's delta: SD of the second group
+  expect_equal(r$glass_delta, r$mean_diff / sd(d$y[d$g == "b"]), tolerance = 1e-12)
+})

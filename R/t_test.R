@@ -61,7 +61,7 @@
 #'   - |d| = 0.5-0.8: Medium difference
 #'   - |d| > 0.8: Large difference
 #' - **Hedges' g**: Corrected for small samples
-#' - **Glass' Delta**: Uses control group SD only
+#' - **Glass' Delta**: Uses the SD of the second (control) group only
 #'
 #' **Confidence Interval**: Range where the true difference likely falls
 #' - If it includes 0, groups may not differ
@@ -342,16 +342,19 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
 # ==============================================================================
 
 #' Calculate Cohen's d, Hedges' g, and Glass' Delta for two groups
-#' (following sjstats approach exactly)
+#'
+#' As SPSS T-TEST /ES DISPLAY(TRUE): Cohen's d uses the pooled SD, Hedges'
+#' correction multiplies d by the exact factor
+#' J(m) = Gamma(m/2) / (sqrt(m/2) Gamma((m-1)/2)) with m = n1 + n2 - 2, and
+#' Glass's delta uses the SD of the second (control) group. Weights are
+#' frequency weights (n = sum of weights), as in the t-test itself.
 #' @noRd
 .t_test_cohens_d <- function(x1, x2, w1 = NULL, w2 = NULL) {
   if (is.null(w1) || is.null(w2)) {
-    # Unweighted Cohen's d
     x1 <- x1[!is.na(x1)]
     x2 <- x2[!is.na(x2)]
 
     d <- mean(x1) - mean(x2)
-    s1 <- sd(x1)
     n1 <- length(x1)
     n2 <- length(x2)
 
@@ -360,18 +363,14 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
     s <- sqrt((sum((x1 - mean(x1))^2) + sum((x2 - mean(x2))^2)) / (n1 + n2 - 2))
     cohens_d <- d / s
 
-    # Glass' Delta (uses only control group SD - first group); undefined
-    # when that group has no variance (d / 0 = +-Inf)
-    glass_delta <- if (!is.na(s1) && s1 > 0) d / s1 else NA_real_
+    # Glass's delta: SD of the second group, SPSS's control group;
+    # undefined when that group has no variance (d / 0 = +-Inf)
+    s2 <- stats::sd(x2)
+    glass_delta <- if (!is.na(s2) && s2 > 0) d / s2 else NA_real_
 
-    # Hedges' bias correction (methodologically superior)
-    # J = 1 - 3/(4*(n1+n2-2)-1)
-    hedges_j <- 1 - (3 / (4 * (n1 + n2 - 2) - 1))
-    hedges_g <- cohens_d * hedges_j
+    hedges_g <- cohens_d * .hedges_j(n1 + n2 - 2)
 
   } else {
-    # Weighted Cohen's d using proper weighted means and pooled SD
-    # Remove NA values
     valid1 <- !is.na(x1) & !is.na(w1)
     valid2 <- !is.na(x2) & !is.na(w2)
     x1 <- x1[valid1]
@@ -395,21 +394,28 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
     s_pooled <- sqrt((ss1 + ss2) / (V1_total - 2))
     cohens_d <- d / s_pooled
 
-    # Glass' Delta (uses only control group weighted SD); undefined when
-    # that group has no variance or its weights sum to <= 1
-    s1_weighted <- if (V1_1 > 1) sqrt(ss1 / (V1_1 - 1)) else NA_real_
-    glass_delta <- if (!is.na(s1_weighted) && s1_weighted > 0) {
-      d / s1_weighted
+    # Glass's delta: weighted SD of the second (control) group; undefined
+    # when that group has no variance or its weights sum to <= 1
+    s2_weighted <- if (V1_2 > 1) sqrt(ss2 / (V1_2 - 1)) else NA_real_
+    glass_delta <- if (!is.na(s2_weighted) && s2_weighted > 0) {
+      d / s2_weighted
     } else NA_real_
 
-    # Hedges' bias correction using effective N
-    eff_n1 <- sum(w1)^2 / sum(w1^2)
-    eff_n2 <- sum(w2)^2 / sum(w2^2)
-    hedges_j <- 1 - (3 / (4 * (eff_n1 + eff_n2 - 2) - 1))
-    hedges_g <- cohens_d * hedges_j
+    # Hedges' correction with the frequency-weight df of the t-test
+    hedges_g <- cohens_d * .hedges_j(V1_total - 2)
   }
 
   return(list(cohens_d = cohens_d, hedges_g = hedges_g, glass_delta = glass_delta))
+}
+
+#' Exact small-sample correction factor of Hedges' g
+#'
+#' J(m) = Gamma(m/2) / (sqrt(m/2) * Gamma((m-1)/2)) (Hedges 1981), the
+#' factor SPSS applies; 1 - 3/(4m - 1) is its approximation. NA for m <= 1.
+#' @noRd
+.hedges_j <- function(m) {
+  if (is.na(m) || m <= 1) return(NA_real_)
+  exp(lgamma(m / 2) - 0.5 * log(m / 2) - lgamma((m - 1) / 2))
 }
 
 #' All-NA t-test result for a variable/group that cannot be tested
@@ -969,7 +975,7 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
     cat("\nEffect Size Interpretation:\n")
     cat("- Cohen's d: pooled standard deviation (classic)\n")
     cat("- Hedges' g: bias-corrected Cohen's d (preferred)\n")
-    print_line("- Glass' Delta: control group standard deviation only\n")
+    print_line("- Glass' Delta: standard deviation of the second (control) group only\n")
     cat("- Small effect: |effect| ~ 0.2\n")
     cat("- Medium effect: |effect| ~ 0.5\n")
     cat("- Large effect: |effect| ~ 0.8\n")
