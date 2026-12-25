@@ -216,6 +216,7 @@ linear_regression <- function(data, formula = NULL,
                               conf.level = 0.95,
                               factors = c("dummy", "numeric")) {
   .check_required("data")
+  .check_flag_args("standardized", data)
   .check_value_arg("formula", "a formula such as {.code y ~ x1 + x2}",
                    hint = "Or name the variables: {.code dependent = y, predictors = c(x1, x2)}.")
 
@@ -230,10 +231,7 @@ linear_regression <- function(data, formula = NULL,
 
   use <- .match_choice(use)
   factors <- .match_choice(factors)
-  if (!is.numeric(conf.level) || length(conf.level) != 1 ||
-      is.na(conf.level) || conf.level <= 0 || conf.level >= 1) {
-    cli_abort("{.arg conf.level} must be a single number between 0 and 1, for example 0.95.")
-  }
+  .check_conf_level(conf.level)
   user_call <- match.call()
 
   # Process weights (a column name or an expression such as w * 2)

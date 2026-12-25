@@ -155,6 +155,7 @@
 #' @export
 reliability <- function(data, ..., weights = NULL, na.rm = TRUE) {
   .check_required("data")
+  .check_flag_args("na.rm", data)
 
   # ============================================================================
   # INPUT VALIDATION AND SETUP

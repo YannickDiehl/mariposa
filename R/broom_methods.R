@@ -69,6 +69,8 @@
 # -----------------------------------------------------------------------------
 
 tidy.linear_regression <- function(x, conf.int = FALSE, conf.level = 0.95, ...) {
+  .check_flag(conf.int)
+  .check_conf_level(conf.level)
   .lr_broom_require_lm(x, "tidy")
   out <- broom::tidy(.lr_strip_class(x), conf.int = conf.int,
                      conf.level = conf.level, ...)
@@ -119,6 +121,8 @@ augment.linear_regression <- function(x, ...) {
 
 tidy.logistic_regression <- function(x, conf.int = FALSE, conf.level = 0.95,
                                      exponentiate = FALSE, ...) {
+  .check_flag_args(c("conf.int", "exponentiate"))
+  .check_conf_level(conf.level)
   .glr_broom_require_glm(x, "tidy")
   out <- .glm_quiet_weights(
     broom::tidy(.glr_strip_class(x), conf.int = FALSE,

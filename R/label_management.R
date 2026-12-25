@@ -682,6 +682,7 @@ copy_labels <- function(data, source) {
 #' @export
 drop_labels <- function(data, ..., drop_na = FALSE) {
   .check_required("data")
+  .check_flag_args("drop_na", data)
   .ensure_haven(data)
   if (!is.data.frame(data)) {
     # Single vector

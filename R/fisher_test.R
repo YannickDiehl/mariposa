@@ -118,6 +118,8 @@
 fisher_test <- function(data, row, col, weights = NULL,
                         simulate.p.value = FALSE, B = 10000, ...) {
   .check_required(c("data", "row", "col"))
+  .check_flag_args("simulate.p.value", data)
+  .check_whole(B, min = 1)
   .reject_partial_args()
   .check_dots_unused(...)
 

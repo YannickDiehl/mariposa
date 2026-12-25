@@ -197,6 +197,8 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
                              alternative = c("two.sided", "less", "greater"),
                              conf.level = 0.95, exact = FALSE) {
   .check_required("data")
+  .check_flag_args("exact", data)
+  .check_conf_level(conf.level)
   
   # Input validation
   if (!is.data.frame(data)) {

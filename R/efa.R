@@ -217,6 +217,7 @@ efa <- function(data, ...,
                 blank = 0.40,
                 na.rm = TRUE) {
   .check_required("data")
+  .check_flag_args(c("sort", "na.rm"), data)
 
   # ============================================================================
   # INPUT VALIDATION

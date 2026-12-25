@@ -112,6 +112,7 @@
 #' @family weighted_statistics
 #' @export
 w_quantile <- function(data, ..., weights = NULL, probs = c(0, 0.25, 0.5, 0.75, 1), na.rm = TRUE) {
+  .check_probs(probs)
 
   # Display labels used in data-frame mode ("Min"/"Max" instead of "0%"/"100%")
   quantile_labels <- .w_quantile_labels(probs)

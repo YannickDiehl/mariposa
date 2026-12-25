@@ -82,9 +82,7 @@
   alternative <- .match_choice(alternative, c("two.sided", "less", "greater"),
                                call = call)
 
-  if (!is.null(conf.level) && (conf.level <= 0 || conf.level >= 1)) {
-    cli_abort("{.arg conf.level} must be between 0 and 1.", call = call)
-  }
+  if (!is.null(conf.level)) .check_conf_level(conf.level, call = call)
 
   # Check if data is grouped
   is_grouped <- inherits(data, "grouped_df")

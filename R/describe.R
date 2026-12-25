@@ -113,6 +113,8 @@ describe <- function(data, ..., weights = NULL,
                      na.rm = TRUE,
                      excess = TRUE) {
   .check_required("data")
+  .check_flag_args(c("na.rm", "excess"), data)
+  .check_probs(probs)
 
   # ============================================================================
   # INPUT VALIDATION AND SETUP

@@ -1013,10 +1013,7 @@ scheffe_test.factorial_anova <- function(x, conf.level = 0.95, ...) {
 #' than three levels; such factors are listed in `skipped_factors`.
 #' @noRd
 .factorial_posthoc <- function(x, method, conf.level) {
-  if (!is.numeric(conf.level) || length(conf.level) != 1 ||
-      conf.level <= 0 || conf.level >= 1) {
-    cli_abort("{.arg conf.level} must be between 0 and 1.")
-  }
+  # conf.level is checked by the tukey_test() / scheffe_test() generics
   if (isTRUE(x$is_grouped)) {
     return(.factorial_posthoc_grouped(x, method, conf.level))
   }

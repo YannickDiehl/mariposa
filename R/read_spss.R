@@ -76,6 +76,7 @@
 #' @export
 read_spss <- function(path, tag_na = TRUE, encoding = NULL, verbose = FALSE) {
   .check_required("path")
+  .check_flag_args(c("tag_na", "verbose"))
   .check_haven("SPSS import")
   .check_file_type(path, "sav", "read_spss")
 
@@ -130,6 +131,7 @@ read_spss <- function(path, tag_na = TRUE, encoding = NULL, verbose = FALSE) {
 #' @export
 read_por <- function(path, tag_na = TRUE, verbose = FALSE) {
   .check_required("path")
+  .check_flag_args(c("tag_na", "verbose"))
   .check_haven("SPSS portable import")
   .check_file_type(path, "por", "read_por")
 

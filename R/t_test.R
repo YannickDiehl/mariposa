@@ -177,6 +177,7 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
                   var.equal = FALSE, mu = 0, alternative = c("two.sided", "less", "greater"),
                   conf.level = 0.95) {
   .check_required("data")
+  .check_flag_args("var.equal", data)
 
   # Input validation
   if (!is.data.frame(data)) {
@@ -186,10 +187,8 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
   alternative <- .match_choice(alternative)
 
   # Validate conf.level
-  if (!is.numeric(conf.level) || length(conf.level) != 1 ||
-      conf.level <= 0 || conf.level >= 1) {
-    cli_abort("{.arg conf.level} must be a single number between 0 and 1 (exclusive).")
-  }
+  .check_conf_level(conf.level)
+  .check_number(mu)
 
   # Check if data is grouped
   is_grouped <- inherits(data, "grouped_df")

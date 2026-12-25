@@ -113,6 +113,7 @@
 std <- function(data, ..., method = "sd", weights = NULL, suffix = NULL,
                 na.rm = TRUE) {
   .check_required("data")
+  .check_flag_args("na.rm", data)
 
   method <- .match_choice(method, c("sd", "2sd", "mad", "gmd"))
 
@@ -359,6 +360,7 @@ std <- function(data, ..., method = "sd", weights = NULL, suffix = NULL,
 #' @export
 center <- function(data, ..., weights = NULL, suffix = NULL, na.rm = TRUE) {
   .check_required("data")
+  .check_flag_args("na.rm", data)
 
   # ============================================================================
   # VECTOR INPUT

@@ -408,6 +408,19 @@
   gave base R's cryptic "'arg' must be of length 1". `na.rm` and `digits`
   are checked (TRUE/FALSE; a whole number of 0 or more).
 
+* TRUE/FALSE arguments (`na.rm`, `var.equal`, `correct`, `exact`, the
+  `show_*` options of `frequency()` and `codebook()`, `tag_na` and `verbose`
+  of the read functions, ...), confidence levels, `probs`, `mu` and `B` are
+  checked up front with an error that names the argument and the value
+  given. They failed with base R's possibly translated "missing value where
+  TRUE/FALSE needed" or "'probs' outside [0, 1]" from deep inside the
+  function, or were silently accepted: `conf.level = 95` in
+  `binomial_test()`, `mann_whitney()`, `kruskal_wallis()`, `friedman_test()`
+  and `wilcoxon_test()`, `probs = 1.5` in `describe()`, and `B = 0` in
+  `fisher_test(simulate.p.value = TRUE)`, which reported p = 1. The
+  `conf.level` error of `tukey_test()` and `scheffe_test()` names these
+  functions instead of an internal helper.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

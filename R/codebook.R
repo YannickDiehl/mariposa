@@ -398,6 +398,9 @@ codebook <- function(data, ..., weights = NULL,
                      sort_by_name = FALSE,
                      file = NULL, view = interactive()) {
   .check_required("data")
+  .check_flag_args(c("show_id", "show_type", "show_labels", "show_values",
+                     "show_freq", "show_na", "show_unused", "sort_by_name"),
+                   data)
 
   # Input validation
   if (!is.data.frame(data)) {

@@ -105,6 +105,7 @@
 #' @family weighted_statistics
 #' @export
 w_kurtosis <- function(data, ..., weights = NULL, na.rm = TRUE, excess = TRUE) {
+  .check_flag(excess)
   .w_statistic(
     data, ...,
     weights = {{ weights }},

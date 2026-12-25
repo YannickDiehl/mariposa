@@ -224,10 +224,7 @@ logistic_regression <- function(data, formula = NULL,
 
   factors <- .match_choice(factors)
   user_call <- match.call()
-  if (!is.numeric(conf.level) || length(conf.level) != 1 ||
-      is.na(conf.level) || conf.level <= 0 || conf.level >= 1) {
-    cli_abort("{.arg conf.level} must be a single number between 0 and 1, for example 0.95.")
-  }
+  .check_conf_level(conf.level)
 
   # Process weights (a column name or an expression such as w * 2)
   wi <- .process_weights(data, rlang::enquo(weights))

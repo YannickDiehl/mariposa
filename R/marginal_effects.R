@@ -132,9 +132,7 @@ marginal_effects.linear_regression <- function(model, conf.level = 0.95, ...) {
 #' @export
 #' @method marginal_effects logistic_regression
 marginal_effects.logistic_regression <- function(model, conf.level = 0.95, ...) {
-  if (conf.level <= 0 || conf.level >= 1) {
-    cli_abort("{.arg conf.level} must be between 0 and 1.")
-  }
+  .check_conf_level(conf.level)
 
   if (isTRUE(model$is_grouped)) {
     group_vars <- model$group_vars

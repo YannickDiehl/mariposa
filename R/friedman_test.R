@@ -119,6 +119,7 @@
 #' @export
 friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
   .check_required("data")
+  .check_conf_level(conf.level)
 
   # Input validation
   if (!is.data.frame(data)) {

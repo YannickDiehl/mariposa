@@ -150,15 +150,14 @@
 oneway_anova <- function(data, ..., group, weights = NULL, var.equal = TRUE, 
                       conf.level = 0.95) {
   .check_required(c("data", "group"))
+  .check_flag_args("var.equal", data)
   
   # Input validation
   if (!is.data.frame(data)) {
     cli_abort("{.arg data} must be a data frame.")
   }
   
-  if (conf.level <= 0 || conf.level >= 1) {
-    cli_abort("{.arg conf.level} must be between 0 and 1.")
-  }
+  .check_conf_level(conf.level)
 
   if (!isTRUE(var.equal)) {
     cli_warn(c(

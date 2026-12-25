@@ -140,9 +140,11 @@ binomial_test <- function(data, ..., p = 0.50, weights = NULL,
     cli_abort("{.arg data} must be a data frame.")
   }
 
-  if (p < 0 || p > 1) {
-    cli_abort("{.arg p} must be between 0 and 1.")
+  if (!is.numeric(p) || length(p) != 1 || is.na(p) || p < 0 || p > 1) {
+    cli_abort(c("{.arg p} must be a single number between 0 and 1.",
+                "x" = "You supplied {.code {(.given_text(p))}}."))
   }
+  .check_conf_level(conf.level)
 
   # Check if data is grouped
   is_grouped <- inherits(data, "grouped_df")

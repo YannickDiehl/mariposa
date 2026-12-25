@@ -78,3 +78,122 @@ test_that("crosstab() checks na.rm and digits", {
   expect_error(crosstab(survey_data, gender, region, na.rm = NA),
                "`na.rm` must be TRUE or FALSE")
 })
+
+# --- TRUE/FALSE flags ---------------------------------------------------------
+
+test_that("TRUE/FALSE arguments are checked", {
+  d <- survey_data
+  wide <- data.frame(a = c(1, 0, 1, 1, 0), b = c(1, 1, 0, 1, 0))
+  flag_calls <- list(
+    "na.rm" = quote(std(d, age, na.rm = "yes")),
+    "na.rm" = quote(center(d, age, na.rm = NA)),
+    "correct" = quote(chi_square(d, gender, region, correct = "yes")),
+    "show_id" = quote(codebook(d, show_id = NA, view = FALSE)),
+    "sort_by_name" = quote(codebook(d, sort_by_name = "x", view = FALSE)),
+    "na.rm" = quote(describe(d, age, na.rm = NA)),
+    "excess" = quote(describe(d, age, excess = "no")),
+    "drop_na" = quote(drop_labels(d, drop_na = NA)),
+    "sort" = quote(efa(d, trust_government, trust_media, trust_science, sort = NA)),
+    "simulate.p.value" = quote(fisher_test(d, gender, region, simulate.p.value = NA)),
+    "show_na" = quote(frequency(d, gender, show_na = "no")),
+    "show_prc" = quote(frequency(d, gender, show_prc = NA)),
+    "standardized" = quote(linear_regression(d, income ~ age, standardized = NA)),
+    "exact" = quote(mann_whitney(d, age, group = gender, exact = NA)),
+    "correct" = quote(mcnemar_test(wide, a, b, correct = NA)),
+    "var.equal" = quote(oneway_anova(d, age, group = education, var.equal = "yes")),
+    "var.equal" = quote(t_test(d, age, group = gender, var.equal = "yes")),
+    "as_factor" = quote(rec(d, gender, rules = "1=2", as_factor = NA)),
+    "na.rm" = quote(reliability(d, trust_government, trust_media, na.rm = NA)),
+    "na.rm" = quote(row_means(d, trust_government, trust_media, na.rm = NA)),
+    "na.rm" = quote(row_sums(d, trust_government, trust_media, na.rm = NA)),
+    "na.rm" = quote(row_count(d, trust_government, trust_media, count = 1, na.rm = NA)),
+    "drop_na" = quote(to_character(d$gender, drop_na = NA)),
+    "ordered" = quote(to_label(d$gender, ordered = NA)),
+    "use_labels" = quote(to_numeric(d$gender, use_labels = NA)),
+    "append" = quote(to_dummy(d, gender, append = NA)),
+    "na.rm" = quote(w_mean(d, age, na.rm = NA)),
+    "na.rm" = quote(w_sd(d$age, na.rm = "yes")),
+    "excess" = quote(w_kurtosis(d, age, excess = NA))
+  )
+  for (i in seq_along(flag_calls)) {
+    err <- expect_error(eval(flag_calls[[i]]), class = "rlang_error")
+    expect_match(conditionMessage(err),
+                 paste0("`", names(flag_calls)[i], "` must be TRUE or FALSE"),
+                 fixed = TRUE, info = deparse(flag_calls[[i]]))
+  }
+  # the error names the user's function
+  err <- expect_error(describe(d, age, na.rm = NA))
+  expect_equal(rlang::call_name(err$call), "describe")
+})
+
+test_that("the read functions check their TRUE/FALSE arguments", {
+  skip_if_not_installed("haven")
+  sav <- tempfile(fileext = ".sav")
+  write_spss(survey_data[1:5, 1:3], sav)
+  expect_error(read_spss(sav, tag_na = NA), "`tag_na` must be TRUE or FALSE")
+  expect_error(read_spss(sav, verbose = "x"), "`verbose` must be TRUE or FALSE")
+})
+
+# --- numbers -------------------------------------------------------------------
+
+test_that("conf.level must be a single number between 0 and 1", {
+  d <- survey_data
+  wide <- data.frame(t1 = c(1, 3, 2, 5, 4, 6), t2 = c(2, 2, 4, 3, 6, 5),
+                     t3 = c(3, 1, 5, 6, 2, 4))
+  calls <- list(
+    quote(binomial_test(d, gender, conf.level = 2)),
+    quote(mann_whitney(d, age, group = gender, conf.level = 1.5)),
+    quote(kruskal_wallis(d, age, group = education, conf.level = 95)),
+    quote(friedman_test(wide, t1, t2, t3, conf.level = 95)),
+    quote(wilcoxon_test(wide, t1, t2, conf.level = 95)),
+    quote(oneway_anova(d, age, group = education, conf.level = "0.95")),
+    quote(t_test(d, age, group = gender, conf.level = NA)),
+    quote(pearson_cor(d, age, income, conf.level = 95)),
+    quote(tukey_test(oneway_anova(d, age, group = education), conf.level = 95)),
+    quote(scheffe_test(oneway_anova(d, age, group = education), conf.level = 0))
+  )
+  for (cl in calls) {
+    expect_error(eval(cl), "`conf.level` must be a single number between 0 and 1",
+                 info = deparse(cl))
+  }
+  # attributed to the user's function, not to an internal helper
+  err <- expect_error(tukey_test(oneway_anova(d, age, group = education),
+                                 conf.level = 95))
+  expect_equal(rlang::call_name(err$call), "tukey_test")
+  expect_error(binomial_test(d, gender, p = c(0.2, 0.3)),
+               "`p` must be a single number between 0 and 1")
+})
+
+test_that("tidy() checks its arguments", {
+  skip_if_not_installed("broom")
+  fit <- linear_regression(survey_data, income ~ age)
+  expect_error(broom::tidy(fit, conf.int = NA), "`conf.int` must be TRUE or FALSE")
+  expect_error(broom::tidy(fit, conf.int = TRUE, conf.level = 2),
+               "`conf.level` must be a single number")
+})
+
+test_that("probs must be numbers between 0 and 1", {
+  expect_error(describe(survey_data, age, probs = 1.5),
+               "`probs` must be numbers between 0 and 1")
+  expect_error(w_quantile(survey_data, age, probs = 2),
+               "`probs` must be numbers between 0 and 1")
+  expect_error(w_quantile(survey_data$age, probs = c(0.5, NA)),
+               "`probs` must be numbers between 0 and 1")
+})
+
+test_that("mu must be a single finite number", {
+  expect_error(t_test(survey_data, age, mu = NA),
+               "`mu` must be a single finite number")
+  expect_error(t_test(survey_data, age, mu = c(1, 2)),
+               "`mu` must be a single finite number")
+  err <- expect_error(t_test(survey_data, age, mu = "a"))
+  expect_equal(rlang::call_name(err$call), "t_test")
+})
+
+test_that("fisher_test() needs a positive whole number of replicates", {
+  expect_error(fisher_test(survey_data, gender, region, B = 0,
+                           simulate.p.value = TRUE),
+               "`B` must be a positive whole number")
+  expect_error(fisher_test(survey_data, gender, region, B = 2.5),
+               "`B` must be a positive whole number")
+})

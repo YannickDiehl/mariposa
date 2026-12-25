@@ -124,6 +124,7 @@
 mcnemar_test <- function(data, var1, var2, weights = NULL,
                          correct = TRUE, ...) {
   .check_required(c("data", "var1", "var2"))
+  .check_flag_args("correct", data)
   .reject_partial_args()
   .check_dots_unused(...)
 

@@ -123,6 +123,7 @@
 #' @export
 chi_square <- function(data, ..., weights = NULL, correct = FALSE) {
   .check_required("data")
+  .check_flag_args("correct", data)
   
   # Get data structure
   is_grouped <- inherits(data, "grouped_df")

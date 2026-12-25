@@ -130,6 +130,8 @@ frequency <- function(data, ..., weights = NULL, sort_frq = "none",
                      show.valid = NULL, show.sum = NULL, show.labels = NULL,
                      show.unused = NULL) {
   .check_required("data")
+  .check_flag_args(c("show_na", "show_prc", "show_valid", "show_sum",
+                     "show_unused"), data)
 
   if (!is.data.frame(data)) cli_abort("{.arg data} must be a data frame.")
 

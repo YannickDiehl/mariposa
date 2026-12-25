@@ -140,6 +140,7 @@
 wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95,
                           exact = FALSE) {
   .check_required("data")
+  .check_conf_level(conf.level)
   .reject_partial_args()
   if (!is.logical(exact) || length(exact) != 1 || is.na(exact)) {
     cli_abort("{.arg exact} must be {.code TRUE} or {.code FALSE}.")

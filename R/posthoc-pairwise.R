@@ -344,11 +344,7 @@
 .pairwise_posthoc <- function(x, method = c("tukey", "scheffe"),
                               conf.level = 0.95) {
   method <- match.arg(method)
-
-  # Input validation
-  if (conf.level <= 0 || conf.level >= 1) {
-    cli_abort("{.arg conf.level} must be between 0 and 1.")
-  }
+  # conf.level is checked by the tukey_test() / scheffe_test() generics
 
   # Main execution logic
   all_results <- list()

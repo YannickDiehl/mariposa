@@ -135,6 +135,7 @@
 tukey_test <- function(x, conf.level = 0.95, ...) {
   .check_required("x", hint = "Pass the result of {.fn oneway_anova} or {.fn factorial_anova}.")
   .reject_partial_args()
+  .check_conf_level(conf.level)
   UseMethod("tukey_test")
 }
 

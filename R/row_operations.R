@@ -101,6 +101,7 @@
 #' @export
 row_means <- function(data, ..., min_valid = NULL, na.rm = TRUE) {
   .check_required("data")
+  .check_flag_args("na.rm", data)
 
   if (!is.data.frame(data)) {
     cli::cli_abort("{.arg data} must be a data frame or tibble.")
@@ -160,6 +161,7 @@ row_means <- function(data, ..., min_valid = NULL, na.rm = TRUE) {
 #' @export
 row_sums <- function(data, ..., min_valid = NULL, na.rm = TRUE) {
   .check_required("data")
+  .check_flag_args("na.rm", data)
 
   if (!is.data.frame(data)) {
     cli::cli_abort("{.arg data} must be a data frame or tibble.")
@@ -219,6 +221,7 @@ row_sums <- function(data, ..., min_valid = NULL, na.rm = TRUE) {
 #' @export
 row_count <- function(data, ..., count, na.rm = TRUE) {
   .check_required("data")
+  .check_flag_args("na.rm", data)
 
   if (!is.data.frame(data)) {
     cli::cli_abort("{.arg data} must be a data frame or tibble.")

@@ -98,6 +98,8 @@ to_label <- function(data, ..., ordered = FALSE, drop_na = TRUE,
                      drop.na = NULL, drop.unused = NULL,
                      add.non.labelled = NULL) {
   .check_required("data")
+  .check_flag_args(c("ordered", "drop_na", "drop_unused", "add_non_labelled"),
+                   data)
   # ---- Removed dot-case arguments: hard error (see VERSIONING_POLICY.md, 4).
   # The formals stay as NULL sentinels because `...` is consumed by
   # tidyselect: without them, an old dot-case name would silently be
@@ -460,6 +462,7 @@ to_character <- function(data, ..., drop_na = TRUE,
                          add_non_labelled = FALSE,
                          drop.na = NULL, add.non.labelled = NULL) {
   .check_required("data")
+  .check_flag_args(c("drop_na", "add_non_labelled"), data)
   # ---- Removed dot-case arguments: hard error (see VERSIONING_POLICY.md, 4).
   # The formals stay as NULL sentinels because `...` is consumed by
   # tidyselect: without them, an old dot-case name would silently be
@@ -578,6 +581,7 @@ to_numeric <- function(data, ..., use_labels = TRUE, start_at = NULL,
                        use.labels = NULL, start.at = NULL,
                        keep.labels = NULL) {
   .check_required("data")
+  .check_flag_args(c("use_labels", "keep_labels"), data)
   # ---- Removed dot-case arguments: hard error (see VERSIONING_POLICY.md, 4).
   # The formals stay as NULL sentinels because `...` is consumed by
   # tidyselect: without them, an old dot-case name would silently be
