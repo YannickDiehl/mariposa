@@ -291,3 +291,17 @@ test_that("to_labelled() errors on unsupported type", {
   skip_if_not_installed("haven")
   expect_error(to_labelled(as.Date("2024-01-01")), "Cannot convert")
 })
+
+test_that("to_numeric() warns about text that is not a number and names it", {
+  x <- c("1,5", "2,25", "3", "", NA, "NA", " 4 ")
+  expect_warning(res <- to_numeric(x), "\"1,5\" and \"2,25\"")
+  expect_equal(res, c(NA, NA, 3, NA, NA, NA, 4))
+  expect_warning(to_numeric(x), "decimal comma")
+
+  d <- data.frame(g = c("a", "b", "c"), n = c("1", "2", "3"),
+                  stringsAsFactors = FALSE)
+  expect_warning(out <- to_numeric(d, g, n), "In `g`, 3 values are not a number")
+  expect_equal(out$n, c(1, 2, 3))
+  # Numbers stored as text convert without a warning
+  expect_no_warning(to_numeric(c("1", "2.5", NA, "")))
+})

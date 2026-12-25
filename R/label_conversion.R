@@ -420,7 +420,7 @@ to_character <- function(data, ..., drop_na = TRUE,
 #'   input, returns a numeric vector.
 #'
 #' @details
-#' This function handles four input types:
+#' This function handles five input types:
 #' \enumerate{
 #'   \item **Factors from [to_label()]**: Restores the original codes
 #'     stored in the `"codes"` attribute, so a `to_label()` /
@@ -434,6 +434,9 @@ to_character <- function(data, ..., drop_na = TRUE,
 #'   \item **haven_labelled**: Extracts the underlying numeric vector,
 #'     stripping the labelled class. Missing-value types of imported data
 #'     (tagged NAs) become plain `NA`.
+#'   \item **Character**: numbers stored as text are converted. Text that
+#'     is not a number (e.g. `"1,5"` with a decimal comma) becomes `NA`
+#'     with a warning that names the values.
 #' }
 #'
 #' @seealso [to_label()] for the reverse (numeric -> factor),
@@ -469,7 +472,9 @@ to_numeric <- function(data, ..., use_labels = TRUE, start_at = NULL,
   if (!is.null(keep.labels)) .stop_removed_arg("keep.labels", "keep_labels")
 
   if (!is.data.frame(data)) {
-    return(.to_numeric_vec(data, use_labels, start_at, keep_labels))
+    return(.to_numeric_vec(data, use_labels, start_at, keep_labels,
+                           var_name = sub(".*\\$", "",
+                                          deparse(substitute(data))[1])))
   }
 
   dots <- rlang::enexprs(...)
@@ -484,7 +489,7 @@ to_numeric <- function(data, ..., use_labels = TRUE, start_at = NULL,
 
   for (i in cols) {
     data[[i]] <- .to_numeric_vec(data[[i]], use_labels, start_at,
-                                  keep_labels)
+                                  keep_labels, var_name = names(data)[i])
   }
 
   data
@@ -494,7 +499,8 @@ to_numeric <- function(data, ..., use_labels = TRUE, start_at = NULL,
 #' Internal: convert a single vector to numeric
 #' @noRd
 .to_numeric_vec <- function(x, use_labels = TRUE, start_at = NULL,
-                            keep_labels = FALSE) {
+                            keep_labels = FALSE, var_name = "x",
+                            call = rlang::caller_env()) {
   var_lbl <- attr(x, "label", exact = TRUE)
 
   # haven_labelled → extract underlying numeric. Missing types (tagged NAs)
@@ -558,10 +564,64 @@ to_numeric <- function(data, ..., use_labels = TRUE, start_at = NULL,
     return(as.double(x))
   }
 
-  # Character → try numeric conversion
-  result <- suppressWarnings(as.numeric(x))
+  # Character → numbers; text that is not a number becomes NA with a
+  # warning that names it (e.g. a German decimal comma "1,5")
+  result <- .text_to_number(x)
+  .warn_text_not_numbers(attr(result, "not_numbers"), var_name, call = call)
+  attr(result, "not_numbers") <- NULL
   if (!is.null(var_lbl)) attr(result, "label") <- var_lbl
   result
+}
+
+
+#' Parse text as numbers
+#'
+#' Missing values, empty strings and the string "NA" are missing without
+#' complaint; every other entry that is not a number becomes NA and is
+#' listed in the "not_numbers" attribute (unique values, trimmed).
+#' @noRd
+.text_to_number <- function(x) {
+  x <- as.character(.plain_numeric(x))
+  trimmed <- trimws(x)
+  result <- suppressWarnings(as.numeric(trimmed))
+  bad <- is.na(result) & !is.na(trimmed) & nzchar(trimmed) & trimmed != "NA"
+  attr(result, "not_numbers") <- unique(trimmed[bad])
+  result
+}
+
+
+#' Values for a cli message, joined with " and " (no serial comma)
+#' @noRd
+.and_vec <- function(x) cli::cli_vec(x, list("vec-last" = " and "))
+
+
+#' Hint for text that is not a number (decimal comma)
+#'
+#' Returns a cli bullet with the example value embedded (braces escaped),
+#' so it does not depend on the caller's environment.
+#' @noRd
+.not_number_hint <- function(bad) {
+  comma <- bad[grepl("^[-+]?[0-9]*,[0-9]+$", bad)]
+  if (length(comma) == 0L) return(NULL)
+  example <- gsub("([{}])", "\\1\\1", comma[1])
+  c("i" = paste0(
+    "Values such as {.val ", example, "} use a decimal comma. ",
+    "Replace it first, for example with ",
+    "{.code sub(\",\", \".\", x, fixed = TRUE)}."
+  ))
+}
+
+
+#' Warn that to_numeric() turned text into NA
+#' @noRd
+.warn_text_not_numbers <- function(bad, var_name, call = rlang::caller_env()) {
+  if (length(bad) == 0L) return(invisible(NULL))
+  shown <- .and_vec(if (length(bad) > 10L) c(utils::head(bad, 10L), "...") else bad)
+  cli::cli_warn(c(
+    "In {.var {var_name}}, {length(bad)} value{?s} {?is/are} not a number and became {.val NA}: {.val {shown}}.",
+    .not_number_hint(bad)
+  ), call = call)
+  invisible(NULL)
 }
 
 

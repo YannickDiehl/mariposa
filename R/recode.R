@@ -97,6 +97,14 @@
 #' tagged-NA form, so its user-missing codes are neither reversed nor
 #' recoded as valid values.
 #'
+#' ## Text Variables
+#'
+#' \code{rec()} recodes numbers. Numbers stored as text (\code{"1"},
+#' \code{"2"}) are recoded as numbers; text that is not a number is an
+#' error, so a column is never overwritten with \code{NA}. Turn text
+#' categories into numeric codes first, for example with
+#' \code{\link{to_labelled}()}, which keeps the text as value labels.
+#'
 #' ## Decimal Values
 #'
 #' Both single values and ranges accept decimals (e.g. \code{"3.6=2"} or
@@ -245,7 +253,8 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
 
 #' @noRd
 .rec_vec <- function(x, rules, as_factor = FALSE, var_label = NULL,
-                     val_labels = NULL, var_name = "x") {
+                     val_labels = NULL, var_name = "x",
+                     call = rlang::caller_env()) {
 
   if (!is.character(rules) || length(rules) != 1L) {
     cli::cli_abort("{.arg rules} must be a single character string.")
@@ -258,6 +267,20 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
   # write_spss().
   if (inherits(x, "haven_labelled_spss")) {
     x <- .tag_spss_missing_values(tibble::tibble(x = x), verbose = FALSE)$x
+  }
+
+  # rec() recodes numbers. Text that is not a number used to become NA
+  # (and overwrite the column) without a word.
+  if (is.character(x)) {
+    bad <- attr(.text_to_number(x), "not_numbers")
+    if (length(bad) > 0L) {
+      shown <- .and_vec(if (length(bad) > 10L) c(utils::head(bad, 10L), "...") else bad)
+      cli::cli_abort(c(
+        "{.fn rec} recodes numbers, but {.var {var_name}} contains text: {.val {shown}}.",
+        .not_number_hint(bad),
+        "i" = "Turn text categories into numeric codes first: {.code to_labelled()} codes them 1, 2, ... in alphabetical order and keeps the text as value labels."
+      ), call = call)
+    }
   }
 
   # Preserve variable label (the suffix is added once, not per call)
@@ -417,7 +440,11 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
 #' factor codes, or character parsed as numbers
 #' @noRd
 .rec_numeric <- function(x) {
-  if (is.character(x)) return(suppressWarnings(as.numeric(x)))
+  if (is.character(x)) {
+    out <- .text_to_number(x)
+    attr(out, "not_numbers") <- NULL
+    return(out)
+  }
   as.double(.plain_numeric(x))
 }
 

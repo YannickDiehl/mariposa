@@ -191,6 +191,15 @@
   haven writers name list columns instead of failing with "Columns of type
   list not supported yet".
 
+* `rec()` stops with an error when a text variable contains values that are
+  not numbers, and names them. It turned them into `NA` and overwrote the
+  column without a word. Numbers stored as text (`"1"`, `"2"`) are recoded
+  as before. To recode text categories, turn them into codes first, for
+  example with `to_labelled()`.
+
+* `to_numeric()` warns when text is not a number and names the values, with
+  a hint for a decimal comma such as `"1,5"`. They became `NA` silently.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

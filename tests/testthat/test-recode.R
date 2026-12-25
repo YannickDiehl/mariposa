@@ -706,3 +706,27 @@ test_that("to_dummy append=TRUE with multiple variables", {
   expect_true("a_1" %in% names(result))
   expect_true("b_20" %in% names(result))
 })
+
+
+# ============================================================================
+# Text input: never silently NA
+# ============================================================================
+
+test_that("rec() refuses text that is not a number instead of returning NA", {
+  d <- data.frame(g = c("a", "b", "c"), stringsAsFactors = FALSE)
+  expect_error(rec(d, g, rules = "1=2"), "recodes numbers.*contains text")
+  expect_error(rec(d$g, rules = "rev"), "\"a\", \"b\" and \"c\"")
+  # The decimal comma gets its own hint
+  expect_error(rec(c("1,5", "2"), rules = "else=copy"), "decimal comma")
+  # A labelled string variable (e.g. from read_spss()) as well
+  skip_if_not_installed("haven")
+  expect_error(rec(haven::labelled(c("x", "y"), c(Ex = "x")), rules = "1=2"),
+               "contains text")
+})
+
+test_that("rec() recodes numbers stored as text", {
+  expect_equal(rec(c("1", "2", " 3 ", NA, ""), rules = "1=10; else=copy"),
+               c(10, 2, 3, NA, NA))
+  d <- data.frame(n = c("1", "2", "3"), stringsAsFactors = FALSE)
+  expect_equal(rec(d, n, rules = "1:2=1; 3=2")$n, c(1, 1, 2))
+})

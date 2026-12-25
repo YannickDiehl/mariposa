@@ -51,7 +51,7 @@ numeric strings). For labelled variables, extracts the underlying numeric
 values.
 }
 \details{
-This function handles four input types:
+This function handles five input types:
 \enumerate{
 \item \strong{Factors from \code{\link[=to_label]{to_label()}}}: Restores the original codes
 stored in the \code{"codes"} attribute, so a \code{to_label()} /
@@ -65,6 +65,9 @@ Converts to sequential integers (1, 2, 3, ... in level order). Use
 \item \strong{haven_labelled}: Extracts the underlying numeric vector,
 stripping the labelled class. Missing-value types of imported data
 (tagged NAs) become plain \code{NA}.
+\item \strong{Character}: numbers stored as text are converted. Text that
+is not a number (e.g. \code{"1,5"} with a decimal comma) becomes \code{NA}
+with a warning that names the values.
 }
 }
 \examples{
