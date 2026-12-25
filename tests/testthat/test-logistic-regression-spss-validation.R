@@ -781,3 +781,48 @@ test_that("SPSS 32: classification table, each weighted cell rounded", {
     }
   }
 })
+
+
+test_that("SPSS 32: Variables in the Equation (B, S.E., Wald, Sig., Exp(B), CI)", {
+  cols <- c("B", "S.E.", "Wald", "df", "Sig.", "Exp(B)", "CI_lower", "CI_upper")
+  for (id in names(spss_logit)) {
+    terms <- spss_logit[[id]]$terms
+    for (g in seq_along(spss_logit[[id]]$g)) {
+      s <- spss_logit[[id]]$g[[g]]$coefs
+      ct <- spss_logit_fits[[id]][[g]]$coef_table
+      for (i in seq_along(terms)) {
+        row <- ct[ct$Term == terms[i], ]
+        for (j in seq_along(cols)) {
+          if (!nzchar(s[i, j])) next  # no interval for the constant
+          lab <- sprintf("%s group %d %s %s", id, g, terms[i], cols[j])
+          if (cols[j] == "df") {
+            assert_spss_count(row$df, as.integer(s[i, j]), label = lab)
+          } else {
+            assert_printed(row[[cols[j]]], s[i, j], lab,
+                           what = if (cols[j] == "Sig.") "p_value")
+          }
+        }
+      }
+    }
+  }
+})
+
+
+test_that("SPSS 32: omnibus test and model summary", {
+  for (id in names(spss_logit)) {
+    for (g in seq_along(spss_logit[[id]]$g)) {
+      s <- spss_logit[[id]]$g[[g]]
+      r <- spss_logit_fits[[id]][[g]]
+      lab <- sprintf("%s group %d", id, g)
+      assert_printed(r$omnibus_test$chi_sq, s$omnibus[1], paste(lab, "omnibus chi-square"))
+      assert_spss_count(r$omnibus_test$df, as.integer(s$omnibus[2]),
+                        label = paste(lab, "omnibus df"))
+      assert_printed(r$omnibus_test$p, s$omnibus[3], paste(lab, "omnibus Sig."),
+                     what = "p_value")
+      assert_printed(r$model_summary$minus2LL, s$msum[1], paste(lab, "-2LL"))
+      assert_printed(r$model_summary$cox_snell_r2, s$msum[2], paste(lab, "Cox & Snell"))
+      assert_printed(r$model_summary$nagelkerke_r2, s$msum[3], paste(lab, "Nagelkerke"))
+    }
+  }
+})
+

@@ -253,6 +253,13 @@
   classification table on its own, as SPSS does. The wrong-prediction cells
   were derived from rounded totals and could be off by one.
 
+* `logistic_regression()` computes the standard errors at the final
+  estimates, as SPSS does. They came from the step before, which showed
+  with wide-ranging weights (Wald 453.721 instead of SPSS's 453.616).
+  `summary()`, `vcov()`, `confint()` and `predict(se.fit = TRUE)` agree.
+  `model.frame()` and `broom::augment()` no longer contain an internal
+  `(mustart)` column.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

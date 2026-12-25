@@ -360,6 +360,43 @@ logistic_regression <- function(data, formula = NULL,
 }
 
 
+# One more IRLS step from the converged estimates.
+#
+# glm() stops when the deviance changes by less than 1e-8 (relative) and
+# reports the standard errors from the working weights of the iterate
+# before the last one. The estimates have converged by then, the standard
+# errors not quite: Wald 453.721 instead of SPSS's 453.616 for income with
+# wide-ranging weights. Refitting from the final estimates evaluates the
+# information matrix there, as SPSS does, so summary(), vcov(), confint()
+# and predict(se.fit = TRUE) all use the same standard errors. The refit
+# starts from coefficients, not from the "(mustart)" column, so the model
+# frame keeps only the model's own variables. Its warnings repeat those of
+# the first fit and are muffled; a fit that did not converge (separation)
+# is left as it is.
+.glm_final_step <- function(model, formula, data_complete, wt = NULL) {
+  if (!isTRUE(model$converged)) return(model)
+  start_vals <- stats::coef(model)
+  start_vals[is.na(start_vals)] <- 0
+  call <- if (is.null(wt)) {
+    rlang::expr(stats::glm(formula, data = data_complete,
+                           family = stats::binomial(), start = start_vals))
+  } else {
+    rlang::expr(stats::glm(formula, data = data_complete,
+                           family = stats::binomial(),
+                           weights = !!as.name(wt), start = start_vals))
+  }
+  refit <- tryCatch(
+    suppressWarnings(eval(call)),
+    error = function(e) NULL
+  )
+  if (is.null(refit) || !isTRUE(refit$converged)) return(model)
+  refit$iter <- model$iter + refit$iter
+  # anova.glm() passes $start on to the smaller models it fits
+  refit$start <- NULL
+  refit
+}
+
+
 #' Core logistic regression computation
 #' @noRd
 .glm_core <- function(data, formula, dep_name, pred_names, weights_vec,
@@ -447,6 +484,7 @@ logistic_regression <- function(data, formula = NULL,
     )))
   } else {
     # Same start as the weighted path, so weights == 1 reproduces it exactly
+    wt <- NULL
     mu0 <- .free_name(data_complete, ".mu0")
     data_complete[[mu0]] <- mean(data_complete[[dep_name]])
     model <- eval(rlang::expr(
@@ -454,6 +492,7 @@ logistic_regression <- function(data, formula = NULL,
                  mustart = !!as.name(mu0))
     ))
   }
+  model <- .glm_final_step(model, formula, data_complete, wt)
 
   # ============================================================================
   # SPSS-COMPATIBLE STATISTICS
