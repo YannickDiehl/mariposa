@@ -113,8 +113,13 @@ test_that("NP-06 chisq_gof drops phantom categories", {
   expect_equal(r$results$df, 1)
   f <- dplyr::filter(survey_data, education != "University")
   expect_equal(chisq_gof(f, education)$results$df, 2)
-  # explicit expected must match the observed categories
-  expect_error(chisq_gof(d, gender3, expected = c(.4, .4, .2)), "categor")
+  # an expected value per level declares the unused level as an empty
+  # category (SPSS /CHISQUARE=var(lo, hi) /EXPECTED=...; audit X11)
+  r3 <- chisq_gof(d, gender3, expected = c(.4, .4, .2))
+  expect_equal(r3$results$df, 2)
+  expect_equal(r3$frequencies$observed[3], 0)
+  # a length that fits neither the levels nor the observed categories
+  expect_error(chisq_gof(d, gender3, expected = c(.4, .3, .2, .1)), "categor")
 })
 
 test_that("NP-06 grouped chisq_gof skips a group with one observed category", {

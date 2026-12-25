@@ -18,7 +18,13 @@
 #' - A frequency table with observed, expected, and residual counts
 #'
 #' @param data Your survey data (data frame or tibble)
-#' @param ... One or more categorical variables to test (tidyselect supported)
+#' @param ... One or more categorical variables to test (tidyselect supported).
+#'   The categories are the observed values. Unused levels of a factor
+#'   (e.g. left over by \code{filter()}) are no categories, unless
+#'   \code{expected} gives them a value (one value per level, or by name):
+#'   then they count as categories with 0 observations, as SPSS counts an
+#'   empty category of the range in
+#'   \code{/CHISQUARE=var(1, 4) /EXPECTED=30 30 20 20}.
 #' @param expected Optional numeric vector of expected proportions, one per
 #'   category. If NULL (default), equal proportions are assumed (SPSS
 #'   \code{/EXPECTED=EQUAL}). Applied to every selected variable, so each
@@ -186,8 +192,14 @@ chisq_gof <- function(data, ..., expected = NULL, weights = NULL) {
       w <- w[valid]
     }
     raw <- vals[valid]
-    # Observed categories only (SPSS): no phantom empty factor levels
-    vals <- .np_factor(raw)
+    # Categories are the observed values (SPSS /CHISQUARE=var): an unused
+    # factor level, e.g. left over by filter(), is no category. But when
+    # `expected` gives a value for the unused levels of a factor (one value
+    # per level, or a name of an unused level), they are declared
+    # categories with 0 observations, as SPSS /CHISQUARE=var(1, 4)
+    # /EXPECTED=30 30 20 20 counts an empty category of the range.
+    all_levels <- .gof_declares_empty_levels(raw, expected)
+    vals <- if (all_levels) raw else .np_factor(raw)
 
     if (!is.null(w_col)) {
       freq_tbl <- .w_cell_counts(w, vals = vals)
@@ -195,7 +207,7 @@ chisq_gof <- function(data, ..., expected = NULL, weights = NULL) {
       freq_tbl <- table(vals)
     }
     # A category whose weights all round to 0 is not observed either
-    keep <- as.numeric(freq_tbl) > 0
+    keep <- all_levels | as.numeric(freq_tbl) > 0
     codes <- .np_codes(raw, names(freq_tbl))
     freq_tbl <- freq_tbl[keep]
     attr(freq_tbl, "codes") <- codes[keep]
@@ -714,4 +726,21 @@ print.summary.chisq_gof <- function(x, ...) {
     ), call = call)
   }
   unname(expected)
+}
+
+
+#' Does `expected` declare the unused levels of a factor as categories?
+#'
+#' TRUE for a factor with unused levels when `expected` has one value per
+#' level (unnamed) or names an unused level.
+#' @param x The variable (valid cases)
+#' @param expected Normalised expected proportions or NULL
+#' @noRd
+.gof_declares_empty_levels <- function(x, expected) {
+  if (!is.factor(x) || is.null(expected)) return(FALSE)
+  empty <- setdiff(levels(x), as.character(unique(x)))
+  if (length(empty) == 0) return(FALSE)
+  nm <- names(expected)
+  if (!is.null(nm)) return(any(empty %in% nm))
+  length(expected) == nlevels(x)
 }

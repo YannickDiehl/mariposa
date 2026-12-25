@@ -9,7 +9,13 @@ chisq_gof(data, ..., expected = NULL, weights = NULL)
 \arguments{
 \item{data}{Your survey data (data frame or tibble)}
 
-\item{...}{One or more categorical variables to test (tidyselect supported)}
+\item{...}{One or more categorical variables to test (tidyselect supported).
+The categories are the observed values. Unused levels of a factor
+(e.g. left over by \code{filter()}) are no categories, unless
+\code{expected} gives them a value (one value per level, or by name):
+then they count as categories with 0 observations, as SPSS counts an
+empty category of the range in
+\code{/CHISQUARE=var(1, 4) /EXPECTED=30 30 20 20}.}
 
 \item{expected}{Optional numeric vector of expected proportions, one per
 category. If NULL (default), equal proportions are assumed (SPSS

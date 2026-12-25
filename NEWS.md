@@ -460,6 +460,15 @@
   a warning and an empty result row per variable. With `group_by()` each
   group may still compare its own pair of groups.
 
+* `chisq_gof()` counts unused levels of a factor as categories with 0
+  observations when `expected` gives them a value (one value per level, or
+  by name), as SPSS `NPAR TESTS /CHISQUARE=var(1, 4) /EXPECTED=30 30 20 20`
+  counts an empty category of the range (596.388 with df = 3 in the SPSS 32
+  check). Such levels were dropped: the expected values no longer matched
+  the categories, or the declared empty category was silently left out.
+  Without `expected` the categories stay the observed values, so a level
+  left over by `filter()` still does not count.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations
