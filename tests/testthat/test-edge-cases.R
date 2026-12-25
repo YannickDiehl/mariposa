@@ -423,9 +423,12 @@ test_that("mcnemar_test weighted produces valid results", {
       trust_gov_high = as.integer(trust_government >= 4),
       trust_media_high = as.integer(trust_media >= 4)
     )
-  result <- mcnemar_test(test_data, var1 = trust_gov_high,
-                         var2 = trust_media_high,
-                         weights = sampling_weight)
+  # sampling_weight rounds to 1 for every case (SPSS NPAR TESTS rounding)
+  expect_warning(
+    result <- mcnemar_test(test_data, var1 = trust_gov_high,
+                           var2 = trust_media_high,
+                           weights = sampling_weight),
+    "no effect")
   expect_s3_class(result, "mcnemar_test")
 })
 

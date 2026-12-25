@@ -443,3 +443,32 @@ test_that("the summaries name the variables and have no double blank lines", {
                           fixed = TRUE)), label = class(r))
   }
 })
+
+# ---- mcnemar_test -------------------------------------------------------------
+
+test_that("mcnemar_test equals the test on replicated cases", {
+  hi <- function(d) mutate(d, gov = as.integer(trust_government >= 4),
+                           media = as.integer(trust_media >= 4))
+  rw <- suppressWarnings(mcnemar_test(hi(wide), gov, media, weights = w))
+  ru <- mcnemar_test(hi(expanded), gov, media)
+  expect_equal(rw$results, ru$results)
+  expect_equal(unclass(rw$table), unclass(ru$table), ignore_attr = TRUE)
+  rw <- suppressWarnings(mcnemar_test(group_by(hi(wide), region), gov, media,
+                                      weights = w))
+  ru <- mcnemar_test(group_by(hi(expanded), region), gov, media)
+  expect_equal(rw$results, ru$results)
+})
+
+test_that("mcnemar_test says whether the weights are used", {
+  hi <- function(d) mutate(d, gov = as.integer(trust_government >= 4),
+                           media = as.integer(trust_media >= 4))
+  expect_warning(r <- mcnemar_test(hi(near_one), gov, media, weights = w),
+                 "no effect")
+  expect_true(any(grepl(no_effect_tag, out_of(r), fixed = TRUE)))
+  s <- out_of(summary(r))
+  expect_false(any(grepl("Weighted", s, fixed = TRUE)))
+  expect_true(any(grepl("w (all weights round to 1)", s, fixed = TRUE)))
+  r <- suppressWarnings(mcnemar_test(hi(wide), gov, media, weights = w))
+  expect_true(any(grepl("[Weighted]", out_of(r), fixed = TRUE)))
+  expect_true(any(grepl("rounded to a whole number", out_of(summary(r)))))
+})

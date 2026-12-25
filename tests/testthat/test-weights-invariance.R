@@ -123,6 +123,16 @@ test_that("binomial_test: weights == 1 reproduces unweighted proportions/p", {
   expect_equal(rw$p_value,   ru$p_value,   tolerance = TOL)
 })
 
+test_that("mcnemar_test: weights == 1 reproduces unweighted chi^2/p/table", {
+  d <- mutate(inv_data, bin2 = as.integer(ord1 >= 3))
+  rw <- mcnemar_test(d, bin, bin2, weights = w1)
+  ru <- mcnemar_test(d, bin, bin2)
+  expect_equal(rw$results$chi_squared, ru$results$chi_squared, tolerance = TOL)
+  expect_equal(rw$results$p_value,     ru$results$p_value,     tolerance = TOL)
+  expect_equal(rw$results$exact_p,     ru$results$exact_p,     tolerance = TOL)
+  expect_equal(unclass(rw$table), unclass(ru$table), ignore_attr = TRUE)
+})
+
 
 # =============================================================================
 # Non-parametric tests + post-hoc

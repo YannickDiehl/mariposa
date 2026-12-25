@@ -13,9 +13,10 @@ mcnemar_test(data, var1, var2, weights = NULL, correct = TRUE, ...)
 
 \item{var2}{Second dichotomous variable (0/1 or two-level factor)}
 
-\item{weights}{Optional survey weights for population-representative
-results. Give a column name (unquoted or as a string), an expression such
-as \code{sampling_weight * 2}, or a numeric vector with one weight per row.}
+\item{weights}{Optional survey weights, rounded to whole numbers as in
+SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+string), an expression such as \code{sampling_weight * 2}, or a numeric
+vector with one weight per row.}
 
 \item{correct}{Logical, whether to apply continuity correction (default: TRUE)}
 
@@ -100,9 +101,21 @@ Consider the Bowker test of symmetry
 }
 }
 
+\subsection{Weighted analyses}{
+
+As SPSS \code{NPAR TESTS /MCNEMAR} does, \code{mcnemar_test()} rounds each
+case weight to a whole number and counts the case that many times. A
+weight that rounds to 0 removes the case. Design weights close to 1 often
+all round to 1. The result then equals the unweighted test, which a
+warning and the output say.
+}
+
 \subsection{SPSS Equivalent}{
 
-SPSS: \code{CROSSTABS /STATISTICS=MCNEMAR}
+SPSS: \code{NPAR TESTS /MCNEMAR} (chi-square with continuity correction).
+\code{CROSSTABS /STATISTICS=MCNEMAR} gives the same exact p-value without
+weights; with weights it rounds the cell totals instead of the case
+weights.
 }
 }
 \examples{

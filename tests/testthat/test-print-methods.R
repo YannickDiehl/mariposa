@@ -353,9 +353,9 @@ test_that("print.mcnemar_test: weighted", {
       trust_gov_high = as.integer(trust_government >= 4),
       trust_media_high = as.integer(trust_media >= 4)
     )
-  result <- mcnemar_test(test_data, var1 = trust_gov_high,
-                         var2 = trust_media_high,
-                         weights = sampling_weight)
+  result <- suppressWarnings(mcnemar_test(test_data, var1 = trust_gov_high,
+                                          var2 = trust_media_high,
+                                          weights = sampling_weight))
   expect_prints(result, "McNemar")
 })
 

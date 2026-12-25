@@ -1,5 +1,22 @@
 # mariposa 0.7.6 (development)
 
+## Breaking changes
+
+* Weighted `mcnemar_test()` rounds each case weight to a whole number and
+  counts the case that many times, as SPSS `NPAR TESTS /MCNEMAR` does and
+  as the other non-parametric tests of mariposa already do. It rounded the
+  weighted cell totals instead (the rule of `CROSSTABS`), which gave
+  different counts and a different chi-square. Design weights close to 1
+  often all round to 1. The result then equals the unweighted test, which a
+  warning and the output say:
+
+  ```r
+  mcnemar_test(data, trust_gov_high, trust_media_high, weights = sampling_weight)
+  # 0.7.5: McNemar Test: trust_gov_high x trust_media_high [Weighted]
+  # 0.7.6: McNemar Test: trust_gov_high x trust_media_high
+  #        [Unweighted: all weights round to 1]
+  ```
+
 ## New features
 
 * `set_na()` lets you choose the tag of each missing code by naming it:

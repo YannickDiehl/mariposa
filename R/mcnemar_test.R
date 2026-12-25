@@ -19,9 +19,10 @@
 #' @param data Your survey data (data frame or tibble)
 #' @param var1 First dichotomous variable (0/1 or two-level factor)
 #' @param var2 Second dichotomous variable (0/1 or two-level factor)
-#' @param weights Optional survey weights for population-representative
-#'   results. Give a column name (unquoted or as a string), an expression such
-#'   as \code{sampling_weight * 2}, or a numeric vector with one weight per row.
+#' @param weights Optional survey weights, rounded to whole numbers as in
+#'   SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+#'   string), an expression such as \code{sampling_weight * 2}, or a numeric
+#'   vector with one weight per row.
 #' @param correct Logical, whether to apply continuity correction (default: TRUE)
 #' @param ... Additional arguments (currently unused)
 #'
@@ -73,9 +74,20 @@
 #' - For paired data with more than 2 levels:
 #'   Consider the Bowker test of symmetry
 #'
+#' ## Weighted analyses
+#'
+#' As SPSS \code{NPAR TESTS /MCNEMAR} does, \code{mcnemar_test()} rounds each
+#' case weight to a whole number and counts the case that many times. A
+#' weight that rounds to 0 removes the case. Design weights close to 1 often
+#' all round to 1. The result then equals the unweighted test, which a
+#' warning and the output say.
+#'
 #' ## SPSS Equivalent
 #'
-#' SPSS: \code{CROSSTABS /STATISTICS=MCNEMAR}
+#' SPSS: \code{NPAR TESTS /MCNEMAR} (chi-square with continuity correction).
+#' \code{CROSSTABS /STATISTICS=MCNEMAR} gives the same exact p-value without
+#' weights; with weights it rounds the cell totals instead of the case
+#' weights.
 #'
 #' @seealso
 #' \code{\link{chi_square}} for independence tests.
@@ -144,10 +156,11 @@ mcnemar_test <- function(data, var1, var2, weights = NULL,
     ))
   }
 
-  # Process weights
-  weights_info <- .process_weights(data, rlang::enquo(weights))
+  # Case weights are rounded to whole numbers (SPSS NPAR TESTS /MCNEMAR)
+  weights_info <- .process_rounded_weights(data, rlang::enquo(weights))
   data <- weights_info$data
   w_name <- weights_info$name
+  w_col <- weights_info$column
 
   # Both variables must use the same two categories (SPSS builds a square
   # table from them); {0,1} against {1,2} used to be tabulated as if the
@@ -171,9 +184,10 @@ mcnemar_test <- function(data, var1, var2, weights = NULL,
 
     # Remove NAs
     valid <- !is.na(f1) & !is.na(f2)
-    if (!is.null(w_name)) {
-      w <- data_slice[[w_name]]
-      valid <- valid & !is.na(w)
+    if (!is.null(w_col)) {
+      # each case counts round(w) times; a weight that rounds to 0 removes it
+      w <- data_slice[[w_col]]
+      valid <- valid & !is.na(w) & w > 0
       tbl <- .w_cell_counts(w[valid], f1[valid], f2[valid])
     } else {
       tbl <- table(f1[valid], f2[valid])
@@ -279,6 +293,7 @@ mcnemar_test <- function(data, var1, var2, weights = NULL,
       var1_name = var1_name,
       var2_name = var2_name,
       weights = w_name,
+      weights_no_effect = weights_info$no_effect,
       correct = correct,
       is_grouped = TRUE,
       groups = grp_vars
@@ -301,6 +316,7 @@ mcnemar_test <- function(data, var1, var2, weights = NULL,
       var1_name = var1_name,
       var2_name = var2_name,
       weights = w_name,
+      weights_no_effect = weights_info$no_effect,
       correct = correct,
       is_grouped = FALSE,
       groups = NULL
@@ -337,7 +353,7 @@ mcnemar_test <- function(data, var1, var2, weights = NULL,
 #'
 #' @export
 print.mcnemar_test <- function(x, digits = 3, ...) {
-  weighted_tag <- if (!is.null(x$weights)) " [Weighted]" else ""
+  weighted_tag <- .weights_tag(x)
   pair_label <- paste(x$var1_name, "x", x$var2_name)
   correct <- !isFALSE(x$correct)
 
@@ -445,7 +461,7 @@ summary.mcnemar_test <- function(object, contingency_table = TRUE,
 #' @method print summary.mcnemar_test
 print.summary.mcnemar_test <- function(x, ...) {
   digits <- x$digits
-  weights_name <- x$weights
+  weights_name <- .weights_title(x)
   test_type <- get_standard_title("McNemar Test", weights_name, "Results")
   print_header(test_type, newline_before = FALSE)
 
@@ -459,7 +475,7 @@ print.summary.mcnemar_test <- function(x, ...) {
   test_info <- list(
     "Variable 1" = x$var1_name,
     "Variable 2" = x$var2_name,
-    "Weights variable" = x$weights,
+    "Weights variable" = .weights_info(x),
     "Continuity correction" = if (correct) "yes (cc)" else "no"
   )
   print_info_section(test_info)
@@ -476,6 +492,9 @@ print.summary.mcnemar_test <- function(x, ...) {
                          grouped = isTRUE(x$is_grouped))
   }
 
+  if (show_table || show_results || show_discordant) {
+    print_rounded_weights_note(x)
+  }
   if (show_results) {
     print_significance_legend()
   }

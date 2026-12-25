@@ -9,10 +9,16 @@
 # mariposa exposes: chi_squared, p_value (asymptotic), exact_p, N, b, c and
 # the 2x2 table ($tables). SPSS prints the exact binomial p only.
 #
-# The weighted runs are CROSSTABS with WEIGHT BY (not NPAR TESTS /MCNEMAR,
-# whose weighted semantics are still pending): /COUNT ROUND CELL rounds each
-# cell first and the McNemar test uses the rounded discordant cells. Weighted
-# counts are asserted at Display precision 0 (Charter §5).
+# Weighted: mcnemar_test() follows SPSS NPAR TESTS /MCNEMAR, which rounds
+# each case weight (SPSS 32 reference weights_parity_output.txt, S3g, with
+# w_wide = 0.35 + (id %% 10) * 0.30). sampling_weight (0.70-1.40) rounds to 1
+# for every case, so NPAR TESTS gives the unweighted counts; those runs are
+# asserted against the unweighted SPSS values.
+#
+# The weighted CROSSTABS runs of mcnemar_test_output.txt (Tests 2 and 4,
+# /COUNT ROUND CELL rounds the cell totals) are a different procedure. Their
+# count tables are asserted through crosstab(), which implements CROSSTABS;
+# CROSSTABS' exact McNemar p of these runs has no mariposa counterpart.
 # =============================================================================
 
 library(testthat)
@@ -225,18 +231,71 @@ test_that("Test 3: McNemar trust_media vs trust_sci — matches SPSS", {
                         "3: media vs sci")
 })
 
-test_that("Weighted: McNemar trust_gov vs trust_media (CROSSTABS, WEIGHT BY) — matches SPSS", {
-  r <- survey_data |>
-    mcnemar_test(trust_gov_high, trust_media_high, weights = sampling_weight)
-  compare_mcnemar_full(r$results, r$tables[[1]], spss_values$weighted_gov_media,
-                       "W: gov vs media", weighted = TRUE)
+# ---- Weighted: NPAR TESTS /MCNEMAR rounds each case weight ---------------
+
+test_that("Weighted (w_wide): McNemar rounds each case weight like NPAR TESTS (S3g)", {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  # 250 cases have a weight of 0.35, which rounds to 0
+  expect_warning(
+    r <- mcnemar_test(d, trust_gov_high, trust_media_high, weights = w_wide),
+    "250 cases")
+  # weights_parity_output.txt:851-855 (Crosstabs), :860-862 (Test Statistics)
+  tab <- unclass(r$tables[[1]])
+  cells <- c(tab[1, 1], tab[1, 2], tab[2, 1], tab[2, 2])
+  spss_cells <- c(2270, 566, 777, 162)
+  for (i in 1:4) {
+    assert_spss_count(unname(cells[i]), spss_cells[i],
+                      label = sprintf("[S3g] count %s",
+                                      c("Low x Low", "Low x High",
+                                        "High x Low", "High x High")[i]))
+  }
+  assert_spss_count(r$results$n, 3775, label = "[S3g] N")
+  assert_spss(r$results$chi_squared, 32.837, tier = "display", precision = 3,
+              label = "[S3g] chi-square (continuity corrected)")
+  assert_spss(r$results$p_value, 0.000, tier = "display", precision = 3,
+              what = "p_value", label = "[S3g] asymp. sig.")
 })
 
-test_that("Weighted: McNemar trust_gov vs trust_sci (CROSSTABS, WEIGHT BY) — matches SPSS", {
-  r <- survey_data |>
-    mcnemar_test(trust_gov_high, trust_sci_high, weights = sampling_weight)
-  compare_mcnemar_full(r$results, r$tables[[1]], spss_values$weighted_gov_sci,
-                       "W: gov vs sci", weighted = TRUE)
+test_that("Weighted (sampling_weight): all weights round to 1, as unweighted in SPSS", {
+  # NPAR TESTS counts every case once: the unweighted SPSS values apply
+  expect_warning(
+    r <- mcnemar_test(survey_data, trust_gov_high, trust_media_high,
+                      weights = sampling_weight),
+    "no effect")
+  compare_mcnemar(r$results, spss_values$test_1_gov_media, "W: gov vs media")
+  compare_mcnemar_table(r$tables[[1]], spss_values$test_1_gov_media$table,
+                        "W: gov vs media")
+  expect_true(r$weights_no_effect)
+
+  r <- suppressWarnings(mcnemar_test(survey_data, trust_gov_high,
+                                     trust_sci_high, weights = sampling_weight))
+  compare_mcnemar(r$results, spss_values$test_2_gov_sci, "W: gov vs sci")
+  compare_mcnemar_table(r$tables[[1]], spss_values$test_2_gov_sci$table,
+                        "W: gov vs sci")
+
+  r <- suppressWarnings(survey_data |> group_by(region) |>
+    mcnemar_test(trust_gov_high, trust_media_high, weights = sampling_weight))
+  compare_mcnemar_grouped(r, spss_values$grouped_gov_media, "WG: gov vs media")
+})
+
+test_that("Weighted CROSSTABS count tables (ROUND CELL) match SPSS via crosstab()", {
+  r <- crosstab(survey_data, trust_gov_high, trust_media_high,
+                weights = sampling_weight)
+  compare_mcnemar_table(r$table, spss_values$weighted_gov_media$table,
+                        "CROSSTABS W: gov vs media", weighted = TRUE)
+  r <- crosstab(survey_data, trust_gov_high, trust_sci_high,
+                weights = sampling_weight)
+  compare_mcnemar_table(r$table, spss_values$weighted_gov_sci$table,
+                        "CROSSTABS W: gov vs sci", weighted = TRUE)
+  r <- crosstab(group_by(survey_data, region), trust_gov_high, trust_media_high,
+                weights = sampling_weight)
+  for (i in 1:2) {
+    g <- c("East", "West")[i]
+    compare_mcnemar_table(r$results[[i]]$table,
+                          spss_values$weighted_grouped_gov_media[[g]]$table,
+                          paste("CROSSTABS WG: gov vs media", g), weighted = TRUE)
+  }
 })
 
 test_that("Grouped: McNemar trust_gov vs trust_media by region — matches SPSS", {
@@ -249,11 +308,4 @@ test_that("Grouped: McNemar trust_gov vs trust_sci by region — matches SPSS", 
   r <- survey_data |> group_by(region) |>
     mcnemar_test(trust_gov_high, trust_sci_high)
   compare_mcnemar_grouped(r, spss_values$grouped_gov_sci, "G: gov vs sci")
-})
-
-test_that("Weighted grouped: McNemar trust_gov vs trust_media by region — matches SPSS", {
-  r <- survey_data |> group_by(region) |>
-    mcnemar_test(trust_gov_high, trust_media_high, weights = sampling_weight)
-  compare_mcnemar_grouped(r, spss_values$weighted_grouped_gov_media,
-                          "WG: gov vs media", weighted = TRUE)
 })
