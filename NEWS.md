@@ -429,6 +429,16 @@
   the arguments of `summary.lm()` and `summary.glm()` that other packages
   pass on (`correlation`, `dispersion`, ...).
 
+* The post-hoc tests (`dunn_test()`, `pairwise_wilcoxon()`, `tukey_test()`,
+  `scheffe_test()`, `levene_test()` on a result) and `write_xlsx()` refuse
+  misspelled or unknown arguments with an error that suggests the right
+  name. They were silently ignored: `dunn_test(result, p.adjust = "none")`
+  kept the Bonferroni correction, `write_xlsx(result, file, sheet_name =
+  "x")` used the default sheet name. `write_xlsx()` checks `labels`,
+  `frequencies` and `overwrite` (TRUE or FALSE). Errors raised in S3
+  methods name the function the user called (`dunn_test()`, not
+  `dunn_test.kruskal_wallis()`).
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

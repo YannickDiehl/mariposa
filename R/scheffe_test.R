@@ -152,6 +152,7 @@ scheffe_test.default <- function(x, conf.level = 0.95, ...) {
 
 #' @export
 scheffe_test.oneway_anova <- function(x, conf.level = 0.95, ...) {
+  .check_dots_unused(...)
   # Shared engine in R/posthoc-pairwise.R (Scheffe-specific core in
   # .scheffe_stats(): (k-1)*F critical values)
   # conf.level is SPSS's post-hoc ALPHA: independent of the ANOVA's

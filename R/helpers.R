@@ -736,9 +736,14 @@ get_value_labels <- function(x, freq_names) {
 }
 
 #' Name of the function running in a frame (for messages)
+#'
+#' For an S3 method the generic the user called (dunn_test, not
+#' dunn_test.kruskal_wallis).
 #' @return The name, or NA when it cannot be determined
 #' @noRd
 .frame_fn_name <- function(env) {
+  gen <- get0(".Generic", envir = env, inherits = FALSE)
+  if (is.character(gen) && length(gen) == 1) return(gen)
   cl <- tryCatch(rlang::frame_call(env), error = function(e) NULL)
   nm <- if (is.call(cl)) tryCatch(rlang::call_name(cl), error = function(e) NULL)
   if (is.null(nm)) NA_character_ else nm

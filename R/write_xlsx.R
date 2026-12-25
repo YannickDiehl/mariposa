@@ -132,6 +132,8 @@ write_xlsx <- function(x, file, ...) {
 #' @export
 write_xlsx.data.frame <- function(x, file, labels = TRUE,
                                   overwrite = TRUE, ...) {
+  .check_dots_unused(...)
+  .check_flag_args(c("labels", "overwrite"))
   .check_openxlsx2()
   .validate_xlsx_path(file, overwrite)
 
@@ -163,6 +165,8 @@ write_xlsx.data.frame <- function(x, file, labels = TRUE,
 #' @export
 write_xlsx.codebook <- function(x, file, frequencies = FALSE,
                                 overwrite = TRUE, ...) {
+  .check_dots_unused(...)
+  .check_flag_args(c("frequencies", "overwrite"))
   .check_openxlsx2()
   .validate_xlsx_path(file, overwrite)
 
@@ -204,6 +208,8 @@ write_xlsx.codebook <- function(x, file, frequencies = FALSE,
 
 #' @export
 write_xlsx.list <- function(x, file, labels = TRUE, overwrite = TRUE, ...) {
+  .check_dots_unused(...)
+  .check_flag_args(c("labels", "overwrite"))
   .check_openxlsx2()
   .validate_xlsx_path(file, overwrite)
 
@@ -315,6 +321,8 @@ write_xlsx.list <- function(x, file, labels = TRUE, overwrite = TRUE, ...) {
 #'
 #' @export
 write_xlsx.frequency <- function(x, file, overwrite = TRUE, ...) {
+  .check_dots_unused(...)
+  .check_flag_args("overwrite")
   .check_openxlsx2()
   .validate_xlsx_path(file, overwrite)
 
@@ -362,6 +370,8 @@ write_xlsx.frequency <- function(x, file, overwrite = TRUE, ...) {
 #'
 #' @export
 write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
+  .check_dots_unused(...)
+  .check_flag_args("overwrite")
   if (is.na(.xp_class(x))) {
     hint <- if (any(startsWith(class(x), "summary."))) {
       c("i" = "Export the result itself, not its {.fn summary}.")

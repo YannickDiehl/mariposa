@@ -225,3 +225,38 @@ test_that("regression summaries accept the summary.lm()/summary.glm() arguments"
   # predict.glm() calls summary(object, dispersion = NULL)
   expect_no_error(predict(logi, newdata = survey_data[1:3, ], se.fit = TRUE))
 })
+
+# --- post-hoc generics and write_xlsx(): unknown arguments ----------------------
+
+test_that("post-hoc tests refuse misspelled arguments", {
+  kw <- kruskal_wallis(survey_data, age, group = education)
+  err <- expect_error(dunn_test(kw, p.adjust = "none"),
+                      "Unknown argument `p.adjust` of `dunn_test\\(\\)`")
+  expect_match(conditionMessage(err), "Did you mean `p_adjust`", fixed = TRUE)
+  aov1 <- oneway_anova(survey_data, age, group = education)
+  expect_error(tukey_test(aov1, foo = 1), "Unknown argument `foo`")
+  expect_error(scheffe_test(aov1, foo = 1), "Unknown argument `foo`")
+  expect_error(levene_test(aov1, cneter = "median"), "Did you mean `center`")
+  tt <- t_test(survey_data, age, group = gender)
+  expect_error(levene_test(tt, cneter = "median"), "Did you mean `center`")
+  fr <- friedman_test(data.frame(a = 1:9, b = c(2:9, 1), c = 9:1), a, b, c)
+  expect_error(pairwise_wilcoxon(fr, padjust = "holm"), "Did you mean `p_adjust`")
+  # the documented arguments keep working
+  expect_s3_class(dunn_test(kw, p_adjust = "none"), "dunn_test")
+})
+
+test_that("write_xlsx() refuses unknown arguments and checks its flags", {
+  skip_if_not_installed("openxlsx2")
+  f <- tempfile(fileext = ".xlsx")
+  expect_error(write_xlsx(t_test(survey_data, age, group = gender), f,
+                          sheet_name = "x"),
+               "Unknown argument `sheet_name` of `write_xlsx\\(\\)`")
+  expect_error(write_xlsx(survey_data[1:3, 1:2], f, lables = FALSE),
+               "Did you mean `labels`")
+  expect_error(write_xlsx(survey_data[1:3, 1:2], f, labels = NA),
+               "`labels` must be TRUE or FALSE")
+  expect_error(write_xlsx(survey_data[1:3, 1:2], f, overwrite = NA),
+               "`overwrite` must be TRUE or FALSE")
+  expect_error(write_xlsx(list(a = survey_data[1:3, 1:2]), f, foo = 1),
+               "Unknown argument `foo`")
+})

@@ -153,6 +153,7 @@ pairwise_wilcoxon.default <- function(x, ...) {
 
 #' @export
 pairwise_wilcoxon.friedman_test <- function(x, p_adjust = "bonferroni", ...) {
+  .check_dots_unused(...)
 
   # Input validation
   valid_methods <- c("bonferroni", "holm", "BH", "hochberg",

@@ -254,6 +254,7 @@ levene_test.data.frame <- function(x, ..., group, weights = NULL, center = c("me
 #' @rdname levene_test
 #' @export
 levene_test.oneway_anova <- function(x, center = c("mean", "median"), ...) {
+  .check_dots_unused(...)
   center <- rlang::arg_match(center)
 
   # Extract information from ANOVA results
@@ -271,6 +272,7 @@ levene_test.oneway_anova <- function(x, center = c("mean", "median"), ...) {
 #' @rdname levene_test
 #' @export
 levene_test.t_test <- function(x, center = c("mean", "median"), ...) {
+  .check_dots_unused(...)
   center <- rlang::arg_match(center)
 
   # Extract information from t-test results
@@ -288,6 +290,7 @@ levene_test.t_test <- function(x, center = c("mean", "median"), ...) {
 #' @rdname levene_test
 #' @export
 levene_test.ancova <- function(x, center = c("mean", "median"), ...) {
+  .check_dots_unused(...)
   center <- rlang::arg_match(center)
   if (center != "mean") {
     cli_abort(c(

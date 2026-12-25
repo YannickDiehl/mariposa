@@ -152,6 +152,7 @@ tukey_test.default <- function(x, conf.level = 0.95, ...) {
 
 #' @export
 tukey_test.oneway_anova <- function(x, conf.level = 0.95, ...) {
+  .check_dots_unused(...)
   # Shared engine in R/posthoc-pairwise.R (Tukey-specific cores in
   # .tukey_stats(); unweighted path delegates to stats::TukeyHSD)
   # conf.level is SPSS's post-hoc ALPHA: independent of the ANOVA's

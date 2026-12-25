@@ -145,6 +145,7 @@ dunn_test.default <- function(x, ...) {
 
 #' @export
 dunn_test.kruskal_wallis <- function(x, p_adjust = "bonferroni", ...) {
+  .check_dots_unused(...)
 
   # Input validation
   valid_methods <- c("bonferroni", "holm", "BH", "hochberg",

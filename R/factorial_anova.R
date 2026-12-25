@@ -991,12 +991,14 @@ print.summary.factorial_anova <- function(x, ...) {
 
 #' @export
 tukey_test.factorial_anova <- function(x, conf.level = 0.95, ...) {
+  .check_dots_unused(...)
   .factorial_posthoc(x, "tukey", conf.level)
 }
 
 
 #' @export
 scheffe_test.factorial_anova <- function(x, conf.level = 0.95, ...) {
+  .check_dots_unused(...)
   .factorial_posthoc(x, "scheffe", conf.level)
 }
 
@@ -1114,6 +1116,7 @@ scheffe_test.factorial_anova <- function(x, conf.level = 0.95, ...) {
 
 #' @export
 levene_test.factorial_anova <- function(x, center = c("mean", "median"), ...) {
+  .check_dots_unused(...)
   center <- rlang::arg_match(center)
 
   if (isTRUE(x$is_grouped)) {
