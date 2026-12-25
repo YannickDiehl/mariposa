@@ -252,7 +252,10 @@ frequency <- function(data, ..., weights = NULL, sort_frq = "none",
     # "numeric" (incl. labelled) or "text" (factor/character/logical): text
     # categories print in the Value column without a duplicate Label column
     value_types = vapply(var_names, function(var) {
-      if (is.numeric(data[[var]])) "numeric" else "text"
+      v <- data[[var]]
+      if (is.numeric(v)) "numeric"
+      else if (is.character(v) && inherits(v, "haven_labelled")) "labelled_text"
+      else "text"
     }, character(1)),
     labels = vapply(var_names, function(var) {
       lbl <- attr(data[[var]], "label", exact = TRUE)
@@ -263,6 +266,23 @@ frequency <- function(data, ..., weights = NULL, sort_frq = "none",
 
 # Helper function: Calculate frequency statistics for a single variable
 calculate_single_frequency <- function(x, w = NULL, sort_frq = "none", show_na = TRUE, show_unused = FALSE) {
+  # Labelled string variable (SPSS A-format, read_spss()): the codes with
+  # their value labels; SPSS user-missing strings are listed as missing
+  # values with their labels, like tagged NAs
+  string_missing <- NULL
+  string_labels <- NULL
+  if (is.character(x) && inherits(x, "haven_labelled")) {
+    miss_vals <- .string_missing_values(x)
+    raw <- as.character(.plain_numeric(x))
+    is_miss <- !is.na(raw) & raw %in% miss_vals
+    if (any(is_miss)) string_missing <- ifelse(is_miss, raw, NA_character_)
+    string_labels <- attr(x, "labels", exact = TRUE)
+    raw[is_miss] <- NA_character_
+    valid_labels <- string_labels[!string_labels %in% miss_vals]
+    x <- raw
+    if (length(valid_labels) > 0L) attr(x, "labels") <- valid_labels
+  }
+
   # Tagged NAs are detected from the values; the na_tag_map only adds their
   # original codes and may be missing (see .tags_in())
   has_tagged_na <- length(.tags_in(x)) > 0L ||
@@ -403,7 +423,10 @@ calculate_single_frequency <- function(x, w = NULL, sort_frq = "none", show_na =
   }
 
   # --- Tagged NA expansion: split single NA row into per-tag rows + total ---
-  if (has_tagged_na && show_na && any(is.na(x))) {
+  if (!is.null(string_missing) && show_na) {
+    result <- .expand_tagged_na_rows(result, x, w, miss_key = string_missing,
+                                     miss_labels = string_labels)
+  } else if (has_tagged_na && show_na && any(is.na(x))) {
     result <- .expand_tagged_na_rows(result, x, w)
   }
 
@@ -420,7 +443,8 @@ calculate_single_frequency <- function(x, w = NULL, sort_frq = "none", show_na =
     if (length(unused_labels) > 0) {
       has_n_eff <- "n_eff" %in% names(result)
       unused_rows <- data.frame(
-        value = as.numeric(unused_labels),
+        value = if (is.character(unused_labels)) unname(unused_labels)
+                else as.numeric(unused_labels),
         label = names(unused_labels),
         freq = 0,
         prc = 0,
@@ -480,7 +504,8 @@ calculate_single_frequency <- function(x, w = NULL, sort_frq = "none", show_na =
 
 # Helper: Expand the single NA row into per-tag rows + a total row
 # Called when tagged NAs are detected (any format: SPSS, Stata, SAS)
-.expand_tagged_na_rows <- function(result, x, w) {
+.expand_tagged_na_rows <- function(result, x, w, miss_key = NULL,
+                                   miss_labels = NULL) {
   labels  <- attr(x, "labels")
   has_n_eff <- "n_eff" %in% names(result)
 
@@ -491,13 +516,17 @@ calculate_single_frequency <- function(x, w = NULL, sort_frq = "none", show_na =
   na_total_freq <- result$freq[na_row_idx]
   na_total_prc  <- result$prc[na_row_idx]
 
-  # Get tags for each NA observation
+  # Get tags for each NA observation. String variables pass their
+  # user-missing values as miss_key (the "tag" is the value itself).
   na_mask <- is.na(x)
-  na_tags <- .na_tags(x[na_mask])
-
-  # Count per tag (unweighted or weighted)
-  unique_tags <- .sort_tags(unique(na_tags[!is.na(na_tags)]),
-                            attr(x, "na_tag_map", exact = TRUE))
+  if (is.null(miss_key)) {
+    na_tags <- .na_tags(x[na_mask])
+    unique_tags <- .sort_tags(unique(na_tags[!is.na(na_tags)]),
+                              attr(x, "na_tag_map", exact = TRUE))
+  } else {
+    na_tags <- miss_key[na_mask]
+    unique_tags <- sort(unique(na_tags[!is.na(na_tags)]))
+  }
 
   # Also handle system NAs (untagged)
   n_system_na <- sum(is.na(na_tags))
@@ -527,7 +556,10 @@ calculate_single_frequency <- function(x, w = NULL, sort_frq = "none", show_na =
 
     # Find label for this tag
     tag_label <- ""
-    if (!is.null(labels)) {
+    if (!is.null(miss_key)) {
+      hit <- match(tag, as.character(miss_labels))
+      if (!is.na(hit)) tag_label <- names(miss_labels)[hit]
+    } else if (!is.null(labels)) {
       na_labels <- labels[is.na(labels)]
       label_tags <- vapply(na_labels, haven::na_tag, character(1))
       match_idx <- which(label_tags == tag)
@@ -537,7 +569,7 @@ calculate_single_frequency <- function(x, w = NULL, sort_frq = "none", show_na =
     }
 
     # Display value: show original missing value code
-    display_val <- .tag_display(tag, x)
+    display_val <- if (is.null(miss_key)) .tag_display(tag, x) else tag
 
     row_data <- data.frame(
       value = NA_real_,
@@ -901,6 +933,8 @@ print.summary.frequency <- function(x, ...) {
     var_label <- x$labels[var]
     print_line(sprintf("\n%s\n", format_variable_name(var, var_label)))
     is_text <- .fre_is_text(x, var)
+    # labelled strings: Label column shown, codes left-aligned as text
+    text_values <- is_text || identical(unname(x$value_types[var]), "labelled_text")
 
     if (x$is_grouped) {
       unique_groups <- unique(x$results[x$groups])
@@ -927,7 +961,8 @@ print.summary.frequency <- function(x, ...) {
         }
         if (show_frequency_table) {
           cat("\n")
-          .print_fre_table(group_results, x$options, digits = digits, is_text = is_text)
+          .print_fre_table(group_results, x$options, digits = digits, is_text = is_text,
+                           text_values = text_values)
         }
       }
     } else {
@@ -939,7 +974,8 @@ print.summary.frequency <- function(x, ...) {
       }
       if (show_frequency_table) {
         cat("\n")
-        .print_fre_table(var_results, x$options, digits = digits, is_text = is_text)
+        .print_fre_table(var_results, x$options, digits = digits, is_text = is_text,
+                         text_values = text_values)
       }
     }
   }
@@ -1013,9 +1049,11 @@ print.summary.frequency <- function(x, ...) {
 #' @param options The frequency object's options
 #' @param digits Decimals of the percentages
 #' @param is_text Categorical text variable (no Label column)
+#' @param text_values Left-align the Value column (text codes)
 #' @param width Console width
 #' @noRd
 .print_fre_table <- function(results, options, digits = 2, is_text = FALSE,
+                             text_values = is_text,
                              width = .output_width()) {
   pct <- function(v) ifelse(is.na(v), "", formatC(v, format = "f", digits = digits))
   cnt <- function(v) ifelse(is.na(v), "", sprintf("%.0f", round(v)))
@@ -1120,7 +1158,7 @@ print.summary.frequency <- function(x, ...) {
     widths["value"] <- max(10L, need, widths[["value"]] - (total_w - width))
   }
 
-  text_col <- c(value = is_text, label = TRUE, n = FALSE, raw = FALSE,
+  text_col <- c(value = text_values, label = TRUE, n = FALSE, raw = FALSE,
                 valid = FALSE, cum = FALSE)
 
   rule <- function() {

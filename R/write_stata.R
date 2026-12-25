@@ -178,6 +178,7 @@ write_stata <- function(data, path, version = 14) {
 
   has_spss_codes <- FALSE
   non_int_labelled <- character(0)
+  string_labelled <- character(0)
 
   for (i in seq_len(ncol(data))) {
     x <- data[[i]]
@@ -186,6 +187,18 @@ write_stata <- function(data, path, version = 14) {
 
     if (!is.null(tag_map) && identical(format, "spss")) {
       has_spss_codes <- TRUE
+    }
+
+    # Stata has value labels and missing values only for numbers: a
+    # labelled string variable is written as plain text
+    if (inherits(x, "haven_labelled") && is.character(x)) {
+      if (length(attr(x, "labels", exact = TRUE)) > 0L ||
+          length(.string_missing_values(x)) > 0L) {
+        string_labelled <- c(string_labelled, names(data)[i])
+      }
+      lbl <- attr(x, "label", exact = TRUE)
+      x <- as.character(.plain_numeric(x))
+      attr(x, "label") <- lbl
     }
 
     # Stata only supports value labels for integer variables.
@@ -212,6 +225,12 @@ write_stata <- function(data, path, version = 14) {
   if (has_spss_codes) {
     cli::cli_alert_info(
       "SPSS numeric missing codes are mapped to Stata extended missing values (.a, .b, ...)."
+    )
+  }
+
+  if (length(string_labelled) > 0L) {
+    cli::cli_alert_info(
+      "Stata stores value labels and missing values only for numeric variables. Wrote {.var {string_labelled}} as plain text."
     )
   }
 

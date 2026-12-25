@@ -73,6 +73,10 @@ SPSS user-missing codes of a \code{haven_labelled_spss} vector (from
 \code{haven::read_sav(user_na = TRUE)}) are missing values, as in
 \code{\link[=read_spss]{read_spss()}}: they become \code{NA}, or levels named by their label with
 \code{drop_na = FALSE}.
+
+String variables with value labels (SPSS string variables read with
+\code{\link[=read_spss]{read_spss()}}) are converted the same way: their text codes are replaced
+by the labels and user-missing strings become \code{NA}.
 \subsection{When to Use This}{
 
 Use \code{to_label()} when you:

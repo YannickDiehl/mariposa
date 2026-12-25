@@ -217,6 +217,21 @@
   as `read_spss()` does. A code such as 9 ("Refused") became a category or
   stayed the number 9.
 
+* SPSS string variables with value labels, as `read_spss()` returns them,
+  work in the label tools and exports:
+  * `to_label()` and `to_character()` replace their codes by the labels.
+    They returned only `NA`, with localized warnings. `to_labelled()` and
+    `write_spss()` restore the string variable from the factor.
+  * `to_numeric()` converts numeric text codes and keeps their labels with
+    `keep_labels = TRUE`.
+  * `frequency()` shows the labels and lists user-missing strings as missing
+    values. It ignored the labels and counted the valid codes as missing.
+  * `write_xlsx()` writes them; it failed. `read_xlsx()` restores labels and
+    user-missing strings.
+  * `write_stata()` says that Stata stores value labels only for numbers and
+    writes them as plain text. The labels were dropped without a word.
+  * `codebook()` lists their type as `lbl+chr`.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

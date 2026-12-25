@@ -1080,7 +1080,10 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
 
   # Convert haven_labelled columns to base types for Excel compatibility
   for (i in seq_len(ncol(df))) {
-    if (inherits(df[[i]], "haven_labelled")) {
+    if (inherits(df[[i]], "haven_labelled") && is.character(df[[i]])) {
+      # labelled string variable: its codes as text
+      df[[i]] <- as.character(.plain_numeric(df[[i]]))
+    } else if (inherits(df[[i]], "haven_labelled")) {
       tag_map <- attr(df[[i]], "na_tag_map")
       if (!is.null(tag_map) && is.numeric(tag_map)) {
         # Preserve original missing codes (-9, -11, etc.) in data cells
@@ -1151,7 +1154,9 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
     tag_map <- attr(x, "na_tag_map", exact = TRUE)
 
     # Determine column type for roundtrip reconstruction
-    col_type <- if (inherits(x, "haven_labelled")) {
+    col_type <- if (inherits(x, "haven_labelled") && is.character(x)) {
+      "haven_labelled_chr"
+    } else if (inherits(x, "haven_labelled")) {
       "haven_labelled"
     } else if (is.factor(x)) {
       "factor"
@@ -1163,6 +1168,24 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
     }
 
     has_content <- FALSE
+
+    # Labelled string variable: valid labels, then the SPSS user-missing
+    # strings (with their labels) as "missing" rows
+    if (identical(col_type, "haven_labelled_chr")) {
+      miss <- .string_missing_values(x)
+      lab_vals <- if (is.null(labels_attr)) character(0) else as.character(labels_attr)
+      lab_names <- if (is.null(labels_attr)) character(0) else names(labels_attr)
+      valid <- !lab_vals %in% miss
+      if (any(valid)) {
+        add_rows(lab_vals[valid], lab_names[valid], "valid")
+        has_content <- TRUE
+      }
+      if (length(miss) > 0L) {
+        add_rows(miss, lab_names[match(miss, lab_vals)], "missing")
+        has_content <- TRUE
+      }
+      labels_attr <- NULL
+    }
 
     # Value labels (non-NA entries, excluding values claimed by na_tag_map)
     if (!is.null(labels_attr)) {

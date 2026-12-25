@@ -61,6 +61,10 @@
 #' [read_spss()]: they become `NA`, or levels named by their label with
 #' `drop_na = FALSE`.
 #'
+#' String variables with value labels (SPSS string variables read with
+#' [read_spss()]) are converted the same way: their text codes are replaced
+#' by the labels and user-missing strings become `NA`.
+#'
 #' ## When to Use This
 #'
 #' Use `to_label()` when you:
@@ -134,11 +138,15 @@ to_label <- function(data, ..., ordered = FALSE, drop_na = TRUE,
   # SPSS user-missing codes are missing types, not categories
   x <- .spss_na_as_tags(x)
 
+  # String variables with value labels (SPSS A-format, read_spss())
+  if (is.character(x) && inherits(x, "haven_labelled")) {
+    return(.to_label_chr(x, ordered, drop_na, drop_unused, add_non_labelled))
+  }
+
   labels <- attr(x, "labels", exact = TRUE)
 
   # No labels: convert to factor using unique values
   if (is.null(labels) || length(labels) == 0L) {
-    if (is.character(x)) return(factor(x))
     return(factor(x))
   }
 
@@ -210,6 +218,89 @@ to_label <- function(data, ..., ordered = FALSE, drop_na = TRUE,
 }
 
 
+#' to_label() for a labelled string variable
+#'
+#' Same rules as for numeric codes: levels ordered by code, codes sharing a
+#' label text stay distinct, SPSS user-missing strings are missing (levels
+#' with drop_na = FALSE), unlabelled values NA unless add_non_labelled. The
+#' "codes" attribute holds the string codes, so to_labelled() and
+#' write_spss() restore the string variable.
+#' @noRd
+.to_label_chr <- function(x, ordered = FALSE, drop_na = TRUE,
+                          drop_unused = FALSE, add_non_labelled = FALSE) {
+  raw <- as.character(.plain_numeric(x))
+  labels <- attr(x, "labels", exact = TRUE)
+  lab_vals <- if (is.null(labels)) character(0) else as.character(unname(labels))
+  lab_names <- if (is.null(labels)) character(0) else names(labels)
+  miss_vals <- .string_missing_values(x)
+
+  is_na_lab <- lab_vals %in% miss_vals
+  valid_vals <- lab_vals[!is_na_lab]
+  valid_names <- lab_names[!is_na_lab]
+  ord <- order(valid_vals)
+  valid_vals <- valid_vals[ord]
+  level_names <- valid_names[ord]
+  dup <- level_names %in% level_names[duplicated(level_names)]
+  level_names[dup] <- paste0(level_names[dup], " (", valid_vals[dup], ")")
+  code_map <- stats::setNames(valid_vals, level_names)
+
+  is_miss <- !is.na(raw) & raw %in% miss_vals
+  mapped <- level_names[match(raw, valid_vals)]
+  mapped[is.na(raw) | is_miss] <- NA_character_
+
+  if (!isTRUE(drop_na) && any(is_na_lab)) {
+    na_vals <- lab_vals[is_na_lab]
+    na_names <- lab_names[is_na_lab]
+    hit <- which(is_miss & raw %in% na_vals)
+    if (length(hit) > 0L) {
+      idx <- match(raw[hit], na_vals)
+      mapped[hit] <- na_names[idx]
+      first <- unique(idx)
+      level_names <- unique(c(level_names, na_names[first]))
+      code_map <- c(code_map, stats::setNames(na_vals[first], na_names[first]))
+    }
+  }
+
+  if (isTRUE(add_non_labelled)) {
+    unl <- is.na(mapped) & !is.na(raw) & !is_miss
+    if (any(unl)) {
+      vals <- sort(unique(raw[unl]))
+      mapped[unl] <- raw[unl]
+      level_names <- c(level_names, vals)
+      code_map <- c(code_map, stats::setNames(vals, vals))
+    }
+  }
+
+  result <- factor(mapped, levels = unique(level_names), ordered = ordered)
+  if (isTRUE(drop_unused)) result <- droplevels(result)
+
+  lv <- levels(result)
+  attr(result, "codes") <- code_map[match(lv, names(code_map))]
+  var_lbl <- attr(x, "label", exact = TRUE)
+  if (!is.null(var_lbl)) attr(result, "label") <- var_lbl
+  result
+}
+
+
+#' SPSS user-missing values of a string variable
+#'
+#' Strings listed in na_values, or inside na_range (compared as text, as
+#' haven does); character(0) for every other vector.
+#' @noRd
+.string_missing_values <- function(x) {
+  if (!is.character(x)) return(character(0))
+  out <- as.character(attr(x, "na_values", exact = TRUE))
+  rng <- attr(x, "na_range", exact = TRUE)
+  if (length(rng) == 2L) {
+    raw <- unique(c(as.character(.plain_numeric(x)),
+                    as.character(attr(x, "labels", exact = TRUE))))
+    raw <- raw[!is.na(raw)]
+    out <- c(out, raw[raw >= rng[1] & raw <= rng[2]])
+  }
+  unique(out)
+}
+
+
 #' Observed valid values of a labelled vector that carry no value label
 #'
 #' These become NA in to_label()/to_character() unless add_non_labelled =
@@ -217,12 +308,31 @@ to_label <- function(data, ..., ordered = FALSE, drop_na = TRUE,
 #' converted by their values and lose nothing: numeric(0).
 #' @noRd
 .unlabelled_values <- function(x) {
+  if (inherits(x, "haven_labelled") && is.character(x)) {
+    labels <- attr(x, "labels", exact = TRUE)
+    lab_vals <- if (is.null(labels)) character(0) else as.character(labels)
+    obs <- .observed_values(x)
+    return(sort(obs[!obs %in% lab_vals]))
+  }
   if (!inherits(x, "haven_labelled") || !is.numeric(x)) return(numeric(0))
   x <- .spss_na_as_tags(x)
   raw <- as.double(.plain_numeric(x))
   labels <- attr(x, "labels", exact = TRUE)
   lab_vals <- if (is.null(labels)) numeric(0) else as.double(.plain_numeric(labels))
   sort(unique(raw[!is.na(raw) & !(raw %in% lab_vals)]))
+}
+
+
+#' Distinct observed valid values (string user-missing values excluded)
+#' @noRd
+.observed_values <- function(x) {
+  raw <- .plain_numeric(x)
+  if (is.character(raw)) {
+    raw <- raw[!is.na(raw) & !raw %in% .string_missing_values(x)]
+    return(unique(raw))
+  }
+  raw <- as.double(raw)
+  unique(raw[!is.na(raw)])
 }
 
 
@@ -254,9 +364,7 @@ to_label <- function(data, ..., ordered = FALSE, drop_na = TRUE,
     if (length(unlab) == 0L) return(FALSE)
     if (!isTRUE(add_non_labelled)) return(TRUE)
     # add_non_labelled: skip only variables without any labelled value
-    raw <- as.double(.plain_numeric(x))
-    n_obs <- length(unique(raw[!is.na(raw)]))
-    length(unlab) == n_obs
+    length(unlab) == length(.observed_values(x))
   }, logical(1))
 
   if (any(skip)) {
@@ -512,6 +620,30 @@ to_numeric <- function(data, ..., use_labels = TRUE, start_at = NULL,
   # SPSS user-missing codes are missing types, as in read_spss()
   x <- .spss_na_as_tags(x)
 
+  # Labelled string variable: its codes as numbers (user-missing strings
+  # are missing); keep_labels keeps the labels of numeric codes
+  if (inherits(x, "haven_labelled") && is.character(x)) {
+    raw <- as.character(.plain_numeric(x))
+    miss <- .string_missing_values(x)
+    raw[raw %in% miss] <- NA_character_
+    result <- .text_to_number(raw)
+    .warn_text_not_numbers(attr(result, "not_numbers"), var_name, call = call)
+    attr(result, "not_numbers") <- NULL
+    labels <- attr(x, "labels", exact = TRUE)
+    if (isTRUE(keep_labels) && length(labels) > 0L) {
+      lab_vals <- suppressWarnings(as.numeric(labels))
+      keep <- !is.na(lab_vals) & !as.character(labels) %in% miss
+      if (any(keep)) {
+        return(haven::labelled(result,
+                               labels = stats::setNames(lab_vals[keep],
+                                                        names(labels)[keep]),
+                               label = var_lbl))
+      }
+    }
+    if (!is.null(var_lbl)) attr(result, "label") <- var_lbl
+    return(result)
+  }
+
   # haven_labelled → extract underlying numeric. Missing types (tagged NAs)
   # become plain NA unless keep_labels = TRUE, which keeps the labelled
   # vector with its value labels and missing-value map (exportable).
@@ -530,6 +662,11 @@ to_numeric <- function(data, ..., use_labels = TRUE, start_at = NULL,
     lvls <- levels(x)
 
     codes <- .factor_codes(x)
+    # String codes (to_label() of a string variable): numbers if they are
+    if (!is.null(codes) && !is.numeric(codes)) {
+      num <- suppressWarnings(as.numeric(codes))
+      codes <- if (anyNA(num)) NULL else stats::setNames(num, names(codes))
+    }
     numeric_lvls <- suppressWarnings(as.numeric(lvls))
     level_vals <- if (!isTRUE(use_labels)) {
       seq_along(lvls)
@@ -734,6 +871,10 @@ to_labelled <- function(data, ..., labels = NULL, label = NULL) {
       # Factor from to_label(): restore the original codes and labels
       vals <- unname(codes)[vals]
       labels <- codes
+      if (is.character(codes)) {
+        # string variable (to_label() of a labelled string)
+        return(haven::labelled(vals, labels = labels, label = var_lbl))
+      }
     } else if (is.null(labels)) {
       labels <- stats::setNames(seq_along(lvls), lvls)
     }

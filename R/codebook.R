@@ -15,7 +15,8 @@
 .classify_type <- function(x) {
   if (inherits(x, "haven_labelled")) {
     storage <- typeof(x)
-    type_short <- paste0("lbl+", if (storage == "double") "dbl" else "int")
+    type_short <- paste0("lbl+", switch(storage, double = "dbl",
+                                        character = "chr", "int"))
     type <- paste0("haven_labelled<", storage, ">")
   } else if (is.ordered(x)) {
     type_short <- paste0("ord(", length(levels(x)), ")")

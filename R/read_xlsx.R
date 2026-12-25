@@ -259,6 +259,10 @@ read_xlsx <- function(path, sheet = NULL, labels = TRUE,
       n_labelled <- n_labelled + 1L
       if (result$has_tagged) n_tagged <- n_tagged + 1L
 
+    } else if (col_type == "haven_labelled_chr") {
+      data[[var_name]] <- .reconstruct_labelled_chr(col, meta)
+      n_labelled <- n_labelled + 1L
+
     } else if (col_type == "factor") {
       data[[var_name]] <- .reconstruct_factor(col, meta)
       n_factors <- n_factors + 1L
@@ -285,6 +289,42 @@ read_xlsx <- function(path, sheet = NULL, labels = TRUE,
   }
 
   data
+}
+
+
+#' Labelled string variable from the Labels sheet
+#'
+#' Valid rows are the value labels; "missing" rows are the SPSS
+#' user-missing strings, restored as haven_labelled_spss (the form of
+#' haven::read_sav(user_na = TRUE); mariposa's functions treat them as
+#' missing).
+#' @noRd
+.reconstruct_labelled_chr <- function(col, meta) {
+  if (!requireNamespace("haven", quietly = TRUE)) return(col)
+  val <- function(v) {
+    v <- as.character(v)
+    v[is.na(v)] <- ""
+    v
+  }
+  txt <- if (is.character(col)) col else {
+    out <- as.character(col)
+    out[is.na(col)] <- NA_character_
+    out
+  }
+  rows <- rbind(meta$valid, meta$missing)
+  lbl <- rows$Value_Label
+  keep <- !is.na(lbl)
+  labels <- stats::setNames(val(rows$Value)[keep], lbl[keep])
+  labels <- labels[!duplicated(labels)]
+  if (length(labels) == 0L) labels <- NULL
+  var_label <- if (nzchar(meta$variable_label)) meta$variable_label else NULL
+  miss <- unique(val(meta$missing$Value))
+  if (length(miss) > 0L) {
+    haven::labelled_spss(txt, labels = labels, na_values = miss,
+                         label = var_label)
+  } else {
+    haven::labelled(txt, labels = labels, label = var_label)
+  }
 }
 
 
