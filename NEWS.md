@@ -31,23 +31,6 @@
   # 0.7.6: n = 2115 for all three, as in SPSS
   ```
 
-## New features
-
-* `set_na()` lets you choose the tag of each missing code by naming it:
-  `set_na(data, trust = c(a = 97, b = 98, z = 99))`. The same type of missing
-  value can so have the same tag in variables, surveys or waves that use
-  different codes. Codes that already have a tag, for example from
-  `read_spss()`, get the new one (#24).
-
-* `mann_whitney()` reports the exact p-value SPSS prints for small samples,
-  "Exact Sig. [2*(1-tailed Sig.)]", as `p_exact`. With `exact = TRUE`,
-  `mann_whitney()` and `wilcoxon_test()` also compute the exact test of SPSS
-  `/METHOD=EXACT`: exact two- and one-tailed significance and the point
-  probability (`p_exact_2sided`, `p_exact_1sided`, `p_point`), exact also
-  with ties. `summary()` shows them below the test table. With 3 + 3 cases
-  the asymptotic p is .050, the exact one .100.
-## Breaking changes
-
 * Weighted `factorial_anova()` and `ancova()` now follow SPSS UNIANOVA under
   `WEIGHT BY`: each case weight is rounded to a whole number and counted as
   a frequency. N is the sum of the rounded weights, the error degrees of
@@ -69,6 +52,21 @@
   # now:    Error df 4112, region F = 0.575, cell N Male/East 406 (as SPSS)
   ```
 
+## New features
+
+* `set_na()` lets you choose the tag of each missing code by naming it:
+  `set_na(data, trust = c(a = 97, b = 98, z = 99))`. The same type of missing
+  value can so have the same tag in variables, surveys or waves that use
+  different codes. Codes that already have a tag, for example from
+  `read_spss()`, get the new one (#24).
+
+* `mann_whitney()` reports the exact p-value SPSS prints for small samples,
+  "Exact Sig. [2*(1-tailed Sig.)]", as `p_exact`. With `exact = TRUE`,
+  `mann_whitney()` and `wilcoxon_test()` also compute the exact test of SPSS
+  `/METHOD=EXACT`: exact two- and one-tailed significance and the point
+  probability (`p_exact_2sided`, `p_exact_1sided`, `p_point`), exact also
+  with ties. `summary()` shows them below the test table. With 3 + 3 cases
+  the asymptotic p is .050, the exact one .100.
 ## Bug fixes
 
 * `tukey_test()` and `scheffe_test()` after `factorial_anova()` use the error
