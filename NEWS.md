@@ -241,6 +241,13 @@
 * `write_spss()`, `write_stata()`, `write_xpt()` and `write_xlsx()` say so
   when the directory cannot be written to, instead of failing on a
   temporary file name.
+* `logistic_regression()`: the Hosmer-Lemeshow test groups the cases as SPSS
+  does and gives the same chi-square, df and p-value. Cases with the same
+  predicted probability stay in one group and weighted data are grouped by
+  the sum of the weights. The test depended on the row order of the data
+  (p = .829 or p = .029 for the same model). `summary()` now also prints
+  the contingency table of the test, which is stored in
+  `$hosmer_lemeshow$table`.
 
 # mariposa 0.7.5
 

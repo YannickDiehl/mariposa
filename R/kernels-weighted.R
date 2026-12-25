@@ -603,3 +603,63 @@
 .w_regwgt_levene_dev <- function(dev, w) {
   sqrt(w) * abs(dev)
 }
+
+# ============================================================================
+# LOGISTIC REGRESSION (logistic_regression())
+# ============================================================================
+
+#' Hosmer-Lemeshow groups and contingency table (SPSS LOGISTIC REGRESSION)
+#'
+#' SPSS's grouping rule, reconstructed from SPSS 32 output: cases are sorted
+#' by the predicted probability P(Y = 1); cases with identical probabilities
+#' form one block that is never split. With W the sum of the weights (the
+#' number of cases without weights) the target group size is
+#' T = W / 10 rounded half up. Walking the blocks with the running weight S
+#' of the current group, a block of weight b joins the group if the group is
+#' empty or S + b / 2 <= T; otherwise it opens a new group. There are at most
+#' `n_groups` groups: the last one takes all remaining blocks. Observed and
+#' expected counts are weighted sums. Cases with a weight of zero take no
+#' part (SPSS leaves them out of the analysis). The result depends only on
+#' the data, not on the row order.
+#'
+#' @param y Observed outcome coded 0/1
+#' @param p Predicted probabilities P(Y = 1)
+#' @param w Frequency weights (NULL: every case counts once)
+#' @param n_groups Maximum number of groups (SPSS: 10)
+#' @return A data frame with one row per group: group, observed_0,
+#'   expected_0, observed_1, expected_1, total
+#' @noRd
+.w_hosmer_lemeshow_table <- function(y, p, w = NULL, n_groups = 10) {
+  if (is.null(w)) w <- rep(1, length(y))
+  keep <- w > 0
+  y <- y[keep]
+  p <- p[keep]
+  w <- w[keep]
+  o <- order(p)
+  y <- y[o]
+  p <- p[o]
+  w <- w[o]
+  # Blocks of identical predicted probabilities
+  block <- cumsum(c(TRUE, p[-1L] != p[-length(p)]))
+  block_w <- as.numeric(rowsum(w, block, reorder = FALSE))
+  target <- floor(sum(w) / n_groups + 0.5)
+  block_grp <- integer(length(block_w))
+  g <- 1L
+  s <- 0
+  for (k in seq_along(block_w)) {
+    if (s > 0 && s + block_w[k] / 2 > target && g < n_groups) {
+      g <- g + 1L
+      s <- 0
+    }
+    block_grp[k] <- g
+    s <- s + block_w[k]
+  }
+  grp <- block_grp[block]
+  total <- as.numeric(rowsum(w, grp, reorder = FALSE))
+  obs_1 <- as.numeric(rowsum(w * y, grp, reorder = FALSE))
+  exp_1 <- as.numeric(rowsum(w * p, grp, reorder = FALSE))
+  data.frame(group = seq_along(total),
+             observed_0 = total - obs_1, expected_0 = total - exp_1,
+             observed_1 = obs_1, expected_1 = exp_1,
+             total = total)
+}

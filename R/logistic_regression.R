@@ -53,7 +53,8 @@
 #'   \item{model_summary}{List with minus2LL, cox_snell_r2, nagelkerke_r2, mcfadden_r2}
 #'   \item{omnibus_test}{List with chi_sq, df, p for overall model test}
 #'   \item{classification}{List with table, overall_pct, pct_correct_0, pct_correct_1}
-#'   \item{hosmer_lemeshow}{List with chi_sq, df, p (goodness-of-fit test)}
+#'   \item{hosmer_lemeshow}{List with chi_sq, df, p (goodness-of-fit test) and
+#'     table (its contingency table: observed and expected counts per group)}
 #'   \item{dv_encoding}{Tibble Original -> Internal (0/1) of the outcome
 #'     categories (SPSS "Dependent Variable Encoding")}
 #'   \item{n}{Sample size (listwise complete cases; weighted N when weighted)}
@@ -706,58 +707,35 @@ logistic_regression <- function(data, formula = NULL,
 # HOSMER-LEMESHOW TEST
 # ============================================================================
 
-#' Hosmer-Lemeshow goodness-of-fit test
+#' Hosmer-Lemeshow goodness-of-fit test (SPSS LOGISTIC REGRESSION /PRINT=GOODFIT)
+#'
+#' Groups and contingency table from .w_hosmer_lemeshow_table() (SPSS's
+#' grouping rule, see R/kernels-weighted.R); chi-square over all cells of
+#' the table, df = number of groups - 2. With fewer than three groups (a
+#' model with very few distinct predicted probabilities) there is no test:
+#' df = 0 and the p-value is NA.
 #' @noRd
 .hosmer_lemeshow_test <- function(observed, predicted, weights_vec = NULL,
-                                 n_groups = 10) {
-  # Sort by predicted probability
-  ord <- order(predicted)
-  predicted <- predicted[ord]
-  observed <- observed[ord]
-  if (!is.null(weights_vec)) {
-    weights_vec <- weights_vec[ord]
+                                  n_groups = 10) {
+  tab <- .w_hosmer_lemeshow_table(observed, predicted, weights_vec, n_groups)
+  obs <- c(tab$observed_0, tab$observed_1)
+  expd <- c(tab$expected_0, tab$expected_1)
+  # A cell with expected count 0 (probabilities of exactly 0 or 1) adds
+  # nothing when its observed count is 0 as well
+  cells <- expd > 0
+  chi_sq <- sum((obs[cells] - expd[cells])^2 / expd[cells])
+  hl_df <- max(nrow(tab) - 2L, 0L)
+  hl_p <- if (hl_df > 0) {
+    stats::pchisq(chi_sq, df = hl_df, lower.tail = FALSE)
+  } else {
+    NA_real_
   }
-
-  n <- length(predicted)
-  # Create groups based on deciles of predicted probabilities
-  group_size <- ceiling(n / n_groups)
-  groups <- rep(seq_len(n_groups), each = group_size)[seq_len(n)]
-
-  chi_sq <- 0
-  actual_groups <- 0
-
-  for (g in unique(groups)) {
-    idx <- groups == g
-    if (!is.null(weights_vec)) {
-      w <- weights_vec[idx]
-      n_g <- sum(w)
-      obs_events <- sum(w[observed[idx] == 1])
-      exp_events <- sum(w * predicted[idx])
-    } else {
-      n_g <- sum(idx)
-      obs_events <- sum(observed[idx])
-      exp_events <- sum(predicted[idx])
-    }
-
-    exp_nonevents <- n_g - exp_events
-
-    # Avoid division by zero
-    if (exp_events > 0 && exp_nonevents > 0) {
-      chi_sq <- chi_sq +
-        (obs_events - exp_events)^2 / exp_events +
-        ((n_g - obs_events) - exp_nonevents)^2 / exp_nonevents
-      actual_groups <- actual_groups + 1
-    }
-  }
-
-  hl_df <- actual_groups - 2
-  if (hl_df < 1) hl_df <- 1
-  hl_p <- stats::pchisq(chi_sq, df = hl_df, lower.tail = FALSE)
 
   list(
     chi_sq = chi_sq,
     df = hl_df,
-    p = hl_p
+    p = hl_p,
+    table = tibble::as_tibble(tab)
   )
 }
 
@@ -953,7 +931,7 @@ print.summary.logistic_regression <- function(x, ...) {
 
   if (show_hl) {
     cat("\n")
-    .print_hosmer_lemeshow(x$hosmer_lemeshow, digits)
+    .print_hosmer_lemeshow(x$hosmer_lemeshow, digits, x$dv_labels)
   }
 
   if (show_class) {
@@ -1018,7 +996,7 @@ print.summary.logistic_regression <- function(x, ...) {
 
     if (show_hl) {
       cat("\n")
-      .print_hosmer_lemeshow(grp$hosmer_lemeshow, digits)
+      .print_hosmer_lemeshow(grp$hosmer_lemeshow, digits, x$dv_labels)
     }
 
     if (show_class) {
@@ -1075,7 +1053,7 @@ print.summary.logistic_regression <- function(x, ...) {
 
 #' Print Hosmer-Lemeshow test
 #' @noRd
-.print_hosmer_lemeshow <- function(hl, digits = 3) {
+.print_hosmer_lemeshow <- function(hl, digits = 3, labels = c("0", "1")) {
   cat("  Hosmer and Lemeshow Test\n")
   tab <- data.frame(
     step = "",
@@ -1086,6 +1064,37 @@ print.summary.logistic_regression <- function(x, ...) {
   )
   print_stat_table(tab, col_labels = c(step = "", chi = "Chi-square",
                                        dfv = "df", pv = "Sig."))
+  if (!is.null(hl$table) && nrow(hl$table) > 0) {
+    cat("\n")
+    .print_hl_contingency(hl$table, labels, digits)
+  }
+}
+
+
+#' Print the contingency table of the Hosmer-Lemeshow test (SPSS)
+#'
+#' One row per group; observed and expected counts per outcome category.
+#' Observed counts and totals are shown as whole numbers (as SPSS shows
+#' them, also for weighted data).
+#' @noRd
+.print_hl_contingency <- function(tab, labels = c("0", "1"), digits = 3) {
+  labels <- labels %||% c("0", "1")
+  cat("  Contingency Table for Hosmer and Lemeshow Test\n")
+  out <- data.frame(
+    grp = as.character(tab$group),
+    o0 = .fmt_n(tab$observed_0),
+    e0 = formatC(tab$expected_0, format = "f", digits = digits),
+    o1 = .fmt_n(tab$observed_1),
+    e1 = formatC(tab$expected_1, format = "f", digits = digits),
+    tot = .fmt_n(tab$total),
+    stringsAsFactors = FALSE
+  )
+  print_stat_table(out, col_labels = c(
+    grp = "Group",
+    o0 = paste(labels[1], "Observed"), e0 = paste(labels[1], "Expected"),
+    o1 = paste(labels[2], "Observed"), e1 = paste(labels[2], "Expected"),
+    tot = "Total"
+  ))
 }
 
 

@@ -63,7 +63,8 @@ For ungrouped data, an object of class
 \item{model_summary}{List with minus2LL, cox_snell_r2, nagelkerke_r2, mcfadden_r2}
 \item{omnibus_test}{List with chi_sq, df, p for overall model test}
 \item{classification}{List with table, overall_pct, pct_correct_0, pct_correct_1}
-\item{hosmer_lemeshow}{List with chi_sq, df, p (goodness-of-fit test)}
+\item{hosmer_lemeshow}{List with chi_sq, df, p (goodness-of-fit test) and
+table (its contingency table: observed and expected counts per group)}
 \item{dv_encoding}{Tibble Original -> Internal (0/1) of the outcome
 categories (SPSS "Dependent Variable Encoding")}
 \item{n}{Sample size (listwise complete cases; weighted N when weighted)}
