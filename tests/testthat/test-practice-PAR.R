@@ -677,9 +677,9 @@ test_that("PAR-04: factorial_anova() and ancova() honour group_by()", {
 
   # weighting semantics per group are those of the ungrouped call
   fw <- factorial_anova(g, dv = life_satisfaction, between = c(gender, education),
-                        weights = sampling_weight)
+                        weights = sampling_weight * 2)
   east_w <- factorial_anova(east_d, dv = life_satisfaction,
-                            between = c(gender, education), weights = sampling_weight)
+                            between = c(gender, education), weights = sampling_weight * 2)
   expect_equal(fw$anova_table$f[fw$anova_table$region == "East"], east_w$anova_table$f)
 
   tk <- tukey_test(fa)

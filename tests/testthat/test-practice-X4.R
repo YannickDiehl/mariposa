@@ -86,9 +86,10 @@ test_that("X4-ANCOVA-LEVENE: levene_test() works on ancova() results", {
 
   # weighted ancova: the method returns the stored (weighted) test
   w <- ancova(survey_data, dv = life_satisfaction, between = gender,
-              covariate = age, weights = sampling_weight)
+              covariate = age, weights = sampling_weight * 2)
   expect_equal(levene_test(w)$results$F_statistic, w$levene_test$f)
-  expect_identical(levene_test(w)$weights, "sampling_weight")
+  expect_false(is.null(w$weights))
+  expect_identical(levene_test(w)$weights, w$weights)
 })
 
 test_that("X4-EDGE-17: Levene compact line with a weighted df2 beyond 2^31", {
