@@ -42,8 +42,10 @@ The script
 
 One file at a time; do not start two runs in parallel. A full run takes about
 ten minutes. Afterwards check `git diff tests/spss_reference/outputs`: apart
-from the `Notes` tables of the newer outputs (time stamps), nothing should
-change unless the data, the syntax or SPSS changed.
+from the `Notes` tables of the 2026-12-25 outputs (time stamps; from another
+checkout also the wrapped data path), nothing should change unless the data,
+the syntax or SPSS changed. A full run on 2026-12-25 reproduced every other
+output byte for byte.
 
 ## Conventions of the syntax files
 
