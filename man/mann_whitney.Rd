@@ -58,7 +58,7 @@ Test results showing whether groups differ, including:
 \item U and W statistics (test statistics)
 \item Z-score and p-value (are groups different?)
 \item \code{p_exact}: for small samples the exact p-value SPSS always prints
-("Exact Sig. \link{2*(1-tailed Sig.)}"), otherwise \code{NA}
+(\code{"Exact Sig. [2*(1-tailed Sig.)]"}), otherwise \code{NA}
 \item With \code{exact = TRUE}: \code{p_exact_2sided}, \code{p_exact_1sided}
 and \code{p_point} (point probability)
 \item Effect size r (\code{r_effect}, how big is the difference?)
@@ -149,7 +149,7 @@ Use Mann-Whitney test when:
 The p-value in \code{p_value} uses the normal approximation, as SPSS's
 "Asymp. Sig.". For small samples (\eqn{n_1 n_2 \le 400} and
 \eqn{n_1 n_2 / 2 + \min(n_1, n_2) \le 220}) SPSS also prints the exact
-p-value "Exact Sig. \link{2*(1-tailed Sig.)}": twice the probability of a U as
+p-value \code{"Exact Sig. [2*(1-tailed Sig.)]"}: twice the probability of a U as
 small as the observed one, from the distribution of U without ties (SPSS
 notes "Not corrected for ties"). \code{mann_whitney()} reports it as
 \code{p_exact}; with a one-sided \code{alternative} it is the one tail.
