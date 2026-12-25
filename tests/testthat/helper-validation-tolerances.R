@@ -294,6 +294,30 @@ assert_spss_count <- function(actual, expected, label) {
 
 
 # ------------------------------------------------------------------------
+# assert_spss_printed() — compare with a value as SPSS printed it
+# ------------------------------------------------------------------------
+#' Assert a value against the string SPSS printed
+#'
+#' Display tier with the printed number of decimals ("3.20" -> 2, "1406" ->
+#' 0). SPSS prints "." for a system-missing value; mariposa must then give
+#' NA. Use `what = "p_value"` for significances (Display tier allows one
+#' full unit of the last decimal for them, see assert_spss()).
+#' @keywords internal
+assert_spss_printed <- function(actual, printed, label, what = NULL) {
+  printed <- trimws(printed)
+  if (identical(printed, ".")) {
+    testthat::skip_on_cran()
+    testthat::expect_true(is.na(actual),
+                          label = sprintf("[%s] SPSS prints '.', mariposa NA", label))
+    return(invisible(TRUE))
+  }
+  dp <- if (grepl(".", printed, fixed = TRUE)) nchar(sub("^[^.]*[.]", "", printed)) else 0L
+  assert_spss(as.numeric(actual), as.numeric(printed), tier = "display",
+              precision = dp, what = what, label = label)
+}
+
+
+# ------------------------------------------------------------------------
 # Self-check: tier validation on source
 # ------------------------------------------------------------------------
 # Run inside the test session to catch registry typos before tests start.
