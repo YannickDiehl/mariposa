@@ -21,7 +21,8 @@
 # Asserted per SPSS row (Independent Samples Test: both the equal-variance
 # and the Welch row; One-Sample Test and One-Sample Statistics):
 #   t, df, one- and two-sided Sig., Mean Difference, Std. Error Difference,
-#   CI bounds; N, Mean, SD, SE of the mean (one-sample); the headline
+#   CI bounds; N, Mean, SD, SE of the mean (One-Sample Statistics and the
+#   Group Statistics of every two-sample test); the headline
 #   columns of $results (Welch row by default); the one-sided p through
 #   mariposa's own alternative = "less" / "greater" path.
 #
@@ -1224,4 +1225,241 @@ test_that("Hedges' correction uses the exact gamma-function factor", {
   expect_equal(r$hedges_g, r$cohens_d * J, tolerance = 1e-12)
   # Glass's delta: SD of the second group
   expect_equal(r$glass_delta, r$mean_diff / sd(d$y[d$g == "b"]), tolerance = 1e-12)
+})
+
+# =============================================================================
+# GROUP STATISTICS (SPSS Statistics 32 prints them for every two-sample run)
+# =============================================================================
+# N, Mean, Std. Deviation and Std. Error Mean per gender, for every
+# independent-samples test in t_test_output.txt (Tests 1b-1d, 2b-2d, 3a-3c,
+# 4a-4c, 6, 7a-7b; 7a/7b repeat 1b with other CI levels). `dp` = decimals
+# SPSS printed for mean, sd, se. Weighted N is the sum of weights, which
+# SPSS prints rounded: Display precision 0 (Charter §5).
+spss_group_stats <- list(
+  `1b` = list(weighted = FALSE, grouped = FALSE, rows = list(
+    list(variable = "life_satisfaction", group = "Male", dp = c(2, 3, 3),
+         n = 1149, mean = 3.60, sd = 1.165, se = 0.034  # t_test_output.txt:28
+    ),
+    list(variable = "life_satisfaction", group = "Female", dp = c(2, 3, 3),
+         n = 1272, mean = 3.65, sd = 1.142, se = 0.032  # t_test_output.txt:29
+    )
+  )),
+  `1c` = list(weighted = FALSE, grouped = FALSE, rows = list(
+    list(variable = "income", group = "Male", dp = c(4, 5, 5),
+         n = 1046, mean = 3776.0038, sd = 1430.04925, se = 44.21658  # t_test_output.txt:47
+    ),
+    list(variable = "income", group = "Female", dp = c(4, 5, 5),
+         n = 1140, mean = 3733.6842, sd = 1435.65121, se = 42.52032  # t_test_output.txt:48
+    )
+  )),
+  `1d` = list(weighted = FALSE, grouped = FALSE, rows = list(
+    list(variable = "age", group = "Male", dp = c(4, 5, 5),
+         n = 1194, mean = 50.4682, sd = 17.15931, se = 0.49659  # t_test_output.txt:66
+    ),
+    list(variable = "age", group = "Female", dp = c(4, 5, 5),
+         n = 1306, mean = 50.6240, sd = 16.81293, se = 0.46523  # t_test_output.txt:67
+    )
+  )),
+  `2b` = list(weighted = TRUE, grouped = FALSE, rows = list(
+    list(variable = "life_satisfaction", group = "Male", dp = c(2, 3, 3),
+         n = 1149, mean = 3.60, sd = 1.165, se = 0.034  # t_test_output.txt:104
+    ),
+    list(variable = "life_satisfaction", group = "Female", dp = c(2, 3, 3),
+         n = 1287, mean = 3.65, sd = 1.141, se = 0.032  # t_test_output.txt:105
+    )
+  )),
+  `2c` = list(weighted = TRUE, grouped = FALSE, rows = list(
+    list(variable = "income", group = "Male", dp = c(4, 5, 5),
+         n = 1048, mean = 3766.9992, sd = 1424.55589, se = 44.00713  # t_test_output.txt:123
+    ),
+    list(variable = "income", group = "Female", dp = c(4, 5, 5),
+         n = 1153, mean = 3721.3795, sd = 1423.69881, se = 41.92691  # t_test_output.txt:124
+    )
+  )),
+  `2d` = list(weighted = TRUE, grouped = FALSE, rows = list(
+    list(variable = "age", group = "Male", dp = c(4, 5, 5),
+         n = 1195, mean = 50.5640, sd = 17.17726, se = 0.49698  # t_test_output.txt:142
+    ),
+    list(variable = "age", group = "Female", dp = c(4, 5, 5),
+         n = 1321, mean = 50.4696, sd = 17.00529, se = 0.46780  # t_test_output.txt:143
+    )
+  )),
+  `3a` = list(weighted = FALSE, grouped = TRUE, rows = list(
+    list(variable = "life_satisfaction", region = "East", group = "Male", dp = c(2, 3, 3),
+         n = 228, mean = 3.65, sd = 1.209, se = 0.080  # t_test_output.txt:163
+    ),
+    list(variable = "life_satisfaction", region = "East", group = "Female", dp = c(2, 3, 3),
+         n = 237, mean = 3.59, sd = 1.206, se = 0.078  # t_test_output.txt:164
+    ),
+    list(variable = "life_satisfaction", region = "West", group = "Male", dp = c(2, 3, 3),
+         n = 921, mean = 3.59, sd = 1.154, se = 0.038  # t_test_output.txt:165
+    ),
+    list(variable = "life_satisfaction", region = "West", group = "Female", dp = c(2, 3, 3),
+         n = 1035, mean = 3.67, sd = 1.127, se = 0.035  # t_test_output.txt:166
+    )
+  )),
+  `3b` = list(weighted = FALSE, grouped = TRUE, rows = list(
+    list(variable = "income", region = "East", group = "Male", dp = c(4, 5, 5),
+         n = 207, mean = 3851.2077, sd = 1466.48182, se = 101.92753  # t_test_output.txt:186
+    ),
+    list(variable = "income", region = "East", group = "Female", dp = c(4, 5, 5),
+         n = 222, mean = 3660.3604, sd = 1304.90056, se = 87.57919  # t_test_output.txt:187
+    ),
+    list(variable = "income", region = "West", group = "Male", dp = c(4, 5, 5),
+         n = 839, mean = 3757.4493, sd = 1421.19607, se = 49.06514  # t_test_output.txt:188
+    ),
+    list(variable = "income", region = "West", group = "Female", dp = c(4, 5, 5),
+         n = 918, mean = 3751.4161, sd = 1465.63438, se = 48.37314  # t_test_output.txt:189
+    )
+  )),
+  `3c` = list(weighted = FALSE, grouped = TRUE, rows = list(
+    list(variable = "age", region = "East", group = "Male", dp = c(4, 5, 5),
+         n = 238, mean = 51.1092, sd = 18.04322, se = 1.16957  # t_test_output.txt:209
+    ),
+    list(variable = "age", region = "East", group = "Female", dp = c(4, 5, 5),
+         n = 247, mean = 52.5992, sd = 16.80245, se = 1.06911  # t_test_output.txt:210
+    ),
+    list(variable = "age", region = "West", group = "Male", dp = c(4, 5, 5),
+         n = 956, mean = 50.3086, sd = 16.93814, se = 0.54782  # t_test_output.txt:211
+    ),
+    list(variable = "age", region = "West", group = "Female", dp = c(4, 5, 5),
+         n = 1059, mean = 50.1634, sd = 16.78989, se = 0.51594  # t_test_output.txt:212
+    )
+  )),
+  `4a` = list(weighted = TRUE, grouped = TRUE, rows = list(
+    list(variable = "life_satisfaction", region = "East", group = "Male", dp = c(2, 3, 3),
+         n = 239, mean = 3.66, sd = 1.209, se = 0.078  # t_test_output.txt:234
+    ),
+    list(variable = "life_satisfaction", region = "East", group = "Female", dp = c(2, 3, 3),
+         n = 249, mean = 3.59, sd = 1.199, se = 0.076  # t_test_output.txt:235
+    ),
+    list(variable = "life_satisfaction", region = "West", group = "Male", dp = c(2, 3, 3),
+         n = 911, mean = 3.58, sd = 1.153, se = 0.038  # t_test_output.txt:236
+    ),
+    list(variable = "life_satisfaction", region = "West", group = "Female", dp = c(2, 3, 3),
+         n = 1038, mean = 3.66, sd = 1.126, se = 0.035  # t_test_output.txt:237
+    )
+  )),
+  `4b` = list(weighted = TRUE, grouped = TRUE, rows = list(
+    list(variable = "income", region = "East", group = "Male", dp = c(4, 5, 5),
+         n = 218, mean = 3873.9939, sd = 1477.87865, se = 100.13886  # t_test_output.txt:257
+    ),
+    list(variable = "income", region = "East", group = "Female", dp = c(4, 5, 5),
+         n = 232, mean = 3654.1677, sd = 1292.68317, se = 84.92590  # t_test_output.txt:258
+    ),
+    list(variable = "income", region = "West", group = "Male", dp = c(4, 5, 5),
+         n = 830, mean = 3738.9244, sd = 1409.80091, se = 48.93266  # t_test_output.txt:259
+    ),
+    list(variable = "income", region = "West", group = "Female", dp = c(4, 5, 5),
+         n = 921, mean = 3738.2806, sd = 1454.95708, se = 47.93289  # t_test_output.txt:260
+    )
+  )),
+  `4c` = list(weighted = TRUE, grouped = TRUE, rows = list(
+    list(variable = "age", region = "East", group = "Male", dp = c(4, 5, 5),
+         n = 249, mean = 51.7449, sd = 18.11707, se = 1.14707  # t_test_output.txt:280
+    ),
+    list(variable = "age", region = "East", group = "Female", dp = c(4, 5, 5),
+         n = 260, mean = 52.7899, sd = 17.09863, se = 1.06128  # t_test_output.txt:281
+    ),
+    list(variable = "age", region = "West", group = "Male", dp = c(4, 5, 5),
+         n = 945, mean = 50.2523, sd = 16.91676, se = 0.55025  # t_test_output.txt:282
+    ),
+    list(variable = "age", region = "West", group = "Female", dp = c(4, 5, 5),
+         n = 1062, mean = 49.9024, sd = 16.94217, se = 0.51991  # t_test_output.txt:283
+    )
+  )),
+  `6` = list(weighted = FALSE, grouped = FALSE, rows = list(
+    list(variable = "life_satisfaction", group = "Male", dp = c(2, 3, 3),
+         n = 1149, mean = 3.60, sd = 1.165, se = 0.034  # t_test_output.txt:339
+    ),
+    list(variable = "life_satisfaction", group = "Female", dp = c(2, 3, 3),
+         n = 1272, mean = 3.65, sd = 1.142, se = 0.032  # t_test_output.txt:340
+    ),
+    list(variable = "income", group = "Male", dp = c(4, 5, 5),
+         n = 1046, mean = 3776.0038, sd = 1430.04925, se = 44.21658  # t_test_output.txt:341
+    ),
+    list(variable = "income", group = "Female", dp = c(4, 5, 5),
+         n = 1140, mean = 3733.6842, sd = 1435.65121, se = 42.52032  # t_test_output.txt:342
+    ),
+    list(variable = "age", group = "Male", dp = c(4, 5, 5),
+         n = 1194, mean = 50.4682, sd = 17.15931, se = 0.49659  # t_test_output.txt:343
+    ),
+    list(variable = "age", group = "Female", dp = c(4, 5, 5),
+         n = 1306, mean = 50.6240, sd = 16.81293, se = 0.46523  # t_test_output.txt:344
+    ),
+    list(variable = "trust_government", group = "Male", dp = c(2, 3, 3),
+         n = 1123, mean = 2.60, sd = 1.185, se = 0.035  # t_test_output.txt:345
+    ),
+    list(variable = "trust_government", group = "Female", dp = c(2, 3, 3),
+         n = 1231, mean = 2.64, sd = 1.143, se = 0.033  # t_test_output.txt:346
+    ),
+    list(variable = "trust_media", group = "Male", dp = c(2, 3, 3),
+         n = 1129, mean = 2.40, sd = 1.166, se = 0.035  # t_test_output.txt:347
+    ),
+    list(variable = "trust_media", group = "Female", dp = c(2, 3, 3),
+         n = 1238, mean = 2.50, sd = 1.159, se = 0.033  # t_test_output.txt:348
+    ),
+    list(variable = "trust_science", group = "Male", dp = c(2, 3, 3),
+         n = 1142, mean = 3.61, sd = 1.051, se = 0.031  # t_test_output.txt:349
+    ),
+    list(variable = "trust_science", group = "Female", dp = c(2, 3, 3),
+         n = 1256, mean = 3.67, sd = 1.006, se = 0.028  # t_test_output.txt:350
+    )
+  )),
+  `7a` = list(weighted = FALSE, grouped = FALSE, rows = list(
+    list(variable = "life_satisfaction", group = "Male", dp = c(2, 3, 3),
+         n = 1149, mean = 3.60, sd = 1.165, se = 0.034  # t_test_output.txt:378
+    ),
+    list(variable = "life_satisfaction", group = "Female", dp = c(2, 3, 3),
+         n = 1272, mean = 3.65, sd = 1.142, se = 0.032  # t_test_output.txt:379
+    )
+  )),
+  `7b` = list(weighted = FALSE, grouped = FALSE, rows = list(
+    list(variable = "life_satisfaction", group = "Male", dp = c(2, 3, 3),
+         n = 1149, mean = 3.60, sd = 1.165, se = 0.034  # t_test_output.txt:397
+    ),
+    list(variable = "life_satisfaction", group = "Female", dp = c(2, 3, 3),
+         n = 1272, mean = 3.65, sd = 1.142, se = 0.032  # t_test_output.txt:398
+    )
+  ))
+)
+
+assert_group_stats_row <- function(res, ref, weighted, label) {
+  gs <- res$group_stats[[1]]
+  st <- if (identical(gs$group1$name, ref$group)) gs$group1 else gs$group2
+  expect_identical(st$name, ref$group, label = sprintf("%s group name", label))
+  if (weighted) {
+    assert_spss(st$n, ref$n, tier = "display", precision = 0,
+                label = sprintf("%s N", label))
+  } else {
+    assert_spss_count(st$n, ref$n, label = sprintf("%s N", label))
+  }
+  assert_spss(st$mean, ref$mean, tier = "display", precision = ref$dp[1],
+              label = sprintf("%s Mean", label))
+  assert_spss(st$sd, ref$sd, tier = "display", precision = ref$dp[2],
+              label = sprintf("%s Std. Deviation", label))
+  assert_spss(st$se, ref$se, tier = "display", precision = ref$dp[3],
+              label = sprintf("%s Std. Error Mean", label))
+}
+
+test_that("Group Statistics of every two-sample test match SPSS", {
+  for (id in names(spss_group_stats)) {
+    sc <- spss_group_stats[[id]]
+    vars <- unique(vapply(sc$rows, `[[`, "", "variable"))
+    d <- if (sc$grouped) group_by(survey_data, region) else survey_data
+    r <- if (sc$weighted) {
+      t_test(d, dplyr::all_of(vars), group = gender, weights = sampling_weight)
+    } else {
+      t_test(d, dplyr::all_of(vars), group = gender)
+    }
+    res <- r$results
+    for (ref in sc$rows) {
+      keep <- res$Variable == ref$variable
+      if (!is.null(ref$region)) keep <- keep & as.character(res$region) == ref$region
+      expect_equal(sum(keep), 1L, label = sprintf("[%s] %s result rows", id, ref$variable))
+      assert_group_stats_row(res[keep, , drop = FALSE], ref, sc$weighted,
+                             sprintf("[%s] %s %s%s", id, ref$variable, ref$group,
+                                     if (is.null(ref$region)) "" else paste0(" ", ref$region)))
+    }
+  }
 })
