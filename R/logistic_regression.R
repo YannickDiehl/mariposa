@@ -902,7 +902,10 @@ summary.logistic_regression <- function(object, omnibus_test = TRUE,
                       classification  = classification,
                       coefficients    = coefficients),
     digits     = digits,
-    class_name = "summary.logistic_regression"
+    class_name = "summary.logistic_regression",
+    # summary.glm() arguments, e.g. predict.glm() calls
+    # summary(object, dispersion = dispersion)
+    allow      = c("dispersion", "correlation", "symbolic.cor")
   )
   .add_summary_glm_fields(out, object)
 }

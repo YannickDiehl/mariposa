@@ -421,6 +421,14 @@
   `conf.level` error of `tukey_test()` and `scheffe_test()` names these
   functions instead of an internal helper.
 
+* `summary()` of every result refuses misspelled or unknown arguments with
+  an error that names the argument, suggests the closest one and lists the
+  arguments of the method: `summary(result, resuts = FALSE)` showed all
+  sections without a word. The section toggles must be TRUE or FALSE and
+  `digits` a whole number of 0 or more. Regression summaries still accept
+  the arguments of `summary.lm()` and `summary.glm()` that other packages
+  pass on (`correlation`, `dispersion`, ...).
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

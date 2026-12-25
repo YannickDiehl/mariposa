@@ -1266,7 +1266,9 @@ summary.linear_regression <- function(object, model_summary = TRUE,
                       collinearity  = collinearity,
                       descriptives  = descriptives),
     digits     = digits,
-    class_name = "summary.linear_regression"
+    class_name = "summary.linear_regression",
+    # summary.lm() arguments that other packages may pass on
+    allow      = c("correlation", "symbolic.cor")
   )
   .add_summary_lm_fields(out, object)
 }

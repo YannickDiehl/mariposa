@@ -197,3 +197,31 @@ test_that("fisher_test() needs a positive whole number of replicates", {
   expect_error(fisher_test(survey_data, gender, region, B = 2.5),
                "`B` must be a positive whole number")
 })
+
+# --- summary() arguments -------------------------------------------------------
+
+test_that("summary() refuses misspelled or unknown arguments", {
+  tt <- t_test(survey_data, age, group = gender)
+  err <- expect_error(summary(tt, resuts = FALSE), "Unknown argument `resuts`")
+  expect_match(conditionMessage(err), "Did you mean `results`", fixed = TRUE)
+  expect_error(summary(tt, foo = 1), "The arguments of this `summary\\(\\)` are")
+  expect_error(summary(tt, results = NA), "`results` must be TRUE or FALSE")
+  expect_error(summary(tt, digits = -1), "`digits` must be a whole number")
+  expect_error(summary(w_mean(survey_data, age), effectiv_n = FALSE),
+               "Did you mean `effective_n`")
+  expect_error(summary(w_quantile(survey_data, age), digts = 2),
+               "Did you mean `digits`")
+  # valid calls still work
+  expect_s3_class(summary(tt, results = FALSE, digits = 2), "summary.t_test")
+})
+
+test_that("regression summaries accept the summary.lm()/summary.glm() arguments", {
+  lin <- linear_regression(survey_data, income ~ age)
+  expect_no_error(summary(lin, correlation = FALSE))
+  expect_error(summary(lin, coeficients = FALSE), "Did you mean `coefficients`")
+  survey_data$high <- as.integer(survey_data$life_satisfaction >= 4)
+  logi <- logistic_regression(survey_data, high ~ age)
+  expect_no_error(summary(logi, dispersion = 1))
+  # predict.glm() calls summary(object, dispersion = NULL)
+  expect_no_error(predict(logi, newdata = survey_data[1:3, ], se.fit = TRUE))
+})

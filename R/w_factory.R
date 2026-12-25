@@ -397,12 +397,14 @@
 #'
 #' @noRd
 .w_summary <- function(object, stat_label, weighted_col, unweighted_col,
-                       effective_n = TRUE, digits = 3, title = stat_label) {
+                       effective_n = TRUE, digits = 3, title = stat_label,
+                       env = rlang::caller_env()) {
   out <- build_summary_object(
     object,
     show = list(statistics = TRUE, effective_n = effective_n),
     digits = digits,
-    class_name = "summary.w_statistic"
+    class_name = "summary.w_statistic",
+    env = env
   )
   out$stat_info <- list(label = stat_label, weighted_col = weighted_col,
                         unweighted_col = unweighted_col, title = title)
