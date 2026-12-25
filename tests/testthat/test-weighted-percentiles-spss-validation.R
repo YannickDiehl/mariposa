@@ -196,3 +196,41 @@ test_that("zero weights are ignored and Min/Max stay the extremes", {
   expect_equal(unname(mariposa:::.w_quantile(d$x, d$w, c(0, 0.5, 1))), c(1, 2, 3))
   expect_equal(unname(mariposa:::.w_quantile(c(1, 9, 2), c(1, 0, 1), 1)), 2)
 })
+
+# ---- Edge cases: unweighted and weighted, SPSS 32 FREQUENCIES --------------
+# Reference: tests/spss_reference/outputs/percentile_edges_output.txt
+# (syntax: tests/spss_reference/syntax/percentile_edges.sps). The same rule
+# holds without weights: a percentile whose position (n + 1) p reaches n is
+# system-missing, unless all cases share one value.
+
+test_that("percentile edges match SPSS 32 unweighted and weighted", {
+  probs <- c(0.25, 0.5, 0.75, 0.9)
+  check_edge <- function(x, w, expected, label) {
+    q <- unname(as.numeric(w_quantile(x, weights = w, probs = probs)))
+    q <- q[seq_along(expected)]
+    for (i in seq_along(expected)) {
+      if (is.na(expected[i])) {
+        expect_true(is.na(q[i]), label = sprintf("%s P%g is NA", label, probs[i] * 100))
+      } else {
+        assert_spss(q[i], expected[i], tier = "display", precision = 4,
+                    label = sprintf("%s P%g", label, probs[i] * 100))
+      }
+    }
+  }
+  # A: all cases share one value
+  check_edge(c(4, 4, 4), NULL, c(4, 4, 4, 4), "A")
+  # B and C: SPSS prints "." for P75 and P90
+  check_edge(c(1, 1, 2), NULL, c(1, 1, NA, NA), "B")
+  check_edge(c(1, 2), NULL, c(1, 1.5, NA, NA), "C")
+  # D and E: a single weighted case gives its value everywhere
+  check_edge(5, 1, c(5, 5, 5), "D")
+  check_edge(5, 2.5, c(5, 5, 5), "E")
+  # F: weights of 1 equal the unweighted analysis
+  check_edge(c(1, 2, 3), c(1, 1, 1), c(1, 2, NA, NA), "F")
+  check_edge(c(1, 2, 3), NULL, c(1, 2, NA, NA), "F unweighted")
+  # Medians as SPSS prints them
+  assert_spss(as.numeric(w_median(c(1, 2))), 1.5, tier = "display",
+              precision = 4, label = "C median")
+  assert_spss(as.numeric(w_median(5, weights = 1)), 5, tier = "display",
+              precision = 4, label = "D median")
+})

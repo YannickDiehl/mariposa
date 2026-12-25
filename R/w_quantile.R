@@ -146,17 +146,12 @@ w_quantile <- function(data, ..., weights = NULL, probs = c(0, 0.25, 0.5, 0.75, 
 #' Quantile statistic kernel for the w_* factory
 #'
 #' Returns a named vector of quantiles (one per probability).
-#' Unweighted: quantile Type 6 = SPSS HAVERAGE (R's default Type 7 is NOT
-#' SPSS-compatible). Weighted: the SPSS frequency-weight rule of the shared
-#' .w_quantile() kernel.
+#' Unweighted and weighted: the SPSS frequency-weight rule of the shared
+#' .w_quantile() kernel (unweighted = Type 6 inside the data range).
 #'
 #' @noRd
 .quantile_stat <- function(x, w, probs, na.rm) {
-  if (is.null(w)) {
-    quantile(x, probs = probs, na.rm = na.rm, type = 6)
-  } else {
-    .w_quantile(x, w, probs = probs, na.rm = FALSE)
-  }
+  .w_quantile(x, w, probs = probs, na.rm = if (is.null(w)) na.rm else FALSE)
 }
 
 #' Column labels of w_quantile() results

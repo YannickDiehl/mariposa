@@ -352,10 +352,10 @@
 
 #' Weighted quantiles (SPSS FREQUENCIES / EXAMINE HAVERAGE rule)
 #'
-#' Unweighted data: stats::quantile(type = 6), SPSS HAVERAGE (base R's
-#' default Type 7 is not SPSS-compatible).
-#'
-#' Weighted data follow the SPSS algorithm for frequency weights. Cases with
+#' Unweighted and weighted data follow the same SPSS algorithm for
+#' frequency weights (unweighted: every weight 1, which is Type 6 / SPSS
+#' HAVERAGE inside the data range; base R's default Type 7 is not
+#' SPSS-compatible). Cases with
 #' a weight of 0 (or missing) are dropped. The distinct values
 #' x_1 < ... < x_k get the summed weights c_j and the cumulative weights
 #' cc_j; W = cc_k. For a proportion p the position is tp = (W + 1) p:
@@ -363,7 +363,11 @@
 #'   - otherwise i = max{j: cc_j <= tp} and g = tp - cc_i;
 #'     g >= 1 gives x_{i+1}, g < 1 gives (1 - g) x_i + g x_{i+1}
 #'     (g is not divided by c_{i+1})
-#'   - i = k (tp >= W): SPSS prints system-missing, so the result is NA
+#'   - i = k (tp >= W): SPSS prints system-missing, so the result is NA,
+#'     unless all cases share one value (k = 1): then every percentile is
+#'     that value
+#' Checked against SPSS 32 FREQUENCIES for small unweighted and weighted
+#' samples (tests/spss_reference/syntax/percentile_edges.sps).
 #' p = 0 and p = 1 return the minimum and the maximum (w_quantile() labels
 #' them Min and Max). With integer weights the rule is Type 6 on the data
 #' with replicated cases, except that SPSS gives no value above position W.
@@ -374,16 +378,19 @@
 .w_quantile <- function(x, weights = NULL, probs = 0.5, na.rm = TRUE) {
   cleaned <- .validate_and_clean_weights(x, weights, na.rm)
 
-  if (!cleaned$valid || is.null(cleaned$weights)) {
-    # SPSS uses Type-6 (HAVERAGE), not R's default Type-7
-    return(quantile(cleaned$x, probs = probs, na.rm = na.rm, type = 6))
+  unweighted <- !cleaned$valid || is.null(cleaned$weights)
+  if (unweighted && !na.rm && anyNA(cleaned$x)) {
+    # Same error as before for missing values with na.rm = FALSE
+    return(quantile(cleaned$x, probs = probs, na.rm = FALSE, type = 6))
   }
 
   out <- rep(NA_real_, length(probs))
   names(out) <- paste0(probs * 100, "%")
 
   x_clean <- cleaned$x
-  w_clean <- cleaned$weights
+  if (unweighted) x_clean <- x_clean[!is.na(x_clean)]
+  # Unweighted data: every case has weight 1 (SPSS HAVERAGE, Type 6)
+  w_clean <- if (unweighted) rep(1, length(x_clean)) else cleaned$weights
   # na.rm = FALSE with a missing value: undefined
   if (anyNA(x_clean) || anyNA(w_clean)) return(out)
 
@@ -406,7 +413,7 @@
     if (p <= 0) return(vals[1])
     if (p >= 1) return(vals[k])
     tp <- (W + 1) * p
-    if (tp < cc[1] - eps) return(vals[1])
+    if (k == 1 || tp < cc[1] - eps) return(vals[1])
     i <- max(which(cc <= tp + eps))
     if (i >= k) return(NA_real_)
     g <- max(tp - cc[i], 0)

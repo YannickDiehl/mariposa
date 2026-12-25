@@ -1,0 +1,64 @@
+﻿Statistics
+ x 
+
+ N           Valid   3      
+             Missing 0      
+ Median              4.0000 
+ Percentiles 25      4.0000 
+             50      4.0000 
+             75      4.0000 
+             90      4.0000 
+
+Statistics
+ x 
+
+ N           Valid   3      
+             Missing 0      
+ Median              1.0000 
+ Percentiles 25      1.0000 
+             50      1.0000 
+             75      .      
+             90      .      
+
+Statistics
+ x 
+
+ N           Valid   2      
+             Missing 0      
+ Median              1.5000 
+ Percentiles 25      1.0000 
+             50      1.5000 
+             75      .      
+             90      .      
+
+Statistics
+ x 
+
+ N           Valid   1      
+             Missing 0      
+ Median              5.0000 
+ Percentiles 25      5.0000 
+             50      5.0000 
+             75      5.0000 
+
+Statistics
+ x 
+
+ N           Valid   3      
+             Missing 0      
+ Median              5.0000 
+ Percentiles 25      5.0000 
+             50      5.0000 
+             75      5.0000 
+
+Statistics
+ x 
+
+ N           Valid   3      
+             Missing 0      
+ Median              2.0000 
+ Percentiles 25      1.0000 
+             50      2.0000 
+             75      .      
+             90      .      
+

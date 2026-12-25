@@ -211,7 +211,14 @@
   between two values (an example from the SPSS checks: 45.50 instead of
   45.17). As in SPSS, a percentile whose position (sum of weights + 1) * p
   reaches the sum of the weights has no value (`NA`). Cases with a weight of
-  0 are left out. Unweighted results are unchanged.
+  0 are left out.
+
+* Unweighted percentiles follow the same SPSS rule: a percentile whose
+  position (n + 1) * p reaches the number of cases has no value (`NA`), as
+  SPSS FREQUENCIES prints "." there (for example the 75th and 90th
+  percentiles of three values). When all cases share one value, every
+  percentile is that value, weighted or not, as in SPSS. Weights of 1 now
+  always give the unweighted result.
 
 * Case weights of exactly .5, 1.5, 2.5 and so on round up, as in SPSS NPAR
   TESTS and NONPAR CORR. `binomial_test()`, `chisq_gof()`, `mann_whitney()`,
