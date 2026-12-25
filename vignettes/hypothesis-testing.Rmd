@@ -55,7 +55,9 @@ Run it grouped (as above) when you are about to compare groups: the
 assumption that matters is normality *within* each group. With large
 samples these tests flag even trivial deviations, so combine them with
 the skewness and kurtosis from `describe()` before switching to a
-non-parametric alternative.
+non-parametric alternative. As in SPSS, all variables are tested on the
+cases that are valid on every one of them; `missing = "pairwise"` tests
+each variable on all of its own valid values.
 
 ## t-Tests
 

@@ -20,6 +20,17 @@
   `write_xlsx()` no longer have the column `omega_standardized`. SPSS
   reports only one McDonald's omega, the one in `omega`.
 
+* `normality_test()` excludes cases with a missing value on any of the
+  selected variables, as SPSS `EXAMINE` does by default, so all variables
+  are tested on the same cases. The previous behaviour, each variable on all
+  of its own valid values, is `missing = "pairwise"`:
+
+  ```r
+  normality_test(survey_data, age, income, life_satisfaction)
+  # 0.7.5: n = 2500, 2186 and 2421
+  # 0.7.6: n = 2115 for all three, as in SPSS
+  ```
+
 ## New features
 
 * `set_na()` lets you choose the tag of each missing code by naming it:
@@ -317,6 +328,11 @@
   match SPSS; cases without a mention were counted as valid, so percent of
   cases was too low (23.3% instead of 31.2% for `gov` in the help example).
   With weights `$n_missing` is the sum of the weights of the missing cases.
+
+* `normality_test()` shows a Lilliefors significance above .200 as .200, a
+  lower bound of the true significance, as SPSS does. The result keeps the
+  computed value. The new column `n_missing` gives the excluded cases of
+  SPSS's Case Processing Summary.
 
 # mariposa 0.7.5
 

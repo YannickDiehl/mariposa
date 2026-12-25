@@ -20,14 +20,24 @@
 #'   group — matching SPSS \code{EXAMINE ... BY factor}.
 #' @param ... Variables to test (unquoted, supports tidyselect). All
 #'   selected variables must be numeric.
+#' @param missing How to handle missing values. \code{"listwise"} (the
+#'   default, as SPSS \code{EXAMINE}) tests every variable on the cases
+#'   that have valid values on all selected variables. \code{"pairwise"}
+#'   tests each variable on all of its own valid values (SPSS
+#'   \code{/MISSING=PAIRWISE}).
 #'
 #' @return An object of class \code{"normality_test"} whose \code{$results}
 #'   tibble holds one row per variable (and group combination) with:
 #' \describe{
-#'   \item{n}{Number of valid (non-missing) cases}
+#'   \item{n}{Number of valid cases (with \code{missing = "listwise"}
+#'     the cases valid on all selected variables)}
+#'   \item{n_missing}{Number of excluded cases (SPSS Case Processing
+#'     Summary)}
 #'   \item{ks_statistic, ks_df, ks_p}{Kolmogorov-Smirnov statistic with
 #'     Lilliefors-corrected p-value (Dallal-Wilkinson approximation);
-#'     df equals n as in SPSS}
+#'     df equals n as in SPSS. Above .200 SPSS prints .200 as a lower
+#'     bound of the true significance; \code{print()} and \code{summary()}
+#'     do the same, the result keeps the computed value}
 #'   \item{shapiro_w, shapiro_p}{Shapiro-Wilk W and p-value
 #'     (\code{NA} when n < 3 or n > 5000)}
 #' }
@@ -68,7 +78,13 @@
 #' approximation, the same correction SPSS applies in EXAMINE
 #' ("Lilliefors Significance Correction"). Shapiro-Wilk uses
 #' \code{stats::shapiro.test()} and is reported for 3 <= n <= 5000,
-#' as in SPSS. Cases with missing values are excluded per variable.
+#' as in SPSS.
+#'
+#' As SPSS EXAMINE does by default, cases with a missing value on any of
+#' the selected variables are excluded from all tests (listwise), so every
+#' variable is tested on the same cases. Use \code{missing = "pairwise"}
+#' to test each variable on all of its own valid values. In grouped data
+#' the exclusion applies within each group.
 #'
 #' \strong{Weights}: \code{normality_test()} deliberately takes no
 #' \code{weights} argument. Normality checks are a diagnostic of the
@@ -76,8 +92,7 @@
 #' Lilliefors correction has a well-defined fractional-frequency-weight
 #' form. Run the test on the unweighted sample.
 #'
-#' The statistics are checked against independent R implementations of the
-#' same published formulas and are not compared with SPSS output (see
+#' The results reproduce the SPSS EXAMINE "Tests of Normality" table (see
 #' the SPSS compatibility vignette).
 #'
 #' @examples
@@ -87,8 +102,12 @@
 #' # Test a single variable
 #' normality_test(survey_data, age)
 #'
-#' # Several variables at once
+#' # Several variables at once (cases valid on all three, as in SPSS)
 #' normality_test(survey_data, age, income, life_satisfaction)
+#'
+#' # Each variable on all of its own valid values
+#' normality_test(survey_data, age, income, life_satisfaction,
+#'                missing = "pairwise")
 #'
 #' # Within comparison groups (SPSS: EXAMINE ... BY gender)
 #' survey_data %>%
@@ -114,11 +133,13 @@
 #'
 #' @family descriptive
 #' @export
-normality_test <- function(data, ...) {
+normality_test <- function(data, ..., missing = c("listwise", "pairwise")) {
   .check_required("data")
   if (!is.data.frame(data)) {
     cli_abort("{.arg data} must be a data frame or tibble.")
   }
+  if (identical(missing, c("listwise", "pairwise"))) missing <- "listwise"
+  missing <- .efa_match_choice(missing, c("listwise", "pairwise"), "missing")
 
   # weights = / group = would be taken as tidyselect renames and fail with
   # "Variable weights is not numeric"
@@ -155,13 +176,13 @@ normality_test <- function(data, ...) {
 
     results <- do.call(rbind, lapply(seq_along(group_split), function(i) {
       rows <- .normality_rows(group_split[[i]], var_names,
-                              group_keys[i, , drop = FALSE])
+                              group_keys[i, , drop = FALSE], missing)
       cbind(group_keys[i, , drop = FALSE], rows)
     }))
     results <- tibble::as_tibble(results)
   } else {
     group_vars <- character(0)
-    results <- .normality_rows(data, var_names)
+    results <- .normality_rows(data, var_names, missing = missing)
   }
 
   structure(
@@ -169,7 +190,8 @@ normality_test <- function(data, ...) {
       results = results,
       variables = var_names,
       group_vars = group_vars,
-      is_grouped = is_grouped
+      is_grouped = is_grouped,
+      missing = missing
     ),
     class = "normality_test"
   )
@@ -178,9 +200,18 @@ normality_test <- function(data, ...) {
 
 #' Compute the per-variable normality-test rows for one data block
 #' @noRd
-.normality_rows <- function(data, var_names, group_info = NULL) {
+.normality_rows <- function(data, var_names, group_info = NULL,
+                            missing = "listwise") {
+  # SPSS EXAMINE default /MISSING=LISTWISE: the cases valid on every
+  # selected variable (SPSS 32: N = 2115 for age, income and
+  # life_satisfaction, not 2500 / 2186 / 2421)
+  keep <- if (identical(missing, "listwise")) {
+    stats::complete.cases(lapply(var_names, function(v) .plain_numeric(data[[v]])))
+  } else {
+    rep(TRUE, nrow(data))
+  }
   rows <- lapply(var_names, function(v) {
-    x <- .plain_numeric(data[[v]])
+    x <- .plain_numeric(data[[v]])[keep]
     x <- x[!is.na(x)]
     n <- length(x)
 
@@ -212,6 +243,7 @@ normality_test <- function(data, ...) {
     tibble::tibble(
       Variable = v,
       n = n,
+      n_missing = nrow(data) - n,
       ks_statistic = ks_stat,
       ks_df = n,
       ks_p = ks_p,
@@ -318,6 +350,15 @@ print.normality_test <- function(x, digits = 3, ...) {
   invisible(x)
 }
 
+#' Lilliefors p for display: SPSS prints .200 as a lower bound above .200
+#' @noRd
+.lilliefors_p_compact <- function(p, digits = 3) {
+  if (!is.na(p) && p > 0.2) {
+    return(sprintf("p >= %s", formatC(0.2, format = "f", digits = digits)))
+  }
+  format_p_compact(p, digits)
+}
+
 #' Compact normality lines, one per variable
 #' @noRd
 .print_normality_lines <- function(rows, digits = 3) {
@@ -337,7 +378,7 @@ print.normality_test <- function(x, digits = 3, ...) {
       "KS n/a"
     } else {
       sprintf("KS = %s, %s", fmt_num(r$ks_statistic, digits),
-              format_p_compact(r$ks_p, digits))
+              .lilliefors_p_compact(r$ks_p, digits))
     }
     print_line(sprintf("  %s: %s; %s (n = %s)\n", r$Variable, ks_str, sw_str,
                 fmt_int(r$n)))
@@ -405,7 +446,14 @@ print.summary.normality_test <- function(x, ...) {
 
   print_header(get_standard_title("Normality Tests", NULL, "Results"))
 
-  info <- list("Variables" = paste(x$variables, collapse = ", "))
+  info <- list(
+    "Variables" = paste(x$variables, collapse = ", "),
+    "Missing values" = if (identical(x$missing, "pairwise")) {
+      "excluded per variable (pairwise)"
+    } else {
+      "excluded listwise (cases valid on all variables)"
+    }
+  )
   if (x$is_grouped) {
     info[["Grouped by"]] <- paste(x$group_vars, collapse = ", ")
   }
@@ -413,12 +461,19 @@ print.summary.normality_test <- function(x, ...) {
 
   if (isTRUE(x$show$tests)) {
     # Display-width padding keeps variable names with umlauts aligned
+    # SPSS prints a Lilliefors p above .200 as .200 with the footnote
+    # "This is a lower bound of the true significance."
+    lower_bound <- !is.na(x$results$ks_p) & x$results$ks_p > 0.2
+    ks_p_txt <- function(p) {
+      ifelse(!is.na(p) & p > 0.2,
+             paste0(fmt_p(0.2, digits), "*"), fmt_p(p, digits))
+    }
     table_for <- function(rows) {
       .print_table_utf8(data.frame(
         Variable = rows$Variable,
         KS = fmt_num(rows$ks_statistic, digits),
         df = formatC(rows$ks_df, format = "d"),
-        KS_p = fmt_p(rows$ks_p, digits),
+        KS_p = ks_p_txt(rows$ks_p),
         W = fmt_num(rows$shapiro_w, digits),
         W_p = fmt_p(rows$shapiro_p, digits),
         stringsAsFactors = FALSE
@@ -436,6 +491,9 @@ print.summary.normality_test <- function(x, ...) {
     }
 
     print_line("\nKS = Kolmogorov-Smirnov statistic with Lilliefors significance correction.\n")
+    if (any(lower_bound)) {
+      print_line("* This is a lower bound of the true significance.\n")
+    }
     print_line("W = Shapiro-Wilk statistic (computed for 3 <= n <= 5000, as in SPSS).\n")
     print_line("p < 0.05 indicates a significant deviation from normality.\n")
   }

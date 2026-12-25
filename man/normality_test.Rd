@@ -4,7 +4,7 @@
 \alias{normality_test}
 \title{Test Variables for Normality}
 \usage{
-normality_test(data, ...)
+normality_test(data, ..., missing = c("listwise", "pairwise"))
 }
 \arguments{
 \item{data}{Your survey data (a data frame or tibble). If grouped
@@ -13,15 +13,26 @@ group — matching SPSS \code{EXAMINE ... BY factor}.}
 
 \item{...}{Variables to test (unquoted, supports tidyselect). All
 selected variables must be numeric.}
+
+\item{missing}{How to handle missing values. \code{"listwise"} (the
+default, as SPSS \code{EXAMINE}) tests every variable on the cases
+that have valid values on all selected variables. \code{"pairwise"}
+tests each variable on all of its own valid values (SPSS
+\code{/MISSING=PAIRWISE}).}
 }
 \value{
 An object of class \code{"normality_test"} whose \code{$results}
 tibble holds one row per variable (and group combination) with:
 \describe{
-\item{n}{Number of valid (non-missing) cases}
+\item{n}{Number of valid cases (with \code{missing = "listwise"}
+the cases valid on all selected variables)}
+\item{n_missing}{Number of excluded cases (SPSS Case Processing
+Summary)}
 \item{ks_statistic, ks_df, ks_p}{Kolmogorov-Smirnov statistic with
 Lilliefors-corrected p-value (Dallal-Wilkinson approximation);
-df equals n as in SPSS}
+df equals n as in SPSS. Above .200 SPSS prints .200 as a lower
+bound of the true significance; \code{print()} and \code{summary()}
+do the same, the result keeps the computed value}
 \item{shapiro_w, shapiro_p}{Shapiro-Wilk W and p-value
 (\code{NA} when n < 3 or n > 5000)}
 }
@@ -79,7 +90,13 @@ The Lilliefors-corrected p-value uses the Dallal-Wilkinson (1986)
 approximation, the same correction SPSS applies in EXAMINE
 ("Lilliefors Significance Correction"). Shapiro-Wilk uses
 \code{stats::shapiro.test()} and is reported for 3 <= n <= 5000,
-as in SPSS. Cases with missing values are excluded per variable.
+as in SPSS.
+
+As SPSS EXAMINE does by default, cases with a missing value on any of
+the selected variables are excluded from all tests (listwise), so every
+variable is tested on the same cases. Use \code{missing = "pairwise"}
+to test each variable on all of its own valid values. In grouped data
+the exclusion applies within each group.
 
 \strong{Weights}: \code{normality_test()} deliberately takes no
 \code{weights} argument. Normality checks are a diagnostic of the
@@ -87,8 +104,7 @@ as in SPSS. Cases with missing values are excluded per variable.
 Lilliefors correction has a well-defined fractional-frequency-weight
 form. Run the test on the unweighted sample.
 
-The statistics are checked against independent R implementations of the
-same published formulas and are not compared with SPSS output (see
+The results reproduce the SPSS EXAMINE "Tests of Normality" table (see
 the SPSS compatibility vignette).
 }
 }
@@ -99,8 +115,12 @@ data(survey_data)
 # Test a single variable
 normality_test(survey_data, age)
 
-# Several variables at once
+# Several variables at once (cases valid on all three, as in SPSS)
 normality_test(survey_data, age, income, life_satisfaction)
+
+# Each variable on all of its own valid values
+normality_test(survey_data, age, income, life_satisfaction,
+               missing = "pairwise")
 
 # Within comparison groups (SPSS: EXAMINE ... BY gender)
 survey_data \%>\%
