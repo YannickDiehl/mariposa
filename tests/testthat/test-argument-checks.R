@@ -260,3 +260,22 @@ test_that("write_xlsx() refuses unknown arguments and checks its flags", {
   expect_error(write_xlsx(list(a = survey_data[1:3, 1:2]), f, foo = 1),
                "Unknown argument `foo`")
 })
+
+# --- correlations: na.rm --------------------------------------------------------
+
+test_that("correlations accept na.rm = TRUE and explain na.rm = FALSE", {
+  for (fn in list(pearson_cor, spearman_rho, kendall_tau)) {
+    a <- fn(survey_data, age, income, na.rm = TRUE)
+    b <- fn(survey_data, age, income)
+    expect_equal(a$correlations, b$correlations)
+    expect_error(fn(survey_data, age, income, na.rm = FALSE),
+                 "always exclude missing values")
+  }
+  lw <- pearson_cor(survey_data, age, income, life_satisfaction,
+                    use = "listwise", na.rm = TRUE)
+  expect_equal(lw$correlations,
+               pearson_cor(survey_data, age, income, life_satisfaction,
+                           use = "listwise")$correlations)
+  expect_warning(pearson_cor(survey_data, age, income, na.rm = "listwise"),
+                 "deprecated")
+})

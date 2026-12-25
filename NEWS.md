@@ -439,6 +439,11 @@
   methods name the function the user called (`dunn_test()`, not
   `dunn_test.kruskal_wallis()`).
 
+* `pearson_cor()`, `spearman_rho()` and `kendall_tau()` accept
+  `na.rm = TRUE` as the other functions do; missing values are excluded as
+  `use` says. It failed with "`use` must be one of ...". `na.rm = FALSE`
+  gives an error that explains the two `use` options.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

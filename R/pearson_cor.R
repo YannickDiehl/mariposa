@@ -33,7 +33,9 @@
 #'     \item \code{"pairwise"} (default): Use all available data for each pair
 #'     \item \code{"listwise"}: Only use complete cases across all variables
 #'   }
-#' @param na.rm Deprecated. Use \code{use} instead.
+#' @param na.rm Accepted as \code{TRUE} for consistency with the other
+#'   functions: missing values are always excluded, as \code{use} says.
+#'   \code{FALSE} is an error.
 #'
 #' @return Correlation results showing relationships between variables, including:
 #' - Correlation coefficient (r): Strength and direction of relationship

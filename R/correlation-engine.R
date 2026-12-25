@@ -73,10 +73,21 @@
     cli_abort("{.arg data} must be a data frame.", call = call)
   }
 
-  # Handle deprecated na.rm parameter
+  # na.rm: TRUE (the default of the other functions) is accepted, missing
+  # values are always excluded as `use` says; the old string form
+  # (na.rm = "listwise") is deprecated. na.rm = TRUE crashed with "`use`
+  # must be one of ..." because it was taken as the value of `use`.
   if (!is.null(na.rm)) {
-    cli_warn("{.arg na.rm} is deprecated in correlation functions. Use {.arg use} instead.")
-    use <- na.rm
+    if (is.character(na.rm)) {
+      cli_warn("{.arg na.rm} is deprecated in correlation functions. Use {.arg use} instead.")
+      use <- na.rm
+    } else if (!isTRUE(na.rm)) {
+      cli_abort(c(
+        "Correlations always exclude missing values; {.arg na.rm} can only be TRUE.",
+        "x" = "You supplied {.code na.rm = {(.given_text(na.rm))}}.",
+        "i" = "Choose how missing values are excluded with {.code use = \"pairwise\"} (each pair uses all of its complete cases, the default) or {.code use = \"listwise\"} (only cases complete on all variables)."
+      ), call = call)
+    }
   }
   use <- .match_choice(use, c("pairwise", "listwise"), call = call)
   alternative <- .match_choice(alternative, c("two.sided", "less", "greater"),

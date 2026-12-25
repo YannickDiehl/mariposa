@@ -44,7 +44,9 @@ one-sided confidence interval (\code{[-1, upper]} for \code{"less"},
 \item \code{"listwise"}: Only use complete cases across all variables
 }}
 
-\item{na.rm}{Deprecated. Use \code{use} instead.}
+\item{na.rm}{Accepted as \code{TRUE} for consistency with the other
+functions: missing values are always excluded, as \code{use} says.
+\code{FALSE} is an error.}
 }
 \value{
 Correlation results showing relationships between variables, including:

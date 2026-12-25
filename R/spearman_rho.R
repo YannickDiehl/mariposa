@@ -29,7 +29,9 @@
 #'     \item \code{"pairwise"} (default): Pairwise deletion - each correlation uses all available cases
 #'     \item \code{"listwise"}: Listwise deletion - only complete cases across all variables
 #'   }
-#' @param na.rm Deprecated. Use \code{use} instead.
+#' @param na.rm Accepted as \code{TRUE} for consistency with the other
+#'   functions: missing values are always excluded, as \code{use} says.
+#'   \code{FALSE} is an error.
 #'
 #' @return Correlation results showing rank-based relationships between variables,
 #'   including the rho coefficient, p-value, t-statistic, and sample size for
