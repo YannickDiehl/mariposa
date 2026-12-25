@@ -183,7 +183,7 @@ t_test <- function(data, ..., group = NULL, weights = NULL,
     cli_abort("{.arg data} must be a data frame.")
   }
 
-  alternative <- match.arg(alternative)
+  alternative <- .match_choice(alternative)
 
   # Validate conf.level
   if (!is.numeric(conf.level) || length(conf.level) != 1 ||

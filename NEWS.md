@@ -395,6 +395,14 @@
   which could differ from the table total. The new `$n_total` is the sum of
   all weights.
 
+* Options that take one of several words (`method` in `std()`, `suffix` in
+  `to_dummy()`, `search` in `find_var()`, `compress` in `write_spss()`,
+  `alternative`, `use`, `factors`, `sort_frq` and others) give a clear error
+  that names the argument, the allowed values and the value given, with a
+  suggestion for a near miss (`search = "labels"`: did you mean `"label"`?).
+  They gave base R's terse, possibly translated "'arg' should be one of ...".
+  Unambiguous abbreviations are accepted as before.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

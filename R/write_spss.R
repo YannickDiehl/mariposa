@@ -104,7 +104,7 @@ write_spss <- function(data, path, compress = c("byte", "none", "zsav")) {
     cli::cli_abort("{.arg data} must be a data frame.")
   }
 
-  compress <- match.arg(compress)
+  compress <- .match_choice(compress)
 
   if (!grepl("\\.(sav|zsav)$", path, ignore.case = TRUE)) {
     cli::cli_abort(c(

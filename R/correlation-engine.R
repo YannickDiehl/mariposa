@@ -78,8 +78,9 @@
     cli_warn("{.arg na.rm} is deprecated in correlation functions. Use {.arg use} instead.")
     use <- na.rm
   }
-  use <- match.arg(use, c("pairwise", "listwise"))
-  alternative <- match.arg(alternative, c("two.sided", "less", "greater"))
+  use <- .match_choice(use, c("pairwise", "listwise"), call = call)
+  alternative <- .match_choice(alternative, c("two.sided", "less", "greater"),
+                               call = call)
 
   if (!is.null(conf.level) && (conf.level <= 0 || conf.level >= 1)) {
     cli_abort("{.arg conf.level} must be between 0 and 1.", call = call)

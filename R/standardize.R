@@ -114,7 +114,7 @@ std <- function(data, ..., method = "sd", weights = NULL, suffix = NULL,
                 na.rm = TRUE) {
   .check_required("data")
 
-  method <- match.arg(method, choices = c("sd", "2sd", "mad", "gmd"))
+  method <- .match_choice(method, c("sd", "2sd", "mad", "gmd"))
 
   # ============================================================================
   # VECTOR INPUT

@@ -146,7 +146,7 @@ frequency <- function(data, ..., weights = NULL, sort_frq = "none",
   if (!is.null(show.unused)) .stop_removed_arg("show.unused", "show_unused")
 
   # Validate sort_frq: typos error instead of silently not sorting
-  sort_frq <- match.arg(sort_frq, choices = c("none", "asc", "desc"))
+  sort_frq <- .match_choice(sort_frq, c("none", "asc", "desc"))
 
   # Validate show_labels: only TRUE, FALSE, or "auto" are accepted
   if (!(isTRUE(show_labels) || isFALSE(show_labels) ||

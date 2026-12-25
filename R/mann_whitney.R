@@ -203,7 +203,7 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
     cli_abort("{.arg data} must be a data frame.")
   }
   
-  alternative <- match.arg(alternative)
+  alternative <- .match_choice(alternative)
   
   # Check if data is grouped
   is_grouped <- inherits(data, "grouped_df")

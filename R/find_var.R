@@ -104,7 +104,7 @@ find_var <- function(data, pattern, search = c("name_label", "name", "label"),
     cli::cli_abort("{.arg fixed} must be {.code TRUE} or {.code FALSE}.")
   }
 
-  search <- match.arg(search)
+  search <- .match_choice(search)
 
   # ============================================================================
   # EXTRACT NAMES AND LABELS

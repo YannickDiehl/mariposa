@@ -228,8 +228,8 @@ linear_regression <- function(data, formula = NULL,
     cli_abort("{.arg data} must be a data frame or tibble.")
   }
 
-  use <- match.arg(use)
-  factors <- match.arg(factors)
+  use <- .match_choice(use)
+  factors <- .match_choice(factors)
   if (!is.numeric(conf.level) || length(conf.level) != 1 ||
       is.na(conf.level) || conf.level <= 0 || conf.level >= 1) {
     cli_abort("{.arg conf.level} must be a single number between 0 and 1, for example 0.95.")

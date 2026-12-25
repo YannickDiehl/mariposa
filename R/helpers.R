@@ -675,12 +675,14 @@ get_value_labels <- function(x, freq_names) {
   vars
 }
 
-#' TRUE/FALSE arguments that a column of the same name took
+#' Check several TRUE/FALSE arguments of the calling function
 #'
+#' Each name in `args` must be TRUE or FALSE (length 1, not NA). With `data`,
+#' the error also covers arguments that a column of the same name took:
 #' set_na(data, tag = -9) for a column `tag` gave the value to the argument:
 #' "No values specified", or a silent GET in val_labels(data, drop_na = ...).
 #' @noRd
-.check_flag_args <- function(args, data, env = rlang::caller_env()) {
+.check_flag_args <- function(args, data = NULL, env = rlang::caller_env()) {
   for (a in args) {
     val <- get(a, envir = env)
     if (isTRUE(val) || isFALSE(val)) next
@@ -688,7 +690,9 @@ get_value_labels <- function(x, freq_names) {
       paste0("To use the column {.var ", a, "}, write {.code !!\"", a,
              "\" := ...}.")
     }
-    cli_abort(c("{.arg {a}} must be TRUE or FALSE.", "i" = hint), call = env)
+    cli_abort(c("{.arg {a}} must be TRUE or FALSE.",
+                "x" = "You supplied {.code {(.given_text(val))}}.",
+                "i" = hint), call = env)
   }
   invisible(TRUE)
 }
@@ -1030,4 +1034,162 @@ get_value_labels <- function(x, freq_names) {
       ), call = env)
     }
   )
+}
+
+# ============================================================================
+# ARGUMENT CHECKS (options of exported functions)
+# ============================================================================
+# One message per kind of argument instead of base R's localized errors
+# ("'arg' sollte eines von ... sein", "Fehlender Wert, wo TRUE/FALSE nötig
+# ist", "'probs' nicht in [0, 1]") or a silently wrong result (B = 0 gave
+# p = 1, conf.level = 2 an empty interval). Each check names the argument,
+# what it accepts and what was given; the error is attributed to the
+# user's function (`call`).
+
+#' Short text for a value given to an argument (for "You supplied ...")
+#' @noRd
+.given_text <- function(x) {
+  if (is.null(x)) return("NULL")
+  if (is.function(x)) return("a function")
+  if (is.atomic(x) && length(x) == 0) {
+    return(paste0("an empty ", class(x)[1], " vector"))
+  }
+  if (is.atomic(x) && length(x) <= 6 && is.null(dim(x))) {
+    x <- unclass(x)
+    attributes(x) <- NULL
+    return(paste(deparse(x, width.cutoff = 200L), collapse = ""))
+  }
+  if (is.data.frame(x)) return("a data frame")
+  paste0("a ", class(x)[1], " of length ", length(x))
+}
+
+#' "a", "b" or "c" (quoted values, no comma before "or")
+#' @noRd
+.or_text <- function(x, quote = TRUE) {
+  if (quote) x <- encodeString(as.character(x), quote = "\"")
+  n <- length(x)
+  if (n <= 1) return(paste(x, collapse = ""))
+  paste0(paste(x[-n], collapse = ", "), " or ", x[n])
+}
+
+#' Match a character option against its choices
+#'
+#' The replacement of match.arg() in exported functions: same matching
+#' (the full default vector or NULL select the first choice; unambiguous
+#' abbreviations are accepted), but a cli error in English that names the
+#' argument, the allowed values and the given value instead of base R's
+#' localized "'arg' should be one of ...". With `choices` missing they are
+#' read from the default of the formal argument, as match.arg(arg) does.
+#'
+#' @param x The value given
+#' @param choices Allowed values
+#' @param arg Name of the argument (for the message)
+#' @param several_ok Allow more than one value (as match.arg(several.ok))
+#' @param hint Optional extra hint (cli markup)
+#' @param call Environment of the user-facing function
+#' @return The matched choice(s)
+#' @noRd
+.match_choice <- function(x, choices, arg = rlang::caller_arg(x),
+                          several_ok = FALSE, hint = NULL,
+                          call = rlang::caller_env()) {
+  if (missing(choices)) {
+    fn <- tryCatch(rlang::frame_fn(call), error = function(e) NULL)
+    choices <- eval(formals(fn)[[arg]], call)
+  }
+  # NULL or the untouched default vector select the first choice (also
+  # with several_ok: the default means "the default", not "all of them")
+  if (is.null(x) || identical(x, choices)) return(choices[1L])
+  if (is.factor(x)) x <- as.character(x)
+  ok_type <- is.character(x) && length(x) >= 1 && !anyNA(x) &&
+    (several_ok || length(x) == 1)
+  if (ok_type) {
+    hit <- pmatch(x, choices, nomatch = 0L, duplicates.ok = TRUE)
+    if (all(hit > 0L)) return(unique(choices[hit]))
+  }
+  one <- if (several_ok) "one or more of" else "one of"
+  bad <- if (ok_type) x[pmatch(x, choices, nomatch = 0L, duplicates.ok = TRUE) == 0L] else x
+  if (is.character(bad) && length(bad) == 1 && !is.na(bad)) {
+    sug <- .closest_arg(bad, choices)
+    if (length(sug) == 1) hint <- paste0("Did you mean ", .or_text(sug), "?")
+  }
+  if (!several_ok && is.character(x) && length(x) > 1) {
+    hint <- "Give a single value."
+  }
+  cli_abort(c(
+    paste0("{.arg {arg}} must be ", one, " ", .cli_escape(.or_text(choices)), "."),
+    "x" = "You supplied {.code {(.given_text(x))}}.",
+    "i" = hint
+  ), call = call)
+}
+
+#' Check a TRUE/FALSE argument
+#' @noRd
+.check_flag <- function(x, arg = rlang::caller_arg(x),
+                        call = rlang::caller_env()) {
+  if (isTRUE(x) || isFALSE(x)) return(invisible(x))
+  cli_abort(c(
+    "{.arg {arg}} must be TRUE or FALSE.",
+    "x" = "You supplied {.code {(.given_text(x))}}."
+  ), call = call)
+}
+
+#' Check a confidence level: a single number strictly between 0 and 1
+#' @noRd
+.check_conf_level <- function(x, arg = rlang::caller_arg(x),
+                              call = rlang::caller_env()) {
+  if (is.numeric(x) && length(x) == 1 && !is.na(x) && x > 0 && x < 1) {
+    return(invisible(x))
+  }
+  cli_abort(c(
+    "{.arg {arg}} must be a single number between 0 and 1, for example 0.95.",
+    "x" = "You supplied {.code {(.given_text(x))}}."
+  ), call = call)
+}
+
+#' Check probabilities: numbers in [0, 1] without missing values
+#' @noRd
+.check_probs <- function(x, arg = rlang::caller_arg(x),
+                         call = rlang::caller_env()) {
+  if (is.numeric(x) && length(x) >= 1 && !anyNA(x) && all(x >= 0 & x <= 1)) {
+    return(invisible(x))
+  }
+  cli_abort(c(
+    "{.arg {arg}} must be numbers between 0 and 1, for example {.code c(0.25, 0.5, 0.75)}.",
+    "x" = "You supplied {.code {(.given_text(x))}}."
+  ), call = call)
+}
+
+#' Check a single finite number (mu, test values)
+#' @noRd
+.check_number <- function(x, arg = rlang::caller_arg(x),
+                          call = rlang::caller_env()) {
+  if (is.numeric(x) && length(x) == 1 && is.finite(x)) return(invisible(x))
+  cli_abort(c(
+    "{.arg {arg}} must be a single finite number.",
+    "x" = "You supplied {.code {(.given_text(x))}}."
+  ), call = call)
+}
+
+#' Check a single whole number of at least `min` (B, digits)
+#' @noRd
+.check_whole <- function(x, min = 0, arg = rlang::caller_arg(x),
+                         call = rlang::caller_env()) {
+  if (is.numeric(x) && length(x) == 1 && is.finite(x) &&
+      x == round(x) && x >= min) {
+    return(invisible(x))
+  }
+  what <- if (min == 0) "a whole number of 0 or more" else
+    if (min == 1) "a positive whole number" else
+      paste0("a whole number of ", min, " or more")
+  cli_abort(c(
+    paste0("{.arg {arg}} must be ", what, "."),
+    "x" = "You supplied {.code {(.given_text(x))}}."
+  ), call = call)
+}
+
+#' Check the `digits` argument of print and summary methods
+#' @noRd
+.check_digits <- function(x, arg = rlang::caller_arg(x),
+                          call = rlang::caller_env()) {
+  .check_whole(x, min = 0, arg = arg, call = call)
 }

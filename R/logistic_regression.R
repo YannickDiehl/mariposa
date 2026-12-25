@@ -222,7 +222,7 @@ logistic_regression <- function(data, formula = NULL,
     cli_abort("{.arg data} must be a data frame or tibble.")
   }
 
-  factors <- match.arg(factors)
+  factors <- .match_choice(factors)
   user_call <- match.call()
   if (!is.numeric(conf.level) || length(conf.level) != 1 ||
       is.na(conf.level) || conf.level <= 0 || conf.level >= 1) {
@@ -1339,7 +1339,7 @@ anova.logistic_regression <- function(object, ...) {
 confint.logistic_regression <- function(object, parm, level = 0.95,
                                         method = c("wald", "profile"), ...) {
   .glr_require_glm(object, "confint")
-  method <- match.arg(method)
+  method <- .match_choice(method)
   fit <- .glr_strip_class(object)
   if (method == "wald") {
     stats::confint.default(fit, parm = parm, level = level, ...)

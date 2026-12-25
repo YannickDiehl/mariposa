@@ -1062,21 +1062,10 @@ efa <- function(data, ...,
 
 #' Match a character option against its choices (English error)
 #'
-#' Like match.arg() (partial matching allowed), but the error is a cli
-#' message in English instead of base R's translated "'arg' should be one
-#' of ..." (German: "'arg' sollte eines von ... sein").
+#' .match_choice() with an optional note (an accepted alias).
 #' @noRd
 .efa_match_choice <- function(x, choices, arg, note = NULL) {
-  if (is.character(x) && length(x) == 1 && !is.na(x)) {
-    hit <- pmatch(x, choices)
-    if (!is.na(hit)) return(choices[hit])
-  }
-  shown <- if (is.character(x)) x else deparse(x)
-  cli::cli_abort(c(
-    "{.arg {arg}} must be one of {.or {.val {choices}}}.",
-    "x" = "You supplied {.val {shown}}.",
-    if (!is.null(note)) c("i" = note)
-  ), call = rlang::caller_env())
+  .match_choice(x, choices, arg = arg, hint = note, call = rlang::caller_env())
 }
 
 #' Abort because the correlation matrix cannot be analysed

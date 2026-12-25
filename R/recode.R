@@ -888,7 +888,7 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
 to_dummy <- function(data, ..., suffix = "val", ref = NULL, append = TRUE) {
   .check_required("data")
 
-  suffix <- match.arg(suffix, choices = c("val", "label"))
+  suffix <- .match_choice(suffix, c("val", "label"))
 
   # ============================================================================
   # VECTOR INPUT
