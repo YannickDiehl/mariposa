@@ -270,7 +270,7 @@ rmd_lines <- c(
   "```",
   "",
   "The statistical functions of **mariposa** are checked against reference",
-  "output of IBM SPSS Statistics 29. This article lists, for each function,",
+  "output of IBM SPSS Statistics 32. This article lists, for each function,",
   "how many SPSS values its tests compare and which results are not compared",
   "with SPSS.",
   "",

@@ -58,7 +58,7 @@ devtools::test()
 mariposa's core claim is SPSS-compatible, validated results. Contributions
 touching statistical code must follow these rules:
 
-1. **SPSS validation**: New statistics need reference values from SPSS v29
+1. **SPSS validation**: New statistics need reference values from IBM SPSS Statistics 32
    and a validation test asserting them via `assert_spss()`. Tolerances come
    exclusively from the tier system in
    `tests/testthat/helper-validation-tolerances.R` — inline numeric

@@ -25,16 +25,16 @@ library(dplyr)
 
 mariposa (*Marburg Initiative for Political and Social Analysis*) is a comprehensive R package for professional survey data analysis. It covers the entire workflow --- from importing SPSS, Stata, SAS, and Excel files through label management, recoding, and standardization to statistical analysis with survey weights and publication-ready output.
 
-Statistical results are checked against reference output of SPSS v29, so researchers migrating from SPSS get the numbers they know; `vignette("spss-compatibility")` shows the status of every function.
+Statistical results are checked against reference output of IBM SPSS Statistics 32, so researchers migrating from SPSS get the numbers they know; `vignette("spss-compatibility")` shows the status of every function.
 
 ### Key Features
 
-- **76 functions** across 15 categories
+- **81 functions** across 15 categories
 - **Full data pipeline**: import → labels → transformation → analysis → export
-- **Survey weights** built into every function
+- **Survey weights** in every analysis function that SPSS can weight
 - **Tidyverse integration**: pipes (`%>%`), `group_by()`, tidyselect
 - **Two-level output**: compact `print()` and detailed `summary()`
-- **SPSS-validated**: 4,986+ tests ensure results match SPSS v29
+- **SPSS-validated**: more than 15,000 values compared with IBM SPSS Statistics 32
 
 ## The Example Dataset
 

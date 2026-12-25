@@ -10,7 +10,7 @@
 
 **Professional statistical analysis for survey data in R.**
 
-mariposa (*Marburg Initiative for Political and Social Analysis*) provides 80 functions for importing, managing, transforming, and analyzing survey data. Covers the full workflow from data import (SPSS, Stata, SAS, Excel) through label management, recoding, and standardization to statistical analysis with survey weights, grouped operations via `dplyr::group_by()`, and publication-ready output. Statistical results are checked against reference output of IBM SPSS Statistics 29; `vignette("spss-compatibility")` shows the status of every function.
+mariposa (*Marburg Initiative for Political and Social Analysis*) provides 81 functions for importing, managing, transforming, and analyzing survey data. Covers the full workflow from data import (SPSS, Stata, SAS, Excel) through label management, recoding, and standardization to statistical analysis with survey weights, grouped operations via `dplyr::group_by()`, and publication-ready output. Statistical results are checked against reference output of IBM SPSS Statistics 29; `vignette("spss-compatibility")` shows the status of every function.
 
 ## Installation
 
@@ -168,7 +168,7 @@ This works for all analysis functions — `t_test()`, `oneway_anova()`, `chi_squ
 
 ## SPSS Compatibility
 
-Statistical results are checked against reference output of IBM SPSS Statistics 29, weighted and unweighted, with and without grouping. Results without an SPSS counterpart, and the weighted variants of the rank-based tests, are verified against published formulas and independent implementations. See `vignette("spss-compatibility")` for the status of every function. If you're migrating from SPSS, workflows translate directly:
+Statistical results are checked against reference output of IBM SPSS Statistics 32, the current version, weighted and unweighted, with and without grouping. Results without an SPSS counterpart, and the weighted variants of the rank-based tests, are verified against published formulas and independent implementations. See `vignette("spss-compatibility")` for the status of every function. If you're migrating from SPSS, workflows translate directly:
 
 **SPSS:**
 ```spss
