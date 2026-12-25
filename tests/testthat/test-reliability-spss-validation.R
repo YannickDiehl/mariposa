@@ -574,3 +574,163 @@ test_that("Survey data O3/O4: omega not estimated for negative covariances, as i
   )
   assert_omega_case(r4, omega_ref$O4, "O4")
 })
+
+
+# =============================================================================
+# SPSS 32 /MODEL=OMEGA runs — the other tables
+# =============================================================================
+# The omega runs print, besides omega, the Case Processing Summary, Item
+# Statistics, the Inter-Item Correlation Matrix (survey data only) and the
+# Item-Total Statistics. Asserted here: valid N (weighted: sum of weights),
+# item mean / SD / N, the upper triangle of the correlation matrix, and
+# scale mean / scale variance if item deleted, corrected item-total
+# correlation and Cronbach's alpha if item deleted, each at the decimals
+# SPSS printed. Not computed by reliability(): Excluded and Total N of the
+# Case Processing Summary, and the Squared Multiple Correlation column.
+# =============================================================================
+
+# item_stats: mean | SD; item_total: scale mean | scale variance |
+# corrected item-total r | alpha if item deleted (printed strings)
+spss_omega_tables <- list(
+  O1 = list(
+    n = "2135",                                     # reliability_omega_output.txt:43
+    item_stats = rbind(c("2.62", "1.162"),          # reliability_omega_output.txt:56-58
+                       c("2.43", "1.156"),
+                       c("3.62", "1.034")),
+    inter_item = c(".014", ".020", ".015"),         # reliability_omega_output.txt:64-67
+    item_total = rbind(c("6.05", "2.440", ".024", ".029"),   # reliability_omega_output.txt:74
+                       c("6.25", "2.467", ".020", ".040"),   # reliability_omega_output.txt:76
+                       c("5.05", "2.723", ".025", ".027"))   # reliability_omega_output.txt:78
+  ),
+  O2 = list(
+    n = "2150.20",                                  # reliability_omega_output.txt:125
+    item_stats = rbind(c("2.62", "1.162"),          # reliability_omega_output.txt:139-141
+                       c("2.43", "1.158"),
+                       c("3.62", "1.033")),
+    inter_item = c(".017", ".021", ".017"),         # reliability_omega_output.txt:147-150
+    item_total = rbind(c("6.06", "2.451", ".026", ".033"),   # reliability_omega_output.txt:157
+                       c("6.25", "2.469", ".023", ".041"),   # reliability_omega_output.txt:159
+                       c("5.05", "2.737", ".027", ".033"))   # reliability_omega_output.txt:161
+  ),
+  O3 = list(
+    n = "2066",                                     # reliability_omega_output.txt:208
+    item_stats = rbind(c("2.62", "1.164"),          # reliability_omega_output.txt:222-225
+                       c("2.42", "1.153"),
+                       c("3.62", "1.031"),
+                       c("3.66", "1.144")),
+    # reliability_omega_output.txt:231-236
+    inter_item = c(".017", ".020", "-.008", ".019", ".035", "-.020"),
+    item_total = rbind(c("9.70", "3.793", ".016", ".036"),   # reliability_omega_output.txt:243
+                       c("9.90", "3.708", ".041", "-.008"),  # reliability_omega_output.txt:245
+                       c("8.71", "4.110", ".011", ".042"),   # reliability_omega_output.txt:247
+                       c("8.67", "3.888", ".005", ".054"))   # reliability_omega_output.txt:249
+  ),
+  O4 = list(
+    n = "2080.23",                                  # reliability_omega_output.txt:299
+    item_stats = rbind(c("2.63", "1.164"),          # reliability_omega_output.txt:314-317
+                       c("2.43", "1.156"),
+                       c("3.62", "1.032"),
+                       c("3.65", "1.143")),
+    # reliability_omega_output.txt:323-328
+    inter_item = c(".019", ".021", "-.003", ".021", ".034", "-.024"),
+    item_total = rbind(c("9.70", "3.790", ".020", ".033"),   # reliability_omega_output.txt:335
+                       c("9.90", "3.712", ".043", "-.006"),  # reliability_omega_output.txt:337
+                       c("8.71", "4.129", ".011", ".048"),   # reliability_omega_output.txt:339
+                       c("8.67", "3.907", ".005", ".058"))   # reliability_omega_output.txt:341
+  ),
+  check_unweighted = list(
+    n = "500",                                      # omega_check_output.txt:38
+    item_stats = rbind(c("4.8840", "1.25607"),      # omega_check_output.txt:51-57
+                       c("4.8860", "1.27760"),
+                       c("4.8700", "1.19497"),
+                       c("4.8880", "1.28326"),
+                       c("5.1000", "2.98728"),
+                       c("4.9440", "2.88609"),
+                       c("5.0900", "2.96437")),
+    # omega_check_output.txt:65-71 (omega run) = :122-128 (alpha run)
+    item_total = rbind(c("29.7780", "70.157", ".307", ".674"),
+                       c("29.7760", "69.954", ".309", ".673"),
+                       c("29.7920", "71.508", ".260", ".681"),
+                       c("29.7740", "70.436", ".284", ".677"),
+                       c("29.5620", "47.076", ".541", ".603"),
+                       c("29.7180", "47.642", ".558", ".596"),
+                       c("29.5720", "46.514", ".566", ".593"))
+  ),
+  check_weighted = list(
+    n = "850.00",                                   # omega_check_output.txt:168
+    item_stats = rbind(c("4.9087", "1.25674"),      # omega_check_output.txt:182-188
+                       c("4.9239", "1.28245"),
+                       c("4.8702", "1.20150"),
+                       c("4.9258", "1.32246"),
+                       c("5.0915", "2.96340"),
+                       c("5.0601", "2.89594"),
+                       c("5.2095", "2.89066")),
+    # omega_check_output.txt:196-202
+    item_total = rbind(c("30.0810", "68.144", ".295", ".665"),
+                       c("30.0658", "67.728", ".306", ".663"),
+                       c("30.1195", "69.699", ".234", ".675"),
+                       c("30.0639", "67.956", ".281", ".667"),
+                       c("29.8982", "45.598", ".536", ".591"),
+                       c("29.9296", "46.889", ".519", ".597"),
+                       c("29.7802", "45.124", ".576", ".573"))
+  )
+)
+
+assert_reliability_tables <- function(res, ref, case, weighted = FALSE) {
+  assert_spss_printed(if (weighted) res$weighted_n else res$n, ref$n,
+                      paste(case, "valid N"))
+  is_ <- res$item_statistics
+  for (i in seq_len(nrow(ref$item_stats))) {
+    lab <- sprintf("%s %s", case, is_$item[i])
+    assert_spss_printed(is_$mean[i], ref$item_stats[i, 1], paste(lab, "mean"))
+    assert_spss_printed(is_$sd[i], ref$item_stats[i, 2], paste(lab, "SD"))
+    assert_spss_printed(is_$n[i], ref$n, paste(lab, "N"))
+  }
+  if (!is.null(ref$inter_item)) {
+    items <- is_$item
+    pairs <- utils::combn(items, 2)
+    for (j in seq_len(ncol(pairs))) {
+      assert_spss_printed(res$inter_item_cor[pairs[1, j], pairs[2, j]], ref$inter_item[j],
+                          sprintf("%s r(%s, %s)", case, pairs[1, j], pairs[2, j]))
+    }
+  }
+  it <- res$item_total
+  cols <- c("scale_mean_if_deleted", "scale_var_if_deleted",
+            "corrected_item_total_r", "alpha_if_deleted")
+  for (i in seq_len(nrow(ref$item_total))) {
+    for (k in seq_along(cols)) {
+      assert_spss_printed(it[[cols[k]]][i], ref$item_total[i, k],
+                          sprintf("%s %s %s", case, it$item[i], cols[k]))
+    }
+  }
+}
+
+test_that("Omega runs O1-O4: item statistics, correlations, item-total statistics", {
+  quiet_rel <- function(...) suppressWarnings(reliability(...))
+  assert_reliability_tables(
+    quiet_rel(survey_data, trust_government, trust_media, trust_science),
+    spss_omega_tables$O1, "O1")
+  assert_reliability_tables(
+    quiet_rel(survey_data, trust_government, trust_media, trust_science,
+              weights = sampling_weight),
+    spss_omega_tables$O2, "O2", weighted = TRUE)
+  assert_reliability_tables(
+    quiet_rel(survey_data, trust_government, trust_media, trust_science,
+              life_satisfaction),
+    spss_omega_tables$O3, "O3")
+  assert_reliability_tables(
+    quiet_rel(survey_data, trust_government, trust_media, trust_science,
+              life_satisfaction, weights = sampling_weight),
+    spss_omega_tables$O4, "O4", weighted = TRUE)
+})
+
+test_that("Omega check data: item statistics and item-total statistics", {
+  skip_if_not(file.exists(omega_check_path), "omega_check.sav not available")
+  skip_if_not_installed("haven")
+  oc <- haven::zap_labels(haven::read_sav(omega_check_path))
+  assert_reliability_tables(reliability(oc, item1:item7),
+                            spss_omega_tables$check_unweighted, "omega_check")
+  assert_reliability_tables(reliability(oc, item1:item7, weights = w),
+                            spss_omega_tables$check_weighted,
+                            "omega_check weighted", weighted = TRUE)
+})
