@@ -277,6 +277,13 @@
   `summary()` notes that the model has no constant. `use = "pairwise"`
   explains that it needs a model with a constant; it silently added one.
 
+* `broom::glance()` of a weighted `logistic_regression()` counts the sum of
+  the weights as the number of observations, as `glance()` of a weighted
+  `linear_regression()` does: `nobs`, `df.null`, `df.residual` and `BIC`
+  used the number of cases. `logLik` and `AIC` come from the -2 Log
+  Likelihood of the summary; glm's own log-likelihood rounds fractional
+  weights.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

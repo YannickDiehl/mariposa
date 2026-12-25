@@ -145,3 +145,33 @@ test_that("report::report() works", {
     expect_true(length(capture.output(suppressWarnings(report::report(m)))) > 0)
   }
 })
+
+
+# --- broom::glance() / augment() of logistic models ---------------------------
+
+test_that("glance() of a weighted logistic model follows frequency weights", {
+  skip_if_not_installed("broom")
+  g <- broom::glance(logit_w)
+  sw <- sum(logit_w$prior.weights)
+  k <- length(stats::coef(logit_w))
+  expect_equal(g$nobs, sw)
+  expect_equal(g$df.null, sw - 1)
+  expect_equal(g$df.residual, sw - k)
+  expect_equal(g$logLik, -logit_w$model_summary$minus2LL / 2)
+  expect_equal(g$AIC, logit_w$model_summary$minus2LL + 2 * k)
+  expect_equal(g$BIC, logit_w$model_summary$minus2LL + log(sw) * k)
+  # weights == 1 reproduce the unweighted glance
+  d1 <- reg_data
+  d1$one <- 1
+  g1 <- broom::glance(logistic_regression(d1, high_satisfaction ~ age + income + gender,
+                                          weights = one))
+  expect_equal(as.data.frame(g1), as.data.frame(broom::glance(logit_u)))
+})
+
+test_that("augment() and model.frame() have no internal (mustart) column", {
+  skip_if_not_installed("broom")
+  for (m in list(logit_u, logit_w)) {
+    expect_false("(mustart)" %in% names(stats::model.frame(m)))
+    expect_false("(mustart)" %in% names(broom::augment(m)))
+  }
+})

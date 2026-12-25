@@ -146,7 +146,21 @@ tidy.logistic_regression <- function(x, conf.int = FALSE, conf.level = 0.95,
 
 glance.logistic_regression <- function(x, ...) {
   .glr_broom_require_glm(x, "glance")
-  broom::glance(.glr_strip_class(x), ...)
+  out <- broom::glance(.glr_strip_class(x), ...)
+  if (!is.null(x$weight_sum)) {
+    # Weighted: SPSS frequency weights, N = sum(w) (as nobs() and the
+    # summary). The log-likelihood comes from the deviance (-2LL of the
+    # summary): glm's logLik() rounds fractional weights.
+    sw <- x$weight_sum
+    k <- x$rank
+    out$df.null <- sw - 1
+    out$df.residual <- sw - k
+    out$nobs <- sw
+    out$logLik <- -x$deviance / 2
+    out$AIC <- x$deviance + 2 * k
+    out$BIC <- x$deviance + log(sw) * k
+  }
+  out
 }
 
 augment.logistic_regression <- function(x, ...) {
