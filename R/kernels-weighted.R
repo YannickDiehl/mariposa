@@ -605,6 +605,23 @@
 }
 
 # ============================================================================
+# LINEAR REGRESSION THROUGH THE ORIGIN (linear_regression())
+# ============================================================================
+
+#' Uncentred weighted sum of squares, sum(w * x^2)
+#'
+#' The total sum of squares of a regression through the origin (SPSS
+#' REGRESSION /ORIGIN): deviations from zero instead of from the mean.
+#'
+#' @param x Numeric vector (no missing values)
+#' @param w Frequency weights (NULL: every case counts once)
+#' @return Numeric scalar
+#' @noRd
+.w_sum_sq <- function(x, w = NULL) {
+  if (is.null(w)) sum(x^2) else sum(w * x^2)
+}
+
+# ============================================================================
 # LOGISTIC REGRESSION (logistic_regression())
 # ============================================================================
 

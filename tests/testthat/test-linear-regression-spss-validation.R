@@ -786,3 +786,102 @@ test_that("each group element of a grouped result inherits from lm", {
     expect_true(all(is.finite(pred)))
   }
 })
+
+
+# =============================================================================
+# SPSS 32: REGRESSION /ORIGIN (regression through the origin)
+# =============================================================================
+# tests/spss_reference/outputs/audit_checks_output.txt, X10:
+# REGRESSION /ORIGIN /DEPENDENT=life_satisfaction /METHOD=ENTER age income
+# with WEIGHT BY one (all weights 1), WEIGHT BY sampling_weight and without
+# weights. Printed values as strings (display tolerance: half a unit of the
+# last printed decimal).
+
+spss_origin <- list(
+  weights_one = list(   # audit_checks_output.txt:606-634
+    model = c(R = ".952", R2 = ".906", adj_R2 = ".906", se = "1.171"),
+    anova = list(ss = c("27878.058", "2895.942", "30774.000"),
+                 df = c("2", "2113", "2115"),
+                 ms = c("13939.029", "1.371"),
+                 F = "10170.498", p = ".000"),
+    coefs = list(age    = c(B = ".024", SE = ".001", Beta = ".331", t = "23.075", p = ".000"),
+                 income = c(B = ".001", SE = ".000", Beta = ".646", t = "44.997", p = ".000"))
+  ),
+  sampling_weight = list(   # audit_checks_output.txt:671-699
+    model = c(R = ".952", R2 = ".906", adj_R2 = ".906", se = "1.169"),
+    anova = list(ss = c("28049.196", "2907.480", "30956.676"),
+                 df = c("2", "2128", "2130"),
+                 ms = c("14024.598", "1.366"),
+                 F = "10263.795", p = ".000"),
+    coefs = list(age    = c(B = ".023", SE = ".001", Beta = ".327", t = "22.888", p = ".000"),
+                 income = c(B = ".001", SE = ".000", Beta = ".650", t = "45.439", p = ".000"))
+  ),
+  unweighted = list(   # audit_checks_output.txt:737-765
+    model = c(R = ".952", R2 = ".906", adj_R2 = ".906", se = "1.171"),
+    anova = list(ss = c("27878.058", "2895.942", "30774.000"),
+                 df = c("2", "2113", "2115"),
+                 ms = c("13939.029", "1.371"),
+                 F = "10170.498", p = ".000"),
+    coefs = list(age    = c(B = ".024", SE = ".001", Beta = ".331", t = "23.075", p = ".000"),
+                 income = c(B = ".001", SE = ".000", Beta = ".646", t = "44.997", p = ".000"))
+  )
+)
+
+assert_printed_lm <- function(actual, printed, label, what = NULL) {
+  dp <- if (grepl(".", printed, fixed = TRUE)) nchar(sub(".*\\.", "", printed)) else 0L
+  assert_spss(actual, as.numeric(printed), tier = "display", precision = dp,
+              what = what, label = label)
+}
+
+test_that("SPSS 32: regression through the origin (X10), all tables", {
+  d <- survey_data
+  d$one <- 1
+  fits <- list(
+    weights_one = linear_regression(d, life_satisfaction ~ 0 + age + income,
+                                    weights = one),
+    sampling_weight = linear_regression(d, life_satisfaction ~ 0 + age + income,
+                                        weights = sampling_weight),
+    unweighted = linear_regression(d, life_satisfaction ~ 0 + age + income)
+  )
+  for (sc in names(spss_origin)) {
+    s <- spss_origin[[sc]]
+    r <- fits[[sc]]
+    ms <- r$model_summary
+    assert_printed_lm(ms$R, s$model[["R"]], paste(sc, "R"))
+    assert_printed_lm(ms$R_squared, s$model[["R2"]], paste(sc, "R Square"))
+    assert_printed_lm(ms$adj_R_squared, s$model[["adj_R2"]], paste(sc, "Adjusted R Square"))
+    assert_printed_lm(ms$std_error, s$model[["se"]], paste(sc, "Std. Error of the Estimate"))
+    at <- r$anova_table
+    rows <- c("Regression", "Residual", "Total")
+    for (i in 1:3) {
+      assert_printed_lm(at$Sum_of_Squares[i], s$anova$ss[i], paste(sc, rows[i], "SS"))
+      assert_printed_lm(at$df[i], s$anova$df[i], paste(sc, rows[i], "df"))
+    }
+    for (i in 1:2) {
+      assert_printed_lm(at$Mean_Square[i], s$anova$ms[i], paste(sc, rows[i], "Mean Square"))
+    }
+    assert_printed_lm(at$F_statistic[1], s$anova$F, paste(sc, "F"))
+    assert_printed_lm(at$Sig[1], s$anova$p, paste(sc, "F Sig."), what = "p_value")
+    for (term in names(s$coefs)) {
+      row <- r$coef_table[r$coef_table$Term == term, ]
+      sv <- s$coefs[[term]]
+      assert_printed_lm(row$B, sv[["B"]], paste(sc, term, "B"))
+      assert_printed_lm(row$Std.Error, sv[["SE"]], paste(sc, term, "Std. Error"))
+      assert_printed_lm(row$Beta, sv[["Beta"]], paste(sc, term, "Beta"))
+      assert_printed_lm(row$t, sv[["t"]], paste(sc, term, "t"))
+      assert_printed_lm(row$p, sv[["p"]], paste(sc, term, "Sig."), what = "p_value")
+    }
+  }
+  # weights == 1 reproduces the unweighted fit exactly
+  expect_equal(fits$weights_one$model_summary, fits$unweighted$model_summary)
+  expect_equal(fits$weights_one$coef_table$Beta, fits$unweighted$coef_table$Beta)
+  out <- capture.output(print(summary(fits$sampling_weight)))
+  expect_true(any(grepl("regression through the origin", out, fixed = TRUE)))
+})
+
+test_that("pairwise deletion refuses a model without a constant", {
+  expect_error(
+    linear_regression(survey_data, life_satisfaction ~ 0 + age + income,
+                      use = "pairwise"),
+    "constant")
+})

@@ -269,6 +269,14 @@
   tests with `anova(model1, model2)` and `predict(se.fit = TRUE)` for
   logistic models no longer fail. The printed output is unchanged.
 
+* `linear_regression()` without a constant (`y ~ 0 + x`, SPSS
+  `REGRESSION /ORIGIN`) gives SPSS's results. With weights, R Square,
+  adjusted R Square, the sums of squares and F were computed about the mean
+  instead of about zero (R Square -0.04 instead of 0.906 with weights of 1).
+  The standardized coefficients (Beta) were also wrong without weights.
+  `summary()` notes that the model has no constant. `use = "pairwise"`
+  explains that it needs a model with a constant; it silently added one.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

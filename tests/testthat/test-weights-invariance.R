@@ -256,6 +256,18 @@ test_that("linear_regression: weights == 1 reproduces unweighted coef/R^2/F", {
                tolerance = TOL)
 })
 
+test_that("linear_regression through the origin: weights == 1 reproduces unweighted", {
+  # Uncentred total sum of squares (.w_sum_sq) and the Beta of SPSS
+  # REGRESSION /ORIGIN
+  mw <- linear_regression(inv_data, y ~ 0 + x2 + x3, weights = w1)
+  mu <- linear_regression(inv_data, y ~ 0 + x2 + x3)
+  expect_equal(mw$coef_table$Beta, mu$coef_table$Beta, tolerance = TOL)
+  expect_equal(mw$model_summary, mu$model_summary, tolerance = TOL)
+  expect_equal(mw$anova_table$Sum_of_Squares, mu$anova_table$Sum_of_Squares,
+               tolerance = TOL)
+  expect_equal(mw$anova_table$df, mu$anova_table$df, tolerance = TOL)
+})
+
 test_that("logistic_regression: weights == 1 reproduces unweighted coef/omnibus", {
   mw <- logistic_regression(inv_data, bin ~ x2 + y, weights = w1)
   mu <- logistic_regression(inv_data, bin ~ x2 + y)

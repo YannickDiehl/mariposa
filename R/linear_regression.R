@@ -254,6 +254,12 @@ linear_regression <- function(data, formula = NULL,
   # REGRESSION; the summary says so (factors = "dummy" applies to factors)
   labelled_preds <- .labelled_predictors(data, pred_names)
 
+  if (use == "pairwise" && attr(stats::terms(model_formula), "intercept") == 0) {
+    cli_abort(c(
+      "{.code use = \"pairwise\"} needs a model with a constant.",
+      i = "Use {.code use = \"listwise\"} for a regression through the origin."
+    ))
+  }
   if (use == "pairwise" && !identical(dep_vars, dep_name)) {
     cli_abort(c(
       "{.code use = \"pairwise\"} needs a plain dependent variable, not {.code {dep_name}}.",
@@ -476,6 +482,7 @@ linear_regression <- function(data, formula = NULL,
   # all of which consume regression df. model$rank also excludes aliased
   # coefficients in rank-deficient fits.
   k <- model$rank - attr(stats::terms(model), "intercept")
+  has_intercept <- attr(stats::terms(model), "intercept") == 1
 
   if (!is.null(weights_vec)) {
     # SPSS WEIGHT BY for REGRESSION: WLS with sum(w) as effective N.
@@ -491,16 +498,22 @@ linear_regression <- function(data, formula = NULL,
     residuals_raw <- stats::residuals(model)
     ss_residual <- sum(weights_vec * residuals_raw^2)
 
-    # Weighted total SS (y = the fitted response, see above)
-    wm_y <- stats::weighted.mean(y, weights_vec)
-    ss_total <- sum(weights_vec * (y - wm_y)^2)
+    # Weighted total SS (y = the fitted response, see above). Without a
+    # constant (regression through the origin) SPSS uses the sum of squares
+    # about zero and sum(w) total df.
+    if (has_intercept) {
+      wm_y <- stats::weighted.mean(y, weights_vec)
+      ss_total <- sum(weights_vec * (y - wm_y)^2)
+    } else {
+      ss_total <- .w_sum_sq(y, weights_vec)
+    }
     ss_regression <- ss_total - ss_residual
 
     # Degrees of freedom (SPSS uses unrounded weighted N). sw - rank equals
     # sw - k - 1 for intercept models and stays correct without an intercept.
     df_regression <- k
     df_residual <- sw - model$rank    # non-integer for weighted data
-    df_total <- sw - 1
+    df_total <- if (has_intercept) sw - 1 else sw
 
     # Mean squares and F
     ms_regression <- ss_regression / df_regression
@@ -552,19 +565,10 @@ linear_regression <- function(data, formula = NULL,
 
     # Standardized coefficients (uses model.matrix to support dummy-coded factor terms)
     term_names <- rownames(coefs_raw)
-    beta <- rep(NA_real_, length(term_names))
-    if (standardized) {
-      w <- weights_vec
-      X <- stats::model.matrix(model)
-      sd_y <- sqrt(sum(w * (y - wm_y)^2) / (sw - 1))
-      for (i in seq_along(term_names)) {
-        tn <- term_names[i]
-        if (tn == "(Intercept)") next
-        x_col <- X[, tn]
-        wm_x <- stats::weighted.mean(x_col, w)
-        sd_x <- sqrt(sum(w * (x_col - wm_x)^2) / (sw - 1))
-        beta[i] <- coefs_raw[i, "Estimate"] * sd_x / sd_y
-      }
+    beta <- if (standardized) {
+      .lm_beta(model, coefs_raw[, "Estimate"], y, weights_vec)
+    } else {
+      rep(NA_real_, length(term_names))
     }
 
     coef_table <- tibble::tibble(
@@ -1008,35 +1012,11 @@ linear_regression <- function(data, formula = NULL,
   term_names <- rownames(coefs)
   n_terms <- length(term_names)
 
-  # Standardized coefficients (Beta) — uses the design matrix column so dummy-
-  # encoded factor terms (e.g. "educationhigh") resolve correctly.
-  beta <- rep(NA_real_, n_terms)
-
-  if (standardized) {
-    X <- stats::model.matrix(model)
-
-    if (!is.null(weights_vec)) {
-      w <- weights_vec
-      sd_y <- sqrt(sum(w * (y - stats::weighted.mean(y, w))^2) / (sum(w) - 1))
-    } else {
-      sd_y <- stats::sd(y)
-    }
-
-    for (i in seq_along(term_names)) {
-      tn <- term_names[i]
-      if (tn == "(Intercept)") next
-
-      x_col <- X[, tn]
-      if (!is.null(weights_vec)) {
-        w <- weights_vec
-        wm_x <- stats::weighted.mean(x_col, w)
-        sd_x <- sqrt(sum(w * (x_col - wm_x)^2) / (sum(w) - 1))
-      } else {
-        sd_x <- stats::sd(x_col)
-      }
-
-      beta[i] <- coefs[i, "Estimate"] * sd_x / sd_y
-    }
+  # Standardized coefficients (Beta)
+  beta <- if (standardized) {
+    .lm_beta(model, coefs[, "Estimate"], y, weights_vec)
+  } else {
+    rep(NA_real_, n_terms)
   }
 
   tibble::tibble(
@@ -1049,6 +1029,49 @@ linear_regression <- function(data, formula = NULL,
     CI_lower = ci[, 1],
     CI_upper = ci[, 2]
   )
+}
+
+#' Is the model a regression through the origin (no constant)?
+#' @noRd
+.lm_through_origin <- function(formula) {
+  !is.null(formula) && attr(stats::terms(formula), "intercept") == 0
+}
+
+#' Note under the Model Summary of a regression through the origin (SPSS)
+#' @noRd
+.print_origin_note <- function(formula) {
+  if (.lm_through_origin(formula)) {
+    print_line(paste0(
+      "  Without a constant, R Square measures the variability about the ",
+      "origin and cannot be compared with R Square of a model with a ",
+      "constant.\n"))
+  }
+}
+
+#' Standardized coefficients (SPSS Beta)
+#'
+#' Beta = B * s_x / s_y on the columns of the design matrix, so dummy-coded
+#' factor terms (e.g. "educationhigh") resolve. With a constant s is the
+#' (weighted) standard deviation; without one (regression through the
+#' origin) SPSS scales by the root of the sum of squares about zero,
+#' sqrt(sum(w x^2)) / sqrt(sum(w y^2)).
+#' @param estimates Named coefficients B (rows of the coefficients table)
+#' @return Numeric vector of Beta values, NA for the constant
+#' @noRd
+.lm_beta <- function(model, estimates, y, weights_vec = NULL) {
+  X <- stats::model.matrix(model)
+  origin <- attr(stats::terms(model), "intercept") == 0
+  scale_of <- function(v) {
+    if (origin) sqrt(.w_sum_sq(v, weights_vec)) else .w_sd(v, weights_vec)
+  }
+  s_y <- scale_of(y)
+  beta <- rep(NA_real_, length(estimates))
+  for (i in seq_along(estimates)) {
+    tn <- names(estimates)[i]
+    if (tn == "(Intercept)") next
+    beta[i] <- estimates[[i]] * scale_of(X[, tn]) / s_y
+  }
+  beta
 }
 
 # ============================================================================
@@ -1272,6 +1295,9 @@ print.summary.linear_regression <- function(x, ...) {
   if (identical(x$use, "pairwise")) {
     info[["Missing"]] <- "Pairwise deletion"
   }
+  if (.lm_through_origin(x$formula)) {
+    info[["Constant"]] <- "None (regression through the origin)"
+  }
   print_info_section(info)
   .print_labelled_note(x$labelled_predictors)
 
@@ -1290,6 +1316,7 @@ print.summary.linear_regression <- function(x, ...) {
   if (show_model) {
     cat("\n")
     .print_model_summary(x$model_summary, digits)
+    .print_origin_note(x$formula)
   }
 
   if (show_anova) {
@@ -1334,6 +1361,9 @@ print.summary.linear_regression <- function(x, ...) {
   if (identical(x$use, "pairwise")) {
     info[["Missing"]] <- "Pairwise deletion"
   }
+  if (.lm_through_origin(x$formula)) {
+    info[["Constant"]] <- "None (regression through the origin)"
+  }
   print_info_section(info)
   .print_labelled_note(x$labelled_predictors)
 
@@ -1357,6 +1387,7 @@ print.summary.linear_regression <- function(x, ...) {
     if (show_model) {
       cat("\n")
       .print_model_summary(grp$model_summary, digits)
+      .print_origin_note(x$formula)
     }
 
     if (show_anova) {
