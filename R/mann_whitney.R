@@ -297,7 +297,10 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
     # therefore all refer to the same hypothesis; mu = 0 is SPSS's test.
     values <- x
     values[in1] <- x[in1] - mu
-    ranks <- if (is.null(weight_name)) rank(values) else .weighted_midranks(values, w)
+    # Midranks over the same tie groups as the tie correction and the exact
+    # distribution (values equal to 15 significant digits are ties, so
+    # 0.1 + 0.2 and 0.3 tie), with and without weights
+    ranks <- .weighted_midranks(values, if (is.null(weight_name)) rep(1, length(values)) else w)
 
     # Rank sums and rank means
     R1 <- sum((w * ranks)[in1])

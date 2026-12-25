@@ -486,6 +486,13 @@
   toggles (`observed`, `expected`); they used `cross_tabulation = FALSE`,
   which does not exist and was silently ignored.
 
+* `mann_whitney()` and `wilcoxon_test()` rank decimal values that are equal
+  up to rounding noise (such as `0.1 + 0.2` and `0.3`) as ties, the same way
+  the tie correction and the exact p-values group them. Before, the ranks
+  treated them as different values while the rest of the test treated them
+  as tied, which gave slightly wrong exact p-values and a different result
+  for weights of 1 than for no weights.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

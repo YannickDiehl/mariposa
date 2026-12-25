@@ -103,3 +103,25 @@ test_that("efa() warns about Heywood cases of the ML extraction", {
         environmental_concern, political_orientation, n_factors = 3)
   )
 })
+
+test_that("near-tied decimals are ties in the ranks and the exact distribution", {
+  # 0.1 + 0.2 and 0.3 differ in the last bit; the tie correction and the
+  # exact distribution treat them as one value, so the ranks must too
+  d <- data.frame(y = c(0.1 + 0.2, .5, .7, .9, 1.1, .3, .6, .8, 1, 1.2),
+                  g = rep(c("a", "b"), each = 5), w = 1)
+  m <- mann_whitney(d, y, group = g, exact = TRUE)$results
+  expect_equal(m$U, 10.5)
+  # Full enumeration of the 252 splits with true ties: 0.746 / 0.0556
+  expect_equal(m$p_exact_2sided, 188 / 252)
+  expect_equal(m$p_point, 14 / 252)
+  mw <- suppressWarnings(mann_whitney(d, y, group = g, exact = TRUE, weights = w))$results
+  expect_equal(mw$p_exact_2sided, m$p_exact_2sided)
+
+  set.seed(2)
+  pw <- data.frame(a = round(rnorm(12), 1), b = round(rnorm(12, .5), 1), w = 1)
+  r <- wilcoxon_test(pw, a, b, exact = TRUE)$results
+  rw <- suppressWarnings(wilcoxon_test(pw, a, b, exact = TRUE, weights = w))$results
+  expect_equal(r$Z, rw$Z)
+  expect_equal(r$p_exact_2sided, rw$p_exact_2sided)
+  expect_equal(r$p_point, 8 / 4096)
+})
