@@ -1,6 +1,8 @@
 * Encoding: UTF-8.
 * ============================================================================
 * DUNN TEST (Post-Hoc for Kruskal-Wallis) - SPSS VALIDATION SYNTAX
+* SPSS Version: IBM SPSS Statistics 32 (reference output regenerated 2026-12-25;
+*   run all files with tests/spss_reference/run_all_spss32.py)
 * ============================================================================
 * Dataset: survey_data.sav
 * Purpose: Generate Kruskal-Wallis rank data for Dunn test validation
@@ -23,9 +25,12 @@
 * Split grouping: region (East/West) for grouped tests
 * ============================================================================
 
+SET OLANG=ENGLISH DECIMAL=DOT WIDTH=255.
+
 GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav'.
 
 OMS
+  /EXCEPTIF SUBTYPES=['Notes']
   /IF COMMANDS=['NPAR Tests']
   /DESTINATION FORMAT=TEXT OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/outputs/dunn_test_output.txt'.
 

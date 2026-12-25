@@ -3,7 +3,8 @@
 * Dataset: survey_data.sav
 * Purpose: Validate mann_whitney() function against SPSS results
 * Created: 2026-02-26
-* SPSS Version: 29.0.0.0
+* SPSS Version: IBM SPSS Statistics 32 (reference output regenerated 2026-12-25;
+*   run all files with tests/spss_reference/run_all_spss32.py)
 *
 * Variables tested: life_satisfaction, income, age
 * Group variable: gender (1=Male, 2=Female, already numeric in .sav)
@@ -20,11 +21,14 @@
 * Group order: gender(1 2) = Male vs Female
 *   This matches R factor levels: levels(survey_data$gender) = c("Male","Female")
 
+SET OLANG=ENGLISH DECIMAL=DOT WIDTH=255.
+
 GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav'.
 
 * Save output to text file.
 * Use COMMANDS filter instead of SUBTYPES to capture all NPAR Tests output.
 OMS
+  /EXCEPTIF SUBTYPES=['Notes']
   /IF COMMANDS=['NPAR Tests']
   /DESTINATION FORMAT=TEXT
    OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/outputs/mann_whitney_output.txt'.

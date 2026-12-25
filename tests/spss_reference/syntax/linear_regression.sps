@@ -1,5 +1,7 @@
 * Encoding: UTF-8.
 * SPSS Syntax for Linear Regression Validation
+* SPSS Version: IBM SPSS Statistics 32 (reference output regenerated 2026-12-25;
+*   run all files with tests/spss_reference/run_all_spss32.py)
 * Dataset: survey_data.sav
 * Purpose: Validate linear_regression() function against SPSS REGRESSION procedure
 * DVs: life_satisfaction, income
@@ -10,7 +12,11 @@
 
 * Start Output Management System to save results as text
 
+SET OLANG=ENGLISH DECIMAL=DOT WIDTH=255.
+GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav'.
+
 OMS
+  /EXCEPTIF SUBTYPES=['Notes']
   /IF SUBTYPES=['Coefficients' 'ANOVA' 'Model Summary' 'Descriptive Statistics' 'Correlations']
   /DESTINATION FORMAT=TEXT OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/outputs/linear_regression_output.txt'.
 

@@ -1,6 +1,8 @@
 * Encoding: UTF-8.
 * ============================================================================
 * FISHER'S EXACT TEST - SPSS VALIDATION SYNTAX
+* SPSS Version: IBM SPSS Statistics 32 (reference output regenerated 2026-12-25;
+*   run all files with tests/spss_reference/run_all_spss32.py)
 * ============================================================================
 * Dataset: survey_data.sav
 * Purpose: Generate Fisher's Exact Test reference values
@@ -17,11 +19,14 @@
 * Split grouping: education for grouped tests
 * ============================================================================
 
+SET OLANG=ENGLISH DECIMAL=DOT WIDTH=255.
+
 GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav'.
 
 * Start Output Management System to save results as text
 
 OMS
+  /EXCEPTIF SUBTYPES=['Notes']
   /IF SUBTYPES=['Crosstabulation' 'Chi-Square Tests' 'Symmetric Measures']
   /DESTINATION FORMAT=TEXT OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/outputs/fisher_test_output.txt'.
 

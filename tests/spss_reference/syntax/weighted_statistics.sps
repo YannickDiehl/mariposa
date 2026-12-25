@@ -1,5 +1,7 @@
 * Encoding: UTF-8.
 * SPSS Syntax for Weighted Statistics (w_* functions) Validation
+* SPSS Version: IBM SPSS Statistics 32 (reference output regenerated 2026-12-25;
+*   run all files with tests/spss_reference/run_all_spss32.py)
 * Dataset: survey_data.sav
 * Purpose: Generate reference values for validating mariposa w_* functions
 * Variables: age, income (numeric), sampling_weight (weight variable)
@@ -7,7 +9,11 @@
 
 * Start Output Management System to save results as text
 
+SET OLANG=ENGLISH DECIMAL=DOT WIDTH=255.
+GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav'.
+
 OMS
+  /EXCEPTIF SUBTYPES=['Notes']
   /IF SUBTYPES=['Descriptive Statistics' 'Statistics']
   /DESTINATION FORMAT=TEXT OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/outputs/weighted_statistics_output.txt'.
 

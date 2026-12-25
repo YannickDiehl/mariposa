@@ -1,6 +1,8 @@
 * Encoding: UTF-8.
 * ============================================================================
 * McNEMAR TEST - SPSS VALIDATION SYNTAX
+* SPSS Version: IBM SPSS Statistics 32 (reference output regenerated 2026-12-25;
+*   run all files with tests/spss_reference/run_all_spss32.py)
 * ============================================================================
 * Dataset: survey_data.sav
 * Purpose: Generate McNemar test reference values for paired dichotomous data
@@ -20,11 +22,14 @@
 * Split grouping: region for grouped tests
 * ============================================================================
 
+SET OLANG=ENGLISH DECIMAL=DOT WIDTH=255.
+
 GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav'.
 
 * Start Output Management System to save results as text
 
 OMS
+  /EXCEPTIF SUBTYPES=['Notes']
   /IF COMMANDS=['Crosstabs' 'NPAR Tests']
   /DESTINATION FORMAT=TEXT OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/outputs/mcnemar_test_output.txt'.
 

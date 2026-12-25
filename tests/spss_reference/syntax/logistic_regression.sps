@@ -1,5 +1,9 @@
 * Encoding: UTF-8.
 * SPSS Syntax for Logistic Regression Validation
+* SPSS Version: IBM SPSS Statistics 32 (reference output regenerated 2026-12-25;
+*   run all files with tests/spss_reference/run_all_spss32.py). Block C of
+*   spss32_pending_references.sps writes the same output file with the same
+*   tables (default 80-column text layout, Notes tables included).
 * Dataset: survey_data.sav
 * Purpose: Validate logistic_regression() function against SPSS LOGISTIC REGRESSION procedure
 * DVs: high_satisfaction (recoded from life_satisfaction), female (recoded from gender)
@@ -11,6 +15,9 @@
 * ============================================================================.
 * DATA PREPARATION: Create binary dependent variables
 * ============================================================================.
+
+SET OLANG=ENGLISH DECIMAL=DOT.
+GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav'.
 
 * Recode life_satisfaction into binary: 1-3 = 0 (Low), 4-5 = 1 (High).
 RECODE life_satisfaction (1 thru 3=0)(4 thru 5=1) INTO high_satisfaction.

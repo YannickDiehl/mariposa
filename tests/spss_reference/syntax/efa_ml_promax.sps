@@ -1,5 +1,7 @@
 * Encoding: UTF-8.
 * SPSS Syntax for ML Extraction and Promax Rotation Validation
+* SPSS Version: IBM SPSS Statistics 32 (reference output regenerated 2026-12-25;
+*   run all files with tests/spss_reference/run_all_spss32.py)
 * Dataset: survey_data.sav
 * Purpose: Validate efa() ML extraction and Promax rotation against SPSS FACTOR
 * Variables: political_orientation, environmental_concern, life_satisfaction,
@@ -21,11 +23,14 @@
 *   - Goodness-of-fit Test: Chi-Square, df, Sig.
 *   - Uniquenesses = 1 - communalities
 
+SET OLANG=ENGLISH DECIMAL=DOT WIDTH=255.
+
 GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav'.
 
 * Start Output Management System to save results as text
 
 OMS
+  /EXCEPTIF SUBTYPES=['Notes']
   /IF COMMANDS=['Factor Analysis']
   /DESTINATION FORMAT=TEXT OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/outputs/efa_ml_promax_output.txt'.
 

@@ -4,7 +4,10 @@
 * Purpose: Generate SPSS reference values for crosstab() function validation
 * Dataset: survey_data.sav
 * Created: 2025-01-27
-* SPSS Version: 29.0.0.0 (adjust as needed)
+* SPSS Version: IBM SPSS Statistics 32 (reference output regenerated 2026-12-25;
+*   run all files with tests/spss_reference/run_all_spss32.py)
+* Tests 1.5, 2.5 and 5.2 use age_group, which survey_data.sav does not
+* contain: SPSS skips them with a warning (no tables in the output).
 *
 * This syntax generates comprehensive crosstab outputs for validation:
 * - 2-way crosstabs (simple associations)
@@ -15,12 +18,16 @@
 * - Grouped analyses using SPLIT FILE
 * ============================================================================
 
+SET OLANG=ENGLISH DECIMAL=DOT WIDTH=255.
+GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav'.
+
 * Start Output Management System to capture results
 OMS
+  /EXCEPTIF SUBTYPES=['Notes']
   /IF SUBTYPES=['Crosstabulation' 'Chi-Square Tests' 'Symmetric Measures' 
                  'Directional Measures' 'Risk Estimate']
   /DESTINATION FORMAT=TEXT 
-    OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/SurveyStat/tests/spss_reference/outputs/crosstab_validation_output.txt'.
+    OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/outputs/crosstab_output.txt'.
 
 * Create case order variable for later restoration
 COMPUTE original_order = $CASENUM.
@@ -40,7 +47,7 @@ CROSSTABS
   /TABLES=gender BY region
   /FORMAT=AVALUE TABLES
   /STATISTICS=CHISQ PHI LAMBDA GAMMA D BTAU CTAU CORR RISK
-  /CELLS=COUNT ROW COLUMN TOTAL EXPECTED RESID STDRESID ADJRESID
+  /CELLS=COUNT ROW COLUMN TOTAL EXPECTED RESID SRESID ASRESID
   /COUNT ROUND CELL.
 
 * Test 1.2: Larger crosstab (education × employment)
@@ -103,7 +110,7 @@ CROSSTABS
   /TABLES=gender BY region
   /FORMAT=AVALUE TABLES
   /STATISTICS=CHISQ PHI LAMBDA GAMMA D BTAU CTAU CORR RISK
-  /CELLS=COUNT ROW COLUMN TOTAL EXPECTED RESID STDRESID ADJRESID
+  /CELLS=COUNT ROW COLUMN TOTAL EXPECTED RESID SRESID ASRESID
   /COUNT ROUND CELL.
 
 * Test 2.2: Weighted larger crosstab (education × employment)

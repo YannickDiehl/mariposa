@@ -1,5 +1,7 @@
 * Encoding: UTF-8.
 * SPSS Syntax for Factorial ANOVA Validation
+* SPSS Version: IBM SPSS Statistics 32 (reference output regenerated 2026-12-25;
+*   run all files with tests/spss_reference/run_all_spss32.py)
 * Dataset: survey_data.sav
 * Purpose: Validate factorial_anova() function against SPSS UNIANOVA procedure
 * DVs: life_satisfaction, income, trust_government
@@ -12,11 +14,14 @@
 * proper WLS estimates in the GLM framework. /REGWGT applies diagonal
 * weight matrix W in the WLS estimation: (X'WX)^-1 X'Wy.
 
+SET OLANG=ENGLISH DECIMAL=DOT WIDTH=255.
+
 GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav'.
 
 * Start Output Management System to save results as text
 
 OMS
+  /EXCEPTIF SUBTYPES=['Notes']
   /IF COMMANDS=['UNIANOVA']
   /DESTINATION FORMAT=TEXT OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/outputs/factorial_anova_output.txt'.
 

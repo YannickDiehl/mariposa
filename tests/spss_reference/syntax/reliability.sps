@@ -1,5 +1,7 @@
 * Encoding: UTF-8.
 * SPSS Syntax for Reliability Analysis Validation
+* SPSS Version: IBM SPSS Statistics 32 (reference output regenerated 2026-12-25;
+*   run all files with tests/spss_reference/run_all_spss32.py)
 * Dataset: survey_data.sav
 * Purpose: Validate reliability() function against SPSS RELIABILITY procedure
 * Variables: trust_government, trust_media, trust_science (Trust Scale)
@@ -9,7 +11,11 @@
 
 * Start Output Management System to save results as text
 
+SET OLANG=ENGLISH DECIMAL=DOT WIDTH=255.
+GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav'.
+
 OMS
+  /EXCEPTIF SUBTYPES=['Notes']
   /IF SUBTYPES=['Reliability Statistics' 'Item-Total Statistics' 'Item Statistics' 'Inter-Item Correlation Matrix' 'Scale Statistics' 'Summary Item Statistics']
   /DESTINATION FORMAT=TEXT OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/outputs/reliability_output.txt'.
 

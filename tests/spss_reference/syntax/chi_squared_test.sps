@@ -1,13 +1,19 @@
 ﻿* Encoding: UTF-8.
 * SPSS Syntax for Chi-Square Test Validation
+* SPSS Version: IBM SPSS Statistics 32 (reference output regenerated 2026-12-25;
+*   run all files with tests/spss_reference/run_all_spss32.py)
 * Dataset: survey_data.sav
 * Purpose: Validate chi-squared_test() function against SPSS results
 
 * Start Output Management System to save results as text
 
+SET OLANG=ENGLISH DECIMAL=DOT WIDTH=255.
+GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav'.
+
 OMS
+  /EXCEPTIF SUBTYPES=['Notes']
   /IF SUBTYPES=['Crosstabulation' 'Chi-Square Tests', 'Symmetric Measures']
-  /DESTINATION FORMAT=TEXT OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/SurveyStat/tests/spss_reference/outputs/chi_squared_output.txt'.
+  /DESTINATION FORMAT=TEXT OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/outputs/chi_squared_output.txt'.
 
 COMPUTE original_order = $CASENUM.
 

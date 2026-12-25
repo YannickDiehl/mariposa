@@ -1,6 +1,8 @@
 * Encoding: UTF-8.
 * ============================================================================
 * PAIRWISE WILCOXON (Post-Hoc for Friedman) - SPSS VALIDATION SYNTAX
+* SPSS Version: IBM SPSS Statistics 32 (reference output regenerated 2026-12-25;
+*   run all files with tests/spss_reference/run_all_spss32.py)
 * ============================================================================
 * Dataset: survey_data.sav, longitudinal_data_wide.sav
 * Purpose: Generate pairwise Wilcoxon signed-rank reference values after Friedman
@@ -17,11 +19,14 @@
 *                 group (Control/Treatment) for grouped tests (longitudinal)
 * ============================================================================
 
+SET OLANG=ENGLISH DECIMAL=DOT WIDTH=255.
+
 GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav'.
 
 * Start Output Management System to save results as text
 
 OMS
+  /EXCEPTIF SUBTYPES=['Notes']
   /IF COMMANDS=['NPAR Tests' 'NPTESTS']
   /DESTINATION FORMAT=TEXT OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/outputs/pairwise_wilcoxon_output.txt'.
 

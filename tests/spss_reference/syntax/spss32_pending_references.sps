@@ -1,11 +1,12 @@
 * Encoding: UTF-8.
 * =============================================================================.
-* mariposa 0.7.4 - ALL PENDING SPSS v29 REFERENCE RUNS IN ONE FILE
+* mariposa 0.7.4 - THE FORMERLY PENDING REFERENCE RUNS IN ONE FILE
+* SPSS Version: IBM SPSS Statistics 32 (outputs generated 2026-12-25)
 * =============================================================================.
 * Replaces the four separate pending files (spss-syntax-0.6.4-references,
 * -0.7.0-references, -omega-references, -0.7.4-weights; now in archive/).
 *
-* HOW TO RUN (SPSS Statistics 29):
+* HOW TO RUN (SPSS Statistics 32; headless: tests/spss_reference/run_all_spss32.py):
 *   1. File > Open > Syntax... > this file.
 *   2. Run > All.  (About a minute. SPSS continues after an error in one
 *      command; if red error messages appear in the Viewer, copy them for

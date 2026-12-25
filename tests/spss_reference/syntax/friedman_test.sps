@@ -1,5 +1,7 @@
 * Encoding: UTF-8.
 * SPSS Syntax for Friedman Test Validation
+* SPSS Version: IBM SPSS Statistics 32 (reference output regenerated 2026-12-25;
+*   run all files with tests/spss_reference/run_all_spss32.py)
 * Datasets: survey_data.sav (trust/attitude items as repeated measures)
 *           longitudinal_data.sav (4-timepoint repeated measures, additional tests)
 * Purpose: Validate friedman_test() function against SPSS NPAR TESTS /FRIEDMAN procedure
@@ -12,11 +14,14 @@
 * PART A: SURVEY_DATA (trust/attitude items as repeated measures)
 * ============================================================================.
 
+SET OLANG=ENGLISH DECIMAL=DOT WIDTH=255.
+
 GET FILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav'.
 
 * Start Output Management System to save results as text
 
 OMS
+  /EXCEPTIF SUBTYPES=['Notes']
   /IF COMMANDS=['NPAR Tests']
   /DESTINATION FORMAT=TEXT OUTFILE='/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/outputs/friedman_test_output.txt'.
 
