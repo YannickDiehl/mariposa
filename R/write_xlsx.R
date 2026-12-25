@@ -146,7 +146,7 @@ write_xlsx.data.frame <- function(x, file, labels = TRUE,
     }
   }
 
-  openxlsx2::wb_save(wb, file = file, overwrite = overwrite)
+  .save_workbook(wb, file)
   invisible(file)
 }
 
@@ -188,7 +188,7 @@ write_xlsx.codebook <- function(x, file, frequencies = FALSE,
     }
   }
 
-  openxlsx2::wb_save(wb, file = file, overwrite = overwrite)
+  .save_workbook(wb, file)
   invisible(file)
 }
 
@@ -273,7 +273,7 @@ write_xlsx.list <- function(x, file, labels = TRUE, overwrite = TRUE, ...) {
     }
   }
 
-  openxlsx2::wb_save(wb, file = file, overwrite = overwrite)
+  .save_workbook(wb, file)
   invisible(file)
 }
 
@@ -313,7 +313,7 @@ write_xlsx.frequency <- function(x, file, overwrite = TRUE, ...) {
 
   .write_frequency_tables(wb, "Frequency", x)
 
-  openxlsx2::wb_save(wb, file = file, overwrite = overwrite)
+  .save_workbook(wb, file)
   invisible(file)
 }
 
@@ -368,7 +368,7 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
   wb <- openxlsx2::wb_workbook()
   .write_result_sheet(wb, .xp_title(.xp_class(x)), x)
 
-  openxlsx2::wb_save(wb, file = file, overwrite = overwrite)
+  .save_workbook(wb, file)
   invisible(file)
 }
 
@@ -893,6 +893,18 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
   }
 
   data
+}
+
+
+#' Save a workbook without ever destroying an existing file
+#'
+#' The overwrite check happened before (.validate_xlsx_path()); the file is
+#' written to a temporary file first and replaces `file` only when complete.
+#' @noRd
+.save_workbook <- function(wb, file, call = rlang::caller_env()) {
+  .write_atomically(file, function(tmp) {
+    openxlsx2::wb_save(wb, file = tmp, overwrite = TRUE)
+  }, call = call)
 }
 
 

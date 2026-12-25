@@ -106,10 +106,14 @@ write_spss <- function(data, path, compress = c("byte", "none", "zsav")) {
     ))
   }
 
+  .check_no_list_columns(data, "SPSS")
+
   # Prepare data: convert tagged NAs back to haven_labelled_spss with na_values
   export_data <- .prepare_for_spss(data)
 
-  haven::write_sav(export_data, path = path, compress = compress)
+  .write_atomically(path, function(tmp) {
+    haven::write_sav(export_data, path = tmp, compress = compress)
+  })
 
   cli::cli_alert_success(
     "Wrote {ncol(data)} variable{?s} ({nrow(data)} obs.) to {.file {basename(path)}}"

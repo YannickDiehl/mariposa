@@ -182,6 +182,15 @@
   change. Design weights around 1, filter weights of 0 and 1 and population
   weights give no warning.
 
+* A failed `write_spss()`, `write_stata()`, `write_xpt()` or `write_xlsx()`
+  no longer destroys an existing file. The file is written to a temporary
+  file first and replaces the target only when complete; an existing file
+  was left empty. Before writing, `write_stata()` checks the variable names
+  against Stata's rules (reserved words such as `int`, `long` or `str12`,
+  spaces, more than 32 characters) and lists every invalid name. All three
+  haven writers name list columns instead of failing with "Columns of type
+  list not supported yet".
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

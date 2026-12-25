@@ -81,11 +81,16 @@ write_stata <- function(data, path, version = 14) {
     ))
   }
 
+  .check_no_list_columns(data, "Stata")
+  .check_stata_names(names(data), version)
+
   # Prepare data: ensure tagged NAs are in haven format, clean up attributes
   export_data <- .prepare_for_stata(data)
   .check_export_tags(export_data, "Stata", letters)
 
-  haven::write_dta(export_data, path = path, version = version)
+  .write_atomically(path, function(tmp) {
+    haven::write_dta(export_data, path = tmp, version = version)
+  })
 
   cli::cli_alert_success(
     "Wrote {ncol(data)} variable{?s} ({nrow(data)} obs.) to {.file {basename(path)}}"
@@ -96,6 +101,50 @@ write_stata <- function(data, path, version = 14) {
 
 
 # ---- Internal Helpers -------------------------------------------------------
+
+#' Check variable names against Stata's rules
+#'
+#' Stata names have at most 32 characters, start with a letter or an
+#' underscore, contain only letters, digits and underscores (letters other
+#' than A-Z only from Stata 14 on) and are not one of Stata's reserved
+#' words. haven/ReadStat reject such names only after the file was opened,
+#' with a message that names one variable and no fix.
+#' @noRd
+.check_stata_names <- function(nms, version, call = rlang::caller_env()) {
+  reserved <- c("_all", "_b", "byte", "_coef", "_cons", "double", "float",
+                "if", "in", "int", "long", "_n", "_N", "_pi", "_pred", "_rc",
+                "_skip", "strL", "using", "with")
+  pattern <- if (version >= 14) {
+    "^[\\p{L}_][\\p{L}\\p{N}_]*$"
+  } else {
+    "^[A-Za-z_][A-Za-z0-9_]*$"
+  }
+  nms[is.na(nms)] <- ""
+  why <- rep(NA_character_, length(nms))
+  why[!grepl(pattern, nms, perl = TRUE)] <- if (version >= 14) {
+    "must start with a letter or _ and contain only letters, digits and _"
+  } else {
+    "must start with a letter (A-Z) or _ and contain only A-Z, a-z, 0-9 and _"
+  }
+  why[nchar(nms) > 32L] <- "is longer than 32 characters"
+  why[nms %in% reserved | grepl("^str[0-9]+$", nms)] <-
+    "is a reserved word in Stata"
+  why[!nzchar(nms)] <- "is empty"
+
+  bad <- which(!is.na(why))
+  if (length(bad) > 0L) {
+    shown <- paste0("{.var ", gsub("([{}])", "\\1\\1", nms[bad]), "} ",
+                    why[bad])
+    shown <- utils::head(shown, 10L)
+    cli::cli_abort(c(
+      "{length(bad)} variable name{?s} {?is/are} not valid in Stata:",
+      stats::setNames(shown, rep("x", length(shown))),
+      if (length(bad) > 10L) c(" " = paste0("... and ", length(bad) - 10L, " more.")),
+      "i" = "Rename the variables first, for example with {.code dplyr::rename(data, new_name = old_name)}."
+    ), call = call)
+  }
+  invisible(nms)
+}
 
 #' Prepare data for Stata export
 #'

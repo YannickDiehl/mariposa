@@ -125,11 +125,15 @@ write_xpt <- function(data, path, version = 5, name = NULL) {
     names(data)[long] <- short[long]
   }
 
+  .check_no_list_columns(data, "SAS transport")
+
   # Prepare data: ensure tagged NAs are in haven format, clean up attributes
   export_data <- .prepare_for_xpt(data)
   .check_export_tags(export_data, "SAS", c(letters, LETTERS))
 
-  haven::write_xpt(export_data, path = path, version = version, name = name)
+  .write_atomically(path, function(tmp) {
+    haven::write_xpt(export_data, path = tmp, version = version, name = name)
+  })
 
   cli::cli_alert_success(
     "Wrote {ncol(data)} variable{?s} ({nrow(data)} obs.) to {.file {basename(path)}}"
