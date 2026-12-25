@@ -125,3 +125,22 @@ test_that("near-tied decimals are ties in the ranks and the exact distribution",
   expect_equal(r$p_exact_2sided, rw$p_exact_2sided)
   expect_equal(r$p_point, 8 / 4096)
 })
+
+test_that("Kruskal-Wallis, Dunn and pairwise Wilcoxon treat near-tied decimals as ties", {
+  d <- data.frame(y = c(0.1 + 0.2, .5, .7, .3, .6, .8, .4, .9, 1),
+                  g = rep(c("a", "b", "c"), each = 3), w = 1)
+  kw <- kruskal_wallis(d, y, group = g)
+  kw1 <- suppressWarnings(kruskal_wallis(d, y, group = g, weights = w))
+  expect_equal(kw$results$H, kw1$results$H)
+  dn <- dunn_test(kw)
+  dn1 <- suppressWarnings(dunn_test(kw1))
+  expect_equal(dn$results$z, dn1$results$z)
+
+  p <- data.frame(a = c(.1, .2, .3, .4, .5, .6), b = c(.4, .2 + .1 + .4, .6, .5, .9, 1.1),
+                  c = c(.2, .5, .7, .3, .8, 1), w = 1)
+  fr <- friedman_test(p, a, b, c)
+  fr1 <- suppressWarnings(friedman_test(p, a, b, c, weights = w))
+  pw <- pairwise_wilcoxon(fr)
+  pw1 <- suppressWarnings(pairwise_wilcoxon(fr1))
+  expect_equal(pw$results$z, pw1$results$z)
+})

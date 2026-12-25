@@ -216,7 +216,8 @@ pairwise_wilcoxon.friedman_test <- function(x, p_adjust = "bonferroni", ...) {
 
       # Rank absolute differences
       abs_d <- abs(d_no_ties)
-      ranks <- rank(abs_d)
+      # Midranks over the same tie groups as the tie correction below
+      ranks <- .weighted_midranks(abs_d, rep(1, length(abs_d)))
 
       # Assign ranks to positive and negative groups
       pos_in_ranked <- d_no_ties > 0

@@ -486,7 +486,8 @@
   toggles (`observed`, `expected`); they used `cross_tabulation = FALSE`,
   which does not exist and was silently ignored.
 
-* `mann_whitney()` and `wilcoxon_test()` rank decimal values that are equal
+* `mann_whitney()`, `wilcoxon_test()`, `kruskal_wallis()`, `dunn_test()` and
+  `pairwise_wilcoxon()` rank decimal values that are equal
   up to rounding noise (such as `0.1 + 0.2` and `0.3`) as ties, the same way
   the tie correction and the exact p-values group them. Before, the ranks
   treated them as different values while the rest of the test treated them

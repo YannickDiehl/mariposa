@@ -211,7 +211,9 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
       # ------------------------------------------------------------------
 
       # Compute ranks over all observations
-      all_ranks <- rank(x)
+      # Midranks over the tie groups of the weighted path (values equal to
+      # 15 significant digits are ties), so weights of 1 give this result
+      all_ranks <- .weighted_midranks(x, rep(1, length(x)))
 
       # Group-level statistics
       group_stats <- lapply(g_levels, function(lvl) {
@@ -223,7 +225,7 @@ kruskal_wallis <- function(data, ..., group, weights = NULL,
       names(group_stats) <- g_levels
 
       # Kruskal-Wallis test via stats::kruskal.test
-      kw_result <- kruskal.test(x ~ g)
+      kw_result <- kruskal.test(all_ranks ~ g)
 
       H <- kw_result$statistic[[1]]
       df <- kw_result$parameter[[1]]

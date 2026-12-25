@@ -186,7 +186,8 @@ dunn_test.kruskal_wallis <- function(x, p_adjust = "bonferroni", ...) {
     }
 
     N <- sum(w)
-    ranks <- if (is.null(weight_name)) rank(y) else .weighted_midranks(y, w)
+    # Midranks over the same tie groups as the tie correction below
+    ranks <- .weighted_midranks(y, if (is.null(weight_name)) rep(1, length(y)) else w)
 
     # Tie correction (Dunn 1964; Conover 1999, §5.2.3):
     #   T = sum over tied groups of (t_k^3 - t_k);
