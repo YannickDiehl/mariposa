@@ -132,6 +132,16 @@
 * `untag_na()` keeps the tags of missing types that have no original code
   when other types of the variable have one.
 
+* Weighted percentiles follow the SPSS rule for frequency weights exactly.
+  When a percentile falls between two values, mariposa spread the step over
+  the weight of the next value; SPSS interpolates by the distance to the next
+  case. Weighted medians, quartiles and other percentiles of `describe()`,
+  `w_median()`, `w_quantile()` and `w_iqr()` therefore change where they lie
+  between two values (an example from the SPSS checks: 45.50 instead of
+  45.17). As in SPSS, a percentile whose position (sum of weights + 1) * p
+  reaches the sum of the weights has no value (`NA`). Cases with a weight of
+  0 are left out. Unweighted results are unchanged.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

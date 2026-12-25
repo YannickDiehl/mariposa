@@ -7,7 +7,8 @@
 # weighted variance once lived in six files and drifted).
 #
 # Conventions: SPSS frequency-weight semantics (sum(w) as N, sum(w)-1
-# Bessel denominator, Type-2 skewness/kurtosis, Type-6/HAVERAGE quantiles).
+# Bessel denominator, Type-2 skewness/kurtosis, SPSS HAVERAGE quantiles:
+# Type 6 unweighted, the SPSS frequency-weight rule weighted).
 # =============================================================================
 
 
@@ -369,15 +370,25 @@
   return(q75 - q25)
 }
 
-#' Weighted quantiles (SPSS Type-6 HAVERAGE with linear interpolation)
+#' Weighted quantiles (SPSS FREQUENCIES / EXAMINE HAVERAGE rule)
 #'
-#' For weighted data, weights are treated as frequency multipliers. The
-#' Type-6 position is h = p * (W + 1) where W = sum(w). The percentile is
-#' linearly interpolated between the values whose cumulative weights bracket h.
-#' Matches IBM SPSS FREQUENCIES /PERCENTILES (HAVERAGE) algorithm.
+#' Unweighted data: stats::quantile(type = 6), SPSS HAVERAGE (base R's
+#' default Type 7 is not SPSS-compatible).
 #'
-#' For unweighted data, delegates to stats::quantile(type = 6) which is the
-#' SPSS-compatible default (HAVERAGE) — base R's default is type = 7.
+#' Weighted data follow the SPSS algorithm for frequency weights. Cases with
+#' a weight of 0 (or missing) are dropped. The distinct values
+#' x_1 < ... < x_k get the summed weights c_j and the cumulative weights
+#' cc_j; W = cc_k. For a proportion p the position is tp = (W + 1) p:
+#'   - tp < cc_1: x_1
+#'   - otherwise i = max{j: cc_j <= tp} and g = tp - cc_i;
+#'     g >= 1 gives x_{i+1}, g < 1 gives (1 - g) x_i + g x_{i+1}
+#'     (g is not divided by c_{i+1})
+#'   - i = k (tp >= W): SPSS prints system-missing, so the result is NA
+#' p = 0 and p = 1 return the minimum and the maximum (w_quantile() labels
+#' them Min and Max). With integer weights the rule is Type 6 on the data
+#' with replicated cases, except that SPSS gives no value above position W.
+#' Reproduces all SPSS 32 FREQUENCIES and EXAMINE percentiles of the audit
+#' checks X1-X4 (tests/spss_reference/syntax/audit_checks.sps).
 #'
 #' @noRd
 .w_quantile <- function(x, weights = NULL, probs = 0.5, na.rm = TRUE) {
@@ -388,39 +399,41 @@
     return(quantile(cleaned$x, probs = probs, na.rm = na.rm, type = 6))
   }
 
+  out <- rep(NA_real_, length(probs))
+  names(out) <- paste0(probs * 100, "%")
+
   x_clean <- cleaned$x
   w_clean <- cleaned$weights
+  # na.rm = FALSE with a missing value: undefined
+  if (anyNA(x_clean) || anyNA(w_clean)) return(out)
 
-  if (length(x_clean) == 0) return(rep(NA_real_, length(probs)))
+  keep <- w_clean > 0
+  x_clean <- x_clean[keep]
+  w_clean <- w_clean[keep]
+  if (length(x_clean) == 0) return(out)
 
-  ord      <- order(x_clean)
-  x_sorted <- x_clean[ord]
-  w_sorted <- w_clean[ord]
-  cum_w    <- cumsum(w_sorted)
-  W        <- sum(w_sorted)
+  vals <- sort(unique(x_clean))
+  k <- length(vals)
+  cw <- as.numeric(rowsum(w_clean, match(x_clean, vals), reorder = TRUE))
+  cc <- cumsum(cw)
+  W <- cc[k]
+  # Cumulated fractional weights carry rounding noise; a position that
+  # equals a cumulative weight must count as reaching it
+  eps <- 1e-10 * (W + 1)
 
-  result <- vapply(probs, function(p) {
-    # Type-6 position
-    h <- p * (W + 1)
-
-    if (h <= cum_w[1])               return(x_sorted[1])
-    if (h >= cum_w[length(cum_w)])   return(x_sorted[length(x_sorted)])
-
-    # Find the bracket: cum_w[j-1] < h <= cum_w[j]
-    j <- which(cum_w >= h)[1]
-    if (j == 1L) return(x_sorted[1])
-
-    lo_w <- cum_w[j - 1]
-    hi_w <- cum_w[j]
-    if (hi_w == lo_w) return(x_sorted[j])
-
-    # Linear interpolation between adjacent observations
-    frac <- (h - lo_w) / (hi_w - lo_w)
-    x_sorted[j - 1] + frac * (x_sorted[j] - x_sorted[j - 1])
+  out[] <- vapply(probs, function(p) {
+    if (is.na(p)) return(NA_real_)
+    if (p <= 0) return(vals[1])
+    if (p >= 1) return(vals[k])
+    tp <- (W + 1) * p
+    if (tp < cc[1] - eps) return(vals[1])
+    i <- max(which(cc <= tp + eps))
+    if (i >= k) return(NA_real_)
+    g <- max(tp - cc[i], 0)
+    if (g >= 1 - eps) return(vals[i + 1])
+    (1 - g) * vals[i] + g * vals[i + 1]
   }, numeric(1))
-
-  names(result) <- paste0(probs * 100, "%")
-  result
+  out
 }
 
 #' Weighted skewness with bias correction

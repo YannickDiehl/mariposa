@@ -80,10 +80,15 @@ Use \code{w_quantile()} when:
 
 \subsection{Formula}{
 
-Weighted quantiles are calculated using cumulative weights. Observations
-are sorted by value, weights are accumulated, and the requested percentile
-is found by linear interpolation at the point where the cumulative weight
-proportion reaches the target probability.
+Weighted quantiles follow the SPSS rule for frequency weights. The
+distinct values are sorted and their weights accumulated (cases with a
+weight of 0 are left out); W is the sum of the weights. The percentile p
+sits at position (W + 1) p. When that position lies less than one unit
+above the cumulative weight of a value, the result is interpolated
+between that value and the next one; otherwise it is the next value.
+Like SPSS, a percentile whose position reaches W has no value
+(\code{NA}), e.g. the 75th percentile of three weighted cases. Probabilities 0 and 1
+return the minimum and the maximum.
 }
 }
 \examples{
@@ -121,9 +126,11 @@ IBM Corp. (2023). IBM SPSS Statistics 29 Algorithms. IBM Corporation.
 \subsection{Method}{
 
 Unweighted values use quantile Type 6 (SPSS HAVERAGE). Weighted values
-apply the HAVERAGE position to the cumulative weights with linear
-interpolation. Both reproduce SPSS FREQUENCIES (with and without
-\code{WEIGHT BY}); see \code{vignette("spss-compatibility")}.
+use the SPSS rule for frequency weights described under Formula; with
+whole-number weights it equals Type 6 on the data with every case
+repeated as often as its weight. Both reproduce SPSS FREQUENCIES and
+EXAMINE (with and without \code{WEIGHT BY}); see
+\code{vignette("spss-compatibility")}.
 }
 
 Other weighted_statistics:

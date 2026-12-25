@@ -105,9 +105,9 @@ IBM Corp. (2023). IBM SPSS Statistics 29 Algorithms. IBM Corporation.
 \subsection{Method}{
 
 Unweighted values use quantile Type 6 (SPSS HAVERAGE). Weighted values
-apply the HAVERAGE position to the cumulative weights with linear
-interpolation. Both reproduce SPSS FREQUENCIES (with and without
-\code{WEIGHT BY}); see \code{vignette("spss-compatibility")}.
+use the SPSS rule for frequency weights (see \code{\link{w_quantile}}).
+Both reproduce SPSS FREQUENCIES (with and without \code{WEIGHT BY}); see
+\code{vignette("spss-compatibility")}.
 }
 
 Other weighted_statistics:
