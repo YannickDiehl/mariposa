@@ -1198,3 +1198,38 @@ get_value_labels <- function(x, freq_names) {
                           call = rlang::caller_env()) {
   .check_whole(x, min = 0, arg = arg, call = call)
 }
+
+#' `data =` given to a post-hoc generic whose first argument is `x`
+#'
+#' levene_test(data = df, age, group = g) bound `age` to `x` and failed
+#' with the localized "object 'age' not found". For generics with a data
+#' frame method (`redirect`) the call is re-run with the data as `x`; the
+#' others take a test result, and the error shows the call to run first.
+#'
+#' @param env Environment of the generic
+#' @param first Name of the test that produces the input (for the hint),
+#'   or NULL to re-run the call with `x = data`
+#' @return NULL when `data =` was not given; else the redirected result
+#' @noRd
+.posthoc_data_arg <- function(env, first = NULL) {
+  nms <- eval(quote(...names()), env)
+  if (is.null(nms) || !"data" %in% nms) return(NULL)
+  cl <- sys.call(sys.parent())
+  args <- as.list(cl)[-1]
+  i <- which(names(args) == "data")[1]
+  fn_name <- .frame_fn_name(env)
+  if (is.null(first)) {
+    new_call <- as.call(c(list(cl[[1]]), list(x = args[[i]]), args[-i]))
+    return(list(value = eval(new_call, rlang::caller_env(2))))
+  }
+  # Suggested call: the user's arguments, given to the test that comes first
+  rest <- args[-i]
+  test_call <- as.call(c(list(as.name(first)), list(args[[i]]), rest))
+  txt <- paste(deparse(test_call, width.cutoff = 500L), collapse = " ")
+  cli_abort(c(
+    paste0("{.fn ", fn_name, "} takes the result of {.fn ", first,
+           "}, not {.arg data}."),
+    "i" = paste0("Run the test first: {.code ", .cli_escape(txt), " |> ",
+                 fn_name, "()}.")
+  ), call = env)
+}

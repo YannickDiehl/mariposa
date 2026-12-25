@@ -133,6 +133,7 @@
 #' @family posthoc
 #' @export
 tukey_test <- function(x, conf.level = 0.95, ...) {
+  .posthoc_data_arg(environment(), first = "oneway_anova")
   .check_required("x", hint = "Pass the result of {.fn oneway_anova} or {.fn factorial_anova}.")
   .reject_partial_args()
   .check_conf_level(conf.level)

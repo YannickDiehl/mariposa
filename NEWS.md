@@ -444,6 +444,13 @@
   `use` says. It failed with "`use` must be one of ...". `na.rm = FALSE`
   gives an error that explains the two `use` options.
 
+* `levene_test(data = df, age, group = g)` works like
+  `levene_test(df, age, group = g)`; it failed with "object 'age' not
+  found" because the first argument is called `x`. `dunn_test()`,
+  `pairwise_wilcoxon()`, `tukey_test()` and `scheffe_test()` with
+  `data =` explain that they take the result of a test and show the call to
+  run first, e.g. `kruskal_wallis(df, age, group = g) |> dunn_test()`.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

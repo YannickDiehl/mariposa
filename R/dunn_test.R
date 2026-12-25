@@ -128,6 +128,7 @@
 #' @family posthoc
 #' @export
 dunn_test <- function(x, ...) {
+  .posthoc_data_arg(environment(), first = "kruskal_wallis")
   .check_required("x", hint = "Pass the result of {.fn kruskal_wallis}, e.g. {.code kruskal_wallis(data, dv, group = g) |> dunn_test()}.")
   UseMethod("dunn_test")
 }

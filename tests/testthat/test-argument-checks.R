@@ -279,3 +279,30 @@ test_that("correlations accept na.rm = TRUE and explain na.rm = FALSE", {
   expect_warning(pearson_cor(survey_data, age, income, na.rm = "listwise"),
                  "deprecated")
 })
+
+# --- data = for post-hoc generics -----------------------------------------------
+
+test_that("levene_test(data = ...) works like levene_test(data, ...)", {
+  a <- levene_test(data = survey_data, age, group = education)
+  b <- levene_test(survey_data, age, group = education)
+  expect_equal(as.data.frame(a), as.data.frame(b))
+  f <- function(dd) levene_test(data = dd, age, group = education,
+                                weights = sampling_weight)
+  expect_equal(as.data.frame(f(survey_data)),
+               as.data.frame(levene_test(survey_data, age, group = education,
+                                         weights = sampling_weight)))
+})
+
+test_that("post-hoc tests on data = show the test to run first", {
+  err <- expect_error(dunn_test(data = survey_data, age, group = education),
+                      "takes the result of `kruskal_wallis\\(\\)`")
+  expect_match(conditionMessage(err), "kruskal_wallis(survey_data, age, group = education)",
+               fixed = TRUE)
+  expect_equal(rlang::call_name(err$call), "dunn_test")
+  expect_error(tukey_test(data = survey_data, age, group = education),
+               "takes the result of `oneway_anova\\(\\)`")
+  expect_error(scheffe_test(data = survey_data, age, group = education),
+               "takes the result of `oneway_anova\\(\\)`")
+  expect_error(pairwise_wilcoxon(data = survey_data, a, b),
+               "takes the result of `friedman_test\\(\\)`")
+})

@@ -123,6 +123,9 @@
 #' @family posthoc
 #' @export
 levene_test <- function(x, ...) {
+  # levene_test(data = df, ...) as the other data functions
+  redirected <- .posthoc_data_arg(environment())
+  if (!is.null(redirected)) return(redirected$value)
   .check_required("x", hint = "Pass a data frame (with {.arg group}) or the result of {.fn t_test}, {.fn oneway_anova} or {.fn factorial_anova}.")
   UseMethod("levene_test")
 }
