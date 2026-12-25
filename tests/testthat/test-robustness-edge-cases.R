@@ -88,3 +88,18 @@ test_that("X11: without a range (observed values) chisq_gof() matches SPSS", {
   assert_spss(r$results$p_value, 0.000, tier = "display", precision = 3,
               what = "p_value", label = "X11 Asymp. Sig.")
 })
+
+test_that("efa() warns about Heywood cases of the ML extraction", {
+  d <- dplyr::filter(survey_data, region == "West")
+  expect_warning(
+    efa(d, trust_government, trust_media, trust_science, life_satisfaction,
+        environmental_concern, political_orientation, extraction = "ml",
+        n_factors = 3),
+    "Heywood case"
+  )
+  # PCA has no communality bound and no warning
+  expect_no_warning(
+    efa(d, trust_government, trust_media, trust_science, life_satisfaction,
+        environmental_concern, political_orientation, n_factors = 3)
+  )
+})

@@ -174,7 +174,10 @@ test_that("X4-VARIMAX: SPSS's cyclic varimax, reflected and ordered", {
   expect_identical(r$rotation_iterations, 3L)
 
   # ML (West): the Heywood factor comes first unrotated but not rotated
-  w <- .six_items(dplyr::filter(survey_data, region == "West"), extraction = "ml")
+  expect_warning(
+    w <- .six_items(dplyr::filter(survey_data, region == "West"), extraction = "ml"),
+    "Heywood case"
+  )
   ss <- colSums(w$loadings^2)
   expect_false(is.unsorted(rev(ss)))
   expect_true(all(colSums(w$loadings) > 0))
@@ -221,7 +224,12 @@ test_that("X4-ML: Heywood bound .001 and SPSS factor order", {
   # stops Heywood variables at .999 (efa_ml_promax_output.txt 7a/8a West,
   # 8a East). factanal() also re-sorts factors by sums of squares; SPSS
   # keeps the eigenvalue order (7a West: SS 1.002 / 1.181 / .100).
-  w <- .six_items(dplyr::filter(survey_data, region == "West"), extraction = "ml")
+  # SPSS footnotes the solution: "One or more communality estimates greater
+  # than 1 were encountered during iterations" (efa_ml_promax_output.txt)
+  expect_warning(
+    w <- .six_items(dplyr::filter(survey_data, region == "West"), extraction = "ml"),
+    "communality of `trust_science` reached the upper bound .999"
+  )
   expect_equal(min(w$uniquenesses), 0.001, tolerance = 1e-6)
   expect_equal(unname(w$communalities[["trust_science"]]), 0.999, tolerance = 1e-6)
   ss <- w$extraction_variance$ss_loading

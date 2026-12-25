@@ -475,6 +475,13 @@
   `set_na()`, `to_labelled()`, the regressions, `marginal_effects()`,
   `fisher_test()`, `read_xlsx()`, `write_xlsx()` and `write_spss()`.
 
+* `efa(extraction = "ml")` warns about Heywood cases, naming the variables
+  whose communality reached the bound .999, as SPSS FACTOR warns that
+  communality estimates greater than 1 were encountered. The help page no
+  longer claims that pairwise deletion (`use = "pairwise"`, the default of
+  `efa()`) is SPSS's default: FACTOR excludes cases listwise unless
+  `/MISSING PAIRWISE` is given, which `use = "complete"` reproduces.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

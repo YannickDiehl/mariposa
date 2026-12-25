@@ -28,13 +28,21 @@
 #'   Component Analysis) or \code{"ml"} (Maximum Likelihood, enables
 #'   goodness-of-fit testing, assumes multivariate normality). ML uses
 #'   SPSS's starting values, bounds a Heywood variable's communality at
-#'   .999 as SPSS does and keeps SPSS's factor order.
+#'   .999 as SPSS does and keeps SPSS's factor order. A warning names the
+#'   variables whose communality reached this bound (a Heywood case: the
+#'   solution should be interpreted with caution).
 #' @param weights Optional survey weights for population-representative
 #'   results. Give a column name (unquoted or as a string), an expression such
 #'   as \code{sampling_weight * 2}, or a numeric vector with one weight per row.
 #' @param use How to handle missing data for correlation computation:
-#'   \code{"pairwise"} (default, matches SPSS) or \code{"complete"} (listwise;
-#'   \code{"listwise"} is accepted as an alias).
+#'   \code{"pairwise"} (default; each correlation uses all cases valid on
+#'   both items, SPSS \code{/MISSING PAIRWISE}) or \code{"complete"} (only
+#'   cases valid on all items, SPSS \code{/MISSING LISTWISE};
+#'   \code{"listwise"} is accepted as an alias). Note that SPSS FACTOR
+#'   excludes cases listwise unless \code{/MISSING PAIRWISE} is given: use
+#'   \code{use = "complete"} to reproduce a FACTOR run without a
+#'   \code{/MISSING} subcommand. Without missing values both give the same
+#'   result.
 #' @param sort Logical. Sort loadings by size within each component? Default \code{TRUE}.
 #' @param blank Numeric. Suppress (hide) loadings with absolute value below this
 #'   threshold in the print output. Default \code{0.40} (matches SPSS BLANK(.40)).
@@ -726,6 +734,7 @@ efa <- function(data, ...,
   communalities <- 1 - uniquenesses
   names(communalities) <- var_names
   names(uniquenesses) <- var_names
+  .efa_warn_heywood(uniquenesses, group_label)
 
   # Initial communalities = SMC (squared multiple correlations)
   # SMC = 1 - 1/diag(R^-1)
@@ -1089,6 +1098,28 @@ efa <- function(data, ...,
   )
 }
 
+#' Warn about Heywood cases of an ML extraction
+#'
+#' A communality at the bound .999 (unique variance .001) means the
+#' estimate wanted to exceed 1. SPSS FACTOR warns: "One or more communality
+#' estimates greater than 1 were encountered during iterations. The
+#' resulting solution should be interpreted with caution."
+#' @param uniquenesses Named unique variances of the ML solution
+#' @param group_label Group label (grouped analyses) or NULL
+#' @noRd
+.efa_warn_heywood <- function(uniquenesses, group_label = NULL) {
+  hw <- names(uniquenesses)[uniquenesses <= 0.001 + 1e-6]
+  if (length(hw) == 0) return(invisible(NULL))
+  in_group <- if (is.null(group_label)) "" else paste0(" (group ", group_label, ")")
+  hw <- cli::cli_vec(hw, list("vec-last" = " and "))
+  cli_warn(c(
+    "Heywood case in the ML extraction{in_group}: the communality of {.var {hw}} reached the upper bound .999.",
+    "i" = "A communality estimate wanted to exceed 1; interpret the solution with caution (SPSS gives the same warning).",
+    "i" = "Typical causes are too many factors, too few cases or an item that is almost a copy of another one."
+  ))
+  invisible(hw)
+}
+
 #' Warn that a group of a grouped efa() was skipped
 #' @noRd
 .efa_warn_skipped_group <- function(group_label, reasons, headline) {
@@ -1219,7 +1250,7 @@ efa <- function(data, ...,
 # CORRELATION MATRIX COMPUTATION
 # ============================================================================
 
-#' Compute pairwise correlation matrix (SPSS default for FACTOR)
+#' Compute pairwise correlation matrix (SPSS FACTOR /MISSING PAIRWISE)
 #' @noRd
 .efa_pairwise_cor <- function(data, var_names, weights_vec) {
   k <- length(var_names)

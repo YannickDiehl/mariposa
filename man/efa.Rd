@@ -40,15 +40,23 @@ slightly from \code{stats::varimax()}, \code{stats::promax()} and
 Component Analysis) or \code{"ml"} (Maximum Likelihood, enables
 goodness-of-fit testing, assumes multivariate normality). ML uses
 SPSS's starting values, bounds a Heywood variable's communality at
-.999 as SPSS does and keeps SPSS's factor order.}
+.999 as SPSS does and keeps SPSS's factor order. A warning names the
+variables whose communality reached this bound (a Heywood case: the
+solution should be interpreted with caution).}
 
 \item{weights}{Optional survey weights for population-representative
 results. Give a column name (unquoted or as a string), an expression such
 as \code{sampling_weight * 2}, or a numeric vector with one weight per row.}
 
 \item{use}{How to handle missing data for correlation computation:
-\code{"pairwise"} (default, matches SPSS) or \code{"complete"} (listwise;
-\code{"listwise"} is accepted as an alias).}
+\code{"pairwise"} (default; each correlation uses all cases valid on
+both items, SPSS \code{/MISSING PAIRWISE}) or \code{"complete"} (only
+cases valid on all items, SPSS \code{/MISSING LISTWISE};
+\code{"listwise"} is accepted as an alias). Note that SPSS FACTOR
+excludes cases listwise unless \code{/MISSING PAIRWISE} is given: use
+\code{use = "complete"} to reproduce a FACTOR run without a
+\code{/MISSING} subcommand. Without missing values both give the same
+result.}
 
 \item{sort}{Logical. Sort loadings by size within each component? Default \code{TRUE}.}
 
