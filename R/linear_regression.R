@@ -19,7 +19,8 @@
 #'   outcome may be transformed (\code{log(income) ~ age}); \code{y ~ .}
 #'   uses all other columns except the weights and grouping variables.
 #' @param dependent The dependent variable (unquoted). Used with \code{predictors}
-#'   when no formula is given.
+#'   when no formula is given. It must be numeric (or an ordered factor,
+#'   which enters with its codes); a factor without order is refused.
 #' @param predictors Predictor variable(s) (unquoted, supports tidyselect).
 #'   Used with \code{dependent} when no formula is given. The dependent,
 #'   weights and grouping variables are never used as predictors (a
@@ -254,6 +255,11 @@ linear_regression <- function(data, formula = NULL,
   # REGRESSION; the summary says so (factors = "dummy" applies to factors)
   labelled_preds <- .labelled_predictors(data, pred_names)
 
+  # A factor without order (or text) has no scale: its codes 1..k would be
+  # analysed as if they were measurements
+  if (identical(dep_vars, dep_name)) {
+    .check_numeric_outcome(data[[dep_name]], dep_name)
+  }
   if (use == "pairwise" && attr(stats::terms(model_formula), "intercept") == 0) {
     cli_abort(c(
       "{.code use = \"pairwise\"} needs a model with a constant.",
@@ -1029,6 +1035,22 @@ linear_regression <- function(data, formula = NULL,
     CI_lower = ci[, 1],
     CI_upper = ci[, 2]
   )
+}
+
+#' The dependent variable of a linear regression must have a scale
+#'
+#' Unordered factors and character vectors are refused (an ordered factor
+#' enters with its codes, as an SPSS ordinal variable would).
+#' @noRd
+.check_numeric_outcome <- function(x, dep_name, call = rlang::caller_env()) {
+  if ((is.factor(x) && !is.ordered(x)) || is.character(x)) {
+    n_cat <- if (is.factor(x)) nlevels(x) else length(unique(x[!is.na(x)]))
+    cli_abort(c(
+      "The dependent variable {.var {dep_name}} is categorical ({n_cat} categor{?y/ies} without order).",
+      i = "Linear regression needs a numeric outcome; for two categories use {.fn logistic_regression}.",
+      i = "To analyse the category codes as numbers, convert the variable first, for example with {.fn to_numeric}."
+    ), call = call)
+  }
 }
 
 #' Is the model a regression through the origin (no constant)?

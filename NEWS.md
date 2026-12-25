@@ -284,6 +284,11 @@
   Likelihood of the summary; glm's own log-likelihood rounds fractional
   weights.
 
+* `linear_regression()` refuses a factor without order (or a text variable)
+  as dependent variable with a clear message. It silently analysed the
+  category codes 1, 2, ... as measurements (`employment ~ age` gave
+  R Square = .32). An ordered factor still enters with its codes.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

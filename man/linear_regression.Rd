@@ -26,7 +26,8 @@ outcome may be transformed (\code{log(income) ~ age}); \code{y ~ .}
 uses all other columns except the weights and grouping variables.}
 
 \item{dependent}{The dependent variable (unquoted). Used with \code{predictors}
-when no formula is given.}
+when no formula is given. It must be numeric (or an ordered factor,
+which enters with its codes); a factor without order is refused.}
 
 \item{predictors}{Predictor variable(s) (unquoted, supports tidyselect).
 Used with \code{dependent} when no formula is given. The dependent,

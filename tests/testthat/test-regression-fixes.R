@@ -175,3 +175,22 @@ test_that("augment() and model.frame() have no internal (mustart) column", {
     expect_false("(mustart)" %in% names(broom::augment(m)))
   }
 })
+
+
+# --- input checks --------------------------------------------------------------
+
+test_that("linear_regression() refuses an unordered factor as outcome", {
+  expect_error(linear_regression(survey_data, employment ~ age),
+               class = "rlang_error", regexp = "categorical")
+  expect_error(linear_regression(survey_data, employment ~ age),
+               regexp = "5 categories")
+  d <- survey_data
+  d$emp_chr <- as.character(d$employment)
+  expect_error(linear_regression(d, emp_chr ~ age), regexp = "categorical")
+  expect_error(
+    linear_regression(dplyr::group_by(survey_data, region), employment ~ age),
+    regexp = "categorical")
+  # an ordered factor enters with its codes
+  r <- linear_regression(survey_data, education ~ age)
+  expect_s3_class(r, "linear_regression")
+})
