@@ -10,7 +10,7 @@ scheffe_test(x, conf.level = 0.95, ...)
 \method{scheffe_test}{default}(x, conf.level = 0.95, ...)
 }
 \arguments{
-\item{x}{ANOVA results from \code{oneway_anova()}}
+\item{x}{ANOVA results from \code{oneway_anova()} or \code{factorial_anova()}}
 
 \item{conf.level}{Confidence level of the simultaneous intervals
 (Default: 0.95). As in SPSS it corresponds to the post-hoc
@@ -88,6 +88,15 @@ Use Scheffe test when:
 \item Protects only pairwise comparisons
 \item Narrower confidence intervals
 }
+}
+
+\subsection{After factorial_anova()}{
+
+As SPSS UNIANOVA does, each factor with three or more levels is tested on
+its observed level means with the error term of the full model (its
+Mean Square and degrees of freedom of Error). A factor with two levels
+gets no post-hoc test: the F test of the factor already compares its two
+means. The output names such factors.
 }
 
 \subsection{Reading the Output}{

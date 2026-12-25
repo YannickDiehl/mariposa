@@ -505,9 +505,11 @@ test_that("PAR-11: Tukey/Scheffe rows follow SPSS (I) - (J) on every path", {
   fa <- factorial_anova(survey_data, dv = life_satisfaction,
                         between = c(gender, education))
   fw <- factorial_anova(survey_data, dv = life_satisfaction,
-                        between = c(gender, education), weights = sampling_weight)
+                        between = c(gender, education), weights = sampling_weight * 2)
   ft <- tukey_test(fa)
-  expect_true("Male - Female" %in% ft$results$Comparison)
+  # SPSS: no post-hoc test for the two-level factor gender
+  expect_false("Male - Female" %in% ft$results$Comparison)
+  expect_identical(ft$results$Comparison, expected)
   expect_identical(ft$results$Comparison, tukey_test(fw)$results$Comparison)
   expect_identical(ft$results$Comparison, scheffe_test(fa)$results$Comparison)
 })

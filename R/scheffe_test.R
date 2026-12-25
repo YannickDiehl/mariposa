@@ -10,7 +10,7 @@
 #' - A way to compare groups when sample sizes are very unequal
 #' - Insurance against finding differences that aren't real
 #'
-#' @param x ANOVA results from \code{oneway_anova()}
+#' @param x ANOVA results from \code{oneway_anova()} or \code{factorial_anova()}
 #' @param conf.level Confidence level of the simultaneous intervals
 #'   (Default: 0.95). As in SPSS it corresponds to the post-hoc
 #'   \code{ALPHA} (1 - alpha) and does not follow the \code{conf.level} of
@@ -59,6 +59,14 @@
 #' - Best for equal group sizes
 #' - Protects only pairwise comparisons
 #' - Narrower confidence intervals
+#'
+#' ## After factorial_anova()
+#'
+#' As SPSS UNIANOVA does, each factor with three or more levels is tested on
+#' its observed level means with the error term of the full model (its
+#' Mean Square and degrees of freedom of Error). A factor with two levels
+#' gets no post-hoc test: the F test of the factor already compares its two
+#' means. The output names such factors.
 #'
 #' ## Reading the Output
 #'
@@ -175,7 +183,7 @@ scheffe_test.oneway_anova <- function(x, conf.level = 0.95, ...) {
 #' @export
 #' @method print scheffe_test
 print.scheffe_test <- function(x, digits = 3, ...) {
-  weighted_tag <- if (!is.null(x$weights)) " [Weighted]" else ""
+  weighted_tag <- .weights_tag(x)
   group_tag <- if (!is.null(x$group)) paste0(" by ", x$group) else ""
   title <- sprintf("Scheffe Post-Hoc Test%s%s", group_tag, weighted_tag)
 
@@ -185,7 +193,8 @@ print.scheffe_test <- function(x, digits = 3, ...) {
     results    = x$results,
     p_col      = "p_adjusted",
     group_vars = if (isTRUE(x$is_grouped)) x$groups else NULL,
-    by_col     = if (isTRUE(x$is_factorial)) "Factor" else "Variable"
+    by_col     = if (isTRUE(x$is_factorial)) "Factor" else "Variable",
+    note       = .posthoc_skipped_note(x)
   )
   invisible(x)
 }

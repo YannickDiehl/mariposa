@@ -88,13 +88,15 @@ test_that("factorial_anova: weights == 1 reproduces unweighted F/p", {
   expect_equal(tw$f, tu$f, tolerance = TOL)
   expect_equal(tw$p, tu$p, tolerance = TOL)
   expect_equal(tw$df, tu$df)
-  # cell table and Levene (mean and median)
+  # cell table, Levene (mean and median) and the post-hoc tests
   expect_equal(rw$descriptives$sd, ru$descriptives$sd, tolerance = TOL)
   expect_equal(rw$descriptives$n, ru$descriptives$n)
   expect_equal(rw$levene_test, ru$levene_test, tolerance = TOL)
   expect_equal(levene_test(rw, center = "median")$results$F_statistic,
                levene_test(ru, center = "median")$results$F_statistic,
                tolerance = TOL)
+  expect_equal(tukey_test(rw)$results, tukey_test(ru)$results, tolerance = TOL)
+  expect_equal(scheffe_test(rw)$results, scheffe_test(ru)$results, tolerance = TOL)
 })
 
 test_that("ancova: weights == 1 reproduces the unweighted Levene test", {

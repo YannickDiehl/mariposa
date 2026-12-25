@@ -11,7 +11,7 @@
 #' - Tukey test says "specifically, Group A differs from Group C"
 #' - A way to make all possible comparisons while controlling error rates
 #'
-#' @param x ANOVA results from \code{oneway_anova()}
+#' @param x ANOVA results from \code{oneway_anova()} or \code{factorial_anova()}
 #' @param conf.level Confidence level of the simultaneous intervals
 #'   (Default: 0.95). As in SPSS it corresponds to the post-hoc
 #'   \code{ALPHA} (1 - alpha) and does not follow the \code{conf.level} of
@@ -61,6 +61,14 @@
 #' - Best for unequal group sizes
 #' - Protects against all possible comparisons
 #' - Wider confidence intervals
+#'
+#' ## After factorial_anova()
+#'
+#' As SPSS UNIANOVA does, each factor with three or more levels is tested on
+#' its observed level means with the error term of the full model (its
+#' Mean Square and degrees of freedom of Error). A factor with two levels
+#' gets no post-hoc test: the F test of the factor already compares its two
+#' means. The output names such factors.
 #'
 #' ## Reading the Output
 #'
@@ -174,7 +182,7 @@ tukey_test.oneway_anova <- function(x, conf.level = 0.95, ...) {
 #' @export
 #' @method print tukey_test
 print.tukey_test <- function(x, digits = 3, ...) {
-  weighted_tag <- if (!is.null(x$weights)) " [Weighted]" else ""
+  weighted_tag <- .weights_tag(x)
   group_tag <- if (!is.null(x$group)) paste0(" by ", x$group) else ""
   title <- sprintf("Tukey HSD Post-Hoc Test%s%s", group_tag, weighted_tag)
 
@@ -184,7 +192,8 @@ print.tukey_test <- function(x, digits = 3, ...) {
     results    = x$results,
     p_col      = "p_adjusted",
     group_vars = if (isTRUE(x$is_grouped)) x$groups else NULL,
-    by_col     = if (isTRUE(x$is_factorial)) "Factor" else "Variable"
+    by_col     = if (isTRUE(x$is_factorial)) "Factor" else "Variable",
+    note       = .posthoc_skipped_note(x)
   )
   invisible(x)
 }

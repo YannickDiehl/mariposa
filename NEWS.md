@@ -71,6 +71,14 @@
 
 ## Bug fixes
 
+* `tukey_test()` and `scheffe_test()` after `factorial_anova()` use the error
+  term of the full model, as SPSS UNIANOVA does: the Mean Square and degrees
+  of freedom of Error. The unweighted Tukey test used a one-way ANOVA per
+  factor instead, so its p-values and intervals were wrong whenever the
+  other factors explain variance (one example: p = .088 instead of
+  p < .001). Factors with two levels get no post-hoc test, as in SPSS; the
+  output names them. The comparisons now also report the standard error.
+
 * Every argument that takes variables accepts the same forms as `...`: a
   name, a string, `all_of(v)` for names stored in a variable, or a
   selection helper. In `crosstab()`, `fisher_test()`, `mcnemar_test()`,

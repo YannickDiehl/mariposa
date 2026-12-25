@@ -573,4 +573,6 @@ test_that("weighted factorial_anova equals the analysis of the replicated cases"
   expect_equal(levene_test(rw, center = "median")$results,
                levene_test(ru, center = "median")$results)
   expect_equal(rw$r_squared, ru$r_squared)
+  expect_equal(tukey_test(rw)$results, tukey_test(ru)$results)
+  expect_equal(scheffe_test(rw)$results, scheffe_test(ru)$results)
 })

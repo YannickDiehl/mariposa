@@ -451,14 +451,17 @@
 #'   analyses) or NULL
 #' @param by_col Column defining per-line blocks ("Variable", "Factor")
 #'   or NULL for a single unlabelled line (pairwise_wilcoxon)
+#' @param note Optional note line (e.g. factors without post-hoc tests)
 #' @return invisible(NULL)
 #' @noRd
 .print_posthoc_compact <- function(title, results, p_col,
-                                   group_vars = NULL, by_col = NULL) {
+                                   group_vars = NULL, by_col = NULL,
+                                   note = NULL) {
   cat(title, "\n", sep = "")
 
   if (is.null(results) || nrow(results) == 0) {
     cat("  No post-hoc comparisons available.\n")
+    if (!is.null(note)) print_line(sprintf("  %s\n", note))
     cat("Use summary() for the full comparison table.\n")
     return(invisible(NULL))
   }
@@ -501,8 +504,23 @@
     emit_block(results)
   }
 
+  if (!is.null(note)) print_line(sprintf("  %s\n", note))
   cat("Use summary() for the full comparison table.\n")
   invisible(NULL)
+}
+
+#' Note on the factors of a factorial post-hoc test that were not tested
+#'
+#' SPSS UNIANOVA performs no post-hoc test for a factor with fewer than
+#' three levels (two means: the F test of the factor is the comparison).
+#' @param x tukey_test / scheffe_test object
+#' @return Note text or NULL
+#' @noRd
+.posthoc_skipped_note <- function(x) {
+  skipped <- x$skipped_factors
+  if (length(skipped) == 0) return(NULL)
+  sprintf("No post-hoc test for %s: fewer than three groups (the F test of the factor compares the two means).",
+          paste(skipped, collapse = ", "))
 }
 
 # =============================================================================
@@ -577,8 +595,7 @@
   show_interpretation <- isTRUE(show$interpretation)
 
   # Determine test type using standardized helper
-  weights_name <- x$weights
-  test_type <- get_standard_title(title, weights_name, "Results")
+  test_type <- get_standard_title(title, .weights_title(x), "Results")
   print_header(test_type, newline_before = FALSE)
 
   print_method_notes <- function() {
@@ -604,14 +621,17 @@
     test_info <- list(
       "Dependent variable" = x$call_info$dv,
       "Factors" = x$group,
-      "Weights variable" = x$weights
+      "Weights variable" = .weights_info(x)
     )
     print_info_section(test_info)
     if (show_parameters) {
       test_params <- list(conf.level = x$conf.level)
       print_test_parameters(test_params)
       print_method_notes()
+      print_line("- Based on observed means; error term: Mean Square(Error) of the full model\n")
     }
+    note <- .posthoc_skipped_note(x)
+    if (!is.null(note)) print_line(sprintf("\n%s\n", note))
 
     x$results$sig <- sapply(x$results$p_adjusted, add_significance_stars)
 

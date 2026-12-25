@@ -97,6 +97,7 @@
 #' If the ANOVA is significant:
 #' 1. Check which effects are significant (main effects vs. interactions)
 #' 2. Use \code{tukey_test()} for post-hoc comparisons on main effects
+#'    (factors with three or more levels)
 #' 3. Examine cell means to interpret interaction patterns
 #' 4. Consider effect sizes for practical significance
 #'
@@ -990,226 +991,127 @@ print.summary.factorial_anova <- function(x, ...) {
 
 #' @export
 tukey_test.factorial_anova <- function(x, conf.level = 0.95, ...) {
-  if (isTRUE(x$is_grouped)) {
-    return(.factorial_posthoc_grouped(x, "tukey", conf.level))
-  }
-
-  info <- x$call_info
-
-  if (conf.level <= 0 || conf.level >= 1) {
-    cli_abort("{.arg conf.level} must be between 0 and 1.")
-  }
-
-  # Perform Tukey HSD for each main effect factor
-  results_list <- list()
-
-  for (factor_name in info$factors) {
-    tryCatch({
-      # Build a one-way model for this factor
-      dv_name <- info$dv
-      data_complete <- x$data
-      y <- data_complete[[dv_name]]
-      g <- data_complete[[factor_name]]
-
-      if (!is.null(info$weight_name)) {
-        w <- data_complete[[info$weight_column]]
-        # Weighted Tukey: use the existing weighted implementation
-        # from tukey_test.oneway_anova
-        group_levels <- levels(g)
-
-        # Calculate weighted group stats
-        group_stats <- lapply(group_levels, function(level) {
-          idx <- g == level
-          gw <- w[idx]
-          gy <- y[idx]
-          list(
-            mean = .w_mean(gy, gw),
-            n = length(gy),
-            weighted_n = sum(gw),
-            var = .w_var(gy, gw)
-          )
-        })
-        names(group_stats) <- group_levels
-
-        # MSE from the full factorial model
-        mse <- sum(x$anova_table$ms[x$anova_table$source == "Error"])
-        df_error <- x$anova_table$df[x$anova_table$source == "Error"]
-
-        # Pairwise comparisons
-        pairs <- utils::combn(group_levels, 2)
-        for (j in seq_len(ncol(pairs))) {
-          g1 <- pairs[1, j]
-          g2 <- pairs[2, j]
-          s1 <- group_stats[[g1]]
-          s2 <- group_stats[[g2]]
-
-          diff <- s1$mean - s2$mean
-          se <- sqrt(mse * (1 / s1$weighted_n + 1 / s2$weighted_n) / 2)
-          q_stat <- abs(diff) / se
-          k <- length(group_levels)
-          p_adj <- stats::ptukey(q_stat, k, df_error, lower.tail = FALSE)
-
-          # Confidence interval
-          q_crit <- .qtukey_precise(conf.level, k, df_error)
-          ci_lower <- diff - q_crit * se
-          ci_upper <- diff + q_crit * se
-
-          results_list[[length(results_list) + 1]] <- data.frame(
-            Factor = factor_name,
-            Comparison = paste(g1, "-", g2),
-            Estimate = diff,
-            conf_low = ci_lower,
-            conf_high = ci_upper,
-            p_adjusted = p_adj,
-            stringsAsFactors = FALSE
-          )
-        }
-      } else {
-        # Unweighted: use standard TukeyHSD, re-oriented to the SPSS
-        # "(I) - (J)" convention of the weighted path
-        one_way_formula <- stats::as.formula(paste(dv_name, "~", factor_name))
-        one_way_aov <- stats::aov(one_way_formula, data = data_complete)
-        tukey_result <- stats::TukeyHSD(one_way_aov, conf.level = conf.level)
-        lv <- levels(droplevels(g))
-        mse_1way <- sum(stats::residuals(one_way_aov)^2) / one_way_aov$df.residual
-        tk <- .tukeyhsd_to_ij(tukey_result[[factor_name]], lv,
-                              n = as.numeric(table(droplevels(g))[lv]),
-                              mse = mse_1way, df = one_way_aov$df.residual,
-                              conf.level = conf.level)
-        results_list[[length(results_list) + 1]] <- data.frame(
-          Factor = factor_name,
-          tk[, c("Comparison", "Estimate", "conf_low", "conf_high", "p_adjusted")],
-          stringsAsFactors = FALSE
-        )
-      }
-    }, error = function(e) {
-      cli_warn("Tukey test failed for factor {.var {factor_name}}: {e$message}")
-    })
-  }
-
-  if (length(results_list) == 0) {
-    cli_abort("Tukey test could not be computed for any factor.")
-  }
-
-  results_df <- do.call(rbind, results_list)
-
-  result <- structure(
-    list(
-      results = results_df,
-      conf.level = conf.level,
-      call_info = info,
-      is_factorial = TRUE,
-      is_grouped = FALSE,
-      weights = info$weight_name,
-      group = paste(info$factors, collapse = " x ")
-    ),
-    class = "tukey_test"
-  )
-
-  return(result)
+  .factorial_posthoc(x, "tukey", conf.level)
 }
 
 
 #' @export
 scheffe_test.factorial_anova <- function(x, conf.level = 0.95, ...) {
+  .factorial_posthoc(x, "scheffe", conf.level)
+}
+
+
+#' Post-hoc tests after factorial_anova() (SPSS UNIANOVA /POSTHOC)
+#'
+#' For every factor with at least three levels: pairwise comparisons of the
+#' observed level means with the error term of the full model, as SPSS does
+#' ("Based on observed means. The error term is Mean Square(Error)"):
+#' SE = sqrt(MSE (1/n_i + 1/n_j)) with MSE and df of the Error row and the
+#' Tukey (studentized range) or Scheffe core of the one-way engine. With
+#' weights the level means and Ns are frequency-weighted with the rounded
+#' case weights. SPSS performs no post-hoc test for a factor with fewer
+#' than three levels; such factors are listed in `skipped_factors`.
+#' @noRd
+.factorial_posthoc <- function(x, method, conf.level) {
+  if (!is.numeric(conf.level) || length(conf.level) != 1 ||
+      conf.level <= 0 || conf.level >= 1) {
+    cli_abort("{.arg conf.level} must be between 0 and 1.")
+  }
   if (isTRUE(x$is_grouped)) {
-    return(.factorial_posthoc_grouped(x, "scheffe", conf.level))
+    return(.factorial_posthoc_grouped(x, method, conf.level))
   }
 
   info <- x$call_info
+  rows <- .factorial_posthoc_rows(x, method, conf.level)
+  skipped <- attr(rows, "skipped")
+  attr(rows, "skipped") <- NULL
 
-  if (conf.level <= 0 || conf.level >= 1) {
-    cli_abort("{.arg conf.level} must be between 0 and 1.")
-  }
-
-  results_list <- list()
-
-  for (factor_name in info$factors) {
-    tryCatch({
-      dv_name <- info$dv
-      data_complete <- x$data
-      y <- data_complete[[dv_name]]
-      g <- data_complete[[factor_name]]
-      group_levels <- levels(g)
-      k <- length(group_levels)
-
-      mse <- x$anova_table$ms[x$anova_table$source == "Error"]
-      df_error <- x$anova_table$df[x$anova_table$source == "Error"]
-      df_between <- k - 1
-
-      if (!is.null(info$weight_name)) {
-        w <- data_complete[[info$weight_column]]
-        group_stats <- lapply(group_levels, function(level) {
-          idx <- g == level
-          list(
-            mean = sum(y[idx] * w[idx]) / sum(w[idx]),
-            weighted_n = sum(w[idx])
-          )
-        })
-        names(group_stats) <- group_levels
-      } else {
-        group_stats <- lapply(group_levels, function(level) {
-          idx <- g == level
-          list(mean = mean(y[idx]), weighted_n = sum(idx))
-        })
-        names(group_stats) <- group_levels
-      }
-
-      # Pairwise Scheffe comparisons
-      pairs <- utils::combn(group_levels, 2)
-      for (j in seq_len(ncol(pairs))) {
-        g1 <- pairs[1, j]
-        g2 <- pairs[2, j]
-        s1 <- group_stats[[g1]]
-        s2 <- group_stats[[g2]]
-
-        diff <- s1$mean - s2$mean
-        se <- sqrt(mse * (1 / s1$weighted_n + 1 / s2$weighted_n))
-
-        f_stat <- diff^2 / (df_between * mse * (1 / s1$weighted_n + 1 / s2$weighted_n))
-        p_val <- stats::pf(f_stat, df_between, df_error, lower.tail = FALSE)
-
-        # Critical value for Scheffe
-        f_crit <- stats::qf(conf.level, df_between, df_error)
-        margin <- sqrt(df_between * f_crit) * se
-        ci_lower <- diff - margin
-        ci_upper <- diff + margin
-
-        results_list[[length(results_list) + 1]] <- data.frame(
-          Factor = factor_name,
-          Comparison = paste(g1, "-", g2),
-          Estimate = diff,
-          conf_low = ci_lower,
-          conf_high = ci_upper,
-          p_adjusted = p_val,
-          stringsAsFactors = FALSE
-        )
-      }
-    }, error = function(e) {
-      cli_warn("Scheffe test failed for factor {.var {factor_name}}: {e$message}")
-    })
-  }
-
-  if (length(results_list) == 0) {
-    cli_abort("Scheffe test could not be computed for any factor.")
-  }
-
-  results_df <- do.call(rbind, results_list)
-
-  result <- structure(
+  structure(
     list(
-      results = results_df,
+      results = rows,
       conf.level = conf.level,
       call_info = info,
       is_factorial = TRUE,
       is_grouped = FALSE,
       weights = info$weight_name,
-      group = paste(info$factors, collapse = " x ")
+      weights_no_effect = isTRUE(x$weights_no_effect),
+      group = paste(info$factors, collapse = " x "),
+      skipped_factors = skipped
     ),
-    class = "scheffe_test"
+    class = paste0(method, "_test")
   )
+}
 
-  return(result)
+#' Comparison rows of .factorial_posthoc() for one (ungrouped) fit
+#' @return data.frame Factor, Comparison, Estimate, SE, t_value/F_value,
+#'   conf_low, conf_high, p_adjusted; attribute "skipped" = factors with
+#'   fewer than three levels
+#' @noRd
+.factorial_posthoc_rows <- function(x, method, conf.level) {
+  info <- x$call_info
+  at <- x$anova_table
+  mse <- at$ms[at$source == "Error"]
+  df_error <- at$df[at$source == "Error"]
+  y <- x$data[[info$dv]]
+  w <- if (!is.null(info$weight_column)) x$data[[info$weight_column]]
+
+  skipped <- character(0)
+  out <- list()
+  for (factor_name in info$factors) {
+    g <- droplevels(x$data[[factor_name]])
+    lv <- levels(g)
+    k <- length(lv)
+    if (k < 3) {
+      skipped <- c(skipped, factor_name)
+      next
+    }
+    means <- vapply(lv, function(l) {
+      if (is.null(w)) mean(y[g == l]) else .w_mean(y[g == l], w[g == l])
+    }, numeric(1))
+    ns <- vapply(lv, function(l) {
+      if (is.null(w)) sum(g == l) else sum(w[g == l])
+    }, numeric(1))
+
+    pairs <- utils::combn(k, 2)
+    for (j in seq_len(ncol(pairs))) {
+      a <- pairs[1, j]
+      b <- pairs[2, j]
+      diff <- means[[a]] - means[[b]]
+      se <- sqrt(mse * (1 / ns[[a]] + 1 / ns[[b]]))
+      core <- if (method == "tukey") {
+        .tukey_stats(diff, se, k, df_error, conf.level)
+      } else {
+        .scheffe_stats(diff, se, mse, ns[[a]], ns[[b]], k, df_error, conf.level)
+      }
+      row <- data.frame(
+        Factor = factor_name,
+        Comparison = paste(lv[a], "-", lv[b]),
+        Estimate = diff,
+        SE = se,
+        stat = core$stat,
+        conf_low = core$conf_low,
+        conf_high = core$conf_high,
+        p_adjusted = core$p_adjusted,
+        stringsAsFactors = FALSE
+      )
+      names(row)[names(row) == "stat"] <- if (method == "tukey") "t_value" else "F_value"
+      out[[length(out) + 1]] <- row
+    }
+  }
+
+  rows <- if (length(out) > 0) {
+    do.call(rbind, out)
+  } else {
+    empty <- data.frame(Factor = character(0), Comparison = character(0),
+                        Estimate = numeric(0), SE = numeric(0),
+                        stat = numeric(0), conf_low = numeric(0),
+                        conf_high = numeric(0), p_adjusted = numeric(0),
+                        stringsAsFactors = FALSE)
+    names(empty)[names(empty) == "stat"] <- if (method == "tukey") "t_value" else "F_value"
+    empty
+  }
+  attr(rows, "skipped") <- skipped
+  rows
 }
 
 
@@ -1294,17 +1196,20 @@ levene_test.factorial_anova <- function(x, center = c("mean", "median"), ...) {
 #' Post-hoc tests on a grouped factorial ANOVA: one run per group
 #' @noRd
 .factorial_posthoc_grouped <- function(x, method, conf.level) {
-  fn <- if (method == "tukey") tukey_test.factorial_anova else scheffe_test.factorial_anova
+  skipped <- character(0)
   rows <- lapply(seq_along(x$group_results), function(i) {
     fit <- x$group_results[[i]]
     if (is.null(fit)) return(NULL)
     gi <- x$group_keys[i, , drop = FALSE]
-    res <- tryCatch(fn(fit, conf.level = conf.level)$results, error = function(e) {
+    res <- tryCatch(.factorial_posthoc_rows(fit, method, conf.level),
+                    error = function(e) {
       .warn_not_computed(paste0(method, "_test"), x$call_info$dv,
                          conditionMessage(e), gi)
       NULL
     })
+    skipped <<- union(skipped, attr(res, "skipped"))
     if (is.null(res) || nrow(res) == 0) return(NULL)
+    attr(res, "skipped") <- NULL
     dplyr::bind_cols(gi[rep(1, nrow(res)), , drop = FALSE], res)
   })
   structure(
@@ -1316,7 +1221,9 @@ levene_test.factorial_anova <- function(x, center = c("mean", "median"), ...) {
       is_grouped = TRUE,
       groups = x$groups,
       weights = x$call_info$weight_name,
-      group = paste(x$call_info$factors, collapse = " x ")
+      weights_no_effect = isTRUE(x$weights_no_effect),
+      group = paste(x$call_info$factors, collapse = " x "),
+      skipped_factors = skipped
     ),
     class = paste0(method, "_test")
   )

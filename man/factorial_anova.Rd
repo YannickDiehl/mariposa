@@ -123,6 +123,7 @@ If the ANOVA is significant:
 \enumerate{
 \item Check which effects are significant (main effects vs. interactions)
 \item Use \code{tukey_test()} for post-hoc comparisons on main effects
+(factors with three or more levels)
 \item Examine cell means to interpret interaction patterns
 \item Consider effect sizes for practical significance
 }
