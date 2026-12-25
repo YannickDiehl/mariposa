@@ -199,7 +199,7 @@
   
   # Basic validation checks
   if (length(weights) != length(x)) {
-    cli_abort("Length of weights ({length(weights)}) does not match length of data ({length(x)}).")
+    cli_abort("Length of weights ({length(weights)}) does not match length of data ({length(x)}).", call = .user_env())
   }
 
   # Package-wide policy: negative weights are an error, never a fallback

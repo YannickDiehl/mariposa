@@ -229,7 +229,8 @@ std <- function(data, ..., method = "sd", weights = NULL, suffix = NULL,
 
     if (method %in% c("mad", "gmd")) {
       cli::cli_abort(
-        "Weighted standardization is not supported for method {.val {method}}."
+        "Weighted standardization is not supported for method {.val {method}}.",
+        call = .user_env()
       )
     }
 

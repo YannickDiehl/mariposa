@@ -372,7 +372,7 @@ linear_regression <- function(data, formula = NULL,
         "{.code use = \"pairwise\"} supports only plain additive predictors.",
         "*" = "Unsupported: {.code {unsupported}}",
         i = "Use {.code use = \"listwise\"} for interactions or transformed terms."
-      ))
+      ), call = .user_env())
     }
     return(.lm_core_pairwise(data, dep_name, pred_names, weights_vec,
                              standardized, conf.level, factors, call = call))
@@ -690,7 +690,7 @@ linear_regression <- function(data, formula = NULL,
         "*" = "Affected: {.var {factor_vars}}",
         "i" = "Either use {.code use = \"listwise\"} (supports dummy contrasts) \\
                or {.code factors = \"numeric\"} (SPSS-style ordinal coercion)."
-      ))
+      ), call = .user_env())
     }
     for (v in factor_vars) {
       data[[v]] <- as.numeric(data[[v]])
@@ -813,7 +813,7 @@ linear_regression <- function(data, formula = NULL,
     cli_abort(c(
       "Too few pairwise observations for {k} predictor{?s}.",
       i = "The smallest pairwise N is {round(N_eff, 1)}; at least {k + 2} are needed."
-    ), class = "mariposa_degenerate_fit")
+    ), class = "mariposa_degenerate_fit", call = .user_env())
   }
 
   adj_R_sq <- 1 - (1 - R_sq) * df_tot / df_res
@@ -1668,14 +1668,14 @@ print.summary.linear_regression <- function(x, ...) {
       "{.code {generic}()} is not supported on a grouped {.cls linear_regression}.",
       i = "Each element of {.code object$groups} is itself a fitted model.",
       i = "Use {.code lapply(object$groups, {generic}, ...)} for per-group results."
-    ))
+    ), call = .user_env())
   }
   if (identical(object$use, "pairwise") || !inherits(object, "lm")) {
     cli_abort(c(
       "{.code {generic}()} is not available for pairwise-deleted regressions.",
       i = "Pairwise deletion does not produce a fitted {.cls lm} object.",
       i = "Refit with {.code use = \"listwise\"} to enable {.code {generic}()}."
-    ))
+    ), call = .user_env())
   }
 }
 

@@ -1233,3 +1233,35 @@ get_value_labels <- function(x, freq_names) {
                  fn_name, "()}.")
   ), call = env)
 }
+
+#' Environment of the user-facing function that is running
+#'
+#' For errors raised in internal helpers (.parse_rec_rules(),
+#' .row_op_matrix(), ...): their header named the helper ("Error in
+#' `.parse_rec_rules()`") instead of the function the user called. Walks
+#' the call stack outwards to the nearest frame of an exported mariposa
+#' function or of a mariposa S3 method; falls back to the helper's caller.
+#'
+#' @return An environment, for `call =` of cli_abort()
+#' @noRd
+.user_env <- function() {
+  ns <- topenv(environment())
+  exports <- getNamespaceExports(ns)
+  n <- sys.nframe()
+  for (i in rev(seq_len(n - 1L))) {
+    fn <- sys.function(i)
+    if (!identical(environment(fn), ns)) next
+    env <- sys.frame(i)
+    if (is.character(get0(".Generic", envir = env, inherits = FALSE))) return(env)
+    head <- sys.call(i)[[1]]
+    nm <- if (is.name(head)) {
+      as.character(head)
+    } else if (rlang::is_call(head, c("::", ":::"))) {
+      as.character(head[[3]])
+    } else {
+      ""
+    }
+    if (nm %in% exports) return(env)
+  }
+  parent.frame(2)
+}

@@ -206,13 +206,13 @@ marginal_effects.logistic_regression <- function(model, conf.level = 0.95, ...) 
   # Rows of the original data the model was fitted on
   dat <- model$data
   if (!is.data.frame(dat)) {
-    cli_abort("{.fn marginal_effects} needs the data the model was fitted on.")
+    cli_abort("{.fn marginal_effects} needs the data the model was fitted on.", call = .user_env())
   }
   if (!is.null(model$na.action)) {
     dat <- dat[-as.integer(model$na.action), , drop = FALSE]
   }
   if (nrow(dat) != length(w)) {
-    cli_abort("Internal error: fitted rows and model data differ in length.")
+    cli_abort("Internal error: fitted rows and model data differ in length.", call = .user_env())
   }
 
   var_exprs <- as.list(attr(tt, "variables"))[-1]

@@ -906,5 +906,5 @@ to_labelled <- function(data, ..., labels = NULL, label = NULL) {
                             labelled = TRUE))
   }
 
-  cli::cli_abort("Cannot convert {.cls {class(x)}} to labelled. Expected factor, character, or numeric.")
+  cli::cli_abort("Cannot convert {.cls {class(x)}} to labelled. Expected factor, character, or numeric.", call = .user_env())
 }

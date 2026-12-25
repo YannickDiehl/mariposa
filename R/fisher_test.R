@@ -467,7 +467,7 @@ print.summary.fisher_test <- function(x, ...) {
     cli_abort(c(
       "Fisher's exact test is not possible for this {nrow(tbl)}x{ncol(tbl)} table{where}: the weighted table has {fmt_int(sum(tbl))} cases, more than 2^31.",
       "i" = "These look like expansion (population) weights. Rescale them to the sample size, e.g. {.code weights = w / mean(w)}."
-    ))
+    ), call = .user_env())
   }
   if (isTRUE(simulate)) {
     return(stats::fisher.test(tbl, simulate.p.value = TRUE, B = B))

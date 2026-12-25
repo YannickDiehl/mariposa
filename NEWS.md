@@ -469,6 +469,12 @@
   Without `expected` the categories stay the observed values, so a level
   left over by `filter()` still does not count.
 
+* Errors raised in internal helpers name the function the user called, e.g.
+  "Error in `rec()`" instead of "Error in `.parse_rec_rules()`", also in
+  `row_means()`, `row_sums()`, `row_count()`, `std()`, `to_dummy()`,
+  `set_na()`, `to_labelled()`, the regressions, `marginal_effects()`,
+  `fisher_test()`, `read_xlsx()`, `write_xlsx()` and `write_spss()`.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

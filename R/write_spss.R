@@ -323,7 +323,7 @@ write_spss <- function(data, path, compress = c("byte", "none", "zsav")) {
       "Cannot export missing-value codes of {.var {var_name}} to SPSS.",
       "x" = "SPSS allows at most 3 discrete missing codes (or a range plus one); the {n} codes {.val {na_codes}} need the range {rng_txt}, which contains the valid {cli::qty(length(caught))}value{?s} {.val {caught}}.",
       "i" = "Recode the missing codes to a contiguous block (e.g. with {.fn rec}) or reduce them to 3 codes before exporting."
-    ))
+    ), call = .user_env())
   }
   widths <- vapply(candidates, function(cand) diff(cand$na_range), numeric(1))
   widths[!ok] <- Inf

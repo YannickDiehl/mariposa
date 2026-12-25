@@ -36,14 +36,14 @@
       "{.code broom::{generic_name}()} is not supported on a grouped {.cls linear_regression}.",
       i = "Each element of {.code x$groups} is itself a fitted model.",
       i = "Use {.code lapply(x$groups, broom::{generic_name}, ...)} for per-group results."
-    ))
+    ), call = .user_env())
   }
   if (!inherits(x, "lm")) {
     cli_abort(c(
       "{.code broom::{generic_name}()} requires the underlying {.cls lm} object.",
       i = "Pairwise deletion does not produce a fitted lm.",
       i = "Refit with {.code use = \"listwise\"} to enable broom tidiers."
-    ))
+    ), call = .user_env())
   }
 }
 
@@ -53,13 +53,13 @@
       "{.code broom::{generic_name}()} is not supported on a grouped {.cls logistic_regression}.",
       i = "Each element of {.code x$groups} is itself a fitted model.",
       i = "Use {.code lapply(x$groups, broom::{generic_name}, ...)} for per-group results."
-    ))
+    ), call = .user_env())
   }
   if (!inherits(x, "glm")) {
     cli_abort(c(
       "{.code broom::{generic_name}()} requires the underlying {.cls glm} object.",
       i = "Refit without grouping to enable broom tidiers."
-    ))
+    ), call = .user_env())
   }
 }
 

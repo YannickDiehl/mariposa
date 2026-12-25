@@ -121,10 +121,10 @@
 #' @noRd
 .np_check_values <- function(x, var_name) {
   if (length(x) == 0) {
-    cli_abort("{.var {var_name}} has no valid values")
+    cli_abort("{.var {var_name}} has no valid values", call = .user_env())
   }
   if (length(unique(x)) < 2) {
-    cli_abort("all values of {.var {var_name}} are identical")
+    cli_abort("all values of {.var {var_name}} are identical", call = .user_env())
   }
   invisible(TRUE)
 }

@@ -391,7 +391,7 @@ set_na <- function(data, ..., tag = TRUE, verbose = FALSE) {
 
   # Tagged NA replacement
   if (!requireNamespace("haven", quietly = TRUE)) {
-    cli::cli_abort("Package {.pkg haven} is required for tagged NAs.")
+    cli::cli_abort("Package {.pkg haven} is required for tagged NAs.", call = .user_env())
   }
 
   raw <- as.double(.plain_numeric(x))

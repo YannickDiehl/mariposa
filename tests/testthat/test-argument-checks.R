@@ -306,3 +306,51 @@ test_that("post-hoc tests on data = show the test to run first", {
   expect_error(pairwise_wilcoxon(data = survey_data, a, b),
                "takes the result of `friedman_test\\(\\)`")
 })
+
+# --- errors name the user's function, not an internal helper --------------------
+
+test_that("errors from internal helpers name the function the user called", {
+  d <- survey_data
+  calls <- list(
+    rec = quote(rec(d, gender, rules = "1=2;; = 3")),
+    rec = quote(rec(d$age, rules = "1=x")),
+    row_means = quote(row_means(d, trust_government, min_valid = "a")),
+    row_count = quote(row_count(d, gender, region, count = 1)),
+    std = quote(std(d, age, method = "mad", weights = sampling_weight)),
+    to_dummy = quote(to_dummy(d, gender, ref = "zzz")),
+    logistic_regression = quote(logistic_regression(d, education ~ age)),
+    read_xlsx = quote(read_xlsx(tempfile(fileext = ".csv")))
+  )
+  for (i in seq_along(calls)) {
+    err <- expect_error(eval(calls[[i]]), class = "rlang_error")
+    expect_equal(rlang::call_name(err$call), names(calls)[i],
+                 info = deparse(calls[[i]]))
+  }
+})
+
+test_that("internal helpers do not raise cli errors without a user call", {
+  r_dir <- r_source_dir()
+  skip_if(is.null(r_dir), "R/ source files not available")
+  bad <- character(0)
+  walk <- function(e, fn, file) {
+    if (!is.call(e)) return()
+    h <- e[[1]]
+    nm <- if (is.name(h)) as.character(h) else
+      if (rlang::is_call(h, "::")) as.character(h[[3]]) else ""
+    if (nm == "cli_abort" && !"call" %in% names(e)) {
+      bad <<- c(bad, paste0(basename(file), ": ", fn, "()"))
+    }
+    for (a in as.list(e)[-1]) if (!missing(a)) walk(a, fn, file)
+  }
+  for (f in list.files(r_dir, pattern = "\\.R$", full.names = TRUE)) {
+    for (e in parse(f, keep.source = FALSE)) {
+      if (rlang::is_call(e, c("<-", "=")) && is.name(e[[2]]) &&
+          startsWith(as.character(e[[2]]), ".") &&
+          rlang::is_call(e[[3]], "function")) {
+        walk(e[[3]][[3]], as.character(e[[2]]), f)
+      }
+    }
+  }
+  expect_equal(unique(bad), character(0),
+               info = "Use cli_abort(..., call = .user_env()) in internal helpers")
+})

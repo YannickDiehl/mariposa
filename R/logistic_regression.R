@@ -460,7 +460,7 @@ logistic_regression <- function(data, formula = NULL,
     cli_abort(c(
       "Dependent variable {.var {dep_name}} has only one observed value ({.val {dv_encoding$short[unique(y01) + 1]}}) here.",
       i = "Logistic regression needs cases in both outcome categories."
-    ), class = "mariposa_degenerate_fit")
+    ), class = "mariposa_degenerate_fit", call = .user_env())
   }
   data_complete[[dep_name]] <- y01
 
@@ -710,18 +710,18 @@ logistic_regression <- function(data, formula = NULL,
       "Dependent variable {.var {dep_name}} must be binary.",
       x = "It is of class {.cls {class(x)[1]}}.",
       i = "Use a numeric, factor, character or logical variable with two values."
-    ))
+    ), call = .user_env())
   }
 
   k <- length(vals)
   if (k == 0) {
-    cli_abort("Dependent variable {.var {dep_name}} has no non-missing values.")
+    cli_abort("Dependent variable {.var {dep_name}} has no non-missing values.", call = .user_env())
   }
   if (k == 1) {
     cli_abort(c(
       "Dependent variable {.var {dep_name}} has only one observed value ({.val {short}}).",
       i = "Logistic regression needs cases in both outcome categories."
-    ), class = "mariposa_degenerate_fit")
+    ), class = "mariposa_degenerate_fit", call = .user_env())
   }
   if (k > 2) {
     shown <- if (k > 6) c(short[1:5], "...") else short
@@ -729,7 +729,7 @@ logistic_regression <- function(data, formula = NULL,
       "Dependent variable {.var {dep_name}} must be binary: it has {k} distinct values.",
       x = "Values: {paste(shown, collapse = ', ')}",
       i = "Recode it into two categories first, e.g. with {.fn rec}."
-    ))
+    ), call = .user_env())
   }
   list(type = type, values = vals, original = original, short = short)
 }
@@ -1258,13 +1258,13 @@ print.summary.logistic_regression <- function(x, ...) {
       "{.code {generic}()} is not supported on a grouped {.cls logistic_regression}.",
       i = "Each element of {.code object$groups} is itself a fitted model.",
       i = "Use {.code lapply(object$groups, {generic}, ...)} for per-group results."
-    ))
+    ), call = .user_env())
   }
   if (!inherits(object, "glm")) {
     cli_abort(c(
       "{.code {generic}()} requires the underlying {.cls glm} object.",
       i = "Refit without grouping to enable {.code {generic}()}."
-    ))
+    ), call = .user_env())
   }
 }
 

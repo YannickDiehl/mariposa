@@ -305,7 +305,8 @@ row_count <- function(data, ..., count, na.rm = TRUE) {
     for (var_name in var_names) {
       if (!is.numeric(data[[var_name]])) {
         cli::cli_abort(
-          "Variable {.var {var_name}} is not numeric."
+          "Variable {.var {var_name}} is not numeric.",
+          call = .user_env()
         )
       }
     }
@@ -344,7 +345,7 @@ row_count <- function(data, ..., count, na.rm = TRUE) {
       cli::cli_abort(c(
         "{.arg min_valid} must be a positive whole number of items.",
         "x" = "Got {.val {min_valid}}."
-      ))
+      ), call = .user_env())
     }
     if (min_valid > n_items) {
       cli::cli_warn(

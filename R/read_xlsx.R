@@ -158,12 +158,12 @@ read_xlsx <- function(path, sheet = NULL, labels = TRUE,
     cli::cli_abort(c(
       "{.arg path} must end in {.val .xlsx}.",
       "x" = "Got: {.file {path}}"
-    ))
+    ), call = .user_env())
   }
   if (!file.exists(path)) {
     cli::cli_abort(c(
       "File not found: {.file {path}}"
-    ))
+    ), call = .user_env())
   }
 }
 
@@ -199,12 +199,12 @@ read_xlsx <- function(path, sheet = NULL, labels = TRUE,
   if (!is.null(sheet)) {
     if (is.numeric(sheet)) {
       if (sheet < 1L || sheet > length(sheet_names)) {
-        cli::cli_abort("Sheet index {sheet} is out of range (1-{length(sheet_names)}).")
+        cli::cli_abort("Sheet index {sheet} is out of range (1-{length(sheet_names)}).", call = .user_env())
       }
       return(sheet_names[sheet])
     }
     if (!sheet %in% sheet_names) {
-      cli::cli_abort("Sheet {.val {sheet}} not found. Available: {.val {sheet_names}}")
+      cli::cli_abort("Sheet {.val {sheet}} not found. Available: {.val {sheet_names}}", call = .user_env())
     }
     return(sheet)
   }

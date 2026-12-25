@@ -997,7 +997,7 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
     cli::cli_abort(c(
       "Package {.pkg openxlsx2} is required for Excel export.",
       "i" = "Install it with: {.code install.packages(\"openxlsx2\")}"
-    ))
+    ), call = .user_env())
   }
 }
 
@@ -1024,7 +1024,7 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
     cli::cli_abort(c(
       "File already exists: {.file {file}}",
       "i" = "Use {.code overwrite = TRUE} to replace it."
-    ))
+    ), call = .user_env())
   }
 }
 

@@ -258,7 +258,7 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
                      call = rlang::caller_env()) {
 
   if (!is.character(rules) || length(rules) != 1L) {
-    cli::cli_abort("{.arg rules} must be a single character string.")
+    cli::cli_abort("{.arg rules} must be a single character string.", call = .user_env())
   }
 
   # haven_labelled_spss (haven::read_sav(user_na = TRUE)): user-missing
@@ -322,7 +322,7 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
         cli::cli_abort(c(
           "Invalid scale range in {.val {rules}}.",
           "i" = "Use {.code rev(lo, hi)} with numbers lo < hi, e.g. {.code rules = \"rev(1, 5)\"}."
-        ))
+        ), call = .user_env())
       }
     }
     result <- .apply_rev(x, bounds = bounds, var_name = var_name)
@@ -342,7 +342,7 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
         cli::cli_abort(c(
           "Invalid cut-point in {.val {rules}}.",
           "i" = "Use a number, e.g. {.code rules = \"dicho(3)\"}, or {.code \"dicho\"} for a median split."
-        ))
+        ), call = .user_env())
       }
     }
     result <- .apply_dicho(x, cut_point = cut_point)
@@ -461,7 +461,7 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
   parts <- parts[nzchar(parts)]
 
   if (length(parts) == 0L) {
-    cli::cli_abort("No valid rules found in {.arg rules}.")
+    cli::cli_abort("No valid rules found in {.arg rules}.", call = .user_env())
   }
 
   x_num <- .rec_numeric(x)
@@ -476,7 +476,7 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
     # Split on the first "=" only (labels in [...] may contain "=")
     eq_pos <- regexpr("=", part, fixed = TRUE)
     if (eq_pos < 1L) {
-      cli::cli_abort("Invalid rule: {.val {part}}. Expected format: {.val old=new}.")
+      cli::cli_abort("Invalid rule: {.val {part}}. Expected format: {.val old=new}.", call = .user_env())
     }
 
     lhs <- trimws(substr(part, 1L, eq_pos - 1L))
@@ -498,7 +498,7 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
     } else {
       val <- suppressWarnings(as.numeric(rhs))
       if (is.na(val)) {
-        cli::cli_abort("Invalid new value: {.val {rhs}} in rule {.val {part}}.")
+        cli::cli_abort("Invalid new value: {.val {rhs}} in rule {.val {part}}.", call = .user_env())
       }
       val
     }
@@ -508,7 +508,7 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
     # per element with the same new value, like SPSS's RECODE (1,2=1).
     elements <- trimws(strsplit(lhs, ",", fixed = TRUE)[[1]])
     if (length(elements) == 0L || any(!nzchar(elements))) {
-      cli::cli_abort("Invalid old value list {.val {lhs}} in rule {.val {part}}.")
+      cli::cli_abort("Invalid old value list {.val {lhs}} in rule {.val {part}}.", call = .user_env())
     }
 
     for (el in elements) {
@@ -516,7 +516,7 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
 
       if (toupper(el) == "ELSE") {
         if (length(elements) > 1L) {
-          cli::cli_abort("{.val else} cannot be part of a value list in rule {.val {part}}.")
+          cli::cli_abort("{.val else} cannot be part of a value list in rule {.val {part}}.", call = .user_env())
         }
         parsed[[length(parsed) + 1L]] <- c(list(type = "else"), rule)
         next
@@ -531,7 +531,7 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
       if (grepl(":", el, fixed = TRUE)) {
         range_parts <- strsplit(el, ":", fixed = TRUE)[[1]]
         if (length(range_parts) != 2L) {
-          cli::cli_abort("Invalid range: {.val {el}} in rule {.val {part}}.")
+          cli::cli_abort("Invalid range: {.val {el}} in rule {.val {part}}.", call = .user_env())
         }
         lo_str <- trimws(range_parts[1])
         hi_str <- trimws(range_parts[2])
@@ -542,14 +542,14 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
               else suppressWarnings(as.numeric(hi_str))
 
         if (is.na(lo) || is.na(hi)) {
-          cli::cli_abort("Invalid range values in {.val {part}}.")
+          cli::cli_abort("Invalid range values in {.val {part}}.", call = .user_env())
         }
         literal <- toupper(lo_str) != "MIN" && toupper(hi_str) != "MAX"
         if (literal && lo > hi) {
           cli::cli_abort(c(
             "Invalid range {.val {el}} in rule {.val {part}}: the lower bound comes first.",
             "i" = "Did you mean {.val {paste0(hi_str, ':', lo_str)}}?"
-          ))
+          ), call = .user_env())
         }
 
         parsed[[length(parsed) + 1L]] <- c(list(type = "range", from = lo,
@@ -560,7 +560,7 @@ rec <- function(data, ..., rules, as_factor = FALSE, suffix = NULL,
       # Single value
       old_val <- suppressWarnings(as.numeric(el))
       if (is.na(old_val)) {
-        cli::cli_abort("Invalid old value: {.val {el}} in rule {.val {part}}.")
+        cli::cli_abort("Invalid old value: {.val {el}} in rule {.val {part}}.", call = .user_env())
       }
       parsed[[length(parsed) + 1L]] <- c(list(type = "value", from = old_val),
                                          rule)
@@ -975,8 +975,7 @@ to_dummy <- function(data, ..., suffix = "val", ref = NULL, append = TRUE) {
     col_suffix <- col_suffix[-ref_idx]
     if (length(vals) == 0L) {
       cli::cli_abort(
-        "Reference value {.val {ref}} removed all categories for variable {.var {var_name}}."
-      )
+        "Reference value {.val {ref}} removed all categories for variable {.var {var_name}}.", call = .user_env())
     }
   }
 
@@ -999,7 +998,7 @@ to_dummy <- function(data, ..., suffix = "val", ref = NULL, append = TRUE) {
 #' @noRd
 .dummy_ref_index <- function(x, vals, ref, var_name) {
   if (length(ref) != 1L || is.na(ref)) {
-    cli::cli_abort("{.arg ref} must be a single value.")
+    cli::cli_abort("{.arg ref} must be a single value.", call = .user_env())
   }
   idx <- NA_integer_
   if (is.factor(x)) {
@@ -1029,7 +1028,7 @@ to_dummy <- function(data, ..., suffix = "val", ref = NULL, append = TRUE) {
     cli::cli_abort(c(
       "{.arg ref} = {.val {ref}} is not a category of {.var {var_name}}.",
       "i" = "Use {shown}."
-    ))
+    ), call = .user_env())
   }
   idx
 }
