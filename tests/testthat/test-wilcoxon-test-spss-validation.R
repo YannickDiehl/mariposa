@@ -351,3 +351,71 @@ test_that("Edge case: missing values reduce n_total exactly by NA count", {
   assert_spss_count(red$results$n_total, base$results$n_total - 10L,
                     label = "missing-value edge case")
 })
+
+
+# =============================================================================
+# Exact significance — SPSS 32 NPAR TESTS /WILCOXON /METHOD=EXACT
+# =============================================================================
+# Reference: audit_checks_output.txt X9 (a with b, 6 pairs, all b > a).
+# Every value of the Ranks and Test Statistics tables is asserted.
+# =============================================================================
+
+test_that("X9: exact Wilcoxon significance matches SPSS 32", {
+  d <- data.frame(a = 1:6, b = c(2, 4, 6, 8, 10, 13))
+  r <- wilcoxon_test(d, a, b, exact = TRUE)$results
+  # audit_checks_output.txt:552-555
+  assert_spss_count(r$n_neg, 0, label = "X9 negative ranks N")
+  assert_spss(r$mean_rank_neg, 0, tier = "display", precision = 2,
+              label = "X9 negative ranks mean")
+  assert_spss(r$sum_rank_neg, 0, tier = "display", precision = 2,
+              label = "X9 negative ranks sum")
+  assert_spss_count(r$n_pos, 6, label = "X9 positive ranks N")
+  assert_spss(r$mean_rank_pos, 3.50, tier = "display", precision = 2,
+              label = "X9 positive ranks mean")
+  assert_spss(r$sum_rank_pos, 21.00, tier = "display", precision = 2,
+              label = "X9 positive ranks sum")
+  assert_spss_count(r$n_ties, 0, label = "X9 ties")
+  assert_spss_count(r$n_total, 6, label = "X9 total")
+  # audit_checks_output.txt:563-567
+  assert_spss(r$Z, -2.201, tier = "display", precision = 3, label = "X9 Z")
+  expect_equal(r$z_based_on, "negative ranks")
+  assert_spss(r$p_value, 0.028, tier = "display", precision = 3,
+              what = "p_value", label = "X9 asymptotic p")
+  assert_spss(r$p_exact_2sided, 0.031, tier = "display", precision = 3,
+              what = "p_value", label = "X9 Exact Sig. (2-tailed)")
+  assert_spss(r$p_exact_1sided, 0.016, tier = "display", precision = 3,
+              what = "p_value", label = "X9 Exact Sig. (1-tailed)")
+  assert_spss(r$p_point, 0.016, tier = "display", precision = 3,
+              what = "p_value", label = "X9 Point Probability")
+})
+
+test_that("exact = TRUE with tied differences equals a full sign enumeration", {
+  d <- data.frame(a = c(1, 2, 3, 4, 5, 6, 7, 8, 9),
+                  b = c(2, 4, 3, 6, 4, 8, 8, 11, 12))
+  r <- wilcoxon_test(d, a, b, exact = TRUE)$results
+  dd <- d$b - d$a
+  dd <- dd[dd != 0]
+  rk <- rank(abs(dd))
+  signs <- as.matrix(expand.grid(rep(list(c(0, 1)), length(dd))))
+  tplus <- as.vector(signs %*% rk)
+  obs <- sum(rk[dd > 0])
+  e <- sum(rk) / 2
+  tol <- 1e-9
+  expect_equal(r$p_exact_2sided, mean(abs(tplus - e) >= abs(obs - e) - tol),
+               tolerance = 1e-12)
+  expect_equal(r$p_exact_1sided,
+               if (obs > e) mean(tplus >= obs - tol) else mean(tplus <= obs + tol),
+               tolerance = 1e-12)
+  expect_equal(r$p_point, mean(abs(tplus - obs) < tol), tolerance = 1e-12)
+  out <- capture.output(print(summary(wilcoxon_test(d, a, b, exact = TRUE))))
+  expect_true(any(grepl("Point Probability", out)))
+})
+
+test_that("exact = TRUE with case weights equals the replicated cases", {
+  d <- data.frame(a = c(1, 2, 3, 4, 5), b = c(3, 1, 5, 4, 9), w = c(2, 1, 3, 1, 2))
+  rw <- wilcoxon_test(d, a, b, weights = w, exact = TRUE)$results
+  ru <- wilcoxon_test(d[rep(1:5, d$w), ], a, b, exact = TRUE)$results
+  for (cl in c("p_exact_2sided", "p_exact_1sided", "p_point")) {
+    expect_equal(rw[[cl]], ru[[cl]], tolerance = 1e-12)
+  }
+})

@@ -331,3 +331,126 @@
   p_high <- if (b <= hi) stats::phyper(b - 1, m, n, k, lower.tail = FALSE) else 0
   min(1, p_low + p_high)
 }
+
+
+# ============================================================================
+# EXACT P-VALUES (SPSS NPAR TESTS, Exact Tests)
+# ============================================================================
+
+# Work limit for the exact distributions (cells times tie groups); above it
+# the exact p-values are not computed (SPSS limits them by time instead)
+.exact_work_limit <- 2e8
+
+#' Exact null distribution of a sum of (mid)ranks
+#'
+#' Ranks are doubled so that midranks are whole numbers. For tie groups of
+#' size t_j with doubled rank r2_j, returns the distribution of the doubled
+#' sum of
+#' * `type = "rank_sum"`: the ranks of n1 cases drawn without replacement
+#'   (Mann-Whitney: all splits of the N cases into the two groups equally
+#'   likely), or
+#' * `type = "signed"`: the ranks with a positive sign when each case is
+#'   positive or negative with probability 1/2 (Wilcoxon signed ranks).
+#' Ties are handled exactly (permutation distribution of the midranks).
+#'
+#' @param r2 Doubled (mid)rank of each tie group
+#' @param t Number of cases in each tie group (whole numbers)
+#' @param n1 Size of the first group (rank_sum only)
+#' @return Probability vector over the doubled sums 0, 1, ..., or NULL when
+#'   the computation exceeds .exact_work_limit
+#' @noRd
+.exact_rank_dist <- function(r2, t, n1 = NULL, type = c("rank_sum", "signed")) {
+  type <- match.arg(type)
+  r2 <- as.integer(round(r2))
+  t <- as.integer(round(t))
+  if (type == "signed") {
+    S <- sum(r2 * t)
+    if (as.numeric(sum(t + 1)) * (S + 1) > .exact_work_limit) return(NULL)
+    f <- numeric(S + 1)
+    f[1] <- 1
+    for (j in seq_along(r2)) {
+      g <- numeric(S + 1)
+      for (cnt in 0:t[j]) {
+        sh <- cnt * r2[j]
+        idx <- seq_len(S + 1 - sh)
+        g[idx + sh] <- g[idx + sh] + choose(t[j], cnt) * f[idx]
+      }
+      f <- g / 2^t[j]
+    }
+    return(f)
+  }
+  # rank_sum: k = number of cases drawn so far (0..n1), doubled sum 0..S
+  S <- sum(sort(rep(r2, t), decreasing = TRUE)[seq_len(n1)])
+  if (as.numeric(sum(t + 1)) * (n1 + 1) * (S + 1) > .exact_work_limit) return(NULL)
+  f <- matrix(0, n1 + 1, S + 1)
+  f[1, 1] <- 1
+  for (j in seq_along(r2)) {
+    g <- matrix(0, n1 + 1, S + 1)
+    for (cnt in 0:min(t[j], n1)) {
+      sh <- cnt * r2[j]
+      if (sh > S) break
+      ki <- seq_len(n1 + 1 - cnt)
+      si <- seq_len(S + 1 - sh)
+      g[ki + cnt, si + sh] <- g[ki + cnt, si + sh] + choose(t[j], cnt) * f[ki, si]
+    }
+    f <- g
+  }
+  f[n1 + 1, ] / sum(f[n1 + 1, ])
+}
+
+#' Exact p-values from a null distribution, as SPSS Exact Tests define them
+#'
+#' Two-sided: P(|T - E(T)| >= |t - E(T)|); one-sided: P(T >= t) when t is
+#' above E(T), otherwise P(T <= t); point probability: P(T = t).
+#' @param dist Probability vector over doubled sums 0, 1, ...
+#' @param t2 Observed doubled sum
+#' @return list(p_2sided, p_1sided, p_point)
+#' @noRd
+.exact_p_values <- function(dist, t2) {
+  vals <- seq_along(dist) - 1
+  e2 <- sum(vals * dist)
+  t2 <- round(t2)
+  eps <- 1e-7
+  p2 <- sum(dist[abs(vals - e2) >= abs(t2 - e2) - eps])
+  p1 <- if (t2 > e2 + eps) sum(dist[vals >= t2]) else sum(dist[vals <= t2])
+  list(p_2sided = min(1, p2), p_1sided = min(1, p1),
+       p_point = sum(dist[vals == t2]))
+}
+
+#' Warn that exact p-values were not computed for a large sample
+#' @noRd
+.warn_exact_too_large <- function(test, what, n) {
+  cli_warn(c(
+    "Exact p-values of the {test} are not computed for {what}: the sample is too large (n = {n}).",
+    "i" = "For samples of this size the asymptotic p-value is accurate."
+  ))
+}
+
+#' Print SPSS's exact significance rows under a rank-test table
+#'
+#' Mann-Whitney: "Exact Sig. [2*(1-tailed Sig.)]" (small samples, not
+#' corrected for ties); both tests with exact = TRUE: exact two- and
+#' one-tailed significance and the point probability.
+#' @param row One result row
+#' @noRd
+.print_exact_p_lines <- function(row, digits = 3, mann_whitney = FALSE) {
+  get <- function(nm) if (nm %in% names(row)) as.numeric(row[[nm]][1]) else NA_real_
+  p_ex <- get("p_exact")
+  if (mann_whitney && !is.na(p_ex)) {
+    print_line(sprintf("  Exact Sig. [2*(1-tailed Sig.)]: %s (not corrected for ties)\n",
+                       fmt_p(p_ex, digits)))
+  }
+  if ("p_exact_2sided" %in% names(row)) {
+    p2 <- get("p_exact_2sided")
+    if (is.na(p2)) {
+      print_line("  Exact significance: not computed (sample too large)\n")
+    } else {
+      print_line(sprintf("  Exact Sig. (2-tailed):          %s\n", fmt_p(p2, digits)))
+      print_line(sprintf("  Exact Sig. (1-tailed):          %s\n",
+                         fmt_p(get("p_exact_1sided"), digits)))
+      print_line(sprintf("  Point Probability:              %s\n",
+                         fmt_p(get("p_point"), digits)))
+    }
+  }
+  invisible(NULL)
+}

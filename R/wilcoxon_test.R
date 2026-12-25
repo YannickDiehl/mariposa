@@ -27,10 +27,15 @@
 #'   vector with one weight per row.
 #' @param conf.level Not used. Rank tests report no confidence interval (SPSS
 #'   \code{NPAR TESTS} neither); kept for backward compatibility.
+#' @param exact Also compute the exact test (SPSS \code{/METHOD=EXACT})?
+#'   Adds \code{p_exact_2sided}, \code{p_exact_1sided} and \code{p_point}
+#'   (Default: FALSE). See "Exact p-values".
 #'
 #' @return Test results showing whether the two measurements differ, including:
 #' - Z statistic (standardized test statistic, normal approximation)
 #' - P-value (is there a significant difference?)
+#' - With \code{exact = TRUE}: \code{p_exact_2sided}, \code{p_exact_1sided}
+#'   and \code{p_point} (point probability)
 #' - Effect size r (how strong is the difference?)
 #' - Rank statistics (negative ranks, positive ranks, ties)
 #'
@@ -58,6 +63,22 @@
 #' is never positive; \code{z_based_on} ("negative ranks" or "positive
 #' ranks") names that sum, like SPSS's footnote. "Based on negative ranks"
 #' means that increases (y > x) dominate.
+#'
+#' ## Exact p-values
+#'
+#' The p-value in \code{p_value} uses the normal approximation, as SPSS's
+#' "Asymp. Sig.". \code{exact = TRUE} adds the exact test of SPSS
+#' \code{/METHOD=EXACT}: under the null hypothesis each nonzero difference
+#' is positive or negative with probability 1/2, which gives the exact
+#' distribution of the sum of positive ranks. Tied differences keep their
+#' midranks, so the p-values are exact also with ties; zero differences
+#' are left out, as in the asymptotic test. As in SPSS, the two-sided
+#' p-value is the probability of a rank sum at least as far from its
+#' expected value as the observed one, the one-sided p-value the
+#' probability in the direction of the observed sum and the point
+#' probability that of the observed sum itself. For large samples the
+#' computation is skipped with a warning; the asymptotic p-value is then
+#' accurate.
 #'
 #' ## When to Use This
 #'
@@ -116,9 +137,13 @@
 #'
 #' @family hypothesis_tests
 #' @export
-wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
+wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95,
+                          exact = FALSE) {
   .check_required("data")
   .reject_partial_args()
+  if (!is.logical(exact) || length(exact) != 1 || is.na(exact)) {
+    cli_abort("{.arg exact} must be {.code TRUE} or {.code FALSE}.")
+  }
 
   # Input validation
   if (!is.data.frame(data)) {
@@ -206,7 +231,8 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
         n_neg = 0, n_pos = 0, n_ties = n_ties, n_total = n_total,
         mean_rank_neg = 0, mean_rank_pos = 0,
         sum_rank_neg = 0, sum_rank_pos = 0,
-        V = 0
+        V = 0,
+        exact_p = list(p_2sided = 1, p_1sided = 1, p_point = 1)
       ))
     }
 
@@ -297,6 +323,25 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
     # Effect size: r = Z / sqrt(N)
     r_effect <- abs(Z) / sqrt(n_ranked)
 
+    # Exact test (SPSS /METHOD=EXACT): every nonzero difference positive or
+    # negative with probability 1/2; distribution of the sum of positive
+    # (mid)ranks, exact also with tied differences. Zero differences are
+    # left out, as in the asymptotic test.
+    exact_p <- NULL
+    if (exact) {
+      w_nz <- if (is.null(weight_name)) rep(1, length(d_no_ties)) else w[!tie_idx]
+      t_j <- as.numeric(tapply(w_nz, factor(abs(d_no_ties)), sum))
+      r2_j <- 2 * (cumsum(t_j) - t_j) + t_j + 1     # doubled midranks
+      dist <- .exact_rank_dist(r2_j, t_j, type = "signed")
+      if (is.null(dist)) {
+        .warn_exact_too_large("Wilcoxon signed-rank test",
+                              paste(y_name, "-", x_name), sum(w_nz))
+        exact_p <- list(p_2sided = NA_real_, p_1sided = NA_real_, p_point = NA_real_)
+      } else {
+        exact_p <- .exact_p_values(dist, 2 * sum_rank_pos)
+      }
+    }
+
     return(list(
       Z = Z,
       p_value = p_value,
@@ -310,7 +355,8 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
       mean_rank_pos = mean_rank_pos,
       sum_rank_neg = sum_rank_neg,
       sum_rank_pos = sum_rank_pos,
-      V = V
+      V = V,
+      exact_p = exact_p
     ))
   }
 
@@ -319,7 +365,7 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
     tryCatch({
       result <- perform_single_wilcoxon(data, x_name, y_name, w_col)
 
-      tibble(
+      row <- tibble(
         pair = paste(y_name, "-", x_name),
         Z = result$Z,
         p_value = result$p_value,
@@ -336,6 +382,12 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
         V = result$V,
         reason = NA_character_
       )
+      if (exact) {
+        row$p_exact_2sided <- result$exact_p$p_2sided
+        row$p_exact_1sided <- result$exact_p$p_1sided
+        row$p_point <- result$exact_p$p_point
+      }
+      row
     }, error = function(e) {
       where <- .np_where(key)
       reason <- .np_error_reason(e)
@@ -343,7 +395,7 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
         "Wilcoxon signed-rank test not computed for {.var {y_name}} - {.var {x_name}}{where}.",
         "x" = "{reason}."
       ))
-      tibble(
+      row <- tibble(
         pair = paste(y_name, "-", x_name),
         Z = NA_real_, p_value = NA_real_, r_effect = NA_real_,
         z_based_on = NA_character_,
@@ -354,6 +406,12 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
         V = NA_real_,
         reason = reason
       )
+      if (exact) {
+        row$p_exact_2sided <- NA_real_
+        row$p_exact_1sided <- NA_real_
+        row$p_point <- NA_real_
+      }
+      row
     })
   }
 
@@ -374,7 +432,8 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
     weights_no_effect = weights_info$no_effect,
     is_grouped = is_grouped,
     groups = grp_vars,
-    conf.level = conf.level
+    conf.level = conf.level,
+    exact = exact
   )
 
   class(result) <- "wilcoxon_test"
@@ -438,6 +497,7 @@ wilcoxon_test <- function(data, x, y, weights = NULL, conf.level = 0.95) {
     if (!is.null(based_on) && !is.na(based_on)) {
       print_line(sprintf("  Z is based on %s (the smaller rank sum), as in SPSS.\n", based_on))
     }
+    .print_exact_p_lines(row_data, digits)
   }
 }
 
@@ -652,4 +712,5 @@ print.summary.wilcoxon_test <- function(x, ...) {
 # Non-group columns of wilcoxon_test()$results
 .wt_result_cols <- c("pair", "Z", "p_value", "r_effect", "n_neg", "n_pos",
                      "n_ties", "n_total", "mean_rank_neg", "mean_rank_pos",
-                     "sum_rank_neg", "sum_rank_pos", "V")
+                     "sum_rank_neg", "sum_rank_pos", "V", "z_based_on",
+                     "p_exact_2sided", "p_exact_1sided", "p_point")

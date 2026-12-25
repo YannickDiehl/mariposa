@@ -40,10 +40,18 @@
 #'   have higher values), so its sign matches the p-value.
 #' @param conf.level Not used. Rank tests report no confidence interval
 #'   (SPSS \code{NPAR TESTS} neither); kept for backward compatibility.
+#' @param exact Also compute the exact permutation test (SPSS
+#'   \code{/METHOD=EXACT})? Adds \code{p_exact_2sided},
+#'   \code{p_exact_1sided} and \code{p_point} (Default: FALSE). See
+#'   "Exact p-values".
 #'
 #' @return Test results showing whether groups differ, including:
 #' - U and W statistics (test statistics)
 #' - Z-score and p-value (are groups different?)
+#' - \code{p_exact}: for small samples the exact p-value SPSS always prints
+#'   ("Exact Sig. [2*(1-tailed Sig.)]"), otherwise \code{NA}
+#' - With \code{exact = TRUE}: \code{p_exact_2sided}, \code{p_exact_1sided}
+#'   and \code{p_point} (point probability)
 #' - Effect size r (\code{r_effect}, how big is the difference?)
 #' - Rank means for each group (which group is higher?)
 #'   Use \code{summary()} for the full SPSS-style output with toggleable sections.
@@ -92,6 +100,27 @@
 #' - Look at both p-values and effect sizes
 #' - Consider plotting the data to see the pattern
 #' - Use this for Likert scales and rating data
+#'
+#' ## Exact p-values
+#'
+#' The p-value in \code{p_value} uses the normal approximation, as SPSS's
+#' "Asymp. Sig.". For small samples (\eqn{n_1 n_2 \le 400} and
+#' \eqn{n_1 n_2 / 2 + \min(n_1, n_2) \le 220}) SPSS also prints the exact
+#' p-value "Exact Sig. [2*(1-tailed Sig.)]": twice the probability of a U as
+#' small as the observed one, from the distribution of U without ties (SPSS
+#' notes "Not corrected for ties"). \code{mann_whitney()} reports it as
+#' \code{p_exact}; with a one-sided \code{alternative} it is the one tail.
+#'
+#' \code{exact = TRUE} adds the exact permutation test of SPSS
+#' \code{/METHOD=EXACT}: the distribution of the rank sum over all ways to
+#' split the cases into the two groups. Tied values keep their midranks, so
+#' these p-values are exact also with ties. As in SPSS, the two-sided
+#' p-value is the probability of a rank sum at least as far from its
+#' expected value as the observed one, the one-sided p-value the
+#' probability in the direction of the observed rank sum and the point
+#' probability that of the observed rank sum itself. For large samples the
+#' computation is skipped with a warning; the asymptotic p-value is then
+#' accurate.
 #'
 #' ## Weighted analyses
 #'
@@ -149,6 +178,11 @@
 #' # One-sided test
 #' survey_data %>%
 #'   mann_whitney(life_satisfaction, group = region, alternative = "greater")
+#'
+#' # Small sample: exact p-values (SPSS /METHOD=EXACT)
+#' survey_data %>%
+#'   filter(id <= 16) %>%
+#'   mann_whitney(life_satisfaction, group = gender, exact = TRUE)
 #' 
 #' # --- Three-layer output ---
 #' result <- survey_data %>%
@@ -161,7 +195,7 @@
 #' @export
 mann_whitney <- function(data, ..., group, weights = NULL, mu = 0, 
                              alternative = c("two.sided", "less", "greater"),
-                             conf.level = 0.95) {
+                             conf.level = 0.95, exact = FALSE) {
   .check_required("data")
   
   # Input validation
@@ -200,6 +234,9 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
 
   if (!is.numeric(mu) || length(mu) != 1 || !is.finite(mu)) {
     cli_abort("{.arg mu} must be a single finite number.")
+  }
+  if (!is.logical(exact) || length(exact) != 1 || is.na(exact)) {
+    cli_abort("{.arg exact} must be {.code TRUE} or {.code FALSE}.")
   }
 
   # Helper function to perform Mann-Whitney test for a single variable
@@ -273,6 +310,39 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
     # Effect size
     r <- abs(Z) / sqrt(N)
 
+    # SPSS "Exact Sig. [2*(1-tailed Sig.)]", printed for small samples
+    # (n1 * n2 <= 400 and n1 * n2 / 2 + min(n1, n2) <= 220): twice the
+    # exact lower tail of the smaller U, from the distribution without ties
+    # ("Not corrected for ties"); one-sided alternatives: the one tail
+    p_exact <- NA_real_
+    if (n1 * n2 <= 400 && n1 * n2 / 2 + min(n1, n2) <= 220) {
+      p_exact <- if (alternative == "two.sided") {
+        min(1, 2 * stats::pwilcox(floor(U + 1e-7), n1, n2))
+      } else if (alternative == "less") {
+        stats::pwilcox(floor(U1 + 1e-7), n1, n2)
+      } else {
+        stats::pwilcox(ceiling(U1 - 1e-7) - 1, n1, n2, lower.tail = FALSE)
+      }
+    }
+
+    # Exact permutation test (SPSS /METHOD=EXACT): distribution of the rank
+    # sum of the smaller group over all splits of the cases, with the
+    # midranks of tied values (exact also with ties)
+    exact_p <- NULL
+    if (exact) {
+      tie_w <- tapply(w, factor(values), sum)
+      t_j <- as.numeric(tie_w)
+      r2_j <- 2 * (cumsum(t_j) - t_j) + t_j + 1     # doubled midranks
+      small1 <- n1 <= n2
+      dist <- .exact_rank_dist(r2_j, t_j, if (small1) n1 else n2, "rank_sum")
+      if (is.null(dist)) {
+        .warn_exact_too_large("Mann-Whitney test", var_name, N)
+        exact_p <- list(p_2sided = NA_real_, p_1sided = NA_real_, p_point = NA_real_)
+      } else {
+        exact_p <- .exact_p_values(dist, 2 * (if (small1) R1 else R2))
+      }
+    }
+
     group_stats <- list(
       group1 = list(name = as.character(g_levels[1]), rank_mean = rank_mean1, n = n1),
       group2 = list(name = as.character(g_levels[2]), rank_mean = rank_mean2, n = n2)
@@ -283,6 +353,8 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
       W = W_report,
       Z = Z,
       p_value = p_value,
+      p_exact = p_exact,
+      exact_p = exact_p,
       effect_size_r = r,
       rank_mean_diff = rank_mean1 - rank_mean2,
       group_levels = g_levels,
@@ -298,17 +370,24 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
       results_list[[var_name]] <- tryCatch({
         result <- perform_single_mann_whitney(data, var_name, g_name, w_col)
         
-        tibble(
+        row <- tibble(
           Variable = var_name,
           U = result$U,
           W = result$W,
           Z = result$Z,
           p_value = result$p_value,
+          p_exact = result$p_exact,
           r_effect = result$effect_size_r,
           rank_mean_diff = result$rank_mean_diff,
           group_stats = list(result$group_stats),
           reason = NA_character_
         )
+        if (exact) {
+          row$p_exact_2sided <- result$exact_p$p_2sided
+          row$p_exact_1sided <- result$exact_p$p_1sided
+          row$p_point <- result$exact_p$p_point
+        }
+        row
 
       }, error = function(e) {
         # Keep an all-NA row (returned as the tryCatch value: assignments
@@ -319,17 +398,24 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
           "Mann-Whitney test not computed for {.var {var_name}}{where}.",
           "x" = "{reason}."
         ))
-        tibble(
+        row <- tibble(
           Variable = var_name,
           U = NA_real_,
           W = NA_real_,
           Z = NA_real_,
           p_value = NA_real_,
+          p_exact = NA_real_,
           r_effect = NA_real_,
           rank_mean_diff = NA_real_,
           group_stats = list(NULL),
           reason = reason
         )
+        if (exact) {
+          row$p_exact_2sided <- NA_real_
+          row$p_exact_1sided <- NA_real_
+          row$p_point <- NA_real_
+        }
+        row
       })
     }
     
@@ -364,6 +450,7 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
     mu = mu,
     alternative = alternative,
     conf.level = conf.level,
+    exact = exact,
     data = data[, unique(c(var_names, g_name, w_name, grp_vars)), drop = FALSE]
   )
   
@@ -420,6 +507,7 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
                      col_types = c(Z = "num", r = "num"),
                      col_labels = c(Test = "", p = "p value", r = "Effect r",
                                     stars = ""))
+    .print_exact_p_lines(row_data, digits, mann_whitney = TRUE)
   }
 
   # Effect size detail (gated by effect_sizes toggle, only in summary output)
@@ -468,6 +556,11 @@ mann_whitney <- function(data, ..., group, weights = NULL, mu = 0,
               u_txt,
               fmt_num(Z_val, digits),
               format_p_stars(p_val, digits), r_part, n_part))
+  # small samples: SPSS's exact p next to the asymptotic one
+  p_ex <- if ("p_exact" %in% names(results)) as.numeric(results$p_exact[i]) else NA_real_
+  if (!is.na(p_ex)) {
+    print_line(sprintf("  Exact (small sample): %s\n", format_p_stars(p_ex, digits)))
+  }
 }
 
 #' Print Mann-Whitney test results (compact)
@@ -695,5 +788,6 @@ print.summary.mann_whitney <- function(x, ...) {
 }
 
 # Non-group columns of mann_whitney()$results
-.mw_result_cols <- c("Variable", "U", "W", "Z", "p_value", "r_effect",
+.mw_result_cols <- c("Variable", "U", "W", "Z", "p_value", "p_exact",
+                     "p_exact_2sided", "p_exact_1sided", "p_point", "r_effect",
                      "rank_mean_diff", "group_stats")

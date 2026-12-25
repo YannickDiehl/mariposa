@@ -363,3 +363,118 @@ test_that("Edge case: missing values reduce N exactly by the NAs", {
   assert_spss_count(red_n, base_n - 10L,
                     label = "missing-value edge case: N reduction by 10")
 })
+
+
+# =============================================================================
+# Exact significance — SPSS 32 NPAR TESTS /M-W
+# =============================================================================
+# References:
+#   audit_checks_output.txt X8: x by g, 3 + 3 cases without ties,
+#     /METHOD=EXACT (Exact Sig. 2-tailed, 1-tailed, Point Probability)
+#   reference_gaps_output.txt G5: life_satisfaction by gender, first 16 cases
+#     (with ties), default output
+# For small samples SPSS always prints "Exact Sig. [2*(1-tailed Sig.)]",
+# not corrected for ties ($p_exact); /METHOD=EXACT adds the permutation
+# test, exact also with ties (exact = TRUE). Every value of the Ranks and
+# Test Statistics tables is asserted.
+# =============================================================================
+
+mw_ranks <- function(r) {
+  gs <- r$results$group_stats[[1]]
+  list(n = c(gs$group1$n, gs$group2$n),
+       mean = c(gs$group1$rank_mean, gs$group2$rank_mean))
+}
+
+test_that("X8: exact Mann-Whitney significance matches SPSS 32", {
+  d <- data.frame(x = c(1, 2, 3, 10, 11, 12), g = c(1, 1, 1, 2, 2, 2))
+  r <- mann_whitney(d, x, group = g, exact = TRUE)
+  res <- r$results
+  # audit_checks_output.txt:510-512
+  rk <- mw_ranks(r)
+  for (k in 1:2) {
+    assert_spss_count(rk$n[k], 3, label = sprintf("X8 N group %d", k))
+    assert_spss(rk$mean[k], c(2.00, 5.00)[k], tier = "display", precision = 2,
+                label = sprintf("X8 mean rank group %d", k))
+    assert_spss(rk$mean[k] * rk$n[k], c(6.00, 15.00)[k], tier = "display",
+                precision = 2, label = sprintf("X8 sum of ranks group %d", k))
+  }
+  assert_spss_count(sum(rk$n), 6, label = "X8 N total")
+  # audit_checks_output.txt:517-524
+  assert_spss(res$U, 0, tier = "display", precision = 3, label = "X8 U")
+  assert_spss(res$W, 6, tier = "display", precision = 3, label = "X8 W")
+  assert_spss(res$Z, -1.964, tier = "display", precision = 3, label = "X8 Z")
+  assert_spss(res$p_value, 0.050, tier = "display", precision = 3,
+              what = "p_value", label = "X8 asymptotic p")
+  assert_spss(res$p_exact, 0.100, tier = "display", precision = 3,
+              what = "p_value", label = "X8 Exact Sig. [2*(1-tailed Sig.)]")
+  assert_spss(res$p_exact_2sided, 0.100, tier = "display", precision = 3,
+              what = "p_value", label = "X8 Exact Sig. (2-tailed)")
+  assert_spss(res$p_exact_1sided, 0.050, tier = "display", precision = 3,
+              what = "p_value", label = "X8 Exact Sig. (1-tailed)")
+  assert_spss(res$p_point, 0.050, tier = "display", precision = 3,
+              what = "p_value", label = "X8 Point Probability")
+})
+
+test_that("G5: small-sample Exact Sig. [2*(1-tailed Sig.)] matches SPSS 32", {
+  d <- survey_data[survey_data$id <= 16, ]
+  r <- mann_whitney(d, life_satisfaction, group = gender)
+  res <- r$results
+  # reference_gaps_output.txt:739-741
+  rk <- mw_ranks(r)
+  for (k in 1:2) {
+    assert_spss_count(rk$n[k], c(9, 7)[k], label = sprintf("G5 N group %d", k))
+    assert_spss(rk$mean[k], c(8.17, 8.93)[k], tier = "display", precision = 2,
+                label = sprintf("G5 mean rank group %d", k))
+    assert_spss(rk$mean[k] * rk$n[k], c(73.50, 62.50)[k], tier = "display",
+                precision = 2, label = sprintf("G5 sum of ranks group %d", k))
+  }
+  assert_spss_count(sum(rk$n), 16, label = "G5 N total")
+  # reference_gaps_output.txt:746-750
+  assert_spss(res$U, 28.5, tier = "display", precision = 3, label = "G5 U")
+  assert_spss(res$W, 73.5, tier = "display", precision = 3, label = "G5 W")
+  assert_spss(res$Z, -0.328, tier = "display", precision = 3, label = "G5 Z")
+  assert_spss(res$p_value, 0.743, tier = "display", precision = 3,
+              what = "p_value", label = "G5 asymptotic p")
+  assert_spss(res$p_exact, 0.758, tier = "display", precision = 3,
+              what = "p_value", label = "G5 Exact Sig. [2*(1-tailed Sig.)]")
+  # no exact = TRUE: no permutation columns
+  expect_false("p_exact_2sided" %in% names(res))
+  out <- capture.output(print(summary(r)))
+  expect_true(any(grepl("Exact Sig. [2*(1-tailed Sig.)]: .758", out, fixed = TRUE)))
+})
+
+test_that("Exact Sig. [2*(1-tailed Sig.)] is not computed for large samples", {
+  r <- mann_whitney(survey_data, life_satisfaction, group = gender)
+  expect_true(is.na(r$results$p_exact))
+})
+
+test_that("exact = TRUE with ties equals a full enumeration of all splits", {
+  d <- survey_data[survey_data$id <= 16 & !is.na(survey_data$life_satisfaction), ]
+  r <- mann_whitney(d, life_satisfaction, group = gender, exact = TRUE)$results
+  x <- as.numeric(d$life_satisfaction)
+  g1 <- as.integer(d$gender) == 1
+  rk <- rank(x)
+  n1 <- sum(g1)
+  sums <- utils::combn(length(x), n1, function(i) sum(rk[i]))
+  obs <- sum(rk[g1])
+  e <- n1 * (length(x) + 1) / 2
+  tol <- 1e-9
+  expect_equal(r$p_exact_2sided,
+               mean(abs(sums - e) >= abs(obs - e) - tol), tolerance = 1e-12)
+  expect_equal(r$p_exact_1sided,
+               if (obs > e) mean(sums >= obs - tol) else mean(sums <= obs + tol),
+               tolerance = 1e-12)
+  expect_equal(r$p_point, mean(abs(sums - obs) < tol), tolerance = 1e-12)
+})
+
+test_that("exact = TRUE with case weights equals the replicated cases", {
+  d <- data.frame(x = c(1, 2, 2, 3, 5, 4, 6), g = c(1, 1, 1, 2, 2, 2, 2),
+                  w = c(2, 1, 3, 1, 2, 1, 1))
+  rw <- mann_whitney(d, x, group = g, weights = w, exact = TRUE)$results
+  rep_d <- d[rep(seq_len(nrow(d)), d$w), c("x", "g")]
+  ru <- mann_whitney(rep_d, x, group = g, exact = TRUE)$results
+  for (cl in c("p_exact", "p_exact_2sided", "p_exact_1sided", "p_point")) {
+    expect_equal(rw[[cl]], ru[[cl]], tolerance = 1e-12)
+  }
+  expect_error(mann_whitney(d, x, group = g, exact = NA), "TRUE")
+})

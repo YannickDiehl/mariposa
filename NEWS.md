@@ -39,6 +39,14 @@
   different codes. Codes that already have a tag, for example from
   `read_spss()`, get the new one (#24).
 
+* `mann_whitney()` reports the exact p-value SPSS prints for small samples,
+  "Exact Sig. [2*(1-tailed Sig.)]", as `p_exact`. With `exact = TRUE`,
+  `mann_whitney()` and `wilcoxon_test()` also compute the exact test of SPSS
+  `/METHOD=EXACT`: exact two- and one-tailed significance and the point
+  probability (`p_exact_2sided`, `p_exact_1sided`, `p_point`), exact also
+  with ties. `summary()` shows them below the test table. With 3 + 3 cases
+  the asymptotic p is .050, the exact one .100.
+
 ## Bug fixes
 
 * Every argument that takes variables accepts the same forms as `...`: a

@@ -11,7 +11,8 @@ mann_whitney(
   weights = NULL,
   mu = 0,
   alternative = c("two.sided", "less", "greater"),
-  conf.level = 0.95
+  conf.level = 0.95,
+  exact = FALSE
 )
 }
 \arguments{
@@ -45,12 +46,21 @@ have higher values), so its sign matches the p-value.}
 
 \item{conf.level}{Not used. Rank tests report no confidence interval
 (SPSS \code{NPAR TESTS} neither); kept for backward compatibility.}
+
+\item{exact}{Also compute the exact permutation test (SPSS
+\code{/METHOD=EXACT})? Adds \code{p_exact_2sided},
+\code{p_exact_1sided} and \code{p_point} (Default: FALSE). See
+"Exact p-values".}
 }
 \value{
 Test results showing whether groups differ, including:
 \itemize{
 \item U and W statistics (test statistics)
 \item Z-score and p-value (are groups different?)
+\item \code{p_exact}: for small samples the exact p-value SPSS always prints
+("Exact Sig. \link{2*(1-tailed Sig.)}"), otherwise \code{NA}
+\item With \code{exact = TRUE}: \code{p_exact_2sided}, \code{p_exact_1sided}
+and \code{p_point} (point probability)
 \item Effect size r (\code{r_effect}, how big is the difference?)
 \item Rank means for each group (which group is higher?)
 Use \code{summary()} for the full SPSS-style output with toggleable sections.
@@ -134,6 +144,28 @@ Use Mann-Whitney test when:
 }
 }
 
+\subsection{Exact p-values}{
+
+The p-value in \code{p_value} uses the normal approximation, as SPSS's
+"Asymp. Sig.". For small samples (\eqn{n_1 n_2 \le 400} and
+\eqn{n_1 n_2 / 2 + \min(n_1, n_2) \le 220}) SPSS also prints the exact
+p-value "Exact Sig. \link{2*(1-tailed Sig.)}": twice the probability of a U as
+small as the observed one, from the distribution of U without ties (SPSS
+notes "Not corrected for ties"). \code{mann_whitney()} reports it as
+\code{p_exact}; with a one-sided \code{alternative} it is the one tail.
+
+\code{exact = TRUE} adds the exact permutation test of SPSS
+\code{/METHOD=EXACT}: the distribution of the rank sum over all ways to
+split the cases into the two groups. Tied values keep their midranks, so
+these p-values are exact also with ties. As in SPSS, the two-sided
+p-value is the probability of a rank sum at least as far from its
+expected value as the observed one, the one-sided p-value the
+probability in the direction of the observed rank sum and the point
+probability that of the observed rank sum itself. For large samples the
+computation is skipped with a warning; the asymptotic p-value is then
+accurate.
+}
+
 \subsection{Weighted analyses}{
 
 As SPSS \code{NPAR TESTS} does, \code{mann_whitney()} rounds each case
@@ -174,6 +206,11 @@ survey_data \%>\%
 # One-sided test
 survey_data \%>\%
   mann_whitney(life_satisfaction, group = region, alternative = "greater")
+
+# Small sample: exact p-values (SPSS /METHOD=EXACT)
+survey_data \%>\%
+  filter(id <= 16) \%>\%
+  mann_whitney(life_satisfaction, group = gender, exact = TRUE)
 
 # --- Three-layer output ---
 result <- survey_data \%>\%
