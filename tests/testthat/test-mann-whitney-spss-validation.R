@@ -343,12 +343,10 @@ test_that("Tests 4a-4c: weighted Mann-Whitney, grouped by region — matches SPS
 # EDGE CASES
 # =============================================================================
 
-test_that("Edge case: !=2 groups produces warning (caught error path)", {
-  # mann_whitney() wraps cli_abort in a per-variable tryCatch so multi-
-  # variable calls don't abort entirely; the failure surfaces as a warning.
-  expect_warning(
+test_that("Edge case: more than 2 groups is an error that names kruskal_wallis()", {
+  expect_error(
     mann_whitney(survey_data, life_satisfaction, group = education),
-    regexp = "exactly 2"
+    regexp = "exactly 2 groups"
   )
 })
 
