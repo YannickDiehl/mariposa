@@ -176,6 +176,12 @@ friedman_test <- function(data, ..., weights = NULL, conf.level = 0.95) {
     if (n < 2) {
       cli_abort("{n} complete case{?s}; the Friedman test needs at least 2")
     }
+    # Every case with the same value on all variables: all ranks are tied,
+    # the tie correction is 0 and the statistic 0/0 (friedman.test() gave
+    # NaN without a word)
+    if (all(apply(mat, 1, function(r) all(r == r[1])))) {
+      cli_abort("every case has the same value on all variables, so all ranks are tied and the test statistic is undefined")
+    }
 
     if (is.null(weight_name)) {
       # ----------------------------------------------------------------

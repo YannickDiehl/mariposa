@@ -451,6 +451,10 @@
   `data =` explain that they take the result of a test and show the call to
   run first, e.g. `kruskal_wallis(df, age, group = g) |> dunn_test()`.
 
+* `friedman_test()` warns that the test is not computed when every case has
+  the same value on all variables (all ranks tied) and shows the reason in
+  the output; it reported a chi-square of NaN without a word.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations
