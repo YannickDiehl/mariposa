@@ -663,7 +663,6 @@
       alpha = as.numeric(r$alpha %||% NA_real_),
       alpha_standardized = as.numeric(r$alpha_standardized %||% NA_real_),
       omega = as.numeric(r$omega %||% NA_real_),
-      omega_standardized = as.numeric(r$omega_std %||% NA_real_),
       n = as.numeric(r$n %||% NA_real_),
       weighted_n = as.numeric(r$weighted_n %||% NA_real_)
     )

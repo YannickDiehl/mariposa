@@ -371,19 +371,17 @@ test_that("SCALE-18: a constant item is removed with a warning naming it", {
   expect_true(any(grepl("zero variance", out, fixed = TRUE)))
 })
 
-test_that("SCALE-18: a singular item set gives an English omega warning", {
+test_that("SCALE-18: a singular item set gives omega without a warning", {
   # A duplicated item leaked "System ist fuer den Rechner singulaer" and
-  # "NaNs wurden erzeugt" from factanal.
+  # "NaNs wurden erzeugt" from factanal. SPSS's closed-form omega needs no
+  # matrix inversion, so a singular set is no problem.
   d <- survey_data
   d$dup <- d$trust_government
   cnd <- conditions_of(reliability(d, trust_government, trust_media,
                                    trust_science, dup))
-  expect_length(cnd$msgs, 1)
-  expect_match(cnd$msgs, "omega", ignore.case = TRUE)
-  expect_match(cnd$msgs, "`trust_government` and `dup`", fixed = TRUE)
-  expect_false(any(grepl(german, cnd$msgs)))
+  expect_length(cnd$msgs, 0)
   expect_true(is.finite(cnd$result$alpha))
-  expect_true(is.na(cnd$result$omega))
+  expect_true(is.finite(cnd$result$omega))
 })
 
 test_that("SCALE-18: the k = 2 omega warning appears once per call", {
@@ -405,24 +403,25 @@ test_that("SCALE-18: too few cases name the group and the empty item", {
   expect_true(any(grepl("region = West", cnd$msgs, fixed = TRUE)))
 })
 
-# --- SCALE-05: Heywood cases in the omega model ---------------------------------
+# --- SCALE-05: omega that cannot be estimated --------------------------------
 
-test_that("SCALE-05: omega from a Heywood solution is not reported", {
-  # East: alpha 0.037 next to omega 0.349 from a one-factor solution whose
-  # uniqueness sat at factanal's lower bound (0.005) - without a word.
+test_that("SCALE-05: omega with negative item covariances is not reported", {
+  # East: alpha 0.037 next to omega 0.349 from a one-factor ML solution
+  # whose uniqueness sat at factanal's lower bound - without a word. SPSS
+  # does not estimate omega there (negative or zero item covariances).
   g <- group_by(survey_data, region)
   cnd <- conditions_of(reliability(g, trust_government, trust_media,
                                    trust_science))
   r <- cnd$result
   expect_length(cnd$msgs, 1)
-  expect_match(cnd$msgs, "Heywood", fixed = TRUE)
+  expect_match(cnd$msgs, "negative or zero covariances", fixed = TRUE)
   expect_match(cnd$msgs, "region = East", fixed = TRUE)
   east <- r$groups[[1]]
   west <- r$groups[[2]]
   expect_true(is.na(east$omega))
   expect_true(is.finite(east$alpha))
   expect_true(is.finite(west$omega))
-  expect_match(east$omega_note, "Heywood", fixed = TRUE)
+  expect_match(east$omega_note, "negative or zero", fixed = TRUE)
   out <- capture.output(print(r))
   expect_false(any(grepl("0.349", out, fixed = TRUE)))
 })

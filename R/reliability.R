@@ -24,9 +24,8 @@
 #' \describe{
 #'   \item{alpha}{Cronbach's Alpha (unstandardized)}
 #'   \item{alpha_standardized}{Cronbach's Alpha based on standardized items}
-#'   \item{omega}{McDonald's Omega (raw/total, one-factor ML model; NA for
-#'     fewer than 3 items)}
-#'   \item{omega_std}{Standardized Omega (correlation metric)}
+#'   \item{omega}{McDonald's Omega (NA for fewer than 3 items or when items
+#'     have negative or zero covariances)}
 #'   \item{n_items}{Number of items in the scale}
 #'   \item{item_statistics}{Mean, SD, and N for each item}
 #'   \item{item_total}{Corrected Item-Total Correlation, Alpha if Item
@@ -71,38 +70,35 @@
 #'
 #' **McDonald's Omega** (omega total) is a factor-model-based reliability
 #' coefficient. Where alpha assumes every item measures the construct
-#' equally well (tau-equivalence), omega fits a one-factor model and lets
-#' each item carry its own loading. The two agree when items are roughly
-#' tau-equivalent; omega is typically slightly higher (and the more accurate
-#' estimate) when loadings differ across items, which is the common case in
-#' survey scales (Hayes & Coutts, 2020).
+#' equally well (tau-equivalence), omega lets each item carry its own
+#' loading on a single common factor. The two agree when items are roughly
+#' tau-equivalent; omega is usually the more accurate estimate when
+#' loadings differ across items, which is the common case in survey scales
+#' (Hayes & Coutts, 2020).
 #'
-#' \code{reliability()} reports two variants, mirroring the two alpha
-#' variants: \code{omega} from the covariance metric (analogous to raw
-#' alpha) and \code{omega_std} from the correlation metric (analogous to
-#' standardized alpha). **Omega if Item Deleted** refits the one-factor
-#' model without each item, mirroring Alpha if Item Deleted.
+#' As SPSS \code{RELIABILITY /MODEL=OMEGA} does, the loadings are
+#' estimated in closed form from the item covariances: the squared loading
+#' of item \eqn{i} is the sum of the products \eqn{s_{ij} s_{ik}} divided by
+#' the sum of the covariances \eqn{s_{jk}}, both over all pairs of the
+#' other items. Omega is the squared sum of the loadings divided by the
+#' variance of the sum score. **Omega if Item Deleted** repeats the
+#' computation without each item, mirroring Alpha if Item Deleted.
 #'
-#' A one-factor model needs at least 3 items to be identified: with fewer
-#' than 3 items the omega fields are \code{NA} (alpha is still computed),
-#' and Omega if Item Deleted is \code{NA} whenever the reduced scale would
-#' fall below 3 items. Omega is also \code{NA}, with a warning, when the
-#' items' correlation matrix is singular or the one-factor solution is a
-#' Heywood case (an item's uniqueness at the lower bound, i.e. a loading
-#' of about 1: the "factor" is then that single item, not the scale).
+#' Omega needs at least 3 items: with fewer the omega fields are \code{NA}
+#' (alpha is still computed). Omega if Item Deleted is reported for scales
+#' of 4 or more items. Omega is also \code{NA}, with a warning, when some
+#' items have negative or zero covariances, usually because an item worded
+#' in the opposite direction has not been reverse-coded.
 #'
 #' Items with zero variance are removed from the scale with a warning, as
 #' SPSS RELIABILITY does (\code{$removed_items}).
 #'
 #' ## Weighted analyses and SPSS comparison
 #'
-#' Cronbach's alpha and the item statistics reproduce SPSS v29
-#' \code{RELIABILITY} output, weighted and unweighted. McDonald's omega is
-#' computed from a one-factor maximum-likelihood solution (the estimator of
-#' \code{\link{efa}} with ML extraction) and is not compared with SPSS
-#' output. The weighted omega uses the same weighted correlation and
-#' covariance matrices as the weighted alpha and equals the unweighted omega
-#' when all weights are 1; see \code{vignette("spss-compatibility")}.
+#' Cronbach's alpha, McDonald's omega and the item statistics reproduce
+#' SPSS \code{RELIABILITY} output, weighted and unweighted. The weighted
+#' omega uses the same weighted covariance matrix as the weighted alpha; see
+#' \code{vignette("spss-compatibility")}.
 #'
 #' ## When to Use This
 #'
@@ -380,71 +376,35 @@ reliability <- function(data, ..., weights = NULL, na.rm = TRUE) {
   alpha_standardized <- (k * mean_r) / (1 + (k - 1) * mean_r)
 
   # ============================================================================
-  # MCDONALD'S OMEGA (one-factor ML model)
+  # MCDONALD'S OMEGA (SPSS RELIABILITY /MODEL=OMEGA)
   # ============================================================================
-  # PROVENANCE: SPSS v27+ offers McDonald's omega in RELIABILITY, but IBM's
-  # algorithm documentation for it is not publicly retrievable. mariposa
-  # therefore computes omega from a ONE-FACTOR maximum-likelihood solution
-  # (stats::factanal on the (weighted) correlation matrix -- the same
-  # estimator family as efa()'s fm = "ml"), with the raw-metric omega
-  # obtained by rescaling loadings/uniquenesses via the (weighted)
-  # covariance diagonal. n.obs follows the package's frequency-weight
-  # convention (unrounded sum(w), Charter §5.1). Pending the SPSS v29
-  # reference run (.claude/spss-syntax-0.7.4-references.sps, 0.6.13) this
-  # statistic is Tier 4 / Internal per the Validation Charter (§4).
-  # References: McDonald (1999); Hayes & Coutts (2020).
+  # SPSS 27.0.1+ estimates the one-factor loadings in closed form from the
+  # (weighted) covariance matrix S (Spearman triads; Hayes & Coutts 2020)
+  # and divides by the observed variance of the sum score:
+  #   lambda_i^2 = sum_{j<k; j,k != i} s_ij s_ik / sum_{j<k; j,k != i} s_jk
+  #   omega      = (sum lambda_i)^2 / 1'S1
+  # Omega is not estimated when any of these numerators or denominators is
+  # <= 0 (SPSS: "negative or zero item covariances"). Omega if Item
+  # Deleted needs at least 4 items (3 remain). Reproduces SPSS 32 exactly
+  # (tests/spss_reference/outputs/omega_check_output.txt,
+  # reliability_omega_output.txt).
 
   omega_note <- NULL
   if (k < 3) {
     # (warned once per call in reliability(), not once per group)
     omega <- NA_real_
-    omega_std <- NA_real_
     omega_if_deleted <- rep(NA_real_, k)
     omega_note <- "requires at least 3 items"
   } else {
-    pd <- .efa_pd_check(cor_mat, var_names, n)
-    om <- if (pd$pd) {
-      .omega_one_factor(cor_mat, cov_mat, w_n)
-    } else {
-      list(omega = NA_real_, omega_std = NA_real_, error = "singular")
-    }
-    if (!is.null(om$error)) {
-      esc <- function(s) gsub("}", "}}", gsub("{", "{{", s, fixed = TRUE), fixed = TRUE)
-      if (identical(om$error, "singular")) {
-        omega_note <- "the items' correlation matrix is singular"
-        cli_warn(c(
-          "McDonald's omega is not computed{in_group}: the items' correlation matrix is singular.",
-          stats::setNames(esc(pd$reasons), rep("i", length(pd$reasons))),
-          "i" = "Cronbach's alpha is unaffected."
-        ))
-      } else if (identical(om$error, "heywood")) {
-        heywood_items <- om$items
-        omega_note <- "Heywood case in the one-factor model"
-        cli_warn(c(
-          "McDonald's omega is not computed{in_group}: the one-factor solution is a Heywood case.",
-          "i" = "{.var {heywood_items}} {cli::qty(length(heywood_items))}ha{?s/ve} a uniqueness at the lower bound (a loading of about 1), so the factor reflects {?this item/these items} rather than the scale.",
-          "i" = "This usually means the items share little common variance; Cronbach's alpha is unaffected."
-        ))
-      } else {
-        omega_note <- "the one-factor model could not be fitted"
-        cli_warn(c(
-          "McDonald's omega is not computed{in_group}: the one-factor maximum-likelihood model could not be fitted.",
-          "i" = "Cronbach's alpha is unaffected."
-        ))
-      }
-    }
-    omega <- om$omega
-    omega_std <- om$omega_std
+    omega <- .omega_one_factor(cov_mat)
+    # (warned below, together with a negative alpha if there is one)
+    if (is.na(omega)) omega_note <- "negative or zero item covariances"
 
-    # Omega if Item Deleted: refit the one-factor model on the reduced
-    # correlation matrix (mirrors Alpha if Item Deleted). For k - 1 < 3 the
-    # reduced model is unidentified -> NA. Refit failures degrade to NA
-    # silently (the headline warning above already covers pathologies).
+    # Omega if Item Deleted (SPSS: only for scales of 4 or more items);
+    # NA where the remaining items have negative or zero covariances
     omega_if_deleted <- vapply(seq_len(k), function(i) {
-      if (k - 1 < 3) return(NA_real_)
-      idx <- setdiff(seq_len(k), i)
-      .omega_one_factor(cor_mat[idx, idx, drop = FALSE],
-                        cov_mat[idx, idx, drop = FALSE], w_n)$omega
+      if (k < 4) return(NA_real_)
+      .omega_one_factor(cov_mat[-i, -i, drop = FALSE])
     }, numeric(1))
   }
 
@@ -531,6 +491,7 @@ reliability <- function(data, ..., weights = NULL, na.rm = TRUE) {
   # reverse-coded. SPSS footnotes the value; mariposa also names the items
   # whose corrected item-total correlation is negative.
   negative_items <- NULL
+  omega_cov_na <- identical(omega_note, "negative or zero item covariances")
   if (isTRUE(alpha < 0) || isTRUE(alpha_standardized < 0)) {
     negative_items <- var_names[!is.na(corrected_item_total_r) &
                                   corrected_item_total_r < 0]
@@ -540,7 +501,16 @@ reliability <- function(data, ..., weights = NULL, na.rm = TRUE) {
       "i" = "This violates reliability model assumptions; check the item codings.",
       if (length(negative_items)) c(
         "i" = "Negative corrected item-total correlation: {.var {negative_items}}. Reverse-code items worded in the opposite direction."
-      )
+      ),
+      if (omega_cov_na) c("i" = "McDonald's omega is not computed for the same reason.")
+    ))
+  } else if (omega_cov_na) {
+    # SPSS: "Omega cannot be estimated due to negative or zero item
+    # covariances. This may be due to items needing to be reverse scored."
+    cli_warn(c(
+      "McDonald's omega is not computed{in_group}: some items have negative or zero covariances.",
+      "i" = "Items worded in the opposite direction may need to be reverse-coded.",
+      "i" = "Cronbach's alpha is unaffected."
     ))
   }
 
@@ -552,7 +522,6 @@ reliability <- function(data, ..., weights = NULL, na.rm = TRUE) {
     alpha = alpha,
     alpha_standardized = alpha_standardized,
     omega = omega,
-    omega_std = omega_std,
     n_items = k,
     item_statistics = item_statistics,
     item_total = item_total,
@@ -579,7 +548,6 @@ reliability <- function(data, ..., weights = NULL, na.rm = TRUE) {
     alpha = NA_real_,
     alpha_standardized = NA_real_,
     omega = NA_real_,
-    omega_std = NA_real_,
     n_items = k,
     item_statistics = NULL,
     item_total = NULL,
@@ -595,67 +563,32 @@ reliability <- function(data, ..., weights = NULL, na.rm = TRUE) {
 # MCDONALD'S OMEGA HELPER
 # ============================================================================
 
-#' Fit a one-factor ML model and compute McDonald's omega
+#' McDonald's omega as SPSS RELIABILITY /MODEL=OMEGA computes it
 #'
 #' @description
-#' Fits a single-factor maximum-likelihood factor model to the (possibly
-#' weighted) correlation matrix via stats::factanal() and returns both the
-#' standardized omega (correlation metric) and the raw/total omega
-#' (covariance metric, obtained by rescaling loadings with item SDs and
-#' uniquenesses with item variances). Non-convergence and Heywood-adjacent
-#' factanal failures are caught and reported as NA plus an error message.
-#' See the provenance note in .reliability_core().
+#' One-factor loadings in closed form from the covariance matrix (Spearman
+#' triads, Hayes & Coutts 2020): for item i,
+#' lambda_i^2 = sum_{j<k; j,k != i} s_ij s_ik / sum_{j<k; j,k != i} s_jk.
+#' Omega = (sum lambda_i)^2 divided by the observed variance of the sum
+#' score, 1'S1. The weighted omega passes the weighted covariance matrix.
 #'
-#' @param cor_mat (weighted) correlation matrix of the items
 #' @param cov_mat (weighted) covariance matrix of the items
-#' @param n_obs number of listwise-complete cases; for weighted analyses the
-#'   unrounded sum of weights
-#' @return list(omega, omega_std, error) — error is NULL on success,
-#'   "singular" for a singular correlation matrix, "no_fit" when factanal
-#'   failed. factanal's own (translated) warnings and errors are not passed
-#'   on; the caller words the warning.
+#' @return Omega, or NA for fewer than 3 items or when any numerator or
+#'   denominator of a squared loading is <= 0 (SPSS: "negative or zero item
+#'   covariances")
 #' @noRd
-.omega_one_factor <- function(cor_mat, cov_mat, n_obs) {
-  ev <- eigen(cor_mat, symmetric = TRUE, only.values = TRUE)$values
-  if (anyNA(ev) || min(ev) <= 1e-8) {
-    return(list(omega = NA_real_, omega_std = NA_real_, error = "singular"))
-  }
-  fit <- tryCatch(
-    withCallingHandlers(
-      stats::factanal(covmat = cor_mat, factors = 1, n.obs = n_obs),
-      warning = function(w) invokeRestart("muffleWarning")
-    ),
-    error = function(e) e
-  )
-  if (inherits(fit, "error")) {
-    return(list(omega = NA_real_, omega_std = NA_real_, error = "no_fit"))
-  }
-
-  # Correlation metric: loadings lambda_i, uniquenesses theta_i
-  lambda <- as.numeric(fit$loadings)
-  theta  <- as.numeric(fit$uniquenesses)
-
-  # Heywood case: a uniqueness stuck at factanal's lower bound (0.005)
-  # means the "factor" is essentially that single item (loading ~ 1). Omega
-  # from such a boundary solution is not a reliability estimate (e.g.
-  # alpha 0.037 next to omega 0.349), so it is not reported.
-  at_bound <- theta <= 0.005 + 1e-4
-  if (any(at_bound)) {
-    return(list(omega = NA_real_, omega_std = NA_real_, error = "heywood",
-                items = rownames(cor_mat)[at_bound]))
-  }
-
-  # Standardized omega: (sum lambda)^2 / ((sum lambda)^2 + sum theta)
-  omega_std <- sum(lambda)^2 / (sum(lambda)^2 + sum(theta))
-
-  # Raw (total) omega: rescale to the covariance metric using the item
-  # SDs/variances from the same (weighted) covariance matrix diagonal
-  item_var   <- diag(cov_mat)
-  lambda_raw <- lambda * sqrt(item_var)
-  theta_raw  <- theta * item_var
-  omega <- sum(lambda_raw)^2 / (sum(lambda_raw)^2 + sum(theta_raw))
-
-  list(omega = omega, omega_std = omega_std, error = NULL)
+.omega_one_factor <- function(cov_mat) {
+  k <- ncol(cov_mat)
+  if (k < 3 || anyNA(cov_mat)) return(NA_real_)
+  off <- cov_mat
+  diag(off) <- 0
+  row_sum <- rowSums(off)
+  # sum_{j<k; j,k != i} s_ij s_ik = ((sum_j s_ij)^2 - sum_j s_ij^2) / 2
+  num <- (row_sum^2 - rowSums(off^2)) / 2
+  # sum_{j<k; j,k != i} s_jk = (all pairs) - (pairs that contain item i)
+  den <- sum(off) / 2 - row_sum
+  if (any(num <= 0) || any(den <= 0)) return(NA_real_)
+  sum(sqrt(num / den))^2 / sum(cov_mat)
 }
 
 
@@ -936,8 +869,6 @@ print.summary.reliability <- function(x, ...) {
                 show_value(x$alpha_standardized, "not computed")))
     print_line(sprintf("  McDonald's Omega:              %s\n",
                 show_value(x$omega %||% NA_real_, omega_na)))
-    print_line(sprintf("  Omega (standardized):          %s\n",
-                show_value(x$omega_std %||% NA_real_, omega_na)))
     print_line(sprintf("  N of Items:                    %d\n", x$n_items))
 
     n_label <- if (!is.null(x$weighted_n)) {
@@ -990,15 +921,13 @@ print.summary.reliability <- function(x, ...) {
     }
     .print_two_header_table(it$item, "Item", cols, digits)
 
-    # A 3-item scale leaves a 2-item one-factor model after deletion, which
-    # is not identified - explain the empty column instead of leaving it bare.
-    if (!is.null(omega_del) && all(is.na(omega_del))) {
-      if (length(omega_del) == 3) {
-        print_line("Note: Omega if item deleted requires at least 4 items\n")
-        print_line("(a one-factor model on the remaining 2 items is not identified).\n")
-      } else if (!is.null(x$omega_note)) {
-        print_line(sprintf("Note: Omega if item deleted is not computed (%s).\n",
-                    x$omega_note))
+    # SPSS footnotes: no Omega if Item Deleted for scales of fewer than 4
+    # items; "." where the remaining items have negative or zero covariances
+    if (!is.null(omega_del) && any(is.na(omega_del))) {
+      if (length(omega_del) < 4) {
+        print_line("Note: Omega if item deleted requires at least 4 items.\n")
+      } else {
+        print_line("Note: Omega if item deleted is not computed where the remaining items have negative or zero covariances.\n")
       }
     }
   }

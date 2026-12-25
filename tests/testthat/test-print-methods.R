@@ -772,11 +772,12 @@ test_that("print.reliability: ungrouped, weighted", {
 })
 
 test_that("print.reliability: grouped", {
-  # East is a Heywood case for omega (warned, alpha unaffected)
+  # East: omega not estimated, negative item covariance (warned, alpha
+  # unaffected)
   expect_warning(
     result <- survey_data %>% group_by(region) %>%
       reliability(trust_government, trust_media, trust_science),
-    "Heywood")
+    "negative or zero covariances")
   expect_prints(result, "Reliability")
 })
 

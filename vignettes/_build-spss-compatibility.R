@@ -79,18 +79,12 @@ if ("weighted_statistics" %in% validated_fns) {
 }
 
 # R-only statistics inside otherwise SPSS-validated functions (Charter §4,
-# Tier 4), named per function. reliability()'s McDonald's omega (0.6.13) is
-# a one-factor ML solution; IBM does not publicly document the SPSS omega
-# algorithm and no SPSS v29 reference run exists yet
-# (.claude/spss-syntax-0.7.4-references.sps), so omega/omega_std/
-# omega_if_deleted are Internal (Tier 4) in both the weighted and the
-# unweighted path. Remove the entry once the reference run lands.
+# Tier 4), named per function.
 # logistic_regression has no SPSS v29 reference output at all: its
 # validation file asserts textbook formulas (IBM SPSS Statistics
 # Algorithms) as the oracle, so every statistic is Tier 4 until an SPSS
 # LOGISTIC REGRESSION reference run lands.
 tier4_statistics <- c(
-  reliability = "McDonald's omega",
   dunn_test = "all results (checked against independent implementations)",
   logistic_regression = "all results (checked against the formulas of the SPSS algorithm)",
   crosstab = "adjusted standardized residuals",

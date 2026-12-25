@@ -1,17 +1,15 @@
 # =============================================================================
-# MCDONALD'S OMEGA — internal validation (Tier 4 / R-only)
+# MCDONALD'S OMEGA — internal checks
 # =============================================================================
-# reliability()'s McDonald's omega is a one-factor maximum-likelihood
-# solution (stats::factanal on the (weighted) correlation matrix). SPSS v27+
-# offers omega in RELIABILITY, but IBM's algorithm documentation is not
-# publicly retrievable and no SPSS v29 reference run exists yet (pending:
-# .claude/spss-syntax-0.7.4-references.sps). Per Charter §4 the statistic is
-# therefore Tier 4 (Internal) and validated here by:
-#   1. a parameter-recovery test on simulated congeneric data,
-#   2. an exact cross-check against a manual factanal-based computation,
-#   3. cross-checks against psych::omega() and a lavaan one-factor CFA
-#      (semTools::compRelSEM), gated by skip_if_not_installed(),
-#   4. guard tests (k < 3, omega-if-deleted identification, grouping).
+# reliability() computes omega as SPSS RELIABILITY /MODEL=OMEGA does: closed-
+# form one-factor loadings from the (weighted) covariance matrix (Spearman
+# triads) over the observed sum-score variance. The SPSS 32 reference values
+# are asserted in test-reliability-spss-validation.R. This file checks:
+#   1. the formula against a brute-force pair enumeration (unweighted and
+#      weighted),
+#   2. parameter recovery on simulated congeneric data,
+#   3. guard tests (k < 3, omega if deleted for k = 3, negative covariances,
+#      grouping).
 # The w == 1 reduction lives in test-weights-invariance.R.
 # =============================================================================
 
@@ -45,91 +43,60 @@ cong <- make_congeneric()
 cong_lambda <- c(0.8, 0.7, 0.6, 0.5)
 
 
-test_that("omega recovers the population value on congeneric data", {
-  res <- reliability(cong, x1, x2, x3, x4)
-  target <- true_omega(cong_lambda)   # 0.7494 for lambda = .8/.7/.6/.5
+# Brute-force oracle: enumerate every pair of other items explicitly
+omega_bruteforce <- function(S) {
+  k <- ncol(S)
+  lambda <- vapply(seq_len(k), function(i) {
+    pr <- utils::combn(setdiff(seq_len(k), i), 2)
+    num <- sum(S[i, pr[1, ]] * S[i, pr[2, ]])
+    den <- sum(S[cbind(pr[1, ], pr[2, ])])
+    sqrt(num / den)
+  }, numeric(1))
+  sum(lambda)^2 / sum(S)
+}
 
-  expect_true(is.finite(res$omega))
-  expect_true(is.finite(res$omega_std))
-  # Sampling error bound at n = 5000: ~0.02 around the population omega
-  expect_lt(abs(res$omega_std - target), 0.02)
-  expect_lt(abs(res$omega - target), 0.02)
-  # omega and alpha live on the same [0, 1] scale here and should be close
-  # (congeneric but near-tau-equivalent loadings)
-  expect_gt(res$omega, res$alpha - 0.05)
+test_that("omega equals the brute-force triad formula on the covariance matrix", {
+  res <- reliability(cong, x1, x2, x3, x4)
+  S <- stats::cov(as.matrix(cong[, c("x1", "x2", "x3", "x4")]))
+  expect_equal(res$omega, omega_bruteforce(S), tolerance = 1e-12)
+  for (i in 1:4) {
+    expect_equal(res$item_total$omega_if_deleted[i],
+                 omega_bruteforce(S[-i, -i]), tolerance = 1e-12)
+  }
 })
 
 
-test_that("omega matches a manual factanal-based computation exactly", {
-  res <- reliability(cong, x1, x2, x3, x4)
-
-  mat <- as.matrix(cong[, c("x1", "x2", "x3", "x4")])
-  R <- stats::cor(mat)
-  S <- stats::cov(mat)
-  fit <- stats::factanal(covmat = R, factors = 1, n.obs = nrow(mat))
-  l  <- as.numeric(fit$loadings)
-  th <- as.numeric(fit$uniquenesses)
-
-  manual_std <- sum(l)^2 / (sum(l)^2 + sum(th))
-  lr <- l * sqrt(diag(S))
-  tr <- th * diag(S)
-  manual_raw <- sum(lr)^2 / (sum(lr)^2 + sum(tr))
-
-  expect_equal(res$omega_std, manual_std, tolerance = 1e-10)
-  expect_equal(res$omega,     manual_raw, tolerance = 1e-10)
-})
-
-
-test_that("weighted omega matches the manual computation on the weighted matrices", {
+test_that("weighted omega uses the weighted covariance matrix", {
   set.seed(99)
   wts <- runif(nrow(cong), 0.5, 1.5)
   dat <- mutate(cong, w = wts)
   res <- reliability(dat, x1, x2, x3, x4, weights = w)
-
-  mat <- as.matrix(cong[, c("x1", "x2", "x3", "x4")])
-  Rw <- mariposa:::.weighted_cor(mat, wts)
-  Sw <- mariposa:::.weighted_cov(mat, wts)
-  fit <- stats::factanal(covmat = Rw, factors = 1, n.obs = sum(wts))
-  l  <- as.numeric(fit$loadings)
-  th <- as.numeric(fit$uniquenesses)
-
-  manual_std <- sum(l)^2 / (sum(l)^2 + sum(th))
-  lr <- l * sqrt(diag(Sw))
-  tr <- th * diag(Sw)
-  manual_raw <- sum(lr)^2 / (sum(lr)^2 + sum(tr))
-
-  expect_equal(res$omega_std, manual_std, tolerance = 1e-10)
-  expect_equal(res$omega,     manual_raw, tolerance = 1e-10)
+  Sw <- mariposa:::.weighted_cov(as.matrix(cong[, c("x1", "x2", "x3", "x4")]), wts)
+  expect_equal(res$omega, omega_bruteforce(Sw), tolerance = 1e-12)
 })
 
 
-test_that("omega cross-checks against psych::omega (one factor, ML, no flip)", {
-  skip_if_not_installed("psych")
-
+test_that("omega recovers the population value on congeneric data", {
   res <- reliability(cong, x1, x2, x3, x4)
-  po <- suppressWarnings(suppressMessages(
-    psych::omega(as.data.frame(cong[, c("x1", "x2", "x3", "x4")]),
-                 nfactors = 1, fm = "ml", flip = FALSE, plot = FALSE)
-  ))
-  # psych uses its own ML routine (psych::fa) rather than factanal; small
-  # optimizer differences are expected, so bound rather than exact-match.
-  expect_lt(abs(res$omega_std - po$omega.tot), 0.005)
+  target <- true_omega(cong_lambda)   # 0.7494 for lambda = .8/.7/.6/.5
+  expect_true(is.finite(res$omega))
+  # Sampling error bound at n = 5000: ~0.02 around the population omega
+  expect_lt(abs(res$omega - target), 0.02)
+  expect_gt(res$omega, res$alpha - 0.05)
 })
 
 
-test_that("omega cross-checks against a lavaan one-factor CFA (semTools)", {
-  skip_if_not_installed("lavaan")
-  skip_if_not_installed("semTools", minimum_version = "0.5-6")
-
-  res <- reliability(cong, x1, x2, x3, x4)
-  fit <- suppressWarnings(lavaan::cfa(
-    "F =~ x1 + x2 + x3 + x4",
-    data = as.data.frame(cong), std.lv = TRUE
-  ))
-  omega_sem <- as.numeric(semTools::compRelSEM(fit))
-  # lavaan's default ML uses the N (not N-1) covariance divisor, so a small
-  # finite-sample difference from the factanal solution is expected.
-  expect_lt(abs(res$omega - omega_sem), 0.005)
+test_that("a reverse-coded item: omega is NA with a warning, alpha still computed", {
+  dat <- mutate(cong, x4 = -x4)
+  expect_warning(res <- reliability(dat, x1, x2, x3, x4),
+                 "negative or zero covariances")
+  expect_true(is.na(res$omega))
+  expect_equal(res$omega_note, "negative or zero item covariances")
+  # Without x4 the remaining items are fine (SPSS prints this cell)
+  expect_true(is.finite(res$item_total$omega_if_deleted[4]))
+  expect_true(all(is.na(res$item_total$omega_if_deleted[1:3])))
+  out <- capture.output(print(summary(res)))
+  expect_true(any(grepl("negative or zero covariances", out)))
 })
 
 
@@ -139,7 +106,7 @@ test_that("k = 2 items: omega is NA with a warning, alpha still computed", {
     "at least 3 items"
   )
   expect_true(is.na(res$omega))
-  expect_true(is.na(res$omega_std))
+  expect_null(res$omega_std)
   expect_true(all(is.na(res$item_total$omega_if_deleted)))
   expect_true(is.finite(res$alpha))
   expect_true(is.finite(res$alpha_standardized))
@@ -156,7 +123,7 @@ test_that("omega_if_deleted: one finite value per item for k >= 4", {
 })
 
 
-test_that("omega_if_deleted: NA for k = 3 (reduced model unidentified)", {
+test_that("omega_if_deleted: NA for k = 3 (SPSS needs 4 items)", {
   res <- reliability(cong, x1, x2, x3)
   expect_true(is.finite(res$omega))
   expect_length(res$item_total$omega_if_deleted, 3L)
@@ -171,7 +138,6 @@ test_that("grouped data returns a finite omega per group", {
   expect_length(res$groups, 2L)
   for (grp in res$groups) {
     expect_true(is.finite(grp$omega))
-    expect_true(is.finite(grp$omega_std))
     expect_length(grp$item_total$omega_if_deleted, 4L)
   }
 })

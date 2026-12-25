@@ -71,11 +71,24 @@ if (requireNamespace("psych", quietly = TRUE)) {
 k <- ncol(x)
 cat(sprintf("alpha = %.4f\n", k / (k - 1) * (1 - sum(diag(S)) / sum(S))))
 print(round(out, 4))
-# Expected (2026-11-03):
+# Candidates (2026-11-03):
 #              model_raw model_std obs_raw obs_std
 #   ML_local      0.7632    0.6187  0.7139  0.4704
 #   ML_global     0.4653    0.6729  0.3182  0.5852
 #   ULS           0.5696    0.7034  0.4593  0.6766
 #   alpha = 0.6844
-# mariposa 0.7.4 reports ML_local/model; branch omega-observed-variance
-# reports ML_local/obs.
+# SPSS 32 (2026-12-25, outputs/omega_check_output.txt) reports .647, none
+# of these candidates: /MODEL=OMEGA estimates the loadings in closed form
+# from the covariance matrix (Spearman triads) and divides by the observed
+# sum-score variance 1'S1. mariposa 0.7.6 does the same
+# (.omega_one_factor() in R/reliability.R):
+triad <- function(S) {
+  k <- ncol(S)
+  l <- sapply(seq_len(k), function(i) {
+    pr <- utils::combn(setdiff(seq_len(k), i), 2)
+    sqrt(sum(S[i, pr[1, ]] * S[i, pr[2, ]]) / sum(S[cbind(pr[1, ], pr[2, ])]))
+  })
+  sum(l)^2 / sum(S)
+}
+cat(sprintf("closed form (SPSS) = %.4f\n", triad(S)))
+#   closed form (SPSS) = 0.6470

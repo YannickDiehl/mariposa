@@ -24,9 +24,8 @@ A reliability result object containing:
 \describe{
 \item{alpha}{Cronbach's Alpha (unstandardized)}
 \item{alpha_standardized}{Cronbach's Alpha based on standardized items}
-\item{omega}{McDonald's Omega (raw/total, one-factor ML model; NA for
-fewer than 3 items)}
-\item{omega_std}{Standardized Omega (correlation metric)}
+\item{omega}{McDonald's Omega (NA for fewer than 3 items or when items
+have negative or zero covariances)}
 \item{n_items}{Number of items in the scale}
 \item{item_statistics}{Mean, SD, and N for each item}
 \item{item_total}{Corrected Item-Total Correlation, Alpha if Item
@@ -82,25 +81,25 @@ tells you whether these items consistently measure the same concept.
 
 \strong{McDonald's Omega} (omega total) is a factor-model-based reliability
 coefficient. Where alpha assumes every item measures the construct
-equally well (tau-equivalence), omega fits a one-factor model and lets
-each item carry its own loading. The two agree when items are roughly
-tau-equivalent; omega is typically slightly higher (and the more accurate
-estimate) when loadings differ across items, which is the common case in
-survey scales (Hayes & Coutts, 2020).
+equally well (tau-equivalence), omega lets each item carry its own
+loading on a single common factor. The two agree when items are roughly
+tau-equivalent; omega is usually the more accurate estimate when
+loadings differ across items, which is the common case in survey scales
+(Hayes & Coutts, 2020).
 
-\code{reliability()} reports two variants, mirroring the two alpha
-variants: \code{omega} from the covariance metric (analogous to raw
-alpha) and \code{omega_std} from the correlation metric (analogous to
-standardized alpha). \strong{Omega if Item Deleted} refits the one-factor
-model without each item, mirroring Alpha if Item Deleted.
+As SPSS \code{RELIABILITY /MODEL=OMEGA} does, the loadings are
+estimated in closed form from the item covariances: the squared loading
+of item \eqn{i} is the sum of the products \eqn{s_{ij} s_{ik}} divided by
+the sum of the covariances \eqn{s_{jk}}, both over all pairs of the
+other items. Omega is the squared sum of the loadings divided by the
+variance of the sum score. \strong{Omega if Item Deleted} repeats the
+computation without each item, mirroring Alpha if Item Deleted.
 
-A one-factor model needs at least 3 items to be identified: with fewer
-than 3 items the omega fields are \code{NA} (alpha is still computed),
-and Omega if Item Deleted is \code{NA} whenever the reduced scale would
-fall below 3 items. Omega is also \code{NA}, with a warning, when the
-items' correlation matrix is singular or the one-factor solution is a
-Heywood case (an item's uniqueness at the lower bound, i.e. a loading
-of about 1: the "factor" is then that single item, not the scale).
+Omega needs at least 3 items: with fewer the omega fields are \code{NA}
+(alpha is still computed). Omega if Item Deleted is reported for scales
+of 4 or more items. Omega is also \code{NA}, with a warning, when some
+items have negative or zero covariances, usually because an item worded
+in the opposite direction has not been reverse-coded.
 
 Items with zero variance are removed from the scale with a warning, as
 SPSS RELIABILITY does (\code{$removed_items}).
@@ -108,13 +107,10 @@ SPSS RELIABILITY does (\code{$removed_items}).
 
 \subsection{Weighted analyses and SPSS comparison}{
 
-Cronbach's alpha and the item statistics reproduce SPSS v29
-\code{RELIABILITY} output, weighted and unweighted. McDonald's omega is
-computed from a one-factor maximum-likelihood solution (the estimator of
-\code{\link{efa}} with ML extraction) and is not compared with SPSS
-output. The weighted omega uses the same weighted correlation and
-covariance matrices as the weighted alpha and equals the unweighted omega
-when all weights are 1; see \code{vignette("spss-compatibility")}.
+Cronbach's alpha, McDonald's omega and the item statistics reproduce
+SPSS \code{RELIABILITY} output, weighted and unweighted. The weighted
+omega uses the same weighted covariance matrix as the weighted alpha; see
+\code{vignette("spss-compatibility")}.
 }
 
 \subsection{When to Use This}{

@@ -16,6 +16,9 @@
   # 0.7.6: McNemar Test: trust_gov_high x trust_media_high
   #        [Unweighted: all weights round to 1]
   ```
+* `reliability()` no longer returns `omega_std`, and `as.data.frame()` and
+  `write_xlsx()` no longer have the column `omega_standardized`. SPSS
+  reports only one McDonald's omega, the one in `omega`.
 
 ## New features
 
@@ -298,6 +301,15 @@
 
 * `linear_regression()` and `logistic_regression()` check `conf.level`:
   `conf.level = 95` gave confidence limits of NaN with a warning.
+* McDonald's omega in `reliability()` now matches SPSS `RELIABILITY
+  /MODEL=OMEGA`, weighted and unweighted. As SPSS does, the loadings come in
+  closed form from the item covariances and omega is divided by the variance
+  of the sum score; it was a one-factor maximum-likelihood estimate.
+  * Omega is not computed, with a warning, when items have negative or zero
+    covariances, usually an item that needs reverse-coding. It was not
+    computed for Heywood cases and singular item sets instead.
+  * Omega if Item Deleted is reported for scales of 4 or more items, also
+    when single cells cannot be computed.
 
 # mariposa 0.7.5
 

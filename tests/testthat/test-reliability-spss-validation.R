@@ -473,3 +473,104 @@ test_that("Test 4b: reliability attitude scale weighted, grouped — matches SPS
   compare_alpha_grouped(r, spss_values$test_4b_attitude_weighted_grouped,
                         "4b: weighted attitude", is_weighted = TRUE)
 })
+
+
+# =============================================================================
+# McDonald's omega — SPSS 32 RELIABILITY /MODEL=OMEGA
+# =============================================================================
+# References:
+#   omega_check_output.txt     data omega_check.sav (7 items, the one-factor
+#                              model misfits on purpose), unweighted and
+#                              weighted by w; syntax reliability_omega.sps
+#   reliability_omega_output.txt  survey_data O1-O4 (trust items, and trust
+#                              items + life_satisfaction), unweighted and
+#                              weighted by sampling_weight
+# Every omega cell SPSS prints is asserted (34 cells): the headline omega
+# and Omega if Item Deleted. SPSS prints "." where omega is not estimated
+# (negative or zero item covariances; fewer than 4 items for Omega if Item
+# Deleted): mariposa must give NA there, written "." below.
+# =============================================================================
+
+omega_ref <- list(
+  # omega_check_output.txt:46, 65-71
+  check_unweighted = list(omega = 0.647,
+    if_deleted = c(0.677, 0.674, 0.678, 0.675, 0.430, 0.440, 0.398)),
+  # omega_check_output.txt:177, 196-202
+  check_weighted = list(omega = 0.629,
+    if_deleted = c(0.661, 0.654, 0.667, 0.654, 0.374, 0.454, 0.344)),
+  # reliability_omega_output.txt:51 O1 (3 items: no Omega if Item Deleted)
+  O1 = list(omega = 0.047, if_deleted = c(".", ".", ".")),
+  # reliability_omega_output.txt:134 O2 (sampling_weight)
+  O2 = list(omega = 0.053, if_deleted = c(".", ".", ".")),
+  # reliability_omega_output.txt:216, 241-249 O3 (negative covariances)
+  O3 = list(omega = ".", if_deleted = list(".", ".", ".", 0.054)),
+  # reliability_omega_output.txt:308, 333-341 O4 (sampling_weight)
+  O4 = list(omega = ".", if_deleted = list(".", ".", ".", 0.058))
+)
+
+assert_omega_cell <- function(actual, expected, label) {
+  if (identical(expected, ".")) {
+    testthat::skip_on_cran()
+    testthat::expect_true(is.na(actual),
+                          label = sprintf("[%s] SPSS prints '.', mariposa NA", label))
+  } else {
+    assert_spss(actual, expected, tier = "display", precision = 3, label = label)
+  }
+}
+
+assert_omega_case <- function(res, ref, case) {
+  assert_omega_cell(res$omega, ref$omega, sprintf("%s omega", case))
+  oid <- res$item_total$omega_if_deleted
+  expect_length(oid, length(ref$if_deleted))
+  for (i in seq_along(ref$if_deleted)) {
+    assert_omega_cell(oid[i], ref$if_deleted[[i]],
+                      sprintf("%s omega if %s deleted", case, res$item_total$item[i]))
+  }
+}
+
+omega_check_path <- test_path("..", "spss_reference", "data", "omega_check.sav")
+
+test_that("Omega check data: unweighted omega and omega if deleted match SPSS 32", {
+  skip_if_not(file.exists(omega_check_path), "omega_check.sav not available")
+  skip_if_not_installed("haven")
+  oc <- haven::zap_labels(haven::read_sav(omega_check_path))
+  res <- reliability(oc, item1:item7)
+  assert_omega_case(res, omega_ref$check_unweighted, "omega_check")
+  # Cronbach's alpha of the same scale (omega_check_output.txt:115)
+  assert_spss(res$alpha, 0.684, tier = "display", precision = 3,
+              label = "omega_check alpha")
+})
+
+test_that("Omega check data: weighted omega and omega if deleted match SPSS 32", {
+  skip_if_not(file.exists(omega_check_path), "omega_check.sav not available")
+  skip_if_not_installed("haven")
+  oc <- haven::zap_labels(haven::read_sav(omega_check_path))
+  res <- reliability(oc, item1:item7, weights = w)
+  assert_omega_case(res, omega_ref$check_weighted, "omega_check weighted")
+  assert_spss(res$weighted_n, 850, tier = "display", precision = 2,
+              label = "omega_check weighted N")
+})
+
+test_that("Survey data O1/O2: 3-item omega matches SPSS 32, no omega if deleted", {
+  r1 <- reliability(survey_data, trust_government, trust_media, trust_science)
+  assert_omega_case(r1, omega_ref$O1, "O1")
+  r2 <- reliability(survey_data, trust_government, trust_media, trust_science,
+                    weights = sampling_weight)
+  assert_omega_case(r2, omega_ref$O2, "O2")
+})
+
+test_that("Survey data O3/O4: omega not estimated for negative covariances, as in SPSS 32", {
+  expect_warning(
+    r3 <- reliability(survey_data, trust_government, trust_media,
+                      trust_science, life_satisfaction),
+    "negative or zero covariances"
+  )
+  assert_omega_case(r3, omega_ref$O3, "O3")
+  expect_warning(
+    r4 <- reliability(survey_data, trust_government, trust_media,
+                      trust_science, life_satisfaction,
+                      weights = sampling_weight),
+    "negative or zero covariances"
+  )
+  assert_omega_case(r4, omega_ref$O4, "O4")
+})

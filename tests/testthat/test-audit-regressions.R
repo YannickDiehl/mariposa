@@ -1069,10 +1069,11 @@ test_that("every grouped print path labels groups by level, not code", {
   skip_if_not_installed("haven")
   data(survey_data)
   g <- dplyr::group_by(survey_data, region)
-  # East is a Heywood case for omega (warned, alpha unaffected)
+  # East: omega not estimated, negative item covariance (warned, alpha
+  # unaffected)
   expect_warning(
     rel_fit <- reliability(g, trust_government, trust_media, trust_science),
-    "Heywood")
+    "negative or zero covariances")
   rel <- capture.output(print(summary(rel_fit)))
   expect_true(any(grepl("region = East", rel, fixed = TRUE)))
   fa <- capture.output(print(summary(
