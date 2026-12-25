@@ -97,7 +97,7 @@
 #' result <- chi_square(survey_data, gender, education)
 #' result              # compact one-line overview
 #' summary(result)     # full detailed output with all sections
-#' summary(result, cross_tabulation = FALSE)  # hide cross-tabulation
+#' summary(result, observed = FALSE, expected = FALSE)  # hide the tables
 #'
 #' @seealso
 #' \code{\link[stats]{chisq.test}} for the base R chi-squared test.
@@ -588,7 +588,7 @@ summary.chi_square <- function(object, observed = TRUE, expected = TRUE,
 #' @examples
 #' result <- chi_square(survey_data, gender, education)
 #' summary(result)                          # all sections
-#' summary(result, cross_tabulation = FALSE) # hide crosstab
+#' summary(result, observed = FALSE) # hide the observed counts
 #'
 #' @seealso \code{\link{chi_square}} for the main analysis,
 #'   \code{\link{summary.chi_square}} for summary options.

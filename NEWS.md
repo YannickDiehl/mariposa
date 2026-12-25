@@ -482,6 +482,10 @@
   `efa()`) is SPSS's default: FACTOR excludes cases listwise unless
   `/MISSING PAIRWISE` is given, which `use = "complete"` reproduces.
 
+* The `chi_square()` help examples hide tables with the real `summary()`
+  toggles (`observed`, `expected`); they used `cross_tabulation = FALSE`,
+  which does not exist and was silently ignored.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

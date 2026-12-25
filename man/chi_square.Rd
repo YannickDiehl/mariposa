@@ -125,7 +125,7 @@ survey_data \%>\% chi_square(gender, region, correct = TRUE)
 result <- chi_square(survey_data, gender, education)
 result              # compact one-line overview
 summary(result)     # full detailed output with all sections
-summary(result, cross_tabulation = FALSE)  # hide cross-tabulation
+summary(result, observed = FALSE, expected = FALSE)  # hide the tables
 
 }
 \references{

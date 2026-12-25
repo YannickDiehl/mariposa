@@ -24,7 +24,7 @@ test results, and effect sizes (Cramer's V, Phi).
 \examples{
 result <- chi_square(survey_data, gender, education)
 summary(result)                          # all sections
-summary(result, cross_tabulation = FALSE) # hide crosstab
+summary(result, observed = FALSE) # hide the observed counts
 
 }
 \seealso{
