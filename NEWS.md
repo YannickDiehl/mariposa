@@ -311,6 +311,13 @@
   * Omega if Item Deleted is reported for scales of 4 or more items, also
     when single cells cannot be computed.
 
+* `multiple_response()` counts only cases with at least one mention as
+  valid, as SPSS `MULT RESPONSE` does. Percent of cases, the number of valid
+  and missing cases and the respondents per column of the `by` crosstab now
+  match SPSS; cases without a mention were counted as valid, so percent of
+  cases was too low (23.3% instead of 31.2% for `gov` in the help example).
+  With weights `$n_missing` is the sum of the weights of the missing cases.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

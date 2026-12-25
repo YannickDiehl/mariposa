@@ -38,14 +38,15 @@ combination) with:
 \item{Label}{The option's variable label (falls back to the name)}
 \item{n}{Number of mentions (weighted sum when weighted)}
 \item{pct_responses}{Share of all mentions — sums to 100\%}
-\item{pct_cases}{Share of valid cases mentioning the option — can
-sum above 100\%}
+\item{pct_cases}{Share of valid cases (respondents with at least one
+mention) mentioning the option — can sum above 100\%}
 }
 With \code{by}, \code{$by_results} additionally holds the long-form
 crosstab (columns \code{by_level}, \code{Option}, \code{Label},
 \code{n}, \code{pct_cases}). \code{$n_cases} is the number of valid
-cases (at least one non-missing indicator), \code{$n_responses} the
-total number of mentions.
+cases (at least one mention), \code{$n_missing} the number of the
+other cases and \code{$n_responses} the total number of mentions
+(sums of weights when weighted).
 }
 \description{
 \code{multiple_response()} analyzes "check all that apply" survey
@@ -78,10 +79,11 @@ this option?" — usually the number reports need. It sums above
 \subsection{Case handling}{
 
 Following SPSS MULT RESPONSE, a case is \strong{valid} if it has at
-least one non-missing indicator in the set; cases missing on
-\emph{all} indicators are excluded and reported as missing. Within a
-valid case, missing indicators simply contribute no mention. With
-\code{by}, cases missing on the \code{by} variable are excluded too.
+least one mention, i.e. at least one indicator equal to \code{counted}.
+Cases without any mention, including cases missing on all indicators,
+are reported as missing and are not part of the percent-of-cases base.
+With \code{by}, cases missing on the \code{by} variable are excluded
+too.
 }
 
 \subsection{Technical Details}{
@@ -92,9 +94,8 @@ weights; displayed Ns are rounded. With
 unweighted one. Only dichotomy sets (indicator + \code{counted}
 value) are supported; SPSS's category-range sets are not.
 
-The counts and percentages are checked by direct computation from the
-indicator matrix and are not compared with SPSS output (see the
-SPSS compatibility vignette).
+Counts and percentages reproduce SPSS \code{MULT RESPONSE} output,
+weighted and unweighted (see the SPSS compatibility vignette).
 }
 }
 \examples{

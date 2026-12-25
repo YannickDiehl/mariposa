@@ -181,7 +181,8 @@ survey_data %>%
 variables. `multiple_response()` (SPSS `MULT RESPONSE`) analyzes them as
 one set, with the two percentage bases SPSS users expect: *percent of
 responses* (sums to 100%) and *percent of cases* (can sum above 100%,
-because respondents tick several boxes):
+because respondents tick several boxes). As in SPSS, the cases are the
+respondents with at least one mention:
 
 ```{r}
 # Example set: institutions a respondent trusts highly (rating 4-5)

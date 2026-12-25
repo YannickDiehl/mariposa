@@ -89,8 +89,7 @@ tier4_statistics <- c(
   logistic_regression = "all results (checked against the formulas of the SPSS algorithm)",
   crosstab = "adjusted standardized residuals",
   normality_test = "all results (checked against independent implementations)",
-  partial_cor = "all results (checked against an equivalent regression computation)",
-  multiple_response = "all results (checked by direct computation)"
+  partial_cor = "all results (checked against an equivalent regression computation)"
 )
 
 # 3. Exception registry

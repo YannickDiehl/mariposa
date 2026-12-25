@@ -757,9 +757,10 @@ test_that("DESC-20: multiple_response tables: integer counts, totals, factor ind
   expect_false(any(grepl("Cases per column", outw)))
   ct_hdr <- outw[grepl("Male", outw) & grepl("Female", outw)]
   expect_true(any(grepl("Total", ct_hdr)))
-  ct_tot <- outw[grepl("^\\s*Total", outw) & grepl("1195", outw)]
+  # respondents (cases with at least one mention) per column, as SPSS
+  ct_tot <- outw[grepl("^\\s*Total", outw) & grepl("874", outw)]
   expect_length(ct_tot, 1L)
-  expect_true(grepl("1321", ct_tot) && grepl("2516", ct_tot))
+  expect_true(grepl("1005", ct_tot) && grepl("1879", ct_tot))
 
   d2 <- d |>
     mutate(gf = factor(gov, levels = 0:1, labels = c("no", "yes")),
