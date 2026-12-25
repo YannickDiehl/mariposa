@@ -826,3 +826,59 @@ test_that("SPSS 32: omnibus test and model summary", {
   }
 })
 
+
+
+# =============================================================================
+# SPSS 32: Case Processing Summary and the Step / Block omnibus rows
+# =============================================================================
+# "Included in Analysis" is the unweighted number of cases, $n of an
+# unweighted result. Under WEIGHT BY SPSS still prints the unweighted
+# count, while $n (and the "N" of print() and summary()) is the rounded
+# sum of weights, the total of the classification table: the unweighted
+# count of a weighted fit is not reported by logistic_regression() and not
+# asserted. With /METHOD=ENTER in one block the Step
+# and Block rows of the omnibus test repeat the Model row, which the
+# omnibus test above asserts; here they are asserted against their own
+# lines. Not computed by logistic_regression(): Missing Cases, the
+# percentages and Unselected Cases of the Case Processing Summary, the
+# Block 0 tables (classification, constant-only model, score tests of the
+# Variables not in the Equation) and the iteration count footnote.
+spss_logit_cases <- list(
+  # Included in Analysis per group; lines of the Step / Block rows
+  "1a" = list(n = 2421, cite = "logistic_regression_output.txt:44, 85-86"),
+  "1b" = list(n = 2066, cite = "logistic_regression_output.txt:179, 222-223"),
+  "1c" = list(n = 1865, cite = "logistic_regression_output.txt:321, 365-366"),
+  "1d" = list(n = 2186, cite = "logistic_regression_output.txt:472, 514-515"),
+  "2a" = list(n = 2421, cite = "logistic_regression_output.txt:609, 650-651"),
+  "2b" = list(n = 2066, cite = "logistic_regression_output.txt:744, 787-788"),
+  "2c" = list(n = 1865, cite = "logistic_regression_output.txt:886, 930-931"),
+  "3a" = list(n = c(465, 1956), cite = "logistic_regression_output.txt:1032, 1037, 1087-1091"),
+  "3b" = list(n = c(404, 1662), cite = "logistic_regression_output.txt:1212, 1217, 1277-1281"),
+  "4a" = list(n = c(465, 1956), cite = "logistic_regression_output.txt:1420, 1425, 1475-1479"),
+  "4b" = list(n = c(404, 1662), cite = "logistic_regression_output.txt:1592, 1597, 1657-1661"),
+  "S6b" = list(n = 2115, cite = "weights_parity_output.txt:1668, 1710-1711"),
+  "S6c" = list(n = 2421, cite = "weights_parity_output.txt:1801, 1843-1844"),
+  "S6d" = list(n = 2421, cite = "weights_parity_output.txt:1927, 1969-1970")
+)
+
+test_that("SPSS 32: cases included and the Step / Block omnibus rows", {
+  expect_setequal(names(spss_logit_cases), names(spss_logit))
+  for (id in names(spss_logit_cases)) {
+    for (g in seq_along(spss_logit[[id]]$g)) {
+      r <- spss_logit_fits[[id]][[g]]
+      s <- spss_logit[[id]]$g[[g]]
+      lab <- sprintf("%s group %d (%s)", id, g, spss_logit_cases[[id]]$cite)
+      if (!nzchar(spss_logit[[id]]$weights)) {
+        assert_spss_count(r$n, spss_logit_cases[[id]]$n[g],
+                          label = paste(lab, "Included in Analysis"))
+      }
+      for (row in c("Step", "Block")) {
+        assert_printed(r$omnibus_test$chi_sq, s$omnibus[1], paste(lab, row, "chi-square"))
+        assert_spss_count(r$omnibus_test$df, as.integer(s$omnibus[2]),
+                          label = paste(lab, row, "df"))
+        assert_printed(r$omnibus_test$p, s$omnibus[3], paste(lab, row, "Sig."),
+                       what = "p_value")
+      }
+    }
+  }
+})
