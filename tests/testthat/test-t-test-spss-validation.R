@@ -1463,3 +1463,91 @@ test_that("Group Statistics of every two-sample test match SPSS", {
     }
   }
 })
+
+
+# =============================================================================
+# SPSS 32 T-TEST runs of 2026-12-25 — the other tables
+# =============================================================================
+# Group Statistics, both rows of the Independent Samples Test (through
+# compare_two_sample(), incl. the one-sided p) and Levene's F and Sig. of
+# the Homogeneity of Variance Test. The effect sizes are asserted above;
+# their confidence intervals are not computed by t_test().
+spss_t32 <- list(
+  S9b = list(
+    weights = NULL,
+    group_stats = list(
+      list(variable = "life_satisfaction", group = "Male", dp = c(2, 3, 3),
+           n = 1149, mean = 3.60, sd = 1.165, se = 0.034),       # reference_gaps_output.txt:110
+      list(variable = "life_satisfaction", group = "Female", dp = c(2, 3, 3),
+           n = 1272, mean = 3.65, sd = 1.142, se = 0.032),       # reference_gaps_output.txt:112
+      list(variable = "income", group = "Male", dp = c(4, 5, 5),
+           n = 1046, mean = 3776.0038, sd = 1430.04925, se = 44.21658),  # reference_gaps_output.txt:113
+      list(variable = "income", group = "Female", dp = c(4, 5, 5),
+           n = 1140, mean = 3733.6842, sd = 1435.65121, se = 42.52032)   # reference_gaps_output.txt:114
+    ),
+    tests = list(
+      life_satisfaction = list(
+        dp = 3L,
+        # reference_gaps_output.txt:124
+        equal_var = list(t_stat = -1.019, df = 2419, p_one_sided = 0.154,
+                         p_two_sided = 0.308, mean_diff = -0.048, se_diff = 0.047,
+                         ci_lower = -0.140, ci_upper = 0.044),
+        # reference_gaps_output.txt:128
+        welch = list(t_stat = -1.018, df = 2384.147, p_one_sided = 0.154,
+                     p_two_sided = 0.309, mean_diff = -0.048, se_diff = 0.047,
+                     ci_lower = -0.140, ci_upper = 0.044)
+      ),
+      income = list(
+        dp = 5L,
+        # reference_gaps_output.txt:132-133
+        equal_var = list(t_stat = 0.690, df = 2184, p_one_sided = 0.245,
+                         p_two_sided = 0.490, mean_diff = 42.31961,
+                         se_diff = 61.35430, ci_lower = -77.99928,
+                         ci_upper = 162.63850),
+        # reference_gaps_output.txt:136-137
+        welch = list(t_stat = 0.690, df = 2169.337, p_one_sided = 0.245,
+                     p_two_sided = 0.490, mean_diff = 42.31961,
+                     se_diff = 61.34398, ci_lower = -77.97949,
+                     ci_upper = 162.61872)
+      )
+    ),
+    # Levene F, Sig.: reference_gaps_output.txt:146, 149
+    levene = list(life_satisfaction = c("1.277", ".258"),
+                  income = c(".057", ".811"))
+  )
+)
+
+t32_data <- function() {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  d$wi <- 1 + d$id %% 3
+  d
+}
+
+assert_t32 <- function(id) {
+  s <- spss_t32[[id]]
+  d <- t32_data()
+  weighted <- !is.null(s$weights)
+  for (v in names(s$tests)) {
+    run <- function(alternative = "two.sided") {
+      args <- list(d, as.name(v), group = quote(gender), alternative = alternative)
+      if (weighted) args$weights <- as.name(s$weights)
+      do.call(t_test, args)
+    }
+    compare_two_sample(run, s$tests[[v]], sprintf("%s %s", id, v))
+    res <- run()
+    for (ref in s$group_stats) {
+      if (ref$variable != v) next
+      assert_group_stats_row(res$results, ref, weighted,
+                             sprintf("[%s] %s %s", id, v, ref$group))
+    }
+    lv <- levene_test(res)$results
+    assert_spss_printed(lv$F_statistic, s$levene[[v]][1], sprintf("[%s] %s Levene F", id, v))
+    assert_spss_printed(lv$p_value, s$levene[[v]][2], sprintf("[%s] %s Levene Sig.", id, v),
+                        what = "p_value")
+  }
+}
+
+test_that("SPSS 32 S9b: group statistics, t-tests and Levene, unweighted", {
+  assert_t32("S9b")
+})

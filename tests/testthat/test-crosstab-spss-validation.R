@@ -1375,3 +1375,182 @@ test_that("S2d: valid N is the total of the rounded cells (4251 of 4250)", {
   }
   assert_spss_count(r$total, 4251, label = "S2d table total")
 })
+
+
+# =============================================================================
+# SPSS 32 CROSSTABS statistics — Chi-Square Tests and Symmetric Measures
+# =============================================================================
+# Every statistic of the Chi-Square Tests and Symmetric Measures tables that
+# mariposa computes, per table (layer), printed strings at Display tier:
+#   Pearson Chi-Square (value, df, Sig.)         chi_square()
+#   Continuity Correction (2 x 2)                chi_square(correct = TRUE)
+#   Fisher's Exact Test, Exact Sig. (2-sided)    fisher_test()
+#   N of Valid Cases                             chi_square()$n
+#   Phi, Cramer's V (value, Approx. Sig.)        chi_square()
+#   Gamma (value, Approx. Sig.)                  chi_square()
+#   Kendall's tau-b (value)                      kendall_tau()   unweighted
+#   Spearman Correlation (value, T, Sig.)        spearman_rho()  unweighted
+#   Pearson's R (value, Sig.)                    pearson_cor()   unweighted
+# The variables enter the correlation functions with their numeric codes,
+# as CROSSTABS uses them. Not computed by mariposa: Likelihood Ratio,
+# Linear-by-Linear Association, Fisher's Exact Sig. (1-sided), Kendall's
+# tau-c, the asymptotic standard errors and approximate T of tau-b and
+# Gamma (and the significance of tau-b, which CROSSTABS bases on the ASE
+# under H0, unlike kendall_tau() and NONPAR CORR), Gamma First-Order
+# Partial, the Directional Measures (Lambda, Goodman and Kruskal tau,
+# Somers' d) and the Risk Estimate (odds ratio and cohort risks with
+# Woolf intervals; fisher_test() reports the conditional maximum-likelihood
+# odds ratio with an exact interval instead). Weighted CROSSTABS computes
+# tau-b, Spearman and Pearson's R from the rounded cell counts, which the
+# weighted correlation functions (CORRELATIONS / NONPAR CORR rules) do not
+# reproduce; they are not asserted. The weighted three-way "Total" layers
+# sum the layers' rounded cells (see the header of this file) and are not
+# asserted either.
+#
+# Spec of a table: rows / cols, optional split (SPLIT FILE) and by (third
+# TABLES variable, the inner layer) variables, weights.
+xt32_tables <- list(
+  S9d = list(row = "gender", col = "region")
+)
+
+# test, layer ("" = no layer; "East", "East/Male", "East/Total"), table,
+# statistic, printed values in SPSS column order
+xt32_stats <- list(
+  c("S9d", "", "chisq", "Pearson Chi-Square", ".415", "1", ".519"),     # reference_gaps_output.txt:326
+  c("S9d", "", "chisq", "Continuity Correction", ".353", "1", ".553"),  # reference_gaps_output.txt:328
+  c("S9d", "", "chisq", "Fisher's Exact Test", ".544", ".276"),         # reference_gaps_output.txt:332
+  c("S9d", "", "chisq", "N of Valid Cases", "2500"),                    # reference_gaps_output.txt:336
+  c("S9d", "", "sym", "Phi", ".013", ".519"),                           # reference_gaps_output.txt:344
+  c("S9d", "", "sym", "Cramer's V", ".013", ".519"),                    # reference_gaps_output.txt:345
+  c("S9d", "", "sym", "N of Valid Cases", "2500")                       # reference_gaps_output.txt:346
+)
+
+xt32_data <- function() {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  d
+}
+
+# The cases of one layer
+xt32_subset <- function(spec, layer) {
+  d <- xt32_data()
+  if (!nzchar(layer)) return(d)
+  lv <- strsplit(layer, "/", fixed = TRUE)[[1]]
+  vars <- c(spec$split, spec$by)
+  stopifnot(length(lv) == length(vars))
+  for (k in seq_along(vars)) {
+    if (lv[k] != "Total") d <- d[as.character(d[[vars[k]]]) == lv[k], , drop = FALSE]
+  }
+  d
+}
+
+xt32_is_weighted_total <- function(spec, layer) {
+  !is.null(spec$weights) && grepl("Total", layer, fixed = TRUE)
+}
+
+xt32_call <- function(fun, d, spec, ...) {
+  args <- c(list(d), lapply(c(spec$row, spec$col), as.name), list(...))
+  if (!is.null(spec$weights)) args$weights <- as.name(spec$weights)
+  suppressWarnings(do.call(fun, args))
+}
+
+xt32_numeric <- function(d, spec) {
+  for (v in c(spec$row, spec$col)) d[[v]] <- as.numeric(d[[v]])
+  d
+}
+
+assert_xt32_stat <- function(row) {
+  id <- row[1]; layer <- row[2]; stat <- row[4]; v <- row[-(1:4)]
+  spec <- xt32_tables[[id]]
+  if (xt32_is_weighted_total(spec, layer)) return(invisible(NULL))
+  d <- xt32_subset(spec, layer)
+  lab <- sprintf("[%s %s] %s", id, if (nzchar(layer)) layer else "-", stat)
+  cs <- function(...) xt32_call(chi_square, d, spec, ...)$results
+  switch(stat,
+    "Pearson Chi-Square" = {
+      r <- cs()
+      assert_spss_printed(r$pearson_chi_squared, v[1], paste(lab, "value"))
+      assert_spss_printed(r$df, v[2], paste(lab, "df"))
+      assert_spss_printed(r$pearson_p_value, v[3], paste(lab, "Sig."), what = "p_value")
+    },
+    "Continuity Correction" = {
+      r <- cs(correct = TRUE)
+      assert_spss_printed(r$chi_squared, v[1], paste(lab, "value"))
+      assert_spss_printed(r$df, v[2], paste(lab, "df"))
+      assert_spss_printed(r$p_value, v[3], paste(lab, "Sig."), what = "p_value")
+    },
+    "Fisher's Exact Test" = {
+      r <- xt32_call(fisher_test, d, spec)$results
+      assert_spss_printed(r$p_value, v[1], paste(lab, "Exact Sig. (2-sided)"),
+                          what = "p_value")
+    },
+    "N of Valid Cases" = assert_spss_printed(cs()$n, v[1], lab),
+    "Phi" = {
+      r <- cs()
+      assert_spss_printed(r$phi, v[1], paste(lab, "value"))
+      assert_spss_printed(r$phi_p_value, v[2], paste(lab, "Sig."), what = "p_value")
+    },
+    "Cramer's V" = {
+      r <- cs()
+      assert_spss_printed(r$cramers_v, v[1], paste(lab, "value"))
+      assert_spss_printed(r$cramers_v_p_value, v[2], paste(lab, "Sig."), what = "p_value")
+    },
+    "Gamma" = , "Gamma Zero-Order" = {
+      r <- cs()
+      assert_spss_printed(r$gamma, v[1], paste(lab, "value"))
+      assert_spss_printed(r$gamma_p_value, v[4], paste(lab, "Sig."), what = "p_value")
+    },
+    "Kendall's tau-b" = {
+      if (is.null(spec$weights)) {
+        r <- xt32_call(kendall_tau, xt32_numeric(d, spec), spec)$correlations
+        assert_spss_printed(r$tau, v[1], paste(lab, "value"))
+      }
+    },
+    "Spearman Correlation" = {
+      if (is.null(spec$weights)) {
+        r <- xt32_call(spearman_rho, xt32_numeric(d, spec), spec)$correlations
+        assert_spss_printed(r$rho, v[1], paste(lab, "value"))
+        assert_spss_printed(r$t_stat, v[3], paste(lab, "Approximate T"))
+        assert_spss_printed(r$p_value, v[4], paste(lab, "Sig."), what = "p_value")
+      }
+    },
+    "Pearson's R" = {
+      if (is.null(spec$weights)) {
+        r <- xt32_call(pearson_cor, xt32_numeric(d, spec), spec)$correlations
+        assert_spss_printed(r$correlation, v[1], paste(lab, "value"))
+        assert_spss_printed(r$p_value, v[4], paste(lab, "Sig."), what = "p_value")
+      }
+    },
+    stop(sprintf("assert_xt32_stat(): unknown statistic %s", stat))
+  )
+  invisible(NULL)
+}
+
+test_that("SPSS 32: CROSSTABS Chi-Square Tests and Symmetric Measures", {
+  for (row in xt32_stats) assert_xt32_stat(row)
+})
+
+test_that("SPSS 32 S9d: cells with expected counts and adjusted residuals", {
+  r <- crosstab(survey_data, gender, region)
+  # reference_gaps_output.txt:312-319: count, expected count, adjusted residual
+  ref_count <- rbind(c(238, 956), c(247, 1059))
+  ref_expected <- rbind(c(231.6, 962.4), c(253.4, 1052.6))
+  ref_adj <- rbind(c(0.6, -0.6), c(-0.6, 0.6))
+  for (i in 1:2) for (j in 1:2) {
+    assert_spss_count(r$table[i, j], ref_count[i, j],
+                      label = sprintf("S9d count [%d,%d]", i, j))
+    assert_spss(r$expected[i, j], ref_expected[i, j], tier = "display",
+                precision = 1, label = sprintf("S9d expected [%d,%d]", i, j))
+    assert_spss(r$adj_residuals[i, j], ref_adj[i, j], tier = "display",
+                precision = 1, label = sprintf("S9d adjusted residual [%d,%d]", i, j))
+  }
+  for (k in 1:2) {
+    assert_spss_count(r$row_totals[[k]], c(1194, 1306)[k], label = sprintf("S9d row total %d", k))
+    assert_spss_count(r$col_totals[[k]], c(485, 2015)[k], label = sprintf("S9d column total %d", k))
+    assert_spss(sum(r$expected[k, ]), c(1194, 1306)[k], tier = "display", precision = 1,
+                label = sprintf("S9d expected row total %d", k))
+    assert_spss(sum(r$expected[, k]), c(485, 2015)[k], tier = "display", precision = 1,
+                label = sprintf("S9d expected column total %d", k))
+  }
+  assert_spss_count(r$total, 2500, label = "S9d total")
+})

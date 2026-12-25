@@ -885,3 +885,129 @@ test_that("pairwise deletion refuses a model without a constant", {
                       use = "pairwise"),
     "constant")
 })
+
+
+# =============================================================================
+# SPSS 32 REGRESSION runs of 2026-12-25 — data-driven
+# =============================================================================
+# Every value of the Model Summary, ANOVA and Coefficients tables (B, Std.
+# Error, Beta, t, Sig., 95% CI for B, Tolerance, VIF) and, where requested,
+# the Descriptive Statistics (mean, SD, N; the N of the Correlations table
+# is the same listwise N). Printed strings, Display tier with the printed
+# decimals. Not computed by linear_regression(): the Collinearity
+# Diagnostics table (eigenvalues, condition indices, variance proportions).
+# coefs: B, SE, Beta, t, Sig., CI lower, CI upper, Tolerance, VIF
+spss_lm32 <- list(
+  S9c = list(
+    formula = life_satisfaction ~ age + income, weights = NULL,
+    cite = "reference_gaps_output.txt:204-206, 213-217, 230, 236-238, 250-254",
+    desc = list(life_satisfaction = c("3.64", "1.148", "2115"),
+                age = c("50.8274", "16.99546", "2115"),
+                income = c("3757.6832", "1430.92329", "2115")),
+    model = c(".448", ".201", ".200", "1.026"),
+    anova = list(ss = c("559.609", "2224.965", "2784.574"), df = c("2", "2112", "2114"),
+                 ms = c("279.804", "1.053"), F = "265.598", p = ".000"),
+    coefs = list(
+      "(Intercept)" = c("2.321", ".092", "", "25.237", ".000", "2.141", "2.502", "", ""),
+      age = c("-.001", ".001", "-.010", "-.508", ".611", "-.003", ".002", "1.000", "1.000"),
+      income = c(".000", ".000", ".448", "23.037", ".000", ".000", ".000", "1.000", "1.000"))
+  ),
+  G2 = list(
+    formula = life_satisfaction ~ age + edu_d2 + edu_d3 + edu_d4,
+    weights = "sampling_weight",
+    cite = "reference_gaps_output.txt:499, 505-507, 519-525",
+    model = c(".275", ".075", ".074", "1.109"),
+    anova = list(ss = c("244.077", "2989.071", "3233.149"), df = c("4", "2432", "2436"),
+                 ms = c("61.019", "1.229"), F = "49.639", p = ".000"),
+    coefs = list(
+      "(Intercept)" = c("3.310", ".077", "", "43.224", ".000", "3.160", "3.460", "", ""),
+      age = c("-.002", ".001", "-.030", "-1.548", ".122", "-.005", ".001", ".999", "1.001"),
+      edu_d2 = c(".492", ".059", ".187", "8.357", ".000", ".376", ".607", ".761", "1.314"),
+      edu_d3 = c(".645", ".059", ".244", "10.904", ".000", ".529", ".761", ".762", "1.312"),
+      edu_d4 = c(".831", ".069", ".260", "11.990", ".000", ".695", ".967", ".810", "1.235"))
+  ),
+  G3 = list(
+    formula = life_satisfaction ~ age + income + trust_government, weights = NULL,
+    cite = "reference_gaps_output.txt:586, 592-594, 606-616",
+    model = c(".445", ".198", ".197", "1.028"),
+    anova = list(ss = c("519.387", "2103.296", "2622.684"), df = c("3", "1991", "1994"),
+                 ms = c("173.129", "1.056"), F = "163.886", p = ".000"),
+    coefs = list(
+      "(Intercept)" = c("2.346", ".108", "", "21.624", ".000", "2.133", "2.559", "", ""),
+      age = c("-.001", ".001", "-.009", "-.444", ".657", "-.003", ".002", "1.000", "1.000"),
+      income = c(".000", ".000", ".445", "22.164", ".000", ".000", ".000", "1.000", "1.000"),
+      trust_government = c("-.002", ".020", "-.002", "-.117", ".907", "-.041", ".037",
+                           "1.000", "1.000"))
+  )
+)
+
+lm32_data <- function() {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  edu <- as.numeric(d$education)
+  d$edu_d2 <- as.numeric(edu == 2)
+  d$edu_d3 <- as.numeric(edu == 3)
+  d$edu_d4 <- as.numeric(edu == 4)
+  d
+}
+
+assert_lm32 <- function(id) {
+  s <- spss_lm32[[id]]
+  args <- list(lm32_data(), s$formula)
+  if (!is.null(s$weights)) args$weights <- as.name(s$weights)
+  r <- do.call(linear_regression, args)
+  lab0 <- sprintf("%s (%s)", id, s$cite)
+
+  if (!is.null(s$desc)) {
+    ds <- r$descriptives
+    for (v in names(s$desc)) {
+      row <- ds[ds$Variable == v, ]
+      assert_spss_printed(row$Mean, s$desc[[v]][1], paste(lab0, v, "Mean"))
+      assert_spss_printed(row$Std.Deviation, s$desc[[v]][2], paste(lab0, v, "Std. Deviation"))
+      assert_spss_printed(row$N, s$desc[[v]][3], paste(lab0, v, "N"))
+    }
+  }
+
+  ms <- r$model_summary
+  vals <- c(ms$R, ms$R_squared, ms$adj_R_squared, ms$std_error)
+  nm <- c("R", "R Square", "Adjusted R Square", "Std. Error of the Estimate")
+  for (k in 1:4) assert_spss_printed(vals[k], s$model[k], paste(lab0, nm[k]))
+
+  at <- r$anova_table
+  rows <- c("Regression", "Residual", "Total")
+  for (i in 1:3) {
+    assert_spss_printed(at$Sum_of_Squares[i], s$anova$ss[i], paste(lab0, rows[i], "SS"))
+    assert_spss_printed(at$df[i], s$anova$df[i], paste(lab0, rows[i], "df"))
+  }
+  for (i in 1:2) {
+    assert_spss_printed(at$Mean_Square[i], s$anova$ms[i], paste(lab0, rows[i], "Mean Square"))
+  }
+  assert_spss_printed(at$F_statistic[1], s$anova$F, paste(lab0, "F"))
+  assert_spss_printed(at$Sig[1], s$anova$p, paste(lab0, "F Sig."), what = "p_value")
+
+  ct <- r$coef_table
+  cols <- c("B", "Std.Error", "Beta", "t", "p", "CI_lower", "CI_upper", "Tolerance", "VIF")
+  for (term in names(s$coefs)) {
+    row <- ct[ct$Term == term, ]
+    expect_equal(nrow(row), 1L, label = paste(lab0, term, "row"))
+    for (j in seq_along(cols)) {
+      if (!nzchar(s$coefs[[term]][j])) next
+      assert_spss_printed(row[[cols[j]]], s$coefs[[term]][j],
+                          paste(lab0, term, cols[j]),
+                          what = if (cols[j] == "p") "p_value")
+    }
+  }
+  invisible(r)
+}
+
+test_that("SPSS 32 S9c: regression with descriptives, CI and tolerance/VIF", {
+  assert_lm32("S9c")
+})
+
+test_that("SPSS 32 G2: weighted regression with education dummies", {
+  assert_lm32("G2")
+})
+
+test_that("SPSS 32 G3: regression with three predictors", {
+  assert_lm32("G3")
+})

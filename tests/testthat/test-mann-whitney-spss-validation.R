@@ -476,3 +476,23 @@ test_that("exact = TRUE with case weights equals the replicated cases", {
   }
   expect_error(mann_whitney(d, x, group = g, exact = NA), "TRUE")
 })
+
+
+test_that("G5: Descriptive Statistics of NPAR TESTS /STATISTICS=DESCRIPTIVES", {
+  # reference_gaps_output.txt:731-733: N, Mean, Std. Deviation, Minimum,
+  # Maximum of the test variable and of the grouping variable (its codes),
+  # computed by describe() on the same 16 cases
+  d <- survey_data[survey_data$id <= 16, ]
+  d$gender <- as.numeric(d$gender)
+  r <- describe(d, life_satisfaction, gender, show = "all")$results
+  ref <- list(life_satisfaction = c(N = "16", Mean = "2.88", SD = "1.147",
+                                    Min = "1", Max = "5"),
+              gender = c(N = "16", Mean = "1.4375", SD = ".51235",
+                         Min = "1.00", Max = "2.00"))
+  for (v in names(ref)) {
+    for (st in names(ref[[v]])) {
+      assert_spss_printed(r[[paste0(v, "_", st)]], ref[[v]][[st]],
+                          sprintf("G5 descriptives %s %s", v, st))
+    }
+  }
+})

@@ -484,3 +484,36 @@ test_that("Test 5c: Kendall one-tailed — matches SPSS Sig. (1-tailed)", {
   compare_kendall(r$matrices[[1]], spss_values$test_5c_one_tailed,
                   "5c: one-tailed")
 })
+
+
+# =============================================================================
+# SPSS 32 G4: NONPAR CORR /PRINT=KENDALL with heavy ties
+# =============================================================================
+# reference_gaps_output.txt:680-694: female (0/1), education (1-4) and
+# trust_government (1-5), pairwise. Every off-diagonal tau-b, Sig.
+# (2-tailed) and N, and the N of the diagonal.
+test_that("SPSS 32 G4: Kendall's tau-b with heavily tied variables", {
+  d <- survey_data
+  d$female <- as.numeric(d$gender == "Female")
+  d$education <- as.numeric(d$education)
+  res <- kendall_tau(d, female, education, trust_government)
+  r <- res$correlations
+  # diagonal N (reference_gaps_output.txt:684, 689, 694)
+  diag_n <- c(female = "2500", education = "2500", trust_government = "2354")
+  for (v in names(diag_n)) {
+    assert_spss_printed(res$n_obs[v, v], diag_n[[v]], paste("G4 N", v))
+  }
+  ref <- list(  # var1, var2, tau-b, Sig., N
+    c("female", "education", "-.005", ".786", "2500"),              # reference_gaps_output.txt:680-684
+    c("female", "trust_government", ".014", ".438", "2354"),        # reference_gaps_output.txt:680-684
+    c("education", "trust_government", "-.003", ".858", "2354")     # reference_gaps_output.txt:685-689
+  )
+  for (s in ref) {
+    row <- r[r$var1 == s[1] & r$var2 == s[2], ]
+    expect_equal(nrow(row), 1L)
+    lab <- sprintf("G4 %s x %s", s[1], s[2])
+    assert_spss_printed(row$tau, s[3], paste(lab, "tau-b"))
+    assert_spss_printed(row$p_value, s[4], paste(lab, "Sig."), what = "p_value")
+    assert_spss_printed(row$n, s[5], paste(lab, "N"))
+  }
+})

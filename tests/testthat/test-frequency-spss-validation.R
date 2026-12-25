@@ -217,3 +217,80 @@ test_that("Test 4: frequency life_satisfaction weighted+grouped — matches SPSS
                  sprintf("4: life_sat weighted [%s]", rg), is_weighted = TRUE)
   }
 })
+
+
+# =============================================================================
+# SPSS 32 FREQUENCIES runs of 2026-12-25 (weighted)
+# =============================================================================
+# Every value of the Statistics table (N valid / missing) and the frequency
+# tables: per category Frequency, Percent, Valid Percent, Cumulative
+# Percent; the Valid Total (frequency, percent); Missing System (frequency,
+# percent) and Total. Weighted frequencies are printed rounded (Display 0).
+# rows: label, Frequency, Percent, Valid Percent, Cumulative Percent
+spss_freq32 <- list(
+  S9e_education = list(
+    var = "education", weights = "sampling_weight",
+    stats = c(valid = "2516", missing = "0"),                       # reference_gaps_output.txt:378-379
+    rows = list(c("Basic Secondary", "848", "33.7", "33.7", "33.7"),         # reference_gaps_output.txt:385
+                c("Intermediate Secondary", "641", "25.5", "25.5", "59.2"),  # reference_gaps_output.txt:386
+                c("Academic Secondary", "642", "25.5", "25.5", "84.7"),      # reference_gaps_output.txt:388
+                c("University", "385", "15.3", "15.3", "100.0")),            # reference_gaps_output.txt:389
+    valid_total = c("2516", "100.0"),                               # reference_gaps_output.txt:390
+    missing = NULL, total = "2516"
+  ),
+  S9e_life_satisfaction = list(
+    var = "life_satisfaction", weights = "sampling_weight",
+    stats = c(valid = "2437", missing = "79"),                      # reference_gaps_output.txt:378-379
+    rows = list(c("1", "119", "4.7", "4.9", "4.9"),                 # reference_gaps_output.txt:395
+                c("2", "307", "12.2", "12.6", "17.5"),              # reference_gaps_output.txt:396
+                c("3", "607", "24.1", "24.9", "42.4"),              # reference_gaps_output.txt:397
+                c("4", "737", "29.3", "30.3", "72.7"),              # reference_gaps_output.txt:398
+                c("5", "666", "26.5", "27.3", "100.0")),            # reference_gaps_output.txt:399
+    valid_total = c("2437", "96.8"),                                # reference_gaps_output.txt:400
+    missing = c("79", "3.2"), total = "2516"                        # reference_gaps_output.txt:401-402
+  )
+)
+
+freq32_data <- function() {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  d
+}
+
+assert_freq32 <- function(id) {
+  s <- spss_freq32[[id]]
+  args <- list(freq32_data(), as.name(s$var))
+  if (!is.null(s$weights)) args$weights <- as.name(s$weights)
+  r <- do.call(frequency, args)
+  st <- r$stats[r$stats$Variable == s$var, ]
+  res <- r$results[r$results$Variable == s$var, ]
+  lab0 <- sprintf("[%s]", id)
+  assert_spss_printed(st$valid_n, s$stats[["valid"]], paste(lab0, "N Valid"))
+  assert_spss_printed(st$total_n - st$valid_n, s$stats[["missing"]], paste(lab0, "N Missing"))
+  valid <- res[!is.na(res$value), ]
+  key <- if (all(nzchar(as.character(valid$label)))) as.character(valid$label) else as.character(valid$value)
+  for (row in s$rows) {
+    x <- valid[key == row[1], ]
+    expect_equal(nrow(x), 1L, label = paste(lab0, row[1], "row"))
+    assert_spss_printed(x$freq, row[2], paste(lab0, row[1], "Frequency"))
+    assert_spss_printed(x$prc, row[3], paste(lab0, row[1], "Percent"))
+    assert_spss_printed(x$valid_prc, row[4], paste(lab0, row[1], "Valid Percent"))
+    assert_spss_printed(x$cum_prc, row[5], paste(lab0, row[1], "Cumulative Percent"))
+  }
+  assert_spss_printed(st$valid_n, s$valid_total[1], paste(lab0, "Valid Total frequency"))
+  assert_spss_printed(100 * st$valid_n / st$total_n, s$valid_total[2],
+                      paste(lab0, "Valid Total percent"))
+  assert_spss_printed(sum(valid$valid_prc), "100.0", paste(lab0, "Valid Total valid percent"))
+  if (!is.null(s$missing)) {
+    na_row <- res[is.na(res$value), ]
+    expect_equal(nrow(na_row), 1L, label = paste(lab0, "Missing System row"))
+    assert_spss_printed(na_row$freq, s$missing[1], paste(lab0, "Missing frequency"))
+    assert_spss_printed(na_row$prc, s$missing[2], paste(lab0, "Missing percent"))
+  }
+  assert_spss_printed(st$total_n, s$total, paste(lab0, "Total"))
+}
+
+test_that("SPSS 32 S9e: weighted frequency tables with Statistics N", {
+  assert_freq32("S9e_education")
+  assert_freq32("S9e_life_satisfaction")
+})

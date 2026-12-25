@@ -1496,3 +1496,102 @@ test_that("unweighted oneway_anova export keeps the number of cases as N", {
 # 3. ANOVA Total Mean_Square: SPSS leaves blank; mariposa likewise stores "".
 #    No assertion needed.
 # =============================================================================
+
+
+# =============================================================================
+# SPSS 32 ONEWAY runs of 2026-12-25 — data-driven
+# =============================================================================
+# Every value of the Descriptives (per group), Tests of Homogeneity of
+# Variances (based on mean and on median), ANOVA and Welch tables, as
+# printed (strings; Display tier with the printed decimals). Not computed
+# by oneway_anova() / levene_test(): the Total row and Minimum / Maximum of
+# the Descriptives, Levene "based on median and with adjusted df" and
+# "based on trimmed mean", the Brown-Forsythe robust test and the
+# homogeneous subsets.
+#
+# desc: group, N, Mean, SD, SE, CI lower, CI upper
+# levene: center -> F, df1, df2, Sig.
+# anova: source, SS, df, MS, F, Sig.
+spss_oneway32 <- list(
+  S9a = list(
+    data = "survey_data", dv = "life_satisfaction", group = "education",
+    weights = NULL,
+    desc = list(
+      c("Basic Secondary", "809", "3.20", "1.243", ".044", "3.12", "3.29"),       # reference_gaps_output.txt:38
+      c("Intermediate Secondary", "618", "3.70", "1.112", ".045", "3.61", "3.79"), # reference_gaps_output.txt:40
+      c("Academic Secondary", "607", "3.85", ".998", ".041", "3.77", "3.93"),     # reference_gaps_output.txt:43
+      c("University", "387", "4.05", ".957", ".049", "3.95", "4.14")              # reference_gaps_output.txt:45
+    ),
+    levene = list(mean = c("31.634", "3", "2417", ".000"),    # reference_gaps_output.txt:52
+                  median = c("22.625", "3", "2417", ".000")), # reference_gaps_output.txt:53
+    anova = list(
+      c("Between Groups", "247.347", "3", "82.449", "67.096", ".000"),  # reference_gaps_output.txt:63
+      c("Within Groups", "2970.080", "2417", "1.229"),                  # reference_gaps_output.txt:64
+      c("Total", "3217.428", "2420")                                    # reference_gaps_output.txt:65
+    ),
+    welch = c("64.489", "3", "1229.456", ".000")                        # reference_gaps_output.txt:72
+  )
+)
+
+oneway32_data <- function(name) {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  if (name == "levene_med") {
+    d <- read.csv(test_path("..", "spss_reference", "data", "audit", "levene_med.csv"))
+  }
+  d
+}
+
+assert_oneway32 <- function(id) {
+  s <- spss_oneway32[[id]]
+  d <- oneway32_data(s$data)
+  args <- list(d, as.name(s$dv), group = as.name(s$group))
+  if (!is.null(s$weights)) args$weights <- as.name(s$weights)
+  ow <- do.call(oneway_anova, args)
+
+  gs <- ow$results$group_stats[[1]]
+  cols <- c("n", "mean", "sd", "se", "ci_lower", "ci_upper")
+  for (row in s$desc) {
+    st <- gs[[row[1]]]
+    for (j in seq_along(cols)) {
+      v <- if (cols[j] == "n" && !is.null(st$weighted_n)) st$weighted_n else st[[cols[j]]]
+      assert_spss_printed(v, row[j + 1], sprintf("[%s %s] %s", id, row[1], cols[j]))
+    }
+  }
+
+  for (ctr in names(s$levene)) {
+    lv <- levene_test(ow, center = ctr)$results
+    e <- s$levene[[ctr]]
+    lab <- sprintf("[%s] Levene based on %s", id, ctr)
+    assert_spss_printed(lv$F_statistic, e[1], paste(lab, "statistic"))
+    assert_spss_printed(lv$df1, e[2], paste(lab, "df1"))
+    assert_spss_printed(lv$df2, e[3], paste(lab, "df2"))
+    assert_spss_printed(lv$p_value, e[4], paste(lab, "Sig."), what = "p_value")
+  }
+
+  at <- ow$results$anova_table[[1]]
+  at_cols <- c("Sum_Squares", "df", "Mean_Square", "F", "p_value")
+  for (row in s$anova) {
+    x <- at[at$Source == row[1], , drop = FALSE]
+    for (j in seq_along(row)[-1]) {
+      col <- at_cols[j - 1L]
+      assert_spss_printed(as.numeric(x[[col]]), row[j],
+                          sprintf("[%s %s] %s", id, row[1], col),
+                          what = if (col == "p_value") "p_value")
+    }
+  }
+
+  if (!is.null(s$welch)) {
+    wr <- ow$results$welch_result[[1]]
+    assert_spss_printed(unname(wr$statistic), s$welch[1], sprintf("[%s] Welch statistic", id))
+    assert_spss_printed(unname(wr$parameter[1]), s$welch[2], sprintf("[%s] Welch df1", id))
+    assert_spss_printed(unname(wr$parameter[2]), s$welch[3], sprintf("[%s] Welch df2", id))
+    assert_spss_printed(wr$p.value, s$welch[4], sprintf("[%s] Welch Sig.", id),
+                        what = "p_value")
+  }
+  invisible(ow)
+}
+
+test_that("SPSS 32 S9a: unweighted ONEWAY with Levene (k = 4) and Welch", {
+  assert_oneway32("S9a")
+})
