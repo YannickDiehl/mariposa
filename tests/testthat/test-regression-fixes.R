@@ -194,3 +194,29 @@ test_that("linear_regression() refuses an unordered factor as outcome", {
   r <- linear_regression(survey_data, education ~ age)
   expect_s3_class(r, "linear_regression")
 })
+
+test_that("a constant predictor or outcome gives a clear error", {
+  d <- reg_data
+  d$const <- 5
+  d$y_const <- 3
+  expect_error(linear_regression(d, life_satisfaction ~ const),
+               class = "mariposa_degenerate_fit", regexp = "No predictor")
+  expect_error(linear_regression(d, life_satisfaction ~ const,
+                                 weights = sampling_weight),
+               class = "mariposa_degenerate_fit", regexp = "same value")
+  expect_error(linear_regression(d, life_satisfaction ~ const, use = "pairwise"),
+               class = "mariposa_degenerate_fit", regexp = "same value")
+  expect_error(logistic_regression(d, high_satisfaction ~ const),
+               class = "mariposa_degenerate_fit", regexp = "No predictor")
+  expect_error(linear_regression(d, y_const ~ age),
+               class = "mariposa_degenerate_fit", regexp = "dependent variable")
+  expect_error(linear_regression(d, y_const ~ age, use = "pairwise"),
+               class = "mariposa_degenerate_fit", regexp = "dependent variable")
+  # next to other predictors a constant is excluded, as in SPSS
+  expect_message(r <- linear_regression(d, life_satisfaction ~ age + const),
+                 "collinearity")
+  expect_equal(r$coef_table$Term, c("(Intercept)", "age"))
+  # a model with a single term keeps its Beta
+  r1 <- linear_regression(d, life_satisfaction ~ 0 + age)
+  expect_true(is.finite(r1$coef_table$Beta))
+})

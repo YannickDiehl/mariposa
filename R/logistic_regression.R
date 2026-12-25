@@ -400,7 +400,8 @@ logistic_regression <- function(data, formula = NULL,
 #' Core logistic regression computation
 #' @noRd
 .glm_core <- function(data, formula, dep_name, pred_names, weights_vec,
-                      conf.level, factors = "dummy", dv_encoding = NULL) {
+                      conf.level, factors = "dummy", dv_encoding = NULL,
+                      call = rlang::caller_env()) {
 
   all_vars <- c(dep_name, pred_names)
 
@@ -491,6 +492,9 @@ logistic_regression <- function(data, formula = NULL,
       stats::glm(formula, data = data_complete, family = stats::binomial(),
                  mustart = !!as.name(mu0))
     ))
+  }
+  if (model$rank - attr(stats::terms(model), "intercept") == 0) {
+    .abort_no_predictor(data_complete, pred_names, call = call)
   }
   model <- .glm_final_step(model, formula, data_complete, wt)
 

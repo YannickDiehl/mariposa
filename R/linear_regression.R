@@ -356,7 +356,7 @@ linear_regression <- function(data, formula = NULL,
 #' @noRd
 .lm_core <- function(data, formula, dep_name, pred_names, weights_vec,
                      use, standardized, conf.level, factors = "dummy",
-                     dep_vars = dep_name) {
+                     dep_vars = dep_name, call = rlang::caller_env()) {
 
   # Dispatch to pairwise implementation if requested
   if (use == "pairwise") {
@@ -373,7 +373,7 @@ linear_regression <- function(data, formula = NULL,
       ))
     }
     return(.lm_core_pairwise(data, dep_name, pred_names, weights_vec,
-                             standardized, conf.level, factors))
+                             standardized, conf.level, factors, call = call))
   }
 
   all_vars <- unique(c(dep_vars, pred_names))
@@ -458,6 +458,15 @@ linear_regression <- function(data, formula = NULL,
   # such variables from the equation with a note. Surface the exclusion
   # instead of failing silently downstream.
   aliased <- names(stats::coef(model))[is.na(stats::coef(model))]
+  if (length(unique(y)) <= 1) {
+    cli_abort(c(
+      "The dependent variable {.var {dep_name}} has the same value in every analysed case.",
+      i = "A regression needs an outcome that varies."
+    ), class = "mariposa_degenerate_fit", call = call)
+  }
+  if (model$rank - attr(stats::terms(model), "intercept") == 0) {
+    .abort_no_predictor(data_complete, pred_names, call = call)
+  }
   if (length(aliased) > 0) {
     cli::cli_inform(c(
       i = "Excluded due to perfect collinearity (matching SPSS): {.var {aliased}}"
@@ -572,7 +581,7 @@ linear_regression <- function(data, formula = NULL,
     # Standardized coefficients (uses model.matrix to support dummy-coded factor terms)
     term_names <- rownames(coefs_raw)
     beta <- if (standardized) {
-      .lm_beta(model, coefs_raw[, "Estimate"], y, weights_vec)
+      .lm_beta(model, coefs_raw[, "Estimate"], y, weights_vec, term_names)
     } else {
       rep(NA_real_, length(term_names))
     }
@@ -654,7 +663,8 @@ linear_regression <- function(data, formula = NULL,
 #' Core pairwise regression computation (matching SPSS /MISSING PAIRWISE)
 #' @noRd
 .lm_core_pairwise <- function(data, dep_name, pred_names, weights_vec,
-                               standardized, conf.level, factors = "dummy") {
+                               standardized, conf.level, factors = "dummy",
+                               call = rlang::caller_env()) {
 
   all_vars <- c(dep_name, pred_names)
   k <- length(pred_names)
@@ -683,6 +693,24 @@ linear_regression <- function(data, formula = NULL,
     for (v in factor_vars) {
       data[[v]] <- as.numeric(data[[v]])
     }
+  }
+  # A variable without variance has no correlation with anything
+  constant <- all_vars[vapply(all_vars, function(v) {
+    x <- data[[v]]
+    if (has_weights) x <- x[!is.na(weights_vec) & weights_vec > 0]
+    length(unique(x[!is.na(x)])) <= 1
+  }, logical(1))]
+  if (dep_name %in% constant) {
+    cli_abort(c(
+      "The dependent variable {.var {dep_name}} has the same value in every case.",
+      i = "A regression needs an outcome that varies."
+    ), class = "mariposa_degenerate_fit", call = call)
+  }
+  if (length(constant) > 0) {
+    cli_abort(c(
+      "Predictor {.var {constant}} ha{?s/ve} the same value in every case.",
+      i = "A predictor needs at least two different values."
+    ), class = "mariposa_degenerate_fit", call = call)
   }
 
   # --------------------------------------------------------------------------
@@ -1020,7 +1048,7 @@ linear_regression <- function(data, formula = NULL,
 
   # Standardized coefficients (Beta)
   beta <- if (standardized) {
-    .lm_beta(model, coefs[, "Estimate"], y, weights_vec)
+    .lm_beta(model, coefs[, "Estimate"], y, weights_vec, term_names)
   } else {
     rep(NA_real_, n_terms)
   }
@@ -1053,6 +1081,29 @@ linear_regression <- function(data, formula = NULL,
   }
 }
 
+#' Error: no predictor is left in the model
+#'
+#' Every predictor was excluded (a constant, or collinear with the
+#' constant); F, R Square and the tests are undefined. Names the predictors
+#' that have the same value in every analysed case.
+#' @noRd
+.abort_no_predictor <- function(data, pred_names, call = rlang::caller_env()) {
+  constant <- pred_names[vapply(pred_names, function(v) {
+    x <- data[[v]]
+    length(unique(x[!is.na(x)])) <= 1
+  }, logical(1))]
+  reason <- if (length(constant) > 0) {
+    c(x = "{.var {constant}} ha{?s/ve} the same value in every analysed case.")
+  } else {
+    c(x = "The predictors are collinear with the constant.")
+  }
+  cli_abort(c(
+    "No predictor is left in the model.",
+    reason,
+    i = "A predictor needs at least two different values in the analysed cases."
+  ), class = "mariposa_degenerate_fit", call = call)
+}
+
 #' Is the model a regression through the origin (no constant)?
 #' @noRd
 .lm_through_origin <- function(formula) {
@@ -1077,10 +1128,12 @@ linear_regression <- function(data, formula = NULL,
 #' (weighted) standard deviation; without one (regression through the
 #' origin) SPSS scales by the root of the sum of squares about zero,
 #' sqrt(sum(w x^2)) / sqrt(sum(w y^2)).
-#' @param estimates Named coefficients B (rows of the coefficients table)
+#' @param estimates Coefficients B (rows of the coefficients table)
+#' @param terms Their names (a one-row coefficients matrix loses them)
 #' @return Numeric vector of Beta values, NA for the constant
 #' @noRd
-.lm_beta <- function(model, estimates, y, weights_vec = NULL) {
+.lm_beta <- function(model, estimates, y, weights_vec = NULL,
+                     terms = names(estimates)) {
   X <- stats::model.matrix(model)
   origin <- attr(stats::terms(model), "intercept") == 0
   scale_of <- function(v) {
@@ -1089,7 +1142,7 @@ linear_regression <- function(data, formula = NULL,
   s_y <- scale_of(y)
   beta <- rep(NA_real_, length(estimates))
   for (i in seq_along(estimates)) {
-    tn <- names(estimates)[i]
+    tn <- terms[i]
     if (tn == "(Intercept)") next
     beta[i] <- estimates[[i]] * scale_of(X[, tn]) / s_y
   }

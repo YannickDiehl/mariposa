@@ -289,6 +289,13 @@
   category codes 1, 2, ... as measurements (`employment ~ age` gave
   R Square = .32). An ordered factor still enters with its codes.
 
+* `linear_regression()` and `logistic_regression()` explain a model whose
+  only predictor has the same value in every case. The linear model failed
+  inside `pf()` with "Non-numeric argument" and the logistic one reported a
+  significant chi-square with 0 df. A dependent variable without variation
+  is also an error now (R Square was .500). Next to other predictors a
+  constant is excluded with a message, as before and as in SPSS.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations
