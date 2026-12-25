@@ -305,3 +305,30 @@ test_that("to_numeric() warns about text that is not a number and names it", {
   # Numbers stored as text convert without a warning
   expect_no_warning(to_numeric(c("1", "2.5", NA, "")))
 })
+
+test_that("SPSS user-missing codes become missing in to_label/to_character/to_numeric", {
+  skip_if_not_installed("haven")
+  xs <- haven::labelled_spss(c(1, 2, 9, NA, 8), c(A = 1, B = 2, Refused = 9),
+                             na_values = c(8, 9), label = "spss")
+  expect_no_warning(f <- to_label(xs))
+  expect_identical(as.character(f), c("A", "B", NA, NA, NA))
+  expect_identical(levels(f), c("A", "B"))
+  expect_identical(to_character(xs), structure(c("A", "B", NA, NA, NA),
+                                               label = "spss"))
+  expect_equal(as.vector(to_numeric(xs)), c(1, 2, NA, NA, NA))
+  # drop_na = FALSE keeps the labelled missing type as a level
+  expect_identical(as.character(to_label(xs, drop_na = FALSE)),
+                   c("A", "B", "Refused", NA, NA))
+  # keep_labels = TRUE keeps the missing types (tagged NAs with codes)
+  kept <- to_numeric(xs, keep_labels = TRUE)
+  expect_identical(as.vector(unclass(untag_na(kept)))[3], 9)
+  expect_true(is.na(kept[3]))
+
+  # Missing ranges too, in data frames
+  yr <- haven::labelled_spss(c(1, 2, -1, -2, 5), c(A = 1), na_range = c(-9, -1))
+  d <- tibble::tibble(x = xs, y = yr)
+  expect_equal(to_numeric(d)$y, c(1, 2, NA, NA, 5))
+  expect_identical(as.character(to_label(d, x)$x), c("A", "B", NA, NA, NA))
+  # Columns that are not converted keep their class
+  expect_s3_class(to_label(d, x)$y, "haven_labelled_spss")
+})

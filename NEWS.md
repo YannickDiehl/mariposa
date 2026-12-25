@@ -212,6 +212,11 @@
   dates. Excel cannot store such dates correctly; they came back one day
   early.
 
+* `to_label()`, `to_character()` and `to_numeric()` treat the user-missing
+  codes of SPSS data read with `haven::read_sav(user_na = TRUE)` as missing,
+  as `read_spss()` does. A code such as 9 ("Refused") became a category or
+  stayed the number 9.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

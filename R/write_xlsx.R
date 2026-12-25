@@ -891,18 +891,35 @@ write_xlsx.default <- function(x, file, overwrite = TRUE, ...) {
 #' @return The data frame with haven_labelled_spss columns converted.
 #' @noRd
 .ensure_tagged_na_format <- function(data) {
-  has_spss_na <- vapply(data, function(col) {
-    inherits(col, "haven_labelled_spss") ||
-      (inherits(col, "haven_labelled") &&
-         (!is.null(attr(col, "na_values", exact = TRUE)) ||
-          !is.null(attr(col, "na_range", exact = TRUE))))
-  }, logical(1))
+  has_spss_na <- vapply(data, .has_spss_na, logical(1))
 
   if (any(has_spss_na)) {
     data <- .tag_spss_missing_values(data, verbose = FALSE)
   }
 
   data
+}
+
+
+#' Does a column carry SPSS user-missing definitions (na_values/na_range)?
+#' @noRd
+.has_spss_na <- function(col) {
+  inherits(col, "haven_labelled_spss") ||
+    (inherits(col, "haven_labelled") &&
+       (!is.null(attr(col, "na_values", exact = TRUE)) ||
+        !is.null(attr(col, "na_range", exact = TRUE))))
+}
+
+
+#' One vector in the tagged-NA form of read_spss()
+#'
+#' User-missing codes of a haven_labelled_spss vector
+#' (haven::read_sav(user_na = TRUE)) become missing types; every other
+#' vector is returned unchanged.
+#' @noRd
+.spss_na_as_tags <- function(x) {
+  if (!.has_spss_na(x)) return(x)
+  .tag_spss_missing_values(tibble::tibble(x = x), verbose = FALSE)$x
 }
 
 

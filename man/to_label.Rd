@@ -68,6 +68,11 @@ instead of renumbering the levels 1, 2, 3. The attribute survives dplyr
 verbs (\code{filter()}, \code{mutate()}, \code{arrange()}, ...) but, like the variable
 label, is dropped by base subsetting (\code{x[i]}) and no longer applies once
 the levels are renamed or extended.
+
+SPSS user-missing codes of a \code{haven_labelled_spss} vector (from
+\code{haven::read_sav(user_na = TRUE)}) are missing values, as in
+\code{\link[=read_spss]{read_spss()}}: they become \code{NA}, or levels named by their label with
+\code{drop_na = FALSE}.
 \subsection{When to Use This}{
 
 Use \code{to_label()} when you:

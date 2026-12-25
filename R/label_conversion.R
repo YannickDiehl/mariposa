@@ -56,6 +56,11 @@
 #' label, is dropped by base subsetting (`x[i]`) and no longer applies once
 #' the levels are renamed or extended.
 #'
+#' SPSS user-missing codes of a `haven_labelled_spss` vector (from
+#' `haven::read_sav(user_na = TRUE)`) are missing values, as in
+#' [read_spss()]: they become `NA`, or levels named by their label with
+#' `drop_na = FALSE`.
+#'
 #' ## When to Use This
 #'
 #' Use `to_label()` when you:
@@ -100,10 +105,9 @@ to_label <- function(data, ..., ordered = FALSE, drop_na = TRUE,
   }
 
   if (!is.data.frame(data)) {
-    .warn_unlabelled_values(
-      list(data), sub(".*\\$", "", deparse(substitute(data))[1]),
-      add_non_labelled
-    )
+    var_name <- sub(".*\\$", "", deparse(substitute(data))[1])
+    data <- .spss_na_as_tags(data)
+    .warn_unlabelled_values(list(data), var_name, add_non_labelled)
     return(.to_label_vec(data, ordered, drop_na, drop_unused,
                          add_non_labelled))
   }
@@ -127,6 +131,8 @@ to_label <- function(data, ..., ordered = FALSE, drop_na = TRUE,
                           drop_unused = FALSE, add_non_labelled = FALSE) {
   # Already a factor? Return as-is
   if (is.factor(x)) return(x)
+  # SPSS user-missing codes are missing types, not categories
+  x <- .spss_na_as_tags(x)
 
   labels <- attr(x, "labels", exact = TRUE)
 
@@ -212,6 +218,7 @@ to_label <- function(data, ..., ordered = FALSE, drop_na = TRUE,
 #' @noRd
 .unlabelled_values <- function(x) {
   if (!inherits(x, "haven_labelled") || !is.numeric(x)) return(numeric(0))
+  x <- .spss_na_as_tags(x)
   raw <- as.double(.plain_numeric(x))
   labels <- attr(x, "labels", exact = TRUE)
   lab_vals <- if (is.null(labels)) numeric(0) else as.double(.plain_numeric(labels))
@@ -242,7 +249,7 @@ to_label <- function(data, ..., ordered = FALSE, drop_na = TRUE,
 
   cols <- which(vapply(data, inherits, logical(1), "haven_labelled"))
   skip <- vapply(cols, function(i) {
-    x <- data[[i]]
+    x <- .spss_na_as_tags(data[[i]])
     unlab <- .unlabelled_values(x)
     if (length(unlab) == 0L) return(FALSE)
     if (!isTRUE(add_non_labelled)) return(TRUE)
@@ -355,10 +362,9 @@ to_character <- function(data, ..., drop_na = TRUE,
   }
 
   if (!is.data.frame(data)) {
-    .warn_unlabelled_values(
-      list(data), sub(".*\\$", "", deparse(substitute(data))[1]),
-      add_non_labelled
-    )
+    var_name <- sub(".*\\$", "", deparse(substitute(data))[1])
+    data <- .spss_na_as_tags(data)
+    .warn_unlabelled_values(list(data), var_name, add_non_labelled)
     result <- .to_label_vec(data, ordered = FALSE, drop_na = drop_na,
                             drop_unused = FALSE,
                             add_non_labelled = add_non_labelled)
@@ -433,7 +439,8 @@ to_character <- function(data, ..., drop_na = TRUE,
 #'     `use_labels = FALSE` to force this behavior for any factor.
 #'   \item **haven_labelled**: Extracts the underlying numeric vector,
 #'     stripping the labelled class. Missing-value types of imported data
-#'     (tagged NAs) become plain `NA`.
+#'     (tagged NAs) and SPSS user-missing codes of a `haven_labelled_spss`
+#'     vector become plain `NA`.
 #'   \item **Character**: numbers stored as text are converted. Text that
 #'     is not a number (e.g. `"1,5"` with a decimal comma) becomes `NA`
 #'     with a warning that names the values.
@@ -502,6 +509,8 @@ to_numeric <- function(data, ..., use_labels = TRUE, start_at = NULL,
                             keep_labels = FALSE, var_name = "x",
                             call = rlang::caller_env()) {
   var_lbl <- attr(x, "label", exact = TRUE)
+  # SPSS user-missing codes are missing types, as in read_spss()
+  x <- .spss_na_as_tags(x)
 
   # haven_labelled → extract underlying numeric. Missing types (tagged NAs)
   # become plain NA unless keep_labels = TRUE, which keeps the labelled
