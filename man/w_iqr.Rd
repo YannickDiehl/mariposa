@@ -104,7 +104,9 @@ IBM Corp. (2023). IBM SPSS Statistics 29 Algorithms. IBM Corporation.
 \code{\link{describe}} for comprehensive descriptive statistics including IQR.
 \subsection{Method}{
 
-Unweighted values use quantile Type 6 (SPSS HAVERAGE). Weighted values
+Unweighted values use quantile Type 6 (SPSS HAVERAGE), except that, as
+in SPSS, a percentile whose position (n + 1) p reaches n has no value
+(\code{NA}). Weighted values
 use the SPSS rule for frequency weights (see \code{\link{w_quantile}}).
 Both reproduce SPSS FREQUENCIES (with and without \code{WEIGHT BY}); see
 \code{vignette("spss-compatibility")}.
