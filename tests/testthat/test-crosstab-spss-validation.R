@@ -1288,3 +1288,87 @@ test_that("Weighted adjusted residuals follow the Haberman formula on the rounde
     }
   }
 })
+
+
+# =============================================================================
+# Case Processing Summary with weights — SPSS 32
+# =============================================================================
+# References: weights_parity_output.txt S2c (sampling_weight) and S2d
+# (w_wide = 0.35 + MOD(id, 10) * 0.30), reference_gaps_output.txt G1
+# (sampling_weight, /COUNT ROUND CELL, expected counts and adjusted
+# residuals). With weights SPSS reports as Valid the total of the rounded
+# cells and as Missing what rounding leaves of the sum of weights (never
+# negative): valid 2516, missing .092 of 2516.092; valid 4251, missing 0
+# of 4250.
+# =============================================================================
+
+ct_w_data <- survey_data
+ct_w_data$w_wide <- 0.35 + (ct_w_data$id %% 10) * 0.30
+
+assert_case_summary <- function(r, valid, missing, total, case) {
+  assert_spss(r$n_valid, valid, tier = "display", precision = 0,
+              label = paste(case, "valid N"))
+  assert_spss(r$n_valid / r$n_total * 100, 100.0, tier = "display",
+              precision = 1, label = paste(case, "valid percent"))
+  assert_spss(r$n_missing, missing, tier = "display", precision = 3,
+              label = paste(case, "missing N"))
+  assert_spss(r$n_missing / r$n_total * 100, 0, tier = "display",
+              precision = 1, label = paste(case, "missing percent"))
+  assert_spss(r$n_total, total, tier = "display", precision = 3,
+              label = paste(case, "total N"))
+}
+
+test_that("S2c/G1: weighted Case Processing Summary matches SPSS 32", {
+  r <- crosstab(survey_data, gender, region, weights = sampling_weight)
+  # weights_parity_output.txt:384, reference_gaps_output.txt:439
+  assert_case_summary(r, 2516, 0.092, 2516.092, "S2c")
+  out <- capture.output(print(summary(r)))
+  expect_true(any(grepl("Missing: 0.092 (weighted)", out, fixed = TRUE)))
+
+  # G1 cells (reference_gaps_output.txt:445-452): count, expected count,
+  # adjusted residual
+  ref_count <- rbind(c(249, 945), c(260, 1062))
+  ref_expected <- rbind(c(241.6, 952.4), c(267.4, 1054.6))
+  ref_adj <- rbind(c(0.7, -0.7), c(-0.7, 0.7))
+  for (i in 1:2) for (j in 1:2) {
+    assert_spss_count(r$table[i, j], ref_count[i, j],
+                      label = sprintf("G1 count [%d,%d]", i, j))
+    assert_spss(r$expected[i, j], ref_expected[i, j], tier = "display",
+                precision = 1, label = sprintf("G1 expected [%d,%d]", i, j))
+    assert_spss(r$adj_residuals[i, j], ref_adj[i, j], tier = "display",
+                precision = 1, label = sprintf("G1 adjusted residual [%d,%d]", i, j))
+  }
+  for (k in 1:2) {
+    assert_spss_count(r$row_totals[[k]], c(1194, 1322)[k],
+                      label = sprintf("G1 row total %d", k))
+    assert_spss_count(r$col_totals[[k]], c(509, 2007)[k],
+                      label = sprintf("G1 column total %d", k))
+  }
+  for (i in 1:2) {
+    assert_spss(sum(r$expected[i, ]), c(1194, 1322)[i], tier = "display",
+                precision = 1, label = sprintf("G1 expected row total %d", i))
+  }
+  for (j in 1:2) {
+    assert_spss(sum(r$expected[, j]), c(509, 2007)[j], tier = "display",
+                precision = 1, label = sprintf("G1 expected column total %d", j))
+  }
+})
+
+test_that("S2d: valid N is the total of the rounded cells (4251 of 4250)", {
+  r <- crosstab(ct_w_data, gender, region, weights = w_wide)
+  # weights_parity_output.txt:482
+  assert_case_summary(r, 4251, 0, 4250, "S2d")
+  # weights_parity_output.txt:489-491
+  ref <- rbind(c(420, 1620), c(418, 1793))
+  for (i in 1:2) for (j in 1:2) {
+    assert_spss_count(r$table[i, j], ref[i, j],
+                      label = sprintf("S2d count [%d,%d]", i, j))
+  }
+  for (k in 1:2) {
+    assert_spss_count(r$row_totals[[k]], c(2040, 2211)[k],
+                      label = sprintf("S2d row total %d", k))
+    assert_spss_count(r$col_totals[[k]], c(838, 3413)[k],
+                      label = sprintf("S2d column total %d", k))
+  }
+  assert_spss_count(r$total, 4251, label = "S2d table total")
+})

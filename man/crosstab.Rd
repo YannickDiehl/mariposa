@@ -85,9 +85,11 @@ output.
 As SPSS CROSSTABS does by default (\code{/COUNT ROUND CELL}), each
 weighted cell count is rounded to a whole number first; the row and
 column totals are sums of the rounded cells and all percentages come
-from the rounded counts. The table total can therefore differ by a few
-cases from the rounded sum of weights shown as "N (valid)" (SPSS: 2518
-vs. 2516 for education x employment in \code{survey_data}).
+from the rounded counts. As in SPSS's Case Processing Summary, "N
+(valid)" is the total of the rounded cells and "Missing" includes what
+rounding leaves of the sum of weights (\code{$n_valid},
+\code{$n_missing}; \code{$n_total} is the sum of all weights). The
+valid N can therefore exceed the sum of weights by a few cases.
 }
 
 \subsection{When to Use This}{

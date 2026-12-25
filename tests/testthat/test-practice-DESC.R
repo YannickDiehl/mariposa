@@ -629,14 +629,17 @@ test_that("DESC-08: crosstab drops empty categories instead of showing 100% of 0
 test_that("DESC-21: weighted crosstab reports valid and missing cases as sums of weights", {
   # The header combined a weighted "N (valid)" with an unweighted count of
   # missing cases. SPSS's Case Processing Summary reports both weighted.
+  # As in SPSS 32, valid is the total of the rounded cells and missing the
+  # rest of the sum of weights.
   r <- crosstab(survey_data, life_satisfaction, gender, weights = sampling_weight)
-  miss_w <- with(survey_data, sum(sampling_weight[is.na(life_satisfaction) | is.na(gender)]))
-  valid_w <- with(survey_data, sum(sampling_weight[!is.na(life_satisfaction) & !is.na(gender)]))
-  expect_equal(r$n_missing, miss_w)
-  expect_equal(r$n_valid, valid_w)
+  total_w <- sum(survey_data$sampling_weight)
+  expect_equal(r$n_valid, sum(r$table))
+  expect_equal(r$n_total, total_w)
+  expect_equal(r$n_missing, total_w - sum(r$table))
   out <- capture.output(print(r))
-  expect_true(any(grepl(sprintf("Missing: %.0f", miss_w), out, fixed = TRUE)))
-  expect_true(any(grepl(sprintf("N (valid): %.0f", valid_w), out, fixed = TRUE)))
+  expect_true(any(grepl(sprintf("Missing: %s (weighted)", round(r$n_missing, 3)),
+                        out, fixed = TRUE)))
+  expect_true(any(grepl(sprintf("N (valid): %.0f", sum(r$table)), out, fixed = TRUE)))
   # unweighted: plain counts
   ru <- crosstab(survey_data, life_satisfaction, gender)
   expect_equal(ru$n_missing, sum(is.na(survey_data$life_satisfaction)))

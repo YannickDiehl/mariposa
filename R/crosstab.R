@@ -58,9 +58,11 @@
 #' As SPSS CROSSTABS does by default (\code{/COUNT ROUND CELL}), each
 #' weighted cell count is rounded to a whole number first; the row and
 #' column totals are sums of the rounded cells and all percentages come
-#' from the rounded counts. The table total can therefore differ by a few
-#' cases from the rounded sum of weights shown as "N (valid)" (SPSS: 2518
-#' vs. 2516 for education x employment in \code{survey_data}).
+#' from the rounded counts. As in SPSS's Case Processing Summary, "N
+#' (valid)" is the total of the rounded cells and "Missing" includes what
+#' rounding leaves of the sum of weights (\code{$n_valid},
+#' \code{$n_missing}; \code{$n_total} is the sum of all weights). The
+#' valid N can therefore exceed the sum of weights by a few cases.
 #'
 #' ## When to Use This
 #'
@@ -182,14 +184,10 @@ crosstab.data.frame <- function(data, row, col,
     row_data <- .na_as_category(row_data)
     col_data <- .na_as_category(col_data)
   }
-  # Missing cases as SPSS's Case Processing Summary counts them: with
-  # weights the sum of the weights of the excluded cases (it was an
-  # unweighted count next to a weighted N)
-  n_missing <- if (is_weighted) {
-    sum(weights_vec[!valid_cases & has_weight])
-  } else {
-    sum(!valid_cases)
-  }
+  # Missing cases as SPSS's Case Processing Summary counts them (weighted
+  # below, from the rounded table)
+  n_missing <- sum(!valid_cases)
+  n_total <- if (is_weighted) sum(weights_vec[has_weight]) else length(valid_cases)
 
   row_data <- row_data[valid_cases]
   col_data <- col_data[valid_cases]
@@ -224,6 +222,12 @@ crosstab.data.frame <- function(data, row, col,
   row_totals <- rowSums(tab_matrix)
   col_totals <- colSums(tab_matrix)
   grand_total <- sum(tab_matrix)
+
+  # SPSS's Case Processing Summary with weights: Valid is the total of the
+  # rounded cells and Missing the rest of the sum of weights, which
+  # includes the rounding remainder (SPSS 32: valid 2516, missing .092 of
+  # 2516.092; valid 4251 and missing 0 of 4250)
+  if (is_weighted) n_missing <- max(0, n_total - grand_total)
 
   # Initialize percentage tables
   row_pct <- NULL
@@ -278,11 +282,11 @@ crosstab.data.frame <- function(data, row, col,
     col_label_map = col_label_map,
     weights_var = weights_var,
     percentages = percentages,
-    # Valid cases as SPSS's Case Processing Summary reports them: with
-    # weights the (unrounded) sum of weights, which can differ from the
-    # total of the rounded cells
-    n_valid = if (is_weighted) sum(weights_vec) else grand_total,
+    # Case Processing Summary as SPSS reports it: valid = total of the
+    # (rounded) cells, total = sum of all weights
+    n_valid = grand_total,
     n_missing = n_missing,
+    n_total = n_total,
     is_weighted = is_weighted,
     is_grouped = FALSE,
     digits = digits
@@ -547,8 +551,14 @@ print.summary.crosstab <- function(x, ...) {
     "Percentages" = pct_label,
     "Weights variable" = x$weights_var,
     "N (valid)" = n_label,
-    "Missing" = if (round(x$n_missing) > 0) {
-      sprintf(if (x$is_weighted) "%.0f (weighted)" else "%.0f", x$n_missing)
+    # weighted: sum of weights incl. SPSS's rounding remainder (".092")
+    "Missing" = if (isTRUE(x$n_missing > 0)) {
+      if (x$is_weighted) {
+        sprintf("%s (weighted)", format(round(x$n_missing, 3), nsmall = 0,
+                                        scientific = FALSE))
+      } else {
+        sprintf("%.0f", x$n_missing)
+      }
     }
   )
   print_info_section(test_info)

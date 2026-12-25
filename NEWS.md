@@ -341,6 +341,13 @@
   does; it used the effective sample size. Cohen's d, Hedges' g and Glass's
   delta now match SPSS `T-TEST /ES DISPLAY(TRUE)`, weighted and unweighted.
 
+* Weighted `crosstab()` reports the valid cases as the total of the rounded
+  cells and the missing cases as the rest of the sum of weights, as SPSS's
+  Case Processing Summary does (valid 4251 of 4250, or valid 2516 and
+  missing 0.092 of 2516.092). The valid N was the unrounded sum of weights,
+  which could differ from the table total. The new `$n_total` is the sum of
+  all weights.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations
