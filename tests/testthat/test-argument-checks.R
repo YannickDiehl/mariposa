@@ -46,3 +46,35 @@ test_that("character options keep match.arg()'s matching", {
   r2 <- t_test(survey_data, age, group = gender, alternative = "l")
   expect_equal(as.data.frame(r1), as.data.frame(r2))
 })
+
+# --- crosstab(percentages = c(...)) -----------------------------------------
+
+test_that("crosstab() combines several kinds of percentages", {
+  rc <- crosstab(survey_data, gender, region, percentages = c("row", "col"))
+  expect_false(is.null(rc$row_pct))
+  expect_false(is.null(rc$col_pct))
+  expect_null(rc$total_pct)
+  all <- crosstab(survey_data, gender, region, percentages = "all")
+  expect_equal(rc$row_pct, all$row_pct)
+  expect_equal(rc$col_pct, all$col_pct)
+  expect_output(print(summary(rc)), "Row and Column percentages")
+  three <- crosstab(survey_data, gender, region,
+                    percentages = c("total", "row", "col"))
+  expect_equal(three$percentages, "all")
+  g <- crosstab(dplyr::group_by(survey_data, region), gender, education,
+                percentages = c("col", "total"))
+  expect_false(is.null(g$results[[1]]$total_pct))
+  expect_error(crosstab(survey_data, gender, region,
+                        percentages = c("row", "none")),
+               "cannot combine")
+  expect_error(crosstab(survey_data, gender, region,
+                        percentages = c("row", "xx")),
+               "must be one or more of")
+})
+
+test_that("crosstab() checks na.rm and digits", {
+  expect_error(crosstab(survey_data, gender, region, digits = -1),
+               "`digits` must be a whole number of 0 or more")
+  expect_error(crosstab(survey_data, gender, region, na.rm = NA),
+               "`na.rm` must be TRUE or FALSE")
+})

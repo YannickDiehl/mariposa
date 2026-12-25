@@ -33,7 +33,9 @@ as \code{sampling_weight * 2}, or a numeric vector with one weight per row.}
 \item \code{"total"}: Percentage of the entire table
 \item \code{"all"}: Show all three types
 \item \code{"none"}: Just counts, no percentages
-}}
+}
+Several types can be combined, e.g. \code{c("row", "col")} (SPSS
+\code{/CELLS=COUNT ROW COLUMN}).}
 
 \item{na.rm}{Remove missing values before calculating? (Default: TRUE).
 With \code{FALSE}, missing values of either variable form their own

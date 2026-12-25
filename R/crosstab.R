@@ -25,6 +25,8 @@
 #'     \item \code{"all"}: Show all three types
 #'     \item \code{"none"}: Just counts, no percentages
 #'   }
+#'   Several types can be combined, e.g. \code{c("row", "col")} (SPSS
+#'   \code{/CELLS=COUNT ROW COLUMN}).
 #' @param na.rm Remove missing values before calculating? (Default: TRUE).
 #'   With \code{FALSE}, missing values of either variable form their own
 #'   \code{"NA"} row or column.
@@ -135,8 +137,7 @@ crosstab.data.frame <- function(data, row, col,
                                 na.rm = TRUE,
                                 digits = 1) {
 
-  # Match percentages argument
-  percentages <- match.arg(percentages)
+  percentages <- .crosstab_options(percentages, na.rm, digits)
 
   # Capture variable names
   row_quo <- rlang::enquo(row)
@@ -235,17 +236,17 @@ crosstab.data.frame <- function(data, row, col,
   total_pct <- NULL
 
   # Calculate percentages based on request
-  if (percentages %in% c("row", "all")) {
+  if (any(percentages %in% c("row", "all"))) {
     row_pct <- sweep(tab_matrix, 1, row_totals, "/") * 100
     row_pct[is.nan(row_pct)] <- 0  # Handle division by zero
   }
 
-  if (percentages %in% c("col", "all")) {
+  if (any(percentages %in% c("col", "all"))) {
     col_pct <- sweep(tab_matrix, 2, col_totals, "/") * 100
     col_pct[is.nan(col_pct)] <- 0  # Handle division by zero
   }
 
-  if (percentages %in% c("total", "all")) {
+  if (any(percentages %in% c("total", "all"))) {
     total_pct <- (tab_matrix / grand_total) * 100
     total_pct[is.nan(total_pct)] <- 0  # Handle division by zero
   }
@@ -303,8 +304,7 @@ crosstab.grouped_df <- function(data, row, col,
                                 na.rm = TRUE,
                                 digits = 1) {
 
-  # Match percentages argument
-  percentages <- match.arg(percentages)
+  percentages <- .crosstab_options(percentages, na.rm, digits)
 
   # Get grouping variables
   group_vars <- dplyr::group_vars(data)
@@ -537,13 +537,8 @@ print.summary.crosstab <- function(x, ...) {
 
   # Info section ("Counts only" when summary(percentages = FALSE) hides
   # the percentage sub-rows)
-  pct_label <- if (!show_percentages) "Counts only" else switch(x$percentages,
-    "row" = "Row percentages",
-    "col" = "Column percentages",
-    "total" = "Total percentages",
-    "all" = "All percentages (row, col, total)",
-    "none" = "Counts only"
-  )
+  pct_label <- if (!show_percentages) "Counts only" else
+    .crosstab_pct_label(x$percentages)
   n_label <- if (x$is_weighted) sprintf("%.0f (weighted)", x$n_valid) else sprintf("%.0f", x$n_valid)
   test_info <- list(
     "Row variable" = x$row_var,
@@ -816,4 +811,44 @@ print.summary.crosstab <- function(x, ...) {
   f <- addNA(f, ifany = TRUE)
   levels(f)[is.na(levels(f))] <- "NA"
   f
+}
+
+
+#' Check the options of crosstab()
+#'
+#' `percentages` takes one or more of "row", "col" and "total" (or "all" /
+#' "none"); c("row", "col") gave base R's "'arg' must be of length 1".
+#' @return The matched percentages
+#' @noRd
+.crosstab_options <- function(percentages, na.rm, digits,
+                              call = rlang::caller_env()) {
+  percentages <- .match_choice(percentages,
+                               c("row", "none", "col", "total", "all"),
+                               several_ok = TRUE, call = call)
+  if (length(percentages) > 1) {
+    if ("none" %in% percentages) {
+      cli_abort(c(
+        "{.arg percentages} cannot combine {.val none} with other percentages.",
+        "x" = "You supplied {.code {(.given_text(percentages))}}."
+      ), call = call)
+    }
+    if ("all" %in% percentages || setequal(percentages, c("row", "col", "total"))) {
+      percentages <- "all"
+    } else {
+      percentages <- intersect(c("row", "col", "total"), percentages)
+    }
+  }
+  .check_flag(na.rm, call = call)
+  .check_digits(digits, call = call)
+  percentages
+}
+
+#' Label of the requested percentages for the crosstab() header
+#' @noRd
+.crosstab_pct_label <- function(percentages) {
+  if (identical(percentages, "all")) return("All percentages (row, col, total)")
+  if (identical(percentages, "none")) return("Counts only")
+  labs <- c(row = "Row", col = "Column", total = "Total")[percentages]
+  if (length(labs) == 1) return(paste(labs, "percentages"))
+  paste0(paste(labs, collapse = " and "), " percentages")
 }

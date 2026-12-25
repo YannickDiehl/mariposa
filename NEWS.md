@@ -403,6 +403,11 @@
   They gave base R's terse, possibly translated "'arg' should be one of ...".
   Unambiguous abbreviations are accepted as before.
 
+* `crosstab()` accepts several kinds of percentages at once, e.g.
+  `percentages = c("row", "col")` as SPSS `/CELLS=COUNT ROW COLUMN`; this
+  gave base R's cryptic "'arg' must be of length 1". `na.rm` and `digits`
+  are checked (TRUE/FALSE; a whole number of 0 or more).
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations
