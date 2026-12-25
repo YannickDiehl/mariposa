@@ -159,3 +159,103 @@ test_that("Input contracts: overlap, missing controls, non-numeric error clearly
     "not numeric"
   )
 })
+
+
+# =============================================================================
+# SPSS 32 REFERENCE — PARTIAL CORR
+# =============================================================================
+# Reference: tests/spss_reference/outputs/partial_cor_output.txt
+#   P1  PARTIAL CORR life_satisfaction income BY age /STATISTICS=CORR
+#   P2  PARTIAL CORR trust_government trust_media trust_science
+#       BY age political_orientation /STATISTICS=CORR
+#   P3  P1 under WEIGHT BY sampling_weight (no zero-order table)
+# /MISSING=LISTWISE throughout. Asserted: every partial correlation, its
+# two-tailed significance and df (partial_cor()), and the zero-order
+# matrix SPSS prints with /STATISTICS=CORR ("-none-" rows): r between the
+# analysis variables from partial_cor()$zero_order_r, and every r, Sig.
+# and df (= n - 2) from pearson_cor(use = "listwise") on the same
+# variables, which is the zero-order matrix of the listwise sample.
+# Diagonal cells (1.000, ".", df 0) carry no information and are skipped.
+# =============================================================================
+
+# r | Sig. | df as printed
+spss_pc <- list(
+  P1 = list(
+    controls = "age", vars = c("life_satisfaction", "income"),
+    # partial_cor_output.txt:56-65 (Age in years)
+    partial = list(c("life_satisfaction", "income", ".448", ".000", "2112")),
+    # partial_cor_output.txt:41-55 (-none-)
+    zero = list(c("life_satisfaction", "income", ".448", ".000", "2113"),
+                c("life_satisfaction", "age", "-.014", ".528", "2113"),
+                c("income", "age", "-.009", ".693", "2113"))
+  ),
+  P2 = list(
+    controls = c("age", "political_orientation"),
+    vars = c("trust_government", "trust_media", "trust_science"),
+    # partial_cor_output.txt:128-139 (Age in years & Political orientation)
+    partial = list(c("trust_government", "trust_media", ".019", ".390", "1960"),
+                   c("trust_government", "trust_science", ".033", ".148", "1960"),
+                   c("trust_media", "trust_science", ".009", ".684", "1960")),
+    # partial_cor_output.txt:108-127 (-none-)
+    zero = list(c("trust_government", "trust_media", ".019", ".395", "1962"),
+                c("trust_government", "trust_science", ".030", ".186", "1962"),
+                c("trust_government", "age", "-.012", ".590", "1962"),
+                c("trust_government", "political_orientation", "-.053", ".019", "1962"),
+                c("trust_media", "trust_science", ".010", ".673", "1962"),
+                c("trust_media", "age", "-.019", ".405", "1962"),
+                c("trust_media", "political_orientation", ".008", ".719", "1962"),
+                c("trust_science", "age", ".002", ".937", "1962"),
+                c("trust_science", "political_orientation", ".050", ".026", "1962"),
+                c("age", "political_orientation", "-.022", ".333", "1962"))
+  )
+)
+
+pc_row <- function(tab, a, b) {
+  tab[(tab$var1 == a & tab$var2 == b) | (tab$var1 == b & tab$var2 == a), ]
+}
+
+assert_spss_pc_case <- function(id) {
+  s <- spss_pc[[id]]
+  r <- do.call(partial_cor, c(list(survey_data), lapply(s$vars, as.name),
+                              list(controls = rlang::expr(c(!!!lapply(s$controls, as.name))))))
+  for (p in s$partial) {
+    row <- pc_row(r$correlations, p[1], p[2])
+    expect_equal(nrow(row), 1L)
+    lab <- sprintf("%s partial %s x %s", id, p[1], p[2])
+    assert_spss_printed(row$partial_r, p[3], paste(lab, "r"))
+    assert_spss_printed(row$p_value, p[4], paste(lab, "Sig."), what = "p_value")
+    assert_spss_count(row$df, as.integer(p[5]), label = paste(lab, "df"))
+  }
+  allv <- c(s$vars, s$controls)
+  zc <- do.call(pearson_cor, c(list(survey_data), lapply(allv, as.name),
+                               list(use = "listwise")))$correlations
+  for (z in s$zero) {
+    lab <- sprintf("%s zero-order %s x %s", id, z[1], z[2])
+    if (all(z[1:2] %in% s$vars)) {
+      assert_spss_printed(pc_row(r$correlations, z[1], z[2])$zero_order_r, z[3],
+                          paste(lab, "r (partial_cor)"))
+    }
+    row <- pc_row(zc, z[1], z[2])
+    expect_equal(nrow(row), 1L)
+    assert_spss_printed(row$correlation, z[3], paste(lab, "r (pearson_cor listwise)"))
+    assert_spss_printed(row$p_value, z[4], paste(lab, "Sig."), what = "p_value")
+    assert_spss_count(row$n - 2, as.integer(z[5]), label = paste(lab, "df = n - 2"))
+  }
+}
+
+test_that("SPSS 32 P1: partial and zero-order correlations, one control", {
+  assert_spss_pc_case("P1")
+})
+
+test_that("SPSS 32 P2: partial and zero-order correlations, two controls", {
+  assert_spss_pc_case("P2")
+})
+
+test_that("SPSS 32 P3: weighted partial correlation (WEIGHT BY sampling_weight)", {
+  r <- partial_cor(survey_data, life_satisfaction, income, controls = age,
+                   weights = sampling_weight)$correlations
+  # partial_cor_output.txt:178-185; SPSS prints df = sum(w) - 3 rounded
+  assert_spss_printed(r$partial_r, ".450", "P3 partial r")
+  assert_spss_printed(r$p_value, ".000", "P3 Sig.", what = "p_value")
+  assert_spss_printed(r$df, "2127", "P3 df")
+})
