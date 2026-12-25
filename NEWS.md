@@ -296,6 +296,9 @@
   is also an error now (R Square was .500). Next to other predictors a
   constant is excluded with a message, as before and as in SPSS.
 
+* `linear_regression()` and `logistic_regression()` check `conf.level`:
+  `conf.level = 95` gave confidence limits of NaN with a warning.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

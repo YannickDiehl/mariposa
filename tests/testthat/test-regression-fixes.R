@@ -220,3 +220,16 @@ test_that("a constant predictor or outcome gives a clear error", {
   r1 <- linear_regression(d, life_satisfaction ~ 0 + age)
   expect_true(is.finite(r1$coef_table$Beta))
 })
+
+test_that("conf.level is checked", {
+  for (bad in list(95, 0, 1, -0.5, NA_real_, c(0.9, 0.95), "0.95")) {
+    expect_error(linear_regression(reg_data, life_satisfaction ~ age,
+                                   conf.level = bad),
+                 regexp = "conf.level")
+    expect_error(logistic_regression(reg_data, high_satisfaction ~ age,
+                                     conf.level = bad),
+                 regexp = "conf.level")
+  }
+  r <- linear_regression(reg_data, life_satisfaction ~ age, conf.level = 0.9)
+  expect_equal(r$conf.level, 0.9)
+})

@@ -230,6 +230,10 @@ linear_regression <- function(data, formula = NULL,
 
   use <- match.arg(use)
   factors <- match.arg(factors)
+  if (!is.numeric(conf.level) || length(conf.level) != 1 ||
+      is.na(conf.level) || conf.level <= 0 || conf.level >= 1) {
+    cli_abort("{.arg conf.level} must be a single number between 0 and 1, for example 0.95.")
+  }
   user_call <- match.call()
 
   # Process weights (a column name or an expression such as w * 2)
