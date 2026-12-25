@@ -1538,6 +1538,30 @@ spss_t32 <- list(
       )
     ),
     levene = list(life_satisfaction = c("1.086", ".298"))   # audit_checks_output.txt:895
+  ),
+  # T-TEST under WEIGHT BY w_wide = 0.35 + MOD(id, 10) * 0.30
+  S4b = list(
+    weights = "w_wide",
+    group_stats = list(
+      list(variable = "life_satisfaction", group = "Male", dp = c(2, 3, 3),
+           n = 1967, mean = 3.61, sd = 1.160, se = 0.026),       # weights_parity_output.txt:1034
+      list(variable = "life_satisfaction", group = "Female", dp = c(2, 3, 3),
+           n = 2147, mean = 3.64, sd = 1.151, se = 0.025)        # weights_parity_output.txt:1035
+    ),
+    tests = list(
+      life_satisfaction = list(
+        dp = 3L,
+        # weights_parity_output.txt:1047
+        equal_var = list(t_stat = -0.797, df = 4112, p_one_sided = 0.213,
+                         p_two_sided = 0.426, mean_diff = -0.029, se_diff = 0.036,
+                         ci_lower = -0.099, ci_upper = 0.042),
+        # weights_parity_output.txt:1051
+        welch = list(t_stat = -0.796, df = 4074.388, p_one_sided = 0.213,
+                     p_two_sided = 0.426, mean_diff = -0.029, se_diff = 0.036,
+                     ci_lower = -0.099, ci_upper = 0.042)
+      )
+    ),
+    levene = list(life_satisfaction = c("1.163", ".281"))   # weights_parity_output.txt:1061
   )
 )
 
@@ -1578,4 +1602,8 @@ test_that("SPSS 32 S9b: group statistics, t-tests and Levene, unweighted", {
 
 test_that("SPSS 32 X12: group statistics, t-tests and Levene, integer weights", {
   assert_t32("X12")
+})
+
+test_that("SPSS 32 S4b: group statistics, t-tests and Levene under WEIGHT BY w_wide", {
+  assert_t32("S4b")
 })

@@ -496,3 +496,31 @@ test_that("G5: Descriptive Statistics of NPAR TESTS /STATISTICS=DESCRIPTIVES", {
     }
   }
 })
+
+
+# =============================================================================
+# SPSS 32 S3a: NPAR TESTS /M-W under WEIGHT BY w_wide
+# =============================================================================
+# weights_parity_output.txt:554-564. NPAR TESTS rounds each case weight
+# (w_wide 0.35 rounds to 0: those cases drop out). Every value of the Ranks
+# and Test Statistics tables.
+test_that("SPSS 32 S3a: weighted Mann-Whitney (rounded case weights)", {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  r <- suppressWarnings(mann_whitney(d, life_satisfaction, group = gender,
+                                     weights = w_wide))
+  res <- r$results
+  rk <- mw_ranks(r)
+  ref <- rbind(c("1974", "2047.31", "4041391.00"),   # weights_parity_output.txt:554
+               c("2142", "2068.81", "4431395.00"))   # weights_parity_output.txt:555
+  for (k in 1:2) {
+    assert_spss_printed(rk$n[k], ref[k, 1], sprintf("S3a N group %d", k))
+    assert_spss_printed(rk$mean[k], ref[k, 2], sprintf("S3a mean rank group %d", k))
+    assert_spss_printed(rk$mean[k] * rk$n[k], ref[k, 3], sprintf("S3a sum of ranks group %d", k))
+  }
+  assert_spss_printed(sum(rk$n), "4116", "S3a N total")              # weights_parity_output.txt:556
+  assert_spss_printed(res$U, "2092066.000", "S3a U")                 # weights_parity_output.txt:561
+  assert_spss_printed(res$W, "4041391.000", "S3a W")                 # weights_parity_output.txt:562
+  assert_spss_printed(res$Z, "-.600", "S3a Z")                       # weights_parity_output.txt:563
+  assert_spss_printed(res$p_value, ".549", "S3a Asymp. Sig.", what = "p_value")  # :564
+})

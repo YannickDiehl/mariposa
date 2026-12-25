@@ -1543,6 +1543,16 @@ spss_oneway32 <- list(
       c("Total", "6954.590", "183")                                        # audit_checks_output.txt:448
     ),
     welch = NULL
+  ),
+  # S4a (asserted above) adds here the Levene df2 and the median-based row
+  S4a = list(
+    data = "survey_data", dv = "life_satisfaction", group = "education",
+    weights = "w_wide",
+    desc = list(),
+    levene = list(mean = c("45.255", "3", "4110", ".000"),     # weights_parity_output.txt:918
+                  median = c("32.501", "3", "4110", ".000")),  # weights_parity_output.txt:919
+    anova = list(),
+    welch = NULL
   )
 )
 
@@ -1611,4 +1621,8 @@ test_that("SPSS 32 S9a: unweighted ONEWAY with Levene (k = 4) and Welch", {
 
 test_that("SPSS 32 X7: weighted ONEWAY (integer weights) Levene and ANOVA", {
   assert_oneway32("X7")
+})
+
+test_that("SPSS 32 S4a: weighted Levene df2 and the median-based Levene test", {
+  assert_oneway32("S4a")
 })

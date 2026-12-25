@@ -517,3 +517,36 @@ test_that("SPSS 32 G4: Kendall's tau-b with heavily tied variables", {
     assert_spss_printed(row$n, s[5], paste(lab, "N"))
   }
 })
+
+
+# =============================================================================
+# SPSS 32 S7: correlations under WEIGHT BY w_wide (weights_parity_output.txt)
+# =============================================================================
+# Every off-diagonal coefficient, Sig. (2-tailed) and N, and the N of the
+# diagonal (pairwise deletion).
+assert_cor32 <- function(res, coef_col, ref, diag_n, label) {
+  r <- res$correlations
+  for (s in ref) {
+    row <- r[(r$var1 == s[1] & r$var2 == s[2]) | (r$var1 == s[2] & r$var2 == s[1]), ]
+    expect_equal(nrow(row), 1L)
+    lab <- sprintf("%s %s x %s", label, s[1], s[2])
+    assert_spss_printed(row[[coef_col]], s[3], paste(lab, coef_col))
+    assert_spss_printed(row$p_value, s[4], paste(lab, "Sig."), what = "p_value")
+    assert_spss_printed(row$n, s[5], paste(lab, "N"))
+  }
+  for (v in names(diag_n)) {
+    assert_spss_printed(res$n_obs[v, v], diag_n[[v]], paste(label, "N", v))
+  }
+}
+
+test_that("SPSS 32 S7b: weighted Kendall's tau-b (rounded case weights)", {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  res <- suppressWarnings(kendall_tau(d, age, income, life_satisfaction, weights = w_wide))
+  assert_cor32(res, "tau", list(
+    c("age", "income", ".005", ".681", "3720"),                      # weights_parity_output.txt:2116-2120
+    c("age", "life_satisfaction", "-.010", ".385", "4116"),          # weights_parity_output.txt:2116-2120
+    c("income", "life_satisfaction", ".353", ".000", "3596")),       # weights_parity_output.txt:2121-2125
+    c(age = "4250", income = "3720", life_satisfaction = "4116"),    # weights_parity_output.txt:2120, 2125, 2130
+    "S7b Kendall")
+})

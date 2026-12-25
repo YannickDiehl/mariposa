@@ -254,3 +254,23 @@ test_that("Edge case: fewer than 2 variables triggers error", {
     regexp = "at least"
   )
 })
+
+
+# =============================================================================
+# SPSS 32 S3d: NPAR TESTS /FRIEDMAN under WEIGHT BY w_wide
+# =============================================================================
+# weights_parity_output.txt:705-714, each case weight rounded (NPAR TESTS).
+test_that("SPSS 32 S3d: weighted Friedman (rounded case weights)", {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  res <- suppressWarnings(friedman_test(d, trust_government, trust_media,
+                                        trust_science, weights = w_wide))$results
+  mr <- res$mean_ranks[[1]]
+  assert_spss_printed(mr$trust_government, "1.81", "S3d mean rank trust_government")  # :705
+  assert_spss_printed(mr$trust_media, "1.68", "S3d mean rank trust_media")            # :706
+  assert_spss_printed(mr$trust_science, "2.51", "S3d mean rank trust_science")        # :707
+  assert_spss_printed(res$n, "3630", "S3d N")                                         # :711
+  assert_spss_printed(res$chi_squared, "1701.781", "S3d Chi-Square")                  # :712
+  assert_spss_printed(res$df, "2", "S3d df")                                          # :713
+  assert_spss_printed(res$p_value, ".000", "S3d Asymp. Sig.", what = "p_value")      # :714
+})

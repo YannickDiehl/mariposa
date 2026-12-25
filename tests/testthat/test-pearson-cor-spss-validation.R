@@ -238,3 +238,36 @@ test_that("Edge case: 2 variables produces 2x2 matrix with off-diagonal = SPSS r
               tier = "display", precision = 3,
               label = "2-var edge case: r")
 })
+
+
+# =============================================================================
+# SPSS 32 S7: correlations under WEIGHT BY w_wide (weights_parity_output.txt)
+# =============================================================================
+# Every off-diagonal coefficient, Sig. (2-tailed) and N, and the N of the
+# diagonal (pairwise deletion).
+assert_cor32 <- function(res, coef_col, ref, diag_n, label) {
+  r <- res$correlations
+  for (s in ref) {
+    row <- r[(r$var1 == s[1] & r$var2 == s[2]) | (r$var1 == s[2] & r$var2 == s[1]), ]
+    expect_equal(nrow(row), 1L)
+    lab <- sprintf("%s %s x %s", label, s[1], s[2])
+    assert_spss_printed(row[[coef_col]], s[3], paste(lab, coef_col))
+    assert_spss_printed(row$p_value, s[4], paste(lab, "Sig."), what = "p_value")
+    assert_spss_printed(row$n, s[5], paste(lab, "N"))
+  }
+  for (v in names(diag_n)) {
+    assert_spss_printed(res$n_obs[v, v], diag_n[[v]], paste(label, "N", v))
+  }
+}
+
+test_that("SPSS 32 S7a: weighted Pearson correlations (frequency weights)", {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  res <- pearson_cor(d, age, income, life_satisfaction, weights = w_wide)
+  assert_cor32(res, "correlation", list(
+    c("age", "income", "-.007", ".671", "3723"),                     # weights_parity_output.txt:2053-2056
+    c("age", "life_satisfaction", "-.017", ".266", "4114"),          # weights_parity_output.txt:2053-2056
+    c("income", "life_satisfaction", ".449", ".000", "3597")),       # weights_parity_output.txt:2057-2060
+    c(age = "4250", income = "3723", life_satisfaction = "4114"),    # weights_parity_output.txt:2056, 2060, 2064
+    "S7a")
+})

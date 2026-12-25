@@ -345,3 +345,41 @@ test_that("Test 4c: describe life_satisfaction weighted, grouped by region — m
                            "life_satisfaction", "4c: life_sat weighted",
                            is_weighted = TRUE)
 })
+
+
+# =============================================================================
+# SPSS 32 under WEIGHT BY w_wide (weights_parity_output.txt S1a, S1c)
+# =============================================================================
+# w_wide = 0.35 + (id %% 10) * 0.30 (0.35-3.05) separates the weighted N
+# (sum of weights, printed rounded) from the number of cases. Every value
+# of FREQUENCIES age /STATISTICS (S1a) and DESCRIPTIVES age income (S1c),
+# and the control run DESCRIPTIVES w_wide w_rnd (unweighted N and mean).
+# Not computed by describe(): Sum (control run) and "Valid N (listwise)".
+test_that("SPSS 32 S1a/S1c: describe() under WEIGHT BY w_wide", {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  d$w_rnd <- floor(d$w_wide + 0.5)
+  r <- describe(d, age, income, weights = w_wide, show = "all")$results
+  ref <- list(
+    # weights_parity_output.txt:74-82 (FREQUENCIES age)
+    S1a = c(age_N = "4250", age_Mean = "50.5240", age_SE = ".25969",
+            age_Median = "50.0000", age_SD = "16.92953", age_Variance = "286.609",
+            age_Skewness = ".167", age_Kurtosis = "-.373"),
+    # weights_parity_output.txt:166-167 (DESCRIPTIVES: N, Minimum, Maximum, Mean, SD)
+    S1c = c(age_N = "4250", age_Min = "18.00", age_Max = "95.00",
+            age_Mean = "50.5240", age_SD = "16.92953",
+            income_N = "3723", income_Min = "800.00", income_Max = "8000.00",
+            income_Mean = "3771.0289", income_SD = "1444.53811")
+  )
+  for (sec in names(ref)) {
+    for (col in names(ref[[sec]])) {
+      assert_spss_printed(r[[col]], ref[[sec]][[col]], paste(sec, col))
+    }
+  }
+  # weights_parity_output.txt:37-38 (control run, unweighted: N, Mean)
+  rc <- describe(d, w_wide, w_rnd, show = "all")$results
+  for (v in c("w_wide", "w_rnd")) {
+    assert_spss_printed(rc[[paste0(v, "_N")]], "2500", paste("control", v, "N"))
+    assert_spss_printed(rc[[paste0(v, "_Mean")]], "1.7000", paste("control", v, "Mean"))
+  }
+})

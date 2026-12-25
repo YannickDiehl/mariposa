@@ -938,6 +938,17 @@ spss_lm32 <- list(
       income = c(".000", ".000", ".445", "22.164", ".000", ".000", ".000", "1.000", "1.000"),
       trust_government = c("-.002", ".020", "-.002", "-.117", ".907", "-.041", ".037",
                            "1.000", "1.000"))
+  ),
+  S6a = list(
+    formula = life_satisfaction ~ age + income, weights = "w_wide",
+    cite = "weights_parity_output.txt:1588, 1594-1596, 1608-1612",
+    model = c(".449", ".201", ".201", "1.030"),
+    anova = list(ss = c("960.583", "3813.274", "4773.857"), df = c("2", "3594", "3596"),
+                 ms = c("480.292", "1.061"), F = "452.655", p = ".000"),
+    coefs = list(
+      "(Intercept)" = c("2.291", ".071", "", "32.283", ".000", "2.152", "2.430", "", ""),
+      age = c(".000", ".001", "-.003", "-.209", ".835", "-.002", ".002", "1.000", "1.000"),
+      income = c(".000", ".000", ".449", "30.084", ".000", ".000", ".000", "1.000", "1.000"))
   )
 )
 
@@ -1010,4 +1021,8 @@ test_that("SPSS 32 G2: weighted regression with education dummies", {
 
 test_that("SPSS 32 G3: regression with three predictors", {
   assert_lm32("G3")
+})
+
+test_that("SPSS 32 S6a: regression under WEIGHT BY w_wide", {
+  assert_lm32("S6a")
 })

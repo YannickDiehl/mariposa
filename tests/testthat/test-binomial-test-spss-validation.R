@@ -302,3 +302,22 @@ test_that("Test 4b: weighted high_life_sat, grouped by region — matches SPSS",
                      sprintf("4b: weighted high_life_sat [%s]", rg))
   }
 })
+
+
+# =============================================================================
+# SPSS 32 S3e: NPAR TESTS /BINOMIAL (.50)=female under WEIGHT BY w_wide
+# =============================================================================
+# weights_parity_output.txt:751-753, each case weight rounded (NPAR TESTS).
+test_that("SPSS 32 S3e: weighted binomial test (rounded case weights)", {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  d$female <- as.numeric(d$gender == "Female")
+  res <- suppressWarnings(binomial_test(d, female, weights = w_wide))$results
+  expect_identical(as.character(res$cat1_name), "1")      # Group 1 = 1.00
+  ref <- c(n1 = "2203", obs_prop1 = ".52", test_prop = ".50",   # :751
+           n2 = "2047", obs_prop2 = ".48",                       # :752
+           n_total = "4250")                                     # :753
+  for (k in names(ref)) assert_spss_printed(res[[k]], ref[[k]], paste("S3e", k))
+  assert_spss_printed(res$obs_prop1 + res$obs_prop2, "1.00", "S3e total proportion")  # :753
+  assert_spss_printed(res$p_value, ".017", "S3e Exact Sig. (2-tailed)", what = "p_value")  # :751
+})

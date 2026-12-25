@@ -248,6 +248,16 @@ spss_freq32 <- list(
                 c("5", "666", "26.5", "27.3", "100.0")),            # reference_gaps_output.txt:399
     valid_total = c("2437", "96.8"),                                # reference_gaps_output.txt:400
     missing = c("79", "3.2"), total = "2516"                        # reference_gaps_output.txt:401-402
+  ),
+  S1b_education = list(
+    var = "education", weights = "w_wide",
+    stats = c(valid = "4250", missing = "0"),                       # weights_parity_output.txt:112
+    rows = list(c("Basic Secondary", "1457", "34.3", "34.3", "34.3"),        # weights_parity_output.txt:118
+                c("Intermediate Secondary", "1045", "24.6", "24.6", "58.9"), # weights_parity_output.txt:119
+                c("Academic Secondary", "1076", "25.3", "25.3", "84.2"),     # weights_parity_output.txt:121
+                c("University", "672", "15.8", "15.8", "100.0")),            # weights_parity_output.txt:122
+    valid_total = c("4250", "100.0"),                               # weights_parity_output.txt:123
+    missing = NULL, total = "4250"
   )
 )
 
@@ -293,4 +303,8 @@ assert_freq32 <- function(id) {
 test_that("SPSS 32 S9e: weighted frequency tables with Statistics N", {
   assert_freq32("S9e_education")
   assert_freq32("S9e_life_satisfaction")
+})
+
+test_that("SPSS 32 S1b: frequency table under WEIGHT BY w_wide", {
+  assert_freq32("S1b_education")
 })

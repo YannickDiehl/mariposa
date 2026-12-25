@@ -332,3 +332,29 @@ test_that("Edge case: missing values reduce total N exactly by the NAs", {
   assert_spss_count(red$results$n_total, base$results$n_total - 10L,
                     label = "missing-value edge case: total N reduction by 10")
 })
+
+
+# =============================================================================
+# SPSS 32 S3b: NPAR TESTS /K-W under WEIGHT BY w_wide
+# =============================================================================
+# weights_parity_output.txt:602-613, each case weight rounded (NPAR TESTS).
+test_that("SPSS 32 S3b: weighted Kruskal-Wallis (rounded case weights)", {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  r <- suppressWarnings(kruskal_wallis(d, life_satisfaction, group = education,
+                                       weights = w_wide))
+  res <- r$results
+  gs <- res$group_stats[[1]]
+  ref <- list(c("Basic Secondary", "1408", "1663.21"),        # weights_parity_output.txt:602
+              c("Intermediate Secondary", "1020", "2153.34"), # weights_parity_output.txt:603
+              c("Academic Secondary", "1044", "2241.95"),     # weights_parity_output.txt:604
+              c("University", "644", "2475.13"))              # weights_parity_output.txt:605
+  for (s in ref) {
+    assert_spss_printed(gs[[s[1]]]$n, s[2], paste("S3b N", s[1]))
+    assert_spss_printed(gs[[s[1]]]$rank_mean, s[3], paste("S3b mean rank", s[1]))
+  }
+  assert_spss_printed(res$n_total, "4116", "S3b N total")                  # :606
+  assert_spss_printed(res$H, "284.964", "S3b Kruskal-Wallis H")            # :611
+  assert_spss_printed(res$df, "3", "S3b df")                               # :612
+  assert_spss_printed(res$p_value, ".000", "S3b Asymp. Sig.", what = "p_value")  # :613
+})

@@ -419,3 +419,23 @@ test_that("exact = TRUE with case weights equals the replicated cases", {
     expect_equal(rw[[cl]], ru[[cl]], tolerance = 1e-12)
   }
 })
+
+
+# =============================================================================
+# SPSS 32 S3c: NPAR TESTS /WILCOXON under WEIGHT BY w_wide
+# =============================================================================
+# weights_parity_output.txt:653-666, each case weight rounded (NPAR TESTS).
+test_that("SPSS 32 S3c: weighted Wilcoxon signed-rank (rounded case weights)", {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  res <- suppressWarnings(wilcoxon_test(d, trust_government, trust_media,
+                                        weights = w_wide))$results
+  ref <- c(n_neg = "1618", mean_rank_neg = "1512.12", sum_rank_neg = "2446610.00",  # :653
+           n_pos = "1297", mean_rank_pos = "1390.49", sum_rank_pos = "1803460.00",  # :654
+           n_ties = "860",                                                          # :655
+           n_total = "3775",                                                        # :656
+           Z = "-7.232")                                                            # :665
+  for (k in names(ref)) assert_spss_printed(res[[k]], ref[[k]], paste("S3c", k))
+  assert_spss_printed(res$p_value, ".000", "S3c Asymp. Sig.", what = "p_value")  # :666
+  expect_identical(res$z_based_on, "positive ranks")                           # :668
+})

@@ -1410,7 +1410,10 @@ test_that("S2d: valid N is the total of the rounded cells (4251 of 4250)", {
 # Spec of a table: rows / cols, optional split (SPLIT FILE) and by (third
 # TABLES variable, the inner layer) variables, weights.
 xt32_tables <- list(
-  S9d = list(row = "gender", col = "region")
+  S9d = list(row = "gender", col = "region"),
+  S2a = list(row = "education", col = "gender", weights = "w_wide"),
+  S2c = list(row = "gender", col = "region", weights = "sampling_weight"),
+  S2d = list(row = "gender", col = "region", weights = "w_wide")
 )
 
 # test, layer ("" = no layer; "East", "East/Male", "East/Total"), table,
@@ -1422,7 +1425,27 @@ xt32_stats <- list(
   c("S9d", "", "chisq", "N of Valid Cases", "2500"),                    # reference_gaps_output.txt:336
   c("S9d", "", "sym", "Phi", ".013", ".519"),                           # reference_gaps_output.txt:344
   c("S9d", "", "sym", "Cramer's V", ".013", ".519"),                    # reference_gaps_output.txt:345
-  c("S9d", "", "sym", "N of Valid Cases", "2500")                       # reference_gaps_output.txt:346
+  c("S9d", "", "sym", "N of Valid Cases", "2500"),                      # reference_gaps_output.txt:346
+  c("S2a", "", "chisq", "Pearson Chi-Square", "5.045", "3", ".169"),    # weights_parity_output.txt:245
+  c("S2a", "", "chisq", "N of Valid Cases", "4250"),                    # weights_parity_output.txt:248
+  c("S2a", "", "sym", "Phi", ".034", ".169"),                           # weights_parity_output.txt:256
+  c("S2a", "", "sym", "Cramer's V", ".034", ".169"),                    # weights_parity_output.txt:257
+  c("S2a", "", "sym", "Gamma", "-.018", ".023", "-.788", ".431"),       # weights_parity_output.txt:258
+  c("S2a", "", "sym", "N of Valid Cases", "4250"),                      # weights_parity_output.txt:260
+  c("S2c", "", "chisq", "Pearson Chi-Square", ".548", "1", ".459"),     # weights_parity_output.txt:408
+  c("S2c", "", "chisq", "Continuity Correction", ".477", "1", ".490"),  # weights_parity_output.txt:410
+  c("S2c", "", "chisq", "Fisher's Exact Test", ".487", ".245"),         # weights_parity_output.txt:414
+  c("S2c", "", "chisq", "N of Valid Cases", "2516"),                    # weights_parity_output.txt:418
+  c("S2c", "", "sym", "Phi", ".015", ".459"),                           # weights_parity_output.txt:426
+  c("S2c", "", "sym", "Cramer's V", ".015", ".459"),                    # weights_parity_output.txt:427
+  c("S2c", "", "sym", "N of Valid Cases", "2516"),                      # weights_parity_output.txt:428
+  c("S2d", "", "chisq", "Pearson Chi-Square", "1.898", "1", ".168"),    # weights_parity_output.txt:498
+  c("S2d", "", "chisq", "Continuity Correction", "1.794", "1", ".180"), # weights_parity_output.txt:500
+  c("S2d", "", "chisq", "Fisher's Exact Test", ".177", ".090"),         # weights_parity_output.txt:504
+  c("S2d", "", "chisq", "N of Valid Cases", "4251"),                    # weights_parity_output.txt:508
+  c("S2d", "", "sym", "Phi", ".021", ".168"),                           # weights_parity_output.txt:516
+  c("S2d", "", "sym", "Cramer's V", ".021", ".168"),                    # weights_parity_output.txt:517
+  c("S2d", "", "sym", "N of Valid Cases", "4251")                       # weights_parity_output.txt:518
 )
 
 xt32_data <- function() {
@@ -1553,4 +1576,30 @@ test_that("SPSS 32 S9d: cells with expected counts and adjusted residuals", {
                 label = sprintf("S9d expected column total %d", k))
   }
   assert_spss_count(r$total, 2500, label = "S9d total")
+})
+
+test_that("SPSS 32 S2a/S2c: weighted cells and percentages (/COUNT ROUND CELL)", {
+  d <- xt32_data()
+  # weights_parity_output.txt:210 (Case Processing Summary), 216-240
+  r <- crosstab(d, education, gender, weights = w_wide, percentages = "all")
+  assert_spss_printed(r$n_valid, "4250", "[S2a] valid N")
+  assert_spss_printed(r$n_missing, "0", "[S2a] missing N")
+  assert_spss_printed(r$n_total, "4250", "[S2a] total N")
+  assert_xt_cells(r, list(
+    count = c(694, 764, 1458, 482, 563, 1045, 546, 529, 1075, 318, 354, 672,
+              2040, 2210, 4250),
+    row_pct = c(47.6, 52.4, 46.1, 53.9, 50.8, 49.2, 47.3, 52.7, 48.0, 52.0),
+    col_pct = c(34.0, 34.6, 34.3, 23.6, 25.5, 24.6, 26.8, 23.9, 25.3,
+                15.6, 16.0, 15.8),
+    total_pct = c(16.3, 18.0, 34.3, 11.3, 13.2, 24.6, 12.8, 12.4, 25.3,
+                  7.5, 8.3, 15.8, 48.0, 52.0)
+  ), "[S2a]")
+  # weights_parity_output.txt:390-401 (counts asserted above in S2c/G1)
+  r <- crosstab(d, gender, region, weights = sampling_weight, percentages = "all")
+  assert_xt_cells(r, list(
+    count = c(249, 945, 1194, 260, 1062, 1322, 509, 2007, 2516),
+    row_pct = c(20.9, 79.1, 19.7, 80.3, 20.2, 79.8),
+    col_pct = c(48.9, 47.1, 47.5, 51.1, 52.9, 52.5),
+    total_pct = c(9.9, 37.6, 47.5, 10.3, 42.2, 52.5, 20.2, 79.8)
+  ), "[S2c]")
 })

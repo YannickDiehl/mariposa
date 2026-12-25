@@ -247,3 +247,31 @@ test_that("Test 4: weighted chisq_gof education by region — matches SPSS", {
                       "4: weighted education by region",
                       spss_values$grouped_freq_education)
 })
+
+
+# =============================================================================
+# SPSS 32 S3f: NPAR TESTS /CHISQUARE=education /EXPECTED=EQUAL, WEIGHT BY w_wide
+# =============================================================================
+# weights_parity_output.txt:791-802, each case weight rounded (NPAR TESTS).
+test_that("SPSS 32 S3f: weighted chi-square goodness of fit (rounded case weights)", {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  r <- suppressWarnings(chisq_gof(d, education, weights = w_wide))
+  f <- r$frequencies
+  ref <- list(c("Basic Secondary", "1459", "1062.5", "396.5"),         # :791
+              c("Intermediate Secondary", "1038", "1062.5", "-24.5"),  # :792
+              c("Academic Secondary", "1084", "1062.5", "21.5"),       # :793
+              c("University", "669", "1062.5", "-393.5"))              # :794
+  for (s in ref) {
+    x <- f[as.character(f$category) == s[1], ]
+    expect_equal(nrow(x), 1L)
+    assert_spss_printed(x$observed, s[2], paste("S3f observed", s[1]))
+    assert_spss_printed(x$expected, s[3], paste("S3f expected", s[1]))
+    assert_spss_printed(x$residual, s[4], paste("S3f residual", s[1]))
+  }
+  res <- r$results
+  assert_spss_printed(res$n, "4250", "S3f Total")                                # :795
+  assert_spss_printed(res$chi_squared, "294.698", "S3f Chi-Square")              # :800
+  assert_spss_printed(res$df, "3", "S3f df")                                     # :801
+  assert_spss_printed(res$p_value, ".000", "S3f Asymp. Sig.", what = "p_value") # :802
+})

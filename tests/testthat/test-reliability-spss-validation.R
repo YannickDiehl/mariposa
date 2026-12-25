@@ -734,3 +734,26 @@ test_that("Omega check data: item statistics and item-total statistics", {
                             spss_omega_tables$check_weighted,
                             "omega_check weighted", weighted = TRUE)
 })
+
+
+# =============================================================================
+# SPSS 32 S8b: RELIABILITY under WEIGHT BY w_wide (weights_parity_output.txt)
+# =============================================================================
+test_that("SPSS 32 S8b: weighted alpha and item-total statistics (w_wide)", {
+  d <- survey_data
+  d$w_wide <- 0.35 + (d$id %% 10) * 0.30
+  r <- reliability(d, trust_government, trust_media, trust_science, weights = w_wide)
+  assert_spss_printed(r$weighted_n, "3625.45", "S8b valid N")      # weights_parity_output.txt:2238
+  assert_spss_printed(r$alpha, ".025", "S8b Cronbach's alpha")     # weights_parity_output.txt:2247
+  assert_spss_count(r$n_items, 3, label = "S8b N of items")         # weights_parity_output.txt:2247
+  ref <- rbind(c("6.06", "2.404", ".016", ".005"),   # weights_parity_output.txt:2253
+               c("6.26", "2.428", ".013", ".014"),   # weights_parity_output.txt:2255
+               c("5.06", "2.712", ".007", ".029"))   # weights_parity_output.txt:2257
+  it <- r$item_total
+  cols <- c("scale_mean_if_deleted", "scale_var_if_deleted",
+            "corrected_item_total_r", "alpha_if_deleted")
+  for (i in 1:3) for (k in 1:4) {
+    assert_spss_printed(it[[cols[k]]][i], ref[i, k],
+                        sprintf("S8b %s %s", it$item[i], cols[k]))
+  }
+})
