@@ -1413,7 +1413,35 @@ xt32_tables <- list(
   S9d = list(row = "gender", col = "region"),
   S2a = list(row = "education", col = "gender", weights = "w_wide"),
   S2c = list(row = "gender", col = "region", weights = "sampling_weight"),
-  S2d = list(row = "gender", col = "region", weights = "w_wide")
+  S2d = list(row = "gender", col = "region", weights = "w_wide"),
+  # crosstab_output.txt (crosstab_validation.sps); weights = sampling_weight
+  "1.1" = list(row = "gender", col = "region"),
+  "1.2" = list(row = "education", col = "employment"),
+  "1.3" = list(row = "life_satisfaction", col = "gender", by = "region"),
+  "1.4" = list(row = "life_satisfaction", col = "region", by = "gender"),
+  "2.1" = list(row = "gender", col = "region", weights = "sampling_weight"),
+  "2.2" = list(row = "education", col = "employment", weights = "sampling_weight"),
+  "2.3" = list(row = "life_satisfaction", col = "gender", by = "region",
+               weights = "sampling_weight"),
+  "2.4" = list(row = "life_satisfaction", col = "region", by = "gender",
+               weights = "sampling_weight"),
+  "3.1" = list(row = "gender", col = "education", split = "region"),
+  "3.2" = list(row = "life_satisfaction", col = "gender", split = "region"),
+  "3.3" = list(row = "education", col = "employment", split = "region", by = "gender"),
+  "4.1" = list(row = "gender", col = "education", split = "region",
+               weights = "sampling_weight"),
+  "4.2" = list(row = "life_satisfaction", col = "gender", split = "region",
+               weights = "sampling_weight"),
+  "4.3" = list(row = "education", col = "employment", split = "region", by = "gender",
+               weights = "sampling_weight"),
+  "5.1" = list(row = "income", col = "life_satisfaction"),
+  "5.3" = list(row = "political_orientation", col = "life_satisfaction"),
+  "6.1" = list(row = "political_orientation", col = "region", by = "gender"),
+  "6.2" = list(row = "political_orientation", col = "gender", by = "region"),
+  "6.3" = list(row = "political_orientation", col = "region", by = "gender",
+               weights = "sampling_weight"),
+  "6.4" = list(row = "political_orientation", col = "gender", by = "region",
+               weights = "sampling_weight")
 )
 
 # test, layer ("" = no layer; "East", "East/Male", "East/Total"), table,
@@ -1445,7 +1473,271 @@ xt32_stats <- list(
   c("S2d", "", "chisq", "N of Valid Cases", "4251"),                    # weights_parity_output.txt:508
   c("S2d", "", "sym", "Phi", ".021", ".168"),                           # weights_parity_output.txt:516
   c("S2d", "", "sym", "Cramer's V", ".021", ".168"),                    # weights_parity_output.txt:517
-  c("S2d", "", "sym", "N of Valid Cases", "4251")                       # weights_parity_output.txt:518
+  c("S2d", "", "sym", "N of Valid Cases", "4251"),                      # weights_parity_output.txt:518
+  c("1.1", "", "chisq", "Pearson Chi-Square", ".415", "1", ".519"),  # crosstab_output.txt:35
+  c("1.1", "", "chisq", "Continuity Correction", ".353", "1", ".553"),  # crosstab_output.txt:36
+  c("1.1", "", "chisq", "Fisher's Exact Test", ".544", ".276"),  # crosstab_output.txt:38
+  c("1.1", "", "chisq", "N of Valid Cases", "2500"),  # crosstab_output.txt:40
+  c("1.1", "", "sym", "Phi", ".013", ".519"),  # crosstab_output.txt:63
+  c("1.1", "", "sym", "Cramer's V", ".013", ".519"),  # crosstab_output.txt:64
+  c("1.1", "", "sym", "Kendall's tau-b", ".013", ".020", ".644", ".520"),  # crosstab_output.txt:65
+  c("1.1", "", "sym", "Gamma", ".033", ".051", ".644", ".520"),  # crosstab_output.txt:67
+  c("1.1", "", "sym", "Spearman Correlation", ".013", ".020", ".644", ".520"),  # crosstab_output.txt:68
+  c("1.1", "", "sym", "Pearson's R", ".013", ".020", ".644", ".520"),  # crosstab_output.txt:69
+  c("1.1", "", "sym", "N of Valid Cases", "2500"),  # crosstab_output.txt:70
+  c("1.2", "", "chisq", "Pearson Chi-Square", "125.867", "12", ".000"),  # crosstab_output.txt:124
+  c("1.2", "", "chisq", "N of Valid Cases", "2500"),  # crosstab_output.txt:127
+  c("1.2", "", "sym", "Phi", ".224", ".000"),  # crosstab_output.txt:149
+  c("1.2", "", "sym", "Cramer's V", ".130", ".000"),  # crosstab_output.txt:150
+  c("1.2", "", "sym", "Kendall's tau-b", "-.041", ".018", "-2.321", ".020"),  # crosstab_output.txt:151
+  c("1.2", "", "sym", "Gamma", "-.065", ".028", "-2.321", ".020"),  # crosstab_output.txt:153
+  c("1.2", "", "sym", "N of Valid Cases", "2500"),  # crosstab_output.txt:154
+  c("1.3", "East", "chisq", "Pearson Chi-Square", ".970", "4", ".914"),  # crosstab_output.txt:205
+  c("1.3", "East", "chisq", "N of Valid Cases", "465"),  # crosstab_output.txt:208
+  c("1.3", "West", "chisq", "Pearson Chi-Square", "6.300", "4", ".178"),  # crosstab_output.txt:209
+  c("1.3", "West", "chisq", "N of Valid Cases", "1956"),  # crosstab_output.txt:212
+  c("1.3", "Total", "chisq", "Pearson Chi-Square", "3.677", "4", ".451"),  # crosstab_output.txt:213
+  c("1.3", "Total", "chisq", "N of Valid Cases", "2421"),  # crosstab_output.txt:216
+  c("1.3", "East", "sym", "Phi", ".046", ".914"),  # crosstab_output.txt:224
+  c("1.3", "East", "sym", "Cramer's V", ".046", ".914"),  # crosstab_output.txt:225
+  c("1.3", "East", "sym", "Gamma Zero-Order", "-.045", ".068", "-.659", ".510"),  # crosstab_output.txt:226
+  c("1.3", "East", "sym", "N of Valid Cases", "465"),  # crosstab_output.txt:227
+  c("1.3", "West", "sym", "Phi", ".057", ".178"),  # crosstab_output.txt:228
+  c("1.3", "West", "sym", "Cramer's V", ".057", ".178"),  # crosstab_output.txt:229
+  c("1.3", "West", "sym", "Gamma Zero-Order", ".049", ".034", "1.447", ".148"),  # crosstab_output.txt:230
+  c("1.3", "West", "sym", "N of Valid Cases", "1956"),  # crosstab_output.txt:231
+  c("1.3", "Total", "sym", "Phi", ".039", ".451"),  # crosstab_output.txt:232
+  c("1.3", "Total", "sym", "Cramer's V", ".039", ".451"),  # crosstab_output.txt:233
+  c("1.3", "Total", "sym", "Gamma Zero-Order", ".030", ".030", ".988", ".323"),  # crosstab_output.txt:234
+  c("1.3", "Total", "sym", "N of Valid Cases", "2421"),  # crosstab_output.txt:236
+  c("1.4", "Male", "chisq", "Pearson Chi-Square", "4.142", "4", ".387"),  # crosstab_output.txt:287
+  c("1.4", "Male", "chisq", "N of Valid Cases", "1149"),  # crosstab_output.txt:290
+  c("1.4", "Female", "chisq", "Pearson Chi-Square", "3.963", "4", ".411"),  # crosstab_output.txt:291
+  c("1.4", "Female", "chisq", "N of Valid Cases", "1272"),  # crosstab_output.txt:294
+  c("1.4", "Total", "chisq", "Pearson Chi-Square", "4.525", "4", ".340"),  # crosstab_output.txt:295
+  c("1.4", "Total", "chisq", "N of Valid Cases", "2421"),  # crosstab_output.txt:298
+  c("1.4", "Male", "sym", "Phi", ".060", ".387"),  # crosstab_output.txt:306
+  c("1.4", "Male", "sym", "Cramer's V", ".060", ".387"),  # crosstab_output.txt:307
+  c("1.4", "Male", "sym", "Gamma Zero-Order", "-.054", ".056", "-.971", ".332"),  # crosstab_output.txt:308
+  c("1.4", "Male", "sym", "N of Valid Cases", "1149"),  # crosstab_output.txt:309
+  c("1.4", "Female", "sym", "Phi", ".056", ".411"),  # crosstab_output.txt:310
+  c("1.4", "Female", "sym", "Cramer's V", ".056", ".411"),  # crosstab_output.txt:311
+  c("1.4", "Female", "sym", "Gamma Zero-Order", ".038", ".054", ".707", ".480"),  # crosstab_output.txt:312
+  c("1.4", "Female", "sym", "N of Valid Cases", "1272"),  # crosstab_output.txt:313
+  c("1.4", "Total", "sym", "Phi", ".043", ".340"),  # crosstab_output.txt:314
+  c("1.4", "Total", "sym", "Cramer's V", ".043", ".340"),  # crosstab_output.txt:315
+  c("1.4", "Total", "sym", "Gamma Zero-Order", "-.006", ".039", "-.165", ".869"),  # crosstab_output.txt:316
+  c("1.4", "Total", "sym", "N of Valid Cases", "2421"),  # crosstab_output.txt:318
+  c("2.1", "", "chisq", "Pearson Chi-Square", ".548", "1", ".459"),  # crosstab_output.txt:365
+  c("2.1", "", "chisq", "Continuity Correction", ".477", "1", ".490"),  # crosstab_output.txt:366
+  c("2.1", "", "chisq", "Fisher's Exact Test", ".487", ".245"),  # crosstab_output.txt:368
+  c("2.1", "", "chisq", "N of Valid Cases", "2516"),  # crosstab_output.txt:370
+  c("2.1", "", "sym", "Phi", ".015", ".459"),  # crosstab_output.txt:393
+  c("2.1", "", "sym", "Cramer's V", ".015", ".459"),  # crosstab_output.txt:394
+  c("2.1", "", "sym", "Kendall's tau-b", ".015", ".020", ".739", ".460"),  # crosstab_output.txt:395
+  c("2.1", "", "sym", "Gamma", ".037", ".050", ".739", ".460"),  # crosstab_output.txt:397
+  c("2.1", "", "sym", "Spearman Correlation", ".015", ".020", ".740", ".459"),  # crosstab_output.txt:398
+  c("2.1", "", "sym", "Pearson's R", ".015", ".020", ".740", ".459"),  # crosstab_output.txt:399
+  c("2.1", "", "sym", "N of Valid Cases", "2516"),  # crosstab_output.txt:400
+  c("2.2", "", "chisq", "Pearson Chi-Square", "130.696", "12", ".000"),  # crosstab_output.txt:454
+  c("2.2", "", "chisq", "N of Valid Cases", "2518"),  # crosstab_output.txt:457
+  c("2.2", "", "sym", "Phi", ".228", ".000"),  # crosstab_output.txt:479
+  c("2.2", "", "sym", "Cramer's V", ".132", ".000"),  # crosstab_output.txt:480
+  c("2.2", "", "sym", "Kendall's tau-b", "-.039", ".018", "-2.212", ".027"),  # crosstab_output.txt:481
+  c("2.2", "", "sym", "Gamma", "-.062", ".028", "-2.212", ".027"),  # crosstab_output.txt:483
+  c("2.2", "", "sym", "N of Valid Cases", "2518"),  # crosstab_output.txt:484
+  c("2.3", "East", "chisq", "Pearson Chi-Square", "1.265", "4", ".867"),  # crosstab_output.txt:535
+  c("2.3", "East", "chisq", "N of Valid Cases", "489"),  # crosstab_output.txt:538
+  c("2.3", "West", "chisq", "Pearson Chi-Square", "6.187", "4", ".186"),  # crosstab_output.txt:539
+  c("2.3", "West", "chisq", "N of Valid Cases", "1950"),  # crosstab_output.txt:542
+  c("2.3", "Total", "chisq", "Pearson Chi-Square", "3.527", "4", ".474"),  # crosstab_output.txt:543
+  c("2.3", "Total", "chisq", "N of Valid Cases", "2439"),  # crosstab_output.txt:546
+  c("2.3", "East", "sym", "Phi", ".051", ".867"),  # crosstab_output.txt:554
+  c("2.3", "East", "sym", "Cramer's V", ".051", ".867"),  # crosstab_output.txt:555
+  c("2.3", "East", "sym", "Gamma Zero-Order", "-.046", ".067", "-.693", ".488"),  # crosstab_output.txt:556
+  c("2.3", "East", "sym", "N of Valid Cases", "489"),  # crosstab_output.txt:557
+  c("2.3", "West", "sym", "Phi", ".056", ".186"),  # crosstab_output.txt:558
+  c("2.3", "West", "sym", "Cramer's V", ".056", ".186"),  # crosstab_output.txt:559
+  c("2.3", "West", "sym", "Gamma Zero-Order", ".053", ".034", "1.587", ".113"),  # crosstab_output.txt:560
+  c("2.3", "West", "sym", "N of Valid Cases", "1950"),  # crosstab_output.txt:561
+  c("2.3", "Total", "sym", "Phi", ".038", ".474"),  # crosstab_output.txt:562
+  c("2.3", "Total", "sym", "Cramer's V", ".038", ".474"),  # crosstab_output.txt:563
+  c("2.3", "Total", "sym", "Gamma Zero-Order", ".032", ".030", "1.079", ".280"),  # crosstab_output.txt:564
+  c("2.3", "Total", "sym", "N of Valid Cases", "2439"),  # crosstab_output.txt:566
+  c("2.4", "Male", "chisq", "Pearson Chi-Square", "5.042", "4", ".283"),  # crosstab_output.txt:617
+  c("2.4", "Male", "chisq", "N of Valid Cases", "1152"),  # crosstab_output.txt:620
+  c("2.4", "Female", "chisq", "Pearson Chi-Square", "3.387", "4", ".495"),  # crosstab_output.txt:621
+  c("2.4", "Female", "chisq", "N of Valid Cases", "1287"),  # crosstab_output.txt:624
+  c("2.4", "Total", "chisq", "Pearson Chi-Square", "4.573", "4", ".334"),  # crosstab_output.txt:625
+  c("2.4", "Total", "chisq", "N of Valid Cases", "2439"),  # crosstab_output.txt:628
+  c("2.4", "Male", "sym", "Phi", ".066", ".283"),  # crosstab_output.txt:636
+  c("2.4", "Male", "sym", "Cramer's V", ".066", ".283"),  # crosstab_output.txt:637
+  c("2.4", "Male", "sym", "Gamma Zero-Order", "-.064", ".055", "-1.175", ".240"),  # crosstab_output.txt:638
+  c("2.4", "Male", "sym", "N of Valid Cases", "1152"),  # crosstab_output.txt:639
+  c("2.4", "Female", "sym", "Phi", ".051", ".495"),  # crosstab_output.txt:640
+  c("2.4", "Female", "sym", "Cramer's V", ".051", ".495"),  # crosstab_output.txt:641
+  c("2.4", "Female", "sym", "Gamma Zero-Order", ".034", ".053", ".638", ".523"),  # crosstab_output.txt:642
+  c("2.4", "Female", "sym", "N of Valid Cases", "1287"),  # crosstab_output.txt:643
+  c("2.4", "Total", "sym", "Phi", ".043", ".334"),  # crosstab_output.txt:644
+  c("2.4", "Total", "sym", "Cramer's V", ".043", ".334"),  # crosstab_output.txt:645
+  c("2.4", "Total", "sym", "Gamma Zero-Order", "-.014", ".038", "-.357", ".721"),  # crosstab_output.txt:646
+  c("2.4", "Total", "sym", "N of Valid Cases", "2439"),  # crosstab_output.txt:648
+  c("3.1", "East", "chisq", "Pearson Chi-Square", ".448", "3", ".930"),  # crosstab_output.txt:698
+  c("3.1", "East", "chisq", "N of Valid Cases", "485"),  # crosstab_output.txt:701
+  c("3.1", "West", "chisq", "Pearson Chi-Square", "3.471", "3", ".325"),  # crosstab_output.txt:702
+  c("3.1", "West", "chisq", "N of Valid Cases", "2015"),  # crosstab_output.txt:705
+  c("3.1", "East", "sym", "Phi", ".030", ".930"),  # crosstab_output.txt:712
+  c("3.1", "East", "sym", "Cramer's V", ".030", ".930"),  # crosstab_output.txt:713
+  c("3.1", "East", "sym", "Gamma", "-.006", ".069", "-.088", ".930"),  # crosstab_output.txt:714
+  c("3.1", "East", "sym", "N of Valid Cases", "485"),  # crosstab_output.txt:715
+  c("3.1", "West", "sym", "Phi", ".042", ".325"),  # crosstab_output.txt:716
+  c("3.1", "West", "sym", "Cramer's V", ".042", ".325"),  # crosstab_output.txt:717
+  c("3.1", "West", "sym", "Gamma", "-.009", ".034", "-.273", ".785"),  # crosstab_output.txt:718
+  c("3.1", "West", "sym", "N of Valid Cases", "2015"),  # crosstab_output.txt:719
+  c("3.2", "East", "chisq", "Pearson Chi-Square", ".970", "4", ".914"),  # crosstab_output.txt:770
+  c("3.2", "East", "chisq", "N of Valid Cases", "465"),  # crosstab_output.txt:773
+  c("3.2", "West", "chisq", "Pearson Chi-Square", "6.300", "4", ".178"),  # crosstab_output.txt:774
+  c("3.2", "West", "chisq", "N of Valid Cases", "1956"),  # crosstab_output.txt:777
+  c("3.2", "East", "sym", "Phi", ".046", ".914"),  # crosstab_output.txt:796
+  c("3.2", "East", "sym", "Cramer's V", ".046", ".914"),  # crosstab_output.txt:797
+  c("3.2", "East", "sym", "Gamma", "-.045", ".068", "-.659", ".510"),  # crosstab_output.txt:798
+  c("3.2", "East", "sym", "N of Valid Cases", "465"),  # crosstab_output.txt:799
+  c("3.2", "West", "sym", "Phi", ".057", ".178"),  # crosstab_output.txt:800
+  c("3.2", "West", "sym", "Cramer's V", ".057", ".178"),  # crosstab_output.txt:801
+  c("3.2", "West", "sym", "Gamma", ".049", ".034", "1.447", ".148"),  # crosstab_output.txt:802
+  c("3.2", "West", "sym", "N of Valid Cases", "1956"),  # crosstab_output.txt:803
+  c("3.3", "East/Male", "chisq", "Pearson Chi-Square", "28.123", "12", ".005"),  # crosstab_output.txt:878
+  c("3.3", "East/Male", "chisq", "N of Valid Cases", "238"),  # crosstab_output.txt:881
+  c("3.3", "East/Female", "chisq", "Pearson Chi-Square", "12.565", "12", ".401"),  # crosstab_output.txt:882
+  c("3.3", "East/Female", "chisq", "N of Valid Cases", "247"),  # crosstab_output.txt:885
+  c("3.3", "East/Total", "chisq", "Pearson Chi-Square", "30.883", "12", ".002"),  # crosstab_output.txt:886
+  c("3.3", "East/Total", "chisq", "N of Valid Cases", "485"),  # crosstab_output.txt:889
+  c("3.3", "West/Male", "chisq", "Pearson Chi-Square", "46.512", "12", ".000"),  # crosstab_output.txt:890
+  c("3.3", "West/Male", "chisq", "N of Valid Cases", "956"),  # crosstab_output.txt:893
+  c("3.3", "West/Female", "chisq", "Pearson Chi-Square", "74.029", "12", ".000"),  # crosstab_output.txt:894
+  c("3.3", "West/Female", "chisq", "N of Valid Cases", "1059"),  # crosstab_output.txt:897
+  c("3.3", "West/Total", "chisq", "Pearson Chi-Square", "110.424", "12", ".000"),  # crosstab_output.txt:898
+  c("3.3", "West/Total", "chisq", "N of Valid Cases", "2015"),  # crosstab_output.txt:901
+  c("3.3", "East/Male", "sym", "Phi", ".344", ".005"),  # crosstab_output.txt:912
+  c("3.3", "East/Male", "sym", "Cramer's V", ".198", ".005"),  # crosstab_output.txt:913
+  c("3.3", "East/Male", "sym", "N of Valid Cases", "238"),  # crosstab_output.txt:914
+  c("3.3", "East/Female", "sym", "Phi", ".226", ".401"),  # crosstab_output.txt:915
+  c("3.3", "East/Female", "sym", "Cramer's V", ".130", ".401"),  # crosstab_output.txt:916
+  c("3.3", "East/Female", "sym", "N of Valid Cases", "247"),  # crosstab_output.txt:917
+  c("3.3", "East/Total", "sym", "Phi", ".252", ".002"),  # crosstab_output.txt:918
+  c("3.3", "East/Total", "sym", "Cramer's V", ".146", ".002"),  # crosstab_output.txt:919
+  c("3.3", "East/Total", "sym", "N of Valid Cases", "485"),  # crosstab_output.txt:920
+  c("3.3", "West/Male", "sym", "Phi", ".221", ".000"),  # crosstab_output.txt:921
+  c("3.3", "West/Male", "sym", "Cramer's V", ".127", ".000"),  # crosstab_output.txt:922
+  c("3.3", "West/Male", "sym", "N of Valid Cases", "956"),  # crosstab_output.txt:923
+  c("3.3", "West/Female", "sym", "Phi", ".264", ".000"),  # crosstab_output.txt:924
+  c("3.3", "West/Female", "sym", "Cramer's V", ".153", ".000"),  # crosstab_output.txt:925
+  c("3.3", "West/Female", "sym", "N of Valid Cases", "1059"),  # crosstab_output.txt:926
+  c("3.3", "West/Total", "sym", "Phi", ".234", ".000"),  # crosstab_output.txt:927
+  c("3.3", "West/Total", "sym", "Cramer's V", ".135", ".000"),  # crosstab_output.txt:928
+  c("3.3", "West/Total", "sym", "N of Valid Cases", "2015"),  # crosstab_output.txt:929
+  c("4.1", "East", "chisq", "Pearson Chi-Square", ".694", "3", ".875"),  # crosstab_output.txt:968
+  c("4.1", "East", "chisq", "N of Valid Cases", "509"),  # crosstab_output.txt:971
+  c("4.1", "West", "chisq", "Pearson Chi-Square", "4.176", "3", ".243"),  # crosstab_output.txt:972
+  c("4.1", "West", "chisq", "N of Valid Cases", "2007"),  # crosstab_output.txt:975
+  c("4.1", "East", "sym", "Phi", ".037", ".875"),  # crosstab_output.txt:982
+  c("4.1", "East", "sym", "Cramer's V", ".037", ".875"),  # crosstab_output.txt:983
+  c("4.1", "East", "sym", "Gamma", "-.026", ".067", "-.392", ".695"),  # crosstab_output.txt:984
+  c("4.1", "East", "sym", "N of Valid Cases", "509"),  # crosstab_output.txt:985
+  c("4.1", "West", "sym", "Phi", ".046", ".243"),  # crosstab_output.txt:986
+  c("4.1", "West", "sym", "Cramer's V", ".046", ".243"),  # crosstab_output.txt:987
+  c("4.1", "West", "sym", "Gamma", "-.009", ".034", "-.255", ".799"),  # crosstab_output.txt:988
+  c("4.1", "West", "sym", "N of Valid Cases", "2007"),  # crosstab_output.txt:989
+  c("4.2", "East", "chisq", "Pearson Chi-Square", "1.265", "4", ".867"),  # crosstab_output.txt:1040
+  c("4.2", "East", "chisq", "N of Valid Cases", "489"),  # crosstab_output.txt:1043
+  c("4.2", "West", "chisq", "Pearson Chi-Square", "6.187", "4", ".186"),  # crosstab_output.txt:1044
+  c("4.2", "West", "chisq", "N of Valid Cases", "1950"),  # crosstab_output.txt:1047
+  c("4.2", "East", "sym", "Phi", ".051", ".867"),  # crosstab_output.txt:1066
+  c("4.2", "East", "sym", "Cramer's V", ".051", ".867"),  # crosstab_output.txt:1067
+  c("4.2", "East", "sym", "Gamma", "-.046", ".067", "-.693", ".488"),  # crosstab_output.txt:1068
+  c("4.2", "East", "sym", "N of Valid Cases", "489"),  # crosstab_output.txt:1069
+  c("4.2", "West", "sym", "Phi", ".056", ".186"),  # crosstab_output.txt:1070
+  c("4.2", "West", "sym", "Cramer's V", ".056", ".186"),  # crosstab_output.txt:1071
+  c("4.2", "West", "sym", "Gamma", ".053", ".034", "1.587", ".113"),  # crosstab_output.txt:1072
+  c("4.2", "West", "sym", "N of Valid Cases", "1950"),  # crosstab_output.txt:1073
+  c("4.3", "East/Male", "chisq", "Pearson Chi-Square", "28.540", "12", ".005"),  # crosstab_output.txt:1148
+  c("4.3", "East/Male", "chisq", "N of Valid Cases", "250"),  # crosstab_output.txt:1151
+  c("4.3", "East/Female", "chisq", "Pearson Chi-Square", "12.947", "12", ".373"),  # crosstab_output.txt:1152
+  c("4.3", "East/Female", "chisq", "N of Valid Cases", "257"),  # crosstab_output.txt:1155
+  c("4.3", "East/Total", "chisq", "Pearson Chi-Square", "30.961", "12", ".002"),  # crosstab_output.txt:1156
+  c("4.3", "East/Total", "chisq", "N of Valid Cases", "507"),  # crosstab_output.txt:1159
+  c("4.3", "West/Male", "chisq", "Pearson Chi-Square", "46.998", "12", ".000"),  # crosstab_output.txt:1160
+  c("4.3", "West/Male", "chisq", "N of Valid Cases", "947"),  # crosstab_output.txt:1163
+  c("4.3", "West/Female", "chisq", "Pearson Chi-Square", "77.977", "12", ".000"),  # crosstab_output.txt:1164
+  c("4.3", "West/Female", "chisq", "N of Valid Cases", "1061"),  # crosstab_output.txt:1167
+  c("4.3", "West/Total", "chisq", "Pearson Chi-Square", "113.496", "12", ".000"),  # crosstab_output.txt:1168
+  c("4.3", "West/Total", "chisq", "N of Valid Cases", "2008"),  # crosstab_output.txt:1171
+  c("4.3", "East/Male", "sym", "Phi", ".338", ".005"),  # crosstab_output.txt:1182
+  c("4.3", "East/Male", "sym", "Cramer's V", ".195", ".005"),  # crosstab_output.txt:1183
+  c("4.3", "East/Male", "sym", "N of Valid Cases", "250"),  # crosstab_output.txt:1184
+  c("4.3", "East/Female", "sym", "Phi", ".224", ".373"),  # crosstab_output.txt:1185
+  c("4.3", "East/Female", "sym", "Cramer's V", ".130", ".373"),  # crosstab_output.txt:1186
+  c("4.3", "East/Female", "sym", "N of Valid Cases", "257"),  # crosstab_output.txt:1187
+  c("4.3", "East/Total", "sym", "Phi", ".247", ".002"),  # crosstab_output.txt:1188
+  c("4.3", "East/Total", "sym", "Cramer's V", ".143", ".002"),  # crosstab_output.txt:1189
+  c("4.3", "East/Total", "sym", "N of Valid Cases", "507"),  # crosstab_output.txt:1190
+  c("4.3", "West/Male", "sym", "Phi", ".223", ".000"),  # crosstab_output.txt:1191
+  c("4.3", "West/Male", "sym", "Cramer's V", ".129", ".000"),  # crosstab_output.txt:1192
+  c("4.3", "West/Male", "sym", "N of Valid Cases", "947"),  # crosstab_output.txt:1193
+  c("4.3", "West/Female", "sym", "Phi", ".271", ".000"),  # crosstab_output.txt:1194
+  c("4.3", "West/Female", "sym", "Cramer's V", ".157", ".000"),  # crosstab_output.txt:1195
+  c("4.3", "West/Female", "sym", "N of Valid Cases", "1061"),  # crosstab_output.txt:1196
+  c("4.3", "West/Total", "sym", "Phi", ".238", ".000"),  # crosstab_output.txt:1197
+  c("4.3", "West/Total", "sym", "Cramer's V", ".137", ".000"),  # crosstab_output.txt:1198
+  c("4.3", "West/Total", "sym", "N of Valid Cases", "2008"),  # crosstab_output.txt:1199
+  c("5.1", "", "chisq", "Pearson Chi-Square", "1240.208", "288", ".000"),  # crosstab_output.txt:1436
+  c("5.1", "", "chisq", "N of Valid Cases", "2115"),  # crosstab_output.txt:1439
+  c("5.1", "", "sym", "Phi", ".766", ".000"),  # crosstab_output.txt:1445
+  c("5.1", "", "sym", "Cramer's V", ".383", ".000"),  # crosstab_output.txt:1446
+  c("5.1", "", "sym", "Gamma", ".411", ".016", "24.282", ".000"),  # crosstab_output.txt:1447
+  c("5.1", "", "sym", "N of Valid Cases", "2115"),  # crosstab_output.txt:1448
+  c("5.3", "", "chisq", "Pearson Chi-Square", "12.720", "16", ".693"),  # crosstab_output.txt:1484
+  c("5.3", "", "chisq", "N of Valid Cases", "2228"),  # crosstab_output.txt:1487
+  c("5.3", "", "sym", "Phi", ".076", ".693"),  # crosstab_output.txt:1493
+  c("5.3", "", "sym", "Cramer's V", ".038", ".693"),  # crosstab_output.txt:1494
+  c("5.3", "", "sym", "Gamma", "-.005", ".023", "-.212", ".832"),  # crosstab_output.txt:1495
+  c("5.3", "", "sym", "N of Valid Cases", "2228"),  # crosstab_output.txt:1496
+  c("6.1", "Male", "sym", "Phi", ".048", ".645"),  # crosstab_output.txt:1549
+  c("6.1", "Male", "sym", "Cramer's V", ".048", ".645"),  # crosstab_output.txt:1550
+  c("6.1", "Male", "sym", "N of Valid Cases", "1101"),  # crosstab_output.txt:1551
+  c("6.1", "Female", "sym", "Phi", ".087", ".060"),  # crosstab_output.txt:1552
+  c("6.1", "Female", "sym", "Cramer's V", ".087", ".060"),  # crosstab_output.txt:1553
+  c("6.1", "Female", "sym", "N of Valid Cases", "1198"),  # crosstab_output.txt:1554
+  c("6.1", "Total", "sym", "Phi", ".029", ".756"),  # crosstab_output.txt:1555
+  c("6.1", "Total", "sym", "Cramer's V", ".029", ".756"),  # crosstab_output.txt:1556
+  c("6.1", "Total", "sym", "N of Valid Cases", "2299"),  # crosstab_output.txt:1557
+  c("6.2", "East", "sym", "Phi", ".146", ".051"),  # crosstab_output.txt:1606
+  c("6.2", "East", "sym", "Cramer's V", ".146", ".051"),  # crosstab_output.txt:1607
+  c("6.2", "East", "sym", "N of Valid Cases", "443"),  # crosstab_output.txt:1608
+  c("6.2", "West", "sym", "Phi", ".013", ".989"),  # crosstab_output.txt:1609
+  c("6.2", "West", "sym", "Cramer's V", ".013", ".989"),  # crosstab_output.txt:1610
+  c("6.2", "West", "sym", "N of Valid Cases", "1856"),  # crosstab_output.txt:1611
+  c("6.2", "Total", "sym", "Phi", ".020", ".924"),  # crosstab_output.txt:1612
+  c("6.2", "Total", "sym", "Cramer's V", ".020", ".924"),  # crosstab_output.txt:1613
+  c("6.2", "Total", "sym", "N of Valid Cases", "2299"),  # crosstab_output.txt:1614
+  c("6.3", "Male", "sym", "Phi", ".052", ".557"),  # crosstab_output.txt:1663
+  c("6.3", "Male", "sym", "Cramer's V", ".052", ".557"),  # crosstab_output.txt:1664
+  c("6.3", "Male", "sym", "N of Valid Cases", "1100"),  # crosstab_output.txt:1665
+  c("6.3", "Female", "sym", "Phi", ".093", ".032"),  # crosstab_output.txt:1666
+  c("6.3", "Female", "sym", "Cramer's V", ".093", ".032"),  # crosstab_output.txt:1667
+  c("6.3", "Female", "sym", "N of Valid Cases", "1215"),  # crosstab_output.txt:1668
+  c("6.3", "Total", "sym", "Phi", ".030", ".725"),  # crosstab_output.txt:1669
+  c("6.3", "Total", "sym", "Cramer's V", ".030", ".725"),  # crosstab_output.txt:1670
+  c("6.3", "Total", "sym", "N of Valid Cases", "2315"),  # crosstab_output.txt:1671
+  c("6.4", "East", "sym", "Phi", ".152", ".030"),  # crosstab_output.txt:1720
+  c("6.4", "East", "sym", "Cramer's V", ".152", ".030"),  # crosstab_output.txt:1721
+  c("6.4", "East", "sym", "N of Valid Cases", "466"),  # crosstab_output.txt:1722
+  c("6.4", "West", "sym", "Phi", ".017", ".969"),  # crosstab_output.txt:1723
+  c("6.4", "West", "sym", "Cramer's V", ".017", ".969"),  # crosstab_output.txt:1724
+  c("6.4", "West", "sym", "N of Valid Cases", "1849"),  # crosstab_output.txt:1725
+  c("6.4", "Total", "sym", "Phi", ".019", ".930"),  # crosstab_output.txt:1726
+  c("6.4", "Total", "sym", "Cramer's V", ".019", ".930"),  # crosstab_output.txt:1727
+  c("6.4", "Total", "sym", "N of Valid Cases", "2315")   # crosstab_output.txt:1728
 )
 
 xt32_data <- function() {
@@ -1602,4 +1894,30 @@ test_that("SPSS 32 S2a/S2c: weighted cells and percentages (/COUNT ROUND CELL)",
     col_pct = c(48.9, 47.1, 47.5, 51.1, 52.9, 52.5),
     total_pct = c(9.9, 37.6, 47.5, 10.3, 42.2, 52.5, 20.2, 79.8)
   ), "[S2c]")
+})
+
+test_that("SPSS 32 Tests 1.1/2.1: standardized and adjusted residuals", {
+  # Standardized Residual = (O - E) / sqrt(E): chi_square()$residuals;
+  # Adjusted Residual: crosstab()$adj_residuals. Rows Male, Female;
+  # columns East, West.
+  ref <- list(
+    "1.1" = list(weights = NULL,
+                 sres = rbind(c(.4, -.2), c(-.4, .2)),    # crosstab_output.txt:16, 24
+                 ares = rbind(c(.6, -.6), c(-.6, .6))),   # crosstab_output.txt:17, 25
+    "2.1" = list(weights = "sampling_weight",
+                 sres = rbind(c(.5, -.2), c(-.5, .2)),    # crosstab_output.txt:346, 354
+                 ares = rbind(c(.7, -.7), c(-.7, .7)))    # crosstab_output.txt:347, 355
+  )
+  for (id in names(ref)) {
+    spec <- list(row = "gender", col = "region", weights = ref[[id]]$weights)
+    d <- xt32_data()
+    sres <- xt32_call(chi_square, d, spec)$results$residuals[[1]]
+    ares <- xt32_call(crosstab, d, spec)$adj_residuals
+    for (i in 1:2) for (j in 1:2) {
+      assert_spss(unclass(sres)[i, j], ref[[id]]$sres[i, j], tier = "display", precision = 1,
+                  label = sprintf("[%s] standardized residual [%d,%d]", id, i, j))
+      assert_spss(unclass(ares)[i, j], ref[[id]]$ares[i, j], tier = "display", precision = 1,
+                  label = sprintf("[%s] adjusted residual [%d,%d]", id, i, j))
+    }
+  }
 })
