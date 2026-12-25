@@ -41,7 +41,12 @@ VIF per model term)? (Default: TRUE)}
 \item{...}{Additional arguments (not used).}
 }
 \value{
-A \code{summary.linear_regression} object.
+A \code{summary.linear_regression} object. For an ungrouped
+model it also inherits from \code{summary.lm} and carries its fields
+(\code{coefficients} matrix, \code{r.squared}, \code{adj.r.squared},
+\code{sigma}, \code{df}, \code{fstatistic}, \code{cov.unscaled}), so
+packages that read \code{summary(model)} work with it. For weighted
+models these fields hold the values that \code{summary()} prints.
 }
 \description{
 Creates a summary object that produces detailed output when printed,

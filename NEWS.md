@@ -260,6 +260,15 @@
   `model.frame()` and `broom::augment()` no longer contain an internal
   `(mustart)` column.
 
+* `summary()` of `linear_regression()` and `logistic_regression()` results
+  also carries the fields of `summary.lm()` and `summary.glm()`: the
+  coefficients matrix, R-squared, sigma, df, the F statistic and the
+  dispersion. Packages that read them now work with mariposa models,
+  among them parameters, performance, report, sjPlot (`tab_model()`,
+  `plot_model()`), effectsize, car (`Anova()`) and ggeffects. Likelihood-ratio
+  tests with `anova(model1, model2)` and `predict(se.fit = TRUE)` for
+  logistic models no longer fail. The printed output is unchanged.
+
 # mariposa 0.7.5
 
 This release brings the weighted non-parametric tests and rank correlations

@@ -33,7 +33,11 @@
 \item{...}{Additional arguments (not used).}
 }
 \value{
-A \code{summary.logistic_regression} object.
+A \code{summary.logistic_regression} object. For an ungrouped
+model it also inherits from \code{summary.glm} and carries its fields
+(\code{coefficients} matrix, \code{dispersion}, \code{df},
+\code{cov.unscaled}, \code{deviance}, ...), so packages that read
+\code{summary(model)} work with it.
 }
 \description{
 Creates a summary object that produces detailed output when printed,

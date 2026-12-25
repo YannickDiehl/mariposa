@@ -1134,7 +1134,12 @@ print.linear_regression <- function(x, digits = 3, ...) {
 #'   (Mean, SD, N for the dependent and predictor variables)? (Default: TRUE)
 #' @param digits Number of decimal places for formatting (Default: 3).
 #' @param ... Additional arguments (not used).
-#' @return A \code{summary.linear_regression} object.
+#' @return A \code{summary.linear_regression} object. For an ungrouped
+#'   model it also inherits from \code{summary.lm} and carries its fields
+#'   (\code{coefficients} matrix, \code{r.squared}, \code{adj.r.squared},
+#'   \code{sigma}, \code{df}, \code{fstatistic}, \code{cov.unscaled}), so
+#'   packages that read \code{summary(model)} work with it. For weighted
+#'   models these fields hold the values that \code{summary()} prints.
 #'
 #' @examples
 #' result <- linear_regression(survey_data, life_satisfaction ~ age + trust_government)
@@ -1152,7 +1157,7 @@ summary.linear_regression <- function(object, model_summary = TRUE,
                                        collinearity = TRUE,
                                        descriptives = TRUE,
                                        digits = 3, ...) {
-  build_summary_object(
+  out <- build_summary_object(
     object     = object,
     show       = list(model_summary = model_summary,
                       anova_table   = anova_table,
@@ -1163,6 +1168,51 @@ summary.linear_regression <- function(object, model_summary = TRUE,
     digits     = digits,
     class_name = "summary.linear_regression"
   )
+  .add_summary_lm_fields(out, object)
+}
+
+
+#' Give a regression summary the fields of stats::summary.lm()
+#'
+#' Packages that work with fitted models (parameters, performance, report,
+#' sjPlot, effectsize, car, ggeffects, lmtest) call summary(model) and read
+#' the fields of summary.lm: the coefficients matrix, r.squared,
+#' adj.r.squared, sigma, df, fstatistic, cov.unscaled. The summary object
+#' keeps mariposa's printed output (its class comes first) and carries these
+#' fields as well. Weighted models get the values of the SPSS
+#' frequency-weight fit printed by summary(): standard errors, t, p and the
+#' residual df with sum(w) - rank, sigma, adjusted R^2 and F.
+#' Grouped and pairwise results have no single lm and are left as they are.
+#' @noRd
+.add_summary_lm_fields <- function(out, object) {
+  if (isTRUE(object$is_grouped) || !inherits(object, "lm")) return(out)
+  s <- summary(.lr_strip_class(object))
+  fw <- object$spss_weights
+  ms <- object$model_summary
+  if (!is.null(fw)) {
+    cf <- s$coefficients
+    se <- cf[, "Std. Error"] * fw$sigma / s$sigma
+    tv <- cf[, "Estimate"] / se
+    cf[, "Std. Error"] <- se
+    cf[, "t value"] <- tv
+    cf[, "Pr(>|t|)"] <- 2 * stats::pt(abs(tv), df = fw$df_residual,
+                                      lower.tail = FALSE)
+    s$coefficients <- cf
+    s$sigma <- fw$sigma
+    s$df[2] <- fw$df_residual
+  }
+  if (!is.null(ms)) {
+    s$r.squared <- ms$R_squared
+    s$adj.r.squared <- ms$adj_R_squared
+  }
+  if (!is.null(s$fstatistic) && !is.null(object$anova_table)) {
+    s$fstatistic <- c(value = object$anova_table$F_statistic[1],
+                      numdf = object$anova_table$df[1],
+                      dendf = object$anova_table$df[2])
+  }
+  for (nm in names(s)) out[nm] <- list(s[[nm]])
+  class(out) <- c(class(out), "summary.lm")
+  out
 }
 
 

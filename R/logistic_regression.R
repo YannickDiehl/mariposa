@@ -868,7 +868,11 @@ print.logistic_regression <- function(x, digits = 3, ...) {
 #' @param coefficients Logical. Show coefficients table? (Default: TRUE)
 #' @param digits Number of decimal places for formatting (Default: 3).
 #' @param ... Additional arguments (not used).
-#' @return A \code{summary.logistic_regression} object.
+#' @return A \code{summary.logistic_regression} object. For an ungrouped
+#'   model it also inherits from \code{summary.glm} and carries its fields
+#'   (\code{coefficients} matrix, \code{dispersion}, \code{df},
+#'   \code{cov.unscaled}, \code{deviance}, ...), so packages that read
+#'   \code{summary(model)} work with it.
 #'
 #' @examples
 #' survey_data$high_satisfaction <- ifelse(survey_data$life_satisfaction >= 4, 1, 0)
@@ -885,7 +889,7 @@ summary.logistic_regression <- function(object, omnibus_test = TRUE,
                                          classification = TRUE,
                                          coefficients = TRUE,
                                          digits = 3, ...) {
-  build_summary_object(
+  out <- build_summary_object(
     object     = object,
     show       = list(omnibus_test    = omnibus_test,
                       model_summary   = model_summary,
@@ -895,6 +899,24 @@ summary.logistic_regression <- function(object, omnibus_test = TRUE,
     digits     = digits,
     class_name = "summary.logistic_regression"
   )
+  .add_summary_glm_fields(out, object)
+}
+
+
+#' Give a logistic regression summary the fields of stats::summary.glm()
+#'
+#' As .add_summary_lm_fields() for linear models: the coefficients matrix
+#' (Estimate, Std. Error, z value, Pr(>|z|)), dispersion (1), df,
+#' cov.unscaled, cov.scaled, deviance, aic and the null deviance, read by
+#' predict(se.fit = TRUE), parameters, performance, report, sjPlot,
+#' effectsize, car and ggeffects. Grouped results are left as they are.
+#' @noRd
+.add_summary_glm_fields <- function(out, object) {
+  if (isTRUE(object$is_grouped) || !inherits(object, "glm")) return(out)
+  s <- .glm_quiet_weights(summary(.glr_strip_class(object)))
+  for (nm in names(s)) out[nm] <- list(s[[nm]])
+  class(out) <- c(class(out), "summary.glm")
+  out
 }
 
 
