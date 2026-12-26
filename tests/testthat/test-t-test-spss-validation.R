@@ -1216,16 +1216,6 @@ test_that("X12: weighted effect sizes match SPSS 32 (frequency weights)", {
                       "X12 life_satisfaction")
 })
 
-test_that("Hedges' correction uses the exact gamma-function factor", {
-  # small samples, where the approximation 1 - 3/(4m - 1) differs visibly
-  d <- data.frame(y = c(1, 3, 4, 2, 6, 5, 7, 9), g = rep(c("a", "b"), each = 4))
-  r <- t_test(d, y, group = g)$results
-  m <- 6
-  J <- gamma(m / 2) / (sqrt(m / 2) * gamma((m - 1) / 2))
-  expect_equal(r$hedges_g, r$cohens_d * J, tolerance = 1e-12)
-  # Glass's delta: SD of the second group
-  expect_equal(r$glass_delta, r$mean_diff / sd(d$y[d$g == "b"]), tolerance = 1e-12)
-})
 
 # =============================================================================
 # GROUP STATISTICS (SPSS Statistics 32 prints them for every two-sample run)

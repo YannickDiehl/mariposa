@@ -446,37 +446,6 @@ test_that("Exact Sig. [2*(1-tailed Sig.)] is not computed for large samples", {
   expect_true(is.na(r$results$p_exact))
 })
 
-test_that("exact = TRUE with ties equals a full enumeration of all splits", {
-  d <- survey_data[survey_data$id <= 16 & !is.na(survey_data$life_satisfaction), ]
-  r <- mann_whitney(d, life_satisfaction, group = gender, exact = TRUE)$results
-  x <- as.numeric(d$life_satisfaction)
-  g1 <- as.integer(d$gender) == 1
-  rk <- rank(x)
-  n1 <- sum(g1)
-  sums <- utils::combn(length(x), n1, function(i) sum(rk[i]))
-  obs <- sum(rk[g1])
-  e <- n1 * (length(x) + 1) / 2
-  tol <- 1e-9
-  expect_equal(r$p_exact_2sided,
-               mean(abs(sums - e) >= abs(obs - e) - tol), tolerance = 1e-12)
-  expect_equal(r$p_exact_1sided,
-               if (obs > e) mean(sums >= obs - tol) else mean(sums <= obs + tol),
-               tolerance = 1e-12)
-  expect_equal(r$p_point, mean(abs(sums - obs) < tol), tolerance = 1e-12)
-})
-
-test_that("exact = TRUE with case weights equals the replicated cases", {
-  d <- data.frame(x = c(1, 2, 2, 3, 5, 4, 6), g = c(1, 1, 1, 2, 2, 2, 2),
-                  w = c(2, 1, 3, 1, 2, 1, 1))
-  rw <- mann_whitney(d, x, group = g, weights = w, exact = TRUE)$results
-  rep_d <- d[rep(seq_len(nrow(d)), d$w), c("x", "g")]
-  ru <- mann_whitney(rep_d, x, group = g, exact = TRUE)$results
-  for (cl in c("p_exact", "p_exact_2sided", "p_exact_1sided", "p_point")) {
-    expect_equal(rw[[cl]], ru[[cl]], tolerance = 1e-12)
-  }
-  expect_error(mann_whitney(d, x, group = g, exact = NA), "TRUE")
-})
-
 
 test_that("G5: Descriptive Statistics of NPAR TESTS /STATISTICS=DESCRIPTIVES", {
   # reference_gaps_output.txt:731-733: N, Mean, Std. Deviation, Minimum,

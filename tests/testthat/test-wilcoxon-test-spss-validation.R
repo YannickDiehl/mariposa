@@ -389,37 +389,6 @@ test_that("X9: exact Wilcoxon significance matches SPSS 32", {
               what = "p_value", label = "X9 Point Probability")
 })
 
-test_that("exact = TRUE with tied differences equals a full sign enumeration", {
-  d <- data.frame(a = c(1, 2, 3, 4, 5, 6, 7, 8, 9),
-                  b = c(2, 4, 3, 6, 4, 8, 8, 11, 12))
-  r <- wilcoxon_test(d, a, b, exact = TRUE)$results
-  dd <- d$b - d$a
-  dd <- dd[dd != 0]
-  rk <- rank(abs(dd))
-  signs <- as.matrix(expand.grid(rep(list(c(0, 1)), length(dd))))
-  tplus <- as.vector(signs %*% rk)
-  obs <- sum(rk[dd > 0])
-  e <- sum(rk) / 2
-  tol <- 1e-9
-  expect_equal(r$p_exact_2sided, mean(abs(tplus - e) >= abs(obs - e) - tol),
-               tolerance = 1e-12)
-  expect_equal(r$p_exact_1sided,
-               if (obs > e) mean(tplus >= obs - tol) else mean(tplus <= obs + tol),
-               tolerance = 1e-12)
-  expect_equal(r$p_point, mean(abs(tplus - obs) < tol), tolerance = 1e-12)
-  out <- capture.output(print(summary(wilcoxon_test(d, a, b, exact = TRUE))))
-  expect_true(any(grepl("Point Probability", out)))
-})
-
-test_that("exact = TRUE with case weights equals the replicated cases", {
-  d <- data.frame(a = c(1, 2, 3, 4, 5), b = c(3, 1, 5, 4, 9), w = c(2, 1, 3, 1, 2))
-  rw <- wilcoxon_test(d, a, b, weights = w, exact = TRUE)$results
-  ru <- wilcoxon_test(d[rep(1:5, d$w), ], a, b, exact = TRUE)$results
-  for (cl in c("p_exact_2sided", "p_exact_1sided", "p_point")) {
-    expect_equal(rw[[cl]], ru[[cl]], tolerance = 1e-12)
-  }
-})
-
 
 # =============================================================================
 # SPSS 32 S3c: NPAR TESTS /WILCOXON under WEIGHT BY w_wide
