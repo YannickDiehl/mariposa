@@ -1,0 +1,2738 @@
+﻿=== GLM REPEATED MEASURES ONE-WAY UNWEIGHTED ===
+
+General Linear Model
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/longitudinal_data_wide.sav
+Warnings
+
+ The HOMOGENEITY specification in the PRINT subcommand will be ignored because there are no between-subjects factors. 
+
+Within-Subjects Factors
+Measure MEASURE_1 
+
+ time Dependent Variable 
+ 1    score_T1           
+ 2    score_T2           
+ 3    score_T3           
+ 4    score_T4           
+
+Descriptive Statistics
+
+                         Mean    Std. Deviation N  
+ Outcome score at Time 1 25.9317 3.64428        75 
+ Outcome score at Time 2 27.2115 3.37582        75 
+ Outcome score at Time 3 28.1702 3.24720        75 
+ Outcome score at Time 4 29.2914 3.58692        75 
+
+Multivariate Tests(a)
+
+ Effect                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(b) 
+ time   Pillai's Trace     .489  22.943(c) 3.000         72.000   .000 .489                68.830             1.000             
+        Wilks' Lambda      .511  22.943(c) 3.000         72.000   .000 .489                68.830             1.000             
+        Hotelling's Trace  .956  22.943(c) 3.000         72.000   .000 .489                68.830             1.000             
+        Roy's Largest Root .956  22.943(c) 3.000         72.000   .000 .489                68.830             1.000             
+a Design: Intercept  Within Subjects Design: time
+b Computed using alpha = .05
+c Exact statistic
+
+Mauchly's Test of Sphericity(a)
+Measure MEASURE_1 
+
+ Within Subjects Mauchly's Approx.    df Sig. Epsilon(b)                                 
+ Effect          W         Chi-Square         Greenhouse-Geisser Huynh-Feldt Lower-bound 
+ time            .515      48.203     5  .000 .716               .738        .333        
+Tests the null hypothesis that the error covariance matrix of the orthonormalized transformed dependent variables is proportional to an identity matrix.
+a Design: Intercept  Within Subjects Design: time
+b May be used to adjust the degrees of freedom for the averaged tests of significance. Corrected tests are displayed in the Tests of Within-Subjects Effects table.
+
+Tests of Within-Subjects Effects
+Measure MEASURE_1 
+
+ Source                         Type III Sum of Squares df      Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Sphericity Assumed 458.242                 3       152.747     39.340 .000 .347                118.021            1.000             
+             Greenhouse-Geisser 458.242                 2.147   213.398     39.340 .000 .347                84.478             1.000             
+             Huynh-Feldt        458.242                 2.214   207.014     39.340 .000 .347                87.083             1.000             
+             Lower-bound        458.242                 1.000   458.242     39.340 .000 .347                39.340             1.000             
+ Error(time) Sphericity Assumed 861.960                 222     3.883                                                                            
+             Greenhouse-Geisser 861.960                 158.904 5.424                                                                            
+             Huynh-Feldt        861.960                 163.805 5.262                                                                            
+             Lower-bound        861.960                 74.000  11.648                                                                           
+a Computed using alpha = .05
+
+Tests of Within-Subjects Contrasts
+Measure MEASURE_1 
+
+ Source      time      Type III Sum of Squares df Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Linear    456.894                 1  456.894     64.211 .000 .465                64.211             1.000             
+             Quadratic .471                    1  .471        .159   .691 .002                .159               .068              
+             Cubic     .877                    1  .877        .558   .457 .007                .558               .114              
+ Error(time) Linear    526.544                 74 7.115                                                                            
+             Quadratic 219.148                 74 2.961                                                                            
+             Cubic     116.268                 74 1.571                                                                            
+a Computed using alpha = .05
+
+Tests of Between-Subjects Effects
+Measure MEASURE_1 
+Transformed Variable Average 
+
+ Source    Type III Sum of Squares df Mean Square F        Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Intercept 229376.434              1  229376.434  6294.784 .000 .988                6294.784           1.000             
+ Error     2696.495                74 36.439                                                                             
+a Computed using alpha = .05
+
+Parameter Estimates
+
+ Dependent Variable      Parameter B      Std.  t      Sig. 95% Confidence Interval Partial Eta Noncent.  Observed 
+                                          Error             Lower Bound Upper Bound Squared     Parameter Power(a) 
+ Outcome score at Time 1 Intercept 25.932 .421  61.624 .000 25.093      26.770      .981        61.624    1.000    
+ Outcome score at Time 2 Intercept 27.211 .390  69.808 .000 26.435      27.988      .985        69.808    1.000    
+ Outcome score at Time 3 Intercept 28.170 .375  75.130 .000 27.423      28.917      .987        75.130    1.000    
+ Outcome score at Time 4 Intercept 29.291 .414  70.721 .000 28.466      30.117      .985        70.721    1.000    
+a Computed using alpha = .05
+
+Estimated Marginal Means
+1. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    25.932 .421  25.093      26.770      
+ 2    27.211 .390  26.435      27.988      
+ 3    28.170 .375  27.423      28.917      
+ 4    29.291 .414  28.466      30.117      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.280(*)       .238  .000    -1.924                        -.636       
+      3    -2.239(*)       .363  .000    -3.222                        -1.255      
+      4    -3.360(*)       .406  .000    -4.460                        -2.260      
+ 2    1    1.280(*)        .238  .000    .636                          1.924       
+      3    -.959(*)        .259  .002    -1.661                        -.257       
+      4    -2.080(*)       .348  .000    -3.024                        -1.136      
+ 3    1    2.239(*)        .363  .000    1.255                         3.222       
+      2    .959(*)         .259  .002    .257                          1.661       
+      4    -1.121(*)       .283  .001    -1.889                        -.354       
+ 4    1    3.360(*)        .406  .000    2.260                         4.460       
+      2    2.080(*)        .348  .000    1.136                         3.024       
+      3    1.121(*)        .283  .001    .354                          1.889       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .489  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Wilks' lambda      .511  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Hotelling's trace  .956  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Roy's largest root .956  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+2. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    25.932 .421  25.093      26.770      
+ 2    27.211 .390  26.435      27.988      
+ 3    28.170 .375  27.423      28.917      
+ 4    29.291 .414  28.466      30.117      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.280(*)       .238  .000    -1.922                        -.638       
+      3    -2.239(*)       .363  .000    -3.220                        -1.258      
+      4    -3.360(*)       .406  .000    -4.456                        -2.263      
+ 2    1    1.280(*)        .238  .000    .638                          1.922       
+      3    -.959(*)        .259  .002    -1.659                        -.259       
+      4    -2.080(*)       .348  .000    -3.021                        -1.138      
+ 3    1    2.239(*)        .363  .000    1.258                         3.220       
+      2    .959(*)         .259  .002    .259                          1.659       
+      4    -1.121(*)       .283  .001    -1.887                        -.356       
+ 4    1    3.360(*)        .406  .000    2.263                         4.456       
+      2    2.080(*)        .348  .000    1.138                         3.021       
+      3    1.121(*)        .283  .001    .356                          1.887       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Sidak.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .489  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Wilks' lambda      .511  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Hotelling's trace  .956  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Roy's largest root .956  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+=== GLM REPEATED MEASURES ONE-WAY Repeated contrast ===
+
+General Linear Model
+Warnings
+
+ The HOMOGENEITY specification in the PRINT subcommand will be ignored because there are no between-subjects factors. 
+
+Within-Subjects Factors
+Measure MEASURE_1 
+
+ time Dependent Variable 
+ 1    score_T1           
+ 2    score_T2           
+ 3    score_T3           
+ 4    score_T4           
+
+Descriptive Statistics
+
+                         Mean    Std. Deviation N  
+ Outcome score at Time 1 25.9317 3.64428        75 
+ Outcome score at Time 2 27.2115 3.37582        75 
+ Outcome score at Time 3 28.1702 3.24720        75 
+ Outcome score at Time 4 29.2914 3.58692        75 
+
+Multivariate Tests(a)
+
+ Effect                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(b) 
+ time   Pillai's Trace     .489  22.943(c) 3.000         72.000   .000 .489                68.830             1.000             
+        Wilks' Lambda      .511  22.943(c) 3.000         72.000   .000 .489                68.830             1.000             
+        Hotelling's Trace  .956  22.943(c) 3.000         72.000   .000 .489                68.830             1.000             
+        Roy's Largest Root .956  22.943(c) 3.000         72.000   .000 .489                68.830             1.000             
+a Design: Intercept  Within Subjects Design: time
+b Computed using alpha = .05
+c Exact statistic
+
+Mauchly's Test of Sphericity(a)
+Measure MEASURE_1 
+
+ Within Subjects Mauchly's Approx.    df Sig. Epsilon(b)                                 
+ Effect          W         Chi-Square         Greenhouse-Geisser Huynh-Feldt Lower-bound 
+ time            .515      48.203     5  .000 .716               .738        .333        
+Tests the null hypothesis that the error covariance matrix of the orthonormalized transformed dependent variables is proportional to an identity matrix.
+a Design: Intercept  Within Subjects Design: time
+b May be used to adjust the degrees of freedom for the averaged tests of significance. Corrected tests are displayed in the Tests of Within-Subjects Effects table.
+
+Tests of Within-Subjects Effects
+Measure MEASURE_1 
+
+ Source                         Type III Sum of Squares df      Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Sphericity Assumed 458.242                 3       152.747     39.340 .000 .347                118.021            1.000             
+             Greenhouse-Geisser 458.242                 2.147   213.398     39.340 .000 .347                84.478             1.000             
+             Huynh-Feldt        458.242                 2.214   207.014     39.340 .000 .347                87.083             1.000             
+             Lower-bound        458.242                 1.000   458.242     39.340 .000 .347                39.340             1.000             
+ Error(time) Sphericity Assumed 861.960                 222     3.883                                                                            
+             Greenhouse-Geisser 861.960                 158.904 5.424                                                                            
+             Huynh-Feldt        861.960                 163.805 5.262                                                                            
+             Lower-bound        861.960                 74.000  11.648                                                                           
+a Computed using alpha = .05
+
+Tests of Within-Subjects Contrasts
+Measure MEASURE_1 
+
+ Source      time                Type III Sum of Squares df Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Level 1 vs. Level 2 122.839                 1  122.839     29.029 .000 .282                29.029             1.000             
+             Level 2 vs. Level 3 68.940                  1  68.940      13.705 .000 .156                13.705             .955              
+             Level 3 vs. Level 4 94.286                  1  94.286      15.681 .000 .175                15.681             .974              
+ Error(time) Level 1 vs. Level 2 313.143                 74 4.232                                                                            
+             Level 2 vs. Level 3 372.234                 74 5.030                                                                            
+             Level 3 vs. Level 4 444.942                 74 6.013                                                                            
+a Computed using alpha = .05
+
+Tests of Between-Subjects Effects
+Measure MEASURE_1 
+Transformed Variable Average 
+
+ Source    Type III Sum of Squares df Mean Square F        Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Intercept 57344.109               1  57344.109   6294.784 .000 .988                6294.784           1.000             
+ Error     674.124                 74 9.110                                                                              
+a Computed using alpha = .05
+
+Parameter Estimates
+
+ Dependent Variable      Parameter B      Std.  t      Sig. 95% Confidence Interval Partial Eta Noncent.  Observed 
+                                          Error             Lower Bound Upper Bound Squared     Parameter Power(a) 
+ Outcome score at Time 1 Intercept 25.932 .421  61.624 .000 25.093      26.770      .981        61.624    1.000    
+ Outcome score at Time 2 Intercept 27.211 .390  69.808 .000 26.435      27.988      .985        69.808    1.000    
+ Outcome score at Time 3 Intercept 28.170 .375  75.130 .000 27.423      28.917      .987        75.130    1.000    
+ Outcome score at Time 4 Intercept 29.291 .414  70.721 .000 28.466      30.117      .985        70.721    1.000    
+a Computed using alpha = .05
+
+Estimated Marginal Means
+1. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    25.932 .421  25.093      26.770      
+ 2    27.211 .390  26.435      27.988      
+ 3    28.170 .375  27.423      28.917      
+ 4    29.291 .414  28.466      30.117      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.280(*)       .238  .000    -1.924                        -.636       
+      3    -2.239(*)       .363  .000    -3.222                        -1.255      
+      4    -3.360(*)       .406  .000    -4.460                        -2.260      
+ 2    1    1.280(*)        .238  .000    .636                          1.924       
+      3    -.959(*)        .259  .002    -1.661                        -.257       
+      4    -2.080(*)       .348  .000    -3.024                        -1.136      
+ 3    1    2.239(*)        .363  .000    1.255                         3.222       
+      2    .959(*)         .259  .002    .257                          1.661       
+      4    -1.121(*)       .283  .001    -1.889                        -.354       
+ 4    1    3.360(*)        .406  .000    2.260                         4.460       
+      2    2.080(*)        .348  .000    1.136                         3.024       
+      3    1.121(*)        .283  .001    .354                          1.889       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .489  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Wilks' lambda      .511  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Hotelling's trace  .956  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Roy's largest root .956  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+2. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    25.932 .421  25.093      26.770      
+ 2    27.211 .390  26.435      27.988      
+ 3    28.170 .375  27.423      28.917      
+ 4    29.291 .414  28.466      30.117      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.280(*)       .238  .000    -1.922                        -.638       
+      3    -2.239(*)       .363  .000    -3.220                        -1.258      
+      4    -3.360(*)       .406  .000    -4.456                        -2.263      
+ 2    1    1.280(*)        .238  .000    .638                          1.922       
+      3    -.959(*)        .259  .002    -1.659                        -.259       
+      4    -2.080(*)       .348  .000    -3.021                        -1.138      
+ 3    1    2.239(*)        .363  .000    1.258                         3.220       
+      2    .959(*)         .259  .002    .259                          1.659       
+      4    -1.121(*)       .283  .001    -1.887                        -.356       
+ 4    1    3.360(*)        .406  .000    2.263                         4.456       
+      2    2.080(*)        .348  .000    1.138                         3.021       
+      3    1.121(*)        .283  .001    .356                          1.887       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Sidak.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .489  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Wilks' lambda      .511  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Hotelling's trace  .956  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Roy's largest root .956  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+=== GLM REPEATED MEASURES ONE-WAY Simple contrast ===
+
+General Linear Model
+Warnings
+
+ The HOMOGENEITY specification in the PRINT subcommand will be ignored because there are no between-subjects factors. 
+
+Within-Subjects Factors
+Measure MEASURE_1 
+
+ time Dependent Variable 
+ 1    score_T1           
+ 2    score_T2           
+ 3    score_T3           
+ 4    score_T4           
+
+Descriptive Statistics
+
+                         Mean    Std. Deviation N  
+ Outcome score at Time 1 25.9317 3.64428        75 
+ Outcome score at Time 2 27.2115 3.37582        75 
+ Outcome score at Time 3 28.1702 3.24720        75 
+ Outcome score at Time 4 29.2914 3.58692        75 
+
+Multivariate Tests(a)
+
+ Effect                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(b) 
+ time   Pillai's Trace     .489  22.943(c) 3.000         72.000   .000 .489                68.830             1.000             
+        Wilks' Lambda      .511  22.943(c) 3.000         72.000   .000 .489                68.830             1.000             
+        Hotelling's Trace  .956  22.943(c) 3.000         72.000   .000 .489                68.830             1.000             
+        Roy's Largest Root .956  22.943(c) 3.000         72.000   .000 .489                68.830             1.000             
+a Design: Intercept  Within Subjects Design: time
+b Computed using alpha = .05
+c Exact statistic
+
+Mauchly's Test of Sphericity(a)
+Measure MEASURE_1 
+
+ Within Subjects Mauchly's Approx.    df Sig. Epsilon(b)                                 
+ Effect          W         Chi-Square         Greenhouse-Geisser Huynh-Feldt Lower-bound 
+ time            .515      48.203     5  .000 .716               .738        .333        
+Tests the null hypothesis that the error covariance matrix of the orthonormalized transformed dependent variables is proportional to an identity matrix.
+a Design: Intercept  Within Subjects Design: time
+b May be used to adjust the degrees of freedom for the averaged tests of significance. Corrected tests are displayed in the Tests of Within-Subjects Effects table.
+
+Tests of Within-Subjects Effects
+Measure MEASURE_1 
+
+ Source                         Type III Sum of Squares df      Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Sphericity Assumed 458.242                 3       152.747     39.340 .000 .347                118.021            1.000             
+             Greenhouse-Geisser 458.242                 2.147   213.398     39.340 .000 .347                84.478             1.000             
+             Huynh-Feldt        458.242                 2.214   207.014     39.340 .000 .347                87.083             1.000             
+             Lower-bound        458.242                 1.000   458.242     39.340 .000 .347                39.340             1.000             
+ Error(time) Sphericity Assumed 861.960                 222     3.883                                                                            
+             Greenhouse-Geisser 861.960                 158.904 5.424                                                                            
+             Huynh-Feldt        861.960                 163.805 5.262                                                                            
+             Lower-bound        861.960                 74.000  11.648                                                                           
+a Computed using alpha = .05
+
+Tests of Within-Subjects Contrasts
+Measure MEASURE_1 
+
+ Source      time                Type III Sum of Squares df Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Level 2 vs. Level 1 122.839                 1  122.839     29.029 .000 .282                29.029             1.000             
+             Level 3 vs. Level 1 375.829                 1  375.829     38.050 .000 .340                38.050             1.000             
+             Level 4 vs. Level 1 846.600                 1  846.600     68.589 .000 .481                68.589             1.000             
+ Error(time) Level 2 vs. Level 1 313.143                 74 4.232                                                                            
+             Level 3 vs. Level 1 730.919                 74 9.877                                                                            
+             Level 4 vs. Level 1 913.391                 74 12.343                                                                           
+a Computed using alpha = .05
+
+Tests of Between-Subjects Effects
+Measure MEASURE_1 
+Transformed Variable Average 
+
+ Source    Type III Sum of Squares df Mean Square F        Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Intercept 57344.109               1  57344.109   6294.784 .000 .988                6294.784           1.000             
+ Error     674.124                 74 9.110                                                                              
+a Computed using alpha = .05
+
+Parameter Estimates
+
+ Dependent Variable      Parameter B      Std.  t      Sig. 95% Confidence Interval Partial Eta Noncent.  Observed 
+                                          Error             Lower Bound Upper Bound Squared     Parameter Power(a) 
+ Outcome score at Time 1 Intercept 25.932 .421  61.624 .000 25.093      26.770      .981        61.624    1.000    
+ Outcome score at Time 2 Intercept 27.211 .390  69.808 .000 26.435      27.988      .985        69.808    1.000    
+ Outcome score at Time 3 Intercept 28.170 .375  75.130 .000 27.423      28.917      .987        75.130    1.000    
+ Outcome score at Time 4 Intercept 29.291 .414  70.721 .000 28.466      30.117      .985        70.721    1.000    
+a Computed using alpha = .05
+
+Estimated Marginal Means
+1. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    25.932 .421  25.093      26.770      
+ 2    27.211 .390  26.435      27.988      
+ 3    28.170 .375  27.423      28.917      
+ 4    29.291 .414  28.466      30.117      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.280(*)       .238  .000    -1.924                        -.636       
+      3    -2.239(*)       .363  .000    -3.222                        -1.255      
+      4    -3.360(*)       .406  .000    -4.460                        -2.260      
+ 2    1    1.280(*)        .238  .000    .636                          1.924       
+      3    -.959(*)        .259  .002    -1.661                        -.257       
+      4    -2.080(*)       .348  .000    -3.024                        -1.136      
+ 3    1    2.239(*)        .363  .000    1.255                         3.222       
+      2    .959(*)         .259  .002    .257                          1.661       
+      4    -1.121(*)       .283  .001    -1.889                        -.354       
+ 4    1    3.360(*)        .406  .000    2.260                         4.460       
+      2    2.080(*)        .348  .000    1.136                         3.024       
+      3    1.121(*)        .283  .001    .354                          1.889       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .489  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Wilks' lambda      .511  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Hotelling's trace  .956  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Roy's largest root .956  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+2. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    25.932 .421  25.093      26.770      
+ 2    27.211 .390  26.435      27.988      
+ 3    28.170 .375  27.423      28.917      
+ 4    29.291 .414  28.466      30.117      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.280(*)       .238  .000    -1.922                        -.638       
+      3    -2.239(*)       .363  .000    -3.220                        -1.258      
+      4    -3.360(*)       .406  .000    -4.456                        -2.263      
+ 2    1    1.280(*)        .238  .000    .638                          1.922       
+      3    -.959(*)        .259  .002    -1.659                        -.259       
+      4    -2.080(*)       .348  .000    -3.021                        -1.138      
+ 3    1    2.239(*)        .363  .000    1.258                         3.220       
+      2    .959(*)         .259  .002    .259                          1.659       
+      4    -1.121(*)       .283  .001    -1.887                        -.356       
+ 4    1    3.360(*)        .406  .000    2.263                         4.456       
+      2    2.080(*)        .348  .000    1.138                         3.021       
+      3    1.121(*)        .283  .001    .356                          1.887       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Sidak.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .489  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Wilks' lambda      .511  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Hotelling's trace  .956  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+ Roy's largest root .956  22.943(b) 3.000         72.000   .000 .489                68.830             1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+=== GLM REPEATED MEASURES ONE-WAY WEIGHTED w_frac ===
+
+General Linear Model
+Warnings
+
+ The HOMOGENEITY specification in the PRINT subcommand will be ignored because there are no between-subjects factors. 
+
+Within-Subjects Factors
+Measure MEASURE_1 
+
+ time Dependent Variable 
+ 1    score_T1           
+ 2    score_T2           
+ 3    score_T3           
+ 4    score_T4           
+
+Descriptive Statistics
+
+                         Mean    Std. Deviation N  
+ Outcome score at Time 1 26.1199 3.74771        95 
+ Outcome score at Time 2 27.2876 3.46369        95 
+ Outcome score at Time 3 28.3385 3.20154        95 
+ Outcome score at Time 4 29.4922 3.60140        95 
+
+Multivariate Tests(a)
+
+ Effect                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(b) 
+ time   Pillai's Trace     .482  28.531(c) 3.000         92.000   .000 .482                85.592             1.000             
+        Wilks' Lambda      .518  28.531(c) 3.000         92.000   .000 .482                85.592             1.000             
+        Hotelling's Trace  .930  28.531(c) 3.000         92.000   .000 .482                85.592             1.000             
+        Roy's Largest Root .930  28.531(c) 3.000         92.000   .000 .482                85.592             1.000             
+a Design: Intercept  Within Subjects Design: time
+b Computed using alpha = .05
+c Exact statistic
+
+Mauchly's Test of Sphericity(a)
+Measure MEASURE_1 
+
+ Within Subjects Mauchly's Approx.    df Sig. Epsilon(b)                                 
+ Effect          W         Chi-Square         Greenhouse-Geisser Huynh-Feldt Lower-bound 
+ time            .502      63.909     5  .000 .711               .728        .333        
+Tests the null hypothesis that the error covariance matrix of the orthonormalized transformed dependent variables is proportional to an identity matrix.
+a Design: Intercept  Within Subjects Design: time
+b May be used to adjust the degrees of freedom for the averaged tests of significance. Corrected tests are displayed in the Tests of Within-Subjects Effects table.
+
+Tests of Within-Subjects Effects
+Measure MEASURE_1 
+
+ Source                         Type III Sum of Squares df      Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Sphericity Assumed 592.658                 3       197.553     50.951 .000 .352                152.853            1.000             
+             Greenhouse-Geisser 592.658                 2.133   277.793     50.951 .000 .352                108.702            1.000             
+             Huynh-Feldt        592.658                 2.184   271.308     50.951 .000 .352                111.300            1.000             
+             Lower-bound        592.658                 1.000   592.658     50.951 .000 .352                50.951             1.000             
+ Error(time) Sphericity Assumed 1093.399                282     3.877                                                                            
+             Greenhouse-Geisser 1093.399                200.544 5.452                                                                            
+             Huynh-Feldt        1093.399                205.338 5.325                                                                            
+             Lower-bound        1093.399                94.000  11.632                                                                           
+a Computed using alpha = .05
+
+Tests of Within-Subjects Contrasts
+Measure MEASURE_1 
+
+ Source      time      Type III Sum of Squares df Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Linear    592.425                 1  592.425     82.888 .000 .469                82.888             1.000             
+             Quadratic .005                    1  .005        .002   .969 .000                .002               .050              
+             Cubic     .229                    1  .229        .153   .697 .002                .153               .067              
+ Error(time) Linear    671.850                 94 7.147                                                                            
+             Quadratic 280.816                 94 2.987                                                                            
+             Cubic     140.733                 94 1.497                                                                            
+a Computed using alpha = .05
+
+Tests of Between-Subjects Effects
+Measure MEASURE_1 
+Transformed Variable Average 
+
+ Source    Type III Sum of Squares df Mean Square F        Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Intercept 293881.201              1  293881.201  7809.639 .000 .988                7809.639           1.000             
+ Error     3537.274                94 37.631                                                                             
+a Computed using alpha = .05
+
+Parameter Estimates
+
+ Dependent Variable      Parameter B      Std.  t      Sig. 95% Confidence Interval Partial Eta Noncent.  Observed 
+                                          Error             Lower Bound Upper Bound Squared     Parameter Power(a) 
+ Outcome score at Time 1 Intercept 26.120 .385  67.931 .000 25.356      26.883      .980        67.931    1.000    
+ Outcome score at Time 2 Intercept 27.288 .355  76.787 .000 26.582      27.993      .984        76.787    1.000    
+ Outcome score at Time 3 Intercept 28.339 .328  86.274 .000 27.686      28.991      .988        86.274    1.000    
+ Outcome score at Time 4 Intercept 29.492 .369  79.817 .000 28.759      30.226      .985        79.817    1.000    
+a Computed using alpha = .05
+
+Estimated Marginal Means
+1. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    26.120 .385  25.356      26.883      
+ 2    27.288 .355  26.582      27.993      
+ 3    28.339 .328  27.686      28.991      
+ 4    29.492 .369  28.759      30.226      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.168(*)       .207  .000    -1.725                        -.610       
+      3    -2.219(*)       .312  .000    -3.060                        -1.377      
+      4    -3.372(*)       .364  .000    -4.352                        -2.392      
+ 2    1    1.168(*)        .207  .000    .610                          1.725       
+      3    -1.051(*)       .223  .000    -1.652                        -.450       
+      4    -2.205(*)       .317  .000    -3.059                        -1.350      
+ 3    1    2.219(*)        .312  .000    1.377                         3.060       
+      2    1.051(*)        .223  .000    .450                          1.652       
+      4    -1.154(*)       .259  .000    -1.851                        -.456       
+ 4    1    3.372(*)        .364  .000    2.392                         4.352       
+      2    2.205(*)        .317  .000    1.350                         3.059       
+      3    1.154(*)        .259  .000    .456                          1.851       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .482  28.531(b) 3.000         92.000   .000 .482                85.592             1.000             
+ Wilks' lambda      .518  28.531(b) 3.000         92.000   .000 .482                85.592             1.000             
+ Hotelling's trace  .930  28.531(b) 3.000         92.000   .000 .482                85.592             1.000             
+ Roy's largest root .930  28.531(b) 3.000         92.000   .000 .482                85.592             1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+2. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    26.120 .385  25.356      26.883      
+ 2    27.288 .355  26.582      27.993      
+ 3    28.339 .328  27.686      28.991      
+ 4    29.492 .369  28.759      30.226      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.168(*)       .207  .000    -1.724                        -.611       
+      3    -2.219(*)       .312  .000    -3.058                        -1.379      
+      4    -3.372(*)       .364  .000    -4.350                        -2.395      
+ 2    1    1.168(*)        .207  .000    .611                          1.724       
+      3    -1.051(*)       .223  .000    -1.650                        -.452       
+      4    -2.205(*)       .317  .000    -3.057                        -1.353      
+ 3    1    2.219(*)        .312  .000    1.379                         3.058       
+      2    1.051(*)        .223  .000    .452                          1.650       
+      4    -1.154(*)       .259  .000    -1.849                        -.458       
+ 4    1    3.372(*)        .364  .000    2.395                         4.350       
+      2    2.205(*)        .317  .000    1.353                         3.057       
+      3    1.154(*)        .259  .000    .458                          1.849       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Sidak.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .482  28.531(b) 3.000         92.000   .000 .482                85.592             1.000             
+ Wilks' lambda      .518  28.531(b) 3.000         92.000   .000 .482                85.592             1.000             
+ Hotelling's trace  .930  28.531(b) 3.000         92.000   .000 .482                85.592             1.000             
+ Roy's largest root .930  28.531(b) 3.000         92.000   .000 .482                85.592             1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+=== GLM REPEATED MEASURES ONE-WAY WEIGHTED w_int ===
+
+General Linear Model
+Warnings
+
+ The HOMOGENEITY specification in the PRINT subcommand will be ignored because there are no between-subjects factors. 
+
+Within-Subjects Factors
+Measure MEASURE_1 
+
+ time Dependent Variable 
+ 1    score_T1           
+ 2    score_T2           
+ 3    score_T3           
+ 4    score_T4           
+
+Descriptive Statistics
+
+                         Mean    Std. Deviation N   
+ Outcome score at Time 1 25.8970 3.64709        144 
+ Outcome score at Time 2 27.2127 3.17035        144 
+ Outcome score at Time 3 28.1671 3.07115        144 
+ Outcome score at Time 4 29.1576 3.54123        144 
+
+Multivariate Tests(a)
+
+ Effect                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(b) 
+ time   Pillai's Trace     .455  39.187(c) 3.000         141.000  .000 .455                117.561            1.000             
+        Wilks' Lambda      .545  39.187(c) 3.000         141.000  .000 .455                117.561            1.000             
+        Hotelling's Trace  .834  39.187(c) 3.000         141.000  .000 .455                117.561            1.000             
+        Roy's Largest Root .834  39.187(c) 3.000         141.000  .000 .455                117.561            1.000             
+a Design: Intercept  Within Subjects Design: time
+b Computed using alpha = .05
+c Exact statistic
+
+Mauchly's Test of Sphericity(a)
+Measure MEASURE_1 
+
+ Within Subjects Mauchly's Approx.    df Sig. Epsilon(b)                                 
+ Effect          W         Chi-Square         Greenhouse-Geisser Huynh-Feldt Lower-bound 
+ time            .443      115.538    5  .000 .671               .681        .333        
+Tests the null hypothesis that the error covariance matrix of the orthonormalized transformed dependent variables is proportional to an identity matrix.
+a Design: Intercept  Within Subjects Design: time
+b May be used to adjust the degrees of freedom for the averaged tests of significance. Corrected tests are displayed in the Tests of Within-Subjects Effects table.
+
+Tests of Within-Subjects Effects
+Measure MEASURE_1 
+
+ Source                         Type III Sum of Squares df      Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Sphericity Assumed 834.857                 3       278.286     71.010 .000 .332                213.031            1.000             
+             Greenhouse-Geisser 834.857                 2.014   414.529     71.010 .000 .332                143.014            1.000             
+             Huynh-Feldt        834.857                 2.043   408.671     71.010 .000 .332                145.064            1.000             
+             Lower-bound        834.857                 1.000   834.857     71.010 .000 .332                71.010             1.000             
+ Error(time) Sphericity Assumed 1681.229                429     3.919                                                                            
+             Greenhouse-Geisser 1681.229                288.000 5.838                                                                            
+             Huynh-Feldt        1681.229                292.128 5.755                                                                            
+             Lower-bound        1681.229                143.000 11.757                                                                           
+a Computed using alpha = .05
+
+Tests of Within-Subjects Contrasts
+Measure MEASURE_1 
+
+ Source      time      Type III Sum of Squares df  Mean Square F       Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Linear    829.911                 1   829.911     108.923 .000 .432                108.923            1.000             
+             Quadratic 3.807                   1   3.807       1.435   .233 .010                1.435              .221              
+             Cubic     1.138                   1   1.138       .767    .383 .005                .767               .140              
+ Error(time) Linear    1089.552                143 7.619                                                                             
+             Quadratic 379.442                 143 2.653                                                                             
+             Cubic     212.235                 143 1.484                                                                             
+a Computed using alpha = .05
+
+Tests of Between-Subjects Effects
+Measure MEASURE_1 
+Transformed Variable Average 
+
+ Source    Type III Sum of Squares df  Mean Square F         Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Intercept 439047.475              1   439047.475  13079.399 .000 .989                13079.399          1.000             
+ Error     4800.205                143 33.568                                                                              
+a Computed using alpha = .05
+
+Parameter Estimates
+
+ Dependent Variable      Parameter B      Std.  t       Sig. 95% Confidence Interval Partial Eta Noncent.  Observed 
+                                          Error              Lower Bound Upper Bound Squared     Parameter Power(a) 
+ Outcome score at Time 1 Intercept 25.897 .304  85.209  .000 25.296      26.498      .981        85.209    1.000    
+ Outcome score at Time 2 Intercept 27.213 .264  103.002 .000 26.690      27.735      .987        103.002   1.000    
+ Outcome score at Time 3 Intercept 28.167 .256  110.058 .000 27.661      28.673      .988        110.058   1.000    
+ Outcome score at Time 4 Intercept 29.158 .295  98.805  .000 28.574      29.741      .986        98.805    1.000    
+a Computed using alpha = .05
+
+Estimated Marginal Means
+1. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    25.897 .304  25.296      26.498      
+ 2    27.213 .264  26.690      27.735      
+ 3    28.167 .256  27.661      28.673      
+ 4    29.158 .295  28.574      29.741      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.316(*)       .166  .000    -1.760                        -.871       
+      3    -2.270(*)       .266  .000    -2.983                        -1.558      
+      4    -3.261(*)       .304  .000    -4.075                        -2.446      
+ 2    1    1.316(*)        .166  .000    .871                          1.760       
+      3    -.954(*)        .184  .000    -1.446                        -.462       
+      4    -1.945(*)       .247  .000    -2.605                        -1.284      
+ 3    1    2.270(*)        .266  .000    1.558                         2.983       
+      2    .954(*)         .184  .000    .462                          1.446       
+      4    -.991(*)        .202  .000    -1.530                        -.451       
+ 4    1    3.261(*)        .304  .000    2.446                         4.075       
+      2    1.945(*)        .247  .000    1.284                         2.605       
+      3    .991(*)         .202  .000    .451                          1.530       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .455  39.187(b) 3.000         141.000  .000 .455                117.561            1.000             
+ Wilks' lambda      .545  39.187(b) 3.000         141.000  .000 .455                117.561            1.000             
+ Hotelling's trace  .834  39.187(b) 3.000         141.000  .000 .455                117.561            1.000             
+ Roy's largest root .834  39.187(b) 3.000         141.000  .000 .455                117.561            1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+2. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    25.897 .304  25.296      26.498      
+ 2    27.213 .264  26.690      27.735      
+ 3    28.167 .256  27.661      28.673      
+ 4    29.158 .295  28.574      29.741      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.316(*)       .166  .000    -1.759                        -.873       
+      3    -2.270(*)       .266  .000    -2.981                        -1.560      
+      4    -3.261(*)       .304  .000    -4.073                        -2.449      
+ 2    1    1.316(*)        .166  .000    .873                          1.759       
+      3    -.954(*)        .184  .000    -1.445                        -.464       
+      4    -1.945(*)       .247  .000    -2.604                        -1.286      
+ 3    1    2.270(*)        .266  .000    1.560                         2.981       
+      2    .954(*)         .184  .000    .464                          1.445       
+      4    -.991(*)        .202  .000    -1.529                        -.452       
+ 4    1    3.261(*)        .304  .000    2.449                         4.073       
+      2    1.945(*)        .247  .000    1.286                         2.604       
+      3    .991(*)         .202  .000    .452                          1.529       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Sidak.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .455  39.187(b) 3.000         141.000  .000 .455                117.561            1.000             
+ Wilks' lambda      .545  39.187(b) 3.000         141.000  .000 .455                117.561            1.000             
+ Hotelling's trace  .834  39.187(b) 3.000         141.000  .000 .455                117.561            1.000             
+ Roy's largest root .834  39.187(b) 3.000         141.000  .000 .455                117.561            1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+=== GLM REPEATED MEASURES MIXED group UNWEIGHTED ===
+
+General Linear Model
+Within-Subjects Factors
+Measure MEASURE_1 
+
+ time Dependent Variable 
+ 1    score_T1           
+ 2    score_T2           
+ 3    score_T3           
+ 4    score_T4           
+
+Between-Subjects Factors
+
+                       Value Label N  
+ Treatment group     1 Control     39 
+ (Control/Treatment) 2 Treatment   36 
+
+Descriptive Statistics
+
+          Treatment group (Control/Treatment) Mean    Std. Deviation N  
+ Outcome  Control                             26.5992 3.05885        39 
+ score at Treatment                           25.2085 4.10930        36 
+ Time 1   Total                               25.9317 3.64428        75 
+ Outcome  Control                             27.3424 2.62311        39 
+ score at Treatment                           27.0696 4.07240        36 
+ Time 2   Total                               27.2115 3.37582        75 
+ Outcome  Control                             27.4291 2.86192        39 
+ score at Treatment                           28.9731 3.48225        36 
+ Time 3   Total                               28.1702 3.24720        75 
+ Outcome  Control                             27.9304 3.51570        39 
+ score at Treatment                           30.7659 3.07940        36 
+ Time 4   Total                               29.2914 3.58692        75 
+
+Box's Test of Equality of Covariance Matrices(a)
+
+ Box's M 20.677    
+ F       1.945     
+ df1     10        
+ df2     25093.054 
+ Sig.    .035      
+Tests the null hypothesis that the observed covariance matrices of the dependent variables are equal across groups.
+a Design: Intercept + group  Within Subjects Design: time
+
+Multivariate Tests(a)
+
+ Effect                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(b) 
+ time   Pillai's Trace     .607  36.566(c) 3.000         71.000   .000 .607                109.698            1.000             
+        Wilks' Lambda      .393  36.566(c) 3.000         71.000   .000 .607                109.698            1.000             
+        Hotelling's Trace  1.545 36.566(c) 3.000         71.000   .000 .607                109.698            1.000             
+        Roy's Largest Root 1.545 36.566(c) 3.000         71.000   .000 .607                109.698            1.000             
+ time * Pillai's Trace     .374  14.139(c) 3.000         71.000   .000 .374                42.417             1.000             
+ group  Wilks' Lambda      .626  14.139(c) 3.000         71.000   .000 .374                42.417             1.000             
+        Hotelling's Trace  .597  14.139(c) 3.000         71.000   .000 .374                42.417             1.000             
+        Roy's Largest Root .597  14.139(c) 3.000         71.000   .000 .374                42.417             1.000             
+a Design: Intercept + group  Within Subjects Design: time
+b Computed using alpha = .05
+c Exact statistic
+
+Mauchly's Test of Sphericity(a)
+Measure MEASURE_1 
+
+ Within Subjects Mauchly's Approx.    df Sig. Epsilon(b)                                 
+ Effect          W         Chi-Square         Greenhouse-Geisser Huynh-Feldt Lower-bound 
+ time            .707      24.914     5  .000 .841               .885        .333        
+Tests the null hypothesis that the error covariance matrix of the orthonormalized transformed dependent variables is proportional to an identity matrix.
+a Design: Intercept + group  Within Subjects Design: time
+b May be used to adjust the degrees of freedom for the averaged tests of significance. Corrected tests are displayed in the Tests of Within-Subjects Effects table.
+
+Tests of Within-Subjects Effects
+Measure MEASURE_1 
+
+ Source                         Type III Sum of Squares df      Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Sphericity Assumed 481.677                 3       160.559     52.975 .000 .421                158.924            1.000             
+             Greenhouse-Geisser 481.677                 2.523   190.919     52.975 .000 .421                133.652            1.000             
+             Huynh-Feldt        481.677                 2.656   181.322     52.975 .000 .421                140.726            1.000             
+             Lower-bound        481.677                 1.000   481.677     52.975 .000 .421                52.975             1.000             
+ time *      Sphericity Assumed 198.200                 3       66.067      21.798 .000 .230                65.394             1.000             
+ group       Greenhouse-Geisser 198.200                 2.523   78.559      21.798 .000 .230                54.995             1.000             
+             Huynh-Feldt        198.200                 2.656   74.610      21.798 .000 .230                57.906             1.000             
+             Lower-bound        198.200                 1.000   198.200     21.798 .000 .230                21.798             .996              
+ Error(time) Sphericity Assumed 663.760                 219     3.031                                                                            
+             Greenhouse-Geisser 663.760                 184.175 3.604                                                                            
+             Huynh-Feldt        663.760                 193.923 3.423                                                                            
+             Lower-bound        663.760                 73.000  9.093                                                                            
+a Computed using alpha = .05
+
+Tests of Within-Subjects Contrasts
+Measure MEASURE_1 
+
+ Source      time      Type III Sum of Squares df Mean Square F       Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Linear    480.438                 1  480.438     106.315 .000 .593                106.315            1.000             
+             Quadratic .450                    1  .450        .150    .700 .002                .150               .067              
+             Cubic     .789                    1  .789        .501    .481 .007                .501               .108              
+ time *      Linear    196.657                 1  196.657     43.518  .000 .373                43.518             1.000             
+ group       Quadratic .141                    1  .141        .047    .829 .001                .047               .055              
+             Cubic     1.402                   1  1.402       .891    .348 .012                .891               .154              
+ Error(time) Linear    329.887                 73 4.519                                                                             
+             Quadratic 219.007                 73 3.000                                                                             
+             Cubic     114.866                 73 1.574                                                                             
+a Computed using alpha = .05
+
+Levene's Test of Equality of Error Variances(a)
+
+                                              Levene Statistic df1 df2    Sig.(b) 
+ Outcome Based on Mean                        2.748            1   73     .102    
+ score   Based on Median                      2.756            1   73     .101    
+ at Time Based on Median and with adjusted df 2.756            1   68.255 .102    
+ 1       Based on trimmed mean                2.755            1   73     .101    
+ Outcome Based on Mean                        4.749            1   73     .033    
+ score   Based on Median                      4.554            1   73     .036    
+ at Time Based on Median and with adjusted df 4.554            1   61.618 .037    
+ 2       Based on trimmed mean                4.790            1   73     .032    
+ Outcome Based on Mean                        1.753            1   73     .190    
+ score   Based on Median                      1.919            1   73     .170    
+ at Time Based on Median and with adjusted df 1.919            1   71.957 .170    
+ 3       Based on trimmed mean                1.767            1   73     .188    
+ Outcome Based on Mean                        .096             1   73     .757    
+ score   Based on Median                      .097             1   73     .756    
+ at Time Based on Median and with adjusted df .097             1   66.254 .756    
+ 4       Based on trimmed mean                .101             1   73     .752    
+Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
+a Design: Intercept + group  Within Subjects Design: time
+b Confidence Interval: 0%
+
+Tests of Between-Subjects Effects
+Measure MEASURE_1 
+Transformed Variable Average 
+
+ Source    Type III Sum of Squares df Mean Square F        Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Intercept 229234.433              1  229234.433  6286.362 .000 .989                6286.362           1.000             
+ group     34.524                  1  34.524      .947     .334 .013                .947               .160              
+ Error     2661.971                73 36.465                                                                             
+a Computed using alpha = .05
+
+Parameter Estimates
+
+ Dependent Parameter B      Std.  t      Sig. 95% Confidence Interval Partial Eta Noncent.  Observed 
+ Variable                   Error             Lower Bound Upper Bound Squared     Parameter Power(a) 
+ Outcome   Intercept 25.209 .600  42.003 .000 24.012      26.405      .960        42.003    1.000    
+ score at  [group=1] 1.391  .832  1.671  .099 -.268       3.049       .037        1.671     .378     
+ Time 1    [group=2] 0(b)   .     .      .    .           .           .           .         .        
+ Outcome   Intercept 27.070 .566  47.825 .000 25.942      28.198      .969        47.825    1.000    
+ score at  [group=1] .273   .785  .347   .729 -1.292      1.837       .002        .347      .064     
+ Time 2    [group=2] 0(b)   .     .      .    .           .           .           .         .        
+ Outcome   Intercept 28.973 .529  54.761 .000 27.919      30.028      .976        54.761    1.000    
+ score at  [group=1] -1.544 .734  -2.104 .039 -3.006      -.082       .057        2.104     .546     
+ Time 3    [group=2] 0(b)   .     .      .    .           .           .           .         .        
+ Outcome   Intercept 30.766 .552  55.707 .000 29.665      31.867      .977        55.707    1.000    
+ score at  [group=1] -2.835 .766  -3.702 .000 -4.362      -1.309      .158        3.702     .955     
+ Time 4    [group=2] 0(b)   .     .      .    .           .           .           .         .        
+a Computed using alpha = .05
+b This parameter is set to zero because it is redundant.
+
+Estimated Marginal Means
+1. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    25.904 .416  25.074      26.733      
+ 2    27.206 .392  26.424      27.988      
+ 3    28.201 .367  27.470      28.932      
+ 4    29.348 .383  28.585      30.111      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.302(*)       .230  .000    -1.927                        -.678       
+      3    -2.297(*)       .323  .000    -3.173                        -1.422      
+      4    -3.444(*)       .325  .000    -4.327                        -2.562      
+ 2    1    1.302(*)        .230  .000    .678                          1.927       
+      3    -.995(*)        .238  .000    -1.641                        -.349       
+      4    -2.142(*)       .300  .000    -2.956                        -1.328      
+ 3    1    2.297(*)        .323  .000    1.422                         3.173       
+      2    .995(*)         .238  .000    .349                          1.641       
+      4    -1.147(*)       .275  .000    -1.893                        -.401       
+ 4    1    3.444(*)        .325  .000    2.562                         4.327       
+      2    2.142(*)        .300  .000    1.328                         2.956       
+      3    1.147(*)        .275  .000    .401                          1.893       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .607  36.566(b) 3.000         71.000   .000 .607                109.698            1.000             
+ Wilks' lambda      .393  36.566(b) 3.000         71.000   .000 .607                109.698            1.000             
+ Hotelling's trace  1.545 36.566(b) 3.000         71.000   .000 .607                109.698            1.000             
+ Roy's largest root 1.545 36.566(b) 3.000         71.000   .000 .607                109.698            1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+2. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    25.904 .416  25.074      26.733      
+ 2    27.206 .392  26.424      27.988      
+ 3    28.201 .367  27.470      28.932      
+ 4    29.348 .383  28.585      30.111      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.302(*)       .230  .000    -1.925                        -.680       
+      3    -2.297(*)       .323  .000    -3.170                        -1.424      
+      4    -3.444(*)       .325  .000    -4.324                        -2.564      
+ 2    1    1.302(*)        .230  .000    .680                          1.925       
+      3    -.995(*)        .238  .000    -1.640                        -.351       
+      4    -2.142(*)       .300  .000    -2.954                        -1.331      
+ 3    1    2.297(*)        .323  .000    1.424                         3.170       
+      2    .995(*)         .238  .000    .351                          1.640       
+      4    -1.147(*)       .275  .000    -1.891                        -.403       
+ 4    1    3.444(*)        .325  .000    2.564                         4.324       
+      2    2.142(*)        .300  .000    1.331                         2.954       
+      3    1.147(*)        .275  .000    .403                          1.891       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Sidak.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .607  36.566(b) 3.000         71.000   .000 .607                109.698            1.000             
+ Wilks' lambda      .393  36.566(b) 3.000         71.000   .000 .607                109.698            1.000             
+ Hotelling's trace  1.545 36.566(b) 3.000         71.000   .000 .607                109.698            1.000             
+ Roy's largest root 1.545 36.566(b) 3.000         71.000   .000 .607                109.698            1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+3. Treatment group (Control/Treatment)
+Estimates
+Measure MEASURE_1 
+
+ Treatment group     Mean   Std.  95% Confidence Interval 
+ (Control/Treatment)        Error Lower Bound Upper Bound 
+ Control             27.325 .483  26.362      28.289      
+ Treatment           28.004 .503  27.001      29.007      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I) Treatment group (J) Treatment group Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ (Control/Treatment) (Control/Treatment) (I-J)           Error         Lower Bound                   Upper Bound 
+ Control             Treatment           -.679           .698  .334    -2.070                        .712        
+ Treatment           Control             .679            .698  .334    -.712                         2.070       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+
+Univariate Tests
+Measure MEASURE_1 
+
+          Sum of Squares df Mean Square F    Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Contrast 8.631          1  8.631       .947 .334 .013                .947               .160              
+ Error    665.493        73 9.116                                                                          
+The F tests the effect of Treatment group (Control/Treatment). This test is based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+
+4. Treatment group (Control/Treatment) * time
+Estimates
+Measure MEASURE_1 
+
+ Treatment group     time Mean   Std.  95% Confidence Interval 
+ (Control/Treatment)             Error Lower Bound Upper Bound 
+ Control             1    26.599 .577  25.450      27.748      
+                     2    27.342 .544  26.259      28.426      
+                     3    27.429 .508  26.416      28.442      
+                     4    27.930 .531  26.873      28.988      
+ Treatment           1    25.209 .600  24.012      26.405      
+                     2    27.070 .566  25.942      28.198      
+                     3    28.973 .529  27.919      30.028      
+                     4    30.766 .552  29.665      31.867      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ Treatment group     (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ (Control/Treatment) time time (I-J)           Error         Lower Bound                   Upper Bound 
+ Control             1    2    -.743           .319  .136    -1.608                        .122        
+                          3    -.830           .447  .406    -2.043                        .383        
+                          4    -1.331(*)       .451  .025    -2.554                        -.108       
+                     2    1    .743            .319  .136    -.122                         1.608       
+                          3    -.087           .330  1.000   -.982                         .809        
+                          4    -.588           .416  .970    -1.716                        .540        
+                     3    1    .830            .447  .406    -.383                         2.043       
+                          2    .087            .330  1.000   -.809                         .982        
+                          4    -.501           .381  1.000   -1.535                        .533        
+                     4    1    1.331(*)        .451  .025    .108                          2.554       
+                          2    .588            .416  .970    -.540                         1.716       
+                          3    .501            .381  1.000   -.533                         1.535       
+ Treatment           1    2    -1.861(*)       .332  .000    -2.762                        -.961       
+                          3    -3.765(*)       .466  .000    -5.027                        -2.502      
+                          4    -5.557(*)       .469  .000    -6.830                        -4.284      
+                     2    1    1.861(*)        .332  .000    .961                          2.762       
+                          3    -1.903(*)       .344  .000    -2.836                        -.971       
+                          4    -3.696(*)       .433  .000    -4.870                        -2.522      
+                     3    1    3.765(*)        .466  .000    2.502                         5.027       
+                          2    1.903(*)        .344  .000    .971                          2.836       
+                          4    -1.793(*)       .397  .000    -2.869                        -.717       
+                     4    1    5.557(*)        .469  .000    4.284                         6.830       
+                          2    3.696(*)        .433  .000    2.522                         4.870       
+                          3    1.793(*)        .397  .000    .717                          2.869       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+ Treatment group (Control/Treatment)                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Control                             Pillai's trace     .126  3.417(b)  3.000         71.000   .022 .126                10.252             .747              
+                                     Wilks' lambda      .874  3.417(b)  3.000         71.000   .022 .126                10.252             .747              
+                                     Hotelling's trace  .144  3.417(b)  3.000         71.000   .022 .126                10.252             .747              
+                                     Roy's largest root .144  3.417(b)  3.000         71.000   .022 .126                10.252             .747              
+ Treatment                           Pillai's trace     .658  45.600(b) 3.000         71.000   .000 .658                136.801            1.000             
+                                     Wilks' lambda      .342  45.600(b) 3.000         71.000   .000 .658                136.801            1.000             
+                                     Hotelling's trace  1.927 45.600(b) 3.000         71.000   .000 .658                136.801            1.000             
+                                     Roy's largest root 1.927 45.600(b) 3.000         71.000   .000 .658                136.801            1.000             
+Each F tests the multivariate simple effects of time within each level combination of the other effects shown. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+5. Treatment group (Control/Treatment) * time
+Estimates
+Measure MEASURE_1 
+
+ Treatment group     time Mean   Std.  95% Confidence Interval 
+ (Control/Treatment)             Error Lower Bound Upper Bound 
+ Control             1    26.599 .577  25.450      27.748      
+                     2    27.342 .544  26.259      28.426      
+                     3    27.429 .508  26.416      28.442      
+                     4    27.930 .531  26.873      28.988      
+ Treatment           1    25.209 .600  24.012      26.405      
+                     2    27.070 .566  25.942      28.198      
+                     3    28.973 .529  27.919      30.028      
+                     4    30.766 .552  29.665      31.867      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ time (I) Treatment group (J) Treatment group Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+      (Control/Treatment) (Control/Treatment) (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    Control             Treatment           1.391           .832  .099    -.268                         3.049       
+      Treatment           Control             -1.391          .832  .099    -3.049                        .268        
+ 2    Control             Treatment           .273            .785  .729    -1.292                        1.837       
+      Treatment           Control             -.273           .785  .729    -1.837                        1.292       
+ 3    Control             Treatment           -1.544(*)       .734  .039    -3.006                        -.082       
+      Treatment           Control             1.544(*)        .734  .039    .082                          3.006       
+ 4    Control             Treatment           -2.835(*)       .766  .000    -4.362                        -1.309      
+      Treatment           Control             2.835(*)        .766  .000    1.309                         4.362       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Univariate Tests
+Measure MEASURE_1 
+
+ time          Sum of Squares df Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ 1    Contrast 36.202         1  36.202      2.792  .099 .037                2.792              .378              
+      Error    946.573        73 12.967                                                                           
+ 2    Contrast 1.392          1  1.392       .121   .729 .002                .121               .064              
+      Error    841.923        73 11.533                                                                           
+ 3    Contrast 44.625         1  44.625      4.428  .039 .057                4.428              .546              
+      Error    735.655        73 10.077                                                                           
+ 4    Contrast 150.505        1  150.505     13.707 .000 .158                13.707             .955              
+      Error    801.580        73 10.981                                                                           
+Each F tests the simple effects of Treatment group (Control/Treatment) within each level combination of the other effects shown. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+
+=== GLM REPEATED MEASURES MIXED group WEIGHTED w_frac ===
+
+General Linear Model
+Within-Subjects Factors
+Measure MEASURE_1 
+
+ time Dependent Variable 
+ 1    score_T1           
+ 2    score_T2           
+ 3    score_T3           
+ 4    score_T4           
+
+Between-Subjects Factors
+
+                       Value Label N  
+ Treatment group     1 Control     49 
+ (Control/Treatment) 2 Treatment   46 
+
+Descriptive Statistics
+
+          Treatment group (Control/Treatment) Mean    Std. Deviation N  
+ Outcome  Control                             26.7775 3.13389        49 
+ score at Treatment                           25.4195 4.22976        46 
+ Time 1   Total                               26.1199 3.74771        95 
+ Outcome  Control                             27.3633 2.79356        49 
+ score at Treatment                           27.2069 4.08945        46 
+ Time 2   Total                               27.2876 3.46369        95 
+ Outcome  Control                             27.6335 2.76782        49 
+ score at Treatment                           29.0895 3.48160        46 
+ Time 3   Total                               28.3385 3.20154        95 
+ Outcome  Control                             28.0385 3.46284        49 
+ score at Treatment                           31.0407 3.09034        46 
+ Time 4   Total                               29.4922 3.60140        95 
+
+Box's Test of Equality of Covariance Matrices(a)
+
+ Box's M 22.306    
+ F       2.127     
+ df1     10        
+ df2     40963.741 
+ Sig.    .019      
+Tests the null hypothesis that the observed covariance matrices of the dependent variables are equal across groups.
+a Design: Intercept + group  Within Subjects Design: time
+
+Multivariate Tests(a)
+
+ Effect                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(b) 
+ time   Pillai's Trace     .609  47.163(c) 3.000         91.000   .000 .609                141.488            1.000             
+        Wilks' Lambda      .391  47.163(c) 3.000         91.000   .000 .609                141.488            1.000             
+        Hotelling's Trace  1.555 47.163(c) 3.000         91.000   .000 .609                141.488            1.000             
+        Roy's Largest Root 1.555 47.163(c) 3.000         91.000   .000 .609                141.488            1.000             
+ time * Pillai's Trace     .384  18.898(c) 3.000         91.000   .000 .384                56.695             1.000             
+ group  Wilks' Lambda      .616  18.898(c) 3.000         91.000   .000 .384                56.695             1.000             
+        Hotelling's Trace  .623  18.898(c) 3.000         91.000   .000 .384                56.695             1.000             
+        Roy's Largest Root .623  18.898(c) 3.000         91.000   .000 .384                56.695             1.000             
+a Design: Intercept + group  Within Subjects Design: time
+b Computed using alpha = .05
+c Exact statistic
+
+Mauchly's Test of Sphericity(a)
+Measure MEASURE_1 
+
+ Within Subjects Mauchly's Approx.    df Sig. Epsilon(b)                                 
+ Effect          W         Chi-Square         Greenhouse-Geisser Huynh-Feldt Lower-bound 
+ time            .691      33.886     5  .000 .836               .871        .333        
+Tests the null hypothesis that the error covariance matrix of the orthonormalized transformed dependent variables is proportional to an identity matrix.
+a Design: Intercept + group  Within Subjects Design: time
+b May be used to adjust the degrees of freedom for the averaged tests of significance. Corrected tests are displayed in the Tests of Within-Subjects Effects table.
+
+Tests of Within-Subjects Effects
+Measure MEASURE_1 
+
+ Source                         Type III Sum of Squares df      Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Sphericity Assumed 616.893                 3       205.631     68.599 .000 .425                205.798            1.000             
+             Greenhouse-Geisser 616.893                 2.509   245.865     68.599 .000 .425                172.120            1.000             
+             Huynh-Feldt        616.893                 2.612   236.177     68.599 .000 .425                179.181            1.000             
+             Lower-bound        616.893                 1.000   616.893     68.599 .000 .425                68.599             1.000             
+ time *      Sphericity Assumed 257.078                 3       85.693      28.587 .000 .235                85.762             1.000             
+ group       Greenhouse-Geisser 257.078                 2.509   102.459     28.587 .000 .235                71.728             1.000             
+             Huynh-Feldt        257.078                 2.612   98.422      28.587 .000 .235                74.670             1.000             
+             Lower-bound        257.078                 1.000   257.078     28.587 .000 .235                28.587             1.000             
+ Error(time) Sphericity Assumed 836.321                 279     2.998                                                                            
+             Greenhouse-Geisser 836.321                 233.343 3.584                                                                            
+             Huynh-Feldt        836.321                 242.915 3.443                                                                            
+             Lower-bound        836.321                 93.000  8.993                                                                            
+a Computed using alpha = .05
+
+Tests of Within-Subjects Contrasts
+Measure MEASURE_1 
+
+ Source      time      Type III Sum of Squares df Mean Square F       Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Linear    616.679                 1  616.679     137.947 .000 .597                137.947            1.000             
+             Quadratic .002                    1  .002        .001    .981 .000                .001               .050              
+             Cubic     .213                    1  .213        .141    .708 .002                .141               .066              
+ time *      Linear    256.103                 1  256.103     57.289  .000 .381                57.289             1.000             
+ group       Quadratic .704                    1  .704        .234    .630 .003                .234               .077              
+             Cubic     .270                    1  .270        .179    .673 .002                .179               .070              
+ Error(time) Linear    415.747                 93 4.470                                                                             
+             Quadratic 280.112                 93 3.012                                                                             
+             Cubic     140.463                 93 1.510                                                                             
+a Computed using alpha = .05
+
+Levene's Test of Equality of Error Variances(a)
+
+                                              Levene Statistic df1 df2    Sig.(b) 
+ Outcome Based on Mean                        4.271            1   93     .042    
+ score   Based on Median                      4.222            1   93     .043    
+ at Time Based on Median and with adjusted df 4.222            1   87.802 .043    
+ 1       Based on trimmed mean                4.301            1   93     .041    
+ Outcome Based on Mean                        5.426            1   93     .022    
+ score   Based on Median                      5.429            1   93     .022    
+ at Time Based on Median and with adjusted df 5.429            1   83.924 .022    
+ 2       Based on trimmed mean                5.511            1   93     .021    
+ Outcome Based on Mean                        3.892            1   93     .051    
+ score   Based on Median                      3.939            1   93     .050    
+ at Time Based on Median and with adjusted df 3.939            1   92.529 .050    
+ 3       Based on trimmed mean                3.958            1   93     .050    
+ Outcome Based on Mean                        .041             1   93     .839    
+ score   Based on Median                      .039             1   93     .844    
+ at Time Based on Median and with adjusted df .039             1   84.557 .844    
+ 4       Based on trimmed mean                .036             1   93     .849    
+Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
+a Design: Intercept + group  Within Subjects Design: time
+b Confidence Interval: 0%
+
+Tests of Between-Subjects Effects
+Measure MEASURE_1 
+Transformed Variable Average 
+
+ Source    Type III Sum of Squares df Mean Square F        Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Intercept 293833.544              1  293833.544  7839.228 .000 .988                7839.228           1.000             
+ group     51.405                  1  51.405      1.371    .245 .015                1.371              .212              
+ Error     3485.869                93 37.482                                                                             
+a Computed using alpha = .05
+
+Parameter Estimates
+
+ Dependent Parameter B      Std.  t      Sig. 95% Confidence Interval Partial Eta Noncent.  Observed 
+ Variable                   Error             Lower Bound Upper Bound Squared     Parameter Power(a) 
+ Outcome   Intercept 25.420 .546  46.535 .000 24.335      26.504      .959        46.535    1.000    
+ score at  [group=1] 1.358  .761  1.785  .077 -.152       2.868       .033        1.785     .424     
+ Time 1    [group=2] 0(b)   .     .      .    .           .           .           .         .        
+ Outcome   Intercept 27.207 .513  53.004 .000 26.188      28.226      .968        53.004    1.000    
+ score at  [group=1] .156   .715  .219   .827 -1.263      1.576       .001        .219      .055     
+ Time 2    [group=2] 0(b)   .     .      .    .           .           .           .         .        
+ Outcome   Intercept 29.090 .462  62.962 .000 28.172      30.007      .977        62.962    1.000    
+ score at  [group=1] -1.456 .643  -2.263 .026 -2.734      -.179       .052        2.263     .610     
+ Time 3    [group=2] 0(b)   .     .      .    .           .           .           .         .        
+ Outcome   Intercept 31.041 .485  64.032 .000 30.078      32.003      .978        64.032    1.000    
+ score at  [group=1] -3.002 .675  -4.448 .000 -4.343      -1.662      .175        4.448     .993     
+ Time 4    [group=2] 0(b)   .     .      .    .           .           .           .         .        
+a Computed using alpha = .05
+b This parameter is set to zero because it is redundant.
+
+Estimated Marginal Means
+1. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    26.098 .380  25.343      26.854      
+ 2    27.285 .357  26.575      27.995      
+ 3    28.362 .322  27.723      29.000      
+ 4    29.540 .337  28.869      30.210      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.187(*)       .199  .000    -1.722                        -.651       
+      3    -2.263(*)       .278  .000    -3.013                        -1.513      
+      4    -3.441(*)       .288  .000    -4.216                        -2.666      
+ 2    1    1.187(*)        .199  .000    .651                          1.722       
+      3    -1.076(*)       .208  .000    -1.638                        -.515       
+      4    -2.255(*)       .274  .000    -2.992                        -1.517      
+ 3    1    2.263(*)        .278  .000    1.513                         3.013       
+      2    1.076(*)        .208  .000    .515                          1.638       
+      4    -1.178(*)       .248  .000    -1.846                        -.511       
+ 4    1    3.441(*)        .288  .000    2.666                         4.216       
+      2    2.255(*)        .274  .000    1.517                         2.992       
+      3    1.178(*)        .248  .000    .511                          1.846       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .609  47.163(b) 3.000         91.000   .000 .609                141.488            1.000             
+ Wilks' lambda      .391  47.163(b) 3.000         91.000   .000 .609                141.488            1.000             
+ Hotelling's trace  1.555 47.163(b) 3.000         91.000   .000 .609                141.488            1.000             
+ Roy's largest root 1.555 47.163(b) 3.000         91.000   .000 .609                141.488            1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+2. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    26.098 .380  25.343      26.854      
+ 2    27.285 .357  26.575      27.995      
+ 3    28.362 .322  27.723      29.000      
+ 4    29.540 .337  28.869      30.210      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.187(*)       .199  .000    -1.721                        -.653       
+      3    -2.263(*)       .278  .000    -3.011                        -1.515      
+      4    -3.441(*)       .288  .000    -4.214                        -2.668      
+ 2    1    1.187(*)        .199  .000    .653                          1.721       
+      3    -1.076(*)       .208  .000    -1.636                        -.517       
+      4    -2.255(*)       .274  .000    -2.990                        -1.519      
+ 3    1    2.263(*)        .278  .000    1.515                         3.011       
+      2    1.076(*)        .208  .000    .517                          1.636       
+      4    -1.178(*)       .248  .000    -1.844                        -.513       
+ 4    1    3.441(*)        .288  .000    2.668                         4.214       
+      2    2.255(*)        .274  .000    1.519                         2.990       
+      3    1.178(*)        .248  .000    .513                          1.844       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Sidak.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .609  47.163(b) 3.000         91.000   .000 .609                141.488            1.000             
+ Wilks' lambda      .391  47.163(b) 3.000         91.000   .000 .609                141.488            1.000             
+ Hotelling's trace  1.555 47.163(b) 3.000         91.000   .000 .609                141.488            1.000             
+ Roy's largest root 1.555 47.163(b) 3.000         91.000   .000 .609                141.488            1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+3. Treatment group (Control/Treatment)
+Estimates
+Measure MEASURE_1 
+
+ Treatment group     Mean   Std.  95% Confidence Interval 
+ (Control/Treatment)        Error Lower Bound Upper Bound 
+ Control             27.453 .437  26.585      28.322      
+ Treatment           28.189 .451  27.293      29.085      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I) Treatment group (J) Treatment group Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ (Control/Treatment) (Control/Treatment) (I-J)           Error         Lower Bound                   Upper Bound 
+ Control             Treatment           -.736           .628  .245    -1.984                        .512        
+ Treatment           Control             .736            .628  .245    -.512                         1.984       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+
+Univariate Tests
+Measure MEASURE_1 
+
+          Sum of Squares df Mean Square F     Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Contrast 12.851         1  12.851      1.371 .245 .015                1.371              .212              
+ Error    871.467        93 9.371                                                                           
+The F tests the effect of Treatment group (Control/Treatment). This test is based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+
+4. Treatment group (Control/Treatment) * time
+Estimates
+Measure MEASURE_1 
+
+ Treatment group     time Mean   Std.  95% Confidence Interval 
+ (Control/Treatment)             Error Lower Bound Upper Bound 
+ Control             1    26.777 .529  25.726      27.828      
+                     2    27.363 .497  26.376      28.351      
+                     3    27.634 .448  26.745      28.522      
+                     4    28.039 .470  27.106      28.971      
+ Treatment           1    25.420 .546  24.335      26.504      
+                     2    27.207 .513  26.188      28.226      
+                     3    29.090 .462  28.172      30.007      
+                     4    31.041 .485  30.078      32.003      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ Treatment group     (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ (Control/Treatment) time time (I-J)           Error         Lower Bound                   Upper Bound 
+ Control             1    2    -.586           .276  .220    -1.331                        .159        
+                          3    -.856           .387  .177    -1.900                        .188        
+                          4    -1.261(*)       .400  .013    -2.340                        -.182       
+                     2    1    .586            .276  .220    -.159                         1.331       
+                          3    -.270           .290  1.000   -1.051                        .511        
+                          4    -.675           .381  .477    -1.702                        .351        
+                     3    1    .856            .387  .177    -.188                         1.900       
+                          2    .270            .290  1.000   -.511                         1.051       
+                          4    -.405           .345  1.000   -1.334                        .524        
+                     4    1    1.261(*)        .400  .013    .182                          2.340       
+                          2    .675            .381  .477    -.351                         1.702       
+                          3    .405            .345  1.000   -.524                         1.334       
+ Treatment           1    2    -1.787(*)       .285  .000    -2.556                        -1.018      
+                          3    -3.670(*)       .400  .000    -4.747                        -2.593      
+                          4    -5.621(*)       .413  .000    -6.735                        -4.508      
+                     2    1    1.787(*)        .285  .000    1.018                         2.556       
+                          3    -1.883(*)       .299  .000    -2.689                        -1.076      
+                          4    -3.834(*)       .393  .000    -4.893                        -2.774      
+                     3    1    3.670(*)        .400  .000    2.593                         4.747       
+                          2    1.883(*)        .299  .000    1.076                         2.689       
+                          4    -1.951(*)       .356  .000    -2.910                        -.993       
+                     4    1    5.621(*)        .413  .000    4.508                         6.735       
+                          2    3.834(*)        .393  .000    2.774                         4.893       
+                          3    1.951(*)        .356  .000    .993                          2.910       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+ Treatment group (Control/Treatment)                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Control                             Pillai's trace     .104  3.515(b)  3.000         91.000   .018 .104                10.544             .766              
+                                     Wilks' lambda      .896  3.515(b)  3.000         91.000   .018 .104                10.544             .766              
+                                     Hotelling's trace  .116  3.515(b)  3.000         91.000   .018 .104                10.544             .766              
+                                     Roy's largest root .116  3.515(b)  3.000         91.000   .018 .104                10.544             .766              
+ Treatment                           Pillai's trace     .667  60.739(b) 3.000         91.000   .000 .667                182.217            1.000             
+                                     Wilks' lambda      .333  60.739(b) 3.000         91.000   .000 .667                182.217            1.000             
+                                     Hotelling's trace  2.002 60.739(b) 3.000         91.000   .000 .667                182.217            1.000             
+                                     Roy's largest root 2.002 60.739(b) 3.000         91.000   .000 .667                182.217            1.000             
+Each F tests the multivariate simple effects of time within each level combination of the other effects shown. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+5. Treatment group (Control/Treatment) * time
+Estimates
+Measure MEASURE_1 
+
+ Treatment group     time Mean   Std.  95% Confidence Interval 
+ (Control/Treatment)             Error Lower Bound Upper Bound 
+ Control             1    26.777 .529  25.726      27.828      
+                     2    27.363 .497  26.376      28.351      
+                     3    27.634 .448  26.745      28.522      
+                     4    28.039 .470  27.106      28.971      
+ Treatment           1    25.420 .546  24.335      26.504      
+                     2    27.207 .513  26.188      28.226      
+                     3    29.090 .462  28.172      30.007      
+                     4    31.041 .485  30.078      32.003      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ time (I) Treatment group (J) Treatment group Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+      (Control/Treatment) (Control/Treatment) (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    Control             Treatment           1.358           .761  .077    -.152                         2.868       
+      Treatment           Control             -1.358          .761  .077    -2.868                        .152        
+ 2    Control             Treatment           .156            .715  .827    -1.263                        1.576       
+      Treatment           Control             -.156           .715  .827    -1.576                        1.263       
+ 3    Control             Treatment           -1.456(*)       .643  .026    -2.734                        -.179       
+      Treatment           Control             1.456(*)        .643  .026    .179                          2.734       
+ 4    Control             Treatment           -3.002(*)       .675  .000    -4.343                        -1.662      
+      Treatment           Control             3.002(*)        .675  .000    1.662                         4.343       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Univariate Tests
+Measure MEASURE_1 
+
+ time          Sum of Squares df Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ 1    Contrast 43.752         1  43.752      3.188  .077 .033                3.188              .424              
+      Error    1276.510       93 13.726                                                                           
+ 2    Contrast .580           1  .580        .048   .827 .001                .048               .055              
+      Error    1127.153       93 12.120                                                                           
+ 3    Contrast 50.300         1  50.300      5.123  .026 .052                5.123              .610              
+      Error    913.189        93 9.819                                                                            
+ 4    Contrast 213.850        1  213.850     19.782 .000 .175                19.782             .993              
+      Error    1005.337       93 10.810                                                                           
+Each F tests the simple effects of Treatment group (Control/Treatment) within each level combination of the other effects shown. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+
+=== GLM REPEATED MEASURES MIXED group gender UNWEIGHTED ===
+
+General Linear Model
+Within-Subjects Factors
+Measure MEASURE_1 
+
+ time Dependent Variable 
+ 1    score_T1           
+ 2    score_T2           
+ 3    score_T3           
+ 4    score_T4           
+
+Between-Subjects Factors
+
+                       Value Label N  
+ Treatment group     1 Control     39 
+ (Control/Treatment) 2 Treatment   36 
+ Gender              1 Male        35 
+                     2 Female      40 
+
+Descriptive Statistics
+
+         Treatment group (Control/Treatment) Gender Mean    Std. Deviation N  
+ Outcome Control                             Male   25.3579 2.85385        18 
+ score                                       Female 27.6631 2.87743        21 
+ at Time                                     Total  26.5992 3.05885        39 
+ 1       Treatment                           Male   23.8657 3.86307        17 
+                                             Female 26.4101 4.04258        19 
+                                             Total  25.2085 4.10930        36 
+         Total                               Male   24.6331 3.41579        35 
+                                             Female 27.0679 3.49145        40 
+                                             Total  25.9317 3.64428        75 
+ Outcome Control                             Male   26.5732 1.94995        18 
+ score                                       Female 28.0017 2.97531        21 
+ at Time                                     Total  27.3424 2.62311        39 
+ 2       Treatment                           Male   25.2156 3.07757        17 
+                                             Female 28.7285 4.20441        19 
+                                             Total  27.0696 4.07240        36 
+         Total                               Male   25.9138 2.61385        35 
+                                             Female 28.3469 3.58239        40 
+                                             Total  27.2115 3.37582        75 
+ Outcome Control                             Male   26.8252 2.56998        18 
+ score                                       Female 27.9467 3.05590        21 
+ at Time                                     Total  27.4291 2.86192        39 
+ 3       Treatment                           Male   27.1912 2.74955        17 
+                                             Female 30.5674 3.34316        19 
+                                             Total  28.9731 3.48225        36 
+         Total                               Male   27.0030 2.62574        35 
+                                             Female 29.1915 3.42112        40 
+                                             Total  28.1702 3.24720        75 
+ Outcome Control                             Male   27.2121 3.61355        18 
+ score                                       Female 28.5461 3.39452        21 
+ at Time                                     Total  27.9304 3.51570        39 
+ 4       Treatment                           Male   29.6705 2.78802        17 
+                                             Female 31.7459 3.06305        19 
+                                             Total  30.7659 3.07940        36 
+         Total                               Male   28.4062 3.42650        35 
+                                             Female 30.0660 3.58583        40 
+                                             Total  29.2914 3.58692        75 
+
+Box's Test of Equality of Covariance Matrices(a)
+
+ Box's M 45.383    
+ F       1.356     
+ df1     30        
+ df2     13233.990 
+ Sig.    .093      
+Tests the null hypothesis that the observed covariance matrices of the dependent variables are equal across groups.
+a Design: Intercept + group + gender + group * gender  Within Subjects Design: time
+
+Multivariate Tests(a)
+
+ Effect                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(b) 
+ time   Pillai's Trace     .614  36.603(c) 3.000         69.000   .000 .614                109.810            1.000             
+        Wilks' Lambda      .386  36.603(c) 3.000         69.000   .000 .614                109.810            1.000             
+        Hotelling's Trace  1.591 36.603(c) 3.000         69.000   .000 .614                109.810            1.000             
+        Roy's Largest Root 1.591 36.603(c) 3.000         69.000   .000 .614                109.810            1.000             
+ time * Pillai's Trace     .375  13.814(c) 3.000         69.000   .000 .375                41.441             1.000             
+ group  Wilks' Lambda      .625  13.814(c) 3.000         69.000   .000 .375                41.441             1.000             
+        Hotelling's Trace  .601  13.814(c) 3.000         69.000   .000 .375                41.441             1.000             
+        Roy's Largest Root .601  13.814(c) 3.000         69.000   .000 .375                41.441             1.000             
+ time * Pillai's Trace     .024  .565(c)   3.000         69.000   .640 .024                1.695              .161              
+ gender Wilks' Lambda      .976  .565(c)   3.000         69.000   .640 .024                1.695              .161              
+        Hotelling's Trace  .025  .565(c)   3.000         69.000   .640 .024                1.695              .161              
+        Roy's Largest Root .025  .565(c)   3.000         69.000   .640 .024                1.695              .161              
+ time * Pillai's Trace     .066  1.628(c)  3.000         69.000   .191 .066                4.883              .409              
+ group  Wilks' Lambda      .934  1.628(c)  3.000         69.000   .191 .066                4.883              .409              
+ *      Hotelling's Trace  .071  1.628(c)  3.000         69.000   .191 .066                4.883              .409              
+ gender Roy's Largest Root .071  1.628(c)  3.000         69.000   .191 .066                4.883              .409              
+a Design: Intercept + group + gender + group * gender  Within Subjects Design: time
+b Computed using alpha = .05
+c Exact statistic
+
+Mauchly's Test of Sphericity(a)
+Measure MEASURE_1 
+
+ Within Subjects Mauchly's Approx.    df Sig. Epsilon(b)                                 
+ Effect          W         Chi-Square         Greenhouse-Geisser Huynh-Feldt Lower-bound 
+ time            .709      24.017     5  .000 .838               .908        .333        
+Tests the null hypothesis that the error covariance matrix of the orthonormalized transformed dependent variables is proportional to an identity matrix.
+a Design: Intercept + group + gender + group * gender  Within Subjects Design: time
+b May be used to adjust the degrees of freedom for the averaged tests of significance. Corrected tests are displayed in the Tests of Within-Subjects Effects table.
+
+Tests of Within-Subjects Effects
+Measure MEASURE_1 
+
+ Source                         Type III Sum of Squares df      Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Sphericity Assumed 486.549                 3       162.183     53.705 .000 .431                161.115            1.000             
+             Greenhouse-Geisser 486.549                 2.515   193.481     53.705 .000 .431                135.052            1.000             
+             Huynh-Feldt        486.549                 2.725   178.569     53.705 .000 .431                146.331            1.000             
+             Lower-bound        486.549                 1.000   486.549     53.705 .000 .431                53.705             1.000             
+ time *      Sphericity Assumed 195.359                 3       65.120      21.564 .000 .233                64.691             1.000             
+ group       Greenhouse-Geisser 195.359                 2.515   77.687      21.564 .000 .233                54.226             1.000             
+             Huynh-Feldt        195.359                 2.725   71.699      21.564 .000 .233                58.755             1.000             
+             Lower-bound        195.359                 1.000   195.359     21.564 .000 .233                21.564             .996              
+ time *      Sphericity Assumed 6.913                   3       2.304       .763   .516 .011                2.289              .212              
+ gender      Greenhouse-Geisser 6.913                   2.515   2.749       .763   .495 .011                1.919              .196              
+             Huynh-Feldt        6.913                   2.725   2.537       .763   .505 .011                2.079              .203              
+             Lower-bound        6.913                   1.000   6.913       .763   .385 .011                .763               .138              
+ time *      Sphericity Assumed 13.793                  3       4.598       1.523  .210 .021                4.568              .399              
+ group *     Greenhouse-Geisser 13.793                  2.515   5.485       1.523  .216 .021                3.829              .362              
+ gender      Huynh-Feldt        13.793                  2.725   5.062       1.523  .213 .021                4.148              .378              
+             Lower-bound        13.793                  1.000   13.793      1.523  .221 .021                1.523              .230              
+ Error(time) Sphericity Assumed 643.236                 213     3.020                                                                            
+             Greenhouse-Geisser 643.236                 178.544 3.603                                                                            
+             Huynh-Feldt        643.236                 193.455 3.325                                                                            
+             Lower-bound        643.236                 71.000  9.060                                                                            
+a Computed using alpha = .05
+
+Tests of Within-Subjects Contrasts
+Measure MEASURE_1 
+
+ Source      time      Type III Sum of Squares df Mean Square F       Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ time        Linear    485.368                 1  485.368     106.430 .000 .600                106.430            1.000             
+             Quadratic .389                    1  .389        .135    .714 .002                .135               .065              
+             Cubic     .791                    1  .791        .489    .487 .007                .489               .106              
+ time *      Linear    193.601                 1  193.601     42.452  .000 .374                42.452             1.000             
+ group       Quadratic .361                    1  .361        .125    .724 .002                .125               .064              
+             Cubic     1.397                   1  1.397       .863    .356 .012                .863               .150              
+ time *      Linear    5.288                   1  5.288       1.159   .285 .016                1.159              .186              
+ gender      Quadratic 1.623                   1  1.623       .563    .455 .008                .563               .115              
+             Cubic     .003                    1  .003        .002    .967 .000                .002               .050              
+ time *      Linear    .655                    1  .655        .144    .706 .002                .144               .066              
+ group *     Quadratic 13.139                  1  13.139      4.560   .036 .060                4.560              .558              
+ gender      Cubic     1.76E-005               1  1.76E-005   .000    .997 .000                .000               .050              
+ Error(time) Linear    323.792                 71 4.560                                                                             
+             Quadratic 204.580                 71 2.881                                                                             
+             Cubic     114.863                 71 1.618                                                                             
+a Computed using alpha = .05
+
+Levene's Test of Equality of Error Variances(a)
+
+                                              Levene Statistic df1 df2    Sig.(b) 
+ Outcome Based on Mean                        1.655            3   71     .184    
+ score   Based on Median                      1.145            3   71     .337    
+ at Time Based on Median and with adjusted df 1.145            3   62.903 .338    
+ 1       Based on trimmed mean                1.664            3   71     .182    
+ Outcome Based on Mean                        2.169            3   71     .099    
+ score   Based on Median                      1.746            3   71     .165    
+ at Time Based on Median and with adjusted df 1.746            3   54.210 .168    
+ 2       Based on trimmed mean                2.170            3   71     .099    
+ Outcome Based on Mean                        .656             3   71     .582    
+ score   Based on Median                      .540             3   71     .656    
+ at Time Based on Median and with adjusted df .540             3   67.238 .656    
+ 3       Based on trimmed mean                .655             3   71     .583    
+ Outcome Based on Mean                        .271             3   71     .846    
+ score   Based on Median                      .240             3   71     .868    
+ at Time Based on Median and with adjusted df .240             3   63.629 .868    
+ 4       Based on trimmed mean                .268             3   71     .848    
+Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
+a Design: Intercept + group + gender + group * gender  Within Subjects Design: time
+b Confidence Interval: 0%
+
+Tests of Between-Subjects Effects
+Measure MEASURE_1 
+Transformed Variable Average 
+
+ Source         Type III Sum of Squares df Mean Square F        Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Intercept      227066.199              1  227066.199  7095.670 .000 .990                7095.670           1.000             
+ group          32.335                  1  32.335      1.010    .318 .014                1.010              .168              
+ gender         364.841                 1  364.841     11.401   .001 .138                11.401             .915              
+ group * gender 32.964                  1  32.964      1.030    .314 .014                1.030              .170              
+ Error          2272.048                71 32.001                                                                             
+a Computed using alpha = .05
+
+Parameter Estimates
+
+ Dependent Parameter              B      Std.  t      Sig. 95% Confidence Interval Partial Eta Noncent.  Observed 
+ Variable                                Error             Lower Bound Upper Bound Squared     Parameter Power(a) 
+ Outcome   Intercept              26.410 .788  33.529 .000 24.839      27.981      .941        33.529    1.000    
+ score at  [group=1]              1.253  1.087 1.153  .253 -.915       3.421       .018        1.153     .206     
+ Time 1    [group=2]              0(b)   .     .      .    .           .           .           .         .        
+           [gender=1]             -2.544 1.146 -2.220 .030 -4.830      -.259       .065        2.220     .591     
+           [gender=2]             0(b)   .     .      .    .           .           .           .         .        
+           [group=1] * [gender=1] .239   1.591 .150   .881 -2.932      3.411       .000        .150      .053     
+           [group=1] * [gender=2] 0(b)   .     .      .    .           .           .           .         .        
+           [group=2] * [gender=1] 0(b)   .     .      .    .           .           .           .         .        
+           [group=2] * [gender=2] 0(b)   .     .      .    .           .           .           .         .        
+ Outcome   Intercept              28.729 .726  39.560 .000 27.281      30.177      .957        39.560    1.000    
+ score at  [group=1]              -.727  1.002 -.725  .471 -2.725      1.272       .007        .725      .110     
+ Time 2    [group=2]              0(b)   .     .      .    .           .           .           .         .        
+           [gender=1]             -3.513 1.057 -3.324 .001 -5.620      -1.406      .135        3.324     .906     
+           [gender=2]             0(b)   .     .      .    .           .           .           .         .        
+           [group=1] * [gender=1] 2.084  1.466 1.421  .160 -.840       5.009       .028        1.421     .289     
+           [group=1] * [gender=2] 0(b)   .     .      .    .           .           .           .         .        
+           [group=2] * [gender=1] 0(b)   .     .      .    .           .           .           .         .        
+           [group=2] * [gender=2] 0(b)   .     .      .    .           .           .           .         .        
+ Outcome   Intercept              30.567 .679  45.045 .000 29.214      31.920      .966        45.045    1.000    
+ score at  [group=1]              -2.621 .937  -2.798 .007 -4.488      -.753       .099        2.798     .788     
+ Time 3    [group=2]              0(b)   .     .      .    .           .           .           .         .        
+           [gender=1]             -3.376 .987  -3.419 .001 -5.345      -1.407      .141        3.419     .921     
+           [gender=2]             0(b)   .     .      .    .           .           .           .         .        
+           [group=1] * [gender=1] 2.255  1.370 1.645  .104 -.478       4.987       .037        1.645     .368     
+           [group=1] * [gender=2] 0(b)   .     .      .    .           .           .           .         .        
+           [group=2] * [gender=1] 0(b)   .     .      .    .           .           .           .         .        
+           [group=2] * [gender=2] 0(b)   .     .      .    .           .           .           .         .        
+ Outcome   Intercept              31.746 .743  42.699 .000 30.263      33.228      .963        42.699    1.000    
+ score at  [group=1]              -3.200 1.026 -3.118 .003 -5.246      -1.154      .120        3.118     .868     
+ Time 4    [group=2]              0(b)   .     .      .    .           .           .           .         .        
+           [gender=1]             -2.075 1.082 -1.918 .059 -4.233      .082        .049        1.918     .473     
+           [gender=2]             0(b)   .     .      .    .           .           .           .         .        
+           [group=1] * [gender=1] .741   1.501 .494   .623 -2.252      3.735       .003        .494      .078     
+           [group=1] * [gender=2] 0(b)   .     .      .    .           .           .           .         .        
+           [group=2] * [gender=1] 0(b)   .     .      .    .           .           .           .         .        
+           [group=2] * [gender=2] 0(b)   .     .      .    .           .           .           .         .        
+a Computed using alpha = .05
+b This parameter is set to zero because it is redundant.
+
+Estimated Marginal Means
+1. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    25.824 .398  25.031      26.617      
+ 2    27.130 .367  26.399      27.861      
+ 3    28.133 .343  27.450      28.816      
+ 4    29.294 .375  28.545      30.042      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.306(*)       .227  .000    -1.923                        -.688       
+      3    -2.308(*)       .322  .000    -3.183                        -1.434      
+      4    -3.469(*)       .328  .000    -4.359                        -2.580      
+ 2    1    1.306(*)        .227  .000    .688                          1.923       
+      3    -1.003(*)       .242  .001    -1.659                        -.347       
+      4    -2.164(*)       .299  .000    -2.976                        -1.352      
+ 3    1    2.308(*)        .322  .000    1.434                         3.183       
+      2    1.003(*)        .242  .001    .347                          1.659       
+      4    -1.161(*)       .274  .000    -1.905                        -.417       
+ 4    1    3.469(*)        .328  .000    2.580                         4.359       
+      2    2.164(*)        .299  .000    1.352                         2.976       
+      3    1.161(*)        .274  .000    .417                          1.905       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .614  36.603(b) 3.000         69.000   .000 .614                109.810            1.000             
+ Wilks' lambda      .386  36.603(b) 3.000         69.000   .000 .614                109.810            1.000             
+ Hotelling's trace  1.591 36.603(b) 3.000         69.000   .000 .614                109.810            1.000             
+ Roy's largest root 1.591 36.603(b) 3.000         69.000   .000 .614                109.810            1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+2. time
+Estimates
+Measure MEASURE_1 
+
+ time Mean   Std.  95% Confidence Interval 
+             Error Lower Bound Upper Bound 
+ 1    25.824 .398  25.031      26.617      
+ 2    27.130 .367  26.399      27.861      
+ 3    28.133 .343  27.450      28.816      
+ 4    29.294 .375  28.545      30.042      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ time time (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    2    -1.306(*)       .227  .000    -1.921                        -.690       
+      3    -2.308(*)       .322  .000    -3.181                        -1.436      
+      4    -3.469(*)       .328  .000    -4.356                        -2.583      
+ 2    1    1.306(*)        .227  .000    .690                          1.921       
+      3    -1.003(*)       .242  .001    -1.657                        -.349       
+      4    -2.164(*)       .299  .000    -2.974                        -1.354      
+ 3    1    2.308(*)        .322  .000    1.436                         3.181       
+      2    1.003(*)        .242  .001    .349                          1.657       
+      4    -1.161(*)       .274  .000    -1.903                        -.419       
+ 4    1    3.469(*)        .328  .000    2.583                         4.356       
+      2    2.164(*)        .299  .000    1.354                         2.974       
+      3    1.161(*)        .274  .000    .419                          1.903       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Sidak.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Pillai's trace     .614  36.603(b) 3.000         69.000   .000 .614                109.810            1.000             
+ Wilks' lambda      .386  36.603(b) 3.000         69.000   .000 .614                109.810            1.000             
+ Hotelling's trace  1.591 36.603(b) 3.000         69.000   .000 .614                109.810            1.000             
+ Roy's largest root 1.591 36.603(b) 3.000         69.000   .000 .614                109.810            1.000             
+Each F tests the multivariate effect of time. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+3. Treatment group (Control/Treatment)
+Estimates
+Measure MEASURE_1 
+
+ Treatment group     Mean   Std.  95% Confidence Interval 
+ (Control/Treatment)        Error Lower Bound Upper Bound 
+ Control             27.266 .454  26.360      28.172      
+ Treatment           27.924 .472  26.983      28.866      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ (I) Treatment group (J) Treatment group Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ (Control/Treatment) (Control/Treatment) (I-J)           Error         Lower Bound                   Upper Bound 
+ Control             Treatment           -.659           .655  .318    -1.965                        .648        
+ Treatment           Control             .659            .655  .318    -.648                         1.965       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+
+Univariate Tests
+Measure MEASURE_1 
+
+          Sum of Squares df Mean Square F     Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Contrast 8.084          1  8.084       1.010 .318 .014                1.010              .168              
+ Error    568.012        71 8.000                                                                           
+The F tests the effect of Treatment group (Control/Treatment). This test is based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+
+4. Treatment group (Control/Treatment) * time
+Estimates
+Measure MEASURE_1 
+
+ Treatment group     time Mean   Std.  95% Confidence Interval 
+ (Control/Treatment)             Error Lower Bound Upper Bound 
+ Control             1    26.511 .551  25.411      27.610      
+                     2    27.287 .508  26.274      28.301      
+                     3    27.386 .475  26.439      28.333      
+                     4    27.879 .520  26.841      28.917      
+ Treatment           1    25.138 .573  23.995      26.281      
+                     2    26.972 .528  25.918      28.026      
+                     3    28.879 .494  27.895      29.864      
+                     4    30.708 .541  29.630      31.787      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ Treatment group     (I)  (J)  Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ (Control/Treatment) time time (I-J)           Error         Lower Bound                   Upper Bound 
+ Control             1    2    -.777           .315  .097    -1.633                        .079        
+                          3    -.875           .447  .324    -2.089                        .338        
+                          4    -1.369(*)       .454  .022    -2.601                        -.136       
+                     2    1    .777            .315  .097    -.079                         1.633       
+                          3    -.099           .335  1.000   -1.008                        .811        
+                          4    -.592           .415  .949    -1.718                        .534        
+                     3    1    .875            .447  .324    -.338                         2.089       
+                          2    .099            .335  1.000   -.811                         1.008       
+                          4    -.493           .380  1.000   -1.525                        .539        
+                     4    1    1.369(*)        .454  .022    .136                          2.601       
+                          2    .592            .415  .949    -.534                         1.718       
+                          3    .493            .380  1.000   -.539                         1.525       
+ Treatment           1    2    -1.834(*)       .328  .000    -2.724                        -.944       
+                          3    -3.741(*)       .465  .000    -5.002                        -2.481      
+                          4    -5.570(*)       .472  .000    -6.852                        -4.289      
+                     2    1    1.834(*)        .328  .000    .944                          2.724       
+                          3    -1.907(*)       .348  .000    -2.853                        -.961       
+                          4    -3.736(*)       .431  .000    -4.906                        -2.566      
+                     3    1    3.741(*)        .465  .000    2.481                         5.002       
+                          2    1.907(*)        .348  .000    .961                          2.853       
+                          4    -1.829(*)       .395  .000    -2.902                        -.756       
+                     4    1    5.570(*)        .472  .000    4.289                         6.852       
+                          2    3.736(*)        .431  .000    2.566                         4.906       
+                          3    1.829(*)        .395  .000    .756                          2.902       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Multivariate Tests
+
+ Treatment group (Control/Treatment)                    Value F         Hypothesis df Error df Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Control                             Pillai's trace     .135  3.576(b)  3.000         69.000   .018 .135                10.727             .767              
+                                     Wilks' lambda      .865  3.576(b)  3.000         69.000   .018 .135                10.727             .767              
+                                     Hotelling's trace  .155  3.576(b)  3.000         69.000   .018 .135                10.727             .767              
+                                     Roy's largest root .155  3.576(b)  3.000         69.000   .018 .135                10.727             .767              
+ Treatment                           Pillai's trace     .663  45.234(b) 3.000         69.000   .000 .663                135.702            1.000             
+                                     Wilks' lambda      .337  45.234(b) 3.000         69.000   .000 .663                135.702            1.000             
+                                     Hotelling's trace  1.967 45.234(b) 3.000         69.000   .000 .663                135.702            1.000             
+                                     Roy's largest root 1.967 45.234(b) 3.000         69.000   .000 .663                135.702            1.000             
+Each F tests the multivariate simple effects of time within each level combination of the other effects shown. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+b Exact statistic
+
+5. Treatment group (Control/Treatment) * time
+Estimates
+Measure MEASURE_1 
+
+ Treatment group     time Mean   Std.  95% Confidence Interval 
+ (Control/Treatment)             Error Lower Bound Upper Bound 
+ Control             1    26.511 .551  25.411      27.610      
+                     2    27.287 .508  26.274      28.301      
+                     3    27.386 .475  26.439      28.333      
+                     4    27.879 .520  26.841      28.917      
+ Treatment           1    25.138 .573  23.995      26.281      
+                     2    26.972 .528  25.918      28.026      
+                     3    28.879 .494  27.895      29.864      
+                     4    30.708 .541  29.630      31.787      
+
+Pairwise Comparisons
+Measure MEASURE_1 
+
+ time (I) Treatment group (J) Treatment group Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+      (Control/Treatment) (Control/Treatment) (I-J)           Error         Lower Bound                   Upper Bound 
+ 1    Control             Treatment           1.373           .795  .089    -.213                         2.958       
+      Treatment           Control             -1.373          .795  .089    -2.958                        .213        
+ 2    Control             Treatment           .315            .733  .668    -1.147                        1.777       
+      Treatment           Control             -.315           .733  .668    -1.777                        1.147       
+ 3    Control             Treatment           -1.493(*)       .685  .033    -2.859                        -.127       
+      Treatment           Control             1.493(*)        .685  .033    .127                          2.859       
+ 4    Control             Treatment           -2.829(*)       .751  .000    -4.326                        -1.332      
+      Treatment           Control             2.829(*)        .751  .000    1.332                         4.326       
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Univariate Tests
+Measure MEASURE_1 
+
+ time          Sum of Squares df Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ 1    Contrast 35.115         1  35.115      2.979  .089 .040                2.979              .399              
+      Error    836.986        71 11.789                                                                           
+ 2    Contrast 1.853          1  1.853       .185   .668 .003                .185               .071              
+      Error    711.418        71 10.020                                                                           
+ 3    Contrast 41.559         1  41.559      4.750  .033 .063                4.750              .575              
+      Error    621.194        71 8.749                                                                            
+ 4    Contrast 149.167        1  149.167     14.203 .000 .167                14.203             .961              
+      Error    745.687        71 10.503                                                                           
+Each F tests the simple effects of Treatment group (Control/Treatment) within each level combination of the other effects shown. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+
+=== UNIANOVA simple effects and all post-hoc tests (survey, unweighted and weighted) ===
+
+Univariate Analysis of Variance
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav
+Warnings
+
+ The keyword GH in POSTHOC subcommand was ignored. Post hoc tests that do not assume equal variances will not be performed when multiple factors are specified in the model. 
+ The keyword T2 in POSTHOC subcommand was ignored. Post hoc tests that do not assume equal variances will not be performed when multiple factors are specified in the model. 
+ The keyword T3 in POSTHOC subcommand was ignored. Post hoc tests that do not assume equal variances will not be performed when multiple factors are specified in the model. 
+ The keyword C in POSTHOC subcommand was ignored. Post hoc tests that do not assume equal variances will not be performed when multiple factors are specified in the model.  
+
+Between-Subjects Factors
+
+                  Value Label            N    
+ Gender      1.00 Male                   1149 
+             2.00 Female                 1272 
+ Highest     1.00 Basic Secondary        809  
+ educational 2.00 Intermediate Secondary 618  
+ attainment  3.00 Academic Secondary     607  
+             4.00 University             387  
+
+Descriptive Statistics
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Gender Highest educational attainment Mean Std. Deviation N    
+ Male   Basic Secondary                3.20 1.235          382  
+        Intermediate Secondary         3.65 1.143          281  
+        Academic Secondary             3.86 1.009          305  
+        University                     3.96 1.043          181  
+        Total                          3.60 1.165          1149 
+ Female Basic Secondary                3.21 1.252          427  
+        Intermediate Secondary         3.74 1.086          337  
+        Academic Secondary             3.85 .989           302  
+        University                     4.13 .869           206  
+        Total                          3.65 1.142          1272 
+ Total  Basic Secondary                3.20 1.243          809  
+        Intermediate Secondary         3.70 1.112          618  
+        Academic Secondary             3.85 .998           607  
+        University                     4.05 .957           387  
+        Total                          3.63 1.153          2421 
+
+Levene's Test of Equality of Error Variances(a,b)
+
+                                                       Levene Statistic df1 df2      Sig.(c) 
+ Life             Based on Mean                        13.816           7   2413     .000    
+ satisfaction     Based on Median                      10.530           7   2413     .000    
+ (1=dissatisfied, Based on Median and with adjusted df 10.530           7   2353.902 .000    
+ 5=satisfied)     Based on trimmed mean                14.073           7   2413     .000    
+Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
+a Dependent variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Design: Intercept + gender + education + gender * education
+c Confidence Interval: 0%
+
+Tests of Between-Subjects Effects
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Source             Type III Sum of Squares df   Mean Square F         Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Corrected Model    251.598(b)              7    35.943      29.243    .000 .078                204.700            1.000             
+ Intercept          30768.008               1    30768.008   25032.862 .000 .912                25032.862          1.000             
+ gender             2.511                   1    2.511       2.043     .153 .001                2.043              .298              
+ education          244.518                 3    81.506      66.313    .000 .076                198.940            1.000             
+ gender * education 2.606                   3    .869        .707      .548 .001                2.120              .202              
+ Error              2965.830                2413 1.229                                                                               
+ Total              35088.000               2421                                                                                     
+ Corrected Total    3217.428                2420                                                                                     
+a Computed using alpha = .05
+b R Squared = .078 (Adjusted R Squared = .076)
+
+Parameter Estimates
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Parameter                        B     Std.  t      Sig. 95% Confidence Interval Partial Eta Noncent.  Observed 
+                                        Error             Lower Bound Upper Bound Squared     Parameter Power(a) 
+ Intercept                        4.126 .077  53.418 .000 3.975       4.278       .542        53.418    1.000    
+ [gender=1.00]                    -.170 .113  -1.509 .131 -.392       .051        .001        1.509     .326     
+ [gender=2.00]                    0(b)  .     .      .    .           .           .           .         .        
+ [education=1.00]                 -.920 .094  -9.784 .000 -1.105      -.736       .038        9.784     1.000    
+ [education=2.00]                 -.381 .098  -3.890 .000 -.574       -.189       .006        3.890     .973     
+ [education=3.00]                 -.275 .100  -2.747 .006 -.472       -.079       .003        2.747     .784     
+ [education=4.00]                 0(b)  .     .      .    .           .           .           .         .        
+ [gender=1.00] * [education=1.00] .166  .137  1.208  .227 -.103       .435        .001        1.208     .227     
+ [gender=1.00] * [education=2.00] .073  .144  .508   .611 -.209       .356        .000        .508      .080     
+ [gender=1.00] * [education=3.00] .175  .144  1.213  .225 -.108       .458        .001        1.213     .228     
+ [gender=1.00] * [education=4.00] 0(b)  .     .      .    .           .           .           .         .        
+ [gender=2.00] * [education=1.00] 0(b)  .     .      .    .           .           .           .         .        
+ [gender=2.00] * [education=2.00] 0(b)  .     .      .    .           .           .           .         .        
+ [gender=2.00] * [education=3.00] 0(b)  .     .      .    .           .           .           .         .        
+ [gender=2.00] * [education=4.00] 0(b)  .     .      .    .           .           .           .         .        
+a Computed using alpha = .05
+b This parameter is set to zero because it is redundant.
+
+Lack of Fit Tests
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Source      Sum of Squares df   Mean Square F Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Lack of Fit .000           0    .           . .    .000                .000               .                 
+ Pure Error  2965.830       2413 1.229                                                                       
+a Computed using alpha = .05
+
+Estimated Marginal Means
+1. Gender * Highest educational attainment
+Estimates
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Gender Highest educational    Mean  Std.  95% Confidence Interval 
+        attainment                   Error Lower Bound Upper Bound 
+ Male   Basic Secondary        3.202 .057  3.090       3.313       
+        Intermediate Secondary 3.648 .066  3.518       3.777       
+        Academic Secondary     3.856 .063  3.731       3.980       
+        University             3.956 .082  3.794       4.117       
+ Female Basic Secondary        3.206 .054  3.101       3.311       
+        Intermediate Secondary 3.745 .060  3.626       3.863       
+        Academic Secondary     3.851 .064  3.726       3.976       
+        University             4.126 .077  3.975       4.278       
+
+Pairwise Comparisons
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Gender (I) Highest            (J) Highest            Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+        educational attainment educational attainment (I-J)           Error         Lower Bound                   Upper Bound 
+ Male   Basic Secondary        Intermediate Secondary -.446(*)        .087  .000    -.676                         -.216       
+                               Academic Secondary     -.654(*)        .085  .000    -.879                         -.429       
+                               University             -.754(*)        .100  .000    -1.018                        -.490       
+        Intermediate Secondary Basic Secondary        .446(*)         .087  .000    .216                          .676        
+                               Academic Secondary     -.208           .092  .140    -.450                         .034        
+                               University             -.308(*)        .106  .021    -.587                         -.029       
+        Academic Secondary     Basic Secondary        .654(*)         .085  .000    .429                          .879        
+                               Intermediate Secondary .208            .092  .140    -.034                         .450        
+                               University             -.100           .104  1.000   -.375                         .175        
+        University             Basic Secondary        .754(*)         .100  .000    .490                          1.018       
+                               Intermediate Secondary .308(*)         .106  .021    .029                          .587        
+                               Academic Secondary     .100            .104  1.000   -.175                         .375        
+ Female Basic Secondary        Intermediate Secondary -.539(*)        .081  .000    -.752                         -.325       
+                               Academic Secondary     -.645(*)        .083  .000    -.865                         -.425       
+                               University             -.920(*)        .094  .000    -1.168                        -.672       
+        Intermediate Secondary Basic Secondary        .539(*)         .081  .000    .325                          .752        
+                               Academic Secondary     -.106           .088  1.000   -.338                         .126        
+                               University             -.381(*)        .098  .001    -.640                         -.123       
+        Academic Secondary     Basic Secondary        .645(*)         .083  .000    .425                          .865        
+                               Intermediate Secondary .106            .088  1.000   -.126                         .338        
+                               University             -.275(*)        .100  .036    -.540                         -.011       
+        University             Basic Secondary        .920(*)         .094  .000    .672                          1.168       
+                               Intermediate Secondary .381(*)         .098  .001    .123                          .640        
+                               Academic Secondary     .275(*)         .100  .036    .011                          .540        
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Univariate Tests
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Gender          Sum of Squares df   Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Male   Contrast 104.130        3    34.710      28.240 .000 .034                84.720             1.000             
+        Error    2965.830       2413 1.229                                                                            
+ Female Contrast 146.088        3    48.696      39.619 .000 .047                118.857            1.000             
+        Error    2965.830       2413 1.229                                                                            
+Each F tests the simple effects of Highest educational attainment within each level combination of the other effects shown. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+
+2. Gender * Highest educational attainment
+Estimates
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Gender Highest educational    Mean  Std.  95% Confidence Interval 
+        attainment                   Error Lower Bound Upper Bound 
+ Male   Basic Secondary        3.202 .057  3.090       3.313       
+        Intermediate Secondary 3.648 .066  3.518       3.777       
+        Academic Secondary     3.856 .063  3.731       3.980       
+        University             3.956 .082  3.794       4.117       
+ Female Basic Secondary        3.206 .054  3.101       3.311       
+        Intermediate Secondary 3.745 .060  3.626       3.863       
+        Academic Secondary     3.851 .064  3.726       3.976       
+        University             4.126 .077  3.975       4.278       
+
+Pairwise Comparisons
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Highest educational (I)    (J)    Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ attainment          Gender Gender (I-J)           Error         Lower Bound                   Upper Bound 
+ Basic Secondary     Male   Female -.005           .078  .954    -.158                         .149        
+                     Female Male   .005            .078  .954    -.149                         .158        
+ Intermediate        Male   Female -.097           .090  .278    -.273                         .079        
+ Secondary           Female Male   .097            .090  .278    -.079                         .273        
+ Academic Secondary  Male   Female .005            .090  .958    -.172                         .181        
+                     Female Male   -.005           .090  .958    -.181                         .172        
+ University          Male   Female -.170           .113  .131    -.392                         .051        
+                     Female Male   .170            .113  .131    -.051                         .392        
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+
+Univariate Tests
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Highest educational attainment          Sum of Squares df   Mean Square F     Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Basic Secondary                Contrast .004           1    .004        .003  .954 .000                .003               .050              
+                                Error    2965.830       2413 1.229                                                                           
+ Intermediate Secondary         Contrast 1.445          1    1.445       1.176 .278 .000                1.176              .192              
+                                Error    2965.830       2413 1.229                                                                           
+ Academic Secondary             Contrast .003           1    .003        .003  .958 .000                .003               .050              
+                                Error    2965.830       2413 1.229                                                                           
+ University                     Contrast 2.798          1    2.798       2.276 .131 .001                2.276              .326              
+                                Error    2965.830       2413 1.229                                                                           
+Each F tests the simple effects of Gender within each level combination of the other effects shown. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+
+3. Highest educational attainment
+Estimates
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Highest educational    Mean  Std.  95% Confidence Interval 
+ attainment                   Error Lower Bound Upper Bound 
+ Basic Secondary        3.204 .039  3.127       3.280       
+ Intermediate Secondary 3.696 .045  3.608       3.784       
+ Academic Secondary     3.853 .045  3.765       3.942       
+ University             4.041 .056  3.930       4.152       
+
+Pairwise Comparisons
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ (I) Highest            (J) Highest            Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ educational attainment educational attainment (I-J)           Error         Lower Bound                   Upper Bound 
+ Basic Secondary        Intermediate Secondary -.492(*)        .059  .000    -.609                         -.376       
+                        Academic Secondary     -.650(*)        .060  .000    -.766                         -.533       
+                        University             -.837(*)        .069  .000    -.972                         -.703       
+ Intermediate Secondary Basic Secondary        .492(*)         .059  .000    .376                          .609        
+                        Academic Secondary     -.157(*)        .063  .013    -.282                         -.033       
+                        University             -.345(*)        .072  .000    -.486                         -.203       
+ Academic Secondary     Basic Secondary        .650(*)         .060  .000    .533                          .766        
+                        Intermediate Secondary .157(*)         .063  .013    .033                          .282        
+                        University             -.188(*)        .072  .009    -.329                         -.046       
+ University             Basic Secondary        .837(*)         .069  .000    .703                          .972        
+                        Intermediate Secondary .345(*)         .072  .000    .203                          .486        
+                        Academic Secondary     .188(*)         .072  .009    .046                          .329        
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Least Significant Difference (equivalent to no adjustments).
+* The mean difference is significant at the .05 level.
+
+Univariate Tests
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+          Sum of Squares df   Mean Square F      Sig. Partial Eta Squared Noncent. Parameter Observed Power(a) 
+ Contrast 244.518        3    81.506      66.313 .000 .076                198.940            1.000             
+ Error    2965.830       2413 1.229                                                                            
+The F tests the effect of Highest educational attainment. This test is based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Computed using alpha = .05
+
+Post Hoc Tests
+Highest educational attainment
+Multiple Comparisons
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+              (I) Highest            (J) Highest            Mean Difference Std.  Sig. 95% Confidence Interval 
+              educational attainment educational attainment (I-J)           Error      Lower Bound Upper Bound 
+ Tukey HSD    Basic Secondary        Intermediate Secondary -.50(*)         .059  .000 -.65        -.34        
+                                     Academic Secondary     -.65(*)         .060  .000 -.80        -.50        
+                                     University             -.84(*)         .069  .000 -1.02       -.67        
+              Intermediate Secondary Basic Secondary        .50(*)          .059  .000 .34         .65         
+                                     Academic Secondary     -.15            .063  .075 -.32        .01         
+                                     University             -.35(*)         .072  .000 -.53        -.16        
+              Academic Secondary     Basic Secondary        .65(*)          .060  .000 .50         .80         
+                                     Intermediate Secondary .15             .063  .075 -.01        .32         
+                                     University             -.19(*)         .072  .037 -.38        -.01        
+              University             Basic Secondary        .84(*)          .069  .000 .67         1.02        
+                                     Intermediate Secondary .35(*)          .072  .000 .16         .53         
+                                     Academic Secondary     .19(*)          .072  .037 .01         .38         
+ Scheffe      Basic Secondary        Intermediate Secondary -.50(*)         .059  .000 -.66        -.33        
+                                     Academic Secondary     -.65(*)         .060  .000 -.82        -.48        
+                                     University             -.84(*)         .069  .000 -1.03       -.65        
+              Intermediate Secondary Basic Secondary        .50(*)          .059  .000 .33         .66         
+                                     Academic Secondary     -.15            .063  .121 -.33        .02         
+                                     University             -.35(*)         .072  .000 -.55        -.14        
+              Academic Secondary     Basic Secondary        .65(*)          .060  .000 .48         .82         
+                                     Intermediate Secondary .15             .063  .121 -.02        .33         
+                                     University             -.19            .072  .067 -.39        .01         
+              University             Basic Secondary        .84(*)          .069  .000 .65         1.03        
+                                     Intermediate Secondary .35(*)          .072  .000 .14         .55         
+                                     Academic Secondary     .19             .072  .067 -.01        .39         
+ LSD          Basic Secondary        Intermediate Secondary -.50(*)         .059  .000 -.61        -.38        
+                                     Academic Secondary     -.65(*)         .060  .000 -.77        -.53        
+                                     University             -.84(*)         .069  .000 -.98        -.71        
+              Intermediate Secondary Basic Secondary        .50(*)          .059  .000 .38         .61         
+                                     Academic Secondary     -.15(*)         .063  .016 -.28        -.03        
+                                     University             -.35(*)         .072  .000 -.49        -.20        
+              Academic Secondary     Basic Secondary        .65(*)          .060  .000 .53         .77         
+                                     Intermediate Secondary .15(*)          .063  .016 .03         .28         
+                                     University             -.19(*)         .072  .007 -.33        -.05        
+              University             Basic Secondary        .84(*)          .069  .000 .71         .98         
+                                     Intermediate Secondary .35(*)          .072  .000 .20         .49         
+                                     Academic Secondary     .19(*)          .072  .007 .05         .33         
+ Bonferroni   Basic Secondary        Intermediate Secondary -.50(*)         .059  .000 -.65        -.34        
+                                     Academic Secondary     -.65(*)         .060  .000 -.81        -.49        
+                                     University             -.84(*)         .069  .000 -1.02       -.66        
+              Intermediate Secondary Basic Secondary        .50(*)          .059  .000 .34         .65         
+                                     Academic Secondary     -.15            .063  .096 -.32        .01         
+                                     University             -.35(*)         .072  .000 -.54        -.16        
+              Academic Secondary     Basic Secondary        .65(*)          .060  .000 .49         .81         
+                                     Intermediate Secondary .15             .063  .096 -.01        .32         
+                                     University             -.19(*)         .072  .045 -.38        .00         
+              University             Basic Secondary        .84(*)          .069  .000 .66         1.02        
+                                     Intermediate Secondary .35(*)          .072  .000 .16         .54         
+                                     Academic Secondary     .19(*)          .072  .045 .00         .38         
+ Sidak        Basic Secondary        Intermediate Secondary -.50(*)         .059  .000 -.65        -.34        
+                                     Academic Secondary     -.65(*)         .060  .000 -.81        -.49        
+                                     University             -.84(*)         .069  .000 -1.02       -.66        
+              Intermediate Secondary Basic Secondary        .50(*)          .059  .000 .34         .65         
+                                     Academic Secondary     -.15            .063  .092 -.32        .01         
+                                     University             -.35(*)         .072  .000 -.54        -.16        
+              Academic Secondary     Basic Secondary        .65(*)          .060  .000 .49         .81         
+                                     Intermediate Secondary .15             .063  .092 -.01        .32         
+                                     University             -.19(*)         .072  .044 -.38        .00         
+              University             Basic Secondary        .84(*)          .069  .000 .66         1.02        
+                                     Intermediate Secondary .35(*)          .072  .000 .16         .54         
+                                     Academic Secondary     .19(*)          .072  .044 .00         .38         
+ Dunnett t    Basic Secondary        University             -.84(*)         .069  .000 -1.00       -.68        
+ (2-sided)(a) Intermediate Secondary University             -.35(*)         .072  .000 -.51        -.18        
+              Academic Secondary     University             -.19(*)         .072  .019 -.36        -.03        
+ Hochberg     Basic Secondary        Intermediate Secondary -.50(*)         .059  .000 -.65        -.34        
+                                     Academic Secondary     -.65(*)         .060  .000 -.81        -.49        
+                                     University             -.84(*)         .069  .000 -1.02       -.66        
+              Intermediate Secondary Basic Secondary        .50(*)          .059  .000 .34         .65         
+                                     Academic Secondary     -.15            .063  .092 -.32        .01         
+                                     University             -.35(*)         .072  .000 -.54        -.16        
+              Academic Secondary     Basic Secondary        .65(*)          .060  .000 .49         .81         
+                                     Intermediate Secondary .15             .063  .092 -.01        .32         
+                                     University             -.19(*)         .072  .044 -.38        .00         
+              University             Basic Secondary        .84(*)          .069  .000 .66         1.02        
+                                     Intermediate Secondary .35(*)          .072  .000 .16         .54         
+                                     Academic Secondary     .19(*)          .072  .044 .00         .38         
+ Gabriel      Basic Secondary        Intermediate Secondary -.50(*)         .059  .000 -.65        -.34        
+                                     Academic Secondary     -.65(*)         .060  .000 -.81        -.49        
+                                     University             -.84(*)         .069  .000 -1.02       -.67        
+              Intermediate Secondary Basic Secondary        .50(*)          .059  .000 .34         .65         
+                                     Academic Secondary     -.15            .063  .092 -.32        .01         
+                                     University             -.35(*)         .072  .000 -.53        -.16        
+              Academic Secondary     Basic Secondary        .65(*)          .060  .000 .49         .81         
+                                     Intermediate Secondary .15             .063  .092 -.01        .32         
+                                     University             -.19(*)         .072  .042 -.38        .00         
+              University             Basic Secondary        .84(*)          .069  .000 .67         1.02        
+                                     Intermediate Secondary .35(*)          .072  .000 .16         .53         
+                                     Academic Secondary     .19(*)          .072  .042 .00         .38         
+Based on observed means.
+ The error term is Mean Square(Error) = 1.229.
+* The mean difference is significant at the .05 level.
+a Dunnett t-tests treat one group as a control, and compare all other groups against it.
+
+Homogeneous Subsets
+Life satisfaction (1=dissatisfied, 5=satisfied)
+
+                             Highest educational    N   Subset                  
+                             attainment                 1     2     3     4     
+ Tukey HSD(a,b,c)            Basic Secondary        809 3.20                    
+                             Intermediate Secondary 618       3.70              
+                             Academic Secondary     607       3.85              
+                             University             387             4.05        
+                             Sig.                       1.000 .095  1.000       
+ Tukey B(a,b,c)              Basic Secondary        809 3.20                    
+                             Intermediate Secondary 618       3.70              
+                             Academic Secondary     607             3.85        
+                             University             387                   4.05  
+ Student-Newman-Keuls(a,b,c) Basic Secondary        809 3.20                    
+                             Intermediate Secondary 618       3.70              
+                             Academic Secondary     607             3.85        
+                             University             387                   4.05  
+                             Sig.                       1.000 1.000 1.000 1.000 
+ Duncan(a,b,c)               Basic Secondary        809 3.20                    
+                             Intermediate Secondary 618       3.70              
+                             Academic Secondary     607             3.85        
+                             University             387                   4.05  
+                             Sig.                       1.000 1.000 1.000 1.000 
+ Scheffe(a,b,c)              Basic Secondary        809 3.20                    
+                             Intermediate Secondary 618       3.70              
+                             Academic Secondary     607       3.85              
+                             University             387             4.05        
+                             Sig.                       1.000 .148  1.000       
+ Ryan-Einot-Gabriel-Welsch   Basic Secondary        809 3.20                    
+ Range(c,d)                  Intermediate Secondary 618       3.70              
+                             Academic Secondary     607             3.85        
+                             University             387                   4.05  
+                             Sig.                       1.000 1.000 1.000 1.000 
+ Ryan-Einot-Gabriel-Welsch   Basic Secondary        809 3.20                    
+ F(c)                        Intermediate Secondary 618       3.70              
+                             Academic Secondary     607             3.85        
+                             University             387                   4.05  
+                             Sig.                       1.000 1.000 1.000 1.000 
+ Hochberg(a,b,c)             Basic Secondary        809 3.20                    
+                             Intermediate Secondary 618       3.70              
+                             Academic Secondary     607       3.85              
+                             University             387             4.05        
+                             Sig.                       1.000 .118  1.000       
+ Gabriel(a,b,c)              Basic Secondary        809 3.20                    
+                             Intermediate Secondary 618       3.70              
+                             Academic Secondary     607       3.85              
+                             University             387             4.05        
+                             Sig.                       1.000 .118  1.000       
+Means for groups in homogeneous subsets are displayed.
+ Based on observed means.
+ The error term is Mean Square(Error) = 1.229.
+a Uses Harmonic Mean Sample Size = 564.522.
+b The group sizes are unequal. The harmonic mean of the group sizes is used. Type I error levels are not guaranteed.
+c Alpha = .05.
+d Critical values are not monotonic for these data. Substitutions have been made to ensure monotonicity. Type I error is therefore smaller.
+
+Univariate Analysis of Variance
+Warnings
+
+ The keyword GH in POSTHOC subcommand was ignored. Post hoc tests that do not assume equal variances will not be performed when multiple factors are specified in the model. 
+
+Between-Subjects Factors
+
+                  Value Label            N    
+ Gender      1.00 Male                   1974 
+             2.00 Female                 2142 
+ Highest     1.00 Basic Secondary        1408 
+ educational 2.00 Intermediate Secondary 1020 
+ attainment  3.00 Academic Secondary     1044 
+             4.00 University             644  
+
+Descriptive Statistics
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Gender Highest educational attainment Mean Std. Deviation N    
+ Male   Basic Secondary                3.17 1.227          667  
+        Intermediate Secondary         3.70 1.101          466  
+        Academic Secondary             3.90 1.002          529  
+        University                     3.99 1.011          312  
+        Total                          3.62 1.156          1974 
+ Female Basic Secondary                3.25 1.246          741  
+        Intermediate Secondary         3.75 1.108          554  
+        Academic Secondary             3.76 1.035          515  
+        University                     4.11 .886           332  
+        Total                          3.64 1.151          2142 
+ Total  Basic Secondary                3.21 1.237          1408 
+        Intermediate Secondary         3.73 1.105          1020 
+        Academic Secondary             3.83 1.020          1044 
+        University                     4.05 .950           644  
+        Total                          3.63 1.153          4116 
+
+Levene's Test of Equality of Error Variances(a,b)
+
+                                                       Levene Statistic df1 df2      Sig.(c) 
+ Life             Based on Mean                        20.469           7   4108     .000    
+ satisfaction     Based on Median                      15.455           7   4108     .000    
+ (1=dissatisfied, Based on Median and with adjusted df 15.455           7   4026.141 .000    
+ 5=satisfied)     Based on trimmed mean                20.586           7   4108     .000    
+Tests the null hypothesis that the error variance of the dependent variable is equal across groups.
+a Dependent variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Design: Intercept + gender + education + gender * education
+c Confidence Interval: 0%
+
+Tests of Between-Subjects Effects
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Source             Type III Sum of Squares df   Mean Square F         Sig. Partial Eta Squared 
+ Corrected Model    421.755(a)              7    60.251      48.995    .000 .077                
+ Intercept          52095.693               1    52095.693   42363.196 .000 .912                
+ gender             .870                    1    .870        .708      .400 .000                
+ education          410.771                 3    136.924     111.344   .000 .075                
+ gender * education 10.206                  3    3.402       2.767     .040 .002                
+ Error              5051.770                4108 1.230                                          
+ Total              59651.000               4116                                                
+ Corrected Total    5473.525                4115                                                
+a R Squared = .077 (Adjusted R Squared = .075)
+
+Estimated Marginal Means
+Gender * Highest educational attainment
+Estimates
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Gender Highest educational    Mean  Std.  95% Confidence Interval 
+        attainment                   Error Lower Bound Upper Bound 
+ Male   Basic Secondary        3.166 .043  3.082       3.251       
+        Intermediate Secondary 3.700 .051  3.599       3.800       
+        Academic Secondary     3.900 .048  3.805       3.994       
+        University             3.987 .063  3.864       4.110       
+ Female Basic Secondary        3.254 .041  3.174       3.334       
+        Intermediate Secondary 3.753 .047  3.660       3.845       
+        Academic Secondary     3.759 .049  3.663       3.855       
+        University             4.108 .061  3.989       4.228       
+
+Pairwise Comparisons
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Gender (I) Highest            (J) Highest            Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+        educational attainment educational attainment (I-J)           Error         Lower Bound                   Upper Bound 
+ Male   Basic Secondary        Intermediate Secondary -.533(*)        .067  .000    -.710                         -.356       
+                               Academic Secondary     -.733(*)        .065  .000    -.904                         -.563       
+                               University             -.821(*)        .076  .000    -1.022                        -.620       
+        Intermediate Secondary Basic Secondary        .533(*)         .067  .000    .356                          .710        
+                               Academic Secondary     -.200(*)        .070  .027    -.386                         -.014       
+                               University             -.288(*)        .081  .002    -.502                         -.073       
+        Academic Secondary     Basic Secondary        .733(*)         .065  .000    .563                          .904        
+                               Intermediate Secondary .200(*)         .070  .027    .014                          .386        
+                               University             -.087           .079  1.000   -.296                         .122        
+        University             Basic Secondary        .821(*)         .076  .000    .620                          1.022       
+                               Intermediate Secondary .288(*)         .081  .002    .073                          .502        
+                               Academic Secondary     .087            .079  1.000   -.122                         .296        
+ Female Basic Secondary        Intermediate Secondary -.499(*)        .062  .000    -.663                         -.335       
+                               Academic Secondary     -.506(*)        .064  .000    -.673                         -.338       
+                               University             -.855(*)        .073  .000    -1.048                        -.661       
+        Intermediate Secondary Basic Secondary        .499(*)         .062  .000    .335                          .663        
+                               Academic Secondary     -.007           .068  1.000   -.186                         .173        
+                               University             -.356(*)        .077  .000    -.559                         -.153       
+        Academic Secondary     Basic Secondary        .506(*)         .064  .000    .338                          .673        
+                               Intermediate Secondary .007            .068  1.000   -.173                         .186        
+                               University             -.349(*)        .078  .000    -.555                         -.143       
+        University             Basic Secondary        .855(*)         .073  .000    .661                          1.048       
+                               Intermediate Secondary .356(*)         .077  .000    .153                          .559        
+                               Academic Secondary     .349(*)         .078  .000    .143                          .555        
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .050 level.
+
+Univariate Tests
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Gender          Sum of Squares df   Mean Square F      Sig. Partial Eta Squared 
+ Male   Contrast 223.655        3    74.552      60.624 .000 .042                
+        Error    5051.770       4108 1.230                                       
+ Female Contrast 197.758        3    65.919      53.604 .000 .038                
+        Error    5051.770       4108 1.230                                       
+Each F tests the simple effects of Highest educational attainment within each level combination of the other effects shown. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+
+Post Hoc Tests
+Highest educational attainment
+Multiple Comparisons
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+            (I) Highest            (J) Highest            Mean Difference Std.  Sig. 95% Confidence Interval 
+            educational attainment educational attainment (I-J)           Error      Lower Bound Upper Bound 
+ Tukey HSD  Basic Secondary        Intermediate Secondary -.52(*)         .046  .000 -.63        -.40        
+                                   Academic Secondary     -.62(*)         .045  .000 -.73        -.50        
+                                   University             -.84(*)         .053  .000 -.97        -.70        
+            Intermediate Secondary Basic Secondary        .52(*)          .046  .000 .40         .63         
+                                   Academic Secondary     -.10            .049  .157 -.23        .02         
+                                   University             -.32(*)         .056  .000 -.46        -.18        
+            Academic Secondary     Basic Secondary        .62(*)          .045  .000 .50         .73         
+                                   Intermediate Secondary .10             .049  .157 -.02        .23         
+                                   University             -.22(*)         .056  .000 -.36        -.08        
+            University             Basic Secondary        .84(*)          .053  .000 .70         .97         
+                                   Intermediate Secondary .32(*)          .056  .000 .18         .46         
+                                   Academic Secondary     .22(*)          .056  .000 .08         .36         
+ Bonferroni Basic Secondary        Intermediate Secondary -.52(*)         .046  .000 -.64        -.40        
+                                   Academic Secondary     -.62(*)         .045  .000 -.74        -.50        
+                                   University             -.84(*)         .053  .000 -.98        -.70        
+            Intermediate Secondary Basic Secondary        .52(*)          .046  .000 .40         .64         
+                                   Academic Secondary     -.10            .049  .220 -.23        .03         
+                                   University             -.32(*)         .056  .000 -.47        -.17        
+            Academic Secondary     Basic Secondary        .62(*)          .045  .000 .50         .74         
+                                   Intermediate Secondary .10             .049  .220 -.03        .23         
+                                   University             -.22(*)         .056  .000 -.37        -.07        
+            University             Basic Secondary        .84(*)          .053  .000 .70         .98         
+                                   Intermediate Secondary .32(*)          .056  .000 .17         .47         
+                                   Academic Secondary     .22(*)          .056  .000 .07         .37         
+ Scheffe    Basic Secondary        Intermediate Secondary -.52(*)         .046  .000 -.64        -.39        
+                                   Academic Secondary     -.62(*)         .045  .000 -.74        -.49        
+                                   University             -.84(*)         .053  .000 -.98        -.69        
+            Intermediate Secondary Basic Secondary        .52(*)          .046  .000 .39         .64         
+                                   Academic Secondary     -.10            .049  .225 -.24        .03         
+                                   University             -.32(*)         .056  .000 -.48        -.17        
+            Academic Secondary     Basic Secondary        .62(*)          .045  .000 .49         .74         
+                                   Intermediate Secondary .10             .049  .225 -.03        .24         
+                                   University             -.22(*)         .056  .001 -.37        -.06        
+            University             Basic Secondary        .84(*)          .053  .000 .69         .98         
+                                   Intermediate Secondary .32(*)          .056  .000 .17         .48         
+                                   Academic Secondary     .22(*)          .056  .001 .06         .37         
+Based on observed means.
+ The error term is Mean Square(Error) = 1.230.
+* The mean difference is significant at the .050 level.
+
+Homogeneous Subsets
+Life satisfaction (1=dissatisfied, 5=satisfied)
+
+                Highest educational    N    Subset           
+                attainment                  1     2    3     
+ Tukey          Basic Secondary        1408 3.21             
+ HSD(a,b,c)     Intermediate Secondary 1020       3.73       
+                Academic Secondary     1044       3.83       
+                University             644             4.05  
+                Sig.                        1.000 .185 1.000 
+ Scheffe(a,b,c) Basic Secondary        1408 3.21             
+                Intermediate Secondary 1020       3.73       
+                Academic Secondary     1044       3.83       
+                University             644             4.05  
+                Sig.                        1.000 .258 1.000 
+Means for groups in homogeneous subsets are displayed.
+ Based on observed means.
+ The error term is Mean Square(Error) = 1.230.
+a Uses Harmonic Mean Sample Size = 952.093.
+b The group sizes are unequal. The harmonic mean of the group sizes is used. Type I error levels are not guaranteed.
+c Alpha = .050.
+
+Univariate Analysis of Variance
+Between-Subjects Factors
+
+                  Value Label            N    
+ Gender      1.00 Male                   1149 
+             2.00 Female                 1272 
+ Highest     1.00 Basic Secondary        809  
+ educational 2.00 Intermediate Secondary 618  
+ attainment  3.00 Academic Secondary     607  
+             4.00 University             387  
+
+Tests of Between-Subjects Effects
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Source             Type II Sum of Squares df   Mean Square F         Sig. Partial Eta Squared 
+ Corrected Model    251.598(a)             7    35.943      29.243    .000 .078                
+ Intercept          31870.572              1    31870.572   25929.908 .000 .915                
+ gender             1.645                  1    1.645       1.338     .247 .001                
+ education          247.612                3    82.537      67.152    .000 .077                
+ gender * education 2.606                  3    .869        .707      .548 .001                
+ Error              2965.830               2413 1.229                                          
+ Total              35088.000              2421                                                
+ Corrected Total    3217.428               2420                                                
+a R Squared = .078 (Adjusted R Squared = .076)
+
+Univariate Analysis of Variance
+Between-Subjects Factors
+
+                  Value Label            N    
+ Gender      1.00 Male                   1149 
+             2.00 Female                 1272 
+ Highest     1.00 Basic Secondary        809  
+ educational 2.00 Intermediate Secondary 618  
+ attainment  3.00 Academic Secondary     607  
+             4.00 University             387  
+
+Tests of Between-Subjects Effects
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Source             Type I Sum of Squares df   Mean Square F         Sig. Partial Eta Squared 
+ Corrected Model    251.598(a)            7    35.943      29.243    .000 .078                
+ Intercept          31870.572             1    31870.572   25929.908 .000 .915                
+ gender             1.380                 1    1.380       1.123     .289 .000                
+ education          247.612               3    82.537      67.152    .000 .077                
+ gender * education 2.606                 3    .869        .707      .548 .001                
+ Error              2965.830              2413 1.229                                          
+ Total              35088.000             2421                                                
+ Corrected Total    3217.428              2420                                                
+a R Squared = .078 (Adjusted R Squared = .076)
+

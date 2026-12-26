@@ -9,8 +9,9 @@ holds everything needed to regenerate those references:
 | `syntax/` | SPSS syntax, one file per function (plus `spss32_pending_references.sps` and `audit_checks.sps` for the 2026-12-25 runs) |
 | `data/` | Input data (`survey_data.sav`, `longitudinal_data_wide.sav`) |
 | `../testthat/fixtures/spss/` | Small check data sets (`omega_check.sav`, `audit/*.csv`), kept with the tests so that their SPSS assertions also run in `R CMD check` |
-| `outputs/` | Text output written by the OMS commands in the syntax files |
-| `run_all_spss32.py` | Runs every syntax file headless and rewrites `outputs/` |
+| `outputs/` | Text output written by the OMS commands in the syntax files; `*_saved_*.sav` hold case values saved by `/SAVE` in full precision |
+| `oxml/` | Every table of every syntax file in full precision (OMS OXML, gzip-compressed), written by `run_all_spss32.py --oxml` |
+| `run_all_spss32.py` | Runs every syntax file headless and rewrites `outputs/` (and `oxml/`) |
 
 The tests hard-code the SPSS values and cite them as
 `<file>_output.txt:<line>`; they do not parse the output files. The folder is
@@ -27,6 +28,13 @@ with the Python interpreter that ships with SPSS (it needs the `spss` module):
 "/Applications/IBM SPSS Statistics/Resources/Python3/bin/python3" -I \
     tests/spss_reference/run_all_spss32.py t_test tukey_test   # some files
 ```
+
+Add `--oxml` to also write every table (all except `Notes`) of each file
+as `oxml/<name>.xml.gz`. The numbers there carry full double precision
+(`number="0.026399028401096"`) next to the displayed text (`text=".026"`),
+so a test can compare more digits than the text output shows. The runner
+opens its own OMS for that; it tags the syntax file's untagged OMS command
+`mariposa_text` and lets the file's bare `OMSEND` end only that tag.
 
 The script
 
@@ -72,6 +80,22 @@ output byte for byte.
 - `crosstab_validation.sps` writes `crosstab_output.txt`; its Tests 1.5, 2.5
   and 5.2 use `age_group`, which the data do not contain (SPSS skips them
   with a warning).
+
+## References for planned features (`future_*.sps`)
+
+The `future_*.sps` files (Phase 0 of `.claude/STRATEGIE-2027.md`, run with
+SPSS 32 on 2026-12-26) record SPSS output for features mariposa does not
+have yet: regression blocks and diagnostics, logistic blocks and stepwise
+methods, paired t-tests and effect-size intervals, repeated-measures and
+mixed ANOVA, every post-hoc test, PLUM and NOMREG, principal axis factoring
+and factor scores, further CROSSTABS and NPAR TESTS statistics, reliability
+models and ICC, correlation intervals, complex samples, cluster and
+discriminant analysis, EXAMINE and RANK, GENLIN, MIXED and CTABLES. They are the specification for the
+implementation; no test asserts them yet. Each scenario starts with a
+`TITLE` line (`=== ... ===`) in the output; they select all tables except
+`Notes` and the command log (`OMS /SELECT ALL EXCEPT=[LOGS CHARTS]`), so
+SPSS warnings are in the output too. `make_future_sps.py` in this folder
+writes them; edit it rather than the `.sps` files.
 
 ## Adding a reference
 

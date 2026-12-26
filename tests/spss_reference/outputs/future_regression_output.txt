@@ -1,0 +1,2168 @@
+﻿=== REGRESSION UNWEIGHTED ===
+
+Regression
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav
+Descriptive Statistics
+
+                                                 Mean      Std. Deviation N    
+ Life satisfaction (1=dissatisfied, 5=satisfied) 3.64      1.148          2115 
+ Age in years                                    50.8274   16.99546       2115 
+ female                                          .52       .500           2115 
+ Monthly household income (EUR)                  3757.6832 1430.92329     2115 
+ edu_basic                                       .33       .472           2115 
+ edu_inter                                       .25       .436           2115 
+ edu_acad                                        .25       .432           2115 
+
+Correlations
+
+                                                             Life satisfaction (1=dissatisfied, 5=satisfied) Age in years female Monthly household income (EUR) edu_basic edu_inter edu_acad 
+ Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.014        .006   .448                           -.270     .043      .122     
+ Correlation Age in years                                    -.014                                           1.000        .018   -.009                          -.017     .017      .030     
+             female                                          .006                                            .018         1.000  -.019                          .008      .033      -.040    
+             Monthly household income (EUR)                  .448                                            -.009        -.019  1.000                          -.493     -.065     .186     
+             edu_basic                                       -.270                                           -.017        .008   -.493                          1.000     -.414     -.408    
+             edu_inter                                       .043                                            .017         .033   -.065                          -.414     1.000     -.336    
+             edu_acad                                        .122                                            .030         -.040  .186                           -.408     -.336     1.000    
+ Sig.        Life satisfaction (1=dissatisfied, 5=satisfied) .                                               .264         .395   .000                           .000      .025      .000     
+ (1-tailed)  Age in years                                    .264                                            .            .208   .347                           .220      .211      .085     
+             female                                          .395                                            .208         .      .189                           .358      .065      .034     
+             Monthly household income (EUR)                  .000                                            .347         .189   .                              .000      .001      .000     
+             edu_basic                                       .000                                            .220         .358   .000                           .         .000      .000     
+             edu_inter                                       .025                                            .211         .065   .001                           .000      .         .000     
+             edu_acad                                        .000                                            .085         .034   .000                           .000      .000      .        
+ N           Life satisfaction (1=dissatisfied, 5=satisfied) 2115                                            2115         2115   2115                           2115      2115      2115     
+             Age in years                                    2115                                            2115         2115   2115                           2115      2115      2115     
+             female                                          2115                                            2115         2115   2115                           2115      2115      2115     
+             Monthly household income (EUR)                  2115                                            2115         2115   2115                           2115      2115      2115     
+             edu_basic                                       2115                                            2115         2115   2115                           2115      2115      2115     
+             edu_inter                                       2115                                            2115         2115   2115                           2115      2115      2115     
+             edu_acad                                        2115                                            2115         2115   2115                           2115      2115      2115     
+
+Variables Entered/Removed(a)
+
+ Model Variables Entered                 Variables Removed Method 
+ 1     female, Age in years(b)           .                 Enter  
+ 2     Monthly household income (EUR)(b) .                 Enter  
+ 3     edu_inter, edu_acad, edu_basic(b) .                 Enter  
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b All requested variables entered.
+
+Model Summary(a)
+
+ Model R       R      Adjusted Std. Error of   Change Statistics                               Selection Criteria                                                                                                 Durbin-Watson 
+               Square R Square the Estimate    R Square Change F Change df1 df2  Sig. F Change Akaike Information Criterion Amemiya Prediction Criterion Mallows' Prediction Criterion Schwarz Bayesian Criterion               
+ 1     .015(b) .000   -.001    1.148           .000            .238     2   2112 .789          587.234                      1.003                        564.443                       604.204                                  
+ 2     .449(c) .201   .200     1.027           .201            531.050  1   2111 .000          114.642                      .802                         29.083                        137.269                                  
+ 3     .460(d) .212   .209     1.020           .011            9.361    3   2108 .000          92.652                       .794                         7.000                         132.250                    2.027         
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), female, Age in years
+c Predictors: (Constant), female, Age in years, Monthly household income (EUR)
+d Predictors: (Constant), female, Age in years, Monthly household income (EUR), edu_inter, edu_acad, edu_basic
+
+ANOVA(a)
+
+ Model            Sum of Squares df   Mean Square F       Sig.    
+ 1     Regression .626           2    .313        .238    .789(b) 
+       Residual   2783.948       2112 1.318                       
+       Total      2784.574       2114                             
+ 2     Regression 560.198        3    186.733     177.215 .000(c) 
+       Residual   2224.376       2111 1.054                       
+       Total      2784.574       2114                             
+ 3     Regression 589.441        6    98.240      94.341  .000(d) 
+       Residual   2195.133       2108 1.041                       
+       Total      2784.574       2114                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), female, Age in years
+c Predictors: (Constant), female, Age in years, Monthly household income (EUR)
+d Predictors: (Constant), female, Age in years, Monthly household income (EUR), edu_inter, edu_acad, edu_basic
+
+Coefficients(a)
+
+ Model                                Unstandardized Coefficients Standardized Coefficients t      Sig. 95.0% Confidence Interval for B Correlations             Collinearity Statistics 
+                                      B                Std. Error Beta                                  Lower Bound         Upper Bound Zero-order Partial Part  Tolerance         VIF   
+ 1     (Constant)                     3.678            .083                                 44.534 .000 3.516               3.840                                                        
+       Age in years                   -.001            .001       -.014                     -.636  .525 -.004               .002        -.014      -.014   -.014 1.000             1.000 
+       female                         .014             .050       .006                      .277   .782 -.084               .112        .006       .006    .006  1.000             1.000 
+ 2     (Constant)                     2.304            .095                                 24.271 .000 2.118               2.490                                                        
+       Age in years                   -.001            .001       -.010                     -.521  .602 -.003               .002        -.014      -.011   -.010 1.000             1.000 
+       female                         .033             .045       .015                      .748   .455 -.054               .121        .006       .016    .015  .999              1.001 
+       Monthly household income (EUR) .000             .000       .448                      23.045 .000 .000                .000        .448       .448    .448  1.000             1.000 
+ 3     (Constant)                     2.078            .138                                 15.030 .000 1.807               2.349                                                        
+       Age in years                   -.001            .001       -.014                     -.742  .458 -.004               .002        -.014      -.016   -.014 .998              1.002 
+       female                         .033             .044       .014                      .738   .461 -.054               .120        .006       .016    .014  .998              1.002 
+       Monthly household income (EUR) .000             .000       .464                      18.713 .000 .000                .000        .448       .377    .362  .609              1.641 
+       edu_basic                      .127             .085       .052                      1.503  .133 -.039               .293        -.270      .033    .029  .310              3.229 
+       edu_inter                      .337             .079       .128                      4.288  .000 .183                .491        .043       .093    .083  .420              2.383 
+       edu_acad                       .267             .074       .101                      3.596  .000 .122                .413        .122       .078    .070  .477              2.098 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Excluded Variables(a)
+
+ Model                                Beta In  t       Sig. Partial     Collinearity Statistics           
+                                                            Correlation Tolerance VIF   Minimum Tolerance 
+ 1     Monthly household income (EUR) .448(b)  23.045  .000 .448        1.000     1.000 .999              
+       edu_basic                      -.270(b) -12.895 .000 -.270       1.000     1.000 .999              
+       edu_inter                      .043(b)  1.970   .049 .043        .999      1.001 .999              
+       edu_acad                       .123(b)  5.665   .000 .122        .998      1.003 .998              
+ 2     edu_basic                      -.065(c) -2.919  .004 -.063       .757      1.321 .757              
+       edu_inter                      .072(c)  3.693   .000 .080        .995      1.005 .995              
+       edu_acad                       .041(c)  2.048   .041 .045        .963      1.038 .963              
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors in the Model: (Constant), female, Age in years
+c Predictors in the Model: (Constant), female, Age in years, Monthly household income (EUR)
+
+Collinearity Diagnostics(a)
+
+ Model Dimension Eigenvalue Condition Variance Proportions                                                                       
+                            Index     (Constant) Age in years female Monthly household income (EUR) edu_basic edu_inter edu_acad 
+ 1     1         2.582      1.000     .01        .01          .05                                                                
+       2         .368       2.649     .03        .05          .92                                                                
+       3         .050       7.167     .96        .94          .03                                                                
+ 2     1         3.441      1.000     .00        .01          .03    .01                                                         
+       2         .406       2.911     .01        .02          .94    .03                                                         
+       3         .115       5.471     .00        .40          .01    .59                                                         
+       4         .038       9.566     .99        .58          .03    .37                                                         
+ 3     1         4.256      1.000     .00        .01          .02    .00                            .00       .00       .01      
+       2         1.019      2.044     .00        .00          .00    .00                            .10       .00       .17      
+       3         1.001      2.062     .00        .00          .00    .00                            .03       .21       .06      
+       4         .414       3.205     .00        .01          .96    .01                            .02       .02       .00      
+       5         .205       4.559     .00        .00          .00    .15                            .16       .28       .42      
+       6         .087       7.006     .01        .81          .00    .16                            .13       .09       .06      
+       7         .019       15.112    .99        .17          .02    .67                            .57       .39       .27      
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Casewise Diagnostics(a)
+
+ Case Number Std. Residual Life satisfaction (1=dissatisfied, 5=satisfied) Predicted Value Residual 
+ 103         -2.050        1                                               3.09            -2.092   
+ 126         -2.108        1                                               3.15            -2.151   
+ 191         -2.014        1                                               3.06            -2.055   
+ 403         -2.170        1                                               3.21            -2.214   
+ 515         -2.187        1                                               3.23            -2.231   
+ 543         -2.034        1                                               3.08            -2.076   
+ 615         -2.031        1                                               3.07            -2.073   
+ 649         -2.108        1                                               3.15            -2.152   
+ 656         -2.227        1                                               3.27            -2.272   
+ 692         -2.113        1                                               3.16            -2.157   
+ 809         -2.132        1                                               3.18            -2.175   
+ 846         -2.077        1                                               3.12            -2.119   
+ 872         -2.019        1                                               3.06            -2.060   
+ 1199        -2.263        1                                               3.31            -2.309   
+ 1228        -2.003        1                                               3.04            -2.044   
+ 1431        -2.178        1                                               3.22            -2.222   
+ 1458        -2.002        1                                               3.04            -2.043   
+ 1544        -2.168        1                                               3.21            -2.213   
+ 1634        -2.012        1                                               3.05            -2.053   
+ 1680        -2.036        1                                               3.08            -2.078   
+ 1779        -2.129        1                                               3.17            -2.172   
+ 1818        -2.002        1                                               3.04            -2.043   
+ 1830        -2.161        1                                               3.21            -2.205   
+ 1972        -2.216        1                                               3.26            -2.261   
+ 2066        -2.003        1                                               3.04            -2.044   
+ 2147        -2.236        1                                               3.28            -2.282   
+ 2179        -2.015        1                                               3.06            -2.056   
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Residuals Statistics(a)
+
+                                   Minimum Maximum Mean  Std. Deviation N    
+ Predicted Value                   2.37    5.19    3.64  .528           2115 
+ Std. Predicted Value              -2.401  2.940   .000  1.000          2115 
+ Standard Error of Predicted Value .044    .109    .058  .010           2115 
+ Adjusted Predicted Value          2.39    5.19    3.64  .528           2115 
+ Residual                          -2.309  1.956   .000  1.019          2115 
+ Std. Residual                     -2.263  1.916   .000  .999           2115 
+ Stud. Residual                    -2.267  1.923   .000  1.000          2115 
+ Deleted Residual                  -2.317  1.969   .000  1.022          2115 
+ Stud. Deleted Residual            -2.269  1.924   .000  1.000          2115 
+ Mahal. Distance                   2.878   23.061  5.997 2.508          2115 
+ Cook's Distance                   .000    .004    .000  .001           2115 
+ Centered Leverage Value           .001    .011    .003  .001           2115 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Outlier Statistics(a)
+
+             Case Number Statistic Sig. F 
+ Std.     1  1199        -2.263           
+ Residual 2  2147        -2.236           
+          3  656         -2.227           
+          4  1972        -2.216           
+          5  515         -2.187           
+          6  1431        -2.178           
+          7  403         -2.170           
+          8  1544        -2.168           
+          9  1830        -2.161           
+          10 809         -2.132           
+ Stud.    1  1199        -2.267           
+ Residual 2  2147        -2.239           
+          3  656         -2.230           
+          4  1972        -2.219           
+          5  515         -2.190           
+          6  1431        -2.181           
+          7  1544        -2.175           
+          8  403         -2.173           
+          9  1830        -2.165           
+          10 809         -2.135           
+ Stud.    1  1199        -2.269           
+ Deleted  2  2147        -2.242           
+ Residual 3  656         -2.232           
+          4  1972        -2.221           
+          5  515         -2.192           
+          6  1431        -2.183           
+          7  1544        -2.176           
+          8  403         -2.175           
+          9  1830        -2.167           
+          10 809         -2.137           
+ Mahal.   1  430         23.061           
+ Distance 2  2097        22.996           
+          3  967         21.593           
+          4  360         20.778           
+          5  525         20.269           
+          6  2323        19.257           
+          7  1637        18.453           
+          8  1464        18.259           
+          9  818         17.933           
+          10 146         17.256           
+ Cook's   1  684         .004      1.000  
+ Distance 2  1698        .004      1.000  
+          3  508         .004      1.000  
+          4  1544        .004      1.000  
+          5  436         .004      1.000  
+          6  1859        .004      1.000  
+          7  420         .004      1.000  
+          8  813         .004      1.000  
+          9  1983        .004      1.000  
+          10 481         .003      1.000  
+ Centered 1  430         .011             
+ Leverage 2  2097        .011             
+ Value    3  967         .010             
+          4  360         .010             
+          5  525         .010             
+          6  2323        .009             
+          7  1637        .009             
+          8  1464        .009             
+          9  818         .008             
+          10 146         .008             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+=== REGRESSION WEIGHTED sampling_weight ===
+
+Regression
+Descriptive Statistics
+
+                                                 Mean      Std. Deviation N    
+ Life satisfaction (1=dissatisfied, 5=satisfied) 3.64      1.147          2130 
+ Age in years                                    50.8075   17.08223       2130 
+ female                                          .53       .499           2130 
+ Monthly household income (EUR)                  3747.2961 1422.77071     2130 
+ edu_basic                                       .33       .472           2130 
+ edu_inter                                       .26       .438           2130 
+ edu_acad                                        .25       .434           2130 
+
+Correlations
+
+                                                             Life satisfaction (1=dissatisfied, 5=satisfied) Age in years female Monthly household income (EUR) edu_basic edu_inter edu_acad 
+ Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.013        .008   .450                           -.266     .042      .122     
+ Correlation Age in years                                    -.013                                           1.000        .011   -.006                          -.016     .011      .031     
+             female                                          .008                                            .011         1.000  -.020                          .008      .037      -.045    
+             Monthly household income (EUR)                  .450                                            -.006        -.020  1.000                          -.490     -.062     .193     
+             edu_basic                                       -.266                                           -.016        .008   -.490                          1.000     -.418     -.412    
+             edu_inter                                       .042                                            .011         .037   -.062                          -.418     1.000     -.342    
+             edu_acad                                        .122                                            .031         -.045  .193                           -.412     -.342     1.000    
+ Sig.        Life satisfaction (1=dissatisfied, 5=satisfied) .                                               .278         .357   .000                           .000      .025      .000     
+ (1-tailed)  Age in years                                    .278                                            .            .313   .395                           .237      .304      .077     
+             female                                          .357                                            .313         .      .175                           .349      .042      .018     
+             Monthly household income (EUR)                  .000                                            .395         .175   .                              .000      .002      .000     
+             edu_basic                                       .000                                            .237         .349   .000                           .         .000      .000     
+             edu_inter                                       .025                                            .304         .042   .002                           .000      .         .000     
+             edu_acad                                        .000                                            .077         .018   .000                           .000      .000      .        
+ N           Life satisfaction (1=dissatisfied, 5=satisfied) 2130                                            2130         2130   2130                           2130      2130      2130     
+             Age in years                                    2130                                            2130         2130   2130                           2130      2130      2130     
+             female                                          2130                                            2130         2130   2130                           2130      2130      2130     
+             Monthly household income (EUR)                  2130                                            2130         2130   2130                           2130      2130      2130     
+             edu_basic                                       2130                                            2130         2130   2130                           2130      2130      2130     
+             edu_inter                                       2130                                            2130         2130   2130                           2130      2130      2130     
+             edu_acad                                        2130                                            2130         2130   2130                           2130      2130      2130     
+
+Variables Entered/Removed(a)
+
+ Model Variables Entered                 Variables Removed Method 
+ 1     female, Age in years(b)           .                 Enter  
+ 2     Monthly household income (EUR)(b) .                 Enter  
+ 3     edu_inter, edu_acad, edu_basic(b) .                 Enter  
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b All requested variables entered.
+
+Model Summary(a)
+
+ Model R       R      Adjusted Std. Error of   Change Statistics                               Selection Criteria                                                                                                 Durbin-Watson 
+               Square R Square the Estimate    R Square Change F Change df1 df2  Sig. F Change Akaike Information Criterion Amemiya Prediction Criterion Mallows' Prediction Criterion Schwarz Bayesian Criterion               
+ 1     .015(c) .000   -.001    1.148           .000            .242     2   2126 .785          589.834                      1.003                        573.657                       606.826                                  
+ 2     .451(d) .203   .202     1.025           .203            540.970  1   2125 .000          108.966                      .800                         28.462                        131.621                                  
+ 3     .462(e) .213   .211     1.019           .010            9.154    3   2122 .000          87.590                       .792                         7.000                         127.237                    .(b)          
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Not computed because fractional case weights have been found for the variable specified on the WEIGHT command.
+c Predictors: (Constant), female, Age in years
+d Predictors: (Constant), female, Age in years, Monthly household income (EUR)
+e Predictors: (Constant), female, Age in years, Monthly household income (EUR), edu_inter, edu_acad, edu_basic
+
+ANOVA(a)
+
+ Model            Sum of Squares df   Mean Square F       Sig.    
+ 1     Regression .638           2    .319        .242    .785(b) 
+       Residual   2801.515       2127 1.317                       
+       Total      2802.153       2129                             
+ 2     Regression 568.939        3    189.646     180.526 .000(c) 
+       Residual   2233.214       2126 1.051                       
+       Total      2802.153       2129                             
+ 3     Regression 597.460        6    99.577      95.879  .000(d) 
+       Residual   2204.694       2123 1.039                       
+       Total      2802.153       2129                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), female, Age in years
+c Predictors: (Constant), female, Age in years, Monthly household income (EUR)
+d Predictors: (Constant), female, Age in years, Monthly household income (EUR), edu_inter, edu_acad, edu_basic
+
+Coefficients(a)
+
+ Model                                Unstandardized Coefficients Standardized Coefficients t      Sig. 95.0% Confidence Interval for B Correlations             Collinearity Statistics 
+                                      B                Std. Error Beta                                  Lower Bound         Upper Bound Zero-order Partial Part  Tolerance         VIF   
+ 1     (Constant)                     3.670            .082                                 44.696 .000 3.509               3.831                                                        
+       Age in years                   -.001            .001       -.013                     -.592  .554 -.004               .002        -.013      -.013   -.013 1.000             1.000 
+       female                         .019             .050       .008                      .372   .710 -.079               .116        .008       .008    .008  1.000             1.000 
+ 2     (Constant)                     2.289            .094                                 24.264 .000 2.104               2.474                                                        
+       Age in years                   -.001            .001       -.010                     -.534  .593 -.003               .002        -.013      -.012   -.010 1.000             1.000 
+       female                         .039             .044       .017                      .887   .375 -.048               .127        .008       .019    .017  .999              1.001 
+       Monthly household income (EUR) .000             .000       .450                      23.259 .000 .000                .000        .450       .450    .450  1.000             1.000 
+ 3     (Constant)                     2.037            .138                                 14.731 .000 1.765               2.308                                                        
+       Age in years                   -.001            .001       -.014                     -.722  .470 -.003               .002        -.013      -.016   -.014 .998              1.002 
+       female                         .039             .044       .017                      .871   .384 -.048               .125        .008       .019    .017  .997              1.003 
+       Monthly household income (EUR) .000             .000       .469                      19.072 .000 .000                .000        .450       .382    .367  .612              1.633 
+       edu_basic                      .151             .085       .062                      1.775  .076 -.016               .317        -.266      .038    .034  .303              3.296 
+       edu_inter                      .347             .079       .132                      4.395  .000 .192                .502        .042       .095    .085  .409              2.447 
+       edu_acad                       .273             .075       .103                      3.651  .000 .126                .419        .122       .079    .070  .464              2.157 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Excluded Variables(a)
+
+ Model                                Beta In  t       Sig. Partial     Collinearity Statistics           
+                                                            Correlation Tolerance VIF   Minimum Tolerance 
+ 1     Monthly household income (EUR) .450(b)  23.259  .000 .450        1.000     1.000 .999              
+       edu_basic                      -.266(b) -12.716 .000 -.266       1.000     1.000 1.000             
+       edu_inter                      .042(b)  1.950   .051 .042        .998      1.002 .998              
+       edu_acad                       .123(b)  5.696   .000 .123        .997      1.003 .997              
+ 2     edu_basic                      -.059(c) -2.667  .008 -.058       .759      1.317 .759              
+       edu_inter                      .070(c)  3.631   .000 .079        .995      1.005 .995              
+       edu_acad                       .037(c)  1.896   .058 .041        .960      1.042 .960              
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors in the Model: (Constant), female, Age in years
+c Predictors in the Model: (Constant), female, Age in years, Monthly household income (EUR)
+
+Collinearity Diagnostics(a)
+
+ Model Dimension Eigenvalue Condition Variance Proportions                                                                       
+                            Index     (Constant) Age in years female Monthly household income (EUR) edu_basic edu_inter edu_acad 
+ 1     1         2.582      1.000     .01        .01          .05                                                                
+       2         .367       2.652     .03        .05          .91                                                                
+       3         .051       7.143     .96        .94          .03                                                                
+ 2     1         3.443      1.000     .00        .01          .03    .01                                                         
+       2         .405       2.916     .01        .02          .93    .03                                                         
+       3         .115       5.476     .00        .40          .00    .59                                                         
+       4         .038       9.549     .99        .57          .04    .37                                                         
+ 3     1         4.264      1.000     .00        .01          .02    .00                            .00       .00       .01      
+       2         1.019      2.045     .00        .00          .00    .00                            .09       .00       .17      
+       3         1.001      2.064     .00        .00          .00    .00                            .03       .21       .05      
+       4         .412       3.217     .00        .01          .96    .01                            .01       .02       .00      
+       5         .198       4.637     .00        .00          .00    .16                            .16       .28       .42      
+       6         .087       6.988     .01        .82          .00    .16                            .12       .09       .06      
+       7         .018       15.195    .99        .17          .02    .67                            .57       .40       .28      
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Casewise Diagnostics(a)
+
+ Case Number Std. Residual Life satisfaction (1=dissatisfied, 5=satisfied) Predicted Value Residual 
+ 103         -2.037        1                                               3.08            -2.076   
+ 126         -2.092        1                                               3.13            -2.132   
+ 191         -2.021        1                                               3.06            -2.060   
+ 403         -2.164        1                                               3.20            -2.205   
+ 436         -2.000        3                                               5.04            -2.038   
+ 515         -2.175        1                                               3.22            -2.216   
+ 543         -2.043        1                                               3.08            -2.082   
+ 615         -2.040        1                                               3.08            -2.079   
+ 649         -2.100        1                                               3.14            -2.141   
+ 656         -2.222        1                                               3.26            -2.265   
+ 692         -2.097        1                                               3.14            -2.137   
+ 809         -2.125        1                                               3.17            -2.165   
+ 846         -2.065        1                                               3.10            -2.104   
+ 872         -2.005        1                                               3.04            -2.044   
+ 1199        -2.257        1                                               3.30            -2.300   
+ 1228        -2.006        1                                               3.04            -2.044   
+ 1431        -2.171        1                                               3.21            -2.212   
+ 1458        -2.011        1                                               3.05            -2.050   
+ 1544        -2.164        1                                               3.21            -2.205   
+ 1634        -2.019        1                                               3.06            -2.058   
+ 1680        -2.038        1                                               3.08            -2.077   
+ 1779        -2.119        1                                               3.16            -2.159   
+ 1818        -2.005        1                                               3.04            -2.043   
+ 1830        -2.150        1                                               3.19            -2.191   
+ 1859        -2.001        3                                               5.04            -2.039   
+ 1972        -2.210        1                                               3.25            -2.252   
+ 2066        -2.011        1                                               3.05            -2.049   
+ 2147        -2.231        1                                               3.27            -2.274   
+ 2179        -2.022        1                                               3.06            -2.061   
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Residuals Statistics(a)
+
+                                   Minimum Maximum Mean  Std. Deviation N    
+ Predicted Value                   2.34    5.21    3.64  .530           2130 
+ Std. Predicted Value              -2.444  2.966   .000  1.000          2130 
+ Standard Error of Predicted Value .043    .109    .058  .010           2130 
+ Adjusted Predicted Value          2.36    5.21    3.63  .528           1183 
+ Residual                          -2.300  1.973   .000  1.018          2130 
+ Std. Residual                     -2.257  1.936   .000  .999           2130 
+ Stud. Residual                    -2.261  1.943   .000  1.000          2130 
+ Deleted Residual                  -2.281  1.960   .018  .999           1183 
+ Stud. Deleted Residual            -2.237  1.919   .018  .979           1183 
+ Mahal. Distance                   2.866   23.387  5.997 2.557          2130 
+ Cook's Distance                   .000    .004    .000  .001           1183 
+ Centered Leverage Value           .001    .011    .003  .001           2130 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Outlier Statistics(a)
+
+             Case Number Statistic Sig. F 
+ Std.     1  1199        -2.257           
+ Residual 2  2147        -2.231           
+          3  656         -2.222           
+          4  1972        -2.210           
+          5  515         -2.175           
+          6  1431        -2.171           
+          7  1544        -2.164           
+          8  403         -2.164           
+          9  1830        -2.150           
+          10 809         -2.125           
+ Stud.    1  1199        -2.261           
+ Residual 2  2147        -2.235           
+          3  656         -2.226           
+          4  1972        -2.213           
+          5  515         -2.178           
+          6  1431        -2.174           
+          7  1544        -2.170           
+          8  403         -2.167           
+          9  1830        -2.154           
+          10 809         -2.128           
+ Stud.    1  2147        -2.237           
+ Deleted  2  1972        -2.215           
+ Residual 3  515         -2.180           
+          4  1544        -2.172           
+          5  1830        -2.156           
+          6  809         -2.130           
+          7  1779        -2.125           
+          8  649         -2.106           
+          9  692         -2.103           
+          10 846         -2.071           
+ Mahal.   1  430         23.387           
+ Distance 2  2097        23.345           
+          3  967         21.977           
+          4  360         21.150           
+          5  525         20.644           
+          6  2323        19.542           
+          7  1637        18.751           
+          8  1464        18.422           
+          9  818         18.231           
+          10 146         17.579           
+ Cook's   1  684         .004      1.000  
+ Distance 2  436         .004      1.000  
+          3  1859        .004      1.000  
+          4  1544        .004      1.000  
+          5  609         .003      1.000  
+          6  1262        .003      1.000  
+          7  1555        .003      1.000  
+          8  525         .003      1.000  
+          9  2097        .003      1.000  
+          10 340         .003      1.000  
+ Centered 1  430         .011             
+ Leverage 2  2097        .011             
+ Value    3  967         .010             
+          4  360         .010             
+          5  525         .010             
+          6  2323        .009             
+          7  1637        .009             
+          8  1464        .009             
+          9  818         .009             
+          10 146         .008             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+=== REGRESSION WEIGHTED w_wide ===
+
+Regression
+Descriptive Statistics
+
+                                                 Mean      Std. Deviation N    
+ Life satisfaction (1=dissatisfied, 5=satisfied) 3.64      1.152          3597 
+ Age in years                                    50.8113   16.90309       3597 
+ female                                          .52       .500           3597 
+ Monthly household income (EUR)                  3773.5505 1439.39459     3597 
+ edu_basic                                       .34       .474           3597 
+ edu_inter                                       .25       .434           3597 
+ edu_acad                                        .25       .431           3597 
+
+Correlations
+
+                                                             Life satisfaction (1=dissatisfied, 5=satisfied) Age in years female Monthly household income (EUR) edu_basic edu_inter edu_acad 
+ Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.008        -.005  .449                           -.273     .052      .119     
+ Correlation Age in years                                    -.008                                           1.000        .035   -.010                          -.024     .036      .029     
+             female                                          -.005                                           .035         1.000  -.034                          .013      .032      -.039    
+             Monthly household income (EUR)                  .449                                            -.010        -.034  1.000                          -.493     -.063     .179     
+             edu_basic                                       -.273                                           -.024        .013   -.493                          1.000     -.417     -.411    
+             edu_inter                                       .052                                            .036         .032   -.063                          -.417     1.000     -.331    
+             edu_acad                                        .119                                            .029         -.039  .179                           -.411     -.331     1.000    
+ Sig.        Life satisfaction (1=dissatisfied, 5=satisfied) .                                               .324         .388   .000                           .000      .001      .000     
+ (1-tailed)  Age in years                                    .324                                            .            .019   .274                           .072      .015      .040     
+             female                                          .388                                            .019         .      .021                           .222      .027      .010     
+             Monthly household income (EUR)                  .000                                            .274         .021   .                              .000      .000      .000     
+             edu_basic                                       .000                                            .072         .222   .000                           .         .000      .000     
+             edu_inter                                       .001                                            .015         .027   .000                           .000      .         .000     
+             edu_acad                                        .000                                            .040         .010   .000                           .000      .000      .        
+ N           Life satisfaction (1=dissatisfied, 5=satisfied) 3597                                            3597         3597   3597                           3597      3597      3597     
+             Age in years                                    3597                                            3597         3597   3597                           3597      3597      3597     
+             female                                          3597                                            3597         3597   3597                           3597      3597      3597     
+             Monthly household income (EUR)                  3597                                            3597         3597   3597                           3597      3597      3597     
+             edu_basic                                       3597                                            3597         3597   3597                           3597      3597      3597     
+             edu_inter                                       3597                                            3597         3597   3597                           3597      3597      3597     
+             edu_acad                                        3597                                            3597         3597   3597                           3597      3597      3597     
+
+Variables Entered/Removed(a)
+
+ Model Variables Entered                 Variables Removed Method 
+ 1     female, Age in years(b)           .                 Enter  
+ 2     Monthly household income (EUR)(b) .                 Enter  
+ 3     edu_inter, edu_acad, edu_basic(b) .                 Enter  
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b All requested variables entered.
+
+Model Summary(a)
+
+ Model R       R      Adjusted Std. Error of   Change Statistics                               Selection Criteria                                                                                                 Durbin-Watson 
+               Square R Square the Estimate    R Square Change F Change df1 df2  Sig. F Change Akaike Information Criterion Amemiya Prediction Criterion Mallows' Prediction Criterion Schwarz Bayesian Criterion               
+ 1     .009(c) .000   .000     1.152           .000            .140     2   3593 .869          1023.974                     1.002                        974.641                       1042.537                                 
+ 2     .449(d) .201   .201     1.030           .201            905.339  1   3592 .000          217.657                      .800                         57.756                        242.408                                  
+ 3     .462(e) .214   .212     1.023           .012            18.919   3   3589 .000          167.235                      .789                         7.000                         210.550                    .(b)          
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Not computed because fractional case weights have been found for the variable specified on the WEIGHT command.
+c Predictors: (Constant), female, Age in years
+d Predictors: (Constant), female, Age in years, Monthly household income (EUR)
+e Predictors: (Constant), female, Age in years, Monthly household income (EUR), edu_inter, edu_acad, edu_basic
+
+ANOVA(a)
+
+ Model            Sum of Squares df   Mean Square F       Sig.    
+ 1     Regression .372           2    .186        .140    .869(b) 
+       Residual   4773.485       3594 1.328                       
+       Total      4773.857       3596                             
+ 2     Regression 961.120        3    320.373     301.897 .000(c) 
+       Residual   3812.737       3593 1.061                       
+       Total      4773.857       3596                             
+ 3     Regression 1020.461       6    170.077     162.666 .000(d) 
+       Residual   3753.396       3590 1.046                       
+       Total      4773.857       3596                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), female, Age in years
+c Predictors: (Constant), female, Age in years, Monthly household income (EUR)
+d Predictors: (Constant), female, Age in years, Monthly household income (EUR), edu_inter, edu_acad, edu_basic
+
+Coefficients(a)
+
+ Model                                Unstandardized Coefficients Standardized Coefficients t      Sig. 95.0% Confidence Interval for B Correlations             Collinearity Statistics 
+                                      B                Std. Error Beta                                  Lower Bound         Upper Bound Zero-order Partial Part  Tolerance         VIF   
+ 1     (Constant)                     3.666            .064                                 57.717 .000 3.542               3.791                                                        
+       Age in years                   -.001            .001       -.007                     -.447  .655 -.003               .002        -.008      -.007   -.007 .999              1.001 
+       female                         -.010            .038       -.004                     -.268  .788 -.086               .065        -.005      -.004   -.004 .999              1.001 
+ 2     (Constant)                     2.278            .073                                 31.145 .000 2.135               2.422                                                        
+       Age in years                   .000             .001       -.003                     -.233  .816 -.002               .002        -.008      -.004   -.003 .999              1.001 
+       female                         .024             .034       .011                      .711   .477 -.043               .092        -.005      .012    .011  .998              1.002 
+       Monthly household income (EUR) .000             .000       .449                      30.089 .000 .000                .000        .449       .449    .449  .999              1.001 
+ 3     (Constant)                     2.024            .107                                 18.933 .000 1.814               2.233                                                        
+       Age in years                   -.001            .001       -.010                     -.680  .497 -.003               .001        -.008      -.011   -.010 .995              1.005 
+       female                         .024             .034       .010                      .696   .487 -.043               .091        -.005      .012    .010  .996              1.004 
+       Monthly household income (EUR) .000             .000       .469                      24.592 .000 .000                .000        .449       .380    .364  .603              1.659 
+       edu_basic                      .150             .065       .062                      2.295  .022 .022                .278        -.273      .038    .034  .303              3.298 
+       edu_inter                      .379             .061       .143                      6.218  .000 .260                .499        .052       .103    .092  .415              2.411 
+       edu_acad                       .291             .058       .109                      5.040  .000 .178                .404        .119       .084    .075  .471              2.124 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Excluded Variables(a)
+
+ Model                                Beta In  t       Sig. Partial     Collinearity Statistics           
+                                                            Correlation Tolerance VIF   Minimum Tolerance 
+ 1     Monthly household income (EUR) .449(b)  30.089  .000 .449        .999      1.001 .998              
+       edu_basic                      -.273(b) -17.037 .000 -.273       .999      1.001 .998              
+       edu_inter                      .052(b)  3.121   .002 .052        .998      1.002 .998              
+       edu_acad                       .119(b)  7.196   .000 .119        .998      1.002 .997              
+ 2     edu_basic                      -.069(c) -4.039  .000 -.067       .757      1.322 .756              
+       edu_inter                      .080(c)  5.378   .000 .089        .994      1.006 .994              
+       edu_acad                       .041(c)  2.687   .007 .045        .966      1.035 .966              
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors in the Model: (Constant), female, Age in years
+c Predictors in the Model: (Constant), female, Age in years, Monthly household income (EUR)
+
+Collinearity Diagnostics(a)
+
+ Model Dimension Eigenvalue Condition Variance Proportions                                                                       
+                            Index     (Constant) Age in years female Monthly household income (EUR) edu_basic edu_inter edu_acad 
+ 1     1         2.583      1.000     .01        .01          .05                                                                
+       2         .367       2.653     .03        .05          .92                                                                
+       3         .050       7.181     .96        .94          .02                                                                
+ 2     1         3.440      1.000     .00        .01          .03    .01                                                         
+       2         .408       2.902     .01        .01          .93    .03                                                         
+       3         .114       5.481     .00        .40          .01    .59                                                         
+       4         .037       9.584     .99        .58          .03    .37                                                         
+ 3     1         4.256      1.000     .00        .01          .02    .00                            .00       .00       .01      
+       2         1.018      2.044     .00        .00          .00    .00                            .09       .00       .17      
+       3         1.001      2.062     .00        .00          .00    .00                            .03       .21       .06      
+       4         .415       3.202     .00        .01          .96    .01                            .02       .01       .00      
+       5         .206       4.545     .00        .00          .00    .15                            .16       .28       .41      
+       6         .085       7.062     .01        .82          .00    .15                            .13       .10       .07      
+       7         .018       15.216    .99        .16          .02    .68                            .57       .39       .28      
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Casewise Diagnostics(a)
+
+ Case Number Std. Residual Life satisfaction (1=dissatisfied, 5=satisfied) Predicted Value Residual 
+ 103         -2.060        1                                               3.11            -2.106   
+ 126         -2.095        1                                               3.14            -2.142   
+ 403         -2.167        1                                               3.22            -2.216   
+ 515         -2.189        1                                               3.24            -2.239   
+ 543         -2.014        1                                               3.06            -2.059   
+ 615         -2.012        1                                               3.06            -2.057   
+ 649         -2.102        1                                               3.15            -2.149   
+ 656         -2.229        1                                               3.28            -2.279   
+ 692         -2.099        1                                               3.15            -2.146   
+ 809         -2.129        1                                               3.18            -2.177   
+ 846         -2.090        1                                               3.14            -2.137   
+ 872         -2.027        1                                               3.07            -2.073   
+ 1199        -2.255        1                                               3.31            -2.305   
+ 1431        -2.172        1                                               3.22            -2.221   
+ 1544        -2.177        1                                               3.23            -2.226   
+ 1680        -2.015        1                                               3.06            -2.060   
+ 1779        -2.110        1                                               3.16            -2.158   
+ 1830        -2.171        1                                               3.22            -2.220   
+ 1972        -2.210        1                                               3.26            -2.260   
+ 2147        -2.236        1                                               3.29            -2.286   
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Residuals Statistics(a)
+
+                                   Minimum Maximum Mean  Std. Deviation N    
+ Predicted Value                   2.32    5.20    3.64  .533           3597 
+ Std. Predicted Value              -2.468  2.941   .000  1.000          3597 
+ Standard Error of Predicted Value .033    .085    .044  .007           3597 
+ Adjusted Predicted Value          2.33    5.20    3.64  .533           3182 
+ Residual                          -2.305  2.000   .000  1.022          3597 
+ Std. Residual                     -2.255  1.956   .000  .999           3597 
+ Stud. Residual                    -2.257  1.960   .000  1.000          3597 
+ Deleted Residual                  -2.310  2.008   -.001 1.023          3182 
+ Stud. Deleted Residual            -2.258  1.961   -.001 1.000          3182 
+ Mahal. Distance                   2.814   23.847  5.998 2.521          3597 
+ Cook's Distance                   .000    .002    .000  .000           3182 
+ Centered Leverage Value           .001    .007    .002  .001           3597 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Outlier Statistics(a)
+
+             Case Number Statistic Sig. F 
+ Std.     1  1199        -2.255           
+ Residual 2  2147        -2.236           
+          3  656         -2.229           
+          4  1972        -2.210           
+          5  515         -2.189           
+          6  1544        -2.177           
+          7  1431        -2.172           
+          8  1830        -2.171           
+          9  403         -2.167           
+          10 809         -2.129           
+ Stud.    1  1199        -2.257           
+ Residual 2  2147        -2.238           
+          3  656         -2.231           
+          4  1972        -2.212           
+          5  515         -2.191           
+          6  1544        -2.180           
+          7  1431        -2.174           
+          8  1830        -2.173           
+          9  403         -2.169           
+          10 809         -2.131           
+ Stud.    1  1199        -2.258           
+ Deleted  2  2147        -2.239           
+ Residual 3  656         -2.232           
+          4  515         -2.193           
+          5  1544        -2.182           
+          6  403         -2.170           
+          7  809         -2.132           
+          8  1779        -2.114           
+          9  649         -2.105           
+          10 126         -2.098           
+ Mahal.   1  430         23.847           
+ Distance 2  2097        23.434           
+          3  967         22.154           
+          4  360         21.224           
+          5  525         20.798           
+          6  2323        19.692           
+          7  1637        18.942           
+          8  818         18.292           
+          9  1464        18.161           
+          10 684         17.905           
+ Cook's   1  684         .002      1.000  
+ Distance 2  508         .002      1.000  
+          3  1544        .002      1.000  
+          4  1983        .002      1.000  
+          5  1698        .002      1.000  
+          6  436         .002      1.000  
+          7  1859        .002      1.000  
+          8  813         .002      1.000  
+          9  609         .002      1.000  
+          10 53          .002      1.000  
+ Centered 1  430         .007             
+ Leverage 2  2097        .007             
+ Value    3  967         .006             
+          4  360         .006             
+          5  525         .006             
+          6  2323        .005             
+          7  1637        .005             
+          8  818         .005             
+          9  1464        .005             
+          10 684         .005             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+=== REGRESSION GROUPED region UNWEIGHTED ===
+
+Regression
+Descriptive Statistics
+
+ Region (East/West)                                                 Mean      Std. Deviation N    
+ East               Life satisfaction (1=dissatisfied, 5=satisfied) 3.64      1.208          410  
+                    Age in years                                    52.0439   17.37767       410  
+                    female                                          .52       .500           410  
+                    Monthly household income (EUR)                  3768.0488 1387.20263     410  
+                    edu_basic                                       .35       .479           410  
+                    edu_inter                                       .26       .437           410  
+                    edu_acad                                        .23       .421           410  
+ West               Life satisfaction (1=dissatisfied, 5=satisfied) 3.64      1.133          1705 
+                    Age in years                                    50.5349   16.89439       1705 
+                    female                                          .53       .499           1705 
+                    Monthly household income (EUR)                  3755.1906 1441.62560     1705 
+                    edu_basic                                       .33       .470           1705 
+                    edu_inter                                       .25       .436           1705 
+                    edu_acad                                        .25       .435           1705 
+
+Correlations
+
+ Region (East/West)                                                             Life satisfaction (1=dissatisfied, 5=satisfied) Age in years female Monthly household income (EUR) edu_basic edu_inter edu_acad 
+ East               Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.031        -.028  .448                           -.196     .010      .126     
+                    Correlation Age in years                                    -.031                                           1.000        .057   .050                           -.031     -.031     .095     
+                                female                                          -.028                                           .057         1.000  -.087                          .031      .008      -.030    
+                                Monthly household income (EUR)                  .448                                            .050         -.087  1.000                          -.462     -.063     .179     
+                                edu_basic                                       -.196                                           -.031        .031   -.462                          1.000     -.434     -.403    
+                                edu_inter                                       .010                                            -.031        .008   -.063                          -.434     1.000     -.320    
+                                edu_acad                                        .126                                            .095         -.030  .179                           -.403     -.320     1.000    
+                    Sig.        Life satisfaction (1=dissatisfied, 5=satisfied) .                                               .267         .285   .000                           .000      .420      .005     
+                    (1-tailed)  Age in years                                    .267                                            .            .124   .158                           .268      .263      .028     
+                                female                                          .285                                            .124         .      .040                           .267      .437      .271     
+                                Monthly household income (EUR)                  .000                                            .158         .040   .                              .000      .103      .000     
+                                edu_basic                                       .000                                            .268         .267   .000                           .         .000      .000     
+                                edu_inter                                       .420                                            .263         .437   .103                           .000      .         .000     
+                                edu_acad                                        .005                                            .028         .271   .000                           .000      .000      .        
+                    N           Life satisfaction (1=dissatisfied, 5=satisfied) 410                                             410          410    410                            410       410       410      
+                                Age in years                                    410                                             410          410    410                            410       410       410      
+                                female                                          410                                             410          410    410                            410       410       410      
+                                Monthly household income (EUR)                  410                                             410          410    410                            410       410       410      
+                                edu_basic                                       410                                             410          410    410                            410       410       410      
+                                edu_inter                                       410                                             410          410    410                            410       410       410      
+                                edu_acad                                        410                                             410          410    410                            410       410       410      
+ West               Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.009        .014   .449                           -.289     .051      .121     
+                    Correlation Age in years                                    -.009                                           1.000        .008   -.023                          -.014     .029      .015     
+                                female                                          .014                                            .008         1.000  -.003                          .003      .039      -.042    
+                                Monthly household income (EUR)                  .449                                            -.023        -.003  1.000                          -.500     -.065     .188     
+                                edu_basic                                       -.289                                           -.014        .003   -.500                          1.000     -.410     -.408    
+                                edu_inter                                       .051                                            .029         .039   -.065                          -.410     1.000     -.340    
+                                edu_acad                                        .121                                            .015         -.042  .188                           -.408     -.340     1.000    
+                    Sig.        Life satisfaction (1=dissatisfied, 5=satisfied) .                                               .352         .275   .000                           .000      .017      .000     
+                    (1-tailed)  Age in years                                    .352                                            .            .367   .176                           .279      .112      .264     
+                                female                                          .275                                            .367         .      .443                           .459      .054      .042     
+                                Monthly household income (EUR)                  .000                                            .176         .443   .                              .000      .004      .000     
+                                edu_basic                                       .000                                            .279         .459   .000                           .         .000      .000     
+                                edu_inter                                       .017                                            .112         .054   .004                           .000      .         .000     
+                                edu_acad                                        .000                                            .264         .042   .000                           .000      .000      .        
+                    N           Life satisfaction (1=dissatisfied, 5=satisfied) 1705                                            1705         1705   1705                           1705      1705      1705     
+                                Age in years                                    1705                                            1705         1705   1705                           1705      1705      1705     
+                                female                                          1705                                            1705         1705   1705                           1705      1705      1705     
+                                Monthly household income (EUR)                  1705                                            1705         1705   1705                           1705      1705      1705     
+                                edu_basic                                       1705                                            1705         1705   1705                           1705      1705      1705     
+                                edu_inter                                       1705                                            1705         1705   1705                           1705      1705      1705     
+                                edu_acad                                        1705                                            1705         1705   1705                           1705      1705      1705     
+
+Variables Entered/Removed(a)
+
+ Region (East/West) Model Variables Entered                 Variables Removed Method 
+ East               1     female, Age in years(b)           .                 Enter  
+                    2     Monthly household income (EUR)(b) .                 Enter  
+                    3     edu_inter, edu_acad, edu_basic(b) .                 Enter  
+ West               1     female, Age in years(b)           .                 Enter  
+                    2     Monthly household income (EUR)(b) .                 Enter  
+                    3     edu_inter, edu_acad, edu_basic(b) .                 Enter  
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b All requested variables entered.
+
+Model Summary(a)
+
+ Region      Model R       R      Adjusted Std. Error of   Change Statistics                               Selection Criteria                                                                                                 Durbin-Watson 
+ (East/West)               Square R Square the Estimate    R Square Change F Change df1 df2  Sig. F Change Akaike Information Criterion Amemiya Prediction Criterion Mallows' Prediction Criterion Schwarz Bayesian Criterion               
+ East        1     .041(b) .002   -.003    1.210           .002            .336     2   407  .715          159.284                      1.013                        112.370                       171.332                                  
+             2     .451(c) .204   .198     1.082           .202            102.939  1   406  .000          68.634                       .812                         9.928                         84.698                                   
+             3     .470(d) .221   .209     1.074           .017            2.976    3   403  .031          65.650                       .806                         7.000                         93.763                     2.172         
+ West        1     .017(b) .000   -.001    1.134           .000            .253     2   1702 .777          430.543                      1.003                        457.332                       446.867                                  
+             2     .449(c) .202   .200     1.013           .201            428.953  1   1701 .000          49.116                       .802                         25.067                        70.882                                   
+             3     .461(d) .213   .210     1.007           .011            8.022    3   1698 .000          31.120                       .794                         7.000                         69.209                     2.023         
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), female, Age in years
+c Predictors: (Constant), female, Age in years, Monthly household income (EUR)
+d Predictors: (Constant), female, Age in years, Monthly household income (EUR), edu_inter, edu_acad, edu_basic
+
+ANOVA(a)
+
+ Region (East/West) Model            Sum of Squares df   Mean Square F       Sig.    
+ East               1     Regression .983           2    .491        .336    .715(b) 
+                          Residual   595.868        407  1.464                       
+                          Total      596.851        409                              
+                    2     Regression 121.505        3    40.502      34.593  .000(c) 
+                          Residual   475.347        406  1.171                       
+                          Total      596.851        409                              
+                    3     Regression 131.807        6    21.968      19.037  .000(d) 
+                          Residual   465.044        403  1.154                       
+                          Total      596.851        409                              
+ West               1     Regression .650           2    .325        .253    .777(b) 
+                          Residual   2187.072       1702 1.285                       
+                          Total      2187.722       1704                             
+                    2     Regression 441.106        3    147.035     143.195 .000(c) 
+                          Residual   1746.616       1701 1.027                       
+                          Total      2187.722       1704                             
+                    3     Regression 465.516        6    77.586      76.495  .000(d) 
+                          Residual   1722.206       1698 1.014                       
+                          Total      2187.722       1704                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), female, Age in years
+c Predictors: (Constant), female, Age in years, Monthly household income (EUR)
+d Predictors: (Constant), female, Age in years, Monthly household income (EUR), edu_inter, edu_acad, edu_basic
+
+Coefficients(a)
+
+ Region      Model                                Unstandardized Coefficients Standardized Coefficients t      Sig. 95.0% Confidence Interval for B Correlations             Collinearity Statistics 
+ (East/West)                                      B                Std. Error Beta                                  Lower Bound         Upper Bound Zero-order Partial Part  Tolerance         VIF   
+ East        1     (Constant)                     3.776            .196                                 19.281 .000 3.391               4.161                                                        
+                   Age in years                   -.002            .003       -.029                     -.590  .555 -.009               .005        -.031      -.029   -.029 .997              1.003 
+                   female                         -.064            .120       -.026                     -.533  .594 -.299               .172        -.028      -.026   -.026 .997              1.003 
+             2     (Constant)                     2.332            .226                                 10.337 .000 1.889               2.776                                                        
+                   Age in years                   -.004            .003       -.054                     -1.217 .224 -.010               .002        -.031      -.060   -.054 .994              1.006 
+                   female                         .034             .108       .014                      .318   .751 -.177               .246        -.028      .016    .014  .989              1.011 
+                   Monthly household income (EUR) .000             .000       .452                      10.146 .000 .000                .000        .448       .450    .449  .989              1.011 
+             3     (Constant)                     1.726            .324                                 5.323  .000 1.088               2.363                                                        
+                   Age in years                   -.004            .003       -.063                     -1.413 .158 -.010               .002        -.031      -.070   -.062 .985              1.016 
+                   female                         .045             .107       .019                      .419   .675 -.165               .255        -.028      .021    .018  .987              1.013 
+                   Monthly household income (EUR) .000             .000       .520                      9.475  .000 .000                .001        .448       .427    .417  .642              1.559 
+                   edu_basic                      .476             .195       .189                      2.440  .015 .093                .860        -.196      .121    .107  .323              3.094 
+                   edu_inter                      .491             .186       .178                      2.638  .009 .125                .856        .010       .130    .116  .427              2.342 
+                   edu_acad                       .494             .180       .172                      2.743  .006 .140                .849        .126       .135    .121  .491              2.038 
+ West        1     (Constant)                     3.652            .091                                 40.088 .000 3.474               3.831                                                        
+                   Age in years                   -.001            .002       -.009                     -.386  .700 -.004               .003        -.009      -.009   -.009 1.000             1.000 
+                   female                         .033             .055       .015                      .601   .548 -.075               .141        .014       .015    .015  1.000             1.000 
+             2     (Constant)                     2.292            .105                                 21.900 .000 2.086               2.497                                                        
+                   Age in years                   5.25E-005        .001       .001                      .036   .971 -.003               .003        -.009      .001    .001  .999              1.001 
+                   female                         .036             .049       .016                      .740   .459 -.060               .133        .014       .018    .016  1.000             1.000 
+                   Monthly household income (EUR) .000             .000       .449                      20.711 .000 .000                .000        .449       .449    .449  .999              1.001 
+             3     (Constant)                     2.168            .153                                 14.180 .000 1.868               2.468                                                        
+                   Age in years                   .000             .001       -.004                     -.168  .866 -.003               .003        -.009      -.004   -.004 .998              1.002 
+                   female                         .034             .049       .015                      .698   .485 -.062               .130        .014       .017    .015  .997              1.003 
+                   Monthly household income (EUR) .000             .000       .448                      16.116 .000 .000                .000        .449       .364    .347  .599              1.668 
+                   edu_basic                      .036             .094       .015                      .384   .701 -.148               .220        -.289      .009    .008  .306              3.267 
+                   edu_inter                      .296             .087       .114                      3.419  .001 .126                .466        .051       .083    .074  .417              2.395 
+                   edu_acad                       .214             .082       .082                      2.623  .009 .054                .374        .121       .064    .056  .473              2.114 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Excluded Variables(a)
+
+ Region      Model                                Beta In  t       Sig. Partial     Collinearity Statistics           
+ (East/West)                                                            Correlation Tolerance VIF   Minimum Tolerance 
+ East        1     Monthly household income (EUR) .452(b)  10.146  .000 .450        .989      1.011 .989              
+                   edu_basic                      -.196(b) -4.032  .000 -.196       .998      1.002 .996              
+                   edu_inter                      .009(b)  .187    .851 .009        .999      1.001 .996              
+                   edu_acad                       .129(b)  2.612   .009 .129        .990      1.010 .987              
+             2     edu_basic                      .014(c)  .279    .780 .014        .786      1.272 .779              
+                   edu_inter                      .037(c)  .826    .409 .041        .995      1.005 .986              
+                   edu_acad                       .053(c)  1.165   .245 .058        .960      1.041 .960              
+ West        1     Monthly household income (EUR) .449(b)  20.711  .000 .449        .999      1.001 .999              
+                   edu_basic                      -.290(b) -12.475 .000 -.290       1.000     1.000 1.000             
+                   edu_inter                      .051(b)  2.104   .036 .051        .998      1.002 .998              
+                   edu_acad                       .122(b)  5.049   .000 .122        .998      1.002 .998              
+             2     edu_basic                      -.087(c) -3.472  .001 -.084       .749      1.334 .749              
+                   edu_inter                      .080(c)  3.706   .000 .090        .994      1.007 .994              
+                   edu_acad                       .039(c)  1.745   .081 .042        .963      1.039 .963              
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors in the Model: (Constant), female, Age in years
+c Predictors in the Model: (Constant), female, Age in years, Monthly household income (EUR)
+
+Collinearity Diagnostics(a)
+
+ Region      Model Dimension Eigenvalue Condition Variance Proportions                                                                       
+ (East/West)                            Index     (Constant) Age in years female Monthly household income (EUR) edu_basic edu_inter edu_acad 
+ East        1     1         2.581      1.000     .01        .01          .05                                                                
+                   2         .368       2.647     .03        .05          .93                                                                
+                   3         .051       7.137     .96        .94          .02                                                                
+             2     1         3.440      1.000     .00        .01          .03    .01                                                         
+                   2         .419       2.865     .01        .01          .91    .03                                                         
+                   3         .103       5.792     .00        .47          .03    .58                                                         
+                   4         .038       9.463     .99        .51          .04    .38                                                         
+             3     1         4.259      1.000     .00        .01          .02    .00                            .00       .00       .01      
+                   2         1.016      2.047     .00        .00          .00    .00                            .10       .00       .18      
+                   3         1.000      2.063     .00        .00          .00    .00                            .02       .22       .08      
+                   4         .423       3.173     .00        .01          .95    .01                            .02       .01       .00      
+                   5         .199       4.625     .00        .00          .00    .14                            .20       .31       .43      
+                   6         .083       7.166     .01        .85          .00    .18                            .10       .06       .07      
+                   7         .019       14.824    .99        .13          .03    .67                            .55       .39       .24      
+ West        1     1         2.582      1.000     .01        .01          .05                                                                
+                   2         .368       2.649     .03        .05          .91                                                                
+                   3         .050       7.182     .96        .94          .03                                                                
+             2     1         3.442      1.000     .00        .01          .03    .01                                                         
+                   2         .403       2.922     .01        .02          .94    .03                                                         
+                   3         .118       5.406     .00        .38          .00    .60                                                         
+                   4         .037       9.601     .99        .60          .03    .37                                                         
+             3     1         4.256      1.000     .00        .01          .02    .00                            .00       .00       .01      
+                   2         1.019      2.043     .00        .00          .00    .00                            .10       .00       .17      
+                   3         1.001      2.062     .00        .00          .00    .00                            .03       .21       .06      
+                   4         .412       3.212     .00        .01          .96    .00                            .02       .02       .00      
+                   5         .206       4.546     .00        .00          .00    .15                            .15       .28       .42      
+                   6         .087       6.984     .01        .80          .00    .16                            .13       .10       .06      
+                   7         .018       15.208    .99        .18          .01    .68                            .57       .39       .28      
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Casewise Diagnostics(a)
+
+ Region (East/West) Case Number Std. Residual Life satisfaction (1=dissatisfied, 5=satisfied) Predicted Value Residual 
+ East               123         2.084         5                                               2.76            2.238    
+                    224         -2.056        1                                               3.21            -2.209   
+ West               493         -2.008        1                                               3.02            -2.022   
+                    568         -2.137        1                                               3.15            -2.152   
+                    701         -2.019        1                                               3.03            -2.033   
+                    805         -2.245        1                                               3.26            -2.261   
+                    806         -2.028        1                                               3.04            -2.043   
+                    838         -2.026        1                                               3.04            -2.041   
+                    919         -2.056        1                                               3.07            -2.070   
+                    981         -2.055        1                                               3.07            -2.069   
+                    1014        -2.178        1                                               3.19            -2.193   
+                    1021        -2.311        1                                               3.33            -2.327   
+                    1146        -2.209        1                                               3.22            -2.225   
+                    1176        -2.170        1                                               3.18            -2.185   
+                    1199        -2.103        1                                               3.12            -2.118   
+                    1319        -2.036        1                                               3.05            -2.051   
+                    1483        -2.022        1                                               3.04            -2.036   
+                    1587        -2.035        1                                               3.05            -2.050   
+                    1657        -2.247        1                                               3.26            -2.263   
+                    1677        -2.047        1                                               3.06            -2.062   
+                    1809        -2.024        1                                               3.04            -2.039   
+                    1844        -2.030        1                                               3.04            -2.045   
+                    1916        -2.195        1                                               3.21            -2.211   
+                    1948        -2.022        1                                               3.04            -2.036   
+                    1959        -2.242        1                                               3.26            -2.258   
+                    2075        -2.282        1                                               3.30            -2.298   
+                    2152        -2.022        1                                               3.04            -2.036   
+                    2213        -2.313        1                                               3.33            -2.329   
+                    2237        -2.025        1                                               3.04            -2.039   
+                    2397        -2.018        1                                               3.03            -2.032   
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Residuals Statistics(a)
+
+ Region (East/West)                                   Minimum Maximum Mean  Std. Deviation N    
+ East               Predicted Value                   1.96    5.51    3.64  .568           410  
+                    Std. Predicted Value              -2.948  3.291   .000  1.000          410  
+                    Standard Error of Predicted Value .102    .254    .138  .024           410  
+                    Adjusted Predicted Value          2.02    5.52    3.64  .569           410  
+                    Residual                          -2.209  2.238   .000  1.066          410  
+                    Std. Residual                     -2.056  2.084   .000  .993           410  
+                    Stud. Residual                    -2.074  2.132   .000  1.001          410  
+                    Deleted Residual                  -2.248  2.344   -.001 1.085          410  
+                    Stud. Deleted Residual            -2.083  2.142   -.001 1.002          410  
+                    Mahal. Distance                   2.688   21.886  5.985 2.628          410  
+                    Cook's Distance                   .000    .031    .002  .003           410  
+                    Centered Leverage Value           .007    .054    .015  .006           410  
+ West               Predicted Value                   2.48    5.05    3.64  .523           1705 
+                    Std. Predicted Value              -2.216  2.694   .000  1.000          1705 
+                    Standard Error of Predicted Value .048    .119    .064  .011           1705 
+                    Adjusted Predicted Value          2.49    5.05    3.64  .523           1705 
+                    Residual                          -2.329  1.931   .000  1.005          1705 
+                    Std. Residual                     -2.313  1.918   .000  .998           1705 
+                    Stud. Residual                    -2.317  1.920   .000  1.000          1705 
+                    Deleted Residual                  -2.338  1.937   .000  1.009          1705 
+                    Stud. Deleted Residual            -2.320  1.922   .000  1.001          1705 
+                    Mahal. Distance                   2.931   22.989  5.996 2.479          1705 
+                    Cook's Distance                   .000    .005    .001  .001           1705 
+                    Centered Leverage Value           .002    .013    .004  .001           1705 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Outlier Statistics(a)
+
+ Region (East/West)             Case Number Statistic Sig. F 
+ East               Std.     1  123         2.084            
+                    Residual 2  224         -2.056           
+                             3  41          -1.972           
+                             4  103         -1.940           
+                             5  126         -1.923           
+                             6  397         -1.912           
+                             7  24          -1.899           
+                             8  115         1.896            
+                             9  254         -1.892           
+                             10 69          -1.870           
+                    Stud.    1  123         2.132            
+                    Residual 2  224         -2.074           
+                             3  41          -1.983           
+                             4  103         -1.957           
+                             5  126         -1.944           
+                             6  397         -1.938           
+                             7  115         1.921            
+                             8  24          -1.919           
+                             9  254         -1.903           
+                             10 69          -1.879           
+                    Stud.    1  123         2.142            
+                    Deleted  2  224         -2.083           
+                    Residual 3  41          -1.991           
+                             4  103         -1.964           
+                             5  126         -1.951           
+                             6  397         -1.945           
+                             7  115         1.928            
+                             8  24          -1.926           
+                             9  254         -1.909           
+                             10 69          -1.885           
+                    Mahal.   1  405         21.886           
+                    Distance 2  467         17.561           
+                             3  123         17.369           
+                             4  31          16.562           
+                             5  363         15.242           
+                             6  157         14.131           
+                             7  400         13.909           
+                             8  149         13.371           
+                             9  32          13.308           
+                             10 308         13.258           
+                    Cook's   1  123         .031      1.000  
+                    Distance 2  31          .017      1.000  
+                             3  397         .015      1.000  
+                             4  115         .014      1.000  
+                             5  285         .014      1.000  
+                             6  253         .012      1.000  
+                             7  13          .012      1.000  
+                             8  126         .012      1.000  
+                             9  149         .012      1.000  
+                             10 24          .011      1.000  
+                    Centered 1  405         .054             
+                    Leverage 2  467         .043             
+                    Value    3  123         .042             
+                             4  31          .040             
+                             5  363         .037             
+                             6  157         .035             
+                             7  400         .034             
+                             8  149         .033             
+                             9  32          .033             
+                             10 308         .032             
+ West               Std.     1  2213        -2.313           
+                    Residual 2  1021        -2.311           
+                             3  2075        -2.282           
+                             4  1657        -2.247           
+                             5  805         -2.245           
+                             6  1959        -2.242           
+                             7  1146        -2.209           
+                             8  1916        -2.195           
+                             9  1014        -2.178           
+                             10 1176        -2.170           
+                    Stud.    1  2213        -2.317           
+                    Residual 2  1021        -2.315           
+                             3  2075        -2.286           
+                             4  1657        -2.251           
+                             5  805         -2.249           
+                             6  1959        -2.247           
+                             7  1146        -2.214           
+                             8  1916        -2.201           
+                             9  1014        -2.182           
+                             10 1176        -2.176           
+                    Stud.    1  2213        -2.320           
+                    Deleted  2  1021        -2.318           
+                    Residual 3  2075        -2.289           
+                             4  1657        -2.254           
+                             5  805         -2.252           
+                             6  1959        -2.250           
+                             7  1146        -2.216           
+                             8  1916        -2.203           
+                             9  1014        -2.185           
+                             10 1176        -2.178           
+                    Mahal.   1  830         22.989           
+                    Distance 2  1275        21.659           
+                             3  767         20.922           
+                             4  904         20.336           
+                             5  2352        19.501           
+                             6  1811        18.637           
+                             7  1683        18.553           
+                             8  1154        18.195           
+                             9  1785        15.644           
+                             10 1114        15.414           
+                    Cook's   1  820         .005      1.000  
+                    Distance 2  871         .005      1.000  
+                             3  1114        .005      1.000  
+                             4  1855        .005      1.000  
+                             5  835         .005      1.000  
+                             6  1982        .005      1.000  
+                             7  904         .005      1.000  
+                             8  892         .005      1.000  
+                             9  1275        .004      1.000  
+                             10 2084        .004      1.000  
+                    Centered 1  830         .013             
+                    Leverage 2  1275        .013             
+                    Value    3  767         .012             
+                             4  904         .012             
+                             5  2352        .011             
+                             6  1811        .011             
+                             7  1683        .011             
+                             8  1154        .011             
+                             9  1785        .009             
+                             10 1114        .009             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+=== REGRESSION GROUPED region WEIGHTED ===
+
+Regression
+Descriptive Statistics
+
+ Region (East/West)                                                 Mean      Std. Deviation N    
+ East               Life satisfaction (1=dissatisfied, 5=satisfied) 3.65      1.204          430  
+                    Age in years                                    52.4573   17.52734       430  
+                    female                                          .52       .500           430  
+                    Monthly household income (EUR)                  3777.8344 1388.91539     430  
+                    edu_basic                                       .35       .476           430  
+                    edu_inter                                       .26       .439           430  
+                    edu_acad                                        .24       .425           430  
+ West               Life satisfaction (1=dissatisfied, 5=satisfied) 3.63      1.133          1700 
+                    Age in years                                    50.3907   16.94779       1700 
+                    female                                          .53       .499           1700 
+                    Monthly household income (EUR)                  3739.5814 1431.49505     1700 
+                    edu_basic                                       .33       .471           1700 
+                    edu_inter                                       .26       .437           1700 
+                    edu_acad                                        .26       .437           1700 
+
+Correlations
+
+ Region (East/West)                                                             Life satisfaction (1=dissatisfied, 5=satisfied) Age in years female Monthly household income (EUR) edu_basic edu_inter edu_acad 
+ East               Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.032        -.027  .447                           -.189     .010      .115     
+                    Correlation Age in years                                    -.032                                           1.000        .043   .060                           -.041     -.041     .106     
+                                female                                          -.027                                           .043         1.000  -.097                          .039      .017      -.041    
+                                Monthly household income (EUR)                  .447                                            .060         -.097  1.000                          -.457     -.060     .172     
+                                edu_basic                                       -.189                                           -.041        .039   -.457                          1.000     -.431     -.404    
+                                edu_inter                                       .010                                            -.041        .017   -.060                          -.431     1.000     -.328    
+                                edu_acad                                        .115                                            .106         -.041  .172                           -.404     -.328     1.000    
+                    Sig.        Life satisfaction (1=dissatisfied, 5=satisfied) .                                               .254         .288   .000                           .000      .415      .009     
+                    (1-tailed)  Age in years                                    .254                                            .            .189   .108                           .196      .197      .014     
+                                female                                          .288                                            .189         .      .022                           .211      .361      .198     
+                                Monthly household income (EUR)                  .000                                            .108         .022   .                              .000      .107      .000     
+                                edu_basic                                       .000                                            .196         .211   .000                           .         .000      .000     
+                                edu_inter                                       .415                                            .197         .361   .107                           .000      .         .000     
+                                edu_acad                                        .009                                            .014         .198   .000                           .000      .000      .        
+                    N           Life satisfaction (1=dissatisfied, 5=satisfied) 430                                             430          430    430                            430       430       430      
+                                Age in years                                    430                                             430          430    430                            430       430       430      
+                                female                                          430                                             430          430    430                            430       430       430      
+                                Monthly household income (EUR)                  430                                             430          430    430                            430       430       430      
+                                edu_basic                                       430                                             430          430    430                            430       430       430      
+                                edu_inter                                       430                                             430          430    430                            430       430       430      
+                                edu_acad                                        430                                             430          430    430                            430       430       430      
+ West               Pearson     Life satisfaction (1=dissatisfied, 5=satisfied) 1.000                                           -.008        .017   .451                           -.287     .051      .124     
+                    Correlation Age in years                                    -.008                                           1.000        .003   -.023                          -.010     .025      .013     
+                                female                                          .017                                            .003         1.000  -.001                          .001      .043      -.047    
+                                Monthly household income (EUR)                  .451                                            -.023        -.001  1.000                          -.499     -.063     .198     
+                                edu_basic                                       -.287                                           -.010        .001   -.499                          1.000     -.415     -.413    
+                                edu_inter                                       .051                                            .025         .043   -.063                          -.415     1.000     -.346    
+                                edu_acad                                        .124                                            .013         -.047  .198                           -.413     -.346     1.000    
+                    Sig.        Life satisfaction (1=dissatisfied, 5=satisfied) .                                               .374         .237   .000                           .000      .018      .000     
+                    (1-tailed)  Age in years                                    .374                                            .            .451   .171                           .347      .155      .297     
+                                female                                          .237                                            .451         .      .479                           .486      .039      .027     
+                                Monthly household income (EUR)                  .000                                            .171         .479   .                              .000      .005      .000     
+                                edu_basic                                       .000                                            .347         .486   .000                           .         .000      .000     
+                                edu_inter                                       .018                                            .155         .039   .005                           .000      .         .000     
+                                edu_acad                                        .000                                            .297         .027   .000                           .000      .000      .        
+                    N           Life satisfaction (1=dissatisfied, 5=satisfied) 1700                                            1700         1700   1700                           1700      1700      1700     
+                                Age in years                                    1700                                            1700         1700   1700                           1700      1700      1700     
+                                female                                          1700                                            1700         1700   1700                           1700      1700      1700     
+                                Monthly household income (EUR)                  1700                                            1700         1700   1700                           1700      1700      1700     
+                                edu_basic                                       1700                                            1700         1700   1700                           1700      1700      1700     
+                                edu_inter                                       1700                                            1700         1700   1700                           1700      1700      1700     
+                                edu_acad                                        1700                                            1700         1700   1700                           1700      1700      1700     
+
+Variables Entered/Removed(a)
+
+ Region (East/West) Model Variables Entered                 Variables Removed Method 
+ East               1     female, Age in years(b)           .                 Enter  
+                    2     Monthly household income (EUR)(b) .                 Enter  
+                    3     edu_inter, edu_acad, edu_basic(b) .                 Enter  
+ West               1     female, Age in years(b)           .                 Enter  
+                    2     Monthly household income (EUR)(b) .                 Enter  
+                    3     edu_inter, edu_acad, edu_basic(b) .                 Enter  
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b All requested variables entered.
+
+Model Summary(a)
+
+ Region      Model R       R      Adjusted Std. Error of   Change Statistics                               Selection Criteria                                                                                                 Durbin-Watson 
+ (East/West)               Square R Square the Estimate    R Square Change F Change df1 df2  Sig. F Change Akaike Information Criterion Amemiya Prediction Criterion Mallows' Prediction Criterion Schwarz Bayesian Criterion               
+ East        1     .041(c) .002   -.003    1.206           .002            .361     2   426  .698          163.735                      1.012                        116.796                       175.923                                  
+             2     .451(d) .203   .198     1.078           .202            107.631  1   425  .000          68.881                       .812                         9.719                         85.132                                   
+             3     .468(e) .219   .208     1.071           .016            2.906    3   422  .034          66.108                       .807                         7.000                         94.547                     .(b)          
+ West        1     .019(c) .000   -.001    1.133           .000            .309     2   1697 .734          428.639                      1.003                        461.909                       444.955                                  
+             2     .452(d) .204   .203     1.012           .204            434.310  1   1696 .000          43.041                       .800                         24.381                        64.796                                   
+             3     .464(e) .215   .212     1.006           .011            7.794    3   1693 .000          25.725                       .792                         7.000                         63.794                     .(b)          
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Not computed because fractional case weights have been found for the variable specified on the WEIGHT command.
+c Predictors: (Constant), female, Age in years
+d Predictors: (Constant), female, Age in years, Monthly household income (EUR)
+e Predictors: (Constant), female, Age in years, Monthly household income (EUR), edu_inter, edu_acad, edu_basic
+
+ANOVA(a)
+
+ Region (East/West) Model            Sum of Squares df   Mean Square F       Sig.    
+ East               1     Regression 1.048          2    .524        .361    .698(b) 
+                          Residual   620.127        427  1.454                       
+                          Total      621.175        429                              
+                    2     Regression 126.235        3    42.078      36.177  .000(c) 
+                          Residual   494.941        426  1.163                       
+                          Total      621.175        429                              
+                    3     Regression 136.241        6    22.707      19.785  .000(d) 
+                          Residual   484.934        423  1.148                       
+                          Total      621.175        429                              
+ West               1     Regression .795           2    .397        .309    .734(b) 
+                          Residual   2180.087       1697 1.284                       
+                          Total      2180.882       1699                             
+                    2     Regression 445.194        3    148.398     145.029 .000(c) 
+                          Residual   1735.689       1696 1.023                       
+                          Total      2180.882       1699                             
+                    3     Regression 468.834        6    78.139      77.282  .000(d) 
+                          Residual   1712.049       1693 1.011                       
+                          Total      2180.882       1699                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), female, Age in years
+c Predictors: (Constant), female, Age in years, Monthly household income (EUR)
+d Predictors: (Constant), female, Age in years, Monthly household income (EUR), edu_inter, edu_acad, edu_basic
+
+Coefficients(a)
+
+ Region      Model                                Unstandardized Coefficients Standardized Coefficients t      Sig. 95.0% Confidence Interval for B Correlations             Collinearity Statistics 
+ (East/West)                                      B                Std. Error Beta                                  Lower Bound         Upper Bound Zero-order Partial Part  Tolerance         VIF   
+ East        1     (Constant)                     3.793            .191                                 19.840 .000 3.417               4.168                                                        
+                   Age in years                   -.002            .003       -.031                     -.640  .523 -.009               .004        -.032      -.031   -.031 .998              1.002 
+                   female                         -.062            .117       -.026                     -.531  .596 -.291               .167        -.027      -.026   -.026 .998              1.002 
+             2     (Constant)                     2.361            .220                                 10.744 .000 1.929               2.793                                                        
+                   Age in years                   -.004            .003       -.060                     -1.381 .168 -.010               .002        -.032      -.067   -.060 .994              1.006 
+                   female                         .047             .105       .019                      .447   .655 -.159               .253        -.027      .022    .019  .988              1.012 
+                   Monthly household income (EUR) .000             .000       .452                      10.375 .000 .000                .000        .447       .449    .449  .986              1.014 
+             3     (Constant)                     1.759            .316                                 5.561  .000 1.137               2.381                                                        
+                   Age in years                   -.005            .003       -.067                     -1.543 .124 -.010               .001        -.032      -.075   -.066 .984              1.017 
+                   female                         .055             .104       .023                      .530   .596 -.149               .260        -.027      .026    .023  .987              1.013 
+                   Monthly household income (EUR) .000             .000       .520                      9.739  .000 .000                .001        .447       .428    .419  .647              1.545 
+                   edu_basic                      .474             .191       .187                      2.481  .013 .098                .849        -.189      .120    .107  .324              3.090 
+                   edu_inter                      .477             .181       .174                      2.633  .009 .121                .833        .010       .127    .113  .424              2.361 
+                   edu_acad                       .471             .176       .166                      2.679  .008 .125                .816        .115       .129    .115  .482              2.076 
+ West        1     (Constant)                     3.638            .091                                 39.988 .000 3.459               3.816                                                        
+                   Age in years                   -.001            .002       -.008                     -.323  .747 -.004               .003        -.008      -.008   -.008 1.000             1.000 
+                   female                         .040             .055       .017                      .718   .473 -.068               .148        .017       .017    .017  1.000             1.000 
+             2     (Constant)                     2.266            .105                                 21.676 .000 2.061               2.471                                                        
+                   Age in years                   .000             .001       .003                      .118   .906 -.003               .003        -.008      .003    .003  .999              1.001 
+                   female                         .041             .049       .018                      .830   .407 -.056               .137        .017       .020    .018  1.000             1.000 
+                   Monthly household income (EUR) .000             .000       .452                      20.840 .000 .000                .000        .451       .451    .451  .999              1.001 
+             3     (Constant)                     2.114            .154                                 13.745 .000 1.813               2.416                                                        
+                   Age in years                   -7.91E-005       .001       -.001                     -.055  .956 -.003               .003        -.008      -.001   -.001 .998              1.002 
+                   female                         .038             .049       .017                      .784   .433 -.058               .134        .017       .019    .017  .997              1.003 
+                   Monthly household income (EUR) .000             .000       .454                      16.364 .000 .000                .000        .451       .370    .352  .601              1.663 
+                   edu_basic                      .061             .095       .025                      .638   .524 -.126               .247        -.287      .016    .014  .298              3.356 
+                   edu_inter                      .308             .088       .119                      3.517  .000 .136                .480        .051       .085    .076  .404              2.472 
+                   edu_acad                       .223             .082       .086                      2.710  .007 .062                .385        .124       .066    .058  .459              2.180 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Excluded Variables(a)
+
+ Region      Model                                Beta In  t       Sig. Partial     Collinearity Statistics           
+ (East/West)                                                            Correlation Tolerance VIF   Minimum Tolerance 
+ East        1     Monthly household income (EUR) .452(b)  10.375  .000 .449        .986      1.014 .986              
+                   edu_basic                      -.190(b) -3.982  .000 -.190       .997      1.003 .996              
+                   edu_inter                      .010(b)  .199    .843 .010        .998      1.002 .996              
+                   edu_acad                       .119(b)  2.449   .015 .118        .987      1.014 .986              
+             2     edu_basic                      .019(c)  .381    .703 .018        .791      1.265 .783              
+                   edu_inter                      .035(c)  .805    .421 .039        .995      1.005 .983              
+                   edu_acad                       .046(c)  1.039   .299 .050        .960      1.041 .960              
+ West        1     Monthly household income (EUR) .452(b)  20.840  .000 .451        .999      1.001 .999              
+                   edu_basic                      -.287(b) -12.325 .000 -.287       1.000     1.000 1.000             
+                   edu_inter                      .051(b)  2.082   .038 .050        .998      1.002 .998              
+                   edu_acad                       .125(b)  5.181   .000 .125        .998      1.002 .998              
+             2     edu_basic                      -.082(c) -3.272  .001 -.079       .751      1.332 .750              
+                   edu_inter                      .079(c)  3.650   .000 .088        .994      1.006 .994              
+                   edu_acad                       .037(c)  1.660   .097 .040        .958      1.043 .958              
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors in the Model: (Constant), female, Age in years
+c Predictors in the Model: (Constant), female, Age in years, Monthly household income (EUR)
+
+Collinearity Diagnostics(a)
+
+ Region      Model Dimension Eigenvalue Condition Variance Proportions                                                                       
+ (East/West)                            Index     (Constant) Age in years female Monthly household income (EUR) edu_basic edu_inter edu_acad 
+ East        1     1         2.577      1.000     .01        .01          .05                                                                
+                   2         .372       2.632     .03        .05          .93                                                                
+                   3         .051       7.141     .96        .94          .02                                                                
+             2     1         3.437      1.000     .00        .01          .03    .01                                                         
+                   2         .423       2.849     .01        .01          .90    .03                                                         
+                   3         .101       5.820     .00        .48          .02    .58                                                         
+                   4         .038       9.449     .99        .50          .05    .38                                                         
+             3     1         4.258      1.000     .00        .01          .02    .00                            .00       .00       .01      
+                   2         1.017      2.046     .00        .00          .00    .00                            .10       .00       .18      
+                   3         1.001      2.063     .00        .00          .00    .00                            .03       .21       .07      
+                   4         .424       3.168     .00        .01          .94    .01                            .02       .01       .00      
+                   5         .197       4.651     .00        .00          .00    .14                            .20       .32       .43      
+                   6         .083       7.157     .01        .84          .00    .18                            .10       .06       .07      
+                   7         .019       14.828    .99        .14          .03    .66                            .55       .40       .25      
+ West        1     1         2.584      1.000     .01        .01          .05                                                                
+                   2         .366       2.658     .03        .05          .91                                                                
+                   3         .050       7.154     .96        .94          .04                                                                
+             2     1         3.444      1.000     .00        .01          .03    .01                                                         
+                   2         .400       2.934     .01        .02          .94    .03                                                         
+                   3         .118       5.403     .00        .38          .00    .59                                                         
+                   4         .037       9.591     .99        .59          .03    .37                                                         
+             3     1         4.265      1.000     .00        .01          .02    .00                            .00       .00       .01      
+                   2         1.020      2.045     .00        .00          .00    .00                            .09       .00       .17      
+                   3         1.001      2.064     .00        .00          .00    .00                            .03       .20       .05      
+                   4         .409       3.228     .00        .01          .96    .00                            .01       .02       .00      
+                   5         .198       4.637     .00        .00          .00    .16                            .15       .27       .42      
+                   6         .088       6.969     .01        .81          .00    .16                            .13       .10       .06      
+                   7         .018       15.318    .99        .17          .01    .67                            .58       .40       .29      
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Casewise Diagnostics(a)
+
+ Region (East/West) Case Number Std. Residual Life satisfaction (1=dissatisfied, 5=satisfied) Predicted Value Residual 
+ East               41          -2.003        1                                               3.15            -2.146   
+                    123         2.085         5                                               2.77            2.234    
+                    224         -2.078        1                                               3.23            -2.227   
+ West               568         -2.125        1                                               3.14            -2.137   
+                    701         -2.022        1                                               3.03            -2.033   
+                    805         -2.236        1                                               3.25            -2.248   
+                    806         -2.007        1                                               3.02            -2.019   
+                    835         -2.013        3                                               5.02            -2.025   
+                    838         -2.009        1                                               3.02            -2.021   
+                    919         -2.061        1                                               3.07            -2.072   
+                    981         -2.060        1                                               3.07            -2.072   
+                    1014        -2.165        1                                               3.18            -2.177   
+                    1021        -2.306        1                                               3.32            -2.319   
+                    1146        -2.200        1                                               3.21            -2.212   
+                    1176        -2.160        1                                               3.17            -2.172   
+                    1199        -2.090        1                                               3.10            -2.101   
+                    1319        -2.022        1                                               3.03            -2.033   
+                    1483        -2.023        1                                               3.03            -2.034   
+                    1587        -2.019        1                                               3.03            -2.030   
+                    1657        -2.237        1                                               3.25            -2.249   
+                    1677        -2.058        1                                               3.07            -2.069   
+                    1809        -2.026        1                                               3.04            -2.037   
+                    1844        -2.025        1                                               3.04            -2.037   
+                    1916        -2.186        1                                               3.20            -2.199   
+                    1948        -2.023        1                                               3.03            -2.034   
+                    1959        -2.232        1                                               3.24            -2.245   
+                    1982        -2.014        3                                               5.02            -2.025   
+                    2075        -2.272        1                                               3.29            -2.285   
+                    2152        -2.025        1                                               3.04            -2.037   
+                    2213        -2.307        1                                               3.32            -2.320   
+                    2237        -2.026        1                                               3.04            -2.038   
+                    2397        -2.024        1                                               3.04            -2.035   
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Residuals Statistics(a)
+
+ Region (East/West)                                   Minimum Maximum Mean  Std. Deviation N    
+ East               Predicted Value                   2.00    5.49    3.65  .564           430  
+                    Std. Predicted Value              -2.932  3.258   .000  1.000          430  
+                    Standard Error of Predicted Value .100    .248    .135  .024           430  
+                    Adjusted Predicted Value          2.05    5.50    3.66  .578           274  
+                    Residual                          -2.227  2.234   .000  1.064          430  
+                    Std. Residual                     -2.078  2.085   .000  .993           430  
+                    Stud. Residual                    -2.096  2.131   .000  1.001          430  
+                    Deleted Residual                  -2.169  2.332   .071  1.067          274  
+                    Stud. Deleted Residual            -2.021  2.140   .066  .989           274  
+                    Mahal. Distance                   2.734   21.921  5.986 2.628          430  
+                    Cook's Distance                   .000    .028    .002  .003           274  
+                    Centered Leverage Value           .006    .051    .014  .006           430  
+ West               Predicted Value                   2.46    5.07    3.63  .525           1700 
+                    Std. Predicted Value              -2.231  2.731   .000  1.000          1700 
+                    Standard Error of Predicted Value .048    .121    .064  .011           1700 
+                    Adjusted Predicted Value          2.47    5.04    3.63  .519           909  
+                    Residual                          -2.320  1.931   .000  1.004          1700 
+                    Std. Residual                     -2.307  1.921   .000  .998           1700 
+                    Stud. Residual                    -2.311  1.923   .000  1.000          1700 
+                    Deleted Residual                  -2.328  1.936   .003  .981           909  
+                    Stud. Deleted Residual            -2.314  1.923   .003  .974           909  
+                    Mahal. Distance                   2.906   23.468  5.996 2.537          1700 
+                    Cook's Distance                   .000    .005    .001  .001           909  
+                    Centered Leverage Value           .002    .014    .004  .001           1700 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Outlier Statistics(a)
+
+ Region (East/West)             Case Number Statistic Sig. F 
+ East               Std.     1  123         2.085            
+                    Residual 2  224         -2.078           
+                             3  41          -2.003           
+                             4  103         -1.951           
+                             5  254         -1.924           
+                             6  126         -1.923           
+                             7  397         -1.914           
+                             8  24          -1.897           
+                             9  69          -1.897           
+                             10 339         -1.886           
+                    Stud.    1  123         2.131            
+                    Residual 2  224         -2.096           
+                             3  41          -2.014           
+                             4  103         -1.966           
+                             5  126         -1.943           
+                             6  397         -1.939           
+                             7  254         -1.934           
+                             8  24          -1.916           
+                             9  69          -1.906           
+                             10 115         1.903            
+                    Stud.    1  123         2.140            
+                    Deleted  2  41          -2.021           
+                    Residual 3  103         -1.973           
+                             4  126         -1.949           
+                             5  397         -1.945           
+                             6  254         -1.941           
+                             7  4           -1.844           
+                             8  13          1.817            
+                             9  285         -1.805           
+                             10 437         -1.802           
+                    Mahal.   1  405         21.921           
+                    Distance 2  123         16.985           
+                             3  467         16.971           
+                             4  31          16.556           
+                             5  363         15.113           
+                             6  157         13.935           
+                             7  400         13.931           
+                             8  32          13.518           
+                             9  149         13.473           
+                             10 308         13.310           
+                    Cook's   1  123         .028      1.000  
+                    Distance 2  31          .016      1.000  
+                             3  397         .014      1.000  
+                             4  285         .013      1.000  
+                             5  13          .011      1.000  
+                             6  126         .011      1.000  
+                             7  367         .010      1.000  
+                             8  230         .010      1.000  
+                             9  103         .009      1.000  
+                             10 467         .009      1.000  
+                    Centered 1  405         .051             
+                    Leverage 2  123         .040             
+                    Value    3  467         .040             
+                             4  31          .039             
+                             5  363         .035             
+                             6  157         .033             
+                             7  400         .033             
+                             8  32          .032             
+                             9  149         .031             
+                             10 308         .031             
+ West               Std.     1  2213        -2.307           
+                    Residual 2  1021        -2.306           
+                             3  2075        -2.272           
+                             4  1657        -2.237           
+                             5  805         -2.236           
+                             6  1959        -2.232           
+                             7  1146        -2.200           
+                             8  1916        -2.186           
+                             9  1014        -2.165           
+                             10 1176        -2.160           
+                    Stud.    1  2213        -2.311           
+                    Residual 2  1021        -2.311           
+                             3  2075        -2.277           
+                             4  1657        -2.241           
+                             5  805         -2.240           
+                             6  1959        -2.237           
+                             7  1146        -2.204           
+                             8  1916        -2.192           
+                             9  1014        -2.170           
+                             10 1176        -2.166           
+                    Stud.    1  2213        -2.314           
+                    Deleted  2  2075        -2.279           
+                    Residual 3  1959        -2.240           
+                             4  1146        -2.207           
+                             5  1916        -2.194           
+                             6  1014        -2.172           
+                             7  1176        -2.168           
+                             8  1199        -2.097           
+                             9  1677        -2.066           
+                             10 1844        -2.032           
+                    Mahal.   1  830         23.468           
+                    Distance 2  1275        22.148           
+                             3  767         21.376           
+                             4  904         20.810           
+                             5  2352        19.852           
+                             6  1811        19.057           
+                             7  1683        18.926           
+                             8  1154        18.565           
+                             9  1785        16.046           
+                             10 1114        15.838           
+                    Cook's   1  835         .005      1.000  
+                    Distance 2  1982        .005      1.000  
+                             3  904         .004      1.000  
+                             4  1275        .004      1.000  
+                             5  1754        .004      1.000  
+                             6  975         .004      1.000  
+                             7  1176        .004      1.000  
+                             8  753         .004      1.000  
+                             9  1511        .004      1.000  
+                             10 806         .003      1.000  
+                    Centered 1  830         .014             
+                    Leverage 2  1275        .013             
+                    Value    3  767         .013             
+                             4  904         .012             
+                             5  2352        .012             
+                             6  1811        .011             
+                             7  1683        .011             
+                             8  1154        .011             
+                             9  1785        .009             
+                             10 1114        .009             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+=== REGRESSION STEPWISE (unweighted) ===
+
+Regression
+Variables Entered/Removed(a)
+
+ Model Variables Entered              Variables Removed Method                                                                                      
+ 1     Monthly household income (EUR) .                 Stepwise (Criteria: Probability-of-F-to-enter <= .050, Probability-of-F-to-remove >= .100). 
+ 2     edu_inter                      .                 Stepwise (Criteria: Probability-of-F-to-enter <= .050, Probability-of-F-to-remove >= .100). 
+ 3     edu_acad                       .                 Stepwise (Criteria: Probability-of-F-to-enter <= .050, Probability-of-F-to-remove >= .100). 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Model Summary
+
+ Model R       R      Adjusted Std. Error of   Change Statistics                               
+               Square R Square the Estimate    R Square Change F Change df1 df2  Sig. F Change 
+ 1     .449(a) .202   .201     1.030           .202            469.661  1   1861 .000          
+ 2     .455(b) .207   .206     1.026           .006            13.061   1   1860 .000          
+ 3     .460(c) .211   .210     1.024           .004            9.662    1   1859 .002          
+a Predictors: (Constant), Monthly household income (EUR)
+b Predictors: (Constant), Monthly household income (EUR), edu_inter
+c Predictors: (Constant), Monthly household income (EUR), edu_inter, edu_acad
+
+ANOVA(a)
+
+ Model            Sum of Squares df   Mean Square F       Sig.    
+ 1     Regression 497.827        1    497.827     469.661 .000(b) 
+       Residual   1972.607       1861 1.060                       
+       Total      2470.435       1862                             
+ 2     Regression 511.583        2    255.791     242.883 .000(c) 
+       Residual   1958.852       1860 1.053                       
+       Total      2470.435       1862                             
+ 3     Regression 521.711        3    173.904     165.897 .000(d) 
+       Residual   1948.724       1859 1.048                       
+       Total      2470.435       1862                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), Monthly household income (EUR)
+c Predictors: (Constant), Monthly household income (EUR), edu_inter
+d Predictors: (Constant), Monthly household income (EUR), edu_inter, edu_acad
+
+Coefficients(a)
+
+ Model                                Unstandardized Coefficients Standardized Coefficients t      Sig. 95.0% Confidence Interval for B 
+                                      B                Std. Error Beta                                  Lower Bound         Upper Bound 
+ 1     (Constant)                     2.279            .067                                 33.963 .000 2.147               2.410       
+       Monthly household income (EUR) .000             .000       .449                      21.672 .000 .000                .000        
+ 2     (Constant)                     2.213            .069                                 31.919 .000 2.077               2.349       
+       Monthly household income (EUR) .000             .000       .454                      21.930 .000 .000                .000        
+       edu_inter                      .196             .054       .075                      3.614  .000 .090                .302        
+ 3     (Constant)                     2.188            .070                                 31.425 .000 2.051               2.324       
+       Monthly household income (EUR) .000             .000       .442                      21.043 .000 .000                .000        
+       edu_inter                      .255             .057       .097                      4.452  .000 .143                .368        
+       edu_acad                       .185             .060       .069                      3.108  .002 .068                .302        
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Excluded Variables(a)
+
+ Model                                         Beta In  t      Sig. Partial     Collinearity Statistics 
+                                                                    Correlation Tolerance               
+ 1     Age in years                            -.008(b) -.387  .699 -.009       1.000                   
+       female                                  .005(b)  .236   .814 .005        .999                    
+       edu_basic                               -.066(b) -2.780 .005 -.064       .758                    
+       edu_inter                               .075(b)  3.614  .000 .084        .996                    
+       edu_acad                                .036(b)  1.713  .087 .040        .963                    
+       Political orientation (1=left, 5=right) .016(b)  .749   .454 .017        .998                    
+       Trust in science (1=none, 5=complete)   .000(b)  .009   .993 .000        1.000                   
+ 2     Age in years                            -.009(c) -.442  .659 -.010       1.000                   
+       female                                  .002(c)  .093   .926 .002        .998                    
+       edu_basic                               -.029(c) -1.063 .288 -.025       .554                    
+       edu_acad                                .069(c)  3.108  .002 .072        .855                    
+       Political orientation (1=left, 5=right) .014(c)  .673   .501 .016        .998                    
+       Trust in science (1=none, 5=complete)   .001(c)  .047   .962 .001        .999                    
+ 3     Age in years                            -.013(d) -.618  .537 -.014       .997                    
+       female                                  .003(d)  .156   .876 .004        .998                    
+       edu_basic                               .048(d)  1.306  .192 .030        .313                    
+       Political orientation (1=left, 5=right) .012(d)  .596   .551 .014        .997                    
+       Trust in science (1=none, 5=complete)   -.002(d) -.076  .939 -.002       .998                    
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors in the Model: (Constant), Monthly household income (EUR)
+c Predictors in the Model: (Constant), Monthly household income (EUR), edu_inter
+d Predictors in the Model: (Constant), Monthly household income (EUR), edu_inter, edu_acad
+
+=== REGRESSION FORWARD (unweighted) ===
+
+Regression
+Variables Entered/Removed(a)
+
+ Model Variables Entered              Variables Removed Method                                                 
+ 1     Monthly household income (EUR) .                 Forward (Criterion: Probability-of-F-to-enter <= .050) 
+ 2     edu_inter                      .                 Forward (Criterion: Probability-of-F-to-enter <= .050) 
+ 3     edu_acad                       .                 Forward (Criterion: Probability-of-F-to-enter <= .050) 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Model Summary
+
+ Model R       R      Adjusted Std. Error of   Change Statistics                               
+               Square R Square the Estimate    R Square Change F Change df1 df2  Sig. F Change 
+ 1     .449(a) .202   .201     1.030           .202            469.661  1   1861 .000          
+ 2     .455(b) .207   .206     1.026           .006            13.061   1   1860 .000          
+ 3     .460(c) .211   .210     1.024           .004            9.662    1   1859 .002          
+a Predictors: (Constant), Monthly household income (EUR)
+b Predictors: (Constant), Monthly household income (EUR), edu_inter
+c Predictors: (Constant), Monthly household income (EUR), edu_inter, edu_acad
+
+ANOVA(a)
+
+ Model            Sum of Squares df   Mean Square F       Sig.    
+ 1     Regression 497.827        1    497.827     469.661 .000(b) 
+       Residual   1972.607       1861 1.060                       
+       Total      2470.435       1862                             
+ 2     Regression 511.583        2    255.791     242.883 .000(c) 
+       Residual   1958.852       1860 1.053                       
+       Total      2470.435       1862                             
+ 3     Regression 521.711        3    173.904     165.897 .000(d) 
+       Residual   1948.724       1859 1.048                       
+       Total      2470.435       1862                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), Monthly household income (EUR)
+c Predictors: (Constant), Monthly household income (EUR), edu_inter
+d Predictors: (Constant), Monthly household income (EUR), edu_inter, edu_acad
+
+Coefficients(a)
+
+ Model                                Unstandardized Coefficients Standardized Coefficients t      Sig. 95.0% Confidence Interval for B 
+                                      B                Std. Error Beta                                  Lower Bound         Upper Bound 
+ 1     (Constant)                     2.279            .067                                 33.963 .000 2.147               2.410       
+       Monthly household income (EUR) .000             .000       .449                      21.672 .000 .000                .000        
+ 2     (Constant)                     2.213            .069                                 31.919 .000 2.077               2.349       
+       Monthly household income (EUR) .000             .000       .454                      21.930 .000 .000                .000        
+       edu_inter                      .196             .054       .075                      3.614  .000 .090                .302        
+ 3     (Constant)                     2.188            .070                                 31.425 .000 2.051               2.324       
+       Monthly household income (EUR) .000             .000       .442                      21.043 .000 .000                .000        
+       edu_inter                      .255             .057       .097                      4.452  .000 .143                .368        
+       edu_acad                       .185             .060       .069                      3.108  .002 .068                .302        
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Excluded Variables(a)
+
+ Model                                         Beta In  t      Sig. Partial     Collinearity Statistics 
+                                                                    Correlation Tolerance               
+ 1     Age in years                            -.008(b) -.387  .699 -.009       1.000                   
+       female                                  .005(b)  .236   .814 .005        .999                    
+       edu_basic                               -.066(b) -2.780 .005 -.064       .758                    
+       edu_inter                               .075(b)  3.614  .000 .084        .996                    
+       edu_acad                                .036(b)  1.713  .087 .040        .963                    
+       Political orientation (1=left, 5=right) .016(b)  .749   .454 .017        .998                    
+       Trust in science (1=none, 5=complete)   .000(b)  .009   .993 .000        1.000                   
+ 2     Age in years                            -.009(c) -.442  .659 -.010       1.000                   
+       female                                  .002(c)  .093   .926 .002        .998                    
+       edu_basic                               -.029(c) -1.063 .288 -.025       .554                    
+       edu_acad                                .069(c)  3.108  .002 .072        .855                    
+       Political orientation (1=left, 5=right) .014(c)  .673   .501 .016        .998                    
+       Trust in science (1=none, 5=complete)   .001(c)  .047   .962 .001        .999                    
+ 3     Age in years                            -.013(d) -.618  .537 -.014       .997                    
+       female                                  .003(d)  .156   .876 .004        .998                    
+       edu_basic                               .048(d)  1.306  .192 .030        .313                    
+       Political orientation (1=left, 5=right) .012(d)  .596   .551 .014        .997                    
+       Trust in science (1=none, 5=complete)   -.002(d) -.076  .939 -.002       .998                    
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors in the Model: (Constant), Monthly household income (EUR)
+c Predictors in the Model: (Constant), Monthly household income (EUR), edu_inter
+d Predictors in the Model: (Constant), Monthly household income (EUR), edu_inter, edu_acad
+
+=== REGRESSION BACKWARD (unweighted) ===
+
+Regression
+Variables Entered/Removed(a)
+
+ Model Variables Entered                                                                                                                                     Variables Removed                       Method                                                    
+ 1     Trust in science (1=none, 5=complete), Age in years, edu_inter, female, Political orientation (1=left, 5=right), Monthly household income (EUR),      .                                       Enter                                                     
+       edu_acad, edu_basic(b)                                                                                                                                                                                                                                  
+ 2     .                                                                                                                                                     Trust in science (1=none, 5=complete)   Backward (criterion: Probability of F-to-remove >= .100). 
+ 3     .                                                                                                                                                     female                                  Backward (criterion: Probability of F-to-remove >= .100). 
+ 4     .                                                                                                                                                     Political orientation (1=left, 5=right) Backward (criterion: Probability of F-to-remove >= .100). 
+ 5     .                                                                                                                                                     Age in years                            Backward (criterion: Probability of F-to-remove >= .100). 
+ 6     .                                                                                                                                                     edu_basic                               Backward (criterion: Probability of F-to-remove >= .100). 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b All requested variables entered.
+
+Model Summary
+
+ Model R       R      Adjusted Std. Error of   Change Statistics                               
+               Square R Square the Estimate    R Square Change F Change df1 df2  Sig. F Change 
+ 1     .461(a) .212   .209     1.025           .212            62.432   8   1854 .000          
+ 2     .461(b) .212   .209     1.024           .000            .005     1   1854 .944          
+ 3     .461(c) .212   .210     1.024           .000            .027     1   1855 .870          
+ 4     .461(d) .212   .210     1.024           .000            .318     1   1856 .573          
+ 5     .460(e) .212   .210     1.024           .000            .396     1   1857 .529          
+ 6     .460(f) .211   .210     1.024           -.001           1.706    1   1858 .192          
+a Predictors: (Constant), Trust in science (1=none, 5=complete), Age in years, edu_inter, female, Political orientation (1=left, 5=right), Monthly household income (EUR), edu_acad, edu_basic
+b Predictors: (Constant), Age in years, edu_inter, female, Political orientation (1=left, 5=right), Monthly household income (EUR), edu_acad, edu_basic
+c Predictors: (Constant), Age in years, edu_inter, Political orientation (1=left, 5=right), Monthly household income (EUR), edu_acad, edu_basic
+d Predictors: (Constant), Age in years, edu_inter, Monthly household income (EUR), edu_acad, edu_basic
+e Predictors: (Constant), edu_inter, Monthly household income (EUR), edu_acad, edu_basic
+f Predictors: (Constant), edu_inter, Monthly household income (EUR), edu_acad
+
+ANOVA(a)
+
+ Model            Sum of Squares df   Mean Square F       Sig.    
+ 1     Regression 524.279        8    65.535      62.432  .000(b) 
+       Residual   1946.155       1854 1.050                       
+       Total      2470.435       1862                             
+ 2     Regression 524.274        7    74.896      71.388  .000(c) 
+       Residual   1946.161       1855 1.049                       
+       Total      2470.435       1862                             
+ 3     Regression 524.246        6    87.374      83.325  .000(d) 
+       Residual   1946.189       1856 1.049                       
+       Total      2470.435       1862                             
+ 4     Regression 523.913        5    104.783     99.964  .000(e) 
+       Residual   1946.522       1857 1.048                       
+       Total      2470.435       1862                             
+ 5     Regression 523.498        4    130.874     124.896 .000(f) 
+       Residual   1946.937       1858 1.048                       
+       Total      2470.435       1862                             
+ 6     Regression 521.711        3    173.904     165.897 .000(g) 
+       Residual   1948.724       1859 1.048                       
+       Total      2470.435       1862                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), Trust in science (1=none, 5=complete), Age in years, edu_inter, female, Political orientation (1=left, 5=right), Monthly household income (EUR), edu_acad, edu_basic
+c Predictors: (Constant), Age in years, edu_inter, female, Political orientation (1=left, 5=right), Monthly household income (EUR), edu_acad, edu_basic
+d Predictors: (Constant), Age in years, edu_inter, Political orientation (1=left, 5=right), Monthly household income (EUR), edu_acad, edu_basic
+e Predictors: (Constant), Age in years, edu_inter, Monthly household income (EUR), edu_acad, edu_basic
+f Predictors: (Constant), edu_inter, Monthly household income (EUR), edu_acad, edu_basic
+g Predictors: (Constant), edu_inter, Monthly household income (EUR), edu_acad
+
+Coefficients(a)
+
+ Model                                         Unstandardized Coefficients Standardized Coefficients t      Sig. 95.0% Confidence Interval for B 
+                                               B                Std. Error Beta                                  Lower Bound         Upper Bound 
+ 1     (Constant)                              2.060            .181                                 11.394 .000 1.705               2.414       
+       Age in years                            -.001            .001       -.013                     -.615  .538 -.004               .002        
+       female                                  .008             .048       .003                      .166   .868 -.086               .101        
+       Monthly household income (EUR)          .000             .000       .463                      17.571 .000 .000                .000        
+       edu_basic                               .117             .090       .048                      1.301  .193 -.060               .294        
+       edu_inter                               .334             .083       .128                      4.001  .000 .170                .498        
+       edu_acad                                .255             .079       .095                      3.209  .001 .099                .411        
+       Political orientation (1=left, 5=right) .012             .022       .012                      .564   .573 -.030               .055        
+       Trust in science (1=none, 5=complete)   -.002            .023       -.001                     -.070  .944 -.047               .044        
+ 2     (Constant)                              2.054            .159                                 12.898 .000 1.741               2.366       
+       Age in years                            -.001            .001       -.013                     -.615  .539 -.004               .002        
+       female                                  .008             .048       .003                      .164   .870 -.086               .101        
+       Monthly household income (EUR)          .000             .000       .463                      17.596 .000 .000                .000        
+       edu_basic                               .118             .090       .048                      1.305  .192 -.059               .294        
+       edu_inter                               .334             .083       .128                      4.006  .000 .171                .498        
+       edu_acad                                .255             .079       .095                      3.210  .001 .099                .411        
+       Political orientation (1=left, 5=right) .012             .022       .012                      .561   .575 -.030               .055        
+ 3     (Constant)                              2.058            .157                                 13.084 .000 1.749               2.366       
+       Age in years                            -.001            .001       -.013                     -.613  .540 -.004               .002        
+       Monthly household income (EUR)          .000             .000       .463                      17.600 .000 .000                .000        
+       edu_basic                               .117             .090       .048                      1.304  .192 -.059               .294        
+       edu_inter                               .334             .083       .128                      4.010  .000 .171                .498        
+       edu_acad                                .255             .079       .095                      3.208  .001 .099                .411        
+       Political orientation (1=left, 5=right) .012             .022       .012                      .564   .573 -.030               .055        
+ 4     (Constant)                              2.093            .145                                 14.466 .000 1.809               2.376       
+       Age in years                            -.001            .001       -.013                     -.629  .529 -.004               .002        
+       Monthly household income (EUR)          .000             .000       .462                      17.595 .000 .000                .000        
+       edu_basic                               .118             .090       .048                      1.311  .190 -.059               .295        
+       edu_inter                               .336             .083       .128                      4.029  .000 .172                .499        
+       edu_acad                                .256             .079       .096                      3.225  .001 .100                .412        
+ 5     (Constant)                              2.049            .127                                 16.129 .000 1.800               2.298       
+       Monthly household income (EUR)          .000             .000       .462                      17.598 .000 .000                .000        
+       edu_basic                               .118             .090       .048                      1.306  .192 -.059               .294        
+       edu_inter                               .334             .083       .128                      4.013  .000 .171                .497        
+       edu_acad                                .254             .079       .095                      3.199  .001 .098                .409        
+ 6     (Constant)                              2.188            .070                                 31.425 .000 2.051               2.324       
+       Monthly household income (EUR)          .000             .000       .442                      21.043 .000 .000                .000        
+       edu_inter                               .255             .057       .097                      4.452  .000 .143                .368        
+       edu_acad                                .185             .060       .069                      3.108  .002 .068                .302        
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Excluded Variables(a)
+
+ Model                                         Beta In  t     Sig. Partial     Collinearity Statistics 
+                                                                   Correlation Tolerance               
+ 2     Trust in science (1=none, 5=complete)   -.001(b) -.070 .944 -.002       .992                    
+ 3     Trust in science (1=none, 5=complete)   -.001(c) -.064 .949 -.001       .993                    
+       female                                  .003(c)  .164  .870 .004        .997                    
+ 4     Trust in science (1=none, 5=complete)   -.001(d) -.033 .974 -.001       .996                    
+       female                                  .004(d)  .171  .864 .004        .997                    
+       Political orientation (1=left, 5=right) .012(d)  .564  .573 .013        .996                    
+ 5     Trust in science (1=none, 5=complete)   -.001(e) -.027 .978 -.001       .996                    
+       female                                  .003(e)  .162  .871 .004        .997                    
+       Political orientation (1=left, 5=right) .012(e)  .581  .561 .013        .997                    
+       Age in years                            -.013(e) -.629 .529 -.015       .997                    
+ 6     Trust in science (1=none, 5=complete)   -.002(f) -.076 .939 -.002       .998                    
+       female                                  .003(f)  .156  .876 .004        .998                    
+       Political orientation (1=left, 5=right) .012(f)  .596  .551 .014        .997                    
+       Age in years                            -.013(f) -.618 .537 -.014       .997                    
+       edu_basic                               .048(f)  1.306 .192 .030        .313                    
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors in the Model: (Constant), Age in years, edu_inter, female, Political orientation (1=left, 5=right), Monthly household income (EUR), edu_acad, edu_basic
+c Predictors in the Model: (Constant), Age in years, edu_inter, Political orientation (1=left, 5=right), Monthly household income (EUR), edu_acad, edu_basic
+d Predictors in the Model: (Constant), Age in years, edu_inter, Monthly household income (EUR), edu_acad, edu_basic
+e Predictors in the Model: (Constant), edu_inter, Monthly household income (EUR), edu_acad, edu_basic
+f Predictors in the Model: (Constant), edu_inter, Monthly household income (EUR), edu_acad
+
+=== REGRESSION REMOVE block and PAIRWISE missing (unweighted) ===
+
+Regression
+Variables Entered/Removed(a)
+
+ Model Variables Entered                                                                       Variables Removed                 Method 
+ 1     edu_acad, Age in years, female, Monthly household income (EUR), edu_inter, edu_basic(c) .                                 Enter  
+ 2     .(c)                                                                                    edu_basic, edu_acad, edu_inter(b) Remove 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b All requested variables removed.
+c All requested variables entered.
+
+Model Summary
+
+ Model R       R      Adjusted Std. Error of   Change Statistics                               
+               Square R Square the Estimate    R Square Change F Change df1 df2  Sig. F Change 
+ 1     .459(a) .211   .208     1.026           .211            93.783   6   2108 .000          
+ 2     .450(b) .202   .201     1.031           -.008           7.482    3   2108 .000          
+a Predictors: (Constant), edu_acad, Age in years, female, Monthly household income (EUR), edu_inter, edu_basic
+b Predictors: (Constant), Age in years, female, Monthly household income (EUR)
+
+ANOVA(a)
+
+ Model            Sum of Squares df   Mean Square F       Sig.    
+ 1     Regression 592.172        6    98.695      93.783  .000(b) 
+       Residual   2218.424       2108 1.052                       
+       Total      2810.596       2114                             
+ 2     Regression 568.551        3    189.517     178.440 .000(c) 
+       Residual   2242.045       2111 1.062                       
+       Total      2810.596       2114                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), edu_acad, Age in years, female, Monthly household income (EUR), edu_inter, edu_basic
+c Predictors: (Constant), Age in years, female, Monthly household income (EUR)
+
+Coefficients(a)
+
+ Model                                Unstandardized Coefficients Standardized Coefficients t      Sig. 95.0% Confidence Interval for B 
+                                      B                Std. Error Beta                                  Lower Bound         Upper Bound 
+ 1     (Constant)                     2.094            .140                                 14.978 .000 1.820               2.368       
+       Age in years                   -.002            .001       -.030                     -1.524 .128 -.005               .001        
+       female                         .065             .045       .028                      1.458  .145 -.022               .153        
+       Monthly household income (EUR) .000             .000       .468                      18.807 .000 .000                .000        
+       edu_basic                      .140             .086       .057                      1.638  .102 -.028               .308        
+       edu_inter                      .323             .080       .121                      4.048  .000 .166                .479        
+       edu_acad                       .240             .075       .091                      3.204  .001 .093                .387        
+ 2     (Constant)                     2.329            .095                                 24.510 .000 2.143               2.516       
+       Age in years                   -.002            .001       -.026                     -1.333 .183 -.004               .001        
+       female                         .063             .045       .027                      1.412  .158 -.025               .151        
+       Monthly household income (EUR) .000             .000       .448                      23.065 .000 .000                .000        
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Excluded Variables(a)
+
+ Model           Beta In  t      Sig. Partial     Collinearity Statistics 
+                                      Correlation Tolerance               
+ 2     edu_basic -.052(b) -2.346 .019 -.051       .755                    
+       edu_inter .066(b)  3.412  .001 .074        .995                    
+       edu_acad  .031(b)  1.541  .123 .034        .962                    
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors in the Model: (Constant), Age in years, female, Monthly household income (EUR)
+
+=== REGRESSION MEANSUBSTITUTION (unweighted) ===
+
+Regression
+Variables Entered/Removed(a)
+
+ Model Variables Entered                                       Variables Removed Method 
+ 1     Monthly household income (EUR), Age in years, female(b) .                 Enter  
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b All requested variables entered.
+
+Model Summary
+
+ Model R       R Square Adjusted R Square Std. Error of the Estimate 
+ 1     .411(a) .169     .168              1.035                      
+a Predictors: (Constant), Monthly household income (EUR), Age in years, female
+
+ANOVA(a)
+
+ Model            Sum of Squares df   Mean Square F       Sig.    
+ 1     Regression 544.138        3    181.379     169.350 .000(b) 
+       Residual   2673.290       2496 1.071                       
+       Total      3217.428       2499                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), Monthly household income (EUR), Age in years, female
+
+Coefficients(a)
+
+ Model                                Unstandardized Coefficients Standardized Coefficients t      Sig. 
+                                      B                Std. Error Beta                                  
+ 1     (Constant)                     2.382            .090                                 26.419 .000 
+       Age in years                   -.002            .001       -.026                     -1.421 .156 
+       female                         .059             .041       .026                      1.433  .152 
+       Monthly household income (EUR) .000             .000       .410                      22.458 .000 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+=== MODERATION: centred interaction income x age (unweighted and weighted) ===
+
+Regression
+Variables Entered/Removed(a)
+
+ Model Variables Entered            Variables Removed Method 
+ 1     female, c_age, c_income(b)   .                 Enter  
+ 2     c_inc_x_age, inc_x_female(b) .                 Enter  
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b All requested variables entered.
+
+Model Summary
+
+ Model R       R      Adjusted Std. Error of   Change Statistics                               
+               Square R Square the Estimate    R Square Change F Change df1 df2  Sig. F Change 
+ 1     .449(a) .201   .200     1.027           .201            177.215  3   2111 .000          
+ 2     .449(b) .201   .199     1.027           .000            .068     2   2109 .934          
+a Predictors: (Constant), female, c_age, c_income
+b Predictors: (Constant), female, c_age, c_income, c_inc_x_age, inc_x_female
+
+ANOVA(a)
+
+ Model            Sum of Squares df   Mean Square F       Sig.    
+ 1     Regression 560.198        3    186.733     177.215 .000(b) 
+       Residual   2224.376       2111 1.054                       
+       Total      2784.574       2114                             
+ 2     Regression 560.342        5    112.068     106.262 .000(c) 
+       Residual   2224.232       2109 1.055                       
+       Total      2784.574       2114                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), female, c_age, c_income
+c Predictors: (Constant), female, c_age, c_income, c_inc_x_age, inc_x_female
+
+Coefficients(a)
+
+ Model              Unstandardized Coefficients Standardized Coefficients t       Sig. 95.0% Confidence Interval for B Correlations             Collinearity Statistics 
+                    B                Std. Error Beta                                   Lower Bound         Upper Bound Zero-order Partial Part  Tolerance         VIF   
+ 1     (Constant)   3.619            .032                                 111.756 .000 3.556               3.683                                                        
+       c_income     .000             .000       .448                      23.045  .000 .000                .000        .448       .448    .448  1.000             1.000 
+       c_age        -.001            .001       -.010                     -.521   .602 -.003               .002        -.014      -.011   -.010 1.000             1.000 
+       female       .033             .045       .015                      .748    .455 -.054               .121        .006       .016    .015  .999              1.001 
+ 2     (Constant)   3.619            .032                                 111.678 .000 3.555               3.682                                                        
+       c_income     .000             .000       .454                      16.172  .000 .000                .000        .448       .332    .315  .481              2.081 
+       c_age        -.001            .001       -.010                     -.517   .605 -.003               .002        -.014      -.011   -.010 .998              1.003 
+       female       .034             .045       .015                      .754    .451 -.054               .121        .006       .016    .015  .999              1.001 
+       c_inc_x_age  2.24E-007        .000       .005                      .240    .810 .000                .000        .012       .005    .005  .998              1.002 
+       inc_x_female -8.82E-006       .000       -.008                     -.282   .778 .000                .000        .319       -.006   -.005 .480              2.081 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Excluded Variables(a)
+
+ Model              Beta In  t     Sig. Partial     Collinearity Statistics           
+                                        Correlation Tolerance VIF   Minimum Tolerance 
+ 1     c_inc_x_age  .005(b)  .238  .812 .005        .998      1.002 .998              
+       inc_x_female -.008(b) -.281 .779 -.006       .480      2.081 .480              
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors in the Model: (Constant), female, c_age, c_income
+
+Collinearity Diagnostics(a)
+
+ Model Dimension Eigenvalue Condition Variance Proportions                                      
+                            Index     (Constant) c_income c_age female c_inc_x_age inc_x_female 
+ 1     1         1.726      1.000     .14        .00      .00   .14                             
+       2         1.008      1.308     .00        .53      .46   .00                             
+       3         .991       1.320     .00        .47      .54   .00                             
+       4         .275       2.503     .86        .00      .00   .86                             
+ 2     1         1.744      1.000     .07        .06      .00   .08    .00         .06          
+       2         1.705      1.011     .06        .08      .00   .06    .00         .08          
+       3         1.038      1.296     .00        .00      .48   .00    .48         .00          
+       4         .959       1.348     .00        .00      .52   .00    .52         .00          
+       5         .283       2.484     .26        .58      .00   .27    .00         .59          
+       6         .272       2.532     .61        .28      .00   .60    .00         .27          
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Regression
+Variables Entered/Removed(a)
+
+ Model Variables Entered            Variables Removed Method 
+ 1     female, c_age, c_income(b)   .                 Enter  
+ 2     c_inc_x_age, inc_x_female(b) .                 Enter  
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b All requested variables entered.
+
+Model Summary
+
+ Model R       R      Adjusted Std. Error of   Change Statistics                               
+               Square R Square the Estimate    R Square Change F Change df1 df2  Sig. F Change 
+ 1     .451(a) .203   .202     1.025           .203            180.526  3   2125 .000          
+ 2     .451(b) .203   .201     1.025           .000            .120     2   2123 .887          
+a Predictors: (Constant), female, c_age, c_income
+b Predictors: (Constant), female, c_age, c_income, c_inc_x_age, inc_x_female
+
+ANOVA(a)
+
+ Model            Sum of Squares df   Mean Square F       Sig.    
+ 1     Regression 568.939        3    189.646     180.526 .000(b) 
+       Residual   2233.214       2126 1.051                       
+       Total      2802.153       2129                             
+ 2     Regression 569.192        5    113.838     108.274 .000(c) 
+       Residual   2232.961       2124 1.051                       
+       Total      2802.153       2129                             
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors: (Constant), female, c_age, c_income
+c Predictors: (Constant), female, c_age, c_income, c_inc_x_age, inc_x_female
+
+Coefficients(a)
+
+ Model              Unstandardized Coefficients Standardized Coefficients t       Sig. 95.0% Confidence Interval for B Correlations             Collinearity Statistics 
+                    B                Std. Error Beta                                   Lower Bound         Upper Bound Zero-order Partial Part  Tolerance         VIF   
+ 1     (Constant)   3.618            .032                                 111.981 .000 3.554               3.681                                                        
+       c_income     .000             .000       .450                      23.259  .000 .000                .000        .450       .450    .450  1.000             1.000 
+       c_age        -.001            .001       -.010                     -.534   .593 -.003               .002        -.013      -.012   -.010 1.000             1.000 
+       female       .039             .044       .017                      .887    .375 -.048               .127        .008       .019    .017  .999              1.001 
+ 2     (Constant)   3.617            .032                                 111.910 .000 3.554               3.681                                                        
+       c_income     .000             .000       .459                      16.410  .000 .000                .000        .450       .335    .318  .480              2.084 
+       c_age        -.001            .001       -.010                     -.533   .594 -.003               .002        -.013      -.012   -.010 .998              1.002 
+       female       .040             .045       .017                      .891    .373 -.048               .127        .008       .019    .017  .999              1.001 
+       c_inc_x_age  2.25E-007        .000       .005                      .243    .808 .000                .000        .014       .005    .005  .997              1.003 
+       inc_x_female -1.33E-005       .000       -.012                     -.425   .671 .000                .000        .319       -.009   -.008 .480              2.084 
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+Excluded Variables(a)
+
+ Model              Beta In  t     Sig. Partial     Collinearity Statistics           
+                                        Correlation Tolerance VIF   Minimum Tolerance 
+ 1     c_inc_x_age  .005(b)  .245  .806 .005        .997      1.003 .997              
+       inc_x_female -.012(b) -.426 .670 -.009       .480      2.084 .480              
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+b Predictors in the Model: (Constant), female, c_age, c_income
+
+Collinearity Diagnostics(a)
+
+ Model Dimension Eigenvalue Condition Variance Proportions                                      
+                            Index     (Constant) c_income c_age female c_inc_x_age inc_x_female 
+ 1     1         1.727      1.000     .14        .00      .00   .14                             
+       2         1.005      1.311     .00        .52      .47   .00                             
+       3         .994       1.318     .00        .48      .53   .00                             
+       4         .274       2.512     .86        .00      .00   .86                             
+ 2     1         1.758      1.000     .07        .06      .00   .07    .00         .06          
+       2         1.692      1.019     .07        .08      .00   .06    .00         .08          
+       3         1.039      1.301     .00        .00      .48   .00    .48         .00          
+       4         .959       1.354     .00        .00      .52   .00    .52         .00          
+       5         .280       2.505     .14        .70      .00   .15    .00         .71          
+       6         .272       2.541     .72        .16      .00   .71    .00         .15          
+a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
+
+=== GLM with categorical predictor and interaction (unweighted) ===
+
+Univariate Analysis of Variance
+Between-Subjects Factors
+
+                  Value Label            N   
+ Highest     1.00 Basic Secondary        707 
+ educational 2.00 Intermediate Secondary 539 
+ attainment  3.00 Academic Secondary     526 
+             4.00 University             343 
+
+Descriptive Statistics
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Highest educational attainment Mean Std. Deviation N    
+ Basic Secondary                3.20 1.247          707  
+ Intermediate Secondary         3.72 1.096          539  
+ Academic Secondary             3.88 .975           526  
+ University                     4.03 .964           343  
+ Total                          3.64 1.148          2115 
+
+Tests of Between-Subjects Effects
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Source             Type III Sum of Squares df   Mean Square F       Sig. Partial Eta Squared 
+ Corrected Model    710.268(a)              7    101.467     103.066 .000 .255                
+ Intercept          725.757                 1    725.757     737.196 .000 .259                
+ income             459.691                 1    459.691     466.936 .000 .181                
+ education          103.024                 3    34.341      34.882  .000 .047                
+ education * income 121.946                 3    40.649      41.289  .000 .056                
+ Error              2074.306                2107 .984                                         
+ Total              30774.000               2115                                              
+ Corrected Total    2784.574                2114                                              
+a R Squared = .255 (Adjusted R Squared = .253)
+
+Parameter Estimates
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Parameter                 B      Std.      t      Sig. 95% Confidence Interval Partial Eta 
+                                  Error                 Lower Bound Upper Bound Squared     
+ Intercept                 3.041  .181      16.771 .000 2.686       3.397       .118        
+ income                    .000   3.24E-005 5.735  .000 .000        .000        .015        
+ [education=1.00]          -2.064 .228      -9.053 .000 -2.511      -1.617      .037        
+ [education=2.00]          -1.000 .242      -4.138 .000 -1.474      -.526       .008        
+ [education=3.00]          -.381  .242      -1.574 .116 -.856       .094        .001        
+ [education=4.00]          0(a)   .         .      .    .           .           .           
+ [education=1.00] * income .001   5.80E-005 10.665 .000 .001        .001        .051        
+ [education=2.00] * income .000   5.37E-005 5.237  .000 .000        .000        .013        
+ [education=3.00] * income .000   4.89E-005 2.113  .035 7.43E-006   .000        .002        
+ [education=4.00] * income 0(a)   .         .      .    .           .           .           
+a This parameter is set to zero because it is redundant.
+
+Estimated Marginal Means
+Highest educational attainment
+Estimates
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ Highest educational    Mean     Std.  95% Confidence Interval 
+ attainment                      Error Lower Bound Upper Bound 
+ Basic Secondary        4.001(a) .061  3.882       4.120       
+ Intermediate Secondary 3.795(a) .043  3.711       3.880       
+ Academic Secondary     3.747(a) .046  3.656       3.838       
+ University             3.740(a) .074  3.594       3.885       
+a Covariates appearing in the model are evaluated at the following values: Monthly household income (EUR) = 3757.6832.
+
+Pairwise Comparisons
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+ (I) Highest            (J) Highest            Mean Difference Std.  Sig.(a) 95% Confidence Interval for Difference(a) 
+ educational attainment educational attainment (I-J)           Error         Lower Bound                   Upper Bound 
+ Basic Secondary        Intermediate Secondary .205(*)         .075  .036    .009                          .402        
+                        Academic Secondary     .254(*)         .076  .005    .052                          .456        
+                        University             .261(*)         .096  .039    .008                          .514        
+ Intermediate Secondary Basic Secondary        -.205(*)        .075  .036    -.402                         -.009       
+                        Academic Secondary     .049            .063  1.000   -.119                         .217        
+                        University             .056            .086  1.000   -.171                         .283        
+ Academic Secondary     Basic Secondary        -.254(*)        .076  .005    -.456                         -.052       
+                        Intermediate Secondary -.049           .063  1.000   -.217                         .119        
+                        University             .007            .088  1.000   -.224                         .238        
+ University             Basic Secondary        -.261(*)        .096  .039    -.514                         -.008       
+                        Intermediate Secondary -.056           .086  1.000   -.283                         .171        
+                        Academic Secondary     -.007           .088  1.000   -.238                         .224        
+Based on estimated marginal means
+a Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .050 level.
+
+Univariate Tests
+Dependent Variable Life satisfaction (1=dissatisfied, 5=satisfied) 
+
+          Sum of Squares df   Mean Square F     Sig. Partial Eta Squared 
+ Contrast 12.560         3    4.187       4.253 .005 .006                
+ Error    2074.306       2107 .984                                       
+The F tests the effect of Highest educational attainment. This test is based on the linearly independent pairwise comparisons among the estimated marginal means.
+

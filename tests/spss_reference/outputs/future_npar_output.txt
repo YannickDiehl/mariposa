@@ -1,0 +1,597 @@
+﻿=== NPAR TESTS UNWEIGHTED ===
+
+NPar Tests
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav
+Descriptive Statistics
+
+                                                 N    Mean      Std.       Minimum Maximum Percentiles                       
+                                                                Deviation                  25th      50th (Median) 75th      
+ trust_gov_hi                                    2354 .25       .432       0       1       .00       .00           .00       
+ trust_med_hi                                    2367 .20       .399       0       1       .00       .00           .00       
+ trust_sci_hi                                    2398 .62       .486       0       1       .00       1.00          1.00      
+ Trust in government (1=none, 5=complete)        2354 2.62      1.163      1       5       2.00      3.00          3.00      
+ Trust in media (1=none, 5=complete)             2367 2.45      1.163      1       5       1.00      2.00          3.00      
+ Trust in science (1=none, 5=complete)           2398 3.64      1.028      1       5       3.00      4.00          4.00      
+ Life satisfaction (1=dissatisfied, 5=satisfied) 2421 3.63      1.153      1       5       3.00      4.00          5.00      
+ Highest educational attainment                  2500 2.2352    1.08275    1.00    4.00    1.0000    2.0000        3.0000    
+ Monthly household income (EUR)                  2186 3753.9341 1432.80161 800.00  8000.00 2700.0000 3500.0000     4600.0000 
+ Gender                                          2500 1.5224    .49960     1.00    2.00    1.0000    2.0000        2.0000    
+ Age in years                                    2500 50.5496   16.97602   18.00   95.00   38.0000   50.0000       62.0000   
+
+Cochran Test
+Frequencies
+
+              Value     
+              0    1    
+ trust_gov_hi 1605 530  
+ trust_med_hi 1724 411  
+ trust_sci_hi 831  1304 
+
+Test Statistics
+
+ N           2135       
+ Cochran's Q 904.866(a) 
+ df          2          
+ Asymp. Sig. .000       
+a 0 is treated as a success.
+
+Kendall's W Test
+Ranks
+
+                                          Mean Rank 
+ Trust in government (1=none, 5=complete) 1.81      
+ Trust in media (1=none, 5=complete)      1.68      
+ Trust in science (1=none, 5=complete)    2.51      
+
+Test Statistics
+
+ N              2135     
+ Kendall's W(a) .236     
+ Chi-Square     1009.035 
+ df             2        
+ Asymp. Sig.    .000     
+a Kendall's Coefficient of Concordance
+
+Sign Test
+Frequencies
+
+                                                        N    
+ Trust in media (1=none,        Negative Differences(a) 955  
+ 5=complete) - Trust in         Positive Differences(b) 770  
+ government (1=none,            Ties(c)                 502  
+ 5=complete)                    Total                   2227 
+a Trust in media (1=none, 5=complete) < Trust in government (1=none, 5=complete)
+b Trust in media (1=none, 5=complete) > Trust in government (1=none, 5=complete)
+c Trust in media (1=none, 5=complete) = Trust in government (1=none, 5=complete)
+
+Test Statistics(a)
+
+                        Trust in media (1=none, 5=complete) - Trust in government (1=none, 5=complete) 
+ Z                      -4.430                                                                         
+ Asymp. Sig. (2-tailed) .000                                                                           
+a Sign Test
+
+Median Test
+Frequencies
+
+                                         Highest educational attainment                                       
+                                         Basic Secondary Intermediate Secondary Academic Secondary University 
+ Life satisfaction             > Median  159             173                    189                145        
+ (1=dissatisfied, 5=satisfied) <= Median 650             445                    418                242        
+
+Test Statistics(a)
+
+             Life satisfaction (1=dissatisfied, 5=satisfied) 
+ N           2421                                            
+ Median      4.00                                            
+ Chi-Square  48.357(b)                                       
+ df          3                                               
+ Asymp. Sig. .000                                            
+a Grouping Variable: Highest educational attainment
+b 0 cells (.0%) have expected frequencies less than 5. The minimum expected cell frequency is 106.5.
+
+Runs Test
+
+                        Monthly household income (EUR) 
+ Test Value(a)          3500.00                        
+ Cases < Test Value     1037                           
+ Cases >= Test Value    1149                           
+ Total Cases            2186                           
+ Number of Runs         1100                           
+ Z                      .380                           
+ Asymp. Sig. (2-tailed) .704                           
+a Median
+
+Runs Test 2
+
+                        Monthly household income (EUR) 
+ Test Value(a)          3753.9341                      
+ Cases < Test Value     1225                           
+ Cases >= Test Value    961                            
+ Total Cases            2186                           
+ Number of Runs         1099                           
+ Z                      .909                           
+ Asymp. Sig. (2-tailed) .363                           
+a Mean
+
+Two-Sample Kolmogorov-Smirnov Test
+Frequencies
+
+                   Gender N    
+ Life satisfaction Male   1149 
+ (1=dissatisfied,  Female 1272 
+ 5=satisfied)      Total  2421 
+
+Test Statistics(a)
+
+                        Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Most Extreme  Absolute .031                                            
+ Differences   Positive .000                                            
+               Negative -.031                                           
+ Kolmogorov-Smirnov Z   .774                                            
+ Asymp. Sig. (2-tailed) .587                                            
+a Grouping Variable: Gender
+
+Jonckheere-Terpstra Test(a)
+
+                                                    Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Number of Levels in Highest educational attainment 4                                               
+ N                                                  2421                                            
+ Observed J-T Statistic                             1314476.500                                     
+ Mean J-T Statistic                                 1076654.500                                     
+ Std. Deviation of J-T Statistic                    18472.882                                       
+ Std. J-T Statistic                                 12.874                                          
+ Asymp. Sig. (2-tailed)                             .000                                            
+a Grouping Variable: Highest educational attainment
+
+Moses Test
+Frequencies
+
+                   Gender                N    
+ Life satisfaction Male (Control)        1149 
+ (1=dissatisfied,  Female (Experimental) 1272 
+ 5=satisfied)      Total                 2421 
+
+Test Statistics(a,b)
+
+                                  Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Observed Control 2030                                            
+ Group Span       Sig. (1-tailed) .000                                            
+ Trimmed Control  2030                                            
+ Group Span       Sig. (1-tailed) .000                                            
+ Outliers Trimmed from each End   57                                              
+a Moses Test
+b Grouping Variable: Gender
+
+Wald-Wolfowitz Test
+Frequencies
+
+                   Gender N    
+ Life satisfaction Male   1149 
+ (1=dissatisfied,  Female 1272 
+ 5=satisfied)      Total  2421 
+
+Test Statistics(a,b)
+
+                                                Number of Runs Z       Asymp. Sig. (1-tailed) 
+ Life satisfaction             Minimum Possible 6(c)           -49.010 .000                   
+ (1=dissatisfied, 5=satisfied) Maximum Possible 2296(c)        44.333  1.000                  
+a Wald-Wolfowitz Test
+b Grouping Variable: Gender
+c There are 5 inter-group ties involving 2421 cases.
+
+One-Sample Kolmogorov-Smirnov Test
+
+                                            Age in years 
+ N                                          2500         
+ Normal          Mean                       50.5496      
+ Parameters(a,b) Std. Deviation             16.97602     
+ Most Extreme    Absolute                   .028         
+ Differences     Positive                   .027         
+                 Negative                   -.028        
+ Test Statistic                             .028         
+ Asymp. Sig. (2-tailed)(c)                  .000         
+ Monte Carlo     Sig.                       .000         
+ Sig.            99% Confidence Lower Bound .000         
+ (2-tailed)(d)   Interval       Upper Bound .001         
+a Test distribution is Normal.
+b Calculated from data.
+c Lilliefors Significance Correction.
+d Lilliefors' method based on 10000 Monte Carlo samples with starting seed 2000000.
+
+One-Sample Kolmogorov-Smirnov Test 2
+
+                                            Life satisfaction (1=dissatisfied, 5=satisfied) 
+ N                                          2421                                            
+ Uniform         Minimum                    1                                               
+ Parameters(a,b) Maximum                    5                                               
+ Most Extreme    Absolute                   .327                                            
+ Differences     Positive                   .049                                            
+                 Negative                   -.327                                           
+ Test Statistic                             .327                                            
+ Monte Carlo     Sig.                       .000                                            
+ Sig.            99% Confidence Lower Bound .000                                            
+ (2-tailed)(c)   Interval       Upper Bound .000                                            
+a Test distribution is Uniform.
+b Calculated from data.
+c Lilliefors' method based on 10000 Monte Carlo samples with starting seed 2000000.
+
+=== NPAR TESTS WEIGHTED w_wide ===
+
+NPar Tests
+Descriptive Statistics
+
+                                                 N    Mean      Std.       Minimum Maximum Percentiles                       
+                                                                Deviation                  25th      50th (Median) 75th      
+ trust_gov_hi                                    3998 .25       .433       0       1       .00       .00           .00       
+ trust_med_hi                                    4013 .19       .395       0       1       .00       .00           .00       
+ trust_sci_hi                                    4090 .61       .487       0       1       .00       1.00          1.00      
+ Trust in government (1=none, 5=complete)        3998 2.63      1.161      1       5       2.00      3.00          3.00      
+ Trust in media (1=none, 5=complete)             4013 2.44      1.156      1       5       1.00      2.00          3.00      
+ Trust in science (1=none, 5=complete)           4090 3.64      1.027      1       5       3.00      4.00          4.00      
+ Life satisfaction (1=dissatisfied, 5=satisfied) 4116 3.63      1.153      1       5       3.00      4.00          5.00      
+ Highest educational attainment                  4250 2.2266    1.08487    1.00    4.00    1.0000    2.0000        3.0000    
+ Monthly household income (EUR)                  3720 3776.8817 1441.38985 800.00  8000.00 2700.0000 3500.0000     4600.0000 
+ Gender                                          4250 1.5184    .49972     1.00    2.00    1.0000    2.0000        2.0000    
+ Age in years                                    4250 50.5560   16.91620   18.00   95.00   39.0000   50.0000       62.0000   
+
+Cochran Test
+Frequencies
+
+              Value     
+              0    1    
+ trust_gov_hi 2724 906  
+ trust_med_hi 2941 689  
+ trust_sci_hi 1424 2206 
+
+Test Statistics
+
+ N           3630        
+ Cochran's Q 1519.330(a) 
+ df          2           
+ Asymp. Sig. .000        
+a 0 is treated as a success.
+
+Kendall's W Test
+Ranks
+
+                                          Mean Rank 
+ Trust in government (1=none, 5=complete) 1.81      
+ Trust in media (1=none, 5=complete)      1.68      
+ Trust in science (1=none, 5=complete)    2.51      
+
+Test Statistics
+
+ N              3630     
+ Kendall's W(a) .234     
+ Chi-Square     1701.781 
+ df             2        
+ Asymp. Sig.    .000     
+a Kendall's Coefficient of Concordance
+
+Sign Test
+Frequencies
+
+                                                        N    
+ Trust in media (1=none,        Negative Differences(a) 1618 
+ 5=complete) - Trust in         Positive Differences(b) 1297 
+ government (1=none,            Ties(c)                 860  
+ 5=complete)                    Total                   3775 
+a Trust in media (1=none, 5=complete) < Trust in government (1=none, 5=complete)
+b Trust in media (1=none, 5=complete) > Trust in government (1=none, 5=complete)
+c Trust in media (1=none, 5=complete) = Trust in government (1=none, 5=complete)
+
+Test Statistics(a)
+
+                        Trust in media (1=none, 5=complete) - Trust in government (1=none, 5=complete) 
+ Z                      -5.927                                                                         
+ Asymp. Sig. (2-tailed) .000                                                                           
+a Sign Test
+
+Median Test
+Frequencies
+
+                                         Highest educational attainment                                       
+                                         Basic Secondary Intermediate Secondary Academic Secondary University 
+ Life satisfaction             > Median  275             298                    320                247        
+ (1=dissatisfied, 5=satisfied) <= Median 1133            722                    724                397        
+
+Test Statistics(a)
+
+             Life satisfaction (1=dissatisfied, 5=satisfied) 
+ N           4116                                            
+ Median      4.00                                            
+ Chi-Square  89.131(b)                                       
+ df          3                                               
+ Asymp. Sig. .000                                            
+a Grouping Variable: Highest educational attainment
+b 0 cells (.0%) have expected frequencies less than 5. The minimum expected cell frequency is 178.4.
+
+Runs Test
+
+                        Monthly household income (EUR) 
+ Test Value(a)          3500.00                        
+ Cases < Test Value     1756                           
+ Cases >= Test Value    1964                           
+ Total Cases            3720                           
+ Number of Runs         996                            
+ Z                      -28.266                        
+ Asymp. Sig. (2-tailed) .000                           
+a Median
+
+Runs Test 2
+
+                        Monthly household income (EUR) 
+ Test Value(a)          3776.8817                      
+ Cases < Test Value     2069                           
+ Cases >= Test Value    1651                           
+ Total Cases            3720                           
+ Number of Runs         985                            
+ Z                      -28.316                        
+ Asymp. Sig. (2-tailed) .000                           
+a Mean
+
+Two-Sample Kolmogorov-Smirnov Test
+Frequencies
+
+                   Gender N    
+ Life satisfaction Male   1974 
+ (1=dissatisfied,  Female 2142 
+ 5=satisfied)      Total  4116 
+
+Test Statistics(a)
+
+                        Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Most Extreme  Absolute .025                                            
+ Differences   Positive .007                                            
+               Negative -.025                                           
+ Kolmogorov-Smirnov Z   .787                                            
+ Asymp. Sig. (2-tailed) .565                                            
+a Grouping Variable: Gender
+
+Jonckheere-Terpstra Test(a)
+
+                                                    Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Number of Levels in Highest educational attainment 4                                               
+ N                                                  4116                                            
+ Observed J-T Statistic                             3775556.000                                     
+ Mean J-T Statistic                                 3103480.000                                     
+ Std. Deviation of J-T Statistic                    40918.358                                       
+ Std. J-T Statistic                                 16.425                                          
+ Asymp. Sig. (2-tailed)                             .000                                            
+a Grouping Variable: Highest educational attainment
+
+Moses Test
+Frequencies
+
+                   Gender                N    
+ Life satisfaction Male (Control)        1974 
+ (1=dissatisfied,  Female (Experimental) 2142 
+ 5=satisfied)      Total                 4116 
+
+Test Statistics(a,b)
+
+                                  Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Observed Control 3449                                            
+ Group Span       Sig. (1-tailed) .000                                            
+ Trimmed Control  3087                                            
+ Group Span       Sig. (1-tailed) .000                                            
+ Outliers Trimmed from each End   98                                              
+a Moses Test
+b Grouping Variable: Gender
+
+Wald-Wolfowitz Test
+Frequencies
+
+                   Gender N    
+ Life satisfaction Male   1974 
+ (1=dissatisfied,  Female 2142 
+ 5=satisfied)      Total  4116 
+
+Test Statistics(a,b)
+
+                                                Number of Runs Z       Asymp. Sig. (1-tailed) 
+ Life satisfaction             Minimum Possible 6(c)           -64.008 .000                   
+ (1=dissatisfied, 5=satisfied) Maximum Possible 3949(c)        59.131  1.000                  
+a Wald-Wolfowitz Test
+b Grouping Variable: Gender
+c There are 5 inter-group ties involving 4116 cases.
+
+One-Sample Kolmogorov-Smirnov Test
+
+                                            Age in years 
+ N                                          4250         
+ Normal          Mean                       50.5560      
+ Parameters(a,b) Std. Deviation             16.91620     
+ Most Extreme    Absolute                   .028         
+ Differences     Positive                   .028         
+                 Negative                   -.027        
+ Test Statistic                             .028         
+ Asymp. Sig. (2-tailed)(c)                  .000         
+ Monte Carlo     Sig.                       .000         
+ Sig.            99% Confidence Lower Bound .000         
+ (2-tailed)(d)   Interval       Upper Bound .000         
+a Test distribution is Normal.
+b Calculated from data.
+c Lilliefors Significance Correction.
+d Lilliefors' method based on 10000 Monte Carlo samples with starting seed 926214481.
+
+One-Sample Kolmogorov-Smirnov Test 2
+
+                                            Life satisfaction (1=dissatisfied, 5=satisfied) 
+ N                                          4116                                            
+ Uniform         Minimum                    1                                               
+ Parameters(a,b) Maximum                    5                                               
+ Most Extreme    Absolute                   .325                                            
+ Differences     Positive                   .048                                            
+                 Negative                   -.325                                           
+ Test Statistic                             .325                                            
+ Monte Carlo     Sig.                       .000                                            
+ Sig.            99% Confidence Lower Bound .000                                            
+ (2-tailed)(c)   Interval       Upper Bound .000                                            
+a Test distribution is Uniform.
+b Calculated from data.
+c Lilliefors' method based on 10000 Monte Carlo samples with starting seed 926214481.
+
+=== NPAR TESTS exact (small subsample id <= 40) ===
+
+NPar Tests
+Mann-Whitney Test
+Ranks
+
+                   Gender N  Mean Rank Sum of Ranks 
+ Life satisfaction Male   16 21.97     351.50       
+ (1=dissatisfied,  Female 23 18.63     428.50       
+ 5=satisfied)      Total  39                        
+
+Test Statistics(a)
+
+                                Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Mann-Whitney U                 152.500                                         
+ Wilcoxon W                     428.500                                         
+ Z                              -.927                                           
+ Asymp. Sig. (2-tailed)         .354                                            
+ Exact Sig. [2*(1-tailed Sig.)] .373(b)                                         
+ Exact Sig. (2-tailed)          .363                                            
+ Exact Sig. (1-tailed)          .181                                            
+ Point Probability              .011                                            
+a Grouping Variable: Gender
+b Not corrected for ties.
+
+Wilcoxon Signed Ranks Test
+Ranks
+
+                                               N     Mean Rank Sum of Ranks 
+ Trust in media (1=none,        Negative Ranks 10(a) 15.10     151.00       
+ 5=complete) - Trust in         Positive Ranks 18(b) 14.17     255.00       
+ government (1=none,            Ties           4(c)                         
+ 5=complete)                    Total          32                           
+a Trust in media (1=none, 5=complete) < Trust in government (1=none, 5=complete)
+b Trust in media (1=none, 5=complete) > Trust in government (1=none, 5=complete)
+c Trust in media (1=none, 5=complete) = Trust in government (1=none, 5=complete)
+
+Test Statistics(a)
+
+                        Trust in media (1=none, 5=complete) - Trust in government (1=none, 5=complete) 
+ Z                      -1.205(b)                                                                      
+ Asymp. Sig. (2-tailed) .228                                                                           
+ Exact Sig. (2-tailed)  .240                                                                           
+ Exact Sig. (1-tailed)  .120                                                                           
+ Point Probability      .005                                                                           
+a Wilcoxon Signed Ranks Test
+b Based on negative ranks.
+
+Sign Test
+Frequencies
+
+                                                        N  
+ Trust in media (1=none,        Negative Differences(a) 10 
+ 5=complete) - Trust in         Positive Differences(b) 18 
+ government (1=none,            Ties(c)                 4  
+ 5=complete)                    Total                   32 
+a Trust in media (1=none, 5=complete) < Trust in government (1=none, 5=complete)
+b Trust in media (1=none, 5=complete) > Trust in government (1=none, 5=complete)
+c Trust in media (1=none, 5=complete) = Trust in government (1=none, 5=complete)
+
+Test Statistics(a)
+
+                        Trust in media (1=none, 5=complete) - Trust in government (1=none, 5=complete) 
+ Z                      -1.323                                                                         
+ Asymp. Sig. (2-tailed) .186                                                                           
+ Exact Sig. (2-tailed)  .185                                                                           
+ Exact Sig. (1-tailed)  .092                                                                           
+ Point Probability      .049                                                                           
+a Sign Test
+
+Kruskal-Wallis Test
+Ranks
+
+                  Highest educational attainment N  Mean Rank 
+ Life             Basic Secondary                17 18.26     
+ satisfaction     Intermediate Secondary         10 18.10     
+ (1=dissatisfied, Academic Secondary             9  20.22     
+ 5=satisfied)     University                     3  35.50     
+                  Total                          39           
+
+Test Statistics(a,b)
+
+                   Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Kruskal-Wallis H  6.605                                           
+ df                3                                               
+ Asymp. Sig.       .086                                            
+ Exact Sig.        .079                                            
+ Point Probability .000                                            
+a Kruskal Wallis Test
+b Grouping Variable: Highest educational attainment
+
+Friedman Test
+Ranks
+
+                                          Mean Rank 
+ Trust in government (1=none, 5=complete) 1.61      
+ Trust in media (1=none, 5=complete)      1.91      
+ Trust in science (1=none, 5=complete)    2.48      
+
+Test Statistics(a)
+
+ N                 32     
+ Chi-Square        13.863 
+ df                2      
+ Asymp. Sig.       .001   
+ Exact Sig.        .001   
+ Point Probability .000   
+a Friedman Test
+
+Cochran Test
+Frequencies
+
+              Value 
+              0  1  
+ trust_gov_hi 27 5  
+ trust_med_hi 20 12 
+ trust_sci_hi 14 18 
+
+Test Statistics
+
+ N                 32        
+ Cochran's Q       10.160(a) 
+ df                2         
+ Asymp. Sig.       .006      
+ Exact Sig.        .006      
+ Point Probability .001      
+a 0 is treated as a success.
+
+McNemar Test
+Crosstabs
+trust_gov_hi & trust_med_hi
+
+ trust_gov_hi trust_med_hi 
+              0         1  
+ 0            17        10 
+ 1            3         2  
+
+Test Statistics(a)
+
+                       trust_gov_hi & trust_med_hi 
+ N                     32                          
+ Exact Sig. (2-tailed) .092(b)                     
+ Exact Sig. (1-tailed) .046                        
+ Point Probability     .035                        
+a McNemar Test
+b Binomial distribution used.
+
+Jonckheere-Terpstra Test(a)
+
+                                                    Life satisfaction (1=dissatisfied, 5=satisfied) 
+ Number of Levels in Highest educational attainment 4                                               
+ N                                                  39                                              
+ Observed J-T Statistic                             320.000                                         
+ Mean J-T Statistic                                 260.500                                         
+ Std. Deviation of J-T Statistic                    37.618                                          
+ Std. J-T Statistic                                 1.582                                           
+ Asymp. Sig. (2-tailed)                             .114                                            
+ Exact Sig. (2-tailed)                              .116                                            
+ Exact Sig. (1-tailed)                              .058                                            
+ Point Probability                                  .002                                            
+a Grouping Variable: Highest educational attainment
+

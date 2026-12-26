@@ -1,0 +1,2448 @@
+﻿=== RELIABILITY omega_check items 1-4 ===
+
+Reliability
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/testthat/fixtures/spss/omega_check.sav
+Scale: scale
+Case Processing Summary
+
+                   N   %     
+ Cases Valid       500 100.0 
+       Excluded(a) 0   .0    
+       Total       500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha Cronbach's Alpha Based on Standardized Items N of Items 
+ .771             .771                                         4          
+
+Item Statistics
+
+       Mean   Std. Deviation N   
+ item1 4.8840 1.25607        500 
+ item2 4.8860 1.27760        500 
+ item3 4.8700 1.19497        500 
+ item4 4.8880 1.28326        500 
+
+Inter-Item Correlation Matrix
+
+       item1 item2 item3 item4 
+ item1 1.000 .504  .487  .441  
+ item2 .504  1.000 .414  .476  
+ item3 .487  .414  1.000 .420  
+ item4 .441  .476  .420  1.000 
+
+Inter-Item Covariance Matrix
+
+       item1 item2 item3 item4 
+ item1 1.578 .808  .730  .710  
+ item2 .808  1.632 .632  .781  
+ item3 .730  .632  1.428 .645  
+ item4 .710  .781  .645  1.647 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means              4.882 4.870   4.888   .018  1.004             .000     4          
+ Item Variances          1.571 1.428   1.647   .219  1.153             .010     4          
+ Inter-Item Covariances  .718  .632    .808    .176  1.278             .005     4          
+ Inter-Item Correlations .457  .414    .504    .089  1.216             .001     4          
+
+Item-Total Statistics
+
+       Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ item1 14.6440                    8.823                          .603                             .369                         .700                             
+ item2 14.6420                    8.823                          .585                             .349                         .709                             
+ item3 14.6580                    9.456                          .546                             .306                         .730                             
+ item4 14.6400                    8.980                          .555                             .311                         .725                             
+
+Scale Statistics
+
+ Mean    Variance Std. Deviation N of Items 
+ 19.5280 14.899   3.85992        4          
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F    Sig  
+ Between People       1858.652       499  3.725                 
+ Within Between Items .100           3    .033        .039 .990 
+ People Residual      1277.400       1497 .853                  
+        Total         1277.500       1500 .852                  
+ Total                3136.152       1999 1.569                 
+Grand Mean = 4.8820
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N   %     
+ Cases Valid       500 100.0 
+       Excluded(a) 0   .0    
+       Total       500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's     Part  Value      .670 
+ Alpha          1     N of Items 2(a) 
+                Part  Value      .591 
+                2     N of Items 2(b) 
+                Total N of Items 4    
+ Correlation Between Forms       .622 
+ Spearman-Brown Equal Length     .767 
+ Coefficient    Unequal Length   .767 
+ Guttman Split-Half Coefficient  .766 
+a The items are: item1, item2.
+b The items are: item3, item4.
+
+Item Statistics
+
+       Mean   Std. Deviation N   
+ item1 4.8840 1.25607        500 
+ item2 4.8860 1.27760        500 
+ item3 4.8700 1.19497        500 
+ item4 4.8880 1.28326        500 
+
+Inter-Item Correlation Matrix
+
+       item1 item2 item3 item4 
+ item1 1.000 .504  .487  .441  
+ item2 .504  1.000 .414  .476  
+ item3 .487  .414  1.000 .420  
+ item4 .441  .476  .420  1.000 
+
+Inter-Item Covariance Matrix
+
+       item1 item2 item3 item4 
+ item1 1.578 .808  .730  .710  
+ item2 .808  1.632 .632  .781  
+ item3 .730  .632  1.428 .645  
+ item4 .710  .781  .645  1.647 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means   Part 1     4.885 4.884   4.886   .002  1.000             .000     2(a)       
+              Part 2     4.879 4.870   4.888   .018  1.004             .000     2(b)       
+              Both Parts 4.882 4.870   4.888   .018  1.004             .000     4          
+ Item         Part 1     1.605 1.578   1.632   .055  1.035             .001     2(a)       
+ Variances    Part 2     1.537 1.428   1.647   .219  1.153             .024     2(b)       
+              Both Parts 1.571 1.428   1.647   .219  1.153             .010     4          
+ Inter-Item   Part 1     .808  .808    .808    .000  1.000             .000     2(a)       
+ Covariances  Part 2     .645  .645    .645    .000  1.000             .000     2(b)       
+              Both Parts .718  .632    .808    .176  1.278             .005     4          
+ Inter-Item   Part 1     .504  .504    .504    .000  1.000             .000     2(a)       
+ Correlations Part 2     .420  .420    .420    .000  1.000             .000     2(b)       
+              Both Parts .457  .414    .504    .089  1.216             .001     4          
+a The items are: item1, item2.
+b The items are: item3, item4.
+
+Item-Total Statistics
+
+       Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ item1 14.6440                    8.823                          .603                             .369                         .700                             
+ item2 14.6420                    8.823                          .585                             .349                         .709                             
+ item3 14.6580                    9.456                          .546                             .306                         .730                             
+ item4 14.6400                    8.980                          .555                             .311                         .725                             
+
+Scale Statistics
+
+            Mean    Variance Std. Deviation N of Items 
+ Part 1     9.7700  4.827    2.19699        2(a)       
+ Part 2     9.7580  4.364    2.08906        2(b)       
+ Both Parts 19.5280 14.899   3.85992        4          
+a The items are: item1, item2.
+b The items are: item3, item4.
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F    Sig  
+ Between People       1858.652       499  3.725                 
+ Within Between Items .100           3    .033        .039 .990 
+ People Residual      1277.400       1497 .853                  
+        Total         1277.500       1500 .852                  
+ Total                3136.152       1999 1.569                 
+Grand Mean = 4.8820
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N   %     
+ Cases Valid       500 100.0 
+       Excluded(a) 0   .0    
+       Total       500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Lambda   1 .578 
+          2 .772 
+          3 .771 
+          4 .766 
+          5 .753 
+          6 .719 
+ N of Items 4    
+
+Item Statistics
+
+       Mean   Std. Deviation N   
+ item1 4.8840 1.25607        500 
+ item2 4.8860 1.27760        500 
+ item3 4.8700 1.19497        500 
+ item4 4.8880 1.28326        500 
+
+Inter-Item Correlation Matrix
+
+       item1 item2 item3 item4 
+ item1 1.000 .504  .487  .441  
+ item2 .504  1.000 .414  .476  
+ item3 .487  .414  1.000 .420  
+ item4 .441  .476  .420  1.000 
+
+Inter-Item Covariance Matrix
+
+       item1 item2 item3 item4 
+ item1 1.578 .808  .730  .710  
+ item2 .808  1.632 .632  .781  
+ item3 .730  .632  1.428 .645  
+ item4 .710  .781  .645  1.647 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means   Part 1     4.885 4.884   4.886   .002  1.000             .000     2(a)       
+              Part 2     4.879 4.870   4.888   .018  1.004             .000     2(b)       
+              Both Parts 4.882 4.870   4.888   .018  1.004             .000     4          
+ Item         Part 1     1.605 1.578   1.632   .055  1.035             .001     2(a)       
+ Variances    Part 2     1.537 1.428   1.647   .219  1.153             .024     2(b)       
+              Both Parts 1.571 1.428   1.647   .219  1.153             .010     4          
+ Inter-Item   Part 1     .808  .808    .808    .000  1.000             .000     2(a)       
+ Covariances  Part 2     .645  .645    .645    .000  1.000             .000     2(b)       
+              Both Parts .718  .632    .808    .176  1.278             .005     4          
+ Inter-Item   Part 1     .504  .504    .504    .000  1.000             .000     2(a)       
+ Correlations Part 2     .420  .420    .420    .000  1.000             .000     2(b)       
+              Both Parts .457  .414    .504    .089  1.216             .001     4          
+a The items are: item1, item2.
+b The items are: item3, item4.
+
+Item-Total Statistics
+
+       Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ item1 14.6440                    8.823                          .603                             .369                         .700                             
+ item2 14.6420                    8.823                          .585                             .349                         .709                             
+ item3 14.6580                    9.456                          .546                             .306                         .730                             
+ item4 14.6400                    8.980                          .555                             .311                         .725                             
+
+Scale Statistics
+
+            Mean    Variance Std. Deviation N of Items 
+ Part 1     9.7700  4.827    2.19699        2(a)       
+ Part 2     9.7580  4.364    2.08906        2(b)       
+ Both Parts 19.5280 14.899   3.85992        4          
+a The items are: item1, item2.
+b The items are: item3, item4.
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F    Sig  
+ Between People       1858.652       499  3.725                 
+ Within Between Items .100           3    .033        .039 .990 
+ People Residual      1277.400       1497 .853                  
+        Total         1277.500       1500 .852                  
+ Total                3136.152       1999 1.569                 
+Grand Mean = 4.8820
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N   %     
+ Cases Valid       500 100.0 
+       Excluded(a) 0   .0    
+       Total       500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Test for Model Goodness of Fit
+
+ Chi-Square     Value                12.633 
+                df                   8      
+                Sig                  .125   
+ Log of         Unconstrained Matrix .814   
+ Determinant of Constrained Matrix   .839   
+Under the parallel model assumption
+
+Reliability Statistics
+
+ Common Variance                 1.571 
+ True Variance                   .718  
+ Error Variance                  .853  
+ Common Inter-Item Correlation   .457  
+ Reliability of Scale            .771  
+ Reliability of Scale (Unbiased) .772  
+
+Item Statistics
+
+       Mean   Std. Deviation N   
+ item1 4.8840 1.25607        500 
+ item2 4.8860 1.27760        500 
+ item3 4.8700 1.19497        500 
+ item4 4.8880 1.28326        500 
+
+Inter-Item Correlation Matrix
+
+       item1 item2 item3 item4 
+ item1 1.000 .504  .487  .441  
+ item2 .504  1.000 .414  .476  
+ item3 .487  .414  1.000 .420  
+ item4 .441  .476  .420  1.000 
+
+Inter-Item Covariance Matrix
+
+       item1 item2 item3 item4 
+ item1 1.578 .808  .730  .710  
+ item2 .808  1.632 .632  .781  
+ item3 .730  .632  1.428 .645  
+ item4 .710  .781  .645  1.647 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means              4.882 4.870   4.888   .018  1.004             .000     4          
+ Item Variances          1.571 1.428   1.647   .219  1.153             .010     4          
+ Inter-Item Covariances  .718  .632    .808    .176  1.278             .005     4          
+ Inter-Item Correlations .457  .414    .504    .089  1.216             .001     4          
+
+Item-Total Statistics
+
+       Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ item1 14.6440                    8.823                          .603                             .369                         .700                             
+ item2 14.6420                    8.823                          .585                             .349                         .709                             
+ item3 14.6580                    9.456                          .546                             .306                         .730                             
+ item4 14.6400                    8.980                          .555                             .311                         .725                             
+
+Scale Statistics
+
+ Mean    Variance Std. Deviation N of Items 
+ 19.5280 14.899   3.85992        4          
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F    Sig  
+ Between People       1858.652       499  3.725                 
+ Within Between Items .100           3    .033        .039 .990 
+ People Residual      1277.400       1497 .853                  
+        Total         1277.500       1500 .852                  
+ Total                3136.152       1999 1.569                 
+Grand Mean = 4.8820
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N   %     
+ Cases Valid       500 100.0 
+       Excluded(a) 0   .0    
+       Total       500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Test for Model Goodness of Fit
+
+ Chi-Square     Value                12.762 
+                df                   11     
+                Sig                  .309   
+ Log of         Unconstrained Matrix .814   
+ Determinant of Constrained Matrix   .839   
+Under the strictly parallel model assumption
+
+Reliability Statistics
+
+ Common Mean                     4.882 
+ Common Variance                 1.571 
+ True Variance                   .720  
+ Error Variance                  .852  
+ Common Inter-Item Correlation   .457  
+ Reliability of Scale            .771  
+ Reliability of Scale (Unbiased) .772  
+
+Item Statistics
+
+       Mean   Std. Deviation N   
+ item1 4.8840 1.25607        500 
+ item2 4.8860 1.27760        500 
+ item3 4.8700 1.19497        500 
+ item4 4.8880 1.28326        500 
+
+Inter-Item Correlation Matrix
+
+       item1 item2 item3 item4 
+ item1 1.000 .504  .487  .441  
+ item2 .504  1.000 .414  .476  
+ item3 .487  .414  1.000 .420  
+ item4 .441  .476  .420  1.000 
+
+Inter-Item Covariance Matrix
+
+       item1 item2 item3 item4 
+ item1 1.578 .808  .730  .710  
+ item2 .808  1.632 .632  .781  
+ item3 .730  .632  1.428 .645  
+ item4 .710  .781  .645  1.647 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means              4.882 4.870   4.888   .018  1.004             .000     4          
+ Item Variances          1.571 1.428   1.647   .219  1.153             .010     4          
+ Inter-Item Covariances  .718  .632    .808    .176  1.278             .005     4          
+ Inter-Item Correlations .457  .414    .504    .089  1.216             .001     4          
+
+Item-Total Statistics
+
+       Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ item1 14.6440                    8.823                          .603                             .369                         .700                             
+ item2 14.6420                    8.823                          .585                             .349                         .709                             
+ item3 14.6580                    9.456                          .546                             .306                         .730                             
+ item4 14.6400                    8.980                          .555                             .311                         .725                             
+
+Scale Statistics
+
+ Mean    Variance Std. Deviation N of Items 
+ 19.5280 14.899   3.85992        4          
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F    Sig  
+ Between People       1858.652       499  3.725                 
+ Within Between Items .100           3    .033        .039 .990 
+ People Residual      1277.400       1497 .853                  
+        Total         1277.500       1500 .852                  
+ Total                3136.152       1999 1.569                 
+Grand Mean = 4.8820
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N   %     
+ Cases Valid       500 100.0 
+       Excluded(a) 0   .0    
+       Total       500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha Cronbach's Alpha Based on Standardized Items N of Items 
+ .771             .771                                         4          
+
+Item-Total Statistics
+
+       Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ item1 14.6440                    8.823                          .603                             .369                         .700                             
+ item2 14.6420                    8.823                          .585                             .349                         .709                             
+ item3 14.6580                    9.456                          .546                             .306                         .730                             
+ item4 14.6400                    8.980                          .555                             .311                         .725                             
+
+ANOVA with Tukey's Test for Nonadditivity
+
+                               Sum of Squares df   Mean Square F     Sig  
+ Between People                1858.652       499  3.725                  
+ Within Between Items          .100(a)        3    .033        .117  .990 
+ People Residual Nonadditivity 3.451(b)       1    3.451       4.052 .044 
+                 Balance       1273.949       1496 .852                   
+                 Total         1277.400       1497 .853                   
+        Total                  1277.500       1500 .852                   
+ Total                         3136.152       1999 1.569                  
+Grand Mean = 4.8820
+a Kendall's coefficient of concordance W = 3.19E-005.
+b Tukey's estimate of power to which observations must be raised to achieve additivity = -28.749.
+
+Hotelling's T-Squared Test
+
+ Hotelling's T-Squared F    df1 df2 Sig  
+ .115                  .038 3   497 .990 
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N   %     
+ Cases Valid       500 100.0 
+       Excluded(a) 0   .0    
+       Total       500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .771             4          
+
+ANOVA with Cochran's Test
+
+                      Sum of Squares df   Mean Square Cochran's Q Sig  
+ Between People       1858.652       499  3.725                        
+ Within Between Items .100           3    .033        .117        .990 
+ People Residual      1277.400       1497 .853                         
+        Total         1277.500       1500 .852                         
+ Total                3136.152       1999 1.569                        
+Grand Mean = 4.8820
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N   %     
+ Cases Valid       500 100.0 
+       Excluded(a) 0   .0    
+       Total       500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .771             4          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value      df1 df2  Sig  
+ Single Measures  .457(b)        .411        .503        4.365      499 1497 .000 
+ Average Measures .771(c)        .736        .802        4.365      499 1497 .000 
+Two-way mixed effects model where people effects are random and measures effects are fixed.
+a Type C intraclass correlation coefficients using a consistency definition. The between-measure variance is excluded from the denominator variance.
+b The estimator is the same, whether the interaction effect is present or not.
+c This estimate is computed assuming the interaction effect is absent, because it is not estimable otherwise.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N   %     
+ Cases Valid       500 100.0 
+       Excluded(a) 0   .0    
+       Total       500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .771             4          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value      df1 df2  Sig  
+ Single Measures  .457(b)        .412        .504        4.365      499 1497 .000 
+ Average Measures .771(c)        .737        .802        4.365      499 1497 .000 
+Two-way mixed effects model where people effects are random and measures effects are fixed.
+a Type A intraclass correlation coefficients using an absolute agreement definition.
+b The estimator is the same, whether the interaction effect is present or not.
+c This estimate is computed assuming the interaction effect is absent, because it is not estimable otherwise.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N   %     
+ Cases Valid       500 100.0 
+       Excluded(a) 0   .0    
+       Total       500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .771             4          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value      df1 df2  Sig  
+ Single Measures  .457(b)        .411        .503        4.365      499 1497 .000 
+ Average Measures .771           .736        .802        4.365      499 1497 .000 
+Two-way random effects model where both people effects and measures effects are random.
+a Type C intraclass correlation coefficients using a consistency definition. The between-measure variance is excluded from the denominator variance.
+b The estimator is the same, whether the interaction effect is present or not.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N   %     
+ Cases Valid       500 100.0 
+       Excluded(a) 0   .0    
+       Total       500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .771             4          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value      df1 df2  Sig  
+ Single Measures  .457(b)        .412        .504        4.365      499 1497 .000 
+ Average Measures .771           .737        .802        4.365      499 1497 .000 
+Two-way random effects model where both people effects and measures effects are random.
+a Type A intraclass correlation coefficients using an absolute agreement definition.
+b The estimator is the same, whether the interaction effect is present or not.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N   %     
+ Cases Valid       500 100.0 
+       Excluded(a) 0   .0    
+       Total       500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .771             4          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass  95% Confidence Interval F Test with True Value 0 
+                  Correlation Lower Bound Upper Bound Value      df1 df2  Sig  
+ Single Measures  .458        .412        .504        4.373      499 1500 .000 
+ Average Measures .771        .737        .802        4.373      499 1500 .000 
+One-way random effects model where people effects are random.
+
+=== RELIABILITY omega_check items 1-4 WEIGHTED w ===
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N      %     
+ Cases Valid       850.00 100.0 
+       Excluded(a) .00    .0    
+       Total       850.00 100.0 
+Weighted by the variable w
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha Cronbach's Alpha Based on Standardized Items N of Items 
+ .762             .763                                         4          
+
+Item Statistics
+
+       Mean   Std. Deviation N      
+ item1 4.9087 1.25674        850.00 
+ item2 4.9239 1.28245        850.00 
+ item3 4.8702 1.20150        850.00 
+ item4 4.9258 1.32246        850.00 
+
+Inter-Item Correlation Matrix
+
+       item1 item2 item3 item4 
+ item1 1.000 .489  .496  .418  
+ item2 .489  1.000 .407  .461  
+ item3 .496  .407  1.000 .400  
+ item4 .418  .461  .400  1.000 
+
+Inter-Item Covariance Matrix
+
+       item1 item2 item3 item4 
+ item1 1.579 .788  .750  .695  
+ item2 .788  1.645 .627  .782  
+ item3 .750  .627  1.444 .636  
+ item4 .695  .782  .636  1.749 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means              4.907 4.870   4.926   .056  1.011             .001     4          
+ Item Variances          1.604 1.444   1.749   .305  1.211             .016     4          
+ Inter-Item Covariances  .713  .627    .788    .161  1.256             .005     4          
+ Inter-Item Correlations .445  .400    .496    .096  1.240             .002     4          
+
+Item-Total Statistics
+
+       Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ item1 14.7199                    8.927                          .594                             .364                         .687                             
+ item2 14.7046                    8.933                          .573                             .334                         .699                             
+ item3 14.7584                    9.501                          .544                             .308                         .715                             
+ item4 14.7028                    8.997                          .533                             .288                         .722                             
+
+Scale Statistics
+
+ Mean    Variance Std. Deviation N of Items 
+ 19.6286 14.971   3.86923        4          
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F    Sig  
+ Between People       3177.586       849  3.743                 
+ Within Between Items 1.698          3    .566        .635 .592 
+ People Residual      2270.102       2547 .891                  
+        Total         2271.800       2550 .891                  
+ Total                5449.386       3399 1.603                 
+Grand Mean = 4.9071
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N      %     
+ Cases Valid       850.00 100.0 
+       Excluded(a) .00    .0    
+       Total       850.00 100.0 
+Weighted by the variable w
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's     Part  Value      .657 
+ Alpha          1     N of Items 2(a) 
+                Part  Value      .570 
+                2     N of Items 2(b) 
+                Total N of Items 4    
+ Correlation Between Forms       .616 
+ Spearman-Brown Equal Length     .763 
+ Coefficient    Unequal Length   .763 
+ Guttman Split-Half Coefficient  .762 
+a The items are: item1, item2.
+b The items are: item3, item4.
+
+Item Statistics
+
+       Mean   Std. Deviation N      
+ item1 4.9087 1.25674        850.00 
+ item2 4.9239 1.28245        850.00 
+ item3 4.8702 1.20150        850.00 
+ item4 4.9258 1.32246        850.00 
+
+Inter-Item Correlation Matrix
+
+       item1 item2 item3 item4 
+ item1 1.000 .489  .496  .418  
+ item2 .489  1.000 .407  .461  
+ item3 .496  .407  1.000 .400  
+ item4 .418  .461  .400  1.000 
+
+Inter-Item Covariance Matrix
+
+       item1 item2 item3 item4 
+ item1 1.579 .788  .750  .695  
+ item2 .788  1.645 .627  .782  
+ item3 .750  .627  1.444 .636  
+ item4 .695  .782  .636  1.749 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means   Part 1     4.916 4.909   4.924   .015  1.003             .000     2(a)       
+              Part 2     4.898 4.870   4.926   .056  1.011             .002     2(b)       
+              Both Parts 4.907 4.870   4.926   .056  1.011             .001     4          
+ Item         Part 1     1.612 1.579   1.645   .065  1.041             .002     2(a)       
+ Variances    Part 2     1.596 1.444   1.749   .305  1.211             .047     2(b)       
+              Both Parts 1.604 1.444   1.749   .305  1.211             .016     4          
+ Inter-Item   Part 1     .788  .788    .788    .000  1.000             .000     2(a)       
+ Covariances  Part 2     .636  .636    .636    .000  1.000             .000     2(b)       
+              Both Parts .713  .627    .788    .161  1.256             .005     4          
+ Inter-Item   Part 1     .489  .489    .489    .000  1.000             .000     2(a)       
+ Correlations Part 2     .400  .400    .400    .000  1.000             .000     2(b)       
+              Both Parts .445  .400    .496    .096  1.240             .002     4          
+a The items are: item1, item2.
+b The items are: item3, item4.
+
+Item-Total Statistics
+
+       Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ item1 14.7199                    8.927                          .594                             .364                         .687                             
+ item2 14.7046                    8.933                          .573                             .334                         .699                             
+ item3 14.7584                    9.501                          .544                             .308                         .715                             
+ item4 14.7028                    8.997                          .533                             .288                         .722                             
+
+Scale Statistics
+
+            Mean    Variance Std. Deviation N of Items 
+ Part 1     9.8326  4.800    2.19085        2(a)       
+ Part 2     9.7959  4.465    2.11305        2(b)       
+ Both Parts 19.6286 14.971   3.86923        4          
+a The items are: item1, item2.
+b The items are: item3, item4.
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F    Sig  
+ Between People       3177.586       849  3.743                 
+ Within Between Items 1.698          3    .566        .635 .592 
+ People Residual      2270.102       2547 .891                  
+        Total         2271.800       2550 .891                  
+ Total                5449.386       3399 1.603                 
+Grand Mean = 4.9071
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N      %     
+ Cases Valid       850.00 100.0 
+       Excluded(a) .00    .0    
+       Total       850.00 100.0 
+Weighted by the variable w
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Lambda   1 .571 
+          2 .763 
+          3 .762 
+          4 .762 
+          5 .744 
+          6 .710 
+ N of Items 4    
+
+Item Statistics
+
+       Mean   Std. Deviation N      
+ item1 4.9087 1.25674        850.00 
+ item2 4.9239 1.28245        850.00 
+ item3 4.8702 1.20150        850.00 
+ item4 4.9258 1.32246        850.00 
+
+Inter-Item Correlation Matrix
+
+       item1 item2 item3 item4 
+ item1 1.000 .489  .496  .418  
+ item2 .489  1.000 .407  .461  
+ item3 .496  .407  1.000 .400  
+ item4 .418  .461  .400  1.000 
+
+Inter-Item Covariance Matrix
+
+       item1 item2 item3 item4 
+ item1 1.579 .788  .750  .695  
+ item2 .788  1.645 .627  .782  
+ item3 .750  .627  1.444 .636  
+ item4 .695  .782  .636  1.749 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means   Part 1     4.916 4.909   4.924   .015  1.003             .000     2(a)       
+              Part 2     4.898 4.870   4.926   .056  1.011             .002     2(b)       
+              Both Parts 4.907 4.870   4.926   .056  1.011             .001     4          
+ Item         Part 1     1.612 1.579   1.645   .065  1.041             .002     2(a)       
+ Variances    Part 2     1.596 1.444   1.749   .305  1.211             .047     2(b)       
+              Both Parts 1.604 1.444   1.749   .305  1.211             .016     4          
+ Inter-Item   Part 1     .788  .788    .788    .000  1.000             .000     2(a)       
+ Covariances  Part 2     .636  .636    .636    .000  1.000             .000     2(b)       
+              Both Parts .713  .627    .788    .161  1.256             .005     4          
+ Inter-Item   Part 1     .489  .489    .489    .000  1.000             .000     2(a)       
+ Correlations Part 2     .400  .400    .400    .000  1.000             .000     2(b)       
+              Both Parts .445  .400    .496    .096  1.240             .002     4          
+a The items are: item1, item2.
+b The items are: item3, item4.
+
+Item-Total Statistics
+
+       Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ item1 14.7199                    8.927                          .594                             .364                         .687                             
+ item2 14.7046                    8.933                          .573                             .334                         .699                             
+ item3 14.7584                    9.501                          .544                             .308                         .715                             
+ item4 14.7028                    8.997                          .533                             .288                         .722                             
+
+Scale Statistics
+
+            Mean    Variance Std. Deviation N of Items 
+ Part 1     9.8326  4.800    2.19085        2(a)       
+ Part 2     9.7959  4.465    2.11305        2(b)       
+ Both Parts 19.6286 14.971   3.86923        4          
+a The items are: item1, item2.
+b The items are: item3, item4.
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F    Sig  
+ Between People       3177.586       849  3.743                 
+ Within Between Items 1.698          3    .566        .635 .592 
+ People Residual      2270.102       2547 .891                  
+        Total         2271.800       2550 .891                  
+ Total                5449.386       3399 1.603                 
+Grand Mean = 4.9071
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N      %     
+ Cases Valid       850.00 100.0 
+       Excluded(a) .00    .0    
+       Total       850.00 100.0 
+Weighted by the variable w
+a Listwise deletion based on all variables in the procedure.
+
+Test for Model Goodness of Fit
+
+ Chi-Square     Value                31.432 
+                df                   8      
+                Sig                  .000   
+ Log of         Unconstrained Matrix .937   
+ Determinant of Constrained Matrix   .975   
+Under the parallel model assumption
+
+Reliability Statistics
+
+ Common Variance                 1.604 
+ True Variance                   .713  
+ Error Variance                  .891  
+ Common Inter-Item Correlation   .444  
+ Reliability of Scale            .762  
+ Reliability of Scale (Unbiased) .762  
+
+Item Statistics
+
+       Mean   Std. Deviation N      
+ item1 4.9087 1.25674        850.00 
+ item2 4.9239 1.28245        850.00 
+ item3 4.8702 1.20150        850.00 
+ item4 4.9258 1.32246        850.00 
+
+Inter-Item Correlation Matrix
+
+       item1 item2 item3 item4 
+ item1 1.000 .489  .496  .418  
+ item2 .489  1.000 .407  .461  
+ item3 .496  .407  1.000 .400  
+ item4 .418  .461  .400  1.000 
+
+Inter-Item Covariance Matrix
+
+       item1 item2 item3 item4 
+ item1 1.579 .788  .750  .695  
+ item2 .788  1.645 .627  .782  
+ item3 .750  .627  1.444 .636  
+ item4 .695  .782  .636  1.749 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means              4.907 4.870   4.926   .056  1.011             .001     4          
+ Item Variances          1.604 1.444   1.749   .305  1.211             .016     4          
+ Inter-Item Covariances  .713  .627    .788    .161  1.256             .005     4          
+ Inter-Item Correlations .445  .400    .496    .096  1.240             .002     4          
+
+Item-Total Statistics
+
+       Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ item1 14.7199                    8.927                          .594                             .364                         .687                             
+ item2 14.7046                    8.933                          .573                             .334                         .699                             
+ item3 14.7584                    9.501                          .544                             .308                         .715                             
+ item4 14.7028                    8.997                          .533                             .288                         .722                             
+
+Scale Statistics
+
+ Mean    Variance Std. Deviation N of Items 
+ 19.6286 14.971   3.86923        4          
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F    Sig  
+ Between People       3177.586       849  3.743                 
+ Within Between Items 1.698          3    .566        .635 .592 
+ People Residual      2270.102       2547 .891                  
+        Total         2271.800       2550 .891                  
+ Total                5449.386       3399 1.603                 
+Grand Mean = 4.9071
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N      %     
+ Cases Valid       850.00 100.0 
+       Excluded(a) .00    .0    
+       Total       850.00 100.0 
+Weighted by the variable w
+a Listwise deletion based on all variables in the procedure.
+
+Test for Model Goodness of Fit
+
+ Chi-Square     Value                33.350 
+                df                   11     
+                Sig                  .000   
+ Log of         Unconstrained Matrix .937   
+ Determinant of Constrained Matrix   .977   
+Under the strictly parallel model assumption
+
+Reliability Statistics
+
+ Common Mean                     4.907 
+ Common Variance                 1.605 
+ True Variance                   .714  
+ Error Variance                  .891  
+ Common Inter-Item Correlation   .444  
+ Reliability of Scale            .762  
+ Reliability of Scale (Unbiased) .763  
+
+Item Statistics
+
+       Mean   Std. Deviation N      
+ item1 4.9087 1.25674        850.00 
+ item2 4.9239 1.28245        850.00 
+ item3 4.8702 1.20150        850.00 
+ item4 4.9258 1.32246        850.00 
+
+Inter-Item Correlation Matrix
+
+       item1 item2 item3 item4 
+ item1 1.000 .489  .496  .418  
+ item2 .489  1.000 .407  .461  
+ item3 .496  .407  1.000 .400  
+ item4 .418  .461  .400  1.000 
+
+Inter-Item Covariance Matrix
+
+       item1 item2 item3 item4 
+ item1 1.579 .788  .750  .695  
+ item2 .788  1.645 .627  .782  
+ item3 .750  .627  1.444 .636  
+ item4 .695  .782  .636  1.749 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means              4.907 4.870   4.926   .056  1.011             .001     4          
+ Item Variances          1.604 1.444   1.749   .305  1.211             .016     4          
+ Inter-Item Covariances  .713  .627    .788    .161  1.256             .005     4          
+ Inter-Item Correlations .445  .400    .496    .096  1.240             .002     4          
+
+Item-Total Statistics
+
+       Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ item1 14.7199                    8.927                          .594                             .364                         .687                             
+ item2 14.7046                    8.933                          .573                             .334                         .699                             
+ item3 14.7584                    9.501                          .544                             .308                         .715                             
+ item4 14.7028                    8.997                          .533                             .288                         .722                             
+
+Scale Statistics
+
+ Mean    Variance Std. Deviation N of Items 
+ 19.6286 14.971   3.86923        4          
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F    Sig  
+ Between People       3177.586       849  3.743                 
+ Within Between Items 1.698          3    .566        .635 .592 
+ People Residual      2270.102       2547 .891                  
+        Total         2271.800       2550 .891                  
+ Total                5449.386       3399 1.603                 
+Grand Mean = 4.9071
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N      %     
+ Cases Valid       850.00 100.0 
+       Excluded(a) .00    .0    
+       Total       850.00 100.0 
+Weighted by the variable w
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha Cronbach's Alpha Based on Standardized Items N of Items 
+ .762             .763                                         4          
+
+Item-Total Statistics
+
+       Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ item1 14.7199                    8.927                          .594                             .364                         .687                             
+ item2 14.7046                    8.933                          .573                             .334                         .699                             
+ item3 14.7584                    9.501                          .544                             .308                         .715                             
+ item4 14.7028                    8.997                          .533                             .288                         .722                             
+
+ANOVA with Tukey's Test for Nonadditivity
+
+                               Sum of Squares df   Mean Square F     Sig  
+ Between People                3177.586       849  3.743                  
+ Within Between Items          1.698(a)       3    .566        1.906 .592 
+ People Residual Nonadditivity 6.010(b)       1    6.010       6.758 .009 
+                 Balance       2264.092       2546 .889                   
+                 Total         2270.102       2547 .891                   
+        Total                  2271.800       2550 .891                   
+ Total                         5449.386       3399 1.603                  
+Grand Mean = 4.9071
+a Kendall's coefficient of concordance W = .000.
+b Tukey's estimate of power to which observations must be raised to achieve additivity = -8.549.
+
+Hotelling's T-Squared Test
+
+ Hotelling's T-Squared F    df1 df2 Sig  
+ 1.836                 .611 3   847 .608 
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N      %     
+ Cases Valid       850.00 100.0 
+       Excluded(a) .00    .0    
+       Total       850.00 100.0 
+Weighted by the variable w
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .762             4          
+
+ANOVA with Cochran's Test
+
+                      Sum of Squares df   Mean Square Cochran's Q Sig  
+ Between People       3177.586       849  3.743                        
+ Within Between Items 1.698          3    .566        1.906       .592 
+ People Residual      2270.102       2547 .891                         
+        Total         2271.800       2550 .891                         
+ Total                5449.386       3399 1.603                        
+Grand Mean = 4.9071
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N      %     
+ Cases Valid       850.00 100.0 
+       Excluded(a) .00    .0    
+       Total       850.00 100.0 
+Weighted by the variable w
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .762             4          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value      df1 df2  Sig  
+ Single Measures  .444(b)        .409        .480        4.199      849 2547 .000 
+ Average Measures .762(c)        .735        .787        4.199      849 2547 .000 
+Two-way mixed effects model where people effects are random and measures effects are fixed.
+a Type C intraclass correlation coefficients using a consistency definition. The between-measure variance is excluded from the denominator variance.
+b The estimator is the same, whether the interaction effect is present or not.
+c This estimate is computed assuming the interaction effect is absent, because it is not estimable otherwise.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N      %     
+ Cases Valid       850.00 100.0 
+       Excluded(a) .00    .0    
+       Total       850.00 100.0 
+Weighted by the variable w
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .762             4          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value      df1 df2  Sig  
+ Single Measures  .444(b)        .409        .480        4.199      849 2547 .000 
+ Average Measures .762(c)        .735        .787        4.199      849 2547 .000 
+Two-way mixed effects model where people effects are random and measures effects are fixed.
+a Type A intraclass correlation coefficients using an absolute agreement definition.
+b The estimator is the same, whether the interaction effect is present or not.
+c This estimate is computed assuming the interaction effect is absent, because it is not estimable otherwise.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N      %     
+ Cases Valid       850.00 100.0 
+       Excluded(a) .00    .0    
+       Total       850.00 100.0 
+Weighted by the variable w
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .762             4          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value      df1 df2  Sig  
+ Single Measures  .444(b)        .409        .480        4.199      849 2547 .000 
+ Average Measures .762           .735        .787        4.199      849 2547 .000 
+Two-way random effects model where both people effects and measures effects are random.
+a Type C intraclass correlation coefficients using a consistency definition. The between-measure variance is excluded from the denominator variance.
+b The estimator is the same, whether the interaction effect is present or not.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N      %     
+ Cases Valid       850.00 100.0 
+       Excluded(a) .00    .0    
+       Total       850.00 100.0 
+Weighted by the variable w
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .762             4          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value      df1 df2  Sig  
+ Single Measures  .444(b)        .409        .480        4.199      849 2547 .000 
+ Average Measures .762           .735        .787        4.199      849 2547 .000 
+Two-way random effects model where both people effects and measures effects are random.
+a Type A intraclass correlation coefficients using an absolute agreement definition.
+b The estimator is the same, whether the interaction effect is present or not.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N      %     
+ Cases Valid       850.00 100.0 
+       Excluded(a) .00    .0    
+       Total       850.00 100.0 
+Weighted by the variable w
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .762             4          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass  95% Confidence Interval F Test with True Value 0 
+                  Correlation Lower Bound Upper Bound Value      df1 df2  Sig  
+ Single Measures  .445        .409        .480        4.201      849 2550 .000 
+ Average Measures .762        .735        .787        4.201      849 2550 .000 
+One-way random effects model where people effects are random.
+
+=== RELIABILITY survey trust items ===
+
+Reliability
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav
+Scale: scale
+Case Processing Summary
+
+                   N    %     
+ Cases Valid       2135 85.4  
+       Excluded(a) 365  14.6  
+       Total       2500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha Cronbach's Alpha Based on Standardized Items N of Items 
+ .047             .048                                         3          
+
+Item Statistics
+
+                                          Mean Std. Deviation N    
+ Trust in government (1=none, 5=complete) 2.62 1.162          2135 
+ Trust in media (1=none, 5=complete)      2.43 1.156          2135 
+ Trust in science (1=none, 5=complete)    3.62 1.034          2135 
+
+Inter-Item Correlation Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.000                                    .014                                .020                                  
+ Trust in media (1=none, 5=complete)      .014                                     1.000                               .015                                  
+ Trust in science (1=none, 5=complete)    .020                                     .015                                1.000                                 
+
+Inter-Item Covariance Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.350                                    .019                                .024                                  
+ Trust in media (1=none, 5=complete)      .019                                     1.336                               .018                                  
+ Trust in science (1=none, 5=complete)    .024                                     .018                                1.069                                 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means              2.892 2.430   3.624   1.194 1.492             .412     3          
+ Item Variances          1.252 1.069   1.350   .281  1.263             .025     3          
+ Inter-Item Covariances  .020  .018    .024    .007  1.377             .000     3          
+ Inter-Item Correlations .016  .014    .020    .006  1.462             .000     3          
+
+Item-Total Statistics
+
+                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete) 6.05                       2.440                          .024                             .001                         .029                             
+ Trust in media (1=none, 5=complete)      6.25                       2.467                          .020                             .000                         .040                             
+ Trust in science (1=none, 5=complete)    5.05                       2.723                          .025                             .001                         .027                             
+
+Scale Statistics
+
+ Mean Variance Std. Deviation N of Items 
+ 8.68 3.876    1.969          3          
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F       Sig  
+ Between People       2757.353       2134 1.292                    
+ Within Between Items 1757.553       2    878.777     713.708 .000 
+ People Residual      5255.114       4268 1.231                    
+        Total         7012.667       4270 1.642                    
+ Total                9770.020       6404 1.526                    
+Grand Mean = 2.89
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N    %     
+ Cases Valid       2135 85.4  
+       Excluded(a) 365  14.6  
+       Total       2500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's     Part  Value      .027 
+ Alpha          1     N of Items 2(a) 
+                Part  Value      .(b) 
+                2     N of Items 1(c) 
+                Total N of Items 3    
+ Correlation Between Forms       .025 
+ Spearman-Brown Equal Length     .048 
+ Coefficient    Unequal Length   .051 
+ Guttman Split-Half Coefficient  .043 
+a The items are: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete).
+b The value is negative due to a negative average covariance among items. This violates reliability model assumptions. You may want to check item codings.
+c The item is: Trust in science (1=none, 5=complete)
+
+Item Statistics
+
+                                          Mean Std. Deviation N    
+ Trust in government (1=none, 5=complete) 2.62 1.162          2135 
+ Trust in media (1=none, 5=complete)      2.43 1.156          2135 
+ Trust in science (1=none, 5=complete)    3.62 1.034          2135 
+
+Inter-Item Correlation Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.000                                    .014                                .020                                  
+ Trust in media (1=none, 5=complete)      .014                                     1.000                               .015                                  
+ Trust in science (1=none, 5=complete)    .020                                     .015                                1.000                                 
+
+Inter-Item Covariance Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.350                                    .019                                .024                                  
+ Trust in media (1=none, 5=complete)      .019                                     1.336                               .018                                  
+ Trust in science (1=none, 5=complete)    .024                                     .018                                1.069                                 
+
+Summary Item Statistics
+
+                         Mean  Minimum    Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means   Part 1     2.526 2.430      2.621   .191  1.079             .018     2(a)       
+              Part 2     3.624 3.624                                      .000     1(b)       
+              Both Parts 2.892 2.430      3.624   1.194 1.492             .412     3          
+ Item         Part 1     1.343 1.336      1.350   .014  1.010             .000     2(a)       
+ Variances    Part 2     1.069 1.069                                      .000     1(b)       
+              Both Parts 1.252 1.069      1.350   .281  1.263             .025     3          
+ Inter-Item   Part 1     .019  .019       .019    .000  1.000             .000     2(a)       
+ Covariances  Part 2     .000  1.798E+308                                 .000     1(b)       
+              Both Parts .020  .018       .024    .007  1.377             .000     3          
+ Inter-Item   Part 1     .014  .014       .014    .000  1.000             .000     2(a)       
+ Correlations Part 2     .000  1.798E+308                                 .000     1(b)       
+              Both Parts .016  .014       .020    .006  1.462             .000     3          
+a The items are: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete).
+b The item is: Trust in science (1=none, 5=complete)
+
+Item-Total Statistics
+
+                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete) 6.05                       2.440                          .024                             .001                         .029                             
+ Trust in media (1=none, 5=complete)      6.25                       2.467                          .020                             .000                         .040                             
+ Trust in science (1=none, 5=complete)    5.05                       2.723                          .025                             .001                         .027                             
+
+Scale Statistics
+
+            Mean Variance Std. Deviation N of Items 
+ Part 1     5.05 2.723    1.650          2(a)       
+ Part 2     3.62 1.069    1.034          1(b)       
+ Both Parts 8.68 3.876    1.969          3          
+a The items are: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete).
+b The item is: Trust in science (1=none, 5=complete)
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F       Sig  
+ Between People       2757.353       2134 1.292                    
+ Within Between Items 1757.553       2    878.777     713.708 .000 
+ People Residual      5255.114       4268 1.231                    
+        Total         7012.667       4270 1.642                    
+ Total                9770.020       6404 1.526                    
+Grand Mean = 2.89
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N    %     
+ Cases Valid       2135 85.4  
+       Excluded(a) 365  14.6  
+       Total       2500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Lambda   1 .031 
+          2 .047 
+          3 .047 
+          4 .043 
+          5 .047 
+          6 .032 
+ N of Items 3    
+
+Item Statistics
+
+                                          Mean Std. Deviation N    
+ Trust in government (1=none, 5=complete) 2.62 1.162          2135 
+ Trust in media (1=none, 5=complete)      2.43 1.156          2135 
+ Trust in science (1=none, 5=complete)    3.62 1.034          2135 
+
+Inter-Item Correlation Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.000                                    .014                                .020                                  
+ Trust in media (1=none, 5=complete)      .014                                     1.000                               .015                                  
+ Trust in science (1=none, 5=complete)    .020                                     .015                                1.000                                 
+
+Inter-Item Covariance Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.350                                    .019                                .024                                  
+ Trust in media (1=none, 5=complete)      .019                                     1.336                               .018                                  
+ Trust in science (1=none, 5=complete)    .024                                     .018                                1.069                                 
+
+Summary Item Statistics
+
+                         Mean  Minimum    Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means   Part 1     2.526 2.430      2.621   .191  1.079             .018     2(a)       
+              Part 2     3.624 3.624                                      .000     1(b)       
+              Both Parts 2.892 2.430      3.624   1.194 1.492             .412     3          
+ Item         Part 1     1.343 1.336      1.350   .014  1.010             .000     2(a)       
+ Variances    Part 2     1.069 1.069                                      .000     1(b)       
+              Both Parts 1.252 1.069      1.350   .281  1.263             .025     3          
+ Inter-Item   Part 1     .019  .019       .019    .000  1.000             .000     2(a)       
+ Covariances  Part 2     .000  1.798E+308                                 .000     1(b)       
+              Both Parts .020  .018       .024    .007  1.377             .000     3          
+ Inter-Item   Part 1     .014  .014       .014    .000  1.000             .000     2(a)       
+ Correlations Part 2     .000  1.798E+308                                 .000     1(b)       
+              Both Parts .016  .014       .020    .006  1.462             .000     3          
+a The items are: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete).
+b The item is: Trust in science (1=none, 5=complete)
+
+Item-Total Statistics
+
+                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete) 6.05                       2.440                          .024                             .001                         .029                             
+ Trust in media (1=none, 5=complete)      6.25                       2.467                          .020                             .000                         .040                             
+ Trust in science (1=none, 5=complete)    5.05                       2.723                          .025                             .001                         .027                             
+
+Scale Statistics
+
+            Mean Variance Std. Deviation N of Items 
+ Part 1     5.05 2.723    1.650          2(a)       
+ Part 2     3.62 1.069    1.034          1(b)       
+ Both Parts 8.68 3.876    1.969          3          
+a The items are: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete).
+b The item is: Trust in science (1=none, 5=complete)
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F       Sig  
+ Between People       2757.353       2134 1.292                    
+ Within Between Items 1757.553       2    878.777     713.708 .000 
+ People Residual      5255.114       4268 1.231                    
+        Total         7012.667       4270 1.642                    
+ Total                9770.020       6404 1.526                    
+Grand Mean = 2.89
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N    %     
+ Cases Valid       2135 85.4  
+       Excluded(a) 365  14.6  
+       Total       2500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Test for Model Goodness of Fit
+
+ Chi-Square     Value                36.223 
+                df                   4      
+                Sig                  .000   
+ Log of         Unconstrained Matrix .655   
+ Determinant of Constrained Matrix   .672   
+Under the parallel model assumption
+
+Reliability Statistics
+
+ Common Variance                 1.252 
+ True Variance                   .020  
+ Error Variance                  1.231 
+ Common Inter-Item Correlation   .016  
+ Reliability of Scale            .047  
+ Reliability of Scale (Unbiased) .048  
+
+Item Statistics
+
+                                          Mean Std. Deviation N    
+ Trust in government (1=none, 5=complete) 2.62 1.162          2135 
+ Trust in media (1=none, 5=complete)      2.43 1.156          2135 
+ Trust in science (1=none, 5=complete)    3.62 1.034          2135 
+
+Inter-Item Correlation Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.000                                    .014                                .020                                  
+ Trust in media (1=none, 5=complete)      .014                                     1.000                               .015                                  
+ Trust in science (1=none, 5=complete)    .020                                     .015                                1.000                                 
+
+Inter-Item Covariance Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.350                                    .019                                .024                                  
+ Trust in media (1=none, 5=complete)      .019                                     1.336                               .018                                  
+ Trust in science (1=none, 5=complete)    .024                                     .018                                1.069                                 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means              2.892 2.430   3.624   1.194 1.492             .412     3          
+ Item Variances          1.252 1.069   1.350   .281  1.263             .025     3          
+ Inter-Item Covariances  .020  .018    .024    .007  1.377             .000     3          
+ Inter-Item Correlations .016  .014    .020    .006  1.462             .000     3          
+
+Item-Total Statistics
+
+                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete) 6.05                       2.440                          .024                             .001                         .029                             
+ Trust in media (1=none, 5=complete)      6.25                       2.467                          .020                             .000                         .040                             
+ Trust in science (1=none, 5=complete)    5.05                       2.723                          .025                             .001                         .027                             
+
+Scale Statistics
+
+ Mean Variance Std. Deviation N of Items 
+ 8.68 3.876    1.969          3          
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F       Sig  
+ Between People       2757.353       2134 1.292                    
+ Within Between Items 1757.553       2    878.777     713.708 .000 
+ People Residual      5255.114       4268 1.231                    
+        Total         7012.667       4270 1.642                    
+ Total                9770.020       6404 1.526                    
+Grand Mean = 2.89
+
+Reliability
+Warnings
+
+ The average covariance among items in this scale is negative. This violates reliability model assumptions. Statistics which are functions of this value may have estimates outside theoretically possible ranges. 
+
+Scale: scale
+Case Processing Summary
+
+                   N    %     
+ Cases Valid       2135 85.4  
+       Excluded(a) 365  14.6  
+       Total       2500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Test for Model Goodness of Fit
+
+ Chi-Square     Value                1266.542 
+                df                   6        
+                Sig                  .000     
+ Log of         Unconstrained Matrix .655     
+ Determinant of Constrained Matrix   1.249    
+Under the strictly parallel model assumption
+
+Reliability Statistics
+
+ Common Mean                     2.892    
+ Common Variance                 1.526    
+ True Variance                   -.116    
+ Error Variance                  1.642    
+ Common Inter-Item Correlation   -.077(a) 
+ Reliability of Scale            -.271(a) 
+ Reliability of Scale (Unbiased) -.270(a) 
+a The average covariance among items in this scale is negative. This violates reliability model assumptions. Statistics which are functions of this value may have estimates outside theoretically possible ranges.
+
+Item Statistics
+
+                                          Mean Std. Deviation N    
+ Trust in government (1=none, 5=complete) 2.62 1.162          2135 
+ Trust in media (1=none, 5=complete)      2.43 1.156          2135 
+ Trust in science (1=none, 5=complete)    3.62 1.034          2135 
+
+Inter-Item Correlation Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.000                                    .014                                .020                                  
+ Trust in media (1=none, 5=complete)      .014                                     1.000                               .015                                  
+ Trust in science (1=none, 5=complete)    .020                                     .015                                1.000                                 
+
+Inter-Item Covariance Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.350                                    .019                                .024                                  
+ Trust in media (1=none, 5=complete)      .019                                     1.336                               .018                                  
+ Trust in science (1=none, 5=complete)    .024                                     .018                                1.069                                 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means              2.892 2.430   3.624   1.194 1.492             .412     3          
+ Item Variances          1.252 1.069   1.350   .281  1.263             .025     3          
+ Inter-Item Covariances  .020  .018    .024    .007  1.377             .000     3          
+ Inter-Item Correlations .016  .014    .020    .006  1.462             .000     3          
+
+Item-Total Statistics
+
+                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete) 6.05                       2.440                          .024                             .001                         .029                             
+ Trust in media (1=none, 5=complete)      6.25                       2.467                          .020                             .000                         .040                             
+ Trust in science (1=none, 5=complete)    5.05                       2.723                          .025                             .001                         .027                             
+
+Scale Statistics
+
+ Mean Variance Std. Deviation N of Items 
+ 8.68 3.876    1.969          3          
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F       Sig  
+ Between People       2757.353       2134 1.292                    
+ Within Between Items 1757.553       2    878.777     713.708 .000 
+ People Residual      5255.114       4268 1.231                    
+        Total         7012.667       4270 1.642                    
+ Total                9770.020       6404 1.526                    
+Grand Mean = 2.89
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N    %     
+ Cases Valid       2135 85.4  
+       Excluded(a) 365  14.6  
+       Total       2500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha Cronbach's Alpha Based on Standardized Items N of Items 
+ .047             .048                                         3          
+
+Item-Total Statistics
+
+                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete) 6.05                       2.440                          .024                             .001                         .029                             
+ Trust in media (1=none, 5=complete)      6.25                       2.467                          .020                             .000                         .040                             
+ Trust in science (1=none, 5=complete)    5.05                       2.723                          .025                             .001                         .027                             
+
+ANOVA with Tukey's Test for Nonadditivity
+
+                               Sum of Squares df   Mean Square F        Sig  
+ Between People                2757.353       2134 1.292                     
+ Within Between Items          1757.553(a)    2    878.777     1070.171 .000 
+ People Residual Nonadditivity 25.996(b)      1    25.996      21.213   .000 
+                 Balance       5229.118       4267 1.225                     
+                 Total         5255.114       4268 1.231                     
+        Total                  7012.667       4270 1.642                     
+ Total                         9770.020       6404 1.526                     
+Grand Mean = 2.89
+a Kendall's coefficient of concordance W = .180.
+b Tukey's estimate of power to which observations must be raised to achieve additivity = 1.536.
+
+Hotelling's T-Squared Test
+
+ Hotelling's T-Squared F       df1 df2  Sig  
+ 1539.257              769.268 2   2133 .000 
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N    %     
+ Cases Valid       2135 85.4  
+       Excluded(a) 365  14.6  
+       Total       2500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .047             3          
+
+ANOVA with Cochran's Test
+
+                      Sum of Squares df   Mean Square Cochran's Q Sig  
+ Between People       2757.353       2134 1.292                        
+ Within Between Items 1757.553       2    878.777     1070.171    .000 
+ People Residual      5255.114       4268 1.231                        
+        Total         7012.667       4270 1.642                        
+ Total                9770.020       6404 1.526                        
+Grand Mean = 2.89
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N    %     
+ Cases Valid       2135 85.4  
+       Excluded(a) 365  14.6  
+       Total       2500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .047             3          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value     df1  df2  Sig  
+ Single Measures  .016(b)        -.008       .042        1.049     2134 4268 .098 
+ Average Measures .047(c)        -.025       .115        1.049     2134 4268 .098 
+Two-way mixed effects model where people effects are random and measures effects are fixed.
+a Type C intraclass correlation coefficients using a consistency definition. The between-measure variance is excluded from the denominator variance.
+b The estimator is the same, whether the interaction effect is present or not.
+c This estimate is computed assuming the interaction effect is absent, because it is not estimable otherwise.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N    %     
+ Cases Valid       2135 85.4  
+       Excluded(a) 365  14.6  
+       Total       2500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .047             3          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value     df1  df2  Sig  
+ Single Measures  .012(b)        -.007       .032        1.049     2134 4268 .098 
+ Average Measures .036(c)        -.021       .091        1.049     2134 4268 .098 
+Two-way mixed effects model where people effects are random and measures effects are fixed.
+a Type A intraclass correlation coefficients using an absolute agreement definition.
+b The estimator is the same, whether the interaction effect is present or not.
+c This estimate is computed assuming the interaction effect is absent, because it is not estimable otherwise.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N    %     
+ Cases Valid       2135 85.4  
+       Excluded(a) 365  14.6  
+       Total       2500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .047             3          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value     df1  df2  Sig  
+ Single Measures  .016(b)        -.008       .042        1.049     2134 4268 .098 
+ Average Measures .047           -.025       .115        1.049     2134 4268 .098 
+Two-way random effects model where both people effects and measures effects are random.
+a Type C intraclass correlation coefficients using a consistency definition. The between-measure variance is excluded from the denominator variance.
+b The estimator is the same, whether the interaction effect is present or not.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N    %     
+ Cases Valid       2135 85.4  
+       Excluded(a) 365  14.6  
+       Total       2500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .047             3          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value     df1  df2  Sig  
+ Single Measures  .012(b)        -.007       .032        1.049     2134 4268 .098 
+ Average Measures .036           -.021       .091        1.049     2134 4268 .098 
+Two-way random effects model where both people effects and measures effects are random.
+a Type A intraclass correlation coefficients using an absolute agreement definition.
+b The estimator is the same, whether the interaction effect is present or not.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N    %     
+ Cases Valid       2135 85.4  
+       Excluded(a) 365  14.6  
+       Total       2500 100.0 
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .047             3          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass  95% Confidence Interval F Test with True Value 0 
+                  Correlation Lower Bound Upper Bound Value    df1  df2  Sig   
+ Single Measures  -.077       -.098       -.054       .787     2134 4270 1.000 
+ Average Measures -.271       -.367       -.180       .787     2134 4270 1.000 
+One-way random effects model where people effects are random.
+
+=== RELIABILITY survey trust items WEIGHTED sampling_weight ===
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       2150.20 85.5  
+       Excluded(a) 365.90  14.5  
+       Total       2516.09 100.0 
+Weighted by the variable Weighting factor
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha Cronbach's Alpha Based on Standardized Items N of Items 
+ .052             .053                                         3          
+
+Item Statistics
+
+                                          Mean Std. Deviation N       
+ Trust in government (1=none, 5=complete) 2.62 1.162          2150.20 
+ Trust in media (1=none, 5=complete)      2.43 1.158          2150.20 
+ Trust in science (1=none, 5=complete)    3.62 1.033          2150.20 
+
+Inter-Item Correlation Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.000                                    .017                                .021                                  
+ Trust in media (1=none, 5=complete)      .017                                     1.000                               .017                                  
+ Trust in science (1=none, 5=complete)    .021                                     .017                                1.000                                 
+
+Inter-Item Covariance Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.351                                    .022                                .025                                  
+ Trust in media (1=none, 5=complete)      .022                                     1.342                               .020                                  
+ Trust in science (1=none, 5=complete)    .025                                     .020                                1.068                                 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means              2.893 2.434   3.624   1.190 1.489             .409     3          
+ Item Variances          1.253 1.068   1.351   .283  1.265             .026     3          
+ Inter-Item Covariances  .023  .020    .025    .005  1.237             .000     3          
+ Inter-Item Correlations .018  .017    .021    .005  1.274             .000     3          
+
+Item-Total Statistics
+
+                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete) 6.06                       2.451                          .026                             .001                         .033                             
+ Trust in media (1=none, 5=complete)      6.25                       2.469                          .023                             .001                         .041                             
+ Trust in science (1=none, 5=complete)    5.05                       2.737                          .027                             .001                         .033                             
+
+Scale Statistics
+
+ Mean Variance Std. Deviation N of Items 
+ 8.68 3.897    1.974          3          
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F       Sig  
+ Between People       2791.232       2149 1.299                    
+ Within Between Items 1760.869       2    880.434     715.330 .000 
+ People Residual      5290.019       4298 1.231                    
+        Total         7050.888       4300 1.640                    
+ Total                9842.120       6449 1.526                    
+Grand Mean = 2.89
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       2150.20 85.5  
+       Excluded(a) 365.90  14.5  
+       Total       2516.09 100.0 
+Weighted by the variable Weighting factor
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's     Part  Value      .033 
+ Alpha          1     N of Items 2(a) 
+                Part  Value      .(b) 
+                2     N of Items 1(c) 
+                Total N of Items 3    
+ Correlation Between Forms       .027 
+ Spearman-Brown Equal Length     .052 
+ Coefficient    Unequal Length   .055 
+ Guttman Split-Half Coefficient  .047 
+a The items are: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete).
+b The value is negative due to a negative average covariance among items. This violates reliability model assumptions. You may want to check item codings.
+c The item is: Trust in science (1=none, 5=complete)
+
+Item Statistics
+
+                                          Mean Std. Deviation N       
+ Trust in government (1=none, 5=complete) 2.62 1.162          2150.20 
+ Trust in media (1=none, 5=complete)      2.43 1.158          2150.20 
+ Trust in science (1=none, 5=complete)    3.62 1.033          2150.20 
+
+Inter-Item Correlation Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.000                                    .017                                .021                                  
+ Trust in media (1=none, 5=complete)      .017                                     1.000                               .017                                  
+ Trust in science (1=none, 5=complete)    .021                                     .017                                1.000                                 
+
+Inter-Item Covariance Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.351                                    .022                                .025                                  
+ Trust in media (1=none, 5=complete)      .022                                     1.342                               .020                                  
+ Trust in science (1=none, 5=complete)    .025                                     .020                                1.068                                 
+
+Summary Item Statistics
+
+                         Mean  Minimum    Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means   Part 1     2.527 2.434      2.621   .188  1.077             .018     2(a)       
+              Part 2     3.624 3.624                                      .000     1(b)       
+              Both Parts 2.893 2.434      3.624   1.190 1.489             .409     3          
+ Item         Part 1     1.346 1.342      1.351   .009  1.007             .000     2(a)       
+ Variances    Part 2     1.068 1.068                                      .000     1(b)       
+              Both Parts 1.253 1.068      1.351   .283  1.265             .026     3          
+ Inter-Item   Part 1     .022  .022       .022    .000  1.000             .000     2(a)       
+ Covariances  Part 2     .000  1.798E+308                                 .000     1(b)       
+              Both Parts .023  .020       .025    .005  1.237             .000     3          
+ Inter-Item   Part 1     .017  .017       .017    .000  1.000             .000     2(a)       
+ Correlations Part 2     .000  1.798E+308                                 .000     1(b)       
+              Both Parts .018  .017       .021    .005  1.274             .000     3          
+a The items are: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete).
+b The item is: Trust in science (1=none, 5=complete)
+
+Item-Total Statistics
+
+                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete) 6.06                       2.451                          .026                             .001                         .033                             
+ Trust in media (1=none, 5=complete)      6.25                       2.469                          .023                             .001                         .041                             
+ Trust in science (1=none, 5=complete)    5.05                       2.737                          .027                             .001                         .033                             
+
+Scale Statistics
+
+            Mean Variance Std. Deviation N of Items 
+ Part 1     5.05 2.737    1.654          2(a)       
+ Part 2     3.62 1.068    1.033          1(b)       
+ Both Parts 8.68 3.897    1.974          3          
+a The items are: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete).
+b The item is: Trust in science (1=none, 5=complete)
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F       Sig  
+ Between People       2791.232       2149 1.299                    
+ Within Between Items 1760.869       2    880.434     715.330 .000 
+ People Residual      5290.019       4298 1.231                    
+        Total         7050.888       4300 1.640                    
+ Total                9842.120       6449 1.526                    
+Grand Mean = 2.89
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       2150.20 85.5  
+       Excluded(a) 365.90  14.5  
+       Total       2516.09 100.0 
+Weighted by the variable Weighting factor
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Lambda   1 .035 
+          2 .052 
+          3 .052 
+          4 .047 
+          5 .052 
+          6 .036 
+ N of Items 3    
+
+Item Statistics
+
+                                          Mean Std. Deviation N       
+ Trust in government (1=none, 5=complete) 2.62 1.162          2150.20 
+ Trust in media (1=none, 5=complete)      2.43 1.158          2150.20 
+ Trust in science (1=none, 5=complete)    3.62 1.033          2150.20 
+
+Inter-Item Correlation Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.000                                    .017                                .021                                  
+ Trust in media (1=none, 5=complete)      .017                                     1.000                               .017                                  
+ Trust in science (1=none, 5=complete)    .021                                     .017                                1.000                                 
+
+Inter-Item Covariance Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.351                                    .022                                .025                                  
+ Trust in media (1=none, 5=complete)      .022                                     1.342                               .020                                  
+ Trust in science (1=none, 5=complete)    .025                                     .020                                1.068                                 
+
+Summary Item Statistics
+
+                         Mean  Minimum    Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means   Part 1     2.527 2.434      2.621   .188  1.077             .018     2(a)       
+              Part 2     3.624 3.624                                      .000     1(b)       
+              Both Parts 2.893 2.434      3.624   1.190 1.489             .409     3          
+ Item         Part 1     1.346 1.342      1.351   .009  1.007             .000     2(a)       
+ Variances    Part 2     1.068 1.068                                      .000     1(b)       
+              Both Parts 1.253 1.068      1.351   .283  1.265             .026     3          
+ Inter-Item   Part 1     .022  .022       .022    .000  1.000             .000     2(a)       
+ Covariances  Part 2     .000  1.798E+308                                 .000     1(b)       
+              Both Parts .023  .020       .025    .005  1.237             .000     3          
+ Inter-Item   Part 1     .017  .017       .017    .000  1.000             .000     2(a)       
+ Correlations Part 2     .000  1.798E+308                                 .000     1(b)       
+              Both Parts .018  .017       .021    .005  1.274             .000     3          
+a The items are: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete).
+b The item is: Trust in science (1=none, 5=complete)
+
+Item-Total Statistics
+
+                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete) 6.06                       2.451                          .026                             .001                         .033                             
+ Trust in media (1=none, 5=complete)      6.25                       2.469                          .023                             .001                         .041                             
+ Trust in science (1=none, 5=complete)    5.05                       2.737                          .027                             .001                         .033                             
+
+Scale Statistics
+
+            Mean Variance Std. Deviation N of Items 
+ Part 1     5.05 2.737    1.654          2(a)       
+ Part 2     3.62 1.068    1.033          1(b)       
+ Both Parts 8.68 3.897    1.974          3          
+a The items are: Trust in government (1=none, 5=complete), Trust in media (1=none, 5=complete).
+b The item is: Trust in science (1=none, 5=complete)
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F       Sig  
+ Between People       2791.232       2149 1.299                    
+ Within Between Items 1760.869       2    880.434     715.330 .000 
+ People Residual      5290.019       4298 1.231                    
+        Total         7050.888       4300 1.640                    
+ Total                9842.120       6449 1.526                    
+Grand Mean = 2.89
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       2150.20 85.5  
+       Excluded(a) 365.90  14.5  
+       Total       2516.09 100.0 
+Weighted by the variable Weighting factor
+a Listwise deletion based on all variables in the procedure.
+
+Test for Model Goodness of Fit
+
+ Chi-Square     Value                37.518 
+                df                   4      
+                Sig                  .000   
+ Log of         Unconstrained Matrix .659   
+ Determinant of Constrained Matrix   .677   
+Under the parallel model assumption
+
+Reliability Statistics
+
+ Common Variance                 1.253 
+ True Variance                   .023  
+ Error Variance                  1.231 
+ Common Inter-Item Correlation   .018  
+ Reliability of Scale            .052  
+ Reliability of Scale (Unbiased) .053  
+
+Item Statistics
+
+                                          Mean Std. Deviation N       
+ Trust in government (1=none, 5=complete) 2.62 1.162          2150.20 
+ Trust in media (1=none, 5=complete)      2.43 1.158          2150.20 
+ Trust in science (1=none, 5=complete)    3.62 1.033          2150.20 
+
+Inter-Item Correlation Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.000                                    .017                                .021                                  
+ Trust in media (1=none, 5=complete)      .017                                     1.000                               .017                                  
+ Trust in science (1=none, 5=complete)    .021                                     .017                                1.000                                 
+
+Inter-Item Covariance Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.351                                    .022                                .025                                  
+ Trust in media (1=none, 5=complete)      .022                                     1.342                               .020                                  
+ Trust in science (1=none, 5=complete)    .025                                     .020                                1.068                                 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means              2.893 2.434   3.624   1.190 1.489             .409     3          
+ Item Variances          1.253 1.068   1.351   .283  1.265             .026     3          
+ Inter-Item Covariances  .023  .020    .025    .005  1.237             .000     3          
+ Inter-Item Correlations .018  .017    .021    .005  1.274             .000     3          
+
+Item-Total Statistics
+
+                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete) 6.06                       2.451                          .026                             .001                         .033                             
+ Trust in media (1=none, 5=complete)      6.25                       2.469                          .023                             .001                         .041                             
+ Trust in science (1=none, 5=complete)    5.05                       2.737                          .027                             .001                         .033                             
+
+Scale Statistics
+
+ Mean Variance Std. Deviation N of Items 
+ 8.68 3.897    1.974          3          
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F       Sig  
+ Between People       2791.232       2149 1.299                    
+ Within Between Items 1760.869       2    880.434     715.330 .000 
+ People Residual      5290.019       4298 1.231                    
+        Total         7050.888       4300 1.640                    
+ Total                9842.120       6449 1.526                    
+Grand Mean = 2.89
+
+Reliability
+Warnings
+
+ The average covariance among items in this scale is negative. This violates reliability model assumptions. Statistics which are functions of this value may have estimates outside theoretically possible ranges. 
+
+Scale: scale
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       2150.20 85.5  
+       Excluded(a) 365.90  14.5  
+       Total       2516.09 100.0 
+Weighted by the variable Weighting factor
+a Listwise deletion based on all variables in the procedure.
+
+Test for Model Goodness of Fit
+
+ Chi-Square     Value                1271.420 
+                df                   6        
+                Sig                  .000     
+ Log of         Unconstrained Matrix .659     
+ Determinant of Constrained Matrix   1.251    
+Under the strictly parallel model assumption
+
+Reliability Statistics
+
+ Common Mean                     2.893    
+ Common Variance                 1.526    
+ True Variance                   -.113    
+ Error Variance                  1.640    
+ Common Inter-Item Correlation   -.075(a) 
+ Reliability of Scale            -.263(a) 
+ Reliability of Scale (Unbiased) -.261(a) 
+a The average covariance among items in this scale is negative. This violates reliability model assumptions. Statistics which are functions of this value may have estimates outside theoretically possible ranges.
+
+Item Statistics
+
+                                          Mean Std. Deviation N       
+ Trust in government (1=none, 5=complete) 2.62 1.162          2150.20 
+ Trust in media (1=none, 5=complete)      2.43 1.158          2150.20 
+ Trust in science (1=none, 5=complete)    3.62 1.033          2150.20 
+
+Inter-Item Correlation Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.000                                    .017                                .021                                  
+ Trust in media (1=none, 5=complete)      .017                                     1.000                               .017                                  
+ Trust in science (1=none, 5=complete)    .021                                     .017                                1.000                                 
+
+Inter-Item Covariance Matrix
+
+                                          Trust in government (1=none, 5=complete) Trust in media (1=none, 5=complete) Trust in science (1=none, 5=complete) 
+ Trust in government (1=none, 5=complete) 1.351                                    .022                                .025                                  
+ Trust in media (1=none, 5=complete)      .022                                     1.342                               .020                                  
+ Trust in science (1=none, 5=complete)    .025                                     .020                                1.068                                 
+
+Summary Item Statistics
+
+                         Mean  Minimum Maximum Range Maximum / Minimum Variance N of Items 
+ Item Means              2.893 2.434   3.624   1.190 1.489             .409     3          
+ Item Variances          1.253 1.068   1.351   .283  1.265             .026     3          
+ Inter-Item Covariances  .023  .020    .025    .005  1.237             .000     3          
+ Inter-Item Correlations .018  .017    .021    .005  1.274             .000     3          
+
+Item-Total Statistics
+
+                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete) 6.06                       2.451                          .026                             .001                         .033                             
+ Trust in media (1=none, 5=complete)      6.25                       2.469                          .023                             .001                         .041                             
+ Trust in science (1=none, 5=complete)    5.05                       2.737                          .027                             .001                         .033                             
+
+Scale Statistics
+
+ Mean Variance Std. Deviation N of Items 
+ 8.68 3.897    1.974          3          
+
+ANOVA
+
+                      Sum of Squares df   Mean Square F       Sig  
+ Between People       2791.232       2149 1.299                    
+ Within Between Items 1760.869       2    880.434     715.330 .000 
+ People Residual      5290.019       4298 1.231                    
+        Total         7050.888       4300 1.640                    
+ Total                9842.120       6449 1.526                    
+Grand Mean = 2.89
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       2150.20 85.5  
+       Excluded(a) 365.90  14.5  
+       Total       2516.09 100.0 
+Weighted by the variable Weighting factor
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha Cronbach's Alpha Based on Standardized Items N of Items 
+ .052             .053                                         3          
+
+Item-Total Statistics
+
+                                          Scale Mean if Item Deleted Scale Variance if Item Deleted Corrected Item-Total Correlation Squared Multiple Correlation Cronbach's Alpha if Item Deleted 
+ Trust in government (1=none, 5=complete) 6.06                       2.451                          .026                             .001                         .033                             
+ Trust in media (1=none, 5=complete)      6.25                       2.469                          .023                             .001                         .041                             
+ Trust in science (1=none, 5=complete)    5.05                       2.737                          .027                             .001                         .033                             
+
+ANOVA with Tukey's Test for Nonadditivity
+
+                               Sum of Squares df   Mean Square F        Sig  
+ Between People                2791.232       2149 1.299                     
+ Within Between Items          1760.869(a)    2    880.434     1073.870 .000 
+ People Residual Nonadditivity 27.455(b)      1    27.455      22.417   .000 
+                 Balance       5262.564       4297 1.225                     
+                 Total         5290.019       4298 1.231                     
+        Total                  7050.888       4300 1.640                     
+ Total                         9842.120       6449 1.526                     
+Grand Mean = 2.89
+a Kendall's coefficient of concordance W = .179.
+b Tukey's estimate of power to which observations must be raised to achieve additivity = 1.549.
+
+Hotelling's T-Squared Test
+
+ Hotelling's T-Squared F       df1 df2  Sig  
+ 1543.180              771.231 2   2148 .000 
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       2150.20 85.5  
+       Excluded(a) 365.90  14.5  
+       Total       2516.09 100.0 
+Weighted by the variable Weighting factor
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .052             3          
+
+ANOVA with Cochran's Test
+
+                      Sum of Squares df   Mean Square Cochran's Q Sig  
+ Between People       2791.486       2149 1.299                        
+ Within Between Items 1760.869       2    880.434     1073.894    .000 
+ People Residual      5290.500       4298 1.231                        
+        Total         7051.369       4300 1.640                        
+ Total                9842.856       6450 1.526                        
+Grand Mean = 2.89
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       2150.20 85.5  
+       Excluded(a) 365.90  14.5  
+       Total       2516.09 100.0 
+Weighted by the variable Weighting factor
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .052             3          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value df1      df2  Sig  
+ Single Measures  .018(b)        -.006       .043        1.055 2149.196 4298 .074 
+ Average Measures .052(c)        -.019       .120        1.055 2149.196 4298 .074 
+Two-way mixed effects model where people effects are random and measures effects are fixed.
+a Type C intraclass correlation coefficients using a consistency definition. The between-measure variance is excluded from the denominator variance.
+b The estimator is the same, whether the interaction effect is present or not.
+c This estimate is computed assuming the interaction effect is absent, because it is not estimable otherwise.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       2150.20 85.5  
+       Excluded(a) 365.90  14.5  
+       Total       2516.09 100.0 
+Weighted by the variable Weighting factor
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .052             3          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value df1      df2  Sig  
+ Single Measures  .014(b)        -.006       .034        1.055 2149.196 4298 .074 
+ Average Measures .040(c)        -.018       .095        1.055 2149.196 4298 .074 
+Two-way mixed effects model where people effects are random and measures effects are fixed.
+a Type A intraclass correlation coefficients using an absolute agreement definition.
+b The estimator is the same, whether the interaction effect is present or not.
+c This estimate is computed assuming the interaction effect is absent, because it is not estimable otherwise.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       2150.20 85.5  
+       Excluded(a) 365.90  14.5  
+       Total       2516.09 100.0 
+Weighted by the variable Weighting factor
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .052             3          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value df1      df2  Sig  
+ Single Measures  .018(b)        -.006       .043        1.055 2149.196 4298 .074 
+ Average Measures .052           -.019       .120        1.055 2149.196 4298 .074 
+Two-way random effects model where both people effects and measures effects are random.
+a Type C intraclass correlation coefficients using a consistency definition. The between-measure variance is excluded from the denominator variance.
+b The estimator is the same, whether the interaction effect is present or not.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       2150.20 85.5  
+       Excluded(a) 365.90  14.5  
+       Total       2516.09 100.0 
+Weighted by the variable Weighting factor
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .052             3          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass     95% Confidence Interval F Test with True Value 0 
+                  Correlation(a) Lower Bound Upper Bound Value df1      df2  Sig  
+ Single Measures  .014(b)        -.006       .034        1.055 2149.196 4298 .074 
+ Average Measures .040           -.018       .095        1.055 2149.196 4298 .074 
+Two-way random effects model where both people effects and measures effects are random.
+a Type A intraclass correlation coefficients using an absolute agreement definition.
+b The estimator is the same, whether the interaction effect is present or not.
+
+Reliability
+Scale: scale
+Case Processing Summary
+
+                   N       %     
+ Cases Valid       2150.20 85.5  
+       Excluded(a) 365.90  14.5  
+       Total       2516.09 100.0 
+Weighted by the variable Weighting factor
+a Listwise deletion based on all variables in the procedure.
+
+Reliability Statistics
+
+ Cronbach's Alpha N of Items 
+ .052             3          
+
+Intraclass Correlation Coefficient
+
+                  Intraclass  95% Confidence Interval F Test with True Value 0  
+                  Correlation Lower Bound Upper Bound Value df1      df2  Sig   
+ Single Measures  -.074       -.096       -.052       .792  2149.196 4300 1.000 
+ Average Measures -.262       -.358       -.173       .792  2149.196 4300 1.000 
+One-way random effects model where people effects are random.
+

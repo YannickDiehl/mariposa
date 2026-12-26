@@ -1,0 +1,549 @@
+﻿=== CORRELATIONS UNWEIGHTED ===
+
+Correlations
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav
+Descriptive Statistics
+
+                                                 Mean      Std. Deviation N    
+ Age in years                                    50.5496   16.97602       2500 
+ Monthly household income (EUR)                  3753.9341 1432.80161     2186 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 3.63      1.153          2421 
+ Trust in science (1=none, 5=complete)           3.64      1.028          2398 
+
+Correlations
+
+                                                    Age in years Monthly household income (EUR) Life satisfaction (1=dissatisfied, 5=satisfied) Trust in science (1=none, 5=complete) 
+ Age in years     Pearson Correlation               1            -.007                          -.029                                           .001                                  
+                  Sig. (2-tailed)                                .761                           .158                                            .978                                  
+                  Sum of Squares and Cross-products 720174.850   -346226.349                    -1362.093                                       23.269                                
+                  Covariance                        288.185      -158.456                       -.563                                           .010                                  
+                  N                                 2500         2186                           2421                                            2398                                  
+ Monthly          Pearson Correlation               -.007        1                              .448(***)                                       -.020                                 
+ household income Sig. (2-tailed)                   .761                                        .000                                            .361                                  
+ (EUR)            Sum of Squares and Cross-products -346226.349  4485631166.515                 1555985.343                                     -61619.638                            
+                  Covariance                        -158.456     2052920.442                    736.038                                         -29.385                               
+                  N                                 2186         2186                           2115                                            2098                                  
+ Life             Pearson Correlation               -.029        .448(***)                      1                                               -.014                                 
+ satisfaction     Sig. (2-tailed)                   .158         .000                                                                           .492                                  
+ (1=dissatisfied, Sum of Squares and Cross-products -1362.093    1555985.343                    3217.428                                        -39.033                               
+ 5=satisfied)     Covariance                        -.563        736.038                        1.330                                           -.017                                 
+                  N                                 2421         2115                           2421                                            2321                                  
+ Trust in science Pearson Correlation               .001         -.020                          -.014                                           1                                     
+ (1=none,         Sig. (2-tailed)                   .978         .361                           .492                                                                                  
+ 5=complete)      Sum of Squares and Cross-products 23.269       -61619.638                     -39.033                                         2531.576                              
+                  Covariance                        .010         -29.385                        -.017                                           1.056                                 
+                  N                                 2398         2098                           2321                                            2398                                  
+*** Correlation is significant at the 0.001 level (2-tailed).
+
+Confidence Intervals
+
+                                                                                         Pearson     Sig.       95% Confidence Intervals (2-tailed)(a) 
+                                                                                         Correlation (2-tailed) Lower                            Upper 
+ Age in years - Monthly household income (EUR)                                           -.007       .761       -.048                            .035  
+ Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.029       .158       -.068                            .011  
+ Age in years - Trust in science (1=none, 5=complete)                                    .001        .978       -.039                            .041  
+ Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .448        .000       .413                             .482  
+ Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  -.020       .361       -.063                            .023  
+ Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) -.014       .492       -.055                            .026  
+a Estimation is based on Fisher's r-to-z transformation.
+
+Correlations
+Correlations(a)
+
+                                                   Age in years Monthly household income (EUR) Life satisfaction (1=dissatisfied, 5=satisfied) Trust in science (1=none, 5=complete) 
+ Age in years                  Pearson Correlation 1            -.004                          -.006                                           -.004                                 
+                               Sig. (1-tailed)                  .427                           .395                                            .437                                  
+ Monthly household income      Pearson Correlation -.004        1                              .440(***)                                       -.027                                 
+ (EUR)                         Sig. (1-tailed)     .427                                        .000                                            .114                                  
+ Life satisfaction             Pearson Correlation -.006        .440(***)                      1                                               -.014                                 
+ (1=dissatisfied, 5=satisfied) Sig. (1-tailed)     .395         .000                                                                           .269                                  
+ Trust in science (1=none,     Pearson Correlation -.004        -.027                          -.014                                           1                                     
+ 5=complete)                   Sig. (1-tailed)     .437         .114                           .269                                                                                  
+a Listwise N=2029
+*** Correlation is significant at the 0.001 level (1-tailed).
+
+Nonparametric Correlations
+Correlations
+
+                                                      Age in years Monthly household income (EUR) Life satisfaction (1=dissatisfied, 5=satisfied) Trust in science (1=none, 5=complete) 
+ Kendall's  Age in years      Correlation Coefficient 1.000        .002                           -.018                                           -.004                                 
+ tau_b                        Sig. (2-tailed)         .            .867                           .232                                            .784                                  
+                              N                       2500         2186                           2421                                            2398                                  
+            Monthly household Correlation Coefficient .002         1.000                          .353(***)                                       -.010                                 
+            income (EUR)      Sig. (2-tailed)         .867         .                              .000                                            .539                                  
+                              N                       2186         2186                           2115                                            2098                                  
+            Life satisfaction Correlation Coefficient -.018        .353(***)                      1.000                                           -.012                                 
+            (1=dissatisfied,  Sig. (2-tailed)         .232         .000                           .                                               .479                                  
+            5=satisfied)      N                       2421         2115                           2421                                            2321                                  
+            Trust in science  Correlation Coefficient -.004        -.010                          -.012                                           1.000                                 
+            (1=none,          Sig. (2-tailed)         .784         .539                           .479                                            .                                     
+            5=complete)       N                       2398         2098                           2321                                            2398                                  
+ Spearman's Age in years      Correlation Coefficient 1.000        .003                           -.024                                           -.006                                 
+ rho                          Sig. (2-tailed)         .            .870                           .238                                            .781                                  
+                              N                       2500         2186                           2421                                            2398                                  
+            Monthly household Correlation Coefficient .003         1.000                          .464(***)                                       -.013                                 
+            income (EUR)      Sig. (2-tailed)         .870         .                              .000                                            .543                                  
+                              N                       2186         2186                           2115                                            2098                                  
+            Life satisfaction Correlation Coefficient -.024        .464(***)                      1.000                                           -.015                                 
+            (1=dissatisfied,  Sig. (2-tailed)         .238         .000                           .                                               .478                                  
+            5=satisfied)      N                       2421         2115                           2421                                            2321                                  
+            Trust in science  Correlation Coefficient -.006        -.013                          -.015                                           1.000                                 
+            (1=none,          Sig. (2-tailed)         .781         .543                           .478                                            .                                     
+            5=complete)       N                       2398         2098                           2321                                            2398                                  
+*** Correlation is significant at the 0.001 level (2-tailed).
+
+Confidence Intervals of Kendall's tau_b
+
+                                                                                         Kendall's Significance(2-tailed) 95% Confidence Intervals (2-tailed)(a) 
+                                                                                         tau_b                            Lower                            Upper 
+ Age in years - Monthly household income (EUR)                                           .002      .867                   -.025                            .030  
+ Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.018     .232                   -.045                            .008  
+ Age in years - Trust in science (1=none, 5=complete)                                    -.004     .784                   -.031                            .022  
+ Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .353      .000                   .328                             .377  
+ Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  -.010     .539                   -.038                            .018  
+ Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) -.012     .479                   -.039                            .015  
+a Estimation is based on Fisher's r-to-z transformation.
+
+Confidence Intervals of Spearman's rho
+
+                                                                                         Spearman's Significance(2-tailed) 95% Confidence Intervals (2-tailed)(a,b) 
+                                                                                         rho                               Lower                              Upper 
+ Age in years - Monthly household income (EUR)                                           .003       .870                   -.040                              .047  
+ Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.024      .238                   -.065                              .017  
+ Age in years - Trust in science (1=none, 5=complete)                                    -.006      .781                   -.047                              .036  
+ Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .464       .000                   .429                               .498  
+ Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  -.013      .543                   -.057                              .031  
+ Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) -.015      .478                   -.057                              .027  
+a Estimation is based on Fisher's r-to-z transformation.
+b Estimation of standard error is based on the formula proposed by Fieller, Hartley, and Pearson.
+
+=== CORRELATIONS WEIGHTED sampling_weight ===
+
+Correlations
+Descriptive Statistics
+
+                                                 Mean      Std. Deviation N    
+ Age in years                                    50.5144   17.08382       2516 
+ Monthly household income (EUR)                  3743.0994 1423.96558     2201 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 3.62      1.152          2437 
+ Trust in science (1=none, 5=complete)           3.64      1.027          2414 
+
+Correlations
+
+                                                    Age in years Monthly household income (EUR) Life satisfaction (1=dissatisfied, 5=satisfied) Trust in science (1=none, 5=complete) 
+ Age in years     Pearson Correlation               1            -.005                          -.029                                           .003                                  
+                  Sig. (2-tailed)                                .828                           .150                                            .902                                  
+                  Sum of Squares and Cross-products 734047.147   -248325.775                    -1401.846                                       105.958                               
+                  Covariance                        291.857      -112.878                       -.576                                           .044                                  
+                  N                                 2516         2201                           2437                                            2414                                  
+ Monthly          Pearson Correlation               -.005        1                              .450(***)                                       -.024                                 
+ household income Sig. (2-tailed)                   .828                                        .000                                            .270                                  
+ (EUR)            Sum of Squares and Cross-products -248325.775  4460768768.296                 1564266.356                                     -74189.535                            
+                  Covariance                        -112.878     2027677.966                    734.805                                         -35.137                               
+                  N                                 2201         2201                           2130                                            2112                                  
+ Life             Pearson Correlation               -.029        .450(***)                      1                                               -.019                                 
+ satisfaction     Sig. (2-tailed)                   .150         .000                                                                           .371                                  
+ (1=dissatisfied, Sum of Squares and Cross-products -1401.846    1564266.356                    3233.149                                        -50.998                               
+ 5=satisfied)     Covariance                        -.576        734.805                        1.327                                           -.022                                 
+                  N                                 2437         2130                           2437                                            2336                                  
+ Trust in science Pearson Correlation               .003         -.024                          -.019                                           1                                     
+ (1=none,         Sig. (2-tailed)                   .902         .270                           .371                                                                                  
+ 5=complete)      Sum of Squares and Cross-products 105.958      -74189.535                     -50.998                                         2545.183                              
+                  Covariance                        .044         -35.137                        -.022                                           1.055                                 
+                  N                                 2414         2112                           2336                                            2414                                  
+*** Correlation is significant at the 0.001 level (2-tailed).
+
+Confidence Intervals
+
+                                                                                         Pearson     Sig.       95% Confidence Intervals (2-tailed)(a) 
+                                                                                         Correlation (2-tailed) Lower                            Upper 
+ Age in years - Monthly household income (EUR)                                           -.005       .828       -.046                            .037  
+ Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.029       .150       -.069                            .011  
+ Age in years - Trust in science (1=none, 5=complete)                                    .003        .902       -.037                            .042  
+ Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .450        .000       .416                             .483  
+ Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  -.024       .270       -.067                            .019  
+ Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) -.019       .371       -.059                            .022  
+a Estimation is based on Fisher's r-to-z transformation.
+
+Correlations
+Correlations(a)
+
+                                                   Age in years Monthly household income (EUR) Life satisfaction (1=dissatisfied, 5=satisfied) Trust in science (1=none, 5=complete) 
+ Age in years                  Pearson Correlation 1            -.002                          -.006                                           -.002                                 
+                               Sig. (1-tailed)                  .467                           .392                                            .458                                  
+ Monthly household income      Pearson Correlation -.002        1                              .442(***)                                       -.030                                 
+ (EUR)                         Sig. (1-tailed)     .467                                        .000                                            .086                                  
+ Life satisfaction             Pearson Correlation -.006        .442(***)                      1                                               -.018                                 
+ (1=dissatisfied, 5=satisfied) Sig. (1-tailed)     .392         .000                                                                           .203                                  
+ Trust in science (1=none,     Pearson Correlation -.002        -.030                          -.018                                           1                                     
+ 5=complete)                   Sig. (1-tailed)     .458         .086                           .203                                                                                  
+a Listwise N=2043
+*** Correlation is significant at the 0.001 level (1-tailed).
+
+Nonparametric Correlations
+Correlations
+
+                                                      Age in years Monthly household income (EUR) Life satisfaction (1=dissatisfied, 5=satisfied) Trust in science (1=none, 5=complete) 
+ Kendall's  Age in years      Correlation Coefficient 1.000        .002                           -.018                                           -.004                                 
+ tau_b                        Sig. (2-tailed)         .            .867                           .232                                            .784                                  
+                              N                       2500         2186                           2421                                            2398                                  
+            Monthly household Correlation Coefficient .002         1.000                          .353(***)                                       -.010                                 
+            income (EUR)      Sig. (2-tailed)         .867         .                              .000                                            .539                                  
+                              N                       2186         2186                           2115                                            2098                                  
+            Life satisfaction Correlation Coefficient -.018        .353(***)                      1.000                                           -.012                                 
+            (1=dissatisfied,  Sig. (2-tailed)         .232         .000                           .                                               .479                                  
+            5=satisfied)      N                       2421         2115                           2421                                            2321                                  
+            Trust in science  Correlation Coefficient -.004        -.010                          -.012                                           1.000                                 
+            (1=none,          Sig. (2-tailed)         .784         .539                           .479                                            .                                     
+            5=complete)       N                       2398         2098                           2321                                            2398                                  
+ Spearman's Age in years      Correlation Coefficient 1.000        .003                           -.024                                           -.006                                 
+ rho                          Sig. (2-tailed)         .            .870                           .238                                            .781                                  
+                              N                       2500         2186                           2421                                            2398                                  
+            Monthly household Correlation Coefficient .003         1.000                          .464(***)                                       -.013                                 
+            income (EUR)      Sig. (2-tailed)         .870         .                              .000                                            .543                                  
+                              N                       2186         2186                           2115                                            2098                                  
+            Life satisfaction Correlation Coefficient -.024        .464(***)                      1.000                                           -.015                                 
+            (1=dissatisfied,  Sig. (2-tailed)         .238         .000                           .                                               .478                                  
+            5=satisfied)      N                       2421         2115                           2421                                            2321                                  
+            Trust in science  Correlation Coefficient -.006        -.013                          -.015                                           1.000                                 
+            (1=none,          Sig. (2-tailed)         .781         .543                           .478                                            .                                     
+            5=complete)       N                       2398         2098                           2321                                            2398                                  
+*** Correlation is significant at the 0.001 level (2-tailed).
+
+Confidence Intervals of Kendall's tau_b
+
+                                                                                         Kendall's Significance(2-tailed) 95% Confidence Intervals (2-tailed)(a) 
+                                                                                         tau_b                            Lower                            Upper 
+ Age in years - Monthly household income (EUR)                                           .002      .867                   -.025                            .030  
+ Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.018     .232                   -.045                            .008  
+ Age in years - Trust in science (1=none, 5=complete)                                    -.004     .784                   -.031                            .022  
+ Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .353      .000                   .328                             .377  
+ Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  -.010     .539                   -.038                            .018  
+ Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) -.012     .479                   -.039                            .015  
+a Estimation is based on Fisher's r-to-z transformation.
+
+Confidence Intervals of Spearman's rho
+
+                                                                                         Spearman's Significance(2-tailed) 95% Confidence Intervals (2-tailed)(a,b) 
+                                                                                         rho                               Lower                              Upper 
+ Age in years - Monthly household income (EUR)                                           .003       .870                   -.040                              .047  
+ Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.024      .238                   -.065                              .017  
+ Age in years - Trust in science (1=none, 5=complete)                                    -.006      .781                   -.047                              .036  
+ Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .464       .000                   .429                               .498  
+ Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  -.013      .543                   -.057                              .031  
+ Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) -.015      .478                   -.057                              .027  
+a Estimation is based on Fisher's r-to-z transformation.
+b Estimation of standard error is based on the formula proposed by Fieller, Hartley, and Pearson.
+
+=== CORRELATIONS WEIGHTED w_wide ===
+
+Correlations
+Descriptive Statistics
+
+                                                 Mean      Std. Deviation N    
+ Age in years                                    50.5240   16.92953       4250 
+ Monthly household income (EUR)                  3771.0289 1444.53811     3723 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 3.62      1.155          4114 
+ Trust in science (1=none, 5=complete)           3.64      1.028          4085 
+
+Correlations
+
+                                                    Age in years Monthly household income (EUR) Life satisfaction (1=dissatisfied, 5=satisfied) Trust in science (1=none, 5=complete) 
+ Age in years     Pearson Correlation               1            -.007                          -.017                                           .022                                  
+                  Sig. (2-tailed)                                .671                           .266                                            .162                                  
+                  Sum of Squares and Cross-products 1217801.257  -632833.251                    -1396.440                                       1553.272                              
+                  Covariance                        286.609      -170.048                       -.340                                           .380                                  
+                  N                                 4250         3723                           4114                                            4085                                  
+ Monthly          Pearson Correlation               -.007        1                              .449(***)                                       -.027                                 
+ household income Sig. (2-tailed)                   .671                                        .000                                            .104                                  
+ (EUR)            Sum of Squares and Cross-products -632833.251  7765618109.396                 2675085.569                                     -144712.814                           
+                  Covariance                        -170.048     2086690.342                    743.937                                         -40.412                               
+                  N                                 3723         3723                           3597                                            3582                                  
+ Life             Pearson Correlation               -.017        .449(***)                      1                                               .001                                  
+ satisfaction     Sig. (2-tailed)                   .266         .000                                                                           .961                                  
+ (1=dissatisfied, Sum of Squares and Cross-products -1396.440    2675085.569                    5487.511                                        3.608                                 
+ 5=satisfied)     Covariance                        -.340        743.937                        1.334                                           .001                                  
+                  N                                 4114         3597                           4114                                            3952                                  
+ Trust in science Pearson Correlation               .022         -.027                          .001                                            1                                     
+ (1=none,         Sig. (2-tailed)                   .162         .104                           .961                                                                                  
+ 5=complete)      Sum of Squares and Cross-products 1553.272     -144712.814                    3.608                                           4319.447                              
+                  Covariance                        .380         -40.412                        .001                                            1.058                                 
+                  N                                 4085         3582                           3952                                            4085                                  
+*** Correlation is significant at the 0.001 level (2-tailed).
+
+Confidence Intervals
+
+                                                                                         Pearson     Sig.       95% Confidence Intervals (2-tailed)(a) 
+                                                                                         Correlation (2-tailed) Lower                            Upper 
+ Age in years - Monthly household income (EUR)                                           -.007       .671       -.039                            .025  
+ Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.017       .266       -.048                            .013  
+ Age in years - Trust in science (1=none, 5=complete)                                    .022        .162       -.009                            .053  
+ Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .449        .000       .422                             .474  
+ Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  -.027       .104       -.060                            .006  
+ Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) .001        .961       -.030                            .032  
+a Estimation is based on Fisher's r-to-z transformation.
+
+Correlations
+Correlations(a)
+
+                                                   Age in years Monthly household income (EUR) Life satisfaction (1=dissatisfied, 5=satisfied) Trust in science (1=none, 5=complete) 
+ Age in years                  Pearson Correlation 1            -.006                          .001                                            .014                                  
+                               Sig. (1-tailed)                  .357                           .469                                            .202                                  
+ Monthly household income      Pearson Correlation -.006        1                              .439(***)                                       -.037(*)                              
+ (EUR)                         Sig. (1-tailed)     .357                                        .000                                            .015                                  
+ Life satisfaction             Pearson Correlation .001         .439(***)                      1                                               .002                                  
+ (1=dissatisfied, 5=satisfied) Sig. (1-tailed)     .469         .000                                                                           .461                                  
+ Trust in science (1=none,     Pearson Correlation .014         -.037(*)                       .002                                            1                                     
+ 5=complete)                   Sig. (1-tailed)     .202         .015                           .461                                                                                  
+a Listwise N=3459
+* Correlation is significant at the 0.05 level (1-tailed).
+*** Correlation is significant at the 0.001 level (1-tailed).
+
+Nonparametric Correlations
+Correlations
+
+                                                      Age in years Monthly household income (EUR) Life satisfaction (1=dissatisfied, 5=satisfied) Trust in science (1=none, 5=complete) 
+ Kendall's  Age in years      Correlation Coefficient 1.000        .005                           -.010                                           .015                                  
+ tau_b                        Sig. (2-tailed)         .            .681                           .385                                            .200                                  
+                              N                       4250         3720                           4116                                            4090                                  
+            Monthly household Correlation Coefficient .005         1.000                          .353(***)                                       -.008                                 
+            income (EUR)      Sig. (2-tailed)         .681         .                              .000                                            .505                                  
+                              N                       3720         3720                           3596                                            3583                                  
+            Life satisfaction Correlation Coefficient -.010        .353(***)                      1.000                                           .005                                  
+            (1=dissatisfied,  Sig. (2-tailed)         .385         .000                           .                                               .713                                  
+            5=satisfied)      N                       4116         3596                           4116                                            3959                                  
+            Trust in science  Correlation Coefficient .015         -.008                          .005                                            1.000                                 
+            (1=none,          Sig. (2-tailed)         .200         .505                           .713                                            .                                     
+            5=complete)       N                       4090         3583                           3959                                            4090                                  
+ Spearman's Age in years      Correlation Coefficient 1.000        .007                           -.013                                           .020                                  
+ rho                          Sig. (2-tailed)         .            .678                           .399                                            .202                                  
+                              N                       4250         3720                           4116                                            4090                                  
+            Monthly household Correlation Coefficient .007         1.000                          .465(***)                                       -.011                                 
+            income (EUR)      Sig. (2-tailed)         .678         .                              .000                                            .519                                  
+                              N                       3720         3720                           3596                                            3583                                  
+            Life satisfaction Correlation Coefficient -.013        .465(***)                      1.000                                           .006                                  
+            (1=dissatisfied,  Sig. (2-tailed)         .399         .000                           .                                               .716                                  
+            5=satisfied)      N                       4116         3596                           4116                                            3959                                  
+            Trust in science  Correlation Coefficient .020         -.011                          .006                                            1.000                                 
+            (1=none,          Sig. (2-tailed)         .202         .519                           .716                                            .                                     
+            5=complete)       N                       4090         3583                           3959                                            4090                                  
+*** Correlation is significant at the 0.001 level (2-tailed).
+
+Confidence Intervals of Kendall's tau_b
+
+                                                                                         Kendall's Significance(2-tailed) 95% Confidence Intervals (2-tailed)(a) 
+                                                                                         tau_b                            Lower                            Upper 
+ Age in years - Monthly household income (EUR)                                           .005      .681                   -.017                            .026  
+ Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.010     .385                   -.030                            .010  
+ Age in years - Trust in science (1=none, 5=complete)                                    .015      .200                   -.005                            .035  
+ Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .353      .000                   .334                             .372  
+ Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  -.008     .505                   -.030                            .013  
+ Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) .005      .713                   -.016                            .025  
+a Estimation is based on Fisher's r-to-z transformation.
+
+Confidence Intervals of Spearman's rho
+
+                                                                                         Spearman's Significance(2-tailed) 95% Confidence Intervals (2-tailed)(a,b) 
+                                                                                         rho                               Lower                              Upper 
+ Age in years - Monthly household income (EUR)                                           .007       .678                   -.026                              .040  
+ Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.013      .399                   -.045                              .018  
+ Age in years - Trust in science (1=none, 5=complete)                                    .020       .202                   -.012                              .051  
+ Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .465       .000                   .438                               .491  
+ Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  -.011      .519                   -.044                              .023  
+ Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) .006       .716                   -.026                              .038  
+a Estimation is based on Fisher's r-to-z transformation.
+b Estimation of standard error is based on the formula proposed by Fieller, Hartley, and Pearson.
+
+=== CORRELATIONS GROUPED region UNWEIGHTED ===
+
+Correlations
+Descriptive Statistics
+
+ Region (East/West)                                                 Mean      Std. Deviation N    
+ East               Age in years                                    51.8680   17.42028       485  
+                    Monthly household income (EUR)                  3752.4476 1386.87938     429  
+                    Life satisfaction (1=dissatisfied, 5=satisfied) 3.62      1.207          465  
+                    Trust in science (1=none, 5=complete)           3.65      1.005          469  
+ West               Age in years                                    50.2323   16.85635       2015 
+                    Monthly household income (EUR)                  3754.2971 1444.17770     1757 
+                    Life satisfaction (1=dissatisfied, 5=satisfied) 3.63      1.140          1956 
+                    Trust in science (1=none, 5=complete)           3.64      1.033          1929 
+
+Correlations
+
+ Region (East/West)                                                    Age in years Monthly household income (EUR) Life satisfaction (1=dissatisfied, 5=satisfied) Trust in science (1=none, 5=complete) 
+ East               Age in years     Pearson Correlation               1            .039                           -.043                                           -.016                                 
+                                     Sig. (2-tailed)                                .415                           .350                                            .735                                  
+                                     Sum of Squares and Cross-products 146877.555   406718.182                     -424.174                                        -127.840                              
+                                     Covariance                        303.466      950.276                        -.914                                           -.273                                 
+                                     N                                 485          429                            465                                             469                                   
+                    Monthly          Pearson Correlation               .039         1                              .448(***)                                       .024                                  
+                    household income Sig. (2-tailed)                   .415                                        .000                                            .633                                  
+                    (EUR)            Sum of Squares and Cross-products 406718.182   823229930.070                  306939.268                                      13360.241                             
+                                     Covariance                        950.276      1923434.416                    750.463                                         32.271                                
+                                     N                                 429          429                            410                                             415                                   
+                    Life             Pearson Correlation               -.043        .448(***)                      1                                               -.043                                 
+                    satisfaction     Sig. (2-tailed)                   .350         .000                                                                           .367                                  
+                    (1=dissatisfied, Sum of Squares and Cross-products -424.174     306939.268                     675.626                                         -23.316                               
+                    5=satisfied)     Covariance                        -.914        750.463                        1.456                                           -.052                                 
+                                     N                                 465          410                            465                                             449                                   
+                    Trust in science Pearson Correlation               -.016        .024                           -.043                                           1                                     
+                    (1=none,         Sig. (2-tailed)                   .735         .633                           .367                                                                                  
+                    5=complete)      Sum of Squares and Cross-products -127.840     13360.241                      -23.316                                         472.350                               
+                                     Covariance                        -.273        32.271                         -.052                                           1.009                                 
+                                     N                                 469          415                            449                                             469                                   
+ West               Age in years     Pearson Correlation               1            -.018                          -.025                                           .004                                  
+                                     Sig. (2-tailed)                                .462                           .274                                            .852                                  
+                                     Sum of Squares and Cross-products 572251.303   -751981.844                    -931.247                                        142.976                               
+                                     Covariance                        284.137      -428.236                       -.476                                           .074                                  
+                                     N                                 2015         1757                           1956                                            1929                                  
+                    Monthly          Pearson Correlation               -.018        1                              .449(***)                                       -.030                                 
+                    household income Sig. (2-tailed)                   .462                                        .000                                            .223                                  
+                    (EUR)            Sum of Squares and Cross-products -751981.844  3662400056.916                 1249052.610                                     -74932.561                            
+                                     Covariance                        -428.236     2085649.235                    733.012                                         -44.550                               
+                                     N                                 1757         1757                           1705                                            1683                                  
+                    Life             Pearson Correlation               -.025        .449(***)                      1                                               -.007                                 
+                    satisfaction     Sig. (2-tailed)                   .274         .000                                                                           .756                                  
+                    (1=dissatisfied, Sum of Squares and Cross-products -931.247     1249052.610                    2541.756                                        -15.709                               
+                    5=satisfied)     Covariance                        -.476        733.012                        1.300                                           -.008                                 
+                                     N                                 1956         1705                           1956                                            1872                                  
+                    Trust in science Pearson Correlation               .004         -.030                          -.007                                           1                                     
+                    (1=none,         Sig. (2-tailed)                   .852         .223                           .756                                                                                  
+                    5=complete)      Sum of Squares and Cross-products 142.976      -74932.561                     -15.709                                         2059.155                              
+                                     Covariance                        .074         -44.550                        -.008                                           1.068                                 
+                                     N                                 1929         1683                           1872                                            1929                                  
+*** Correlation is significant at the 0.001 level (2-tailed).
+
+Confidence Intervals
+
+ Region                                                                                              Pearson     Sig.       95% Confidence Intervals (2-tailed)(a) 
+ (East/West)                                                                                         Correlation (2-tailed) Lower                            Upper 
+ East        Age in years - Monthly household income (EUR)                                           .039        .415       -.055                            .134  
+             Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.043       .350       -.134                            .048  
+             Age in years - Trust in science (1=none, 5=complete)                                    -.016       .735       -.106                            .075  
+             Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .448        .000       .367                             .522  
+             Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  .024        .633       -.073                            .120  
+             Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) -.043       .367       -.135                            .050  
+ West        Age in years - Monthly household income (EUR)                                           -.018       .462       -.064                            .029  
+             Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.025       .274       -.069                            .020  
+             Age in years - Trust in science (1=none, 5=complete)                                    .004        .852       -.040                            .049  
+             Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .449        .000       .410                             .486  
+             Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  -.030       .223       -.077                            .018  
+             Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) -.007       .756       -.052                            .038  
+a Estimation is based on Fisher's r-to-z transformation.
+
+Correlations
+Correlations(a,b)
+
+ Region (East/West)                                                   Age in years Monthly household income (EUR) Life satisfaction (1=dissatisfied, 5=satisfied) Trust in science (1=none, 5=complete) 
+ East               Age in years                  Pearson Correlation 1            .048                           -.038                                           -.042                                 
+                                                  Sig. (1-tailed)                  .170                           .228                                            .201                                  
+                    Monthly household income      Pearson Correlation .048         1                              .440(***)                                       .019                                  
+                    (EUR)                         Sig. (1-tailed)     .170                                        .000                                            .354                                  
+                    Life satisfaction             Pearson Correlation -.038        .440(***)                      1                                               -.021                                 
+                    (1=dissatisfied, 5=satisfied) Sig. (1-tailed)     .228         .000                                                                           .340                                  
+                    Trust in science (1=none,     Pearson Correlation -.042        .019                           -.021                                           1                                     
+                    5=complete)                   Sig. (1-tailed)     .201         .354                           .340                                                                                  
+ West               Age in years                  Pearson Correlation 1            -.017                          .003                                            .005                                  
+                                                  Sig. (1-tailed)                  .250                           .457                                            .419                                  
+                    Monthly household income      Pearson Correlation -.017        1                              .441(***)                                       -.037                                 
+                    (EUR)                         Sig. (1-tailed)     .250                                        .000                                            .067                                  
+                    Life satisfaction             Pearson Correlation .003         .441(***)                      1                                               -.012                                 
+                    (1=dissatisfied, 5=satisfied) Sig. (1-tailed)     .457         .000                                                                           .316                                  
+                    Trust in science (1=none,     Pearson Correlation .005         -.037                          -.012                                           1                                     
+                    5=complete)                   Sig. (1-tailed)     .419         .067                           .316                                                                                  
+a Region (East/West)=East,:Listwise N=396
+b Region (East/West)=West,:Listwise N=1633
+*** Correlation is significant at the 0.001 level (1-tailed).
+
+Nonparametric Correlations
+Correlations
+
+ Region (East/West)                                                      Age in years Monthly household income (EUR) Life satisfaction (1=dissatisfied, 5=satisfied) Trust in science (1=none, 5=complete) 
+ East               Kendall's  Age in years      Correlation Coefficient 1.000        .040                           -.030                                           -.015                                 
+                    tau_b                        Sig. (2-tailed)         .            .227                           .380                                            .677                                  
+                                                 N                       485          429                            465                                             469                                   
+                               Monthly household Correlation Coefficient .040         1.000                          .338(***)                                       .034                                  
+                               income (EUR)      Sig. (2-tailed)         .227         .                              .000                                            .365                                  
+                                                 N                       429          429                            410                                             415                                   
+                               Life satisfaction Correlation Coefficient -.030        .338(***)                      1.000                                           -.026                                 
+                               (1=dissatisfied,  Sig. (2-tailed)         .380         .000                           .                                               .501                                  
+                               5=satisfied)      N                       465          410                            465                                             449                                   
+                               Trust in science  Correlation Coefficient -.015        .034                           -.026                                           1.000                                 
+                               (1=none,          Sig. (2-tailed)         .677         .365                           .501                                            .                                     
+                               5=complete)       N                       469          415                            449                                             469                                   
+                    Spearman's Age in years      Correlation Coefficient 1.000        .058                           -.040                                           -.020                                 
+                    rho                          Sig. (2-tailed)         .            .234                           .391                                            .664                                  
+                                                 N                       485          429                            465                                             469                                   
+                               Monthly household Correlation Coefficient .058         1.000                          .440(***)                                       .045                                  
+                               income (EUR)      Sig. (2-tailed)         .234         .                              .000                                            .363                                  
+                                                 N                       429          429                            410                                             415                                   
+                               Life satisfaction Correlation Coefficient -.040        .440(***)                      1.000                                           -.032                                 
+                               (1=dissatisfied,  Sig. (2-tailed)         .391         .000                           .                                               .502                                  
+                               5=satisfied)      N                       465          410                            465                                             449                                   
+                               Trust in science  Correlation Coefficient -.020        .045                           -.032                                           1.000                                 
+                               (1=none,          Sig. (2-tailed)         .664         .363                           .502                                            .                                     
+                               5=complete)       N                       469          415                            449                                             469                                   
+ West               Kendall's  Age in years      Correlation Coefficient 1.000        -.006                          -.015                                           -.002                                 
+                    tau_b                        Sig. (2-tailed)         .            .726                           .377                                            .888                                  
+                                                 N                       2015         1757                           1956                                            1929                                  
+                               Monthly household Correlation Coefficient -.006        1.000                          .357(***)                                       -.020                                 
+                               income (EUR)      Sig. (2-tailed)         .726         .                              .000                                            .269                                  
+                                                 N                       1757         1757                           1705                                            1683                                  
+                               Life satisfaction Correlation Coefficient -.015        .357(***)                      1.000                                           -.009                                 
+                               (1=dissatisfied,  Sig. (2-tailed)         .377         .000                           .                                               .657                                  
+                               5=satisfied)      N                       1956         1705                           1956                                            1872                                  
+                               Trust in science  Correlation Coefficient -.002        -.020                          -.009                                           1.000                                 
+                               (1=none,          Sig. (2-tailed)         .888         .269                           .657                                            .                                     
+                               5=complete)       N                       1929         1683                           1872                                            1929                                  
+                    Spearman's Age in years      Correlation Coefficient 1.000        -.008                          -.020                                           -.003                                 
+                    rho                          Sig. (2-tailed)         .            .725                           .382                                            .886                                  
+                                                 N                       2015         1757                           1956                                            1929                                  
+                               Monthly household Correlation Coefficient -.008        1.000                          .470(***)                                       -.027                                 
+                               income (EUR)      Sig. (2-tailed)         .725         .                              .000                                            .272                                  
+                                                 N                       1757         1757                           1705                                            1683                                  
+                               Life satisfaction Correlation Coefficient -.020        .470(***)                      1.000                                           -.010                                 
+                               (1=dissatisfied,  Sig. (2-tailed)         .382         .000                           .                                               .655                                  
+                               5=satisfied)      N                       1956         1705                           1956                                            1872                                  
+                               Trust in science  Correlation Coefficient -.003        -.027                          -.010                                           1.000                                 
+                               (1=none,          Sig. (2-tailed)         .886         .272                           .655                                            .                                     
+                               5=complete)       N                       1929         1683                           1872                                            1929                                  
+*** Correlation is significant at the 0.001 level (2-tailed).
+
+Confidence Intervals of Kendall's tau_b
+
+ Region                                                                                              Kendall's Significance(2-tailed) 95% Confidence Intervals (2-tailed)(a) 
+ (East/West)                                                                                         tau_b                            Lower                            Upper 
+ East        Age in years - Monthly household income (EUR)                                           .040      .227                   -.023                            .102  
+             Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.030     .380                   -.091                            .030  
+             Age in years - Trust in science (1=none, 5=complete)                                    -.015     .677                   -.075                            .045  
+             Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .338      .000                   .279                             .393  
+             Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  .034      .365                   -.030                            .097  
+             Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) -.026     .501                   -.088                            .035  
+ West        Age in years - Monthly household income (EUR)                                           -.006     .726                   -.037                            .025  
+             Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.015     .377                   -.044                            .014  
+             Age in years - Trust in science (1=none, 5=complete)                                    -.002     .888                   -.032                            .027  
+             Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .357      .000                   .330                             .385  
+             Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  -.020     .269                   -.052                            .011  
+             Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) -.009     .657                   -.039                            .021  
+a Estimation is based on Fisher's r-to-z transformation.
+
+Confidence Intervals of Spearman's rho
+
+ Region                                                                                              Spearman's Significance(2-tailed) 95% Confidence Intervals (2-tailed)(a,b) 
+ (East/West)                                                                                         rho                               Lower                              Upper 
+ East        Age in years - Monthly household income (EUR)                                           .058       .234                   -.040                              .154  
+             Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.040      .391                   -.133                              .054  
+             Age in years - Trust in science (1=none, 5=complete)                                    -.020      .664                   -.113                              .073  
+             Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .440       .000                   .356                               .517  
+             Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  .045       .363                   -.055                              .143  
+             Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) -.032      .502                   -.127                              .064  
+ West        Age in years - Monthly household income (EUR)                                           -.008      .725                   -.057                              .040  
+             Age in years - Life satisfaction (1=dissatisfied, 5=satisfied)                          -.020      .382                   -.065                              .026  
+             Age in years - Trust in science (1=none, 5=complete)                                    -.003      .886                   -.049                              .043  
+             Monthly household income (EUR) - Life satisfaction (1=dissatisfied, 5=satisfied)        .470       .000                   .431                               .507  
+             Monthly household income (EUR) - Trust in science (1=none, 5=complete)                  -.027      .272                   -.076                              .022  
+             Life satisfaction (1=dissatisfied, 5=satisfied) - Trust in science (1=none, 5=complete) -.010      .655                   -.057                              .036  
+a Estimation is based on Fisher's r-to-z transformation.
+b Estimation of standard error is based on the formula proposed by Fieller, Hartley, and Pearson.
+

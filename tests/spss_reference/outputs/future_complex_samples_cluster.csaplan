@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<SPSSComplexSamples version="1.0">
+	<Header copyright="Copyright (c) IBM Corp., 2012. All Rights Reserved."/>
+	<AnalysisDesign SRSestimator="wor" numberOfStages="1">
+		<AnalysisStage estimationMethod="wr" stageNumber="1">
+			<StrataVarList numberOfVariables="1">
+				<Variable name="stratum"/>
+			</StrataVarList>
+			<ClusterVarList numberOfVariables="1">
+				<Variable name="psu"/>
+			</ClusterVarList>
+		</AnalysisStage>
+		<Weight>
+			<Variable name="sampling_weight"/>
+		</Weight>
+	</AnalysisDesign>
+</SPSSComplexSamples>

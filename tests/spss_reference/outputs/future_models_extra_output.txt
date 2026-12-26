@@ -1,0 +1,1739 @@
+﻿=== GENLIN Poisson and negative binomial: number of high-trust items ===
+
+Generalized Linear Models
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav
+Model Information
+
+ Dependent Variable       n_trust_hi 
+ Probability Distribution Poisson    
+ Link Function            Log        
+
+Case Processing Summary
+
+          N    Percent 
+ Included 2186 87.4%   
+ Excluded 314  12.6%   
+ Total    2500 100.0%  
+
+Categorical Variable Information
+
+                      N    Percent 
+ Factor female Male   1046 47.8%   
+               Female 1140 52.2%   
+               Total  2186 100.0%  
+
+Continuous Variable Information
+
+                                                   N    Minimum Maximum Mean      Std. Deviation 
+ Dependent Variable n_trust_hi                     2186 .00     3.00    1.0142    .76734         
+ Covariate          Age in years                   2186 18.00   95.00   50.8170   16.97742       
+                    Monthly household income (EUR) 2186 800.00  8000.00 3753.9341 1432.80161     
+
+Goodness of Fit(a)
+
+                                      Value     df   Value/df 
+ Deviance                             1654.934  2182 .758     
+ Scaled Deviance                      1654.934  2182          
+ Pearson Chi-Square                   1268.610  2182 .581     
+ Scaled Pearson Chi-Square            1268.610  2182          
+ Log Likelihood(b)                    -2623.931               
+ Akaike's Information Criterion (AIC) 5255.862                
+ Finite Sample Corrected AIC (AICC)   5255.880                
+ Bayesian Information Criterion (BIC) 5278.621                
+ Consistent AIC (CAIC)                5282.621                
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Information criteria are in smaller-is-better form.
+b The full log likelihood function is displayed and used in computing information criteria.
+
+Omnibus Test(a)
+
+ Likelihood Ratio Chi-Square df Sig. 
+ 1.021                       3  .796 
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Compares the fitted model against the intercept-only model.
+
+Tests of Model Effects
+
+ Source                         Type III                
+                                Wald Chi-Square df Sig. 
+ (Intercept)                    .174            1  .677 
+ female                         .770            1  .380 
+ Age in years                   .003            1  .956 
+ Monthly household income (EUR) .232            1  .630 
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+
+Parameter Estimates
+
+ Parameter                      B          Std. Error 95% Wald Confidence Interval Hypothesis Test         Exp(B) 95% Wald Confidence Interval for Exp(B) 
+                                                      Lower              Upper     Wald Chi-Square df Sig.        Lower                             Upper 
+ (Intercept)                    .055       .0897      -.121              .231      .378            1  .539 1.057  .886                              1.260 
+ [female=0]                     -.037      .0426      -.121              .046      .770            1  .380 .963   .886                              1.047 
+ [female=1]                     0(a)       .          .                  .         .               .  .    1      .                                 .     
+ Age in years                   6.85E-005  .0013      -.002              .003      .003            1  .956 1.000  .998                              1.003 
+ Monthly household income (EUR) -7.16E-006 1.488E-005 -3.63E-005         2.20E-005 .232            1  .630 1.000  1.000                             1.000 
+ (Scale)                        1(b)                                                                                                                      
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Set to zero because this parameter is redundant.
+b Fixed at the displayed value.
+
+Generalized Linear Models
+Warnings
+
+ All convergence criteria are satisfied, but the Hessian matrix is singular.                                                                                    
+ The GENLIN procedure continues despite the above warning(s). Subsequent results shown are based on the last iteration. Validity of the model fit is uncertain. 
+
+Goodness of Fit(a)
+
+                                      Value     df   Value/df 
+ Deviance                             1654.934  2181 .759     
+ Scaled Deviance                      1654.934  2181          
+ Pearson Chi-Square                   1268.610  2181 .582     
+ Scaled Pearson Chi-Square            1268.610  2181          
+ Log Likelihood(b)                    -2623.931               
+ Akaike's Information Criterion (AIC) 5257.862                
+ Finite Sample Corrected AIC (AICC)   5257.889                
+ Bayesian Information Criterion (BIC) 5286.311                
+ Consistent AIC (CAIC)                5291.311                
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Information criteria are in smaller-is-better form.
+b The full log likelihood function is displayed and used in computing information criteria.
+
+Omnibus Test(a)
+
+ Likelihood Ratio Chi-Square df Sig. 
+ 1.021                       3  .796 
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Compares the fitted model against the intercept-only model.
+
+Tests of Model Effects
+
+ Source                         Type III                
+                                Wald Chi-Square df Sig. 
+ (Intercept)                    .174            1  .677 
+ female                         .770            1  .380 
+ Age in years                   .003            1  .956 
+ Monthly household income (EUR) .232            1  .630 
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+
+Parameter Estimates
+
+ Parameter                      B            Std. Error 95% Wald Confidence Interval Hypothesis Test         Exp(B) 95% Wald Confidence Interval for Exp(B) 
+                                                        Lower              Upper     Wald Chi-Square df Sig.        Lower                             Upper 
+ (Intercept)                    .055         .0897      -.121              .231      .378            1  .539 1.057  .886                              1.260 
+ [female=0]                     -.037        .0426      -.121              .046      .770            1  .380 .963   .886                              1.047 
+ [female=1]                     0(a)         .          .                  .         .               .  .    1      .                                 .     
+ Age in years                   6.85E-005    .0013      -.002              .003      .003            1  .956 1.000  .998                              1.003 
+ Monthly household income (EUR) -7.16E-006   1.488E-005 -3.63E-005         2.20E-005 .232            1  .630 1.000  1.000                             1.000 
+ (Scale)                        1(b)                                                                                                                        
+ (Negative binomial)            6.93E-008(c) .          .                  .                                                                                
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Set to zero because this parameter is redundant.
+b Fixed at the displayed value.
+c Hessian matrix singularity is caused by the scale or negative binomial parameter.
+
+Generalized Linear Models
+Goodness of Fit(a)
+
+                                      Value     df   Value/df 
+ Deviance                             1654.934  2182 .758     
+ Scaled Deviance                      2182.000  2182          
+ Pearson Chi-Square                   1268.610  2182 .581     
+ Scaled Pearson Chi-Square            1672.639  2182          
+ Log Likelihood(b,c)                  -2623.931               
+ Adjusted Log Likelihood(d)           -3459.605               
+ Akaike's Information Criterion (AIC) 5255.862                
+ Finite Sample Corrected AIC (AICC)   5255.880                
+ Bayesian Information Criterion (BIC) 5278.621                
+ Consistent AIC (CAIC)                5282.621                
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Information criteria are in smaller-is-better form.
+b The full log likelihood function is displayed and used in computing information criteria.
+c The log likelihood is based on a scale parameter fixed at 1.
+d The adjusted log likelihood is based on an estimated scale parameter and is used in the model fitting omnibus test.
+
+Omnibus Test(a)
+
+ Likelihood Ratio Chi-Square df Sig. 
+ 1.346                       3  .718 
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Compares the fitted model against the intercept-only model.
+
+Tests of Model Effects
+
+ Source                         Type III                
+                                Wald Chi-Square df Sig. 
+ (Intercept)                    .306            1  .580 
+ female                         1.323           1  .250 
+ Age in years                   .005            1  .942 
+ Monthly household income (EUR) .414            1  .520 
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+
+Parameter Estimates
+
+ Parameter                      B          Std. Error 95% Wald Confidence Interval Hypothesis Test         Exp(B) 95% Wald Confidence Interval for Exp(B) 
+                                                      Lower              Upper     Wald Chi-Square df Sig.        Lower                             Upper 
+ (Intercept)                    .055       .0687      -.079              .190      .645            1  .422 1.057  .924                              1.209 
+ [female=0]                     -.037      .0325      -.101              .026      1.323           1  .250 .963   .904                              1.027 
+ [female=1]                     0(a)       .          .                  .         .               .  .    1      .                                 .     
+ Age in years                   6.85E-005  .0009      -.002              .002      .005            1  .942 1.000  .998                              1.002 
+ Monthly household income (EUR) -7.16E-006 1.113E-005 -2.90E-005         1.46E-005 .414            1  .520 1.000  1.000                             1.000 
+ (Scale)                        .758(b)                                                                                                                   
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Set to zero because this parameter is redundant.
+b Computed based on the deviance.
+
+Generalized Linear Models
+Goodness of Fit(a)
+
+                                      Value     df   Value/df 
+ Deviance                             1654.934  2182 .758     
+ Scaled Deviance                      1654.934  2182          
+ Pearson Chi-Square                   1268.610  2182 .581     
+ Scaled Pearson Chi-Square            1268.610  2182          
+ Log Likelihood(b)                    -2623.931               
+ Akaike's Information Criterion (AIC) 5255.862                
+ Finite Sample Corrected AIC (AICC)   5255.880                
+ Bayesian Information Criterion (BIC) 5278.621                
+ Consistent AIC (CAIC)                5282.621                
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Information criteria are in smaller-is-better form.
+b The full log likelihood function is displayed and used in computing information criteria.
+
+Omnibus Test(a)
+
+ Likelihood Ratio Chi-Square df Sig. 
+ 1.021                       3  .796 
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Compares the fitted model against the intercept-only model.
+
+Tests of Model Effects
+
+ Source                         Type III                
+                                Wald Chi-Square df Sig. 
+ (Intercept)                    .174            1  .677 
+ female                         .770            1  .380 
+ Age in years                   .003            1  .956 
+ Monthly household income (EUR) .232            1  .630 
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+
+Parameter Estimates
+
+ Parameter                      B          Std. Error 95% Wald Confidence Interval Hypothesis Test         Exp(B) 95% Wald Confidence Interval for Exp(B) 
+                                                      Lower              Upper     Wald Chi-Square df Sig.        Lower                             Upper 
+ (Intercept)                    .055       .0897      -.121              .231      .378            1  .539 1.057  .886                              1.260 
+ [female=0]                     -.037      .0426      -.121              .046      .770            1  .380 .963   .886                              1.047 
+ [female=1]                     0(a)       .          .                  .         .               .  .    1      .                                 .     
+ Age in years                   6.85E-005  .0013      -.002              .003      .003            1  .956 1.000  .998                              1.003 
+ Monthly household income (EUR) -7.16E-006 1.488E-005 -3.63E-005         2.20E-005 .232            1  .630 1.000  1.000                             1.000 
+ (Scale)                        1(b)                                                                                                                      
+Dependent Variable: n_trust_hi
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Set to zero because this parameter is redundant.
+b Fixed at the displayed value.
+
+=== GENLIN Gamma (log link) for income and binomial logit for zufrieden ===
+
+Generalized Linear Models
+Goodness of Fit(a)
+
+                                      Value      df   Value/df 
+ Deviance                             324.917    2183 .149     
+ Scaled Deviance                      2238.766   2183          
+ Pearson Chi-Square                   318.272    2183 .146     
+ Scaled Pearson Chi-Square            2192.984   2183          
+ Log Likelihood(b)                    -18874.495               
+ Akaike's Information Criterion (AIC) 37756.990                
+ Finite Sample Corrected AIC (AICC)   37757.008                
+ Bayesian Information Criterion (BIC) 37779.749                
+ Consistent AIC (CAIC)                37783.749                
+Dependent Variable: Monthly household income (EUR)
+Model: (Intercept), female, Age in years
+a Information criteria are in smaller-is-better form.
+b The full log likelihood function is displayed and used in computing information criteria.
+
+Omnibus Test(a)
+
+ Likelihood Ratio Chi-Square df Sig. 
+ .570                        2  .752 
+Dependent Variable: Monthly household income (EUR)
+Model: (Intercept), female, Age in years
+a Compares the fitted model against the intercept-only model.
+
+Tests of Model Effects
+
+ Source       Type III                
+              Wald Chi-Square df Sig. 
+ (Intercept)  101119.271      1  .000 
+ female       .475            1  .491 
+ Age in years .092            1  .761 
+Dependent Variable: Monthly household income (EUR)
+Model: (Intercept), female, Age in years
+
+Parameter Estimates
+
+ Parameter    B       Std.  95% Wald Confidence Interval Hypothesis Test         Exp(B)   95% Wald Confidence Interval for Exp(B) 
+                      Error Lower                  Upper Wald Chi-Square df Sig.          Lower                          Upper    
+ (Intercept)  8.233   .0271 8.180                  8.286 92309.851       1  .000 3761.711 3567.145                       3966.889 
+ [female=0]   .011    .0163 -.021                  .043  .475            1  .491 1.011    .979                           1.044    
+ [female=1]   0(a)    .     .                      .     .               .  .    1        .                              .        
+ Age in years .000    .0005 -.001                  .001  .092            1  .761 1.000    .999                           1.001    
+ (Scale)      .145(b) .0043 .137                   .154                                                                           
+Dependent Variable: Monthly household income (EUR)
+Model: (Intercept), female, Age in years
+a Set to zero because this parameter is redundant.
+b Maximum likelihood estimate.
+
+Generalized Linear Models
+Goodness of Fit(a)
+
+                                      Value     df   Value/df 
+ Deviance                             2144.964  1770 1.212    
+ Scaled Deviance                      2144.964  1770          
+ Pearson Chi-Square                   2066.724  1770 1.168    
+ Scaled Pearson Chi-Square            2066.724  1770          
+ Log Likelihood(b)                    -1160.435               
+ Akaike's Information Criterion (AIC) 2328.870                
+ Finite Sample Corrected AIC (AICC)   2328.889                
+ Bayesian Information Criterion (BIC) 2351.497                
+ Consistent AIC (CAIC)                2355.497                
+Dependent Variable: zufrieden
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Information criteria are in smaller-is-better form.
+b The full log likelihood function is displayed and used in computing information criteria.
+
+Omnibus Test(a)
+
+ Likelihood Ratio Chi-Square df Sig. 
+ 359.428                     3  .000 
+Dependent Variable: zufrieden
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Compares the fitted model against the intercept-only model.
+
+Tests of Model Effects
+
+ Source                         Type III                
+                                Wald Chi-Square df Sig. 
+ (Intercept)                    113.119         1  .000 
+ female                         1.995           1  .158 
+ Age in years                   .149            1  .700 
+ Monthly household income (EUR) 268.614         1  .000 
+Dependent Variable: zufrieden
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+
+Parameter Estimates
+
+ Parameter                      B      Std. Error 95% Wald Confidence Interval Hypothesis Test         Exp(B) 95% Wald Confidence Interval for Exp(B) 
+                                                  Lower                 Upper  Wald Chi-Square df Sig.        Lower                             Upper 
+ (Intercept)                    -2.188 .2165      -2.613                -1.764 102.189         1  .000 .112   .073                              .171  
+ [female=0]                     -.136  .0961      -.324                 .053   1.995           1  .158 .873   .723                              1.054 
+ [female=1]                     0(a)   .          .                     .      .               .  .    1      .                                 .     
+ Age in years                   .001   .0028      -.004                 .007   .149            1  .700 1.001  .996                              1.007 
+ Monthly household income (EUR) .001   4.261E-005 .001                  .001   268.614         1  .000 1.001  1.001                             1.001 
+ (Scale)                        1(b)                                                                                                                  
+Dependent Variable: zufrieden
+Model: (Intercept), female, Age in years, Monthly household income (EUR)
+a Set to zero because this parameter is redundant.
+b Fixed at the displayed value.
+
+=== MIXED random intercept and random slope (longitudinal_data, long format) ===
+
+Mixed Model Analysis
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/longitudinal_data.sav
+Descriptive Statistics
+
+ Subject ID Treatment Group Time point                       Count Mean    Standard Deviation CV    
+ 1          Control         T1         Primary outcome score 1     30.6272 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     28.8773 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     29.9288 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     35.2417 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     31.1687 2.80893            9.0%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 2          Control         T1         Primary outcome score 1     31.3898 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     30.6667 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     28.4194 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     31.4563 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     30.4830 1.42147            4.7%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 3          Control         T1         Primary outcome score 1     27.8984 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     30.3622 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     31.3885 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     27.6805 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     29.3324 1.83239            6.2%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 4          Control         T1         Primary outcome score 1     20.2602 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     22.4818 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            Total      Primary outcome score 2     21.3710 1.57089            7.4%  
+                                       Time point (numeric)  2     1.5000  .70711             47.1% 
+ 5          Control         T1         Primary outcome score 1     27.6125 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     26.8238 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     28.8474 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     28.3046 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     27.8971 .87602             3.1%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 6          Control         T1         Primary outcome score 1     26.6832 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     29.4702 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     33.0320 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     32.6027 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     30.4470 2.96929            9.8%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 7          Control         T1         Primary outcome score 1     33.5197 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     31.1816 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     29.2009 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     32.6388 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     31.6352 1.88769            6.0%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 8          Control         T1         Primary outcome score 1     19.9062 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     23.8266 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     23.9501 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     24.7355 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     23.1046 2.16993            9.4%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 9          Control         T1         Primary outcome score 1     25.5315 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     24.9716 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     26.1172 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     23.6327 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     25.0633 1.06222            4.2%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 10         Control         T1         Primary outcome score 1     26.9071 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+ 11         Control         T1         Primary outcome score 1     20.7578 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     21.0166 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     24.4993 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     22.0912 2.08948            9.5%  
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 12         Control         T1         Primary outcome score 1     25.9241 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     27.9049 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     25.0268 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     25.4111 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     26.0667 1.27940            4.9%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 13         Control         T1         Primary outcome score 1     25.5194 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T3         Primary outcome score 1     30.5391 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     30.0653 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 3     28.7079 2.77148            9.7%  
+                                       Time point (numeric)  3     2.6667  1.52753            57.3% 
+ 14         Control         T1         Primary outcome score 1     29.7459 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     28.5842 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     25.1969 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     27.9071 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     27.8585 1.93006            6.9%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 15         Control         T1         Primary outcome score 1     26.7031 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     28.1307 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     28.2040 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     27.0252 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     27.5158 .76440             2.8%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 16         Control         T1         Primary outcome score 1     26.9896 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     28.8749 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     27.6665 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     27.0905 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     27.6554 .86598             3.1%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 17         Control         T1         Primary outcome score 1     30.6214 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     29.4891 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     30.0093 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     30.0399 .56674             1.9%  
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 18         Control         T1         Primary outcome score 1     28.9883 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     27.6106 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     31.0814 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     31.2008 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     29.7203 1.73505            5.8%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 19         Control         T1         Primary outcome score 1     27.9159 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     29.3502 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     30.9131 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     30.8597 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     29.7597 1.42687            4.8%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 20         Control         T1         Primary outcome score 1     18.9577 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+ 21         Control         T1         Primary outcome score 1     28.4979 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     29.1072 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     29.4824 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     29.0292 .49686             1.7%  
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 22         Control         T1         Primary outcome score 1     30.1454 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     30.9060 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     27.6197 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     29.3935 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     29.5161 1.40702            4.8%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 23         Control         T1         Primary outcome score 1     24.4144 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     26.7187 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            Total      Primary outcome score 2     25.5666 1.62936            6.4%  
+                                       Time point (numeric)  2     1.5000  .70711             47.1% 
+ 24         Control         T1         Primary outcome score 1     25.4244 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     26.1477 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     27.9015 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     29.8731 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     27.3367 1.98517            7.3%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 25         Control         T1         Primary outcome score 1     27.3208 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+ 26         Control         T1         Primary outcome score 1     24.7726 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     26.0006 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     24.1398 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     21.3110 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     24.0560 1.98638            8.3%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 27         Control         T1         Primary outcome score 1     25.8679 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+ 28         Control         T1         Primary outcome score 1     27.4716 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     29.5224 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     31.4105 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     31.3054 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     29.9274 1.85235            6.2%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 29         Control         T1         Primary outcome score 1     26.0931 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     27.9139 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     27.7236 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     28.2530 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     27.4959 .96050             3.5%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 30         Control         T1         Primary outcome score 1     23.3436 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     24.4650 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            Total      Primary outcome score 2     23.9043 .79294             3.3%  
+                                       Time point (numeric)  2     1.5000  .70711             47.1% 
+ 31         Control         T1         Primary outcome score 1     18.5829 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     25.5537 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     25.7943 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     23.3103 4.09584            17.6% 
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 32         Control         T1         Primary outcome score 1     28.5127 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T3         Primary outcome score 1     32.6816 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     26.3689 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 3     29.1878 3.21005            11.0% 
+                                       Time point (numeric)  3     2.6667  1.52753            57.3% 
+ 33         Control         T1         Primary outcome score 1     26.3564 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     27.4988 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            Total      Primary outcome score 2     26.9276 .80777             3.0%  
+                                       Time point (numeric)  2     1.5000  .70711             47.1% 
+ 34         Control         T1         Primary outcome score 1     23.7964 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+ 35         Control         T1         Primary outcome score 1     21.8006 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     24.3720 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     24.8249 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     23.6658 1.63116            6.9%  
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 36         Control         T1         Primary outcome score 1     28.1715 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     30.1713 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     30.0312 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     29.5573 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     29.4828 .91283             3.1%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 37         Control         T1         Primary outcome score 1     30.2785 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     26.7808 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     26.3472 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     27.8022 2.15549            7.8%  
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 38         Control         T1         Primary outcome score 1     28.9590 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+ 39         Control         T1         Primary outcome score 1     22.3107 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     19.8555 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     24.2421 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     26.6882 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     23.2741 2.89873            12.5% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 40         Control         T1         Primary outcome score 1     30.1408 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     30.2802 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     28.0632 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     29.4947 1.24169            4.2%  
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 41         Control         T1         Primary outcome score 1     23.8032 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     25.5935 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     25.3632 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     26.0851 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     25.2113 .98577             3.9%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 42         Control         T1         Primary outcome score 1     26.0522 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     27.6158 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     30.2656 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     32.4845 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     29.1045 2.84634            9.8%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 43         Control         T1         Primary outcome score 1     30.7766 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     30.7203 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     29.7307 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     29.1433 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     30.0927 .79458             2.6%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 44         Control         T1         Primary outcome score 1     26.8946 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     27.5049 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     29.2514 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     28.5097 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     28.0402 1.04665            3.7%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 45         Control         T1         Primary outcome score 1     24.3704 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     25.3171 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     23.3481 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     26.8578 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     24.9733 1.49153            6.0%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 46         Control         T1         Primary outcome score 1     30.1482 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+ 47         Control         T1         Primary outcome score 1     25.4173 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     25.0304 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     27.9227 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     26.4778 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     26.2121 1.29422            4.9%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 48         Control         T1         Primary outcome score 1     25.3289 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     28.8050 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     29.7542 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     29.4733 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     28.3404 2.04674            7.2%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 49         Control         T1         Primary outcome score 1     26.3631 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     24.3290 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     25.4098 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     26.2956 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     25.5993 .95180             3.7%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 50         Control         T1         Primary outcome score 1     29.0763 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     30.5348 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     30.2260 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     31.0336 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     30.2177 .83049             2.7%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 51         Control         T1         Primary outcome score 1     30.3857 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     27.2449 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     29.5120 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     31.3154 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     29.6145 1.74292            5.9%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 52         Control         T1         Primary outcome score 1     29.7628 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     29.0371 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     23.3771 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     28.9772 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     27.7886 2.96260            10.7% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 53         Control         T1         Primary outcome score 1     25.0565 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     22.6971 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     23.5650 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     23.7729 1.19335            5.0%  
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 54         Control         T1         Primary outcome score 1     19.0002 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     23.8959 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     23.8165 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     23.2909 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     22.5009 2.34918            10.4% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 55         Control         T1         Primary outcome score 1     22.8083 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     24.0974 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     24.9313 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     21.2151 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     23.2630 1.62070            7.0%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 56         Control         T1         Primary outcome score 1     23.2024 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     24.4552 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     24.8248 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     20.9869 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     23.3673 1.73216            7.4%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 57         Control         T1         Primary outcome score 1     24.6168 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     28.7587 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     27.0851 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     27.5497 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     27.0026 1.73991            6.4%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 58         Control         T1         Primary outcome score 1     24.9053 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     24.6895 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     23.2755 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     21.5535 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     23.6059 1.54748            6.6%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 59         Control         T1         Primary outcome score 1     26.9923 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     28.4757 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     28.2618 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     31.5577 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     28.8219 1.93786            6.7%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 60         Control         T1         Primary outcome score 1     23.7864 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     23.0941 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     21.3378 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     24.3103 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     23.1321 1.29579            5.6%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 61         Treatment       T1         Primary outcome score 1     25.9873 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     28.0076 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     32.2894 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     28.7614 3.21794            11.2% 
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 62         Treatment       T1         Primary outcome score 1     27.1708 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+ 63         Treatment       T1         Primary outcome score 1     30.7853 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     32.0844 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     34.5880 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     37.2939 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     33.6879 2.87574            8.5%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 64         Treatment       T1         Primary outcome score 1     27.7556 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     29.2576 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     31.0080 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     34.1411 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     30.5406 2.74376            9.0%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 65         Treatment       T2         Primary outcome score 1     27.4401 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     29.6364 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 2     28.5382 1.55296            5.4%  
+                                       Time point (numeric)  2     2.5000  .70711             28.3% 
+ 66         Treatment       T1         Primary outcome score 1     32.8519 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     38.6871 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     34.3632 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     36.2313 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     35.5334 2.51612            7.1%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 67         Treatment       T1         Primary outcome score 1     17.4566 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     20.0625 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     24.5659 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     28.7286 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     22.7034 4.97576            21.9% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 68         Treatment       T1         Primary outcome score 1     25.3276 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     25.4311 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     27.2928 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     26.8595 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     26.2278 .99640             3.8%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 69         Treatment       T1         Primary outcome score 1     26.2716 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     24.2809 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            Total      Primary outcome score 2     25.2763 1.40761            5.6%  
+                                       Time point (numeric)  2     1.5000  .70711             47.1% 
+ 70         Treatment       T1         Primary outcome score 1     22.1343 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     22.7911 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     26.9659 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     27.2078 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     24.7748 2.68499            10.8% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 71         Treatment       T1         Primary outcome score 1     30.5987 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     33.2169 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     33.1256 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     33.4415 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     32.5957 1.33793            4.1%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 72         Treatment       T1         Primary outcome score 1     25.6265 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     27.1219 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     29.3930 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     29.2521 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     27.8484 1.80931            6.5%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 73         Treatment       T1         Primary outcome score 1     31.2155 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     35.2257 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     32.1791 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     32.8734 2.09333            6.4%  
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 74         Treatment       T1         Primary outcome score 1     21.6350 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     25.9827 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     29.8693 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     29.0615 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     26.6371 3.73159            14.0% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 75         Treatment       T1         Primary outcome score 1     25.3864 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     30.8664 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T4         Primary outcome score 1     33.0059 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 3     29.7529 3.92987            13.2% 
+                                       Time point (numeric)  3     2.3333  1.52753            65.5% 
+ 76         Treatment       T1         Primary outcome score 1     17.6982 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     23.5931 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     26.3222 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     27.6012 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     23.8036 4.40019            18.5% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 77         Treatment       T1         Primary outcome score 1     28.8804 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     27.3295 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     31.3082 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     29.0789 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     29.1493 1.63804            5.6%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 78         Treatment       T1         Primary outcome score 1     26.6540 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     25.8376 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     24.8903 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     32.2475 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     27.4074 3.30629            12.1% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 79         Treatment       T1         Primary outcome score 1     24.0638 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+ 80         Treatment       T1         Primary outcome score 1     25.7894 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     29.8579 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     30.0214 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     28.6207 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     28.5724 1.95785            6.9%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 81         Treatment       T1         Primary outcome score 1     25.1238 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     23.2176 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     23.6908 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     26.3498 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     24.5955 1.42288            5.8%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 82         Treatment       T1         Primary outcome score 1     24.8409 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     26.6964 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     28.9435 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     28.3448 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     27.2064 1.84113            6.8%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 83         Treatment       T1         Primary outcome score 1     26.0898 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     30.6043 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     30.1941 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     28.9627 2.49643            8.6%  
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 84         Treatment       T1         Primary outcome score 1     16.9715 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     20.0915 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     22.5917 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     28.4033 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     22.0145 4.84010            22.0% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 85         Treatment       T1         Primary outcome score 1     19.4279 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     20.8606 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     25.1014 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     28.8351 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     23.5562 4.26473            18.1% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 86         Treatment       T1         Primary outcome score 1     25.7320 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     27.6715 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            Total      Primary outcome score 2     26.7017 1.37141            5.1%  
+                                       Time point (numeric)  2     1.5000  .70711             47.1% 
+ 87         Treatment       T1         Primary outcome score 1     23.6431 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+ 88         Treatment       T1         Primary outcome score 1     25.1040 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     24.3869 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            Total      Primary outcome score 2     24.7455 .50707             2.0%  
+                                       Time point (numeric)  2     1.5000  .70711             47.1% 
+ 89         Treatment       T1         Primary outcome score 1     25.5791 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+ 90         Treatment       T1         Primary outcome score 1     28.4972 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     29.6273 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     32.4232 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     35.2609 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     31.4522 3.02826            9.6%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 91         Treatment       T1         Primary outcome score 1     29.1453 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     28.4621 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     29.9609 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     33.9866 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     30.3887 2.47561            8.1%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 92         Treatment       T1         Primary outcome score 1     19.4290 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     25.4572 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     26.9900 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     31.3077 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     25.7960 4.91452            19.1% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 93         Treatment       T1         Primary outcome score 1     20.9372 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     22.1277 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     24.6865 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     26.8116 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     23.6407 2.62974            11.1% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 94         Treatment       T1         Primary outcome score 1     23.2257 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     22.9890 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     26.0888 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     24.1012 1.72543            7.2%  
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 95         Treatment       T1         Primary outcome score 1     28.2031 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     29.8773 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     32.7830 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     32.0405 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     30.7260 2.08524            6.8%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 96         Treatment       T1         Primary outcome score 1     24.0873 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+ 97         Treatment       T1         Primary outcome score 1     23.2948 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     23.8439 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     26.7885 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     26.1605 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     25.0219 1.71152            6.8%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 98         Treatment       T1         Primary outcome score 1     19.4782 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     18.3552 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            Total      Primary outcome score 2     18.9167 .79406             4.2%  
+                                       Time point (numeric)  2     1.5000  .70711             47.1% 
+ 99         Treatment       T1         Primary outcome score 1     25.2069 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     26.6486 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     27.4722 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     27.1542 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     26.6205 1.00155            3.8%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 100        Treatment       T1         Primary outcome score 1     25.0306 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     29.2862 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     34.7299 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     29.6822 4.86174            16.4% 
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 101        Treatment       T1         Primary outcome score 1     28.5242 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     31.8658 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     35.0782 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     34.8254 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     32.5734 3.06823            9.4%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 102        Treatment       T1         Primary outcome score 1     24.9507 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     25.4583 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     28.4682 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     30.5523 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     27.3573 2.63565            9.6%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 103        Treatment       T1         Primary outcome score 1     31.9230 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     32.1030 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     32.5697 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     34.0238 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     32.6548 .95243             2.9%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 104        Treatment       T1         Primary outcome score 1     26.8455 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     28.2048 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     30.6538 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     28.5680 1.92995            6.8%  
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 105        Treatment       T1         Primary outcome score 1     24.6496 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     31.1461 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     34.8984 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     32.4227 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     30.7792 4.37324            14.2% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 106        Treatment       T1         Primary outcome score 1     25.7490 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     26.1929 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     27.1684 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     30.4757 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     27.3965 2.13667            7.8%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 107        Treatment       T1         Primary outcome score 1     21.0121 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     25.0276 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     28.8218 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     31.7296 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     26.6478 4.65252            17.5% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 108        Treatment       T1         Primary outcome score 1     30.1224 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     31.4567 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     29.7157 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     33.5788 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     31.2184 1.74044            5.6%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 109        Treatment       T1         Primary outcome score 1     23.1412 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     26.6808 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     26.8716 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     25.5645 2.10087            8.2%  
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 110        Treatment       T1         Primary outcome score 1     34.5300 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     34.3801 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     37.8964 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     35.6022 1.98829            5.6%  
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 111        Treatment       T1         Primary outcome score 1     19.9290 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     20.1015 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     26.4676 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     22.1661 3.72627            16.8% 
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 112        Treatment       T1         Primary outcome score 1     27.4444 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     30.6341 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     33.1741 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     34.1493 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     31.3505 2.99607            9.6%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 113        Treatment       T1         Primary outcome score 1     30.0627 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     30.4460 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     32.1009 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     30.8698 1.08319            3.5%  
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 114        Treatment       T1         Primary outcome score 1     27.4964 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     27.5258 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     31.0488 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     31.1058 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     29.2942 2.05912            7.0%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 115        Treatment       T1         Primary outcome score 1     25.2018 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     27.0872 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     25.4554 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     33.2710 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     27.7539 3.77179            13.6% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 116        Treatment       T1         Primary outcome score 1     23.9052 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     25.4058 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     25.7395 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     28.3839 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     25.8586 1.86295            7.2%  
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 117        Treatment       T1         Primary outcome score 1     27.5986 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     29.4472 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            Total      Primary outcome score 2     28.5229 1.30713            4.6%  
+                                       Time point (numeric)  2     1.5000  .70711             47.1% 
+ 118        Treatment       T1         Primary outcome score 1     17.4987 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     20.5002 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     23.6660 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            Total      Primary outcome score 3     20.5550 3.08404            15.0% 
+                                       Time point (numeric)  3     2.0000  1.00000            50.0% 
+ 119        Treatment       T1         Primary outcome score 1     22.2574 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     22.4400 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            T3         Primary outcome score 1     25.7464 .                  .     
+                                       Time point (numeric)  1     3.0000  .                  .     
+                            T4         Primary outcome score 1     28.6323 .                  .     
+                                       Time point (numeric)  1     4.0000  .                  .     
+                            Total      Primary outcome score 4     24.7690 3.03384            12.2% 
+                                       Time point (numeric)  4     2.5000  1.29099            51.6% 
+ 120        Treatment       T1         Primary outcome score 1     22.5520 .                  .     
+                                       Time point (numeric)  1     1.0000  .                  .     
+                            T2         Primary outcome score 1     25.9333 .                  .     
+                                       Time point (numeric)  1     2.0000  .                  .     
+                            Total      Primary outcome score 2     24.2427 2.39095            9.9%  
+                                       Time point (numeric)  2     1.5000  .70711             47.1% 
+ Total      Control         T1         Primary outcome score 60    26.2245 3.35165            12.8% 
+                                       Time point (numeric)  60    1.0000  .00000             .0%   
+                            T2         Primary outcome score 51    26.9963 2.74942            10.2% 
+                                       Time point (numeric)  51    2.0000  .00000             .0%   
+                            T3         Primary outcome score 49    27.4600 2.86456            10.4% 
+                                       Time point (numeric)  49    3.0000  .00000             .0%   
+                            T4         Primary outcome score 41    27.9444 3.45207            12.4% 
+                                       Time point (numeric)  41    4.0000  .00000             .0%   
+                            Total      Primary outcome score 201   27.0724 3.15695            11.7% 
+                                       Time point (numeric)  201   2.3532  1.11337            47.3% 
+            Treatment       T1         Primary outcome score 59    25.2158 3.92435            15.6% 
+                                       Time point (numeric)  59    1.0000  .00000             .0%   
+                            T2         Primary outcome score 55    27.0784 4.20026            15.5% 
+                                       Time point (numeric)  55    2.0000  .00000             .0%   
+                            T3         Primary outcome score 48    29.2876 3.61858            12.4% 
+                                       Time point (numeric)  48    3.0000  .00000             .0%   
+                            T4         Primary outcome score 37    30.8264 3.05858            9.9%  
+                                       Time point (numeric)  37    4.0000  .00000             .0%   
+                            Total      Primary outcome score 199   27.7559 4.30262            15.5% 
+                                       Time point (numeric)  199   2.3166  1.08956            47.0% 
+            Total           T1         Primary outcome score 119   25.7244 3.66648            14.3% 
+                                       Time point (numeric)  119   1.0000  .00000             .0%   
+                            T2         Primary outcome score 106   27.0389 3.56012            13.2% 
+                                       Time point (numeric)  106   2.0000  .00000             .0%   
+                            T3         Primary outcome score 97    28.3644 3.37003            11.9% 
+                                       Time point (numeric)  97    3.0000  .00000             .0%   
+                            T4         Primary outcome score 78    29.3115 3.55840            12.1% 
+                                       Time point (numeric)  78    4.0000  .00000             .0%   
+                            Total      Primary outcome score 400   27.4124 3.78146            13.8% 
+                                       Time point (numeric)  400   2.3350  1.10036            47.1% 
+Totals that are aggregated over either a single category of a variable or a split file variable are omitted.
+
+Model Dimension(a)
+
+                             Number of Levels Covariance Structure Number of Parameters Subject Variables 
+ Fixed Effects  Intercept    1                                     1                                      
+                group        2                                     1                                      
+                time         4                                     3                                      
+                group * time 8                                     3                                      
+ Random Effects Intercept    1                Variance Components  1                    subject_id        
+ Residual                                                          1                                      
+ Total                       16                                    10                                     
+a Dependent Variable: Primary outcome score.
+
+Information Criteria(a)
+
+ -2 Restricted Log Likelihood         1854.760 
+ Akaike's Information Criterion (AIC) 1858.760 
+ Hurvich and Tsai's Criterion (AICC)  1858.791 
+ Bozdogan's Criterion (CAIC)          1868.702 
+ Schwarz's Bayesian Criterion (BIC)   1866.702 
+The information criteria are displayed in smaller-is-better form.
+a Dependent Variable: Primary outcome score.
+
+Coefficients of Determination
+
+ Pseudo-R Square Marginal    .168 
+ Measures        Conditional .786 
+
+Intraclass Correlation Coefficients
+
+ Overall Adjusted    .743 
+ ICCs    Conditional .619 
+
+Fixed Effects
+Type III Tests of Fixed Effects(a)
+
+ Source       Numerator df Denominator df F        Sig. 
+ Intercept    1            119.855        9094.139 .000 
+ group        1            119.855        3.154    .078 
+ time         3            280.705        66.516   .000 
+ group * time 3            280.705        25.321   .000 
+a Dependent Variable: Primary outcome score.
+
+Estimates of Fixed Effects(a)
+
+ Parameter                  Estimate  Std.    df      t       Sig. 95% Confidence Interval 
+                                      Error                        Lower Bound Upper Bound 
+ Intercept                  30.831774 .493187 229.264 62.515  .000 29.860015   31.803534   
+ [group=1.00]               -3.221061 .690349 222.339 -4.666  .000 -4.581526   -1.860597   
+ [group=2.00]               0(b)      0       .       .       .    .           .           
+ [time=1.00]                -5.609740 .383396 283.612 -14.632 .000 -6.364403   -4.855076   
+ [time=2.00]                -3.774494 .384178 279.978 -9.825  .000 -4.530739   -3.018249   
+ [time=3.00]                -1.679976 .391896 278.488 -4.287  .000 -2.451431   -.908521    
+ [time=4.00]                0(b)      0       .       .       .    .           .           
+ [group=1.00] * [time=1.00] 4.223489  .532412 283.947 7.933   .000 3.175513    5.271464    
+ [group=1.00] * [time=2.00] 3.203704  .537884 279.536 5.956   .000 2.144886    4.262522    
+ [group=1.00] * [time=3.00] 1.352350  .542653 277.836 2.492   .013 .284115     2.420584    
+ [group=1.00] * [time=4.00] 0(b)      0       .       .       .    .           .           
+ [group=2.00] * [time=1.00] 0(b)      0       .       .       .    .           .           
+ [group=2.00] * [time=2.00] 0(b)      0       .       .       .    .           .           
+ [group=2.00] * [time=3.00] 0(b)      0       .       .       .    .           .           
+ [group=2.00] * [time=4.00] 0(b)      0       .       .       .    .           .           
+a Dependent Variable: Primary outcome score.
+b This parameter is set to zero because it is redundant.
+
+Covariance Parameters
+Estimates of Covariance Parameters(a)
+
+ Parameter                                 Estimate Std.     Wald Z Sig. 95% Confidence Interval 
+                                                    Error                Lower Bound Upper Bound 
+ Residual                                  3.063314 .261011  11.736 .000 2.592175    3.620084    
+ Intercept [subject = subject_id] Variance 8.875984 1.290132 6.880  .000 6.675651    11.801560   
+a Dependent Variable: Primary outcome score.
+
+Random Effect Covariance Structure (G)(a)
+
+                        Intercept | subject_id 
+ Intercept | subject_id 8.875984               
+Variance Components
+a Dependent Variable: Primary outcome score.
+
+Estimated Marginal Means
+Treatment Group * Time point
+Estimates(a)
+
+ Treatment Time  Mean   Std.  df      95% Confidence Interval 
+ Group     point        Error         Lower Bound Upper Bound 
+ Control   T1    26.224 .446  168.671 25.344      27.105      
+           T2    27.040 .462  187.917 26.128      27.952      
+           T3    27.283 .466  193.046 26.363      28.203      
+           T4    27.611 .483  215.310 26.659      28.563      
+ Treatment T1    25.222 .447  170.427 24.339      26.105      
+           T2    27.057 .455  179.036 26.159      27.955      
+           T3    29.152 .467  195.064 28.230      30.074      
+           T4    30.832 .493  229.264 29.860      31.804      
+a Dependent Variable: Primary outcome score.
+
+Pairwise Comparisons(a)
+
+ Treatment (I) Time (J) Time Mean Difference Std.  df      Sig.(b) 95% Confidence Interval for Difference(b) 
+ Group     point    point    (I-J)           Error                 Lower Bound                   Upper Bound 
+ Control   T1       T2       -.815           .342  282.596 .106    -1.724                        .093        
+                    T3       -1.059(*)       .347  283.524 .015    -1.981                        -.136       
+                    T4       -1.386(*)       .369  284.309 .001    -2.368                        -.405       
+           T2       T1       .815            .342  282.596 .106    -.093                         1.724       
+                    T3       -.243           .354  277.446 1.000   -1.184                        .698        
+                    T4       -.571           .376  279.076 .784    -1.571                        .430        
+           T3       T1       1.059(*)        .347  283.524 .015    .136                          1.981       
+                    T2       .243            .354  277.446 1.000   -.698                         1.184       
+                    T4       -.328           .375  277.125 1.000   -1.325                        .670        
+           T4       T1       1.386(*)        .369  284.309 .001    .405                          2.368       
+                    T2       .571            .376  279.076 .784    -.430                         1.571       
+                    T3       .328            .375  277.125 1.000   -.670                         1.325       
+ Treatment T1       T2       -1.835(*)       .334  280.930 .000    -2.723                        -.948       
+                    T3       -3.930(*)       .351  282.938 .000    -4.862                        -2.997      
+                    T4       -5.610(*)       .383  283.612 .000    -6.628                        -4.591      
+           T2       T1       1.835(*)        .334  280.930 .000    .948                          2.723       
+                    T3       -2.095(*)       .350  277.821 .000    -3.026                        -1.163      
+                    T4       -3.774(*)       .384  279.978 .000    -4.795                        -2.754      
+           T3       T1       3.930(*)        .351  282.938 .000    2.997                         4.862       
+                    T2       2.095(*)        .350  277.821 .000    1.163                         3.026       
+                    T4       -1.680(*)       .392  278.488 .000    -2.721                        -.639       
+           T4       T1       5.610(*)        .383  283.612 .000    4.591                         6.628       
+                    T2       3.774(*)        .384  279.978 .000    2.754                         4.795       
+                    T3       1.680(*)        .392  278.488 .000    .639                          2.721       
+Based on estimated marginal means
+a Dependent Variable: Primary outcome score.
+b Adjustment for multiple comparisons: Bonferroni.
+* The mean difference is significant at the .05 level.
+
+Univariate Tests(a)
+
+ Treatment Group Numerator df Denominator df F      Sig. 
+ Control         3            280.705        5.491  .001 
+ Treatment       3            280.603        84.166 .000 
+Each F tests the simple effects of Time point within each level combination of the other effects shown. These tests are based on the linearly independent pairwise comparisons among the estimated marginal means.
+a Dependent Variable: Primary outcome score.
+
+Mixed Model Analysis
+Model Dimension(a)
+
+                                         Number of Levels Covariance Structure Number of Parameters Subject Variables 
+ Fixed Effects  Intercept                1                                     1                                      
+                group                    2                                     1                                      
+                time_numeric             1                                     1                                      
+                group * time_numeric     2                                     1                                      
+ Random Effects Intercept + time_numeric 2                Unstructured         3                    subject_id        
+ Residual                                                                      1                                      
+ Total                                   8                                     8                                      
+a Dependent Variable: Primary outcome score.
+
+Information Criteria(a)
+
+ -2 Log Likelihood                    1838.49066842 
+ Akaike's Information Criterion (AIC) 1854.49066842 
+ Hurvich and Tsai's Criterion (AICC)  1854.85895486 
+ Bozdogan's Criterion (CAIC)          1894.42238479 
+ Schwarz's Bayesian Criterion (BIC)   1886.42238479 
+The information criteria are displayed in smaller-is-better form.
+a Dependent Variable: Primary outcome score.
+
+Coefficients of Determination
+
+ Pseudo-R Square Marginal    .173 
+ Measures        Conditional .833 
+
+Intraclass Correlation Coefficients
+
+ Overall Adjusted    .798 
+ ICCs    Conditional .660 
+
+Fixed Effects
+Type III Tests of Fixed Effects(a)
+
+ Source               Numerator df Denominator df F        Sig. 
+ Intercept            1            119.581        4053.764 .000 
+ group                1            119.581        11.015   .001 
+ time_numeric         1            103.452        148.990  .000 
+ group * time_numeric 1            103.452        53.992   .000 
+a Dependent Variable: Primary outcome score.
+
+Estimates of Fixed Effects(a)
+
+ Parameter                   Estimate Std.  df      t      Sig. 95% Confidence Interval 
+                                      Error                     Lower Bound Upper Bound 
+ Intercept                   23.306   .547  120.378 42.579 .000 22.222      24.390      
+ [group=1.00]                2.563    .772  119.581 3.319  .001 1.034       4.093       
+ [group=2.00]                0(b)     0     .       .      .    .           .           
+ time_numeric                1.909    .139  106.009 13.682 .000 1.632       2.185       
+ [group=1.00] * time_numeric -1.434   .195  103.452 -7.348 .000 -1.821      -1.047      
+ [group=2.00] * time_numeric 0(b)     0     .       .      .    .           .           
+a Dependent Variable: Primary outcome score.
+b This parameter is set to zero because it is redundant.
+
+Covariance Parameters
+Estimates of Covariance Parameters(a)
+
+ Parameter                       Estimate Std.  Wald Z Sig. 95% Confidence Interval 
+                                          Error             Lower Bound Upper Bound 
+ Residual                        2.348    .245  9.593  .000 1.914       2.881       
+ Intercept +            UN (1,1) 13.785   2.340 5.892  .000 9.884       19.226      
+ time_numeric [subject  UN (2,1) -1.586   .512  -3.097 .002 -2.590      -.582       
+ = subject_id]          UN (2,2) .433     .148  2.924  .003 .222        .847        
+a Dependent Variable: Primary outcome score.
+
+Random Effect Covariance Structure (G)(a)
+
+                           Intercept | subject_id time_numeric | subject_id 
+ Intercept | subject_id    13.785                 -1.586                    
+ time_numeric | subject_id -1.586                 .433                      
+Unstructured
+a Dependent Variable: Primary outcome score.
+
+Mixed Model Analysis
+Model Dimension(a)
+
+                               Number of Levels Covariance Structure       Number of Parameters Subject Variables Number of Subjects 
+ Fixed Effects    Intercept    1                                           1                                                         
+                  group        2                                           1                                                         
+                  time         4                                           3                                                         
+                  group * time 8                                           3                                                         
+ Repeated Effects time         4                First-Order Autoregressive 2                    subject_id        120                
+ Total                         19                                          10                                                        
+a Dependent Variable: Primary outcome score.
+
+Information Criteria(a)
+
+ -2 Restricted Log Likelihood         1841.87791303 
+ Akaike's Information Criterion (AIC) 1845.87791303 
+ Hurvich and Tsai's Criterion (AICC)  1845.90876136 
+ Bozdogan's Criterion (CAIC)          1855.82043671 
+ Schwarz's Bayesian Criterion (BIC)   1853.82043671 
+The information criteria are displayed in smaller-is-better form.
+a Dependent Variable: Primary outcome score.
+
+Fixed Effects
+Type III Tests of Fixed Effects(a)
+
+ Source       Numerator df Denominator df F        Sig. 
+ Intercept    1            124.492        9321.720 .000 
+ group        1            124.492        3.016    .085 
+ time         3            277.877        35.314   .000 
+ group * time 3            277.877        12.288   .000 
+a Dependent Variable: Primary outcome score.
+
+Estimates of Fixed Effects(a)
+
+ Parameter                  Estimate Std.  df      t       Sig. 95% Confidence Interval 
+                                     Error                      Lower Bound Upper Bound 
+ Intercept                  30.881   .508  241.391 60.766  .000 29.880      31.882      
+ [group=1.00]               -3.183   .711  234.413 -4.475  .000 -4.585      -1.782      
+ [group=2.00]               0(b)     0     .       .       .    .           .           
+ [time=1.00]                -5.660   .507  363.956 -11.174 .000 -6.656      -4.664      
+ [time=2.00]                -3.825   .449  328.496 -8.512  .000 -4.709      -2.941      
+ [time=3.00]                -1.757   .359  283.023 -4.898  .000 -2.463      -1.051      
+ [time=4.00]                0(b)     0     .       .       .    .           .           
+ [time=1.00] * [group=1.00] 4.187    .708  365.527 5.913   .000 2.794       5.579       
+ [time=2.00] * [group=1.00] 3.196    .628  327.547 5.086   .000 1.960       4.432       
+ [time=3.00] * [group=1.00] 1.383    .494  281.078 2.799   .005 .411        2.356       
+ [time=4.00] * [group=1.00] 0(b)     0     .       .       .    .           .           
+ [time=1.00] * [group=2.00] 0(b)     0     .       .       .    .           .           
+ [time=2.00] * [group=2.00] 0(b)     0     .       .       .    .           .           
+ [time=3.00] * [group=2.00] 0(b)     0     .       .       .    .           .           
+ [time=4.00] * [group=2.00] 0(b)     0     .       .       .    .           .           
+a Dependent Variable: Primary outcome score.
+b This parameter is set to zero because it is redundant.
+
+Covariance Parameters
+Estimates of Covariance Parameters(a)
+
+ Parameter              Estimate Std. Error 
+ Repeated  AR1 diagonal 11.995   1.266      
+ Measures  AR1 rho      .798     .025       
+a Dependent Variable: Primary outcome score.
+
+Residual Covariance (R) Matrix(a)
+
+               [time = 1.00] [time = 2.00] [time = 3.00] [time = 4.00] 
+ [time = 1.00] 11.995        9.569         7.633         6.089         
+ [time = 2.00] 9.569         11.995        9.569         7.633         
+ [time = 3.00] 7.633         9.569         11.995        9.569         
+ [time = 4.00] 6.089         7.633         9.569         11.995        
+First-Order Autoregressive
+a Dependent Variable: Primary outcome score.
+
+=== CTABLES weighted report table (survey) ===
+
+Custom Tables
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav
+Table 1
+
+                                    Gender                                    
+                                    Male          Female        Total         
+                                    Count Row N % Count Row N % Count Row N % 
+ Highest     Basic Secondary        402   47.3%   447   52.7%   848   100.0%  
+ educational Intermediate Secondary 291   45.4%   350   54.6%   641   100.0%  
+ attainment  Academic Secondary     326   50.8%   316   49.2%   642   100.0%  
+             University             176   45.7%   209   54.3%   385   100.0%  
+             Total                  1195  47.5%   1321  52.5%   2516  100.0%  
+
+Pearson Chi-Square Tests
+
+                        Gender  
+ Highest     Chi-square 4.403   
+ educational df         3       
+ attainment  Sig.       .221(a) 
+Results are based on nonempty rows and columns in each innermost subtable.
+a Some cell counts in this subtable are not integers. They were rounded to the nearest integer before the computation of Chi-square test.
+
+Comparisons of Column Proportions(a,b)
+
+                                    Gender      
+                                    Male Female 
+                                    (A)  (B)    
+ Highest     Basic Secondary                    
+ educational Intermediate Secondary             
+ attainment  Academic Secondary     B           
+             University                         
+Results are based on two-sided tests. For each significant pair, the key of the category with the smaller column proportion appears in the category with the larger column proportion.
+ Significance level for upper case letters (A, B, C): .05
+a Tests are adjusted for all pairwise comparisons within a row of each innermost subtable using the Bonferroni correction.
+b Cell counts of some categories are not integers. They were rounded to the nearest integers before performing column proportions tests.
+
+Custom Tables
+
+                                    Life satisfaction (1=dissatisfied, 5=satisfied) 
+                                    Mean          Standard Deviation Valid N Median 
+ Highest     Basic Secondary        3.208         1.243              816     3.000  
+ educational Intermediate Secondary 3.698         1.110              630     4.000  
+ attainment  Academic Secondary     3.851         .997               618     4.000  
+             University             4.040         .962               373     4.000  
+             Total                  3.625         1.152              2437    4.000  
+

@@ -1,0 +1,1201 @@
+﻿=== T-TEST UNWEIGHTED ===
+
+T-Test
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav
+Paired Samples Statistics
+
+                                                      Mean N    Std. Deviation Std. Error Mean 
+ Pair Trust in government (1=none, 5=complete)        2.62 2227 1.160          .025            
+ 1    Trust in media (1=none, 5=complete)             2.44 2227 1.160          .025            
+ Pair Trust in media (1=none, 5=complete)             2.44 2272 1.159          .024            
+ 2    Trust in science (1=none, 5=complete)           3.64 2272 1.033          .022            
+ Pair Trust in science (1=none, 5=complete)           3.64 2321 1.025          .021            
+ 3    Life satisfaction (1=dissatisfied, 5=satisfied) 3.63 2321 1.151          .024            
+
+Paired Samples Correlations
+
+                                                                                                N    Correlation Significance            
+                                                                                                                 One-Sided p Two-Sided p 
+ Pair 1 Trust in government (1=none, 5=complete) & Trust in media (1=none, 5=complete)          2227 .009        .337        .674        
+ Pair 2 Trust in media (1=none, 5=complete) & Trust in science (1=none, 5=complete)             2272 .021        .156        .312        
+ Pair 3 Trust in science (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied) 2321 -.014       .246        .492        
+
+Paired Samples Test
+
+                                                                                                Paired Differences                                                    t       df   Significance        
+                                                                                                Mean   Std.      Std. Error 95% Confidence Interval of the Difference              One-Sided Two-Sided 
+                                                                                                       Deviation Mean       Lower                              Upper               p         p         
+ Pair 1 Trust in government (1=none, 5=complete) - Trust in media (1=none, 5=complete)          .176   1.634     .035       .108                               .243   5.072   2226 .000      .000      
+ Pair 2 Trust in media (1=none, 5=complete) - Trust in science (1=none, 5=complete)             -1.194 1.536     .032       -1.257                             -1.130 -37.039 2271 .000      .000      
+ Pair 3 Trust in science (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied) .010   1.552     .032       -.053                              .074   .321    2320 .374      .748      
+
+Paired Samples Effect Sizes
+
+                                                                                   Standardizer(a) Point    95% Confidence Interval 
+                                                                                                   Estimate Lower             Upper 
+ Pair Trust in government (1=none, 5=complete) - Trust in media Cohen's d          1.634           .107     .066              .149  
+ 1    (1=none, 5=complete)                                      Hedges' correction 1.634           .107     .066              .149  
+ Pair Trust in media (1=none, 5=complete) - Trust in science    Cohen's d          1.536           -.777    -.824             -.730 
+ 2    (1=none, 5=complete)                                      Hedges' correction 1.537           -.777    -.824             -.730 
+ Pair Trust in science (1=none, 5=complete) - Life satisfaction Cohen's d          1.552           .007     -.034             .047  
+ 3    (1=dissatisfied, 5=satisfied)                             Hedges' correction 1.553           .007     -.034             .047  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation of the mean difference. \nHedges' correction uses the sample standard deviation of the mean difference, plus a correction factor.
+
+T-Test
+Paired Samples Statistics
+
+                                               Mean N    Std. Deviation Std. Error Mean 
+ Pair Trust in government (1=none, 5=complete) 2.62 2227 1.160          .025            
+ 1    Trust in media (1=none, 5=complete)      2.44 2227 1.160          .025            
+
+Paired Samples Correlations
+
+                                                                                       N    Correlation Significance            
+                                                                                                        One-Sided p Two-Sided p 
+ Pair 1 Trust in government (1=none, 5=complete) & Trust in media (1=none, 5=complete) 2227 .009        .337        .674        
+
+Paired Samples Test
+
+                                                                                       Paired Differences                                                  t     df   Significance        
+                                                                                       Mean Std.      Std. Error 95% Confidence Interval of the Difference            One-Sided Two-Sided 
+                                                                                            Deviation Mean       Lower                               Upper            p         p         
+ Pair 1 Trust in government (1=none, 5=complete) - Trust in media (1=none, 5=complete) .176 1.634     .035       .108                                .243  5.072 2226 .000      .000      
+
+Paired Samples Effect Sizes
+
+                                                                                   Standardizer(a) Point    95% Confidence Interval 
+                                                                                                   Estimate Lower             Upper 
+ Pair Trust in government (1=none, 5=complete) - Trust in media Cohen's d          1.160           .151     .110              .193  
+ 1    (1=none, 5=complete)                                      Hedges' correction 1.161           .151     .109              .193  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the square root of the average variance of measures. \nHedges' correction uses the square root of the average variance of measures, plus a correction factor.
+
+T-Test
+Paired Samples Statistics
+
+                                                      Mean N    Std. Deviation Std. Error Mean 
+ Pair Trust in government (1=none, 5=complete)        2.62 2066 1.164          .026            
+ 1    Trust in science (1=none, 5=complete)           3.62 2066 1.031          .023            
+ Pair Trust in government (1=none, 5=complete)        2.62 2066 1.164          .026            
+ 2    Life satisfaction (1=dissatisfied, 5=satisfied) 3.66 2066 1.144          .025            
+ Pair Trust in media (1=none, 5=complete)             2.42 2066 1.153          .025            
+ 3    Trust in science (1=none, 5=complete)           3.62 2066 1.031          .023            
+ Pair Trust in media (1=none, 5=complete)             2.42 2066 1.153          .025            
+ 4    Life satisfaction (1=dissatisfied, 5=satisfied) 3.66 2066 1.144          .025            
+
+Paired Samples Correlations
+
+                                                                                                   N    Correlation Significance            
+                                                                                                                    One-Sided p Two-Sided p 
+ Pair 1 Trust in government (1=none, 5=complete) & Trust in science (1=none, 5=complete)           2066 .020        .177        .354        
+ Pair 2 Trust in government (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied) 2066 -.008       .362        .724        
+ Pair 3 Trust in media (1=none, 5=complete) & Trust in science (1=none, 5=complete)                2066 .019        .191        .382        
+ Pair 4 Trust in media (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied)      2066 .035        .058        .116        
+
+Paired Samples Test
+
+                                                                                                   Paired Differences                                                    t       df   Significance        
+                                                                                                   Mean   Std.      Std. Error 95% Confidence Interval of the Difference              One-Sided Two-Sided 
+                                                                                                          Deviation Mean       Lower                              Upper               p         p         
+ Pair 1 Trust in government (1=none, 5=complete) - Trust in science (1=none, 5=complete)           -.995  1.539     .034       -1.062                             -.929  -29.388 2065 .000      .000      
+ Pair 2 Trust in government (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied) -1.031 1.638     .036       -1.102                             -.961  -28.616 2065 .000      .000      
+ Pair 3 Trust in media (1=none, 5=complete) - Trust in science (1=none, 5=complete)                -1.196 1.532     .034       -1.262                             -1.129 -35.462 2065 .000      .000      
+ Pair 4 Trust in media (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied)      -1.232 1.596     .035       -1.301                             -1.163 -35.076 2065 .000      .000      
+
+Paired Samples Effect Sizes
+
+                                                                           Standardizer(a) Point    95% Confidence Interval 
+                                                                                           Estimate Lower             Upper 
+ Pair Trust in government (1=none, 5=complete) - Trust  Cohen's d          1.539           -.647    -.694             -.599 
+ 1    in science (1=none, 5=complete)                   Hedges' correction 1.540           -.646    -.694             -.599 
+ Pair Trust in government (1=none, 5=complete) - Life   Cohen's d          1.638           -.630    -.677             -.582 
+ 2    satisfaction (1=dissatisfied, 5=satisfied)        Hedges' correction 1.639           -.629    -.676             -.582 
+ Pair Trust in media (1=none, 5=complete) - Trust in    Cohen's d          1.532           -.780    -.829             -.731 
+ 3    science (1=none, 5=complete)                      Hedges' correction 1.533           -.780    -.829             -.731 
+ Pair Trust in media (1=none, 5=complete) - Life        Cohen's d          1.596           -.772    -.821             -.722 
+ 4    satisfaction (1=dissatisfied, 5=satisfied)        Hedges' correction 1.597           -.771    -.820             -.722 
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation of the mean difference. \nHedges' correction uses the sample standard deviation of the mean difference, plus a correction factor.
+
+T-Test
+Group Statistics
+
+                               Gender N    Mean      Std. Deviation Std. Error Mean 
+ Life satisfaction             Male   1149 3.60      1.165          .034            
+ (1=dissatisfied, 5=satisfied) Female 1272 3.65      1.142          .032            
+ Monthly household income      Male   1046 3776.0038 1430.04925     44.21658        
+ (EUR)                         Female 1140 3733.6842 1435.65121     42.52032        
+ Trust in science (1=none,     Male   1142 3.61      1.051          .031            
+ 5=complete)                   Female 1256 3.67      1.006          .028            
+
+Independent Samples Test
+
+                                                           t-test for Equality of Means                                                                            
+                                                           t      df       Significance            Mean       Std. Error 95% Confidence Interval of the Difference 
+                                                                           One-Sided p Two-Sided p Difference Difference Lower                           Upper     
+ Life satisfaction             Equal variances assumed     -1.019 2419     .154        .308        -.048      .047       -.140                           .044      
+ (1=dissatisfied, 5=satisfied) Equal variances not assumed -1.018 2384.147 .154        .309        -.048      .047       -.140                           .044      
+ Monthly household income      Equal variances assumed     .690   2184     .245        .490        42.31961   61.35430   -77.99928                       162.63850 
+ (EUR)                         Equal variances not assumed .690   2169.337 .245        .490        42.31961   61.34398   -77.97949                       162.61872 
+ Trust in science (1=none,     Equal variances assumed     -1.490 2396     .068        .136        -.063      .042       -.145                           .020      
+ 5=complete)                   Equal variances not assumed -1.487 2350.552 .069        .137        -.063      .042       -.145                           .020      
+
+Homogeneity of Variance Test
+
+                                                                         Levene's Test for Equality of Variances 
+                                                                         F                                  Sig. 
+ Life satisfaction (1=dissatisfied, 5=satisfied) Equal variances assumed 1.277                              .258 
+ Monthly household income (EUR)                  Equal variances assumed .057                               .811 
+ Trust in science (1=none, 5=complete)           Equal variances assumed 3.241                              .072 
+
+Independent Samples Effect Sizes
+
+                                      Standardizer(a) Point    95% Confidence Interval 
+                                                      Estimate Lower             Upper 
+ Life satisfaction Cohen's d          1.153           -.041    -.121             .038  
+ (1=dissatisfied,  Hedges' correction 1.153           -.041    -.121             .038  
+ 5=satisfied)      Glass's delta      1.142           -.042    -.122             .038  
+ Monthly household Cohen's d          1432.97352      .030     -.054             .113  
+ income (EUR)      Hedges' correction 1433.46585      .030     -.054             .113  
+                   Glass's delta      1435.65121      .029     -.054             .113  
+ Trust in science  Cohen's d          1.027           -.061    -.141             .019  
+ (1=none,          Hedges' correction 1.028           -.061    -.141             .019  
+ 5=complete)       Glass's delta      1.006           -.062    -.142             .018  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the pooled standard deviation. \nHedges' correction uses the pooled standard deviation, plus a correction factor. \nGlass's delta uses the sample standard deviation of the control (i.e., the second) group.
+
+T-Test
+One-Sample Statistics
+
+                                                 N    Mean Std. Deviation Std. Error Mean 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 2421 3.63 1.153          .023            
+ Trust in science (1=none, 5=complete)           2398 3.64 1.028          .021            
+
+One-Sample Test
+
+                                                 Test Value = 3                                                                           
+                                                 t      df   Significance            Mean       95% Confidence Interval of the Difference 
+                                                             One-Sided p Two-Sided p Difference Lower                               Upper 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 26.809 2420 .000        .000        .628       .58                                 .67   
+ Trust in science (1=none, 5=complete)           30.561 2397 .000        .000        .641       .60                                 .68   
+
+One-Sample Effect Sizes
+
+                                                  Standardizer(a) Point    95% Confidence Interval 
+                                                                  Estimate Lower             Upper 
+ Life satisfaction             Cohen's d          1.153           .545     .502              .588  
+ (1=dissatisfied, 5=satisfied) Hedges' correction 1.153           .545     .502              .587  
+ Trust in science (1=none,     Cohen's d          1.028           .624     .580              .668  
+ 5=complete)                   Hedges' correction 1.028           .624     .580              .668  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation. \nHedges' correction uses the sample standard deviation, plus a correction factor.
+
+=== T-TEST WEIGHTED sampling_weight ===
+
+T-Test
+Paired Samples Statistics
+
+                                                      Mean N    Std. Deviation Std. Error Mean 
+ Pair Trust in government (1=none, 5=complete)        2.62 2242 1.161          .025            
+ 1    Trust in media (1=none, 5=complete)             2.44 2242 1.163          .025            
+ Pair Trust in media (1=none, 5=complete)             2.45 2286 1.162          .024            
+ 2    Trust in science (1=none, 5=complete)           3.64 2286 1.033          .022            
+ Pair Trust in science (1=none, 5=complete)           3.64 2336 1.025          .021            
+ 3    Life satisfaction (1=dissatisfied, 5=satisfied) 3.63 2336 1.150          .024            
+
+Paired Samples Correlations
+
+                                                                                                N    Correlation Significance            
+                                                                                                                 One-Sided p Two-Sided p 
+ Pair 1 Trust in government (1=none, 5=complete) & Trust in media (1=none, 5=complete)          2242 .012        .291        .582        
+ Pair 2 Trust in media (1=none, 5=complete) & Trust in science (1=none, 5=complete)             2286 .024        .129        .259        
+ Pair 3 Trust in science (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied) 2336 -.019       .185        .371        
+
+Paired Samples Test
+
+                                                                                                Paired Differences                                                    t       df   Significance        
+                                                                                                Mean   Std.      Std. Error 95% Confidence Interval of the Difference              One-Sided Two-Sided 
+                                                                                                       Deviation Mean       Lower                              Upper               p         p         
+ Pair 1 Trust in government (1=none, 5=complete) - Trust in media (1=none, 5=complete)          .173   1.633     .034       .106                               .241   5.021   2241 .000      .000      
+ Pair 2 Trust in media (1=none, 5=complete) - Trust in science (1=none, 5=complete)             -1.190 1.536     .032       -1.253                             -1.127 -37.038 2285 .000      .000      
+ Pair 3 Trust in science (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied) .014   1.555     .032       -.049                              .077   .441    2335 .330      .659      
+
+Paired Samples Effect Sizes
+
+                                                                                   Standardizer(a) Point    95% Confidence Interval 
+                                                                                                   Estimate Lower             Upper 
+ Pair Trust in government (1=none, 5=complete) - Trust in media Cohen's d          1.633           .106     .065              .148  
+ 1    (1=none, 5=complete)                                      Hedges' correction 1.634           .106     .064              .147  
+ Pair Trust in media (1=none, 5=complete) - Trust in science    Cohen's d          1.536           -.775    -.821             -.728 
+ 2    (1=none, 5=complete)                                      Hedges' correction 1.537           -.774    -.821             -.728 
+ Pair Trust in science (1=none, 5=complete) - Life satisfaction Cohen's d          1.555           .009     -.031             .050  
+ 3    (1=dissatisfied, 5=satisfied)                             Hedges' correction 1.555           .009     -.031             .050  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation of the mean difference. \nHedges' correction uses the sample standard deviation of the mean difference, plus a correction factor.
+
+T-Test
+Paired Samples Statistics
+
+                                               Mean N    Std. Deviation Std. Error Mean 
+ Pair Trust in government (1=none, 5=complete) 2.62 2242 1.161          .025            
+ 1    Trust in media (1=none, 5=complete)      2.44 2242 1.163          .025            
+
+Paired Samples Correlations
+
+                                                                                       N    Correlation Significance            
+                                                                                                        One-Sided p Two-Sided p 
+ Pair 1 Trust in government (1=none, 5=complete) & Trust in media (1=none, 5=complete) 2242 .012        .291        .582        
+
+Paired Samples Test
+
+                                                                                       Paired Differences                                                  t     df   Significance        
+                                                                                       Mean Std.      Std. Error 95% Confidence Interval of the Difference            One-Sided Two-Sided 
+                                                                                            Deviation Mean       Lower                               Upper            p         p         
+ Pair 1 Trust in government (1=none, 5=complete) - Trust in media (1=none, 5=complete) .173 1.633     .034       .106                                .241  5.021 2241 .000      .000      
+
+Paired Samples Effect Sizes
+
+                                                                                   Standardizer(a) Point    95% Confidence Interval 
+                                                                                                   Estimate Lower             Upper 
+ Pair Trust in government (1=none, 5=complete) - Trust in media Cohen's d          1.162           .149     .107              .191  
+ 1    (1=none, 5=complete)                                      Hedges' correction 1.162           .149     .107              .191  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the square root of the average variance of measures. \nHedges' correction uses the square root of the average variance of measures, plus a correction factor.
+
+T-Test
+Paired Samples Statistics
+
+                                                      Mean N    Std. Deviation Std. Error Mean 
+ Pair Trust in government (1=none, 5=complete)        2.63 2080 1.164          .026            
+ 1    Trust in science (1=none, 5=complete)           3.62 2080 1.032          .023            
+ Pair Trust in government (1=none, 5=complete)        2.63 2080 1.164          .026            
+ 2    Life satisfaction (1=dissatisfied, 5=satisfied) 3.65 2080 1.143          .025            
+ Pair Trust in media (1=none, 5=complete)             2.43 2080 1.156          .025            
+ 3    Trust in science (1=none, 5=complete)           3.62 2080 1.032          .023            
+ Pair Trust in media (1=none, 5=complete)             2.43 2080 1.156          .025            
+ 4    Life satisfaction (1=dissatisfied, 5=satisfied) 3.65 2080 1.143          .025            
+
+Paired Samples Correlations
+
+                                                                                                   N    Correlation Significance            
+                                                                                                                    One-Sided p Two-Sided p 
+ Pair 1 Trust in government (1=none, 5=complete) & Trust in science (1=none, 5=complete)           2080 .021        .168        .336        
+ Pair 2 Trust in government (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied) 2080 -.003       .439        .877        
+ Pair 3 Trust in media (1=none, 5=complete) & Trust in science (1=none, 5=complete)                2080 .021        .167        .334        
+ Pair 4 Trust in media (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied)      2080 .034        .062        .123        
+
+Paired Samples Test
+
+                                                                                                   Paired Differences                                                    t       df   Significance        
+                                                                                                   Mean   Std.      Std. Error 95% Confidence Interval of the Difference              One-Sided Two-Sided 
+                                                                                                          Deviation Mean       Lower                              Upper               p         p         
+ Pair 1 Trust in government (1=none, 5=complete) - Trust in science (1=none, 5=complete)           -.995  1.539     .034       -1.061                             -.929  -29.494 2079 .000      .000      
+ Pair 2 Trust in government (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied) -1.028 1.634     .036       -1.099                             -.958  -28.698 2079 .000      .000      
+ Pair 3 Trust in media (1=none, 5=complete) - Trust in science (1=none, 5=complete)                -1.193 1.533     .034       -1.259                             -1.127 -35.509 2079 .000      .000      
+ Pair 4 Trust in media (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied)      -1.226 1.598     .035       -1.295                             -1.158 -35.006 2079 .000      .000      
+
+Paired Samples Effect Sizes
+
+                                                                           Standardizer(a) Point    95% Confidence Interval 
+                                                                                           Estimate Lower             Upper 
+ Pair Trust in government (1=none, 5=complete) - Trust  Cohen's d          1.539           -.647    -.694             -.599 
+ 1    in science (1=none, 5=complete)                   Hedges' correction 1.540           -.646    -.694             -.599 
+ Pair Trust in government (1=none, 5=complete) - Life   Cohen's d          1.634           -.629    -.676             -.582 
+ 2    satisfaction (1=dissatisfied, 5=satisfied)        Hedges' correction 1.635           -.629    -.676             -.582 
+ Pair Trust in media (1=none, 5=complete) - Trust in    Cohen's d          1.533           -.779    -.828             -.729 
+ 3    science (1=none, 5=complete)                      Hedges' correction 1.533           -.778    -.827             -.729 
+ Pair Trust in media (1=none, 5=complete) - Life        Cohen's d          1.598           -.768    -.816             -.719 
+ 4    satisfaction (1=dissatisfied, 5=satisfied)        Hedges' correction 1.598           -.767    -.816             -.718 
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation of the mean difference. \nHedges' correction uses the sample standard deviation of the mean difference, plus a correction factor.
+
+T-Test
+Group Statistics
+
+                               Gender N    Mean      Std. Deviation Std. Error Mean 
+ Life satisfaction             Male   1149 3.60      1.165          .034            
+ (1=dissatisfied, 5=satisfied) Female 1287 3.65      1.141          .032            
+ Monthly household income      Male   1048 3766.9992 1424.55589     44.00713        
+ (EUR)                         Female 1153 3721.3795 1423.69881     41.92691        
+ Trust in science (1=none,     Male   1143 3.61      1.049          .031            
+ 5=complete)                   Female 1271 3.67      1.007          .028            
+
+Independent Samples Test
+
+                                                           t-test for Equality of Means                                                                            
+                                                           t      df       Significance            Mean       Std. Error 95% Confidence Interval of the Difference 
+                                                                           One-Sided p Two-Sided p Difference Difference Lower                           Upper     
+ Life satisfaction             Equal variances assumed     -1.070 2435     .142        .285        -.050      .047       -.142                           .042      
+ (1=dissatisfied, 5=satisfied) Equal variances not assumed -1.069 2391.291 .143        .285        -.050      .047       -.142                           .042      
+ Monthly household income      Equal variances assumed     .751   2199     .226        .453        45.61972   60.78060   -73.57366                       164.81311 
+ (EUR)                         Equal variances not assumed .751   2178.724 .227        .453        45.61972   60.78235   -73.57770                       164.81715 
+ Trust in science (1=none,     Equal variances assumed     -1.424 2412     .077        .155        -.060      .042       -.142                           .022      
+ 5=complete)                   Equal variances not assumed -1.421 2360.946 .078        .156        -.060      .042       -.142                           .023      
+
+Homogeneity of Variance Test
+
+                                                                         Levene's Test for Equality of Variances 
+                                                                         F                                  Sig. 
+ Life satisfaction (1=dissatisfied, 5=satisfied) Equal variances assumed 1.461                              .227 
+ Monthly household income (EUR)                  Equal variances assumed .001                               .975 
+ Trust in science (1=none, 5=complete)           Equal variances assumed 2.852                              .091 
+
+Independent Samples Effect Sizes
+
+                                      Standardizer(a) Point    95% Confidence Interval 
+                                                      Estimate Lower             Upper 
+ Life satisfaction Cohen's d          1.152           -.043    -.123             .036  
+ (1=dissatisfied,  Hedges' correction 1.152           -.043    -.123             .036  
+ 5=satisfied)      Glass's delta      1.141           -.044    -.123             .036  
+ Monthly household Cohen's d          1424.10692      .032     -.052             .116  
+ income (EUR)      Hedges' correction 1424.59287      .032     -.052             .116  
+                   Glass's delta      1423.69881      .032     -.052             .116  
+ Trust in science  Cohen's d          1.027           -.058    -.138             .022  
+ (1=none,          Hedges' correction 1.027           -.058    -.138             .022  
+ 5=complete)       Glass's delta      1.007           -.059    -.139             .021  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the pooled standard deviation. \nHedges' correction uses the pooled standard deviation, plus a correction factor. \nGlass's delta uses the sample standard deviation of the control (i.e., the second) group.
+
+T-Test
+One-Sample Statistics
+
+                                                 N    Mean Std. Deviation Std. Error Mean 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 2437 3.62 1.152          .023            
+ Trust in science (1=none, 5=complete)           2414 3.64 1.027          .021            
+
+One-Sample Test
+
+                                                 Test Value = 3                                                                           
+                                                 t      df   Significance            Mean       95% Confidence Interval of the Difference 
+                                                             One-Sided p Two-Sided p Difference Lower                               Upper 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 26.771 2436 .000        .000        .625       .58                                 .67   
+ Trust in science (1=none, 5=complete)           30.673 2413 .000        .000        .641       .60                                 .68   
+
+One-Sample Effect Sizes
+
+                                                  Standardizer(a) Point    95% Confidence Interval 
+                                                                  Estimate Lower             Upper 
+ Life satisfaction             Cohen's d          1.152           .542     .500              .585  
+ (1=dissatisfied, 5=satisfied) Hedges' correction 1.153           .542     .500              .585  
+ Trust in science (1=none,     Cohen's d          1.027           .624     .581              .668  
+ 5=complete)                   Hedges' correction 1.027           .624     .580              .668  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation. \nHedges' correction uses the sample standard deviation, plus a correction factor.
+
+=== T-TEST WEIGHTED w_wide ===
+
+T-Test
+Paired Samples Statistics
+
+                                                      Mean N    Std. Deviation Std. Error Mean 
+ Pair Trust in government (1=none, 5=complete)        2.63 3776 1.158          .019            
+ 1    Trust in media (1=none, 5=complete)             2.44 3776 1.157          .019            
+ Pair Trust in media (1=none, 5=complete)             2.44 3863 1.153          .019            
+ 2    Trust in science (1=none, 5=complete)           3.64 3863 1.034          .017            
+ Pair Trust in science (1=none, 5=complete)           3.64 3952 1.025          .016            
+ 3    Life satisfaction (1=dissatisfied, 5=satisfied) 3.63 3952 1.152          .018            
+
+Paired Samples Correlations
+
+                                                                                                N    Correlation Significance            
+                                                                                                                 One-Sided p Two-Sided p 
+ Pair 1 Trust in government (1=none, 5=complete) & Trust in media (1=none, 5=complete)          3776 .012        .240        .479        
+ Pair 2 Trust in media (1=none, 5=complete) & Trust in science (1=none, 5=complete)             3863 .013        .207        .415        
+ Pair 3 Trust in science (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied) 3952 .001        .481        .961        
+
+Paired Samples Test
+
+                                                                                                Paired Differences                                                    t       df   Significance        
+                                                                                                Mean   Std.      Std. Error 95% Confidence Interval of the Difference              One-Sided Two-Sided 
+                                                                                                       Deviation Mean       Lower                              Upper               p         p         
+ Pair 1 Trust in government (1=none, 5=complete) - Trust in media (1=none, 5=complete)          .190   1.628     .026       .138                               .242   7.175   3775 .000      .000      
+ Pair 2 Trust in media (1=none, 5=complete) - Trust in science (1=none, 5=complete)             -1.198 1.539     .025       -1.247                             -1.149 -48.383 3862 .000      .000      
+ Pair 3 Trust in science (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied) .013   1.541     .025       -.036                              .061   .511    3951 .305      .609      
+
+Paired Samples Effect Sizes
+
+                                                                                   Standardizer(a) Point    95% Confidence Interval 
+                                                                                                   Estimate Lower             Upper 
+ Pair Trust in government (1=none, 5=complete) - Trust in media Cohen's d          1.628           .117     .085              .149  
+ 1    (1=none, 5=complete)                                      Hedges' correction 1.628           .117     .085              .149  
+ Pair Trust in media (1=none, 5=complete) - Trust in science    Cohen's d          1.539           -.778    -.814             -.742 
+ 2    (1=none, 5=complete)                                      Hedges' correction 1.539           -.778    -.814             -.742 
+ Pair Trust in science (1=none, 5=complete) - Life satisfaction Cohen's d          1.541           .008     -.023             .039  
+ 3    (1=dissatisfied, 5=satisfied)                             Hedges' correction 1.542           .008     -.023             .039  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation of the mean difference. \nHedges' correction uses the sample standard deviation of the mean difference, plus a correction factor.
+
+T-Test
+Paired Samples Statistics
+
+                                               Mean N    Std. Deviation Std. Error Mean 
+ Pair Trust in government (1=none, 5=complete) 2.63 3776 1.158          .019            
+ 1    Trust in media (1=none, 5=complete)      2.44 3776 1.157          .019            
+
+Paired Samples Correlations
+
+                                                                                       N    Correlation Significance            
+                                                                                                        One-Sided p Two-Sided p 
+ Pair 1 Trust in government (1=none, 5=complete) & Trust in media (1=none, 5=complete) 3776 .012        .240        .479        
+
+Paired Samples Test
+
+                                                                                       Paired Differences                                                  t     df   Significance        
+                                                                                       Mean Std.      Std. Error 95% Confidence Interval of the Difference            One-Sided Two-Sided 
+                                                                                            Deviation Mean       Lower                               Upper            p         p         
+ Pair 1 Trust in government (1=none, 5=complete) - Trust in media (1=none, 5=complete) .190 1.628     .026       .138                                .242  7.175 3775 .000      .000      
+
+Paired Samples Effect Sizes
+
+                                                                                   Standardizer(a) Point    95% Confidence Interval 
+                                                                                                   Estimate Lower             Upper 
+ Pair Trust in government (1=none, 5=complete) - Trust in media Cohen's d          1.158           .164     .132              .196  
+ 1    (1=none, 5=complete)                                      Hedges' correction 1.158           .164     .132              .196  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the square root of the average variance of measures. \nHedges' correction uses the square root of the average variance of measures, plus a correction factor.
+
+T-Test
+Paired Samples Statistics
+
+                                                      Mean N    Std. Deviation Std. Error Mean 
+ Pair Trust in government (1=none, 5=complete)        2.63 3503 1.161          .020            
+ 1    Trust in science (1=none, 5=complete)           3.62 3503 1.031          .017            
+ Pair Trust in government (1=none, 5=complete)        2.63 3503 1.161          .020            
+ 2    Life satisfaction (1=dissatisfied, 5=satisfied) 3.65 3503 1.147          .019            
+ Pair Trust in media (1=none, 5=complete)             2.42 3503 1.150          .019            
+ 3    Trust in science (1=none, 5=complete)           3.62 3503 1.031          .017            
+ Pair Trust in media (1=none, 5=complete)             2.42 3503 1.150          .019            
+ 4    Life satisfaction (1=dissatisfied, 5=satisfied) 3.65 3503 1.147          .019            
+
+Paired Samples Correlations
+
+                                                                                                   N    Correlation Significance            
+                                                                                                                    One-Sided p Two-Sided p 
+ Pair 1 Trust in government (1=none, 5=complete) & Trust in science (1=none, 5=complete)           3503 .009        .302        .604        
+ Pair 2 Trust in government (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied) 3503 .011        .253        .505        
+ Pair 3 Trust in media (1=none, 5=complete) & Trust in science (1=none, 5=complete)                3503 .002        .446        .891        
+ Pair 4 Trust in media (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied)      3503 .031        .032        .063        
+
+Paired Samples Test
+
+                                                                                                   Paired Differences                                                    t       df   Significance        
+                                                                                                   Mean   Std.      Std. Error 95% Confidence Interval of the Difference              One-Sided Two-Sided 
+                                                                                                          Deviation Mean       Lower                              Upper               p         p         
+ Pair 1 Trust in government (1=none, 5=complete) - Trust in science (1=none, 5=complete)           -.990  1.546     .026       -1.041                             -.939  -37.907 3502 .000      .000      
+ Pair 2 Trust in government (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied) -1.021 1.623     .027       -1.075                             -.967  -37.229 3502 .000      .000      
+ Pair 3 Trust in media (1=none, 5=complete) - Trust in science (1=none, 5=complete)                -1.199 1.543     .026       -1.250                             -1.148 -46.004 3502 .000      .000      
+ Pair 4 Trust in media (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied)      -1.230 1.599     .027       -1.283                             -1.177 -45.531 3502 .000      .000      
+
+Paired Samples Effect Sizes
+
+                                                                           Standardizer(a) Point    95% Confidence Interval 
+                                                                                           Estimate Lower             Upper 
+ Pair Trust in government (1=none, 5=complete) - Trust  Cohen's d          1.546           -.641    -.677             -.604 
+ 1    in science (1=none, 5=complete)                   Hedges' correction 1.546           -.640    -.677             -.604 
+ Pair Trust in government (1=none, 5=complete) - Life   Cohen's d          1.623           -.629    -.665             -.593 
+ 2    satisfaction (1=dissatisfied, 5=satisfied)        Hedges' correction 1.623           -.629    -.665             -.593 
+ Pair Trust in media (1=none, 5=complete) - Trust in    Cohen's d          1.543           -.777    -.815             -.739 
+ 3    science (1=none, 5=complete)                      Hedges' correction 1.543           -.777    -.815             -.739 
+ Pair Trust in media (1=none, 5=complete) - Life        Cohen's d          1.599           -.769    -.807             -.732 
+ 4    satisfaction (1=dissatisfied, 5=satisfied)        Hedges' correction 1.599           -.769    -.807             -.731 
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation of the mean difference. \nHedges' correction uses the sample standard deviation of the mean difference, plus a correction factor.
+
+T-Test
+Group Statistics
+
+                               Gender N    Mean      Std. Deviation Std. Error Mean 
+ Life satisfaction             Male   1967 3.61      1.160          .026            
+ (1=dissatisfied, 5=satisfied) Female 2147 3.64      1.151          .025            
+ Monthly household income      Male   1783 3810.7543 1428.55092     33.83141        
+ (EUR)                         Female 1940 3734.5089 1458.49416     33.11767        
+ Trust in science (1=none,     Male   1951 3.61      1.048          .024            
+ 5=complete)                   Female 2134 3.67      1.010          .022            
+
+Independent Samples Test
+
+                                                           t-test for Equality of Means                                                                            
+                                                           t      df       Significance            Mean       Std. Error 95% Confidence Interval of the Difference 
+                                                                           One-Sided p Two-Sided p Difference Difference Lower                           Upper     
+ Life satisfaction             Equal variances assumed     -.797  4112     .213        .426        -.029      .036       -.099                           .042      
+ (1=dissatisfied, 5=satisfied) Equal variances not assumed -.796  4074.388 .213        .426        -.029      .036       -.099                           .042      
+ Monthly household income      Equal variances assumed     1.609  3721     .054        .108        76.24545   47.38415   -16.65600                       169.14690 
+ (EUR)                         Equal variances not assumed 1.610  3705.587 .054        .107        76.24545   47.34284   -16.57512                       169.06603 
+ Trust in science (1=none,     Equal variances assumed     -1.975 4083     .024        .048        -.064      .032       -.127                           .000      
+ 5=complete)                   Equal variances not assumed -1.971 4019.004 .024        .049        -.064      .032       -.127                           .000      
+
+Homogeneity of Variance Test
+
+                                                                         Levene's Test for Equality of Variances 
+                                                                         F                                  Sig. 
+ Life satisfaction (1=dissatisfied, 5=satisfied) Equal variances assumed 1.163                              .281 
+ Monthly household income (EUR)                  Equal variances assumed .571                               .450 
+ Trust in science (1=none, 5=complete)           Equal variances assumed 4.104                              .043 
+
+Independent Samples Effect Sizes
+
+                                      Standardizer(a) Point    95% Confidence Interval 
+                                                      Estimate Lower             Upper 
+ Life satisfaction Cohen's d          1.155           -.025    -.086             .036  
+ (1=dissatisfied,  Hedges' correction 1.155           -.025    -.086             .036  
+ 5=satisfied)      Glass's delta      1.151           -.025    -.086             .036  
+ Monthly household Cohen's d          1444.22978      .053     -.012             .117  
+ income (EUR)      Hedges' correction 1444.52100      .053     -.012             .117  
+                   Glass's delta      1458.49416      .052     -.012             .117  
+ Trust in science  Cohen's d          1.028           -.062    -.123             .000  
+ (1=none,          Hedges' correction 1.028           -.062    -.123             .000  
+ 5=complete)       Glass's delta      1.010           -.063    -.124             -.002 
+a The denominator used in estimating the effect sizes. \nCohen's d uses the pooled standard deviation. \nHedges' correction uses the pooled standard deviation, plus a correction factor. \nGlass's delta uses the sample standard deviation of the control (i.e., the second) group.
+
+T-Test
+One-Sample Statistics
+
+                                                 N    Mean Std. Deviation Std. Error Mean 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 4114 3.62 1.155          .018            
+ Trust in science (1=none, 5=complete)           4085 3.64 1.028          .016            
+
+One-Sample Test
+
+                                                 Test Value = 3                                                                           
+                                                 t      df   Significance            Mean       95% Confidence Interval of the Difference 
+                                                             One-Sided p Two-Sided p Difference Lower                               Upper 
+ Life satisfaction (1=dissatisfied, 5=satisfied) 34.543 4113 .000        .000        .622       .59                                 .66   
+ Trust in science (1=none, 5=complete)           39.864 4084 .000        .000        .641       .61                                 .67   
+
+One-Sample Effect Sizes
+
+                                                  Standardizer(a) Point    95% Confidence Interval 
+                                                                  Estimate Lower             Upper 
+ Life satisfaction             Cohen's d          1.155           .539     .506              .571  
+ (1=dissatisfied, 5=satisfied) Hedges' correction 1.155           .538     .506              .571  
+ Trust in science (1=none,     Cohen's d          1.028           .624     .590              .657  
+ 5=complete)                   Hedges' correction 1.029           .624     .590              .657  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation. \nHedges' correction uses the sample standard deviation, plus a correction factor.
+
+=== T-TEST GROUPED region UNWEIGHTED ===
+
+T-Test
+Paired Samples Statistics
+
+ Region (East/West)                                                      Mean N    Std. Deviation Std. Error Mean 
+ East               Pair Trust in government (1=none, 5=complete)        2.62 435  1.161          .056            
+                    1    Trust in media (1=none, 5=complete)             2.41 435  1.092          .052            
+                    Pair Trust in media (1=none, 5=complete)             2.42 447  1.109          .052            
+                    2    Trust in science (1=none, 5=complete)           3.66 447  1.011          .048            
+                    Pair Trust in science (1=none, 5=complete)           3.64 449  1.010          .048            
+                    3    Life satisfaction (1=dissatisfied, 5=satisfied) 3.62 449  1.208          .057            
+ West               Pair Trust in government (1=none, 5=complete)        2.61 1792 1.161          .027            
+                    1    Trust in media (1=none, 5=complete)             2.45 1792 1.176          .028            
+                    Pair Trust in media (1=none, 5=complete)             2.45 1825 1.171          .027            
+                    2    Trust in science (1=none, 5=complete)           3.63 1825 1.039          .024            
+                    Pair Trust in science (1=none, 5=complete)           3.64 1872 1.029          .024            
+                    3    Life satisfaction (1=dissatisfied, 5=satisfied) 3.63 1872 1.138          .026            
+
+Paired Samples Correlations
+
+ Region                                                                                                     N    Correlation Significance            
+ (East/West)                                                                                                                 One-Sided p Two-Sided p 
+ East        Pair 1 Trust in government (1=none, 5=complete) & Trust in media (1=none, 5=complete)          435  -.018       .357        .715        
+             Pair 2 Trust in media (1=none, 5=complete) & Trust in science (1=none, 5=complete)             447  .070        .069        .138        
+             Pair 3 Trust in science (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied) 449  -.043       .184        .367        
+ West        Pair 1 Trust in government (1=none, 5=complete) & Trust in media (1=none, 5=complete)          1792 .015        .264        .529        
+             Pair 2 Trust in media (1=none, 5=complete) & Trust in science (1=none, 5=complete)             1825 .010        .330        .659        
+             Pair 3 Trust in science (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied) 1872 -.007       .378        .756        
+
+Paired Samples Test
+
+ Region                                                                                                     Paired Differences                                                    t       df   Significance        
+ (East/West)                                                                                                Mean   Std.      Std. Error 95% Confidence Interval of the Difference              One-Sided Two-Sided 
+                                                                                                                   Deviation Mean       Lower                              Upper               p         p         
+ East        Pair 1 Trust in government (1=none, 5=complete) - Trust in media (1=none, 5=complete)          .207   1.607     .077       .055                               .358   2.685   434  .004      .008      
+             Pair 2 Trust in media (1=none, 5=complete) - Trust in science (1=none, 5=complete)             -1.244 1.447     .068       -1.378                             -1.109 -18.168 446  .000      .000      
+             Pair 3 Trust in science (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied) .022   1.608     .076       -.127                              .171   .294    448  .385      .769      
+ West        Pair 1 Trust in government (1=none, 5=complete) - Trust in media (1=none, 5=complete)          .168   1.640     .039       .092                               .244   4.335   1791 .000      .000      
+             Pair 2 Trust in media (1=none, 5=complete) - Trust in science (1=none, 5=complete)             -1.181 1.557     .036       -1.253                             -1.110 -32.410 1824 .000      .000      
+             Pair 3 Trust in science (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied) .007   1.539     .036       -.062                              .077   .210    1871 .417      .834      
+
+Paired Samples Effect Sizes
+
+ Region                                                                                        Standardizer(a) Point    95% Confidence Interval 
+ (East/West)                                                                                                   Estimate Lower             Upper 
+ East        Pair Trust in government (1=none, 5=complete) - Trust in media Cohen's d          1.607           .129     .034              .223  
+             1    (1=none, 5=complete)                                      Hedges' correction 1.610           .128     .034              .223  
+             Pair Trust in media (1=none, 5=complete) - Trust in science    Cohen's d          1.447           -.859    -.967             -.750 
+             2    (1=none, 5=complete)                                      Hedges' correction 1.450           -.858    -.966             -.749 
+             Pair Trust in science (1=none, 5=complete) - Life satisfaction Cohen's d          1.608           .014     -.079             .106  
+             3    (1=dissatisfied, 5=satisfied)                             Hedges' correction 1.610           .014     -.079             .106  
+ West        Pair Trust in government (1=none, 5=complete) - Trust in media Cohen's d          1.640           .102     .056              .149  
+             1    (1=none, 5=complete)                                      Hedges' correction 1.641           .102     .056              .149  
+             Pair Trust in media (1=none, 5=complete) - Trust in science    Cohen's d          1.557           -.759    -.811             -.707 
+             2    (1=none, 5=complete)                                      Hedges' correction 1.558           -.758    -.810             -.706 
+             Pair Trust in science (1=none, 5=complete) - Life satisfaction Cohen's d          1.539           .005     -.040             .050  
+             3    (1=dissatisfied, 5=satisfied)                             Hedges' correction 1.540           .005     -.040             .050  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation of the mean difference. \nHedges' correction uses the sample standard deviation of the mean difference, plus a correction factor.
+
+T-Test
+Paired Samples Statistics
+
+ Region (East/West)                                               Mean N    Std. Deviation Std. Error Mean 
+ East               Pair Trust in government (1=none, 5=complete) 2.62 435  1.161          .056            
+                    1    Trust in media (1=none, 5=complete)      2.41 435  1.092          .052            
+ West               Pair Trust in government (1=none, 5=complete) 2.61 1792 1.161          .027            
+                    1    Trust in media (1=none, 5=complete)      2.45 1792 1.176          .028            
+
+Paired Samples Correlations
+
+ Region                                                                                            N    Correlation Significance            
+ (East/West)                                                                                                        One-Sided p Two-Sided p 
+ East        Pair 1 Trust in government (1=none, 5=complete) & Trust in media (1=none, 5=complete) 435  -.018       .357        .715        
+ West        Pair 1 Trust in government (1=none, 5=complete) & Trust in media (1=none, 5=complete) 1792 .015        .264        .529        
+
+Paired Samples Test
+
+ Region                                                                                            Paired Differences                                                  t     df   Significance        
+ (East/West)                                                                                       Mean Std.      Std. Error 95% Confidence Interval of the Difference            One-Sided Two-Sided 
+                                                                                                        Deviation Mean       Lower                               Upper            p         p         
+ East        Pair 1 Trust in government (1=none, 5=complete) - Trust in media (1=none, 5=complete) .207 1.607     .077       .055                                .358  2.685 434  .004      .008      
+ West        Pair 1 Trust in government (1=none, 5=complete) - Trust in media (1=none, 5=complete) .168 1.640     .039       .092                                .244  4.335 1791 .000      .000      
+
+Paired Samples Effect Sizes
+
+ Region                                                                                        Standardizer(a) Point    95% Confidence Interval 
+ (East/West)                                                                                                   Estimate Lower             Upper 
+ East        Pair Trust in government (1=none, 5=complete) - Trust in media Cohen's d          1.127           .184     .089              .278  
+             1    (1=none, 5=complete)                                      Hedges' correction 1.129           .183     .089              .278  
+ West        Pair Trust in government (1=none, 5=complete) - Trust in media Cohen's d          1.169           .144     .097              .190  
+             1    (1=none, 5=complete)                                      Hedges' correction 1.169           .144     .097              .190  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the square root of the average variance of measures. \nHedges' correction uses the square root of the average variance of measures, plus a correction factor.
+
+T-Test
+Paired Samples Statistics
+
+ Region (East/West)                                                      Mean N    Std. Deviation Std. Error Mean 
+ East               Pair Trust in government (1=none, 5=complete)        2.63 404  1.173          .058            
+                    1    Trust in science (1=none, 5=complete)           3.65 404  1.014          .050            
+                    Pair Trust in government (1=none, 5=complete)        2.63 404  1.173          .058            
+                    2    Life satisfaction (1=dissatisfied, 5=satisfied) 3.64 404  1.211          .060            
+                    Pair Trust in media (1=none, 5=complete)             2.40 404  1.092          .054            
+                    3    Trust in science (1=none, 5=complete)           3.65 404  1.014          .050            
+                    Pair Trust in media (1=none, 5=complete)             2.40 404  1.092          .054            
+                    4    Life satisfaction (1=dissatisfied, 5=satisfied) 3.64 404  1.211          .060            
+ West               Pair Trust in government (1=none, 5=complete)        2.62 1662 1.162          .028            
+                    1    Trust in science (1=none, 5=complete)           3.61 1662 1.036          .025            
+                    Pair Trust in government (1=none, 5=complete)        2.62 1662 1.162          .028            
+                    2    Life satisfaction (1=dissatisfied, 5=satisfied) 3.66 1662 1.128          .028            
+                    Pair Trust in media (1=none, 5=complete)             2.43 1662 1.168          .029            
+                    3    Trust in science (1=none, 5=complete)           3.61 1662 1.036          .025            
+                    Pair Trust in media (1=none, 5=complete)             2.43 1662 1.168          .029            
+                    4    Life satisfaction (1=dissatisfied, 5=satisfied) 3.66 1662 1.128          .028            
+
+Paired Samples Correlations
+
+ Region                                                                                                        N    Correlation Significance            
+ (East/West)                                                                                                                    One-Sided p Two-Sided p 
+ East        Pair 1 Trust in government (1=none, 5=complete) & Trust in science (1=none, 5=complete)           404  .008        .440        .879        
+             Pair 2 Trust in government (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied) 404  -.033       .252        .503        
+             Pair 3 Trust in media (1=none, 5=complete) & Trust in science (1=none, 5=complete)                404  .061        .110        .221        
+             Pair 4 Trust in media (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied)      404  -.062       .107        .215        
+ West        Pair 1 Trust in government (1=none, 5=complete) & Trust in science (1=none, 5=complete)           1662 .023        .170        .340        
+             Pair 2 Trust in government (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied) 1662 -.001       .484        .967        
+             Pair 3 Trust in media (1=none, 5=complete) & Trust in science (1=none, 5=complete)                1662 .010        .340        .679        
+             Pair 4 Trust in media (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied)      1662 .058        .009        .018        
+
+Paired Samples Test
+
+ Region                                                                                                        Paired Differences                                                    t       df   Significance        
+ (East/West)                                                                                                   Mean   Std.      Std. Error 95% Confidence Interval of the Difference              One-Sided Two-Sided 
+                                                                                                                      Deviation Mean       Lower                              Upper               p         p         
+ East        Pair 1 Trust in government (1=none, 5=complete) - Trust in science (1=none, 5=complete)           -1.017 1.544     .077       -1.168                             -.866  -13.242 403  .000      .000      
+             Pair 2 Trust in government (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied) -1.012 1.713     .085       -1.180                             -.845  -11.877 403  .000      .000      
+             Pair 3 Trust in media (1=none, 5=complete) - Trust in science (1=none, 5=complete)                -1.252 1.444     .072       -1.394                             -1.111 -17.434 403  .000      .000      
+             Pair 4 Trust in media (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied)      -1.248 1.680     .084       -1.412                             -1.083 -14.927 403  .000      .000      
+ West        Pair 1 Trust in government (1=none, 5=complete) - Trust in science (1=none, 5=complete)           -.990  1.538     .038       -1.064                             -.916  -26.230 1661 .000      .000      
+             Pair 2 Trust in government (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied) -1.036 1.620     .040       -1.114                             -.958  -26.072 1661 .000      .000      
+             Pair 3 Trust in media (1=none, 5=complete) - Trust in science (1=none, 5=complete)                -1.182 1.553     .038       -1.256                             -1.107 -31.017 1661 .000      .000      
+             Pair 4 Trust in media (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied)      -1.228 1.576     .039       -1.304                             -1.152 -31.770 1661 .000      .000      
+
+Paired Samples Effect Sizes
+
+ Region                                                                                Standardizer(a) Point    95% Confidence Interval 
+ (East/West)                                                                                           Estimate Lower             Upper 
+ East        Pair Trust in government (1=none, 5=complete) - Trust  Cohen's d          1.544           -.659    -.766             -.551 
+             1    in science (1=none, 5=complete)                   Hedges' correction 1.547           -.658    -.765             -.550 
+             Pair Trust in government (1=none, 5=complete) - Life   Cohen's d          1.713           -.591    -.696             -.485 
+             2    satisfaction (1=dissatisfied, 5=satisfied)        Hedges' correction 1.716           -.590    -.695             -.484 
+             Pair Trust in media (1=none, 5=complete) - Trust in    Cohen's d          1.444           -.867    -.981             -.753 
+             3    science (1=none, 5=complete)                      Hedges' correction 1.447           -.866    -.980             -.751 
+             Pair Trust in media (1=none, 5=complete) - Life        Cohen's d          1.680           -.743    -.852             -.632 
+             4    satisfaction (1=dissatisfied, 5=satisfied)        Hedges' correction 1.683           -.741    -.851             -.631 
+ West        Pair Trust in government (1=none, 5=complete) - Trust  Cohen's d          1.538           -.643    -.696             -.590 
+             1    in science (1=none, 5=complete)                   Hedges' correction 1.539           -.643    -.696             -.590 
+             Pair Trust in government (1=none, 5=complete) - Life   Cohen's d          1.620           -.640    -.692             -.587 
+             2    satisfaction (1=dissatisfied, 5=satisfied)        Hedges' correction 1.621           -.639    -.692             -.586 
+             Pair Trust in media (1=none, 5=complete) - Trust in    Cohen's d          1.553           -.761    -.815             -.706 
+             3    science (1=none, 5=complete)                      Hedges' correction 1.554           -.760    -.815             -.706 
+             Pair Trust in media (1=none, 5=complete) - Life        Cohen's d          1.576           -.779    -.834             -.724 
+             4    satisfaction (1=dissatisfied, 5=satisfied)        Hedges' correction 1.577           -.779    -.834             -.724 
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation of the mean difference. \nHedges' correction uses the sample standard deviation of the mean difference, plus a correction factor.
+
+T-Test
+Group Statistics
+
+ Region (East/West)                               Gender N    Mean      Std. Deviation Std. Error Mean 
+ East               Life satisfaction             Male   228  3.65      1.209          .080            
+                    (1=dissatisfied, 5=satisfied) Female 237  3.59      1.206          .078            
+                    Monthly household income      Male   207  3851.2077 1466.48182     101.92753       
+                    (EUR)                         Female 222  3660.3604 1304.90056     87.57919        
+                    Trust in science (1=none,     Male   229  3.59      1.037          .069            
+                    5=complete)                   Female 240  3.71      .971           .063            
+ West               Life satisfaction             Male   921  3.59      1.154          .038            
+                    (1=dissatisfied, 5=satisfied) Female 1035 3.67      1.127          .035            
+                    Monthly household income      Male   839  3757.4493 1421.19607     49.06514        
+                    (EUR)                         Female 918  3751.4161 1465.63438     48.37314        
+                    Trust in science (1=none,     Male   913  3.61      1.055          .035            
+                    5=complete)                   Female 1016 3.66      1.014          .032            
+
+Independent Samples Test
+
+ Region                                                                t-test for Equality of Means                                                                            
+ (East/West)                                                           t      df       Significance            Mean       Std. Error 95% Confidence Interval of the Difference 
+                                                                                       One-Sided p Two-Sided p Difference Difference Lower                           Upper     
+ East        Life satisfaction             Equal variances assumed     .598   463      .275        .550        .067       .112       -.153                           .287      
+             (1=dissatisfied, 5=satisfied) Equal variances not assumed .598   462.235  .275        .550        .067       .112       -.153                           .287      
+             Monthly household income      Equal variances assumed     1.426  427      .077        .155        190.84737  133.83880  -72.21751                       453.91224 
+             (EUR)                         Equal variances not assumed 1.420  412.750  .078        .156        190.84737  134.38503  -73.31706                       455.01180 
+             Trust in science (1=none,     Equal variances assumed     -1.326 467      .093        .185        -.123      .093       -.305                           .059      
+             5=complete)                   Equal variances not assumed -1.324 461.068  .093        .186        -.123      .093       -.305                           .060      
+ West        Life satisfaction             Equal variances assumed     -1.453 1954     .073        .146        -.075      .052       -.176                           .026      
+             (1=dissatisfied, 5=satisfied) Equal variances not assumed -1.451 1916.526 .073        .147        -.075      .052       -.176                           .026      
+             Monthly household income      Equal variances assumed     .087   1755     .465        .930        6.03322    68.99648   -129.29072                      141.35717 
+             (EUR)                         Equal variances not assumed .088   1748.855 .465        .930        6.03322    68.90101   -129.10379                      141.17024 
+             Trust in science (1=none,     Equal variances assumed     -1.020 1927     .154        .308        -.048      .047       -.140                           .044      
+             5=complete)                   Equal variances not assumed -1.018 1886.649 .155        .309        -.048      .047       -.141                           .045      
+
+Homogeneity of Variance Test
+
+ Region                                                                              Levene's Test for Equality of Variances 
+ (East/West)                                                                         F                                  Sig. 
+ East        Life satisfaction (1=dissatisfied, 5=satisfied) Equal variances assumed .002                               .961 
+             Monthly household income (EUR)                  Equal variances assumed 4.830                              .029 
+             Trust in science (1=none, 5=complete)           Equal variances assumed 1.267                              .261 
+ West        Life satisfaction (1=dissatisfied, 5=satisfied) Equal variances assumed 1.575                              .210 
+             Monthly household income (EUR)                  Equal variances assumed 1.781                              .182 
+             Trust in science (1=none, 5=complete)           Equal variances assumed 2.145                              .143 
+
+Independent Samples Effect Sizes
+
+ Region                                           Standardizer(a) Point    95% Confidence Interval 
+ (East/West)                                                      Estimate Lower             Upper 
+ East        Life satisfaction Cohen's d          1.208           .055     -.126             .237  
+             (1=dissatisfied,  Hedges' correction 1.209           .055     -.126             .237  
+             5=satisfied)      Glass's delta      1.206           .056     -.126             .237  
+             Monthly household Cohen's d          1385.20822      .138     -.052             .327  
+             income (EUR)      Hedges' correction 1387.64720      .138     -.052             .327  
+                               Glass's delta      1304.90056      .146     -.044             .336  
+             Trust in science  Cohen's d          1.004           -.123    -.304             .059  
+             (1=none,          Hedges' correction 1.005           -.122    -.303             .059  
+             5=complete)       Glass's delta      .971            -.127    -.308             .055  
+ West        Life satisfaction Cohen's d          1.140           -.066    -.155             .023  
+             (1=dissatisfied,  Hedges' correction 1.140           -.066    -.155             .023  
+             5=satisfied)      Glass's delta      1.127           -.067    -.155             .022  
+             Monthly household Cohen's d          1444.58594      .004     -.089             .098  
+             income (EUR)      Hedges' correction 1445.20365      .004     -.089             .098  
+                               Glass's delta      1465.63438      .004     -.089             .098  
+             Trust in science  Cohen's d          1.033           -.046    -.136             .043  
+             (1=none,          Hedges' correction 1.034           -.046    -.136             .043  
+             5=complete)       Glass's delta      1.014           -.047    -.137             .042  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the pooled standard deviation. \nHedges' correction uses the pooled standard deviation, plus a correction factor. \nGlass's delta uses the sample standard deviation of the control (i.e., the second) group.
+
+T-Test
+One-Sample Statistics
+
+ Region (East/West)                                                 N    Mean Std. Deviation Std. Error Mean 
+ East               Life satisfaction (1=dissatisfied, 5=satisfied) 465  3.62 1.207          .056            
+                    Trust in science (1=none, 5=complete)           469  3.65 1.005          .046            
+ West               Life satisfaction (1=dissatisfied, 5=satisfied) 1956 3.63 1.140          .026            
+                    Trust in science (1=none, 5=complete)           1929 3.64 1.033          .024            
+
+One-Sample Test
+
+ Region                                                      Test Value = 3                                                                           
+ (East/West)                                                 t      df   Significance            Mean       95% Confidence Interval of the Difference 
+                                                                         One-Sided p Two-Sided p Difference Lower                               Upper 
+ East        Life satisfaction (1=dissatisfied, 5=satisfied) 11.068 464  .000        .000        .619       .51                                 .73   
+             Trust in science (1=none, 5=complete)           14.065 468  .000        .000        .652       .56                                 .74   
+ West        Life satisfaction (1=dissatisfied, 5=satisfied) 24.450 1955 .000        .000        .630       .58                                 .68   
+             Trust in science (1=none, 5=complete)           27.143 1928 .000        .000        .639       .59                                 .68   
+
+One-Sample Effect Sizes
+
+ Region                                                       Standardizer(a) Point    95% Confidence Interval 
+ (East/West)                                                                  Estimate Lower             Upper 
+ East        Life satisfaction             Cohen's d          1.207           .513     .416              .610  
+             (1=dissatisfied, 5=satisfied) Hedges' correction 1.209           .512     .416              .609  
+             Trust in science (1=none,     Cohen's d          1.005           .649     .550              .749  
+             5=complete)                   Hedges' correction 1.006           .648     .549              .748  
+ West        Life satisfaction             Cohen's d          1.140           .553     .505              .600  
+             (1=dissatisfied, 5=satisfied) Hedges' correction 1.141           .553     .505              .600  
+             Trust in science (1=none,     Cohen's d          1.033           .618     .569              .667  
+             5=complete)                   Hedges' correction 1.034           .618     .569              .666  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation. \nHedges' correction uses the sample standard deviation, plus a correction factor.
+
+=== T-TEST GROUPED region WEIGHTED ===
+
+T-Test
+Paired Samples Statistics
+
+ Region (East/West)                                                      Mean N    Std. Deviation Std. Error Mean 
+ East               Pair Trust in government (1=none, 5=complete)        2.61 457  1.162          .054            
+                    1    Trust in media (1=none, 5=complete)             2.41 457  1.094          .051            
+                    Pair Trust in media (1=none, 5=complete)             2.42 469  1.111          .051            
+                    2    Trust in science (1=none, 5=complete)           3.66 469  1.009          .047            
+                    Pair Trust in science (1=none, 5=complete)           3.65 471  1.007          .046            
+                    3    Life satisfaction (1=dissatisfied, 5=satisfied) 3.62 471  1.204          .055            
+ West               Pair Trust in government (1=none, 5=complete)        2.62 1785 1.161          .027            
+                    1    Trust in media (1=none, 5=complete)             2.45 1785 1.180          .028            
+                    Pair Trust in media (1=none, 5=complete)             2.45 1818 1.175          .028            
+                    2    Trust in science (1=none, 5=complete)           3.63 1818 1.039          .024            
+                    Pair Trust in science (1=none, 5=complete)           3.64 1865 1.030          .024            
+                    3    Life satisfaction (1=dissatisfied, 5=satisfied) 3.63 1865 1.136          .026            
+
+Paired Samples Correlations
+
+ Region                                                                                                     N    Correlation Significance            
+ (East/West)                                                                                                                 One-Sided p Two-Sided p 
+ East        Pair 1 Trust in government (1=none, 5=complete) & Trust in media (1=none, 5=complete)          457  -.014       .382        .764        
+             Pair 2 Trust in media (1=none, 5=complete) & Trust in science (1=none, 5=complete)             469  .080        .041        .083        
+             Pair 3 Trust in science (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied) 471  -.054       .123        .246        
+ West        Pair 1 Trust in government (1=none, 5=complete) & Trust in media (1=none, 5=complete)          1785 .018        .228        .455        
+             Pair 2 Trust in media (1=none, 5=complete) & Trust in science (1=none, 5=complete)             1818 .010        .329        .657        
+             Pair 3 Trust in science (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied) 1865 -.009       .343        .686        
+
+Paired Samples Test
+
+ Region                                                                                                     Paired Differences                                                    t       df   Significance        
+ (East/West)                                                                                                Mean   Std.      Std. Error 95% Confidence Interval of the Difference              One-Sided Two-Sided 
+                                                                                                                   Deviation Mean       Lower                              Upper               p         p         
+ East        Pair 1 Trust in government (1=none, 5=complete) - Trust in media (1=none, 5=complete)          .196   1.607     .075       .048                               .344   2.606   456  .005      .009      
+             Pair 2 Trust in media (1=none, 5=complete) - Trust in science (1=none, 5=complete)             -1.240 1.439     .066       -1.370                             -1.109 -18.655 468  .000      .000      
+             Pair 3 Trust in science (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied) .021   1.611     .074       -.125                              .167   .286    470  .388      .775      
+ West        Pair 1 Trust in government (1=none, 5=complete) - Trust in media (1=none, 5=complete)          .167   1.641     .039       .091                               .244   4.311   1784 .000      .000      
+             Pair 2 Trust in media (1=none, 5=complete) - Trust in science (1=none, 5=complete)             -1.177 1.560     .037       -1.249                             -1.105 -32.159 1817 .000      .000      
+             Pair 3 Trust in science (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied) .012   1.541     .036       -.058                              .082   .348    1864 .364      .728      
+
+Paired Samples Effect Sizes
+
+ Region                                                                                        Standardizer(a) Point    95% Confidence Interval 
+ (East/West)                                                                                                   Estimate Lower             Upper 
+ East        Pair Trust in government (1=none, 5=complete) - Trust in media Cohen's d          1.607           .122     .030              .214  
+             1    (1=none, 5=complete)                                      Hedges' correction 1.610           .122     .030              .213  
+             Pair Trust in media (1=none, 5=complete) - Trust in science    Cohen's d          1.439           -.861    -.967             -.755 
+             2    (1=none, 5=complete)                                      Hedges' correction 1.442           -.860    -.966             -.754 
+             Pair Trust in science (1=none, 5=complete) - Life satisfaction Cohen's d          1.611           .013     -.077             .103  
+             3    (1=dissatisfied, 5=satisfied)                             Hedges' correction 1.613           .013     -.077             .103  
+ West        Pair Trust in government (1=none, 5=complete) - Trust in media Cohen's d          1.641           .102     .056              .149  
+             1    (1=none, 5=complete)                                      Hedges' correction 1.641           .102     .055              .148  
+             Pair Trust in media (1=none, 5=complete) - Trust in science    Cohen's d          1.560           -.754    -.806             -.702 
+             2    (1=none, 5=complete)                                      Hedges' correction 1.561           -.754    -.806             -.702 
+             Pair Trust in science (1=none, 5=complete) - Life satisfaction Cohen's d          1.541           .008     -.037             .053  
+             3    (1=dissatisfied, 5=satisfied)                             Hedges' correction 1.541           .008     -.037             .053  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation of the mean difference. \nHedges' correction uses the sample standard deviation of the mean difference, plus a correction factor.
+
+T-Test
+Paired Samples Statistics
+
+ Region (East/West)                                               Mean N    Std. Deviation Std. Error Mean 
+ East               Pair Trust in government (1=none, 5=complete) 2.61 457  1.162          .054            
+                    1    Trust in media (1=none, 5=complete)      2.41 457  1.094          .051            
+ West               Pair Trust in government (1=none, 5=complete) 2.62 1785 1.161          .027            
+                    1    Trust in media (1=none, 5=complete)      2.45 1785 1.180          .028            
+
+Paired Samples Correlations
+
+ Region                                                                                            N    Correlation Significance            
+ (East/West)                                                                                                        One-Sided p Two-Sided p 
+ East        Pair 1 Trust in government (1=none, 5=complete) & Trust in media (1=none, 5=complete) 457  -.014       .382        .764        
+ West        Pair 1 Trust in government (1=none, 5=complete) & Trust in media (1=none, 5=complete) 1785 .018        .228        .455        
+
+Paired Samples Test
+
+ Region                                                                                            Paired Differences                                                  t     df   Significance        
+ (East/West)                                                                                       Mean Std.      Std. Error 95% Confidence Interval of the Difference            One-Sided Two-Sided 
+                                                                                                        Deviation Mean       Lower                               Upper            p         p         
+ East        Pair 1 Trust in government (1=none, 5=complete) - Trust in media (1=none, 5=complete) .196 1.607     .075       .048                                .344  2.606 456  .005      .009      
+ West        Pair 1 Trust in government (1=none, 5=complete) - Trust in media (1=none, 5=complete) .167 1.641     .039       .091                                .244  4.311 1784 .000      .000      
+
+Paired Samples Effect Sizes
+
+ Region                                                                                        Standardizer(a) Point    95% Confidence Interval 
+ (East/West)                                                                                                   Estimate Lower             Upper 
+ East        Pair Trust in government (1=none, 5=complete) - Trust in media Cohen's d          1.128           .174     .081              .266  
+             1    (1=none, 5=complete)                                      Hedges' correction 1.130           .173     .081              .265  
+ West        Pair Trust in government (1=none, 5=complete) - Trust in media Cohen's d          1.170           .143     .096              .190  
+             1    (1=none, 5=complete)                                      Hedges' correction 1.171           .143     .096              .190  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the square root of the average variance of measures. \nHedges' correction uses the square root of the average variance of measures, plus a correction factor.
+
+T-Test
+Paired Samples Statistics
+
+ Region (East/West)                                                      Mean N    Std. Deviation Std. Error Mean 
+ East               Pair Trust in government (1=none, 5=complete)        2.62 424  1.173          .057            
+                    1    Trust in science (1=none, 5=complete)           3.65 424  1.012          .049            
+                    Pair Trust in government (1=none, 5=complete)        2.62 424  1.173          .057            
+                    2    Life satisfaction (1=dissatisfied, 5=satisfied) 3.65 424  1.206          .059            
+                    Pair Trust in media (1=none, 5=complete)             2.40 424  1.093          .053            
+                    3    Trust in science (1=none, 5=complete)           3.65 424  1.012          .049            
+                    Pair Trust in media (1=none, 5=complete)             2.40 424  1.093          .053            
+                    4    Life satisfaction (1=dissatisfied, 5=satisfied) 3.65 424  1.206          .059            
+ West               Pair Trust in government (1=none, 5=complete)        2.63 1656 1.162          .029            
+                    1    Trust in science (1=none, 5=complete)           3.61 1656 1.037          .025            
+                    Pair Trust in government (1=none, 5=complete)        2.63 1656 1.162          .029            
+                    2    Life satisfaction (1=dissatisfied, 5=satisfied) 3.65 1656 1.127          .028            
+                    Pair Trust in media (1=none, 5=complete)             2.43 1656 1.171          .029            
+                    3    Trust in science (1=none, 5=complete)           3.61 1656 1.037          .025            
+                    Pair Trust in media (1=none, 5=complete)             2.43 1656 1.171          .029            
+                    4    Life satisfaction (1=dissatisfied, 5=satisfied) 3.65 1656 1.127          .028            
+
+Paired Samples Correlations
+
+ Region                                                                                                        N    Correlation Significance            
+ (East/West)                                                                                                                    One-Sided p Two-Sided p 
+ East        Pair 1 Trust in government (1=none, 5=complete) & Trust in science (1=none, 5=complete)           424  .023        .318        .637        
+             Pair 2 Trust in government (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied) 424  -.039       .209        .419        
+             Pair 3 Trust in media (1=none, 5=complete) & Trust in science (1=none, 5=complete)                424  .067        .084        .168        
+             Pair 4 Trust in media (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied)      424  -.060       .107        .214        
+ West        Pair 1 Trust in government (1=none, 5=complete) & Trust in science (1=none, 5=complete)           1656 .021        .201        .401        
+             Pair 2 Trust in government (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied) 1656 .007        .395        .790        
+             Pair 3 Trust in media (1=none, 5=complete) & Trust in science (1=none, 5=complete)                1656 .011        .331        .662        
+             Pair 4 Trust in media (1=none, 5=complete) & Life satisfaction (1=dissatisfied, 5=satisfied)      1656 .058        .009        .018        
+
+Paired Samples Test
+
+ Region                                                                                                        Paired Differences                                                    t       df   Significance        
+ (East/West)                                                                                                   Mean   Std.      Std. Error 95% Confidence Interval of the Difference              One-Sided Two-Sided 
+                                                                                                                      Deviation Mean       Lower                              Upper               p         p         
+ East        Pair 1 Trust in government (1=none, 5=complete) - Trust in science (1=none, 5=complete)           -1.025 1.532     .074       -1.171                             -.879  -13.782 423  .000      .000      
+             Pair 2 Trust in government (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied) -1.025 1.716     .083       -1.189                             -.861  -12.310 423  .000      .000      
+             Pair 3 Trust in media (1=none, 5=complete) - Trust in science (1=none, 5=complete)                -1.251 1.439     .070       -1.388                             -1.114 -17.910 423  .000      .000      
+             Pair 4 Trust in media (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied)      -1.251 1.676     .081       -1.411                             -1.091 -15.381 423  .000      .000      
+ West        Pair 1 Trust in government (1=none, 5=complete) - Trust in science (1=none, 5=complete)           -.988  1.541     .038       -1.062                             -.913  -26.076 1655 .000      .000      
+             Pair 2 Trust in government (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied) -1.029 1.613     .040       -1.107                             -.951  -25.957 1655 .000      .000      
+             Pair 3 Trust in media (1=none, 5=complete) - Trust in science (1=none, 5=complete)                -1.179 1.556     .038       -1.254                             -1.104 -30.821 1655 .000      .000      
+             Pair 4 Trust in media (1=none, 5=complete) - Life satisfaction (1=dissatisfied, 5=satisfied)      -1.220 1.578     .039       -1.296                             -1.144 -31.466 1655 .000      .000      
+
+Paired Samples Effect Sizes
+
+ Region                                                                                Standardizer(a) Point    95% Confidence Interval 
+ (East/West)                                                                                           Estimate Lower             Upper 
+ East        Pair Trust in government (1=none, 5=complete) - Trust  Cohen's d          1.532           -.669    -.774             -.563 
+             1    in science (1=none, 5=complete)                   Hedges' correction 1.535           -.668    -.772             -.562 
+             Pair Trust in government (1=none, 5=complete) - Life   Cohen's d          1.716           -.598    -.700             -.494 
+             2    satisfaction (1=dissatisfied, 5=satisfied)        Hedges' correction 1.719           -.596    -.699             -.493 
+             Pair Trust in media (1=none, 5=complete) - Trust in    Cohen's d          1.439           -.869    -.981             -.757 
+             3    science (1=none, 5=complete)                      Hedges' correction 1.442           -.868    -.979             -.756 
+             Pair Trust in media (1=none, 5=complete) - Life        Cohen's d          1.676           -.747    -.854             -.639 
+             4    satisfaction (1=dissatisfied, 5=satisfied)        Hedges' correction 1.679           -.745    -.852             -.637 
+ West        Pair Trust in government (1=none, 5=complete) - Trust  Cohen's d          1.541           -.641    -.694             -.588 
+             1    in science (1=none, 5=complete)                   Hedges' correction 1.542           -.641    -.693             -.588 
+             Pair Trust in government (1=none, 5=complete) - Life   Cohen's d          1.613           -.638    -.691             -.585 
+             2    satisfaction (1=dissatisfied, 5=satisfied)        Hedges' correction 1.614           -.638    -.690             -.585 
+             Pair Trust in media (1=none, 5=complete) - Trust in    Cohen's d          1.556           -.757    -.812             -.703 
+             3    science (1=none, 5=complete)                      Hedges' correction 1.557           -.757    -.812             -.702 
+             Pair Trust in media (1=none, 5=complete) - Life        Cohen's d          1.578           -.773    -.828             -.718 
+             4    satisfaction (1=dissatisfied, 5=satisfied)        Hedges' correction 1.578           -.773    -.828             -.718 
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation of the mean difference. \nHedges' correction uses the sample standard deviation of the mean difference, plus a correction factor.
+
+T-Test
+Group Statistics
+
+ Region (East/West)                               Gender N    Mean      Std. Deviation Std. Error Mean 
+ East               Life satisfaction             Male   239  3.66      1.209          .078            
+                    (1=dissatisfied, 5=satisfied) Female 249  3.59      1.199          .076            
+                    Monthly household income      Male   218  3873.9939 1477.87865     100.13886       
+                    (EUR)                         Female 232  3654.1677 1292.68317     84.92590        
+                    Trust in science (1=none,     Male   240  3.60      1.032          .067            
+                    5=complete)                   Female 252  3.71      .970           .061            
+ West               Life satisfaction             Male   911  3.58      1.153          .038            
+                    (1=dissatisfied, 5=satisfied) Female 1038 3.66      1.126          .035            
+                    Monthly household income      Male   830  3738.9244 1409.80091     48.93266        
+                    (EUR)                         Female 921  3738.2806 1454.95708     47.93289        
+                    Trust in science (1=none,     Male   903  3.61      1.054          .035            
+                    5=complete)                   Female 1018 3.66      1.016          .032            
+
+Independent Samples Test
+
+ Region                                                                t-test for Equality of Means                                                                            
+ (East/West)                                                           t      df       Significance            Mean       Std. Error 95% Confidence Interval of the Difference 
+                                                                                       One-Sided p Two-Sided p Difference Difference Lower                           Upper     
+ East        Life satisfaction             Equal variances assumed     .641   486      .261        .522        .070       .109       -.144                           .284      
+             (1=dissatisfied, 5=satisfied) Equal variances not assumed .641   484.658  .261        .522        .070       .109       -.144                           .284      
+             Monthly household income      Equal variances assumed     1.681  447      .047        .093        219.82616  130.76218  -37.15804                       476.81037 
+             (EUR)                         Equal variances not assumed 1.674  431.197  .047        .095        219.82616  131.30194  -38.24528                       477.89761 
+             Trust in science (1=none,     Equal variances assumed     -1.151 490      .125        .250        -.104      .090       -.281                           .073      
+             5=complete)                   Equal variances not assumed -1.149 484.213  .126        .251        -.104      .090       -.282                           .074      
+ West        Life satisfaction             Equal variances assumed     -1.550 1947     .061        .121        -.080      .052       -.182                           .021      
+             (1=dissatisfied, 5=satisfied) Equal variances not assumed -1.548 1901.144 .061        .122        -.080      .052       -.182                           .021      
+             Monthly household income      Equal variances assumed     .009   1749     .496        .993        .64379     68.61062   -133.92366                      135.21124 
+             (EUR)                         Equal variances not assumed .009   1740.190 .496        .993        .64379     68.49794   -133.70315                      134.99072 
+             Trust in science (1=none,     Equal variances assumed     -1.026 1919     .153        .305        -.048      .047       -.141                           .044      
+             5=complete)                   Equal variances not assumed -1.024 1873.449 .153        .306        -.048      .047       -.141                           .044      
+
+Homogeneity of Variance Test
+
+ Region                                                                              Levene's Test for Equality of Variances 
+ (East/West)                                                                         F                                  Sig. 
+ East        Life satisfaction (1=dissatisfied, 5=satisfied) Equal variances assumed .004                               .951 
+             Monthly household income (EUR)                  Equal variances assumed 6.136                              .014 
+             Trust in science (1=none, 5=complete)           Equal variances assumed .891                               .346 
+ West        Life satisfaction (1=dissatisfied, 5=satisfied) Equal variances assumed 1.604                              .205 
+             Monthly household income (EUR)                  Equal variances assumed 1.718                              .190 
+             Trust in science (1=none, 5=complete)           Equal variances assumed 2.042                              .153 
+
+Independent Samples Effect Sizes
+
+ Region                                           Standardizer(a) Point    95% Confidence Interval 
+ (East/West)                                                      Estimate Lower             Upper 
+ East        Life satisfaction Cohen's d          1.204           .058     -.120             .236  
+             (1=dissatisfied,  Hedges' correction 1.206           .058     -.119             .235  
+             5=satisfied)      Glass's delta      1.199           .058     -.119             .236  
+             Monthly household Cohen's d          1385.50338      .159     -.027             .344  
+             income (EUR)      Hedges' correction 1387.83089      .158     -.027             .343  
+                               Glass's delta      1292.68317      .170     -.016             .355  
+             Trust in science  Cohen's d          1.001           -.104    -.281             .073  
+             (1=none,          Hedges' correction 1.003           -.104    -.280             .073  
+             5=complete)       Glass's delta      .970            -.107    -.284             .070  
+ West        Life satisfaction Cohen's d          1.139           -.070    -.159             .019  
+             (1=dissatisfied,  Hedges' correction 1.139           -.070    -.159             .019  
+             5=satisfied)      Glass's delta      1.126           -.071    -.160             .018  
+             Monthly household Cohen's d          1433.73450      .000     -.093             .094  
+             income (EUR)      Hedges' correction 1434.34952      .000     -.093             .094  
+                               Glass's delta      1454.95708      .000     -.093             .094  
+             Trust in science  Cohen's d          1.034           -.047    -.136             .043  
+             (1=none,          Hedges' correction 1.034           -.047    -.136             .043  
+             5=complete)       Glass's delta      1.016           -.048    -.137             .042  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the pooled standard deviation. \nHedges' correction uses the pooled standard deviation, plus a correction factor. \nGlass's delta uses the sample standard deviation of the control (i.e., the second) group.
+
+T-Test
+One-Sample Statistics
+
+ Region (East/West)                                                 N    Mean Std. Deviation Std. Error Mean 
+ East               Life satisfaction (1=dissatisfied, 5=satisfied) 488  3.62 1.203          .054            
+                    Trust in science (1=none, 5=complete)           492  3.65 1.001          .045            
+ West               Life satisfaction (1=dissatisfied, 5=satisfied) 1949 3.63 1.139          .026            
+                    Trust in science (1=none, 5=complete)           1921 3.64 1.034          .024            
+
+One-Sample Test
+
+ Region                                                      Test Value = 3                                                                           
+ (East/West)                                                 t      df   Significance            Mean       95% Confidence Interval of the Difference 
+                                                                         One-Sided p Two-Sided p Difference Lower                               Upper 
+ East        Life satisfaction (1=dissatisfied, 5=satisfied) 11.442 487  .000        .000        .623       .52                                 .73   
+             Trust in science (1=none, 5=complete)           14.502 491  .000        .000        .655       .57                                 .74   
+ West        Life satisfaction (1=dissatisfied, 5=satisfied) 24.226 1948 .000        .000        .625       .57                                 .68   
+             Trust in science (1=none, 5=complete)           27.045 1920 .000        .000        .638       .59                                 .68   
+
+One-Sample Effect Sizes
+
+ Region                                                       Standardizer(a) Point    95% Confidence Interval 
+ (East/West)                                                                  Estimate Lower             Upper 
+ East        Life satisfaction             Cohen's d          1.203           .518     .423              .612  
+             (1=dissatisfied, 5=satisfied) Hedges' correction 1.205           .517     .423              .611  
+             Trust in science (1=none,     Cohen's d          1.001           .654     .556              .751  
+             5=complete)                   Hedges' correction 1.003           .653     .555              .750  
+ West        Life satisfaction             Cohen's d          1.139           .549     .501              .596  
+             (1=dissatisfied, 5=satisfied) Hedges' correction 1.140           .549     .501              .596  
+             Trust in science (1=none,     Cohen's d          1.034           .617     .568              .666  
+             5=complete)                   Hedges' correction 1.034           .617     .568              .665  
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation. \nHedges' correction uses the sample standard deviation, plus a correction factor.
+
+=== T-TEST PAIRS longitudinal wide (unweighted, weighted, by group) ===
+
+T-Test
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/longitudinal_data_wide.sav
+Paired Samples Statistics
+
+                              Mean    N   Std. Deviation Std. Error Mean 
+ Pair Outcome score at Time 1 25.7206 105 3.77628        .36853          
+ 1    Outcome score at Time 2 27.0351 105 3.57698        .34908          
+ Pair Outcome score at Time 1 25.9525 78  3.58545        .40597          
+ 2    Outcome score at Time 4 29.3115 78  3.55840        .40291          
+ Pair Outcome score at Time 2 27.2002 95  3.55582        .36482          
+ 3    Outcome score at Time 3 28.2961 95  3.36830        .34558          
+
+Paired Samples Correlations
+
+                                                          N   Correlation Significance            
+                                                                          One-Sided p Two-Sided p 
+ Pair 1 Outcome score at Time 1 & Outcome score at Time 2 105 .831        .000        .000        
+ Pair 2 Outcome score at Time 1 & Outcome score at Time 4 78  .510        .000        .000        
+ Pair 3 Outcome score at Time 2 & Outcome score at Time 3 95  .784        .000        .000        
+
+Paired Samples Test
+
+                                                          Paired Differences                                                      t      df  Significance        
+                                                          Mean     Std.      Std. Error 95% Confidence Interval of the Difference            One-Sided Two-Sided 
+                                                                   Deviation Mean       Lower                            Upper               p         p         
+ Pair 1 Outcome score at Time 1 - Outcome score at Time 2 -1.31451 2.14561   .20939     -1.72973                         -.89928  -6.278 104 .000      .000      
+ Pair 2 Outcome score at Time 1 - Outcome score at Time 4 -3.35902 3.53688   .40047     -4.15646                         -2.56158 -8.388 77  .000      .000      
+ Pair 3 Outcome score at Time 2 - Outcome score at Time 3 -1.09582 2.28150   .23408     -1.56058                         -.63105  -4.681 94  .000      .000      
+
+Paired Samples Effect Sizes
+
+                                                           Standardizer(a) Point    95% Confidence Interval 
+                                                                           Estimate Lower             Upper 
+ Pair Outcome score at Time 1 - Outcome Cohen's d          2.14561         -.613    -.820             -.403 
+ 1    score at Time 2                   Hedges' correction 2.16124         -.608    -.814             -.400 
+ Pair Outcome score at Time 1 - Outcome Cohen's d          3.53688         -.950    -1.215            -.680 
+ 2    score at Time 4                   Hedges' correction 3.57180         -.940    -1.203            -.673 
+ Pair Outcome score at Time 2 - Outcome Cohen's d          2.28150         -.480    -.692             -.267 
+ 3    score at Time 3                   Hedges' correction 2.29991         -.476    -.686             -.265 
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation of the mean difference. \nHedges' correction uses the sample standard deviation of the mean difference, plus a correction factor.
+
+T-Test
+Paired Samples Statistics
+
+                              Mean    N  Std. Deviation Std. Error Mean 
+ Pair Outcome score at Time 1 26.2405 80 3.64172        .40728          
+ 1    Outcome score at Time 4 29.6026 80 3.63761        .40682          
+
+Paired Samples Correlations
+
+                                                          N  Correlation Significance            
+                                                                         One-Sided p Two-Sided p 
+ Pair 1 Outcome score at Time 1 & Outcome score at Time 4 80 .533        .000        .000        
+
+Paired Samples Test
+
+                                                          Paired Differences                                                      t      df Significance        
+                                                          Mean     Std.      Std. Error 95% Confidence Interval of the Difference           One-Sided Two-Sided 
+                                                                   Deviation Mean       Lower                            Upper              p         p         
+ Pair 1 Outcome score at Time 1 - Outcome score at Time 4 -3.36213 3.51750   .39339     -4.14516                         -2.57909 -8.547 79 .000      .000      
+
+Paired Samples Effect Sizes
+
+                                                           Standardizer(a) Point    95% Confidence Interval 
+                                                                           Estimate Lower             Upper 
+ Pair Outcome score at Time 1 - Outcome Cohen's d          3.51750         -.956    -1.219            -.689 
+ 1    score at Time 4                   Hedges' correction 3.55136         -.947    -1.207            -.682 
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation of the mean difference. \nHedges' correction uses the sample standard deviation of the mean difference, plus a correction factor.
+
+T-Test
+Paired Samples Statistics
+
+ Treatment group (Control/Treatment)                              Mean    N  Std. Deviation Std. Error Mean 
+ Control                             Pair Outcome score at Time 1 26.6195 41 3.00150        .46876          
+                                     1    Outcome score at Time 4 27.9444 41 3.45207        .53912          
+ Treatment                           Pair Outcome score at Time 1 25.2133 37 4.05193        .66613          
+                                     1    Outcome score at Time 4 30.8264 37 3.05858        .50283          
+
+Paired Samples Correlations
+
+ Treatment group                                                              N  Correlation Significance            
+ (Control/Treatment)                                                                         One-Sided p Two-Sided p 
+ Control             Pair 1 Outcome score at Time 1 & Outcome score at Time 4 41 .676        .000        .000        
+ Treatment           Pair 1 Outcome score at Time 1 & Outcome score at Time 4 37 .671        .000        .000        
+
+Paired Samples Test
+
+ Treatment group                                                              Paired Differences                                                      t       df Significance        
+ (Control/Treatment)                                                          Mean     Std.      Std. Error 95% Confidence Interval of the Difference            One-Sided Two-Sided 
+                                                                                       Deviation Mean       Lower                            Upper               p         p         
+ Control             Pair 1 Outcome score at Time 1 - Outcome score at Time 4 -1.32489 2.62887   .41056     -2.15466                         -.49511  -3.227  40 .001      .002      
+ Treatment           Pair 1 Outcome score at Time 1 - Outcome score at Time 4 -5.61306 3.02380   .49711     -6.62125                         -4.60488 -11.291 36 .000      .000      
+
+Paired Samples Effect Sizes
+
+ Treatment group                                                               Standardizer(a) Point    95% Confidence Interval 
+ (Control/Treatment)                                                                           Estimate Lower            Upper  
+ Control             Pair Outcome score at Time 1 - Outcome Cohen's d          2.62887         -.504    -.826            -.176  
+                     1    score at Time 4                   Hedges' correction 2.67948         -.494    -.811            -.173  
+ Treatment           Pair Outcome score at Time 1 - Outcome Cohen's d          3.02380         -1.856   -2.386           -1.316 
+                     1    score at Time 4                   Hedges' correction 3.08868         -1.817   -2.336           -1.289 
+a The denominator used in estimating the effect sizes. \nCohen's d uses the sample standard deviation of the mean difference. \nHedges' correction uses the sample standard deviation of the mean difference, plus a correction factor.
+

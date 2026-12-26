@@ -1,0 +1,3323 @@
+﻿=== FACTOR omega_check: PAF / VARIMAX ===
+
+Factor Analysis
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/testthat/fixtures/spss/omega_check.sav
+Descriptive Statistics
+
+       Mean   Std. Deviation Analysis N 
+ item1 4.8840 1.25607        500        
+ item2 4.8860 1.27760        500        
+ item3 4.8700 1.19497        500        
+ item4 4.8880 1.28326        500        
+ item5 5.1000 2.98728        500        
+ item6 4.9440 2.88609        500        
+ item7 5.0900 2.96437        500        
+
+Correlation Matrix(a)
+
+                   item1 item2 item3 item4 item5 item6 item7 
+ Correlation item1 1.000 .504  .487  .441  .079  .070  .115  
+             item2 .504  1.000 .414  .476  .101  .072  .114  
+             item3 .487  .414  1.000 .420  .064  .038  .074  
+             item4 .441  .476  .420  1.000 .059  .086  .098  
+             item5 .079  .101  .064  .059  1.000 .589  .551  
+             item6 .070  .072  .038  .086  .589  1.000 .593  
+             item7 .115  .114  .074  .098  .551  .593  1.000 
+ Sig.        item1       .000  .000  .000  .038  .060  .005  
+ (1-tailed)  item2 .000        .000  .000  .012  .055  .005  
+             item3 .000  .000        .000  .077  .198  .049  
+             item4 .000  .000  .000        .092  .027  .014  
+             item5 .038  .012  .077  .092        .000  .000  
+             item6 .060  .055  .198  .027  .000        .000  
+             item7 .005  .005  .049  .014  .000  .000        
+a Determinant = .139
+
+Inverse of Correlation Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 1.590 -.472 -.456 -.278 .005  .006  -.075 
+ item2 -.472 1.544 -.223 -.428 -.078 .039  -.043 
+ item3 -.456 -.223 1.442 -.300 -.039 .044  -.004 
+ item4 -.278 -.428 -.300 1.458 .061  -.087 -.022 
+ item5 .005  -.078 -.039 .061  1.701 -.690 -.524 
+ item6 .006  .039  .044  -.087 -.690 1.823 -.700 
+ item7 -.075 -.043 -.004 -.022 -.524 -.700 1.719 
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .751    
+ Bartlett's Test of Sphericity Approx. Chi-Square 977.573 
+                               df                 21      
+                               Sig.               .000    
+
+Anti-image Matrices
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Anti-image  item1 .629    -.192   -.199   -.120   .002    .002    -.027   
+ Covariance  item2 -.192   .648    -.100   -.190   -.030   .014    -.016   
+             item3 -.199   -.100   .694    -.143   -.016   .017    -.002   
+             item4 -.120   -.190   -.143   .686    .025    -.033   -.009   
+             item5 .002    -.030   -.016   .025    .588    -.222   -.179   
+             item6 .002    .014    .017    -.033   -.222   .548    -.223   
+             item7 -.027   -.016   -.002   -.009   -.179   -.223   .582    
+ Anti-image  item1 .766(a) -.301   -.301   -.182   .003    .004    -.045   
+ Correlation item2 -.301   .775(a) -.150   -.285   -.048   .023    -.026   
+             item3 -.301   -.150   .791(a) -.207   -.025   .027    -.002   
+             item4 -.182   -.285   -.207   .793(a) .039    -.053   -.014   
+             item5 .003    -.048   -.025   .039    .728(a) -.392   -.306   
+             item6 .004    .023    .027    -.053   -.392   .695(a) -.395   
+             item7 -.045   -.026   -.002   -.014   -.306   -.395   .733(a) 
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+       Initial Extraction 
+ item1 .371    .521       
+ item2 .352    .481       
+ item3 .306    .411       
+ item4 .314    .422       
+ item5 .412    .547       
+ item6 .452    .633       
+ item7 .418    .558       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Initial Eigenvalues              Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+        Total % of Variance Cumulative % Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1      2.565 36.650        36.650       2.071    29.582        29.582       1.835  26.207        26.207       
+ 2      1.964 28.062        64.712       1.502    21.457        51.039       1.738  24.831        51.039       
+ 3      .609  8.696         73.407                                                                             
+ 4      .554  7.908         81.316                                                                             
+ 5      .479  6.838         88.153                                                                             
+ 6      .439  6.276         94.430                                                                             
+ 7      .390  5.570         100.000                                                                            
+Extraction Method: Principal Axis Factoring.
+
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .588 -.418 
+ item2 .574 -.390 
+ item7 .546 .509  
+ item4 .531 -.373 
+ item3 .507 -.393 
+ item6 .539 .585  
+ item5 .517 .529  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 9 iterations required.
+
+Reproduced Correlations
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Reproduced  item1 .521(a) .501    .462    .469    .083    .072    .109    
+ Correlation item2 .501    .481(a) .444    .451    .090    .081    .115    
+             item3 .462    .444    .411(a) .416    .054    .043    .077    
+             item4 .469    .451    .416    .422(a) .077    .068    .100    
+             item5 .083    .090    .054    .077    .547(a) .588    .552    
+             item6 .072    .081    .043    .068    .588    .633(a) .592    
+             item7 .109    .115    .077    .100    .552    .592    .558(a) 
+ Residual(b) item1         .003    .024    -.028   -.003   -.003   .007    
+             item2 .003            -.030   .026    .011    -.010   -.002   
+             item3 .024    -.030           .004    .010    -.005   -.003   
+             item4 -.028   .026    .004            -.018   .018    -.002   
+             item5 -.003   .011    .010    -.018           .000    -.001   
+             item6 -.003   -.010   -.005   .018    .000            .000    
+             item7 .007    -.002   -.003   -.002   -.001   .000            
+Extraction Method: Principal Axis Factoring.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 0 (.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Rotated Factor Matrix(a)
+
+       Factor    
+       1    2    
+ item1 .719 .059 
+ item2 .690 .072 
+ item4 .647 .057 
+ item3 .641 .027 
+ item6 .035 .795 
+ item7 .090 .741 
+ item5 .054 .738 
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Varimax with Kaiser Normalization.
+a Rotation converged in 3 iterations.
+
+Factor Transformation Matrix
+
+ Factor 1     2    
+ 1      .765  .644 
+ 2      -.644 .765 
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+Factor Score Coefficient Matrix
+
+       Factor      
+       1     2     
+ item1 .340  -.015 
+ item2 .299  -.006 
+ item3 .246  -.019 
+ item4 .255  -.012 
+ item5 -.015 .316  
+ item6 -.034 .421  
+ item7 .002  .323  
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Varimax with Kaiser Normalization. 
+ Factor Scores Method: Regression.
+
+Factor Score Covariance Matrix
+
+ Factor 1    2    
+ 1      .772 .026 
+ 2      .026 .804 
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Varimax with Kaiser Normalization.  
+ Factor Scores Method: Regression. 
+
+Factor Analysis
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .588 -.418 
+ item2 .574 -.390 
+ item3 .507 -.393 
+ item4 .531 -.373 
+ item5 .517 .529  
+ item6 .539 .585  
+ item7 .546 .509  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 9 iterations required.
+
+Communalities
+
+       Extraction 
+ item1 .521       
+ item2 .481       
+ item3 .411       
+ item4 .422       
+ item5 .547       
+ item6 .633       
+ item7 .558       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+        Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1      2.071    29.582        29.582       1.835  26.207        26.207       
+ 2      1.502    21.457        51.039       1.738  24.831        51.039       
+Extraction Method: Principal Axis Factoring.
+
+Rotated Factor Matrix(a)
+____
+a Rotation converged in 3 iterations.
+
+Factor Analysis
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .588 -.418 
+ item2 .574 -.390 
+ item3 .507 -.393 
+ item4 .531 -.373 
+ item5 .517 .529  
+ item6 .539 .585  
+ item7 .546 .509  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 9 iterations required.
+
+Communalities
+
+       Extraction 
+ item1 .521       
+ item2 .481       
+ item3 .411       
+ item4 .422       
+ item5 .547       
+ item6 .633       
+ item7 .558       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+        Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1      2.071    29.582        29.582       1.835  26.207        26.207       
+ 2      1.502    21.457        51.039       1.738  24.831        51.039       
+Extraction Method: Principal Axis Factoring.
+
+Rotated Factor Matrix(a)
+____
+a Rotation converged in 3 iterations.
+
+=== FACTOR omega_check: PAF / OBLIMIN ===
+
+Factor Analysis
+Descriptive Statistics
+
+       Mean   Std. Deviation Analysis N 
+ item1 4.8840 1.25607        500        
+ item2 4.8860 1.27760        500        
+ item3 4.8700 1.19497        500        
+ item4 4.8880 1.28326        500        
+ item5 5.1000 2.98728        500        
+ item6 4.9440 2.88609        500        
+ item7 5.0900 2.96437        500        
+
+Correlation Matrix(a)
+
+                   item1 item2 item3 item4 item5 item6 item7 
+ Correlation item1 1.000 .504  .487  .441  .079  .070  .115  
+             item2 .504  1.000 .414  .476  .101  .072  .114  
+             item3 .487  .414  1.000 .420  .064  .038  .074  
+             item4 .441  .476  .420  1.000 .059  .086  .098  
+             item5 .079  .101  .064  .059  1.000 .589  .551  
+             item6 .070  .072  .038  .086  .589  1.000 .593  
+             item7 .115  .114  .074  .098  .551  .593  1.000 
+ Sig.        item1       .000  .000  .000  .038  .060  .005  
+ (1-tailed)  item2 .000        .000  .000  .012  .055  .005  
+             item3 .000  .000        .000  .077  .198  .049  
+             item4 .000  .000  .000        .092  .027  .014  
+             item5 .038  .012  .077  .092        .000  .000  
+             item6 .060  .055  .198  .027  .000        .000  
+             item7 .005  .005  .049  .014  .000  .000        
+a Determinant = .139
+
+Inverse of Correlation Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 1.590 -.472 -.456 -.278 .005  .006  -.075 
+ item2 -.472 1.544 -.223 -.428 -.078 .039  -.043 
+ item3 -.456 -.223 1.442 -.300 -.039 .044  -.004 
+ item4 -.278 -.428 -.300 1.458 .061  -.087 -.022 
+ item5 .005  -.078 -.039 .061  1.701 -.690 -.524 
+ item6 .006  .039  .044  -.087 -.690 1.823 -.700 
+ item7 -.075 -.043 -.004 -.022 -.524 -.700 1.719 
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .751    
+ Bartlett's Test of Sphericity Approx. Chi-Square 977.573 
+                               df                 21      
+                               Sig.               .000    
+
+Anti-image Matrices
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Anti-image  item1 .629    -.192   -.199   -.120   .002    .002    -.027   
+ Covariance  item2 -.192   .648    -.100   -.190   -.030   .014    -.016   
+             item3 -.199   -.100   .694    -.143   -.016   .017    -.002   
+             item4 -.120   -.190   -.143   .686    .025    -.033   -.009   
+             item5 .002    -.030   -.016   .025    .588    -.222   -.179   
+             item6 .002    .014    .017    -.033   -.222   .548    -.223   
+             item7 -.027   -.016   -.002   -.009   -.179   -.223   .582    
+ Anti-image  item1 .766(a) -.301   -.301   -.182   .003    .004    -.045   
+ Correlation item2 -.301   .775(a) -.150   -.285   -.048   .023    -.026   
+             item3 -.301   -.150   .791(a) -.207   -.025   .027    -.002   
+             item4 -.182   -.285   -.207   .793(a) .039    -.053   -.014   
+             item5 .003    -.048   -.025   .039    .728(a) -.392   -.306   
+             item6 .004    .023    .027    -.053   -.392   .695(a) -.395   
+             item7 -.045   -.026   -.002   -.014   -.306   -.395   .733(a) 
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+       Initial Extraction 
+ item1 .371    .521       
+ item2 .352    .481       
+ item3 .306    .411       
+ item4 .314    .422       
+ item5 .412    .547       
+ item6 .452    .633       
+ item7 .418    .558       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Initial Eigenvalues              Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings(a) 
+        Total % of Variance Cumulative % Total    % of Variance Cumulative % Total                                
+ 1      2.565 36.650        36.650       2.071    29.582        29.582       1.878                                
+ 2      1.964 28.062        64.712       1.502    21.457        51.039       1.782                                
+ 3      .609  8.696         73.407                                                                                
+ 4      .554  7.908         81.316                                                                                
+ 5      .479  6.838         88.153                                                                                
+ 6      .439  6.276         94.430                                                                                
+ 7      .390  5.570         100.000                                                                               
+Extraction Method: Principal Axis Factoring.
+a When factors are correlated, sums of squared loadings cannot be added to obtain a total variance.
+
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .588 -.418 
+ item2 .574 -.390 
+ item7 .546 .509  
+ item4 .531 -.373 
+ item3 .507 -.393 
+ item6 .539 .585  
+ item5 .517 .529  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 9 iterations required.
+
+Reproduced Correlations
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Reproduced  item1 .521(a) .501    .462    .469    .083    .072    .109    
+ Correlation item2 .501    .481(a) .444    .451    .090    .081    .115    
+             item3 .462    .444    .411(a) .416    .054    .043    .077    
+             item4 .469    .451    .416    .422(a) .077    .068    .100    
+             item5 .083    .090    .054    .077    .547(a) .588    .552    
+             item6 .072    .081    .043    .068    .588    .633(a) .592    
+             item7 .109    .115    .077    .100    .552    .592    .558(a) 
+ Residual(b) item1         .003    .024    -.028   -.003   -.003   .007    
+             item2 .003            -.030   .026    .011    -.010   -.002   
+             item3 .024    -.030           .004    .010    -.005   -.003   
+             item4 -.028   .026    .004            -.018   .018    -.002   
+             item5 -.003   .011    .010    -.018           .000    -.001   
+             item6 -.003   -.010   -.005   .018    .000            .000    
+             item7 .007    -.002   -.003   -.002   -.001   .000            
+Extraction Method: Principal Axis Factoring.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 0 (.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Pattern Matrix(a)
+
+       Factor      
+       1     2     
+ item1 .721  .003  
+ item2 .691  .018  
+ item4 .649  .006  
+ item3 .644  -.024 
+ item6 -.028 .799  
+ item7 .032  .741  
+ item5 -.004 .740  
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Oblimin with Kaiser Normalization.
+a Rotation converged in 4 iterations.
+
+Structure Matrix
+
+       Factor    
+       1    2    
+ item1 .722 .115 
+ item2 .694 .126 
+ item4 .649 .107 
+ item3 .641 .077 
+ item6 .097 .795 
+ item7 .148 .746 
+ item5 .112 .740 
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Oblimin with Kaiser Normalization.
+
+Factor Correlation Matrix
+
+ Factor 1     2     
+ 1      1.000 .156  
+ 2      .156  1.000 
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Oblimin with Kaiser Normalization. 
+
+Factor Score Coefficient Matrix
+
+       Factor     
+       1     2    
+ item1 .337  .012 
+ item2 .298  .018 
+ item3 .244  .001 
+ item4 .253  .008 
+ item5 .009  .314 
+ item6 -.001 .417 
+ item7 .027  .322 
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Oblimin with Kaiser Normalization. 
+ Factor Scores Method: Regression.
+
+Factor Score Covariance Matrix
+
+ Factor 1    2    
+ 1      .842 .400 
+ 2      .400 .874 
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Oblimin with Kaiser Normalization.  
+ Factor Scores Method: Regression. 
+
+Factor Analysis
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .588 -.418 
+ item2 .574 -.390 
+ item3 .507 -.393 
+ item4 .531 -.373 
+ item5 .517 .529  
+ item6 .539 .585  
+ item7 .546 .509  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 9 iterations required.
+
+Communalities
+
+       Extraction 
+ item1 .521       
+ item2 .481       
+ item3 .411       
+ item4 .422       
+ item5 .547       
+ item6 .633       
+ item7 .558       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings(a) 
+        Total    % of Variance Cumulative % Total                                
+ 1      2.071    29.582        29.582       1.878                                
+ 2      1.502    21.457        51.039       1.782                                
+Extraction Method: Principal Axis Factoring.
+a When factors are correlated, sums of squared loadings cannot be added to obtain a total variance.
+
+Pattern Matrix(a)
+____
+a Rotation converged in 4 iterations.
+
+Factor Analysis
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .588 -.418 
+ item2 .574 -.390 
+ item3 .507 -.393 
+ item4 .531 -.373 
+ item5 .517 .529  
+ item6 .539 .585  
+ item7 .546 .509  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 9 iterations required.
+
+Communalities
+
+       Extraction 
+ item1 .521       
+ item2 .481       
+ item3 .411       
+ item4 .422       
+ item5 .547       
+ item6 .633       
+ item7 .558       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings(a) 
+        Total    % of Variance Cumulative % Total                                
+ 1      2.071    29.582        29.582       1.878                                
+ 2      1.502    21.457        51.039       1.782                                
+Extraction Method: Principal Axis Factoring.
+a When factors are correlated, sums of squared loadings cannot be added to obtain a total variance.
+
+Pattern Matrix(a)
+____
+a Rotation converged in 4 iterations.
+
+=== FACTOR omega_check: PAF / PROMAX(4) ===
+
+Factor Analysis
+Descriptive Statistics
+
+       Mean   Std. Deviation Analysis N 
+ item1 4.8840 1.25607        500        
+ item2 4.8860 1.27760        500        
+ item3 4.8700 1.19497        500        
+ item4 4.8880 1.28326        500        
+ item5 5.1000 2.98728        500        
+ item6 4.9440 2.88609        500        
+ item7 5.0900 2.96437        500        
+
+Correlation Matrix(a)
+
+                   item1 item2 item3 item4 item5 item6 item7 
+ Correlation item1 1.000 .504  .487  .441  .079  .070  .115  
+             item2 .504  1.000 .414  .476  .101  .072  .114  
+             item3 .487  .414  1.000 .420  .064  .038  .074  
+             item4 .441  .476  .420  1.000 .059  .086  .098  
+             item5 .079  .101  .064  .059  1.000 .589  .551  
+             item6 .070  .072  .038  .086  .589  1.000 .593  
+             item7 .115  .114  .074  .098  .551  .593  1.000 
+ Sig.        item1       .000  .000  .000  .038  .060  .005  
+ (1-tailed)  item2 .000        .000  .000  .012  .055  .005  
+             item3 .000  .000        .000  .077  .198  .049  
+             item4 .000  .000  .000        .092  .027  .014  
+             item5 .038  .012  .077  .092        .000  .000  
+             item6 .060  .055  .198  .027  .000        .000  
+             item7 .005  .005  .049  .014  .000  .000        
+a Determinant = .139
+
+Inverse of Correlation Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 1.590 -.472 -.456 -.278 .005  .006  -.075 
+ item2 -.472 1.544 -.223 -.428 -.078 .039  -.043 
+ item3 -.456 -.223 1.442 -.300 -.039 .044  -.004 
+ item4 -.278 -.428 -.300 1.458 .061  -.087 -.022 
+ item5 .005  -.078 -.039 .061  1.701 -.690 -.524 
+ item6 .006  .039  .044  -.087 -.690 1.823 -.700 
+ item7 -.075 -.043 -.004 -.022 -.524 -.700 1.719 
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .751    
+ Bartlett's Test of Sphericity Approx. Chi-Square 977.573 
+                               df                 21      
+                               Sig.               .000    
+
+Anti-image Matrices
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Anti-image  item1 .629    -.192   -.199   -.120   .002    .002    -.027   
+ Covariance  item2 -.192   .648    -.100   -.190   -.030   .014    -.016   
+             item3 -.199   -.100   .694    -.143   -.016   .017    -.002   
+             item4 -.120   -.190   -.143   .686    .025    -.033   -.009   
+             item5 .002    -.030   -.016   .025    .588    -.222   -.179   
+             item6 .002    .014    .017    -.033   -.222   .548    -.223   
+             item7 -.027   -.016   -.002   -.009   -.179   -.223   .582    
+ Anti-image  item1 .766(a) -.301   -.301   -.182   .003    .004    -.045   
+ Correlation item2 -.301   .775(a) -.150   -.285   -.048   .023    -.026   
+             item3 -.301   -.150   .791(a) -.207   -.025   .027    -.002   
+             item4 -.182   -.285   -.207   .793(a) .039    -.053   -.014   
+             item5 .003    -.048   -.025   .039    .728(a) -.392   -.306   
+             item6 .004    .023    .027    -.053   -.392   .695(a) -.395   
+             item7 -.045   -.026   -.002   -.014   -.306   -.395   .733(a) 
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+       Initial Extraction 
+ item1 .371    .521       
+ item2 .352    .481       
+ item3 .306    .411       
+ item4 .314    .422       
+ item5 .412    .547       
+ item6 .452    .633       
+ item7 .418    .558       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Initial Eigenvalues              Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings(a) 
+        Total % of Variance Cumulative % Total    % of Variance Cumulative % Total                                
+ 1      2.565 36.650        36.650       2.071    29.582        29.582       1.878                                
+ 2      1.964 28.062        64.712       1.502    21.457        51.039       1.782                                
+ 3      .609  8.696         73.407                                                                                
+ 4      .554  7.908         81.316                                                                                
+ 5      .479  6.838         88.153                                                                                
+ 6      .439  6.276         94.430                                                                                
+ 7      .390  5.570         100.000                                                                               
+Extraction Method: Principal Axis Factoring.
+a When factors are correlated, sums of squared loadings cannot be added to obtain a total variance.
+
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .588 -.418 
+ item2 .574 -.390 
+ item7 .546 .509  
+ item4 .531 -.373 
+ item3 .507 -.393 
+ item6 .539 .585  
+ item5 .517 .529  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 9 iterations required.
+
+Reproduced Correlations
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Reproduced  item1 .521(a) .501    .462    .469    .083    .072    .109    
+ Correlation item2 .501    .481(a) .444    .451    .090    .081    .115    
+             item3 .462    .444    .411(a) .416    .054    .043    .077    
+             item4 .469    .451    .416    .422(a) .077    .068    .100    
+             item5 .083    .090    .054    .077    .547(a) .588    .552    
+             item6 .072    .081    .043    .068    .588    .633(a) .592    
+             item7 .109    .115    .077    .100    .552    .592    .558(a) 
+ Residual(b) item1         .003    .024    -.028   -.003   -.003   .007    
+             item2 .003            -.030   .026    .011    -.010   -.002   
+             item3 .024    -.030           .004    .010    -.005   -.003   
+             item4 -.028   .026    .004            -.018   .018    -.002   
+             item5 -.003   .011    .010    -.018           .000    -.001   
+             item6 -.003   -.010   -.005   .018    .000            .000    
+             item7 .007    -.002   -.003   -.002   -.001   .000            
+Extraction Method: Principal Axis Factoring.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 0 (.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Pattern Matrix(a)
+
+       Factor      
+       1     2     
+ item1 .721  .002  
+ item2 .691  .017  
+ item4 .649  .006  
+ item3 .645  -.025 
+ item6 -.028 .799  
+ item7 .032  .741  
+ item5 -.004 .740  
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Promax with Kaiser Normalization.
+a Rotation converged in 3 iterations.
+
+Structure Matrix
+
+       Factor    
+       1    2    
+ item1 .722 .115 
+ item2 .694 .126 
+ item4 .649 .107 
+ item3 .641 .076 
+ item6 .098 .795 
+ item7 .148 .746 
+ item5 .112 .740 
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Promax with Kaiser Normalization.
+
+Factor Correlation Matrix
+
+ Factor 1     2     
+ 1      1.000 .157  
+ 2      .157  1.000 
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Promax with Kaiser Normalization. 
+
+Factor Score Coefficient Matrix
+
+       Factor    
+       1    2    
+ item1 .337 .012 
+ item2 .298 .018 
+ item3 .244 .001 
+ item4 .253 .007 
+ item5 .010 .314 
+ item6 .000 .417 
+ item7 .028 .322 
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Promax with Kaiser Normalization. 
+ Factor Scores Method: Regression.
+
+Factor Score Covariance Matrix
+
+ Factor 1    2    
+ 1      .800 .277 
+ 2      .277 .833 
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Promax with Kaiser Normalization.  
+ Factor Scores Method: Regression. 
+
+Factor Analysis
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .588 -.418 
+ item2 .574 -.390 
+ item3 .507 -.393 
+ item4 .531 -.373 
+ item5 .517 .529  
+ item6 .539 .585  
+ item7 .546 .509  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 9 iterations required.
+
+Communalities
+
+       Extraction 
+ item1 .521       
+ item2 .481       
+ item3 .411       
+ item4 .422       
+ item5 .547       
+ item6 .633       
+ item7 .558       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings(a) 
+        Total    % of Variance Cumulative % Total                                
+ 1      2.071    29.582        29.582       1.878                                
+ 2      1.502    21.457        51.039       1.782                                
+Extraction Method: Principal Axis Factoring.
+a When factors are correlated, sums of squared loadings cannot be added to obtain a total variance.
+
+Pattern Matrix(a)
+____
+a Rotation converged in 3 iterations.
+
+Factor Analysis
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .588 -.418 
+ item2 .574 -.390 
+ item3 .507 -.393 
+ item4 .531 -.373 
+ item5 .517 .529  
+ item6 .539 .585  
+ item7 .546 .509  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 9 iterations required.
+
+Communalities
+
+       Extraction 
+ item1 .521       
+ item2 .481       
+ item3 .411       
+ item4 .422       
+ item5 .547       
+ item6 .633       
+ item7 .558       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings(a) 
+        Total    % of Variance Cumulative % Total                                
+ 1      2.071    29.582        29.582       1.878                                
+ 2      1.502    21.457        51.039       1.782                                
+Extraction Method: Principal Axis Factoring.
+a When factors are correlated, sums of squared loadings cannot be added to obtain a total variance.
+
+Pattern Matrix(a)
+____
+a Rotation converged in 3 iterations.
+
+=== FACTOR omega_check: PAF / NOROTATE ===
+
+Factor Analysis
+Descriptive Statistics
+
+       Mean   Std. Deviation Analysis N 
+ item1 4.8840 1.25607        500        
+ item2 4.8860 1.27760        500        
+ item3 4.8700 1.19497        500        
+ item4 4.8880 1.28326        500        
+ item5 5.1000 2.98728        500        
+ item6 4.9440 2.88609        500        
+ item7 5.0900 2.96437        500        
+
+Correlation Matrix(a)
+
+                   item1 item2 item3 item4 item5 item6 item7 
+ Correlation item1 1.000 .504  .487  .441  .079  .070  .115  
+             item2 .504  1.000 .414  .476  .101  .072  .114  
+             item3 .487  .414  1.000 .420  .064  .038  .074  
+             item4 .441  .476  .420  1.000 .059  .086  .098  
+             item5 .079  .101  .064  .059  1.000 .589  .551  
+             item6 .070  .072  .038  .086  .589  1.000 .593  
+             item7 .115  .114  .074  .098  .551  .593  1.000 
+ Sig.        item1       .000  .000  .000  .038  .060  .005  
+ (1-tailed)  item2 .000        .000  .000  .012  .055  .005  
+             item3 .000  .000        .000  .077  .198  .049  
+             item4 .000  .000  .000        .092  .027  .014  
+             item5 .038  .012  .077  .092        .000  .000  
+             item6 .060  .055  .198  .027  .000        .000  
+             item7 .005  .005  .049  .014  .000  .000        
+a Determinant = .139
+
+Inverse of Correlation Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 1.590 -.472 -.456 -.278 .005  .006  -.075 
+ item2 -.472 1.544 -.223 -.428 -.078 .039  -.043 
+ item3 -.456 -.223 1.442 -.300 -.039 .044  -.004 
+ item4 -.278 -.428 -.300 1.458 .061  -.087 -.022 
+ item5 .005  -.078 -.039 .061  1.701 -.690 -.524 
+ item6 .006  .039  .044  -.087 -.690 1.823 -.700 
+ item7 -.075 -.043 -.004 -.022 -.524 -.700 1.719 
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .751    
+ Bartlett's Test of Sphericity Approx. Chi-Square 977.573 
+                               df                 21      
+                               Sig.               .000    
+
+Anti-image Matrices
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Anti-image  item1 .629    -.192   -.199   -.120   .002    .002    -.027   
+ Covariance  item2 -.192   .648    -.100   -.190   -.030   .014    -.016   
+             item3 -.199   -.100   .694    -.143   -.016   .017    -.002   
+             item4 -.120   -.190   -.143   .686    .025    -.033   -.009   
+             item5 .002    -.030   -.016   .025    .588    -.222   -.179   
+             item6 .002    .014    .017    -.033   -.222   .548    -.223   
+             item7 -.027   -.016   -.002   -.009   -.179   -.223   .582    
+ Anti-image  item1 .766(a) -.301   -.301   -.182   .003    .004    -.045   
+ Correlation item2 -.301   .775(a) -.150   -.285   -.048   .023    -.026   
+             item3 -.301   -.150   .791(a) -.207   -.025   .027    -.002   
+             item4 -.182   -.285   -.207   .793(a) .039    -.053   -.014   
+             item5 .003    -.048   -.025   .039    .728(a) -.392   -.306   
+             item6 .004    .023    .027    -.053   -.392   .695(a) -.395   
+             item7 -.045   -.026   -.002   -.014   -.306   -.395   .733(a) 
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+       Initial Extraction 
+ item1 .371    .521       
+ item2 .352    .481       
+ item3 .306    .411       
+ item4 .314    .422       
+ item5 .412    .547       
+ item6 .452    .633       
+ item7 .418    .558       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Initial Eigenvalues              Extraction Sums of Squared Loadings 
+        Total % of Variance Cumulative % Total    % of Variance Cumulative % 
+ 1      2.565 36.650        36.650       2.071    29.582        29.582       
+ 2      1.964 28.062        64.712       1.502    21.457        51.039       
+ 3      .609  8.696         73.407                                           
+ 4      .554  7.908         81.316                                           
+ 5      .479  6.838         88.153                                           
+ 6      .439  6.276         94.430                                           
+ 7      .390  5.570         100.000                                          
+Extraction Method: Principal Axis Factoring.
+
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .588 -.418 
+ item2 .574 -.390 
+ item7 .546 .509  
+ item4 .531 -.373 
+ item3 .507 -.393 
+ item6 .539 .585  
+ item5 .517 .529  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 9 iterations required.
+
+Reproduced Correlations
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Reproduced  item1 .521(a) .501    .462    .469    .083    .072    .109    
+ Correlation item2 .501    .481(a) .444    .451    .090    .081    .115    
+             item3 .462    .444    .411(a) .416    .054    .043    .077    
+             item4 .469    .451    .416    .422(a) .077    .068    .100    
+             item5 .083    .090    .054    .077    .547(a) .588    .552    
+             item6 .072    .081    .043    .068    .588    .633(a) .592    
+             item7 .109    .115    .077    .100    .552    .592    .558(a) 
+ Residual(b) item1         .003    .024    -.028   -.003   -.003   .007    
+             item2 .003            -.030   .026    .011    -.010   -.002   
+             item3 .024    -.030           .004    .010    -.005   -.003   
+             item4 -.028   .026    .004            -.018   .018    -.002   
+             item5 -.003   .011    .010    -.018           .000    -.001   
+             item6 -.003   -.010   -.005   .018    .000            .000    
+             item7 .007    -.002   -.003   -.002   -.001   .000            
+Extraction Method: Principal Axis Factoring.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 0 (.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Factor Score Coefficient Matrix
+
+       Factor     
+       1    2     
+ item1 .250 -.230 
+ item2 .225 -.197 
+ item3 .176 -.173 
+ item4 .187 -.174 
+ item5 .192 .251  
+ item6 .245 .343  
+ item7 .210 .246  
+Extraction Method: Principal Axis Factoring.
+
+Factor Score Covariance Matrix
+
+ Factor 1    2    
+ 1      .811 .021 
+ 2      .021 .765 
+Extraction Method: Principal Axis Factoring. 
+
+=== FACTOR omega_check: PC / QUARTIMAX ===
+
+Factor Analysis
+Descriptive Statistics
+
+       Mean   Std. Deviation Analysis N 
+ item1 4.8840 1.25607        500        
+ item2 4.8860 1.27760        500        
+ item3 4.8700 1.19497        500        
+ item4 4.8880 1.28326        500        
+ item5 5.1000 2.98728        500        
+ item6 4.9440 2.88609        500        
+ item7 5.0900 2.96437        500        
+
+Correlation Matrix(a)
+
+                   item1 item2 item3 item4 item5 item6 item7 
+ Correlation item1 1.000 .504  .487  .441  .079  .070  .115  
+             item2 .504  1.000 .414  .476  .101  .072  .114  
+             item3 .487  .414  1.000 .420  .064  .038  .074  
+             item4 .441  .476  .420  1.000 .059  .086  .098  
+             item5 .079  .101  .064  .059  1.000 .589  .551  
+             item6 .070  .072  .038  .086  .589  1.000 .593  
+             item7 .115  .114  .074  .098  .551  .593  1.000 
+ Sig.        item1       .000  .000  .000  .038  .060  .005  
+ (1-tailed)  item2 .000        .000  .000  .012  .055  .005  
+             item3 .000  .000        .000  .077  .198  .049  
+             item4 .000  .000  .000        .092  .027  .014  
+             item5 .038  .012  .077  .092        .000  .000  
+             item6 .060  .055  .198  .027  .000        .000  
+             item7 .005  .005  .049  .014  .000  .000        
+a Determinant = .139
+
+Inverse of Correlation Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 1.590 -.472 -.456 -.278 .005  .006  -.075 
+ item2 -.472 1.544 -.223 -.428 -.078 .039  -.043 
+ item3 -.456 -.223 1.442 -.300 -.039 .044  -.004 
+ item4 -.278 -.428 -.300 1.458 .061  -.087 -.022 
+ item5 .005  -.078 -.039 .061  1.701 -.690 -.524 
+ item6 .006  .039  .044  -.087 -.690 1.823 -.700 
+ item7 -.075 -.043 -.004 -.022 -.524 -.700 1.719 
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .751    
+ Bartlett's Test of Sphericity Approx. Chi-Square 977.573 
+                               df                 21      
+                               Sig.               .000    
+
+Anti-image Matrices
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Anti-image  item1 .629    -.192   -.199   -.120   .002    .002    -.027   
+ Covariance  item2 -.192   .648    -.100   -.190   -.030   .014    -.016   
+             item3 -.199   -.100   .694    -.143   -.016   .017    -.002   
+             item4 -.120   -.190   -.143   .686    .025    -.033   -.009   
+             item5 .002    -.030   -.016   .025    .588    -.222   -.179   
+             item6 .002    .014    .017    -.033   -.222   .548    -.223   
+             item7 -.027   -.016   -.002   -.009   -.179   -.223   .582    
+ Anti-image  item1 .766(a) -.301   -.301   -.182   .003    .004    -.045   
+ Correlation item2 -.301   .775(a) -.150   -.285   -.048   .023    -.026   
+             item3 -.301   -.150   .791(a) -.207   -.025   .027    -.002   
+             item4 -.182   -.285   -.207   .793(a) .039    -.053   -.014   
+             item5 .003    -.048   -.025   .039    .728(a) -.392   -.306   
+             item6 .004    .023    .027    -.053   -.392   .695(a) -.395   
+             item7 -.045   -.026   -.002   -.014   -.306   -.395   .733(a) 
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+       Initial Extraction 
+ item1 1.000   .632       
+ item2 1.000   .608       
+ item3 1.000   .564       
+ item4 1.000   .570       
+ item5 1.000   .706       
+ item6 1.000   .742       
+ item7 1.000   .709       
+Extraction Method: Principal Component Analysis.
+
+Total Variance Explained
+
+ Component Initial Eigenvalues              Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+           Total % of Variance Cumulative % Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1         2.565 36.650        36.650       2.565    36.650        36.650       2.377  33.963        33.963       
+ 2         1.964 28.062        64.712       1.964    28.062        64.712       2.152  30.749        64.712       
+ 3         .609  8.696         73.407                                                                             
+ 4         .554  7.908         81.316                                                                             
+ 5         .479  6.838         88.153                                                                             
+ 6         .439  6.276         94.430                                                                             
+ 7         .390  5.570         100.000                                                                            
+Extraction Method: Principal Component Analysis.
+
+Component Matrix(a)
+
+       Component  
+       1    2     
+ item1 .685 -.403 
+ item2 .680 -.382 
+ item4 .649 -.385 
+ item3 .626 -.414 
+ item6 .511 .693  
+ item5 .513 .666  
+ item7 .544 .642  
+Extraction Method: Principal Component Analysis.
+a 2 components extracted.
+
+Reproduced Correlations
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Reproduced  item1 .632(a) .619    .596    .600    .083    .071    .114    
+ Correlation item2 .619    .608(a) .584    .588    .094    .083    .125    
+             item3 .596    .584    .564(a) .566    .045    .033    .075    
+             item4 .600    .588    .566    .570(a) .076    .065    .106    
+             item5 .083    .094    .045    .076    .706(a) .724    .707    
+             item6 .071    .083    .033    .065    .724    .742(a) .723    
+             item7 .114    .125    .075    .106    .707    .723    .709(a) 
+ Residual(b) item1         -.116   -.109   -.159   -.003   -.001   .001    
+             item2 -.116           -.170   -.112   .007    -.011   -.011   
+             item3 -.109   -.170           -.146   .019    .005    .000    
+             item4 -.159   -.112   -.146           -.017   .021    -.008   
+             item5 -.003   .007    .019    -.017           -.135   -.155   
+             item6 -.001   -.011   .005    .021    -.135           -.131   
+             item7 .001    -.011   .000    -.008   -.155   -.131           
+Extraction Method: Principal Component Analysis.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 9 (42.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Rotated Component Matrix(a)
+
+       Component 
+       1    2    
+ item1 .793 .049 
+ item2 .777 .064 
+ item4 .754 .044 
+ item3 .751 .007 
+ item6 .036 .860 
+ item5 .052 .839 
+ item7 .092 .837 
+Extraction Method: Principal Component Analysis. 
+ Rotation Method: Quartimax with Kaiser Normalization.
+a Rotation converged in 3 iterations.
+
+Component Transformation Matrix
+
+ Component 1     2    
+ 1         .829  .559 
+ 2         -.559 .829 
+Extraction Method: Principal Component Analysis.  
+ Rotation Method: Quartimax with Kaiser Normalization. 
+
+Component Score Coefficient Matrix
+
+       Component   
+       1     2     
+ item1 .336  -.021 
+ item2 .328  -.013 
+ item3 .320  -.038 
+ item4 .320  -.021 
+ item5 -.024 .393  
+ item6 -.032 .404  
+ item7 -.007 .390  
+Extraction Method: Principal Component Analysis. 
+ Rotation Method: Quartimax with Kaiser Normalization.
+
+Component Score Covariance Matrix
+
+ Component 1     2     
+ 1         1.000 .000  
+ 2         .000  1.000 
+Extraction Method: Principal Component Analysis.  
+ Rotation Method: Quartimax with Kaiser Normalization. 
+
+=== FACTOR omega_check: PC / EQUAMAX ===
+
+Factor Analysis
+Descriptive Statistics
+
+       Mean   Std. Deviation Analysis N 
+ item1 4.8840 1.25607        500        
+ item2 4.8860 1.27760        500        
+ item3 4.8700 1.19497        500        
+ item4 4.8880 1.28326        500        
+ item5 5.1000 2.98728        500        
+ item6 4.9440 2.88609        500        
+ item7 5.0900 2.96437        500        
+
+Correlation Matrix(a)
+
+                   item1 item2 item3 item4 item5 item6 item7 
+ Correlation item1 1.000 .504  .487  .441  .079  .070  .115  
+             item2 .504  1.000 .414  .476  .101  .072  .114  
+             item3 .487  .414  1.000 .420  .064  .038  .074  
+             item4 .441  .476  .420  1.000 .059  .086  .098  
+             item5 .079  .101  .064  .059  1.000 .589  .551  
+             item6 .070  .072  .038  .086  .589  1.000 .593  
+             item7 .115  .114  .074  .098  .551  .593  1.000 
+ Sig.        item1       .000  .000  .000  .038  .060  .005  
+ (1-tailed)  item2 .000        .000  .000  .012  .055  .005  
+             item3 .000  .000        .000  .077  .198  .049  
+             item4 .000  .000  .000        .092  .027  .014  
+             item5 .038  .012  .077  .092        .000  .000  
+             item6 .060  .055  .198  .027  .000        .000  
+             item7 .005  .005  .049  .014  .000  .000        
+a Determinant = .139
+
+Inverse of Correlation Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 1.590 -.472 -.456 -.278 .005  .006  -.075 
+ item2 -.472 1.544 -.223 -.428 -.078 .039  -.043 
+ item3 -.456 -.223 1.442 -.300 -.039 .044  -.004 
+ item4 -.278 -.428 -.300 1.458 .061  -.087 -.022 
+ item5 .005  -.078 -.039 .061  1.701 -.690 -.524 
+ item6 .006  .039  .044  -.087 -.690 1.823 -.700 
+ item7 -.075 -.043 -.004 -.022 -.524 -.700 1.719 
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .751    
+ Bartlett's Test of Sphericity Approx. Chi-Square 977.573 
+                               df                 21      
+                               Sig.               .000    
+
+Anti-image Matrices
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Anti-image  item1 .629    -.192   -.199   -.120   .002    .002    -.027   
+ Covariance  item2 -.192   .648    -.100   -.190   -.030   .014    -.016   
+             item3 -.199   -.100   .694    -.143   -.016   .017    -.002   
+             item4 -.120   -.190   -.143   .686    .025    -.033   -.009   
+             item5 .002    -.030   -.016   .025    .588    -.222   -.179   
+             item6 .002    .014    .017    -.033   -.222   .548    -.223   
+             item7 -.027   -.016   -.002   -.009   -.179   -.223   .582    
+ Anti-image  item1 .766(a) -.301   -.301   -.182   .003    .004    -.045   
+ Correlation item2 -.301   .775(a) -.150   -.285   -.048   .023    -.026   
+             item3 -.301   -.150   .791(a) -.207   -.025   .027    -.002   
+             item4 -.182   -.285   -.207   .793(a) .039    -.053   -.014   
+             item5 .003    -.048   -.025   .039    .728(a) -.392   -.306   
+             item6 .004    .023    .027    -.053   -.392   .695(a) -.395   
+             item7 -.045   -.026   -.002   -.014   -.306   -.395   .733(a) 
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+       Initial Extraction 
+ item1 1.000   .632       
+ item2 1.000   .608       
+ item3 1.000   .564       
+ item4 1.000   .570       
+ item5 1.000   .706       
+ item6 1.000   .742       
+ item7 1.000   .709       
+Extraction Method: Principal Component Analysis.
+
+Total Variance Explained
+
+ Component Initial Eigenvalues              Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+           Total % of Variance Cumulative % Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1         2.565 36.650        36.650       2.565    36.650        36.650       2.372  33.890        33.890       
+ 2         1.964 28.062        64.712       1.964    28.062        64.712       2.158  30.822        64.712       
+ 3         .609  8.696         73.407                                                                             
+ 4         .554  7.908         81.316                                                                             
+ 5         .479  6.838         88.153                                                                             
+ 6         .439  6.276         94.430                                                                             
+ 7         .390  5.570         100.000                                                                            
+Extraction Method: Principal Component Analysis.
+
+Component Matrix(a)
+
+       Component  
+       1    2     
+ item1 .685 -.403 
+ item2 .680 -.382 
+ item4 .649 -.385 
+ item3 .626 -.414 
+ item6 .511 .693  
+ item5 .513 .666  
+ item7 .544 .642  
+Extraction Method: Principal Component Analysis.
+a 2 components extracted.
+
+Reproduced Correlations
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Reproduced  item1 .632(a) .619    .596    .600    .083    .071    .114    
+ Correlation item2 .619    .608(a) .584    .588    .094    .083    .125    
+             item3 .596    .584    .564(a) .566    .045    .033    .075    
+             item4 .600    .588    .566    .570(a) .076    .065    .106    
+             item5 .083    .094    .045    .076    .706(a) .724    .707    
+             item6 .071    .083    .033    .065    .724    .742(a) .723    
+             item7 .114    .125    .075    .106    .707    .723    .709(a) 
+ Residual(b) item1         -.116   -.109   -.159   -.003   -.001   .001    
+             item2 -.116           -.170   -.112   .007    -.011   -.011   
+             item3 -.109   -.170           -.146   .019    .005    .000    
+             item4 -.159   -.112   -.146           -.017   .021    -.008   
+             item5 -.003   .007    .019    -.017           -.135   -.155   
+             item6 -.001   -.011   .005    .021    -.135           -.131   
+             item7 .001    -.011   .000    -.008   -.155   -.131           
+Extraction Method: Principal Component Analysis.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 9 (42.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Rotated Component Matrix(a)
+
+       Component 
+       1    2    
+ item1 .793 .056 
+ item2 .776 .071 
+ item4 .753 .051 
+ item3 .751 .014 
+ item6 .028 .861 
+ item5 .045 .839 
+ item7 .084 .838 
+Extraction Method: Principal Component Analysis. 
+ Rotation Method: Equamax with Kaiser Normalization.
+a Rotation converged in 3 iterations.
+
+Component Transformation Matrix
+
+ Component 1     2    
+ 1         .824  .567 
+ 2         -.567 .824 
+Extraction Method: Principal Component Analysis.  
+ Rotation Method: Equamax with Kaiser Normalization. 
+
+Component Score Coefficient Matrix
+
+       Component   
+       1     2     
+ item1 .336  -.018 
+ item2 .328  -.010 
+ item3 .321  -.035 
+ item4 .320  -.018 
+ item5 -.028 .393  
+ item6 -.036 .404  
+ item7 -.011 .390  
+Extraction Method: Principal Component Analysis. 
+ Rotation Method: Equamax with Kaiser Normalization.
+
+Component Score Covariance Matrix
+
+ Component 1     2     
+ 1         1.000 .000  
+ 2         .000  1.000 
+Extraction Method: Principal Component Analysis.  
+ Rotation Method: Equamax with Kaiser Normalization. 
+
+=== FACTOR omega_check: ULS / VARIMAX ===
+
+Factor Analysis
+Descriptive Statistics
+
+       Mean   Std. Deviation Analysis N 
+ item1 4.8840 1.25607        500        
+ item2 4.8860 1.27760        500        
+ item3 4.8700 1.19497        500        
+ item4 4.8880 1.28326        500        
+ item5 5.1000 2.98728        500        
+ item6 4.9440 2.88609        500        
+ item7 5.0900 2.96437        500        
+
+Correlation Matrix(a)
+
+                   item1 item2 item3 item4 item5 item6 item7 
+ Correlation item1 1.000 .504  .487  .441  .079  .070  .115  
+             item2 .504  1.000 .414  .476  .101  .072  .114  
+             item3 .487  .414  1.000 .420  .064  .038  .074  
+             item4 .441  .476  .420  1.000 .059  .086  .098  
+             item5 .079  .101  .064  .059  1.000 .589  .551  
+             item6 .070  .072  .038  .086  .589  1.000 .593  
+             item7 .115  .114  .074  .098  .551  .593  1.000 
+ Sig.        item1       .000  .000  .000  .038  .060  .005  
+ (1-tailed)  item2 .000        .000  .000  .012  .055  .005  
+             item3 .000  .000        .000  .077  .198  .049  
+             item4 .000  .000  .000        .092  .027  .014  
+             item5 .038  .012  .077  .092        .000  .000  
+             item6 .060  .055  .198  .027  .000        .000  
+             item7 .005  .005  .049  .014  .000  .000        
+a Determinant = .139
+
+Inverse of Correlation Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 1.590 -.472 -.456 -.278 .005  .006  -.075 
+ item2 -.472 1.544 -.223 -.428 -.078 .039  -.043 
+ item3 -.456 -.223 1.442 -.300 -.039 .044  -.004 
+ item4 -.278 -.428 -.300 1.458 .061  -.087 -.022 
+ item5 .005  -.078 -.039 .061  1.701 -.690 -.524 
+ item6 .006  .039  .044  -.087 -.690 1.823 -.700 
+ item7 -.075 -.043 -.004 -.022 -.524 -.700 1.719 
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .751    
+ Bartlett's Test of Sphericity Approx. Chi-Square 977.573 
+                               df                 21      
+                               Sig.               .000    
+
+Anti-image Matrices
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Anti-image  item1 .629    -.192   -.199   -.120   .002    .002    -.027   
+ Covariance  item2 -.192   .648    -.100   -.190   -.030   .014    -.016   
+             item3 -.199   -.100   .694    -.143   -.016   .017    -.002   
+             item4 -.120   -.190   -.143   .686    .025    -.033   -.009   
+             item5 .002    -.030   -.016   .025    .588    -.222   -.179   
+             item6 .002    .014    .017    -.033   -.222   .548    -.223   
+             item7 -.027   -.016   -.002   -.009   -.179   -.223   .582    
+ Anti-image  item1 .766(a) -.301   -.301   -.182   .003    .004    -.045   
+ Correlation item2 -.301   .775(a) -.150   -.285   -.048   .023    -.026   
+             item3 -.301   -.150   .791(a) -.207   -.025   .027    -.002   
+             item4 -.182   -.285   -.207   .793(a) .039    -.053   -.014   
+             item5 .003    -.048   -.025   .039    .728(a) -.392   -.306   
+             item6 .004    .023    .027    -.053   -.392   .695(a) -.395   
+             item7 -.045   -.026   -.002   -.014   -.306   -.395   .733(a) 
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+       Initial Extraction 
+ item1 .371    .521       
+ item2 .352    .481       
+ item3 .306    .411       
+ item4 .314    .422       
+ item5 .412    .547       
+ item6 .452    .634       
+ item7 .418    .557       
+Extraction Method: Unweighted Least Squares.
+
+Total Variance Explained
+
+ Factor Initial Eigenvalues              Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+        Total % of Variance Cumulative % Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1      2.565 36.650        36.650       2.071    29.583        29.583       1.835  26.208        26.208       
+ 2      1.964 28.062        64.712       1.502    21.459        51.042       1.738  24.834        51.042       
+ 3      .609  8.696         73.407                                                                             
+ 4      .554  7.908         81.316                                                                             
+ 5      .479  6.838         88.153                                                                             
+ 6      .439  6.276         94.430                                                                             
+ 7      .390  5.570         100.000                                                                            
+Extraction Method: Unweighted Least Squares.
+
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .588 -.418 
+ item2 .574 -.390 
+ item7 .546 .509  
+ item4 .531 -.373 
+ item3 .507 -.393 
+ item6 .539 .586  
+ item5 .517 .529  
+Extraction Method: Unweighted Least Squares.
+a 2 factors extracted. 4 iterations required.
+
+Reproduced Correlations
+
+                   item1   item2   item3   item4   item5   item6      item7      
+ Reproduced  item1 .521(a) .501    .462    .469    .083    .072       .109       
+ Correlation item2 .501    .481(a) .444    .451    .090    .081       .115       
+             item3 .462    .444    .411(a) .416    .054    .043       .077       
+             item4 .469    .451    .416    .422(a) .077    .068       .100       
+             item5 .083    .090    .054    .077    .547(a) .589       .551       
+             item6 .072    .081    .043    .068    .589    .634(a)    .593       
+             item7 .109    .115    .077    .100    .551    .593       .557(a)    
+ Residual(b) item1         .003    .024    -.028   -.003   -.002      .007       
+             item2 .003            -.030   .026    .011    -.010      -.002      
+             item3 .024    -.030           .004    .010    -.005      -.003      
+             item4 -.028   .026    .004            -.018   .018       -.002      
+             item5 -.003   .011    .010    -.018           .000       .000       
+             item6 -.002   -.010   -.005   .018    .000               -4.87E-005 
+             item7 .007    -.002   -.003   -.002   .000    -4.87E-005            
+Extraction Method: Unweighted Least Squares.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 0 (.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Rotated Factor Matrix(a)
+
+       Factor    
+       1    2    
+ item1 .719 .059 
+ item2 .690 .072 
+ item4 .647 .057 
+ item3 .641 .027 
+ item6 .035 .796 
+ item7 .090 .741 
+ item5 .054 .737 
+Extraction Method: Unweighted Least Squares. 
+ Rotation Method: Varimax with Kaiser Normalization.
+a Rotation converged in 3 iterations.
+
+Factor Transformation Matrix
+
+ Factor 1     2    
+ 1      .765  .645 
+ 2      -.645 .765 
+Extraction Method: Unweighted Least Squares.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+Factor Score Coefficient Matrix
+
+       Factor      
+       1     2     
+ item1 .340  -.015 
+ item2 .299  -.006 
+ item3 .246  -.019 
+ item4 .255  -.013 
+ item5 -.015 .315  
+ item6 -.034 .423  
+ item7 .002  .322  
+Extraction Method: Unweighted Least Squares. 
+ Rotation Method: Varimax with Kaiser Normalization.
+
+Factor Score Covariance Matrix
+
+ Factor 1    2    
+ 1      .772 .026 
+ 2      .026 .804 
+Extraction Method: Unweighted Least Squares.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+=== FACTOR omega_check: GLS / VARIMAX ===
+
+Factor Analysis
+Descriptive Statistics
+
+       Mean   Std. Deviation Analysis N 
+ item1 4.8840 1.25607        500        
+ item2 4.8860 1.27760        500        
+ item3 4.8700 1.19497        500        
+ item4 4.8880 1.28326        500        
+ item5 5.1000 2.98728        500        
+ item6 4.9440 2.88609        500        
+ item7 5.0900 2.96437        500        
+
+Correlation Matrix(a)
+
+                   item1 item2 item3 item4 item5 item6 item7 
+ Correlation item1 1.000 .504  .487  .441  .079  .070  .115  
+             item2 .504  1.000 .414  .476  .101  .072  .114  
+             item3 .487  .414  1.000 .420  .064  .038  .074  
+             item4 .441  .476  .420  1.000 .059  .086  .098  
+             item5 .079  .101  .064  .059  1.000 .589  .551  
+             item6 .070  .072  .038  .086  .589  1.000 .593  
+             item7 .115  .114  .074  .098  .551  .593  1.000 
+ Sig.        item1       .000  .000  .000  .038  .060  .005  
+ (1-tailed)  item2 .000        .000  .000  .012  .055  .005  
+             item3 .000  .000        .000  .077  .198  .049  
+             item4 .000  .000  .000        .092  .027  .014  
+             item5 .038  .012  .077  .092        .000  .000  
+             item6 .060  .055  .198  .027  .000        .000  
+             item7 .005  .005  .049  .014  .000  .000        
+a Determinant = .139
+
+Inverse of Correlation Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 1.590 -.472 -.456 -.278 .005  .006  -.075 
+ item2 -.472 1.544 -.223 -.428 -.078 .039  -.043 
+ item3 -.456 -.223 1.442 -.300 -.039 .044  -.004 
+ item4 -.278 -.428 -.300 1.458 .061  -.087 -.022 
+ item5 .005  -.078 -.039 .061  1.701 -.690 -.524 
+ item6 .006  .039  .044  -.087 -.690 1.823 -.700 
+ item7 -.075 -.043 -.004 -.022 -.524 -.700 1.719 
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .751    
+ Bartlett's Test of Sphericity Approx. Chi-Square 977.573 
+                               df                 21      
+                               Sig.               .000    
+
+Anti-image Matrices
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Anti-image  item1 .629    -.192   -.199   -.120   .002    .002    -.027   
+ Covariance  item2 -.192   .648    -.100   -.190   -.030   .014    -.016   
+             item3 -.199   -.100   .694    -.143   -.016   .017    -.002   
+             item4 -.120   -.190   -.143   .686    .025    -.033   -.009   
+             item5 .002    -.030   -.016   .025    .588    -.222   -.179   
+             item6 .002    .014    .017    -.033   -.222   .548    -.223   
+             item7 -.027   -.016   -.002   -.009   -.179   -.223   .582    
+ Anti-image  item1 .766(a) -.301   -.301   -.182   .003    .004    -.045   
+ Correlation item2 -.301   .775(a) -.150   -.285   -.048   .023    -.026   
+             item3 -.301   -.150   .791(a) -.207   -.025   .027    -.002   
+             item4 -.182   -.285   -.207   .793(a) .039    -.053   -.014   
+             item5 .003    -.048   -.025   .039    .728(a) -.392   -.306   
+             item6 .004    .023    .027    -.053   -.392   .695(a) -.395   
+             item7 -.045   -.026   -.002   -.014   -.306   -.395   .733(a) 
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+       Initial Extraction 
+ item1 .371    .527       
+ item2 .352    .493       
+ item3 .306    .421       
+ item4 .314    .432       
+ item5 .412    .550       
+ item6 .452    .638       
+ item7 .418    .556       
+Extraction Method: Generalized Least Squares.
+
+Total Variance Explained
+
+ Factor Initial Eigenvalues              Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+        Total % of Variance Cumulative % Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1      2.565 36.650        36.650       2.008    28.681        28.681       1.843  26.335        26.335       
+ 2      1.964 28.062        64.712       1.577    22.524        51.205       1.741  24.870        51.205       
+ 3      .609  8.696         73.407                                                                             
+ 4      .554  7.908         81.316                                                                             
+ 5      .479  6.838         88.153                                                                             
+ 6      .439  6.276         94.430                                                                             
+ 7      .390  5.570         100.000                                                                            
+Extraction Method: Generalized Least Squares.
+
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item6 .709 -.367 
+ item7 .687 -.289 
+ item5 .668 -.320 
+ item1 .409 .596  
+ item2 .406 .566  
+ item3 .342 .545  
+ item4 .373 .533  
+Extraction Method: Generalized Least Squares.
+a 2 factors extracted. 4 iterations required.
+
+Goodness-of-fit Test
+
+ Chi-Square df Sig. 
+ 7.866      8  .447 
+
+Reproduced Correlations
+
+                   item1   item2   item3   item4   item5     item6   item7     
+ Reproduced  item1 .522(a) .504    .464    .470    .083      .071    .109      
+ Correlation item2 .504    .486(a) .447    .453    .090      .080    .115      
+             item3 .464    .447    .414(a) .418    .054      .042    .077      
+             item4 .470    .453    .418    .422(a) .079      .069    .102      
+             item5 .083    .090    .054    .079    .548(a)   .590    .551      
+             item6 .071    .080    .042    .069    .590      .637(a) .593      
+             item7 .109    .115    .077    .102    .551      .593    .555(a)   
+ Residual(b) item1         .000    .022    -.029   -.003     -.002   .006      
+             item2 .000            -.033   .023    .011      -.008   -.001     
+             item3 .022    -.033           .003    .010      -.004   -.003     
+             item4 -.029   .023    .003            -.019     .017    -.004     
+             item5 -.003   .011    .010    -.019             -.002   9.03E-005 
+             item6 -.002   -.008   -.004   .017    -.002             .000      
+             item7 .006    -.001   -.003   -.004   9.03E-005 .000              
+Extraction Method: Generalized Least Squares.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 0 (.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Rotated Factor Matrix(a)
+
+       Factor    
+       1    2    
+ item1 .720 .060 
+ item2 .693 .071 
+ item4 .647 .059 
+ item3 .643 .026 
+ item6 .033 .797 
+ item7 .090 .740 
+ item5 .054 .738 
+Extraction Method: Generalized Least Squares. 
+ Rotation Method: Varimax with Kaiser Normalization.
+a Rotation converged in 3 iterations.
+
+Factor Transformation Matrix
+
+ Factor 1    2     
+ 1      .496 .868  
+ 2      .868 -.496 
+Extraction Method: Generalized Least Squares.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+Factor Score Coefficient Matrix
+
+       Factor      
+       1     2     
+ item1 .339  -.015 
+ item2 .303  -.008 
+ item3 .248  -.020 
+ item4 .253  -.009 
+ item5 -.015 .316  
+ item6 -.036 .426  
+ item7 .003  .318  
+Extraction Method: Generalized Least Squares. 
+ Rotation Method: Varimax with Kaiser Normalization.
+
+Factor Score Covariance Matrix
+
+ Factor 1    2    
+ 1      .776 .026 
+ 2      .026 .806 
+Extraction Method: Generalized Least Squares.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+=== FACTOR omega_check: ALPHA / VARIMAX ===
+
+Factor Analysis
+Descriptive Statistics
+
+       Mean   Std. Deviation Analysis N 
+ item1 4.8840 1.25607        500        
+ item2 4.8860 1.27760        500        
+ item3 4.8700 1.19497        500        
+ item4 4.8880 1.28326        500        
+ item5 5.1000 2.98728        500        
+ item6 4.9440 2.88609        500        
+ item7 5.0900 2.96437        500        
+
+Correlation Matrix(a)
+
+                   item1 item2 item3 item4 item5 item6 item7 
+ Correlation item1 1.000 .504  .487  .441  .079  .070  .115  
+             item2 .504  1.000 .414  .476  .101  .072  .114  
+             item3 .487  .414  1.000 .420  .064  .038  .074  
+             item4 .441  .476  .420  1.000 .059  .086  .098  
+             item5 .079  .101  .064  .059  1.000 .589  .551  
+             item6 .070  .072  .038  .086  .589  1.000 .593  
+             item7 .115  .114  .074  .098  .551  .593  1.000 
+ Sig.        item1       .000  .000  .000  .038  .060  .005  
+ (1-tailed)  item2 .000        .000  .000  .012  .055  .005  
+             item3 .000  .000        .000  .077  .198  .049  
+             item4 .000  .000  .000        .092  .027  .014  
+             item5 .038  .012  .077  .092        .000  .000  
+             item6 .060  .055  .198  .027  .000        .000  
+             item7 .005  .005  .049  .014  .000  .000        
+a Determinant = .139
+
+Inverse of Correlation Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 1.590 -.472 -.456 -.278 .005  .006  -.075 
+ item2 -.472 1.544 -.223 -.428 -.078 .039  -.043 
+ item3 -.456 -.223 1.442 -.300 -.039 .044  -.004 
+ item4 -.278 -.428 -.300 1.458 .061  -.087 -.022 
+ item5 .005  -.078 -.039 .061  1.701 -.690 -.524 
+ item6 .006  .039  .044  -.087 -.690 1.823 -.700 
+ item7 -.075 -.043 -.004 -.022 -.524 -.700 1.719 
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .751    
+ Bartlett's Test of Sphericity Approx. Chi-Square 977.573 
+                               df                 21      
+                               Sig.               .000    
+
+Anti-image Matrices
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Anti-image  item1 .629    -.192   -.199   -.120   .002    .002    -.027   
+ Covariance  item2 -.192   .648    -.100   -.190   -.030   .014    -.016   
+             item3 -.199   -.100   .694    -.143   -.016   .017    -.002   
+             item4 -.120   -.190   -.143   .686    .025    -.033   -.009   
+             item5 .002    -.030   -.016   .025    .588    -.222   -.179   
+             item6 .002    .014    .017    -.033   -.222   .548    -.223   
+             item7 -.027   -.016   -.002   -.009   -.179   -.223   .582    
+ Anti-image  item1 .766(a) -.301   -.301   -.182   .003    .004    -.045   
+ Correlation item2 -.301   .775(a) -.150   -.285   -.048   .023    -.026   
+             item3 -.301   -.150   .791(a) -.207   -.025   .027    -.002   
+             item4 -.182   -.285   -.207   .793(a) .039    -.053   -.014   
+             item5 .003    -.048   -.025   .039    .728(a) -.392   -.306   
+             item6 .004    .023    .027    -.053   -.392   .695(a) -.395   
+             item7 -.045   -.026   -.002   -.014   -.306   -.395   .733(a) 
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+       Initial Extraction 
+ item1 .371    .521       
+ item2 .352    .480       
+ item3 .306    .410       
+ item4 .314    .425       
+ item5 .412    .547       
+ item6 .452    .633       
+ item7 .418    .558       
+Extraction Method: Alpha Factoring.
+
+Total Variance Explained
+
+ Factor Initial Eigenvalues              Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+        Total % of Variance Cumulative % Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1      2.565 36.650        36.650       2.027    28.955        28.955       1.834  26.206        26.206       
+ 2      1.964 28.062        64.712       1.546    22.079        51.034       1.738  24.828        51.034       
+ 3      .609  8.696         73.407                                                                             
+ 4      .554  7.908         81.316                                                                             
+ 5      .479  6.838         88.153                                                                             
+ 6      .439  6.276         94.430                                                                             
+ 7      .390  5.570         100.000                                                                            
+Extraction Method: Alpha Factoring.
+
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .681 -.239 
+ item2 .659 -.214 
+ item4 .616 -.213 
+ item3 .595 -.236 
+ item6 .356 .712  
+ item5 .349 .652  
+ item7 .383 .641  
+Extraction Method: Alpha Factoring.
+a 2 factors extracted. 7 iterations required.
+
+Reproduced Correlations
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Reproduced  item1 .521(a) .500    .462    .470    .082    .072    .108    
+ Correlation item2 .500    .480(a) .442    .451    .091    .082    .116    
+             item3 .462    .442    .410(a) .417    .054    .044    .077    
+             item4 .470    .451    .417    .425(a) .076    .067    .099    
+             item5 .082    .091    .054    .076    .547(a) .588    .552    
+             item6 .072    .082    .044    .067    .588    .633(a) .592    
+             item7 .108    .116    .077    .099    .552    .592    .558(a) 
+ Residual(b) item1         .004    .025    -.030   -.003   -.003   .007    
+             item2 .004            -.028   .025    .010    -.011   -.002   
+             item3 .025    -.028           .004    .009    -.006   -.003   
+             item4 -.030   .025    .004            -.017   .019    -.001   
+             item5 -.003   .010    .009    -.017           .001    .000    
+             item6 -.003   -.011   -.006   .019    .001            .000    
+             item7 .007    -.002   -.003   -.001   .000    .000            
+Extraction Method: Alpha Factoring.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 0 (.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Rotated Factor Matrix(a)
+
+       Factor    
+       1    2    
+ item1 .719 .059 
+ item2 .689 .073 
+ item4 .649 .056 
+ item3 .639 .027 
+ item6 .035 .795 
+ item7 .089 .741 
+ item5 .054 .738 
+Extraction Method: Alpha Factoring. 
+ Rotation Method: Varimax with Kaiser Normalization.
+a Rotation converged in 3 iterations.
+
+Factor Transformation Matrix
+
+ Factor 1     2    
+ 1      .913  .407 
+ 2      -.407 .913 
+Extraction Method: Alpha Factoring.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+Factor Score Coefficient Matrix
+
+       Factor      
+       1     2     
+ item1 .340  -.015 
+ item2 .297  -.004 
+ item3 .244  -.018 
+ item4 .259  -.015 
+ item5 -.016 .315  
+ item6 -.033 .421  
+ item7 .001  .323  
+Extraction Method: Alpha Factoring. 
+ Rotation Method: Varimax with Kaiser Normalization.
+
+Factor Score Covariance Matrix
+
+ Factor 1    2    
+ 1      .772 .026 
+ 2      .026 .804 
+Extraction Method: Alpha Factoring.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+=== FACTOR omega_check: IMAGE / VARIMAX ===
+
+Factor Analysis
+Descriptive Statistics
+
+       Mean   Std. Deviation Analysis N 
+ item1 4.8840 1.25607        500        
+ item2 4.8860 1.27760        500        
+ item3 4.8700 1.19497        500        
+ item4 4.8880 1.28326        500        
+ item5 5.1000 2.98728        500        
+ item6 4.9440 2.88609        500        
+ item7 5.0900 2.96437        500        
+
+Correlation Matrix(a)
+
+                   item1 item2 item3 item4 item5 item6 item7 
+ Correlation item1 1.000 .504  .487  .441  .079  .070  .115  
+             item2 .504  1.000 .414  .476  .101  .072  .114  
+             item3 .487  .414  1.000 .420  .064  .038  .074  
+             item4 .441  .476  .420  1.000 .059  .086  .098  
+             item5 .079  .101  .064  .059  1.000 .589  .551  
+             item6 .070  .072  .038  .086  .589  1.000 .593  
+             item7 .115  .114  .074  .098  .551  .593  1.000 
+ Sig.        item1       .000  .000  .000  .038  .060  .005  
+ (1-tailed)  item2 .000        .000  .000  .012  .055  .005  
+             item3 .000  .000        .000  .077  .198  .049  
+             item4 .000  .000  .000        .092  .027  .014  
+             item5 .038  .012  .077  .092        .000  .000  
+             item6 .060  .055  .198  .027  .000        .000  
+             item7 .005  .005  .049  .014  .000  .000        
+a Determinant = .139
+
+Inverse of Correlation Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 1.590 -.472 -.456 -.278 .005  .006  -.075 
+ item2 -.472 1.544 -.223 -.428 -.078 .039  -.043 
+ item3 -.456 -.223 1.442 -.300 -.039 .044  -.004 
+ item4 -.278 -.428 -.300 1.458 .061  -.087 -.022 
+ item5 .005  -.078 -.039 .061  1.701 -.690 -.524 
+ item6 .006  .039  .044  -.087 -.690 1.823 -.700 
+ item7 -.075 -.043 -.004 -.022 -.524 -.700 1.719 
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .751    
+ Bartlett's Test of Sphericity Approx. Chi-Square 977.573 
+                               df                 21      
+                               Sig.               .000    
+
+Anti-image Matrices
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Anti-image  item1 .629    -.192   -.199   -.120   .002    .002    -.027   
+ Covariance  item2 -.192   .648    -.100   -.190   -.030   .014    -.016   
+             item3 -.199   -.100   .694    -.143   -.016   .017    -.002   
+             item4 -.120   -.190   -.143   .686    .025    -.033   -.009   
+             item5 .002    -.030   -.016   .025    .588    -.222   -.179   
+             item6 .002    .014    .017    -.033   -.222   .548    -.223   
+             item7 -.027   -.016   -.002   -.009   -.179   -.223   .582    
+ Anti-image  item1 .766(a) -.301   -.301   -.182   .003    .004    -.045   
+ Correlation item2 -.301   .775(a) -.150   -.285   -.048   .023    -.026   
+             item3 -.301   -.150   .791(a) -.207   -.025   .027    -.002   
+             item4 -.182   -.285   -.207   .793(a) .039    -.053   -.014   
+             item5 .003    -.048   -.025   .039    .728(a) -.392   -.306   
+             item6 .004    .023    .027    -.053   -.392   .695(a) -.395   
+             item7 -.045   -.026   -.002   -.014   -.306   -.395   .733(a) 
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+       Initial Extraction 
+ item1 .371    .339       
+ item2 .352    .323       
+ item3 .306    .284       
+ item4 .314    .291       
+ item5 .412    .377       
+ item6 .452    .407       
+ item7 .418    .383       
+Extraction Method: Image Factoring.
+
+Total Variance Explained
+
+ Factor Initial Eigenvalues              Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+        Total % of Variance Cumulative % Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1      2.565 36.650        36.650       1.450    20.714        20.714       1.236  17.661        17.661       
+ 2      1.964 28.062        64.712       .954     13.632        34.346       1.168  16.685        34.346       
+ 3      .609  8.696         73.407                                                                             
+ 4      .554  7.908         81.316                                                                             
+ 5      .479  6.838         88.153                                                                             
+ 6      .439  6.276         94.430                                                                             
+ 7      .390  5.570         100.000                                                                            
+Extraction Method: Image Factoring.
+
+Image Covariance Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 .371  .311  .287  .321  .081  .072  .088  
+ item2 .311  .352  .314  .286  .071  .085  .098  
+ item3 .287  .314  .306  .278  .048  .055  .072  
+ item4 .321  .286  .278  .314  .084  .053  .089  
+ item5 .081  .071  .048  .084  .412  .366  .372  
+ item6 .072  .085  .055  .053  .366  .452  .369  
+ item7 .088  .098  .072  .089  .372  .369  .418  
+Extraction Method: Image Factoring. 
+
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item7 .531 -.318 
+ item6 .523 -.366 
+ item5 .511 -.340 
+ item1 .419 .405  
+ item2 .417 .387  
+ item4 .389 .374  
+ item3 .365 .387  
+Extraction Method: Image Factoring.
+a 2 factors extracted.
+
+Reproduced Correlations
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Reproduced  item1 .339(a) .331    .310    .314    .077    .071    .094    
+ Correlation item2 .331    .323(a) .302    .307    .081    .076    .098    
+             item3 .310    .302    .284(a) .287    .055    .049    .071    
+             item4 .314    .307    .287    .291(a) .071    .066    .087    
+             item5 .077    .081    .055    .071    .377(a) .391    .380    
+             item6 .071    .076    .049    .066    .391    .407(a) .394    
+             item7 .094    .098    .071    .087    .380    .394    .383(a) 
+ Residual(b) item1         .173    .177    .127    .003    -.002   .022    
+             item2 .173            .112    .170    .020    -.005   .016    
+             item3 .177    .112            .133    .009    -.011   .003    
+             item4 .127    .170    .133            -.012   .020    .011    
+             item5 .003    .020    .009    -.012           .197    .172    
+             item6 -.002   -.005   -.011   .020    .197            .199    
+             item7 .022    .016    .003    .011    .172    .199            
+Extraction Method: Image Factoring.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 9 (42.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Rotated Factor Matrix(a)
+
+       Factor    
+       1    2    
+ item1 .579 .067 
+ item2 .563 .076 
+ item4 .536 .063 
+ item3 .531 .036 
+ item6 .049 .636 
+ item7 .091 .612 
+ item5 .062 .611 
+Extraction Method: Image Factoring. 
+ Rotation Method: Varimax with Kaiser Normalization.
+a Rotation converged in 3 iterations.
+
+Factor Transformation Matrix
+
+ Factor 1    2     
+ 1      .635 .773  
+ 2      .773 -.635 
+Extraction Method: Image Factoring.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+Factor Score Coefficient Matrix
+
+       Factor      
+       1     2     
+ item1 .257  -.003 
+ item2 .242  .002  
+ item3 .215  -.012 
+ item4 .218  -.002 
+ item5 -.006 .276  
+ item6 -.014 .309  
+ item7 .008  .278  
+Extraction Method: Image Factoring. 
+ Rotation Method: Varimax with Kaiser Normalization.
+
+Factor Score Covariance Matrix
+
+ Factor 1    2    
+ 1      .515 .050 
+ 2      .050 .535 
+Extraction Method: Image Factoring.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+=== FACTOR omega_check: PAF / VARIMAX ===
+
+Factor Analysis
+Descriptive Statistics
+
+       Mean   Std. Deviation Analysis N 
+ item1 4.8840 1.25607        500        
+ item2 4.8860 1.27760        500        
+ item3 4.8700 1.19497        500        
+ item4 4.8880 1.28326        500        
+ item5 5.1000 2.98728        500        
+ item6 4.9440 2.88609        500        
+ item7 5.0900 2.96437        500        
+
+Correlation Matrix
+
+                   item1 item2 item3 item4 item5 item6 item7 
+ Correlation item1 1.000 .504  .487  .441  .079  .070  .115  
+             item2 .504  1.000 .414  .476  .101  .072  .114  
+             item3 .487  .414  1.000 .420  .064  .038  .074  
+             item4 .441  .476  .420  1.000 .059  .086  .098  
+             item5 .079  .101  .064  .059  1.000 .589  .551  
+             item6 .070  .072  .038  .086  .589  1.000 .593  
+             item7 .115  .114  .074  .098  .551  .593  1.000 
+ Sig.        item1       .000  .000  .000  .038  .060  .005  
+ (1-tailed)  item2 .000        .000  .000  .012  .055  .005  
+             item3 .000  .000        .000  .077  .198  .049  
+             item4 .000  .000  .000        .092  .027  .014  
+             item5 .038  .012  .077  .092        .000  .000  
+             item6 .060  .055  .198  .027  .000        .000  
+             item7 .005  .005  .049  .014  .000  .000        
+
+Covariance Matrix(a)
+____
+a Determinant = 550.745
+
+Inverse of Covariance Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 1.008 -.294 -.304 -.172 .001  .002  -.020 
+ item2 -.294 .946  -.146 -.261 -.021 .011  -.011 
+ item3 -.304 -.146 1.010 -.195 -.011 .013  -.001 
+ item4 -.172 -.261 -.195 .885  .016  -.023 -.006 
+ item5 .001  -.021 -.011 .016  .191  -.080 -.059 
+ item6 .002  .011  .013  -.023 -.080 .219  -.082 
+ item7 -.020 -.011 -.001 -.006 -.059 -.082 .196  
+
+KMO and Bartlett's Test(a)
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .751    
+ Bartlett's Test of Sphericity Approx. Chi-Square 977.573 
+                               df                 21      
+                               Sig.               .000    
+a Based on correlations
+
+Anti-image Matrices
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Anti-image  item1 .629    -.192   -.199   -.120   .002    .002    -.027   
+ Covariance  item2 -.192   .648    -.100   -.190   -.030   .014    -.016   
+             item3 -.199   -.100   .694    -.143   -.016   .017    -.002   
+             item4 -.120   -.190   -.143   .686    .025    -.033   -.009   
+             item5 .002    -.030   -.016   .025    .588    -.222   -.179   
+             item6 .002    .014    .017    -.033   -.222   .548    -.223   
+             item7 -.027   -.016   -.002   -.009   -.179   -.223   .582    
+ Anti-image  item1 .766(a) -.301   -.301   -.182   .003    .004    -.045   
+ Correlation item2 -.301   .775(a) -.150   -.285   -.048   .023    -.026   
+             item3 -.301   -.150   .791(a) -.207   -.025   .027    -.002   
+             item4 -.182   -.285   -.207   .793(a) .039    -.053   -.014   
+             item5 .003    -.048   -.025   .039    .728(a) -.392   -.306   
+             item6 .004    .023    .027    -.053   -.392   .695(a) -.395   
+             item7 -.045   -.026   -.002   -.014   -.306   -.395   .733(a) 
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+       Raw                Rescaled           
+       Initial Extraction Initial Extraction 
+ item1 .586    .819       .371    .519       
+ item2 .575    .794       .352    .486       
+ item3 .438    .585       .306    .410       
+ item4 .517    .691       .314    .420       
+ item5 3.678   4.886      .412    .548       
+ item6 3.762   5.270      .452    .633       
+ item7 3.677   4.898      .418    .557       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+          Factor Initial Eigenvalues(a)            Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+                 Total  % of Variance Cumulative % Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ Raw      1      18.774 58.077        58.077       15.130   46.805        46.805       2.976  9.206         9.206        
+          2      4.024  12.448        70.525       2.814    8.704         55.510       14.968 46.304        55.510       
+          3      3.675  11.368        81.893                                                                             
+          4      3.310  10.239        92.132                                                                             
+          5      .939   2.904         95.036                                                                             
+          6      .874   2.703         97.739                                                                             
+          7      .731   2.261         100.000                                                                            
+ Rescaled 1      18.774 58.077        58.077       1.803    25.761        25.761       1.835  26.208        26.208       
+          2      4.024  12.448        70.525       1.769    25.277        51.038       1.738  24.830        51.038       
+          3      3.675  11.368        81.893                                                                             
+          4      3.310  10.239        92.132                                                                             
+          5      .939   2.904         95.036                                                                             
+          6      .874   2.703         97.739                                                                             
+          7      .731   2.261         100.000                                                                            
+Extraction Method: Principal Axis Factoring.
+a When analyzing a covariance matrix, the initial eigenvalues are the same across the raw and rescaled solution.
+
+Factor Matrix(a)
+
+       Raw         Rescaled   
+       Factor      Factor     
+       1     2     1    2     
+ item6 2.290 -.163 .793 -.056 
+ item7 2.213 .013  .747 .004  
+ item5 2.208 -.094 .739 -.032 
+ item1 .178  .887  .142 .706  
+ item2 .193  .870  .151 .681  
+ item4 .167  .814  .130 .635  
+ item3 .120  .756  .100 .632  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 8 iterations required.
+
+Reproduced Covariances
+
+                   item1   item2   item3   item4   item5    item6    item7    
+ Reproduced  item1 .819(a) .806    .692    .752    .309     .263     .405     
+ Covariance  item2 .806    .794(a) .680    .741    .343     .300     .438     
+             item3 .692    .680    .585(a) .635    .193     .151     .275     
+             item4 .752    .741    .635    .691(a) .292     .250     .380     
+             item5 .309    .343    .193    .292    4.886(a) 5.073    4.886    
+             item6 .263    .300    .151    .250    5.073    5.270(a) 5.066    
+             item7 .405    .438    .275    .380    4.886    5.066    4.898(a) 
+ Residual(b) item1         .002    .039    -.042   -.011    -.011    .024     
+             item2 .002            -.048   .040    .043     -.036    -.007    
+             item3 .039    -.048           .009    .034     -.020    -.013    
+             item4 -.042   .040    .009            -.064    .068     -.007    
+             item5 -.011   .043    .034    -.064            .003     -.006    
+             item6 -.011   -.036   -.020   .068    .003              .003     
+             item7 .024    -.007   -.013   -.007   -.006    .003              
+Extraction Method: Principal Axis Factoring.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced covariances.
+
+Rotated Factor Matrix(a)
+
+       Raw        Rescaled  
+       Factor     Factor    
+       1    2     1    2    
+ item1 .902 .075  .718 .060 
+ item2 .886 .092  .694 .072 
+ item4 .828 .072  .645 .056 
+ item3 .764 .032  .640 .027 
+ item6 .101 2.293 .035 .795 
+ item7 .267 2.197 .090 .741 
+ item5 .160 2.205 .053 .738 
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Varimax with Kaiser Normalization.
+a Rotation converged in 3 iterations.
+
+Factor Transformation Matrix
+
+ Factor 1    2     
+ 1      .115 .993  
+ 2      .993 -.115 
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+Factor Score Coefficient Matrix(a)
+
+       Factor      
+       1     2     
+ item1 .337  -.014 
+ item2 .306  -.006 
+ item3 .245  -.018 
+ item4 .251  -.013 
+ item5 -.017 .316  
+ item6 -.032 .421  
+ item7 .002  .323  
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Varimax with Kaiser Normalization.
+a Coefficients are standardized.
+
+Factor Score Covariance Matrix
+
+ Factor 1    2    
+ 1      .772 .026 
+ 2      .026 .804 
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+=== FACTOR omega_check WEIGHTED w: PAF / VARIMAX ===
+
+Factor Analysis
+Descriptive Statistics
+
+       Mean   Std. Deviation Analysis N 
+ item1 4.9087 1.25674        850        
+ item2 4.9239 1.28245        850        
+ item3 4.8702 1.20150        850        
+ item4 4.9258 1.32246        850        
+ item5 5.0915 2.96340        850        
+ item6 5.0601 2.89594        850        
+ item7 5.2095 2.89066        850        
+
+Correlation Matrix(a)
+
+                   item1 item2 item3 item4 item5 item6 item7 
+ Correlation item1 1.000 .489  .496  .418  .080  .024  .121  
+             item2 .489  1.000 .407  .461  .112  .051  .113  
+             item3 .496  .407  1.000 .400  .062  -.028 .061  
+             item4 .418  .461  .400  1.000 .073  .054  .121  
+             item5 .080  .112  .062  .073  1.000 .568  .540  
+             item6 .024  .051  -.028 .054  .568  1.000 .600  
+             item7 .121  .113  .061  .121  .540  .600  1.000 
+ Sig.        item1       .000  .000  .000  .010  .238  .000  
+ (1-tailed)  item2 .000        .000  .000  .001  .069  .000  
+             item3 .000  .000        .000  .035  .211  .039  
+             item4 .000  .000  .000        .016  .058  .000  
+             item5 .010  .001  .035  .016        .000  .000  
+             item6 .238  .069  .211  .058  .000        .000  
+             item7 .000  .000  .039  .000  .000  .000        
+a Determinant = .148
+
+Inverse of Correlation Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 1.579 -.448 -.496 -.245 .007  .048  -.113 
+ item2 -.448 1.510 -.221 -.413 -.088 .006  -.010 
+ item3 -.496 -.221 1.454 -.274 -.073 .122  -.004 
+ item4 -.245 -.413 -.274 1.411 .041  -.032 -.080 
+ item5 .007  -.088 -.073 .041  1.638 -.632 -.497 
+ item6 .048  .006  .122  -.032 -.632 1.817 -.759 
+ item7 -.113 -.010 -.004 -.080 -.497 -.759 1.748 
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .743     
+ Bartlett's Test of Sphericity Approx. Chi-Square 1618.304 
+                               df                 21       
+                               Sig.               .000     
+
+Anti-image Matrices
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Anti-image  item1 .633    -.188   -.216   -.110   .003    .017    -.041   
+ Covariance  item2 -.188   .662    -.100   -.194   -.036   .002    -.004   
+             item3 -.216   -.100   .688    -.134   -.031   .046    -.001   
+             item4 -.110   -.194   -.134   .709    .018    -.012   -.032   
+             item5 .003    -.036   -.031   .018    .611    -.212   -.174   
+             item6 .017    .002    .046    -.012   -.212   .550    -.239   
+             item7 -.041   -.004   -.001   -.032   -.174   -.239   .572    
+ Anti-image  item1 .753(a) -.290   -.327   -.164   .004    .028    -.068   
+ Correlation item2 -.290   .773(a) -.149   -.283   -.056   .004    -.006   
+             item3 -.327   -.149   .770(a) -.191   -.047   .075    -.002   
+             item4 -.164   -.283   -.191   .795(a) .027    -.020   -.051   
+             item5 .004    -.056   -.047   .027    .739(a) -.366   -.294   
+             item6 .028    .004    .075    -.020   -.366   .681(a) -.426   
+             item7 -.068   -.006   -.002   -.051   -.294   -.426   .717(a) 
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+       Initial Extraction 
+ item1 .367    .519       
+ item2 .338    .464       
+ item3 .312    .422       
+ item4 .291    .389       
+ item5 .389    .507       
+ item6 .450    .645       
+ item7 .428    .574       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Initial Eigenvalues              Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+        Total % of Variance Cumulative % Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1      2.506 35.802        35.802       2.002    28.605        28.605       1.797  25.665        25.665       
+ 2      1.981 28.301        64.102       1.517    21.670        50.275       1.723  24.610        50.275       
+ 3      .635  9.078         73.180                                                                             
+ 4      .557  7.954         81.134                                                                             
+ 5      .495  7.071         88.205                                                                             
+ 6      .438  6.263         94.469                                                                             
+ 7      .387  5.531         100.000                                                                            
+Extraction Method: Principal Axis Factoring.
+
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .577 -.431 
+ item7 .567 .503  
+ item2 .564 -.382 
+ item5 .516 .490  
+ item4 .515 -.352 
+ item3 .490 -.426 
+ item6 .508 .622  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 10 iterations required.
+
+Reproduced Correlations
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Reproduced  item1 .519(a) .490    .467    .449    .087    .025    .110    
+ Correlation item2 .490    .464(a) .439    .425    .104    .049    .127    
+             item3 .467    .439    .422(a) .402    .044    -.016   .064    
+             item4 .449    .425    .402    .389(a) .093    .043    .115    
+             item5 .087    .104    .044    .093    .507(a) .567    .539    
+             item6 .025    .049    -.016   .043    .567    .645(a) .601    
+             item7 .110    .127    .064    .115    .539    .601    .574(a) 
+ Residual(b) item1         -.001   .030    -.031   -.007   -.001   .011    
+             item2 -.001           -.032   .036    .009    .002    -.014   
+             item3 .030    -.032           -.002   .018    -.012   -.003   
+             item4 -.031   .036    -.002           -.020   .011    .006    
+             item5 -.007   .009    .018    -.020           .000    .001    
+             item6 -.001   .002    -.012   .011    .000            -.001   
+             item7 .011    -.014   -.003   .006    .001    -.001           
+Extraction Method: Principal Axis Factoring.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 0 (.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Rotated Factor Matrix(a)
+
+       Factor      
+       1     2     
+ item1 .719  .049  
+ item2 .677  .077  
+ item3 .649  -.004 
+ item4 .620  .068  
+ item6 -.019 .803  
+ item7 .103  .751  
+ item5 .073  .709  
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Varimax with Kaiser Normalization.
+a Rotation converged in 3 iterations.
+
+Factor Transformation Matrix
+
+ Factor 1     2    
+ 1      .759  .651 
+ 2      -.651 .759 
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+Factor Score Coefficient Matrix
+
+       Factor      
+       1     2     
+ item1 .346  -.014 
+ item2 .293  .002  
+ item3 .260  -.023 
+ item4 .237  -.003 
+ item5 .004  .277  
+ item6 -.061 .442  
+ item7 .018  .339  
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Varimax with Kaiser Normalization. 
+ Factor Scores Method: Regression.
+
+Factor Score Covariance Matrix
+
+ Factor 1    2    
+ 1      .766 .022 
+ 2      .022 .805 
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Varimax with Kaiser Normalization.  
+ Factor Scores Method: Regression. 
+
+Factor Analysis
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .577 -.431 
+ item2 .564 -.382 
+ item3 .490 -.426 
+ item4 .515 -.352 
+ item5 .516 .490  
+ item6 .508 .622  
+ item7 .567 .503  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 10 iterations required.
+
+Communalities
+
+       Extraction 
+ item1 .519       
+ item2 .464       
+ item3 .422       
+ item4 .389       
+ item5 .507       
+ item6 .645       
+ item7 .574       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+        Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1      2.002    28.605        28.605       1.797  25.665        25.665       
+ 2      1.517    21.670        50.275       1.723  24.610        50.275       
+Extraction Method: Principal Axis Factoring.
+
+Rotated Factor Matrix(a)
+____
+a Rotation converged in 3 iterations.
+
+Factor Analysis
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .577 -.431 
+ item2 .564 -.382 
+ item3 .490 -.426 
+ item4 .515 -.352 
+ item5 .516 .490  
+ item6 .508 .622  
+ item7 .567 .503  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 10 iterations required.
+
+Communalities
+
+       Extraction 
+ item1 .519       
+ item2 .464       
+ item3 .422       
+ item4 .389       
+ item5 .507       
+ item6 .645       
+ item7 .574       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+        Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1      2.002    28.605        28.605       1.797  25.665        25.665       
+ 2      1.517    21.670        50.275       1.723  24.610        50.275       
+Extraction Method: Principal Axis Factoring.
+
+Rotated Factor Matrix(a)
+____
+a Rotation converged in 3 iterations.
+
+=== FACTOR omega_check WEIGHTED w: PAF / OBLIMIN ===
+
+Factor Analysis
+Descriptive Statistics
+
+       Mean   Std. Deviation Analysis N 
+ item1 4.9087 1.25674        850        
+ item2 4.9239 1.28245        850        
+ item3 4.8702 1.20150        850        
+ item4 4.9258 1.32246        850        
+ item5 5.0915 2.96340        850        
+ item6 5.0601 2.89594        850        
+ item7 5.2095 2.89066        850        
+
+Correlation Matrix(a)
+
+                   item1 item2 item3 item4 item5 item6 item7 
+ Correlation item1 1.000 .489  .496  .418  .080  .024  .121  
+             item2 .489  1.000 .407  .461  .112  .051  .113  
+             item3 .496  .407  1.000 .400  .062  -.028 .061  
+             item4 .418  .461  .400  1.000 .073  .054  .121  
+             item5 .080  .112  .062  .073  1.000 .568  .540  
+             item6 .024  .051  -.028 .054  .568  1.000 .600  
+             item7 .121  .113  .061  .121  .540  .600  1.000 
+ Sig.        item1       .000  .000  .000  .010  .238  .000  
+ (1-tailed)  item2 .000        .000  .000  .001  .069  .000  
+             item3 .000  .000        .000  .035  .211  .039  
+             item4 .000  .000  .000        .016  .058  .000  
+             item5 .010  .001  .035  .016        .000  .000  
+             item6 .238  .069  .211  .058  .000        .000  
+             item7 .000  .000  .039  .000  .000  .000        
+a Determinant = .148
+
+Inverse of Correlation Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 1.579 -.448 -.496 -.245 .007  .048  -.113 
+ item2 -.448 1.510 -.221 -.413 -.088 .006  -.010 
+ item3 -.496 -.221 1.454 -.274 -.073 .122  -.004 
+ item4 -.245 -.413 -.274 1.411 .041  -.032 -.080 
+ item5 .007  -.088 -.073 .041  1.638 -.632 -.497 
+ item6 .048  .006  .122  -.032 -.632 1.817 -.759 
+ item7 -.113 -.010 -.004 -.080 -.497 -.759 1.748 
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .743     
+ Bartlett's Test of Sphericity Approx. Chi-Square 1618.304 
+                               df                 21       
+                               Sig.               .000     
+
+Anti-image Matrices
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Anti-image  item1 .633    -.188   -.216   -.110   .003    .017    -.041   
+ Covariance  item2 -.188   .662    -.100   -.194   -.036   .002    -.004   
+             item3 -.216   -.100   .688    -.134   -.031   .046    -.001   
+             item4 -.110   -.194   -.134   .709    .018    -.012   -.032   
+             item5 .003    -.036   -.031   .018    .611    -.212   -.174   
+             item6 .017    .002    .046    -.012   -.212   .550    -.239   
+             item7 -.041   -.004   -.001   -.032   -.174   -.239   .572    
+ Anti-image  item1 .753(a) -.290   -.327   -.164   .004    .028    -.068   
+ Correlation item2 -.290   .773(a) -.149   -.283   -.056   .004    -.006   
+             item3 -.327   -.149   .770(a) -.191   -.047   .075    -.002   
+             item4 -.164   -.283   -.191   .795(a) .027    -.020   -.051   
+             item5 .004    -.056   -.047   .027    .739(a) -.366   -.294   
+             item6 .028    .004    .075    -.020   -.366   .681(a) -.426   
+             item7 -.068   -.006   -.002   -.051   -.294   -.426   .717(a) 
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+       Initial Extraction 
+ item1 .367    .519       
+ item2 .338    .464       
+ item3 .312    .422       
+ item4 .291    .389       
+ item5 .389    .507       
+ item6 .450    .645       
+ item7 .428    .574       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Initial Eigenvalues              Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings(a) 
+        Total % of Variance Cumulative % Total    % of Variance Cumulative % Total                                
+ 1      2.506 35.802        35.802       2.002    28.605        28.605       1.829                                
+ 2      1.981 28.301        64.102       1.517    21.670        50.275       1.756                                
+ 3      .635  9.078         73.180                                                                                
+ 4      .557  7.954         81.134                                                                                
+ 5      .495  7.071         88.205                                                                                
+ 6      .438  6.263         94.469                                                                                
+ 7      .387  5.531         100.000                                                                               
+Extraction Method: Principal Axis Factoring.
+a When factors are correlated, sums of squared loadings cannot be added to obtain a total variance.
+
+Factor Matrix(a)
+
+       Factor     
+       1    2     
+ item1 .577 -.431 
+ item7 .567 .503  
+ item2 .564 -.382 
+ item5 .516 .490  
+ item4 .515 -.352 
+ item3 .490 -.426 
+ item6 .508 .622  
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 10 iterations required.
+
+Reproduced Correlations
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Reproduced  item1 .519(a) .490    .467    .449    .087    .025    .110    
+ Correlation item2 .490    .464(a) .439    .425    .104    .049    .127    
+             item3 .467    .439    .422(a) .402    .044    -.016   .064    
+             item4 .449    .425    .402    .389(a) .093    .043    .115    
+             item5 .087    .104    .044    .093    .507(a) .567    .539    
+             item6 .025    .049    -.016   .043    .567    .645(a) .601    
+             item7 .110    .127    .064    .115    .539    .601    .574(a) 
+ Residual(b) item1         -.001   .030    -.031   -.007   -.001   .011    
+             item2 -.001           -.032   .036    .009    .002    -.014   
+             item3 .030    -.032           -.002   .018    -.012   -.003   
+             item4 -.031   .036    -.002           -.020   .011    .006    
+             item5 -.007   .009    .018    -.020           .000    .001    
+             item6 -.001   .002    -.012   .011    .000            -.001   
+             item7 .011    -.014   -.003   .006    .001    -.001           
+Extraction Method: Principal Axis Factoring.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 0 (.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Pattern Matrix(a)
+
+       Factor      
+       1     2     
+ item1 .721  -.001 
+ item2 .676  .030  
+ item3 .654  -.050 
+ item4 .620  .026  
+ item6 -.075 .810  
+ item7 .052  .749  
+ item5 .024  .709  
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Oblimin with Kaiser Normalization.
+a Rotation converged in 4 iterations.
+
+Structure Matrix
+
+       Factor    
+       1    2    
+ item1 .720 .098 
+ item2 .680 .123 
+ item3 .647 .040 
+ item4 .623 .111 
+ item6 .036 .799 
+ item7 .154 .756 
+ item5 .121 .712 
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Oblimin with Kaiser Normalization.
+
+Factor Correlation Matrix
+
+ Factor 1     2     
+ 1      1.000 .137  
+ 2      .137  1.000 
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Oblimin with Kaiser Normalization. 
+
+Factor Score Coefficient Matrix
+
+       Factor      
+       1     2     
+ item1 .345  .010  
+ item2 .292  .022  
+ item3 .258  -.005 
+ item4 .236  .013  
+ item5 .023  .277  
+ item6 -.030 .436  
+ item7 .041  .340  
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Oblimin with Kaiser Normalization.
+
+Factor Score Covariance Matrix
+
+ Factor 1    2    
+ 1      .820 .349 
+ 2      .349 .858 
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Oblimin with Kaiser Normalization. 
+
+=== FACTOR omega_check: PC / VARIMAX ===
+
+Factor Analysis
+Descriptive Statistics
+
+       Mean   Std. Deviation Analysis N 
+ item1 4.8840 1.25607        500        
+ item2 4.8860 1.27760        500        
+ item3 4.8700 1.19497        500        
+ item4 4.8880 1.28326        500        
+ item5 5.1000 2.98728        500        
+ item6 4.9440 2.88609        500        
+ item7 5.0900 2.96437        500        
+
+Correlation Matrix(a)
+
+                   item1 item2 item3 item4 item5 item6 item7 
+ Correlation item1 1.000 .504  .487  .441  .079  .070  .115  
+             item2 .504  1.000 .414  .476  .101  .072  .114  
+             item3 .487  .414  1.000 .420  .064  .038  .074  
+             item4 .441  .476  .420  1.000 .059  .086  .098  
+             item5 .079  .101  .064  .059  1.000 .589  .551  
+             item6 .070  .072  .038  .086  .589  1.000 .593  
+             item7 .115  .114  .074  .098  .551  .593  1.000 
+ Sig.        item1       .000  .000  .000  .038  .060  .005  
+ (1-tailed)  item2 .000        .000  .000  .012  .055  .005  
+             item3 .000  .000        .000  .077  .198  .049  
+             item4 .000  .000  .000        .092  .027  .014  
+             item5 .038  .012  .077  .092        .000  .000  
+             item6 .060  .055  .198  .027  .000        .000  
+             item7 .005  .005  .049  .014  .000  .000        
+a Determinant = .139
+
+Inverse of Correlation Matrix
+
+       item1 item2 item3 item4 item5 item6 item7 
+ item1 1.590 -.472 -.456 -.278 .005  .006  -.075 
+ item2 -.472 1.544 -.223 -.428 -.078 .039  -.043 
+ item3 -.456 -.223 1.442 -.300 -.039 .044  -.004 
+ item4 -.278 -.428 -.300 1.458 .061  -.087 -.022 
+ item5 .005  -.078 -.039 .061  1.701 -.690 -.524 
+ item6 .006  .039  .044  -.087 -.690 1.823 -.700 
+ item7 -.075 -.043 -.004 -.022 -.524 -.700 1.719 
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .751    
+ Bartlett's Test of Sphericity Approx. Chi-Square 977.573 
+                               df                 21      
+                               Sig.               .000    
+
+Anti-image Matrices
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Anti-image  item1 .629    -.192   -.199   -.120   .002    .002    -.027   
+ Covariance  item2 -.192   .648    -.100   -.190   -.030   .014    -.016   
+             item3 -.199   -.100   .694    -.143   -.016   .017    -.002   
+             item4 -.120   -.190   -.143   .686    .025    -.033   -.009   
+             item5 .002    -.030   -.016   .025    .588    -.222   -.179   
+             item6 .002    .014    .017    -.033   -.222   .548    -.223   
+             item7 -.027   -.016   -.002   -.009   -.179   -.223   .582    
+ Anti-image  item1 .766(a) -.301   -.301   -.182   .003    .004    -.045   
+ Correlation item2 -.301   .775(a) -.150   -.285   -.048   .023    -.026   
+             item3 -.301   -.150   .791(a) -.207   -.025   .027    -.002   
+             item4 -.182   -.285   -.207   .793(a) .039    -.053   -.014   
+             item5 .003    -.048   -.025   .039    .728(a) -.392   -.306   
+             item6 .004    .023    .027    -.053   -.392   .695(a) -.395   
+             item7 -.045   -.026   -.002   -.014   -.306   -.395   .733(a) 
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+       Initial Extraction 
+ item1 1.000   .632       
+ item2 1.000   .608       
+ item3 1.000   .564       
+ item4 1.000   .570       
+ item5 1.000   .706       
+ item6 1.000   .742       
+ item7 1.000   .709       
+Extraction Method: Principal Component Analysis.
+
+Total Variance Explained
+
+ Component Initial Eigenvalues              Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+           Total % of Variance Cumulative % Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1         2.565 36.650        36.650       2.565    36.650        36.650       2.372  33.890        33.890       
+ 2         1.964 28.062        64.712       1.964    28.062        64.712       2.158  30.822        64.712       
+ 3         .609  8.696         73.407                                                                             
+ 4         .554  7.908         81.316                                                                             
+ 5         .479  6.838         88.153                                                                             
+ 6         .439  6.276         94.430                                                                             
+ 7         .390  5.570         100.000                                                                            
+Extraction Method: Principal Component Analysis.
+
+Component Matrix(a)
+
+       Component  
+       1    2     
+ item1 .685 -.403 
+ item2 .680 -.382 
+ item4 .649 -.385 
+ item3 .626 -.414 
+ item6 .511 .693  
+ item5 .513 .666  
+ item7 .544 .642  
+Extraction Method: Principal Component Analysis.
+a 2 components extracted.
+
+Reproduced Correlations
+
+                   item1   item2   item3   item4   item5   item6   item7   
+ Reproduced  item1 .632(a) .619    .596    .600    .083    .071    .114    
+ Correlation item2 .619    .608(a) .584    .588    .094    .083    .125    
+             item3 .596    .584    .564(a) .566    .045    .033    .075    
+             item4 .600    .588    .566    .570(a) .076    .065    .106    
+             item5 .083    .094    .045    .076    .706(a) .724    .707    
+             item6 .071    .083    .033    .065    .724    .742(a) .723    
+             item7 .114    .125    .075    .106    .707    .723    .709(a) 
+ Residual(b) item1         -.116   -.109   -.159   -.003   -.001   .001    
+             item2 -.116           -.170   -.112   .007    -.011   -.011   
+             item3 -.109   -.170           -.146   .019    .005    .000    
+             item4 -.159   -.112   -.146           -.017   .021    -.008   
+             item5 -.003   .007    .019    -.017           -.135   -.155   
+             item6 -.001   -.011   .005    .021    -.135           -.131   
+             item7 .001    -.011   .000    -.008   -.155   -.131           
+Extraction Method: Principal Component Analysis.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 9 (42.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Rotated Component Matrix(a)
+
+       Component 
+       1    2    
+ item1 .793 .056 
+ item2 .776 .071 
+ item4 .753 .051 
+ item3 .751 .014 
+ item6 .028 .861 
+ item5 .045 .839 
+ item7 .084 .838 
+Extraction Method: Principal Component Analysis. 
+ Rotation Method: Varimax with Kaiser Normalization.
+a Rotation converged in 3 iterations.
+
+Component Transformation Matrix
+
+ Component 1     2    
+ 1         .824  .567 
+ 2         -.567 .824 
+Extraction Method: Principal Component Analysis.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+Component Score Coefficient Matrix
+
+       Component   
+       1     2     
+ item1 .336  -.018 
+ item2 .328  -.010 
+ item3 .321  -.035 
+ item4 .320  -.018 
+ item5 -.028 .393  
+ item6 -.036 .404  
+ item7 -.011 .390  
+Extraction Method: Principal Component Analysis. 
+ Rotation Method: Varimax with Kaiser Normalization. 
+ Component Scores.
+
+Component Score Covariance Matrix
+
+ Component 1     2     
+ 1         1.000 .000  
+ 2         .000  1.000 
+Extraction Method: Principal Component Analysis.  
+ Rotation Method: Varimax with Kaiser Normalization.  
+ Component Scores. 
+
+Factor Analysis
+Component Matrix(a)
+
+       Component  
+       1    2     
+ item1 .685 -.403 
+ item2 .680 -.382 
+ item3 .626 -.414 
+ item4 .649 -.385 
+ item5 .513 .666  
+ item6 .511 .693  
+ item7 .544 .642  
+Extraction Method: Principal Component Analysis.
+a 2 components extracted.
+
+Communalities
+
+       Extraction 
+ item1 .632       
+ item2 .608       
+ item3 .564       
+ item4 .570       
+ item5 .706       
+ item6 .742       
+ item7 .709       
+Extraction Method: Principal Component Analysis.
+
+Total Variance Explained
+
+ Component Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+           Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1         2.565    36.650        36.650       2.372  33.890        33.890       
+ 2         1.964    28.062        64.712       2.158  30.822        64.712       
+Extraction Method: Principal Component Analysis.
+
+Rotated Component Matrix(a)
+____
+a Rotation converged in 3 iterations.
+
+Factor Analysis
+Component Matrix(a)
+
+       Component  
+       1    2     
+ item1 .685 -.403 
+ item2 .680 -.382 
+ item3 .626 -.414 
+ item4 .649 -.385 
+ item5 .513 .666  
+ item6 .511 .693  
+ item7 .544 .642  
+Extraction Method: Principal Component Analysis.
+a 2 components extracted.
+
+Communalities
+
+       Extraction 
+ item1 .632       
+ item2 .608       
+ item3 .564       
+ item4 .570       
+ item5 .706       
+ item6 .742       
+ item7 .709       
+Extraction Method: Principal Component Analysis.
+
+Total Variance Explained
+
+ Component Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+           Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1         2.565    36.650        36.650       2.372  33.890        33.890       
+ 2         1.964    28.062        64.712       2.158  30.822        64.712       
+Extraction Method: Principal Component Analysis.
+
+Rotated Component Matrix(a)
+____
+a Rotation converged in 3 iterations.
+
+=== FACTOR survey: PAF / VARIMAX ===
+
+Factor Analysis
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav
+Descriptive Statistics
+
+                                                 Mean Std. Deviation Analysis N 
+ Trust in government (1=none, 5=complete)        2.62 1.162          1826       
+ Trust in media (1=none, 5=complete)             2.43 1.147          1826       
+ Trust in science (1=none, 5=complete)           3.60 1.039          1826       
+ Life satisfaction (1=dissatisfied, 5=satisfied) 3.65 1.154          1826       
+ Environmental concern (1=low, 5=high)           3.58 1.202          1826       
+ Political orientation (1=left, 5=right)         2.72 1.088          1826       
+
+Correlation Matrix(a)
+
+                                              Trust in government (1=none,     Trust in media (1=none, 5=complete) Trust in science (1=none,            Life satisfaction                Environmental concern (1=low,        Political orientation (1=left,   
+                                              5=complete)                                                          5=complete)                          (1=dissatisfied, 5=satisfied)    5=high)                              5=right)                         
+ Correlation Trust in government (1=none,     1.000                            .022                                .024                                 .012                             .064                                 -.060                            
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in media (1=none,          .022                             1.000                               .017                                 .044                             .005                                 .011                             
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in science (1=none,        .024                             .017                                1.000                                -.016                            -.033                                .050                             
+             5=complete)                                                                                                                                                                                                                                       
+             Life satisfaction                .012                             .044                                -.016                                1.000                            .025                                 -.006                            
+             (1=dissatisfied, 5=satisfied)                                                                                                                                                                                                                     
+             Environmental concern (1=low,    .064                             .005                                -.033                                .025                             1.000                                -.594                            
+             5=high)                                                                                                                                                                                                                                           
+             Political orientation (1=left,   -.060                            .011                                .050                                 -.006                            -.594                                1.000                            
+             5=right)                                                                                                                                                                                                                                          
+ Sig.        Trust in government (1=none,                                      .174                                .150                                 .299                             .003                                 .005                             
+ (1-tailed)  5=complete)                                                                                                                                                                                                                                       
+             Trust in media (1=none,          .174                                                                 .240                                 .030                             .415                                 .318                             
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in science (1=none,        .150                             .240                                                                     .242                             .077                                 .017                             
+             5=complete)                                                                                                                                                                                                                                       
+             Life satisfaction                .299                             .030                                .242                                                                  .147                                 .394                             
+             (1=dissatisfied, 5=satisfied)                                                                                                                                                                                                                     
+             Environmental concern (1=low,    .003                             .415                                .077                                 .147                                                                  .000                             
+             5=high)                                                                                                                                                                                                                                           
+             Political orientation (1=left,   .005                             .318                                .017                                 .394                             .000                                                                  
+             5=right)                                                                                                                                                                                                                                          
+a Determinant = .639
+
+Inverse of Correlation Matrix
+
+                                     Trust in government (1=none,       Trust in media (1=none, 5=complete) Trust in science (1=none,            Life satisfaction (1=dissatisfied,  Environmental concern (1=low,        Political orientation (1=left,       
+                                     5=complete)                                                            5=complete)                          5=satisfied)                        5=high)                              5=right)                             
+ Trust in government (1=none,        1.006                              -.021                               -.027                                -.011                               -.044                                .035                                 
+ 5=complete)                                                                                                                                                                                                                                                   
+ Trust in media (1=none, 5=complete) -.021                              1.003                               -.016                                -.044                               -.016                                -.021                                
+ Trust in science (1=none,           -.027                              -.016                               1.004                                .017                                .007                                 -.047                                
+ 5=complete)                                                                                                                                                                                                                                                   
+ Life satisfaction (1=dissatisfied,  -.011                              -.044                               .017                                 1.003                               -.031                                -.013                                
+ 5=satisfied)                                                                                                                                                                                                                                                  
+ Environmental concern (1=low,       -.044                              -.016                               .007                                 -.031                               1.549                                .917                                 
+ 5=high)                                                                                                                                                                                                                                                       
+ Political orientation (1=left,      .035                               -.021                               -.047                                -.013                               .917                                 1.550                                
+ 5=right)                                                                                                                                                                                                                                                      
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .507    
+ Bartlett's Test of Sphericity Approx. Chi-Square 815.593 
+                               df                 15      
+                               Sig.               .000    
+
+Anti-image Matrices
+
+                                              Trust in government (1=none,     Trust in media (1=none, 5=complete) Trust in science (1=none,            Life satisfaction                Environmental concern (1=low,        Political orientation (1=left,   
+                                              5=complete)                                                          5=complete)                          (1=dissatisfied, 5=satisfied)    5=high)                              5=right)                         
+ Anti-image  Trust in government (1=none,     .994                             -.021                               -.027                                -.011                            -.028                                .023                             
+ Covariance  5=complete)                                                                                                                                                                                                                                       
+             Trust in media (1=none,          -.021                            .997                                -.016                                -.044                            -.010                                -.014                            
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in science (1=none,        -.027                            -.016                               .996                                 .017                             .005                                 -.030                            
+             5=complete)                                                                                                                                                                                                                                       
+             Life satisfaction                -.011                            -.044                               .017                                 .997                             -.020                                -.008                            
+             (1=dissatisfied, 5=satisfied)                                                                                                                                                                                                                     
+             Environmental concern (1=low,    -.028                            -.010                               .005                                 -.020                            .646                                 .382                             
+             5=high)                                                                                                                                                                                                                                           
+             Political orientation (1=left,   .023                             -.014                               -.030                                -.008                            .382                                 .645                             
+             5=right)                                                                                                                                                                                                                                          
+ Anti-image  Trust in government (1=none,     .726(a)                          -.021                               -.027                                -.011                            -.035                                .028                             
+ Correlation 5=complete)                                                                                                                                                                                                                                       
+             Trust in media (1=none,          -.021                            .480(a)                             -.016                                -.044                            -.013                                -.017                            
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in science (1=none,        -.027                            -.016                               .632(a)                              .017                             .006                                 -.038                            
+             5=complete)                                                                                                                                                                                                                                       
+             Life satisfaction                -.011                            -.044                               .017                                 .497(a)                          -.025                                -.010                            
+             (1=dissatisfied, 5=satisfied)                                                                                                                                                                                                                     
+             Environmental concern (1=low,    -.035                            -.013                               .006                                 -.025                            .504(a)                              .592                             
+             5=high)                                                                                                                                                                                                                                           
+             Political orientation (1=left,   .028                             -.017                               -.038                                -.010                            .592                                 .504(a)                          
+             5=right)                                                                                                                                                                                                                                          
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+                                                 Initial Extraction 
+ Trust in government (1=none, 5=complete)        .006    .015       
+ Trust in media (1=none, 5=complete)             .003    .075       
+ Trust in science (1=none, 5=complete)           .004    .005       
+ Life satisfaction (1=dissatisfied, 5=satisfied) .003    .022       
+ Environmental concern (1=low, 5=high)           .354    .591       
+ Political orientation (1=left, 5=right)         .355    .604       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Initial Eigenvalues              Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+        Total % of Variance Cumulative % Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1      1.613 26.877        26.877       1.201    20.020        20.020       1.188  19.795        19.795       
+ 2      1.056 17.601        44.478       .110     1.836         21.856       .124   2.061         21.856       
+ 3      1.022 17.033        61.512                                                                             
+ 4      .959  15.988        77.499                                                                             
+ 5      .945  15.748        93.247                                                                             
+ 6      .405  6.753         100.000                                                                            
+Extraction Method: Principal Axis Factoring.
+
+Factor Matrix(a)
+
+                                                 Factor     
+                                                 1     2    
+ Political orientation (1=left, 5=right)         -.776 .043 
+ Environmental concern (1=low, 5=high)           .768  .035 
+ Trust in science (1=none, 5=complete)           -.052 .051 
+ Trust in media (1=none, 5=complete)             -.003 .273 
+ Life satisfaction (1=dissatisfied, 5=satisfied) .022  .147 
+ Trust in government (1=none, 5=complete)        .080  .091 
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 15 iterations required.
+
+Reproduced Correlations
+
+                                              Trust in government (1=none,     Trust in media (1=none, 5=complete) Trust in science (1=none,            Life satisfaction                Environmental concern (1=low,        Political orientation (1=left,   
+                                              5=complete)                                                          5=complete)                          (1=dissatisfied, 5=satisfied)    5=high)                              5=right)                         
+ Reproduced  Trust in government (1=none,     .015(a)                          .025                                .000                                 .015                             .064                                 -.058                            
+ Correlation 5=complete)                                                                                                                                                                                                                                       
+             Trust in media (1=none,          .025                             .075(a)                             .014                                 .040                             .008                                 .014                             
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in science (1=none,        .000                             .014                                .005(a)                              .006                             -.038                                .043                             
+             5=complete)                                                                                                                                                                                                                                       
+             Life satisfaction                .015                             .040                                .006                                 .022(a)                          .022                                 -.010                            
+             (1=dissatisfied, 5=satisfied)                                                                                                                                                                                                                     
+             Environmental concern (1=low,    .064                             .008                                -.038                                .022                             .591(a)                              -.594                            
+             5=high)                                                                                                                                                                                                                                           
+             Political orientation (1=left,   -.058                            .014                                .043                                 -.010                            -.594                                .604(a)                          
+             5=right)                                                                                                                                                                                                                                          
+ Residual(b) Trust in government (1=none,                                      -.003                               .024                                 -.003                            .000                                 -.002                            
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in media (1=none,          -.003                                                                .003                                 .004                             -.002                                -.003                            
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in science (1=none,        .024                             .003                                                                     -.023                            .005                                 .007                             
+             5=complete)                                                                                                                                                                                                                                       
+             Life satisfaction                -.003                            .004                                -.023                                                                 .003                                 .004                             
+             (1=dissatisfied, 5=satisfied)                                                                                                                                                                                                                     
+             Environmental concern (1=low,    .000                             -.002                               .005                                 .003                                                                  .000                             
+             5=high)                                                                                                                                                                                                                                           
+             Political orientation (1=left,   -.002                            -.003                               .007                                 .004                             .000                                                                  
+             5=right)                                                                                                                                                                                                                                          
+Extraction Method: Principal Axis Factoring.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 0 (.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Rotated Factor Matrix(a)
+
+                                                 Factor      
+                                                 1     2     
+ Political orientation (1=left, 5=right)         .776  -.043 
+ Environmental concern (1=low, 5=high)           -.760 .120  
+ Trust in science (1=none, 5=complete)           .058  .044  
+ Trust in media (1=none, 5=complete)             .033  .271  
+ Life satisfaction (1=dissatisfied, 5=satisfied) -.005 .148  
+ Trust in government (1=none, 5=complete)        -.069 .099  
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Varimax with Kaiser Normalization.
+a Rotation converged in 3 iterations.
+
+Factor Transformation Matrix
+
+ Factor 1     2    
+ 1      -.994 .111 
+ 2      .111  .994 
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+Factor Score Coefficient Matrix
+
+                                                 Factor     
+                                                 1     2    
+ Trust in government (1=none, 5=complete)        -.011 .084 
+ Trust in media (1=none, 5=complete)             .029  .262 
+ Trust in science (1=none, 5=complete)           .017  .043 
+ Life satisfaction (1=dissatisfied, 5=satisfied) .008  .134 
+ Environmental concern (1=low, 5=high)           -.462 .133 
+ Political orientation (1=left, 5=right)         .500  .037 
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Varimax with Kaiser Normalization.
+
+Factor Score Covariance Matrix
+
+ Factor 1     2     
+ 1      .741  -.068 
+ 2      -.068 .115  
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+=== FACTOR survey WEIGHTED sampling_weight: PAF / VARIMAX ===
+
+Factor Analysis
+Descriptive Statistics
+
+                                                 Mean Std. Deviation Analysis N 
+ Trust in government (1=none, 5=complete)        2.62 1.162          1838       
+ Trust in media (1=none, 5=complete)             2.44 1.150          1838       
+ Trust in science (1=none, 5=complete)           3.60 1.040          1838       
+ Life satisfaction (1=dissatisfied, 5=satisfied) 3.65 1.153          1838       
+ Environmental concern (1=low, 5=high)           3.58 1.198          1838       
+ Political orientation (1=left, 5=right)         2.72 1.088          1838       
+
+Correlation Matrix(a)
+
+                                              Trust in government (1=none,     Trust in media (1=none, 5=complete) Trust in science (1=none,            Life satisfaction                Environmental concern (1=low,        Political orientation (1=left,   
+                                              5=complete)                                                          5=complete)                          (1=dissatisfied, 5=satisfied)    5=high)                              5=right)                         
+ Correlation Trust in government (1=none,     1.000                            .024                                .025                                 .017                             .067                                 -.061                            
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in media (1=none,          .024                             1.000                               .020                                 .043                             .002                                 .013                             
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in science (1=none,        .025                             .020                                1.000                                -.021                            -.036                                .054                             
+             5=complete)                                                                                                                                                                                                                                       
+             Life satisfaction                .017                             .043                                -.021                                1.000                            .025                                 -.010                            
+             (1=dissatisfied, 5=satisfied)                                                                                                                                                                                                                     
+             Environmental concern (1=low,    .067                             .002                                -.036                                .025                             1.000                                -.591                            
+             5=high)                                                                                                                                                                                                                                           
+             Political orientation (1=left,   -.061                            .013                                .054                                 -.010                            -.591                                1.000                            
+             5=right)                                                                                                                                                                                                                                          
+ Sig.        Trust in government (1=none,                                      .152                                .139                                 .230                             .002                                 .004                             
+ (1-tailed)  5=complete)                                                                                                                                                                                                                                       
+             Trust in media (1=none,          .152                                                                 .199                                 .032                             .473                                 .292                             
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in science (1=none,        .139                             .199                                                                     .189                             .062                                 .011                             
+             5=complete)                                                                                                                                                                                                                                       
+             Life satisfaction                .230                             .032                                .189                                                                  .142                                 .340                             
+             (1=dissatisfied, 5=satisfied)                                                                                                                                                                                                                     
+             Environmental concern (1=low,    .002                             .473                                .062                                 .142                                                                  .000                             
+             5=high)                                                                                                                                                                                                                                           
+             Political orientation (1=left,   .004                             .292                                .011                                 .340                             .000                                                                  
+             5=right)                                                                                                                                                                                                                                          
+a Determinant = .642
+
+Inverse of Correlation Matrix
+
+                                     Trust in government (1=none,       Trust in media (1=none, 5=complete) Trust in science (1=none,            Life satisfaction (1=dissatisfied,  Environmental concern (1=low,        Political orientation (1=left,       
+                                     5=complete)                                                            5=complete)                          5=satisfied)                        5=high)                              5=right)                             
+ Trust in government (1=none,        1.007                              -.023                               -.029                                -.015                               -.047                                .036                                 
+ 5=complete)                                                                                                                                                                                                                                                   
+ Trust in media (1=none, 5=complete) -.023                              1.003                               -.019                                -.043                               -.012                                -.021                                
+ Trust in science (1=none,           -.029                              -.019                               1.005                                .021                                .007                                 -.051                                
+ 5=complete)                                                                                                                                                                                                                                                   
+ Life satisfaction (1=dissatisfied,  -.015                              -.043                               .021                                 1.003                               -.028                                -.009                                
+ 5=satisfied)                                                                                                                                                                                                                                                  
+ Environmental concern (1=low,       -.047                              -.012                               .007                                 -.028                               1.540                                .907                                 
+ 5=high)                                                                                                                                                                                                                                                       
+ Political orientation (1=left,      .036                               -.021                               -.051                                -.009                               .907                                 1.541                                
+ 5=right)                                                                                                                                                                                                                                                      
+
+KMO and Bartlett's Test
+
+ Kaiser-Meyer-Olkin Measure of Sampling Adequacy. .508    
+ Bartlett's Test of Sphericity Approx. Chi-Square 812.389 
+                               df                 15      
+                               Sig.               .000    
+
+Anti-image Matrices
+
+                                              Trust in government (1=none,     Trust in media (1=none, 5=complete) Trust in science (1=none,            Life satisfaction                Environmental concern (1=low,        Political orientation (1=left,   
+                                              5=complete)                                                          5=complete)                          (1=dissatisfied, 5=satisfied)    5=high)                              5=right)                         
+ Anti-image  Trust in government (1=none,     .993                             -.023                               -.029                                -.015                            -.030                                .023                             
+ Covariance  5=complete)                                                                                                                                                                                                                                       
+             Trust in media (1=none,          -.023                            .997                                -.019                                -.043                            -.008                                -.013                            
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in science (1=none,        -.029                            -.019                               .995                                 .021                             .005                                 -.033                            
+             5=complete)                                                                                                                                                                                                                                       
+             Life satisfaction                -.015                            -.043                               .021                                 .997                             -.018                                -.006                            
+             (1=dissatisfied, 5=satisfied)                                                                                                                                                                                                                     
+             Environmental concern (1=low,    -.030                            -.008                               .005                                 -.018                            .649                                 .382                             
+             5=high)                                                                                                                                                                                                                                           
+             Political orientation (1=left,   .023                             -.013                               -.033                                -.006                            .382                                 .649                             
+             5=right)                                                                                                                                                                                                                                          
+ Anti-image  Trust in government (1=none,     .717(a)                          -.023                               -.029                                -.015                            -.037                                .029                             
+ Correlation 5=complete)                                                                                                                                                                                                                                       
+             Trust in media (1=none,          -.023                            .489(a)                             -.019                                -.043                            -.010                                -.017                            
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in science (1=none,        -.029                            -.019                               .626(a)                              .021                             .006                                 -.041                            
+             5=complete)                                                                                                                                                                                                                                       
+             Life satisfaction                -.015                            -.043                               .021                                 .515(a)                          -.023                                -.007                            
+             (1=dissatisfied, 5=satisfied)                                                                                                                                                                                                                     
+             Environmental concern (1=low,    -.037                            -.010                               .006                                 -.023                            .505(a)                              .589                             
+             5=high)                                                                                                                                                                                                                                           
+             Political orientation (1=left,   .029                             -.017                               -.041                                -.007                            .589                                 .505(a)                          
+             5=right)                                                                                                                                                                                                                                          
+a Measures of Sampling Adequacy(MSA)
+
+Communalities
+
+                                                 Initial Extraction 
+ Trust in government (1=none, 5=complete)        .007    .019       
+ Trust in media (1=none, 5=complete)             .003    .071       
+ Trust in science (1=none, 5=complete)           .005    .007       
+ Life satisfaction (1=dissatisfied, 5=satisfied) .003    .021       
+ Environmental concern (1=low, 5=high)           .351    .587       
+ Political orientation (1=left, 5=right)         .351    .600       
+Extraction Method: Principal Axis Factoring.
+
+Total Variance Explained
+
+ Factor Initial Eigenvalues              Extraction Sums of Squared Loadings Rotation Sums of Squared Loadings 
+        Total % of Variance Cumulative % Total    % of Variance Cumulative % Total  % of Variance Cumulative % 
+ 1      1.612 26.859        26.859       1.196    19.925        19.925       1.180  19.669        19.669       
+ 2      1.059 17.654        44.513       .110     1.829         21.754       .125   2.085         21.754       
+ 3      1.022 17.041        61.554                                                                             
+ 4      .959  15.979        77.533                                                                             
+ 5      .940  15.660        93.193                                                                             
+ 6      .408  6.807         100.000                                                                            
+Extraction Method: Principal Axis Factoring.
+
+Factor Matrix(a)
+
+                                                 Factor     
+                                                 1     2    
+ Political orientation (1=left, 5=right)         -.774 .041 
+ Environmental concern (1=low, 5=high)           .766  .032 
+ Trust in media (1=none, 5=complete)             -.006 .267 
+ Life satisfaction (1=dissatisfied, 5=satisfied) .025  .141 
+ Trust in government (1=none, 5=complete)        .083  .110 
+ Trust in science (1=none, 5=complete)           -.057 .061 
+Extraction Method: Principal Axis Factoring.
+a 2 factors extracted. 14 iterations required.
+
+Reproduced Correlations
+
+                                              Trust in government (1=none,     Trust in media (1=none, 5=complete) Trust in science (1=none,            Life satisfaction                Environmental concern (1=low,        Political orientation (1=left,   
+                                              5=complete)                                                          5=complete)                          (1=dissatisfied, 5=satisfied)    5=high)                              5=right)                         
+ Reproduced  Trust in government (1=none,     .019(a)                          .029                                .002                                 .018                             .067                                 -.059                            
+ Correlation 5=complete)                                                                                                                                                                                                                                       
+             Trust in media (1=none,          .029                             .071(a)                             .017                                 .038                             .004                                 .016                             
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in science (1=none,        .002                             .017                                .007(a)                              .007                             -.042                                .046                             
+             5=complete)                                                                                                                                                                                                                                       
+             Life satisfaction                .018                             .038                                .007                                 .021(a)                          .023                                 -.013                            
+             (1=dissatisfied, 5=satisfied)                                                                                                                                                                                                                     
+             Environmental concern (1=low,    .067                             .004                                -.042                                .023                             .587(a)                              -.591                            
+             5=high)                                                                                                                                                                                                                                           
+             Political orientation (1=left,   -.059                            .016                                .046                                 -.013                            -.591                                .600(a)                          
+             5=right)                                                                                                                                                                                                                                          
+ Residual(b) Trust in government (1=none,                                      -.005                               .023                                 .000                             -4.66E-005                           -.002                            
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in media (1=none,          -.005                                                                .003                                 .006                             -.002                                -.003                            
+             5=complete)                                                                                                                                                                                                                                       
+             Trust in science (1=none,        .023                             .003                                                                     -.028                            .006                                 .007                             
+             5=complete)                                                                                                                                                                                                                                       
+             Life satisfaction                .000                             .006                                -.028                                                                 .002                                 .004                             
+             (1=dissatisfied, 5=satisfied)                                                                                                                                                                                                                     
+             Environmental concern (1=low,    -4.66E-005                       -.002                               .006                                 .002                                                                  .000                             
+             5=high)                                                                                                                                                                                                                                           
+             Political orientation (1=left,   -.002                            -.003                               .007                                 .004                             .000                                                                  
+             5=right)                                                                                                                                                                                                                                          
+Extraction Method: Principal Axis Factoring.
+a Reproduced communalities
+b Residuals are computed between observed and reproduced correlations. There are 0 (.0%) nonredundant residuals with absolute values greater than 0.05.
+
+Rotated Factor Matrix(a)
+
+                                                 Factor      
+                                                 1     2     
+ Political orientation (1=left, 5=right)         .773  -.051 
+ Environmental concern (1=low, 5=high)           -.756 .122  
+ Trust in science (1=none, 5=complete)           .064  .053  
+ Trust in media (1=none, 5=complete)             .038  .264  
+ Life satisfaction (1=dissatisfied, 5=satisfied) -.008 .143  
+ Trust in government (1=none, 5=complete)        -.069 .119  
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Varimax with Kaiser Normalization.
+a Rotation converged in 3 iterations.
+
+Factor Transformation Matrix
+
+ Factor 1     2    
+ 1      -.993 .119 
+ 2      .119  .993 
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+
+Factor Score Coefficient Matrix
+
+                                                 Factor     
+                                                 1     2    
+ Trust in government (1=none, 5=complete)        -.009 .103 
+ Trust in media (1=none, 5=complete)             .032  .255 
+ Trust in science (1=none, 5=complete)           .020  .052 
+ Life satisfaction (1=dissatisfied, 5=satisfied) .008  .128 
+ Environmental concern (1=low, 5=high)           -.460 .129 
+ Political orientation (1=left, 5=right)         .499  .027 
+Extraction Method: Principal Axis Factoring. 
+ Rotation Method: Varimax with Kaiser Normalization.
+
+Factor Score Covariance Matrix
+
+ Factor 1     2     
+ 1      .737  -.072 
+ 2      -.072 .115  
+Extraction Method: Principal Axis Factoring.  
+ Rotation Method: Varimax with Kaiser Normalization. 
+

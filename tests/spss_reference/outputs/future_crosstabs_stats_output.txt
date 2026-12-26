@@ -1,0 +1,1796 @@
+﻿=== CROSSTABS UNWEIGHTED ===
+
+Crosstabs
+/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/mariposa/tests/spss_reference/data/survey_data.sav
+Case Processing Summary
+
+                                                                                Cases                                 
+                                                                                Valid        Missing     Total        
+                                                                                N    Percent N   Percent N    Percent 
+ Highest educational attainment * Gender                                        2500 100.0%  0   .0%     2500 100.0%  
+ Employment status * Region (East/West)                                         2500 100.0%  0   .0%     2500 100.0%  
+ female * east                                                                  2500 100.0%  0   .0%     2500 100.0%  
+ Trust in government (1=none, 5=complete) * Trust in media (1=none, 5=complete) 2227 89.1%   273 10.9%   2500 100.0%  
+
+Highest educational attainment * Gender
+Crosstab
+
+                                                                  Gender        Total  
+                                                                  Male   Female        
+ Highest     Basic        Count                                   401    440    841    
+ educational Secondary    Expected Count                          401.7  439.3  841.0  
+ attainment               % within Highest educational attainment 47.7%  52.3%  100.0% 
+                          % within Gender                         33.6%  33.7%  33.6%  
+                          % of Total                              16.0%  17.6%  33.6%  
+                          Residual                                -.7    .7            
+                          Standardized Residual                   .0     .0            
+                          Adjusted Residual                       -.1    .1            
+             Intermediate Count                                   289    340    629    
+             Secondary    Expected Count                          300.4  328.6  629.0  
+                          % within Highest educational attainment 45.9%  54.1%  100.0% 
+                          % within Gender                         24.2%  26.0%  25.2%  
+                          % of Total                              11.6%  13.6%  25.2%  
+                          Residual                                -11.4  11.4          
+                          Standardized Residual                   -.7    .6            
+                          Adjusted Residual                       -1.1   1.1           
+             Academic     Count                                   320    311    631    
+             Secondary    Expected Count                          301.4  329.6  631.0  
+                          % within Highest educational attainment 50.7%  49.3%  100.0% 
+                          % within Gender                         26.8%  23.8%  25.2%  
+                          % of Total                              12.8%  12.4%  25.2%  
+                          Residual                                18.6   -18.6         
+                          Standardized Residual                   1.1    -1.0          
+                          Adjusted Residual                       1.7    -1.7          
+             University   Count                                   184    215    399    
+                          Expected Count                          190.6  208.4  399.0  
+                          % within Highest educational attainment 46.1%  53.9%  100.0% 
+                          % within Gender                         15.4%  16.5%  16.0%  
+                          % of Total                              7.4%   8.6%   16.0%  
+                          Residual                                -6.6   6.6           
+                          Standardized Residual                   -.5    .5            
+                          Adjusted Residual                       -.7    .7            
+ Total                    Count                                   1194   1306   2500   
+                          Expected Count                          1194.0 1306.0 2500.0 
+                          % within Highest educational attainment 47.8%  52.2%  100.0% 
+                          % within Gender                         100.0% 100.0% 100.0% 
+                          % of Total                              47.8%  52.2%  100.0% 
+
+Chi-Square Tests
+
+                              Value    df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           3.470(b) 3  .325                              
+ Likelihood Ratio             3.469    3  .325                              
+ Linear-by-Linear Association .052     1  .819                              
+ McNemar-Bowker Test          .        .  .(a)                              
+ N of Valid Cases             2500                                          
+a Computed only for a PxP table, where P must be greater than 1.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 190.56.
+
+Directional Measures
+
+                                                                 Value Asymptotic Standard Error(e) Approximate T(d) Approximate Significance 
+ Nominal by Lambda      Symmetric                                .003  .009                         .358             .720                     
+ Nominal                Highest educational attainment Dependent .000  .000                         .(a)             .(a)                     
+                        Gender Dependent                         .008  .021                         .358             .720                     
+            Goodman and Highest educational attainment Dependent .000  .000                                          .333(b)                  
+            Kruskal tau Gender Dependent                         .001  .001                                          .325(b)                  
+            Uncertainty Symmetric                                .001  .001                         .931             .325(c)                  
+            Coefficient Highest educational attainment Dependent .001  .001                         .931             .325(c)                  
+                        Gender Dependent                         .001  .001                         .931             .325(c)                  
+ Ordinal by Somers' d   Symmetric                                -.005 .018                         -.272            .786                     
+ Ordinal                Highest educational attainment Dependent -.006 .022                         -.272            .786                     
+                        Gender Dependent                         -.004 .015                         -.272            .786                     
+ Nominal by Eta         Highest educational attainment Dependent .005                                                                         
+ Interval               Gender Dependent                         .037                                                                         
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Likelihood ratio chi-square probability.
+d Using the asymptotic standard error assuming the null hypothesis.
+e Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                                              Value Asymptotic Standard Error(c) Approximate T(b) Approximate Significance 
+ Nominal by Nominal   Phi                     .037                                                .325                     
+                      Cramer's V              .037                                                .325                     
+                      Contingency Coefficient .037                                                .325                     
+ Ordinal by Ordinal   Kendall's tau-b         -.005 .018                         -.272            .786                     
+                      Kendall's tau-c         -.006 .022                         -.272            .786                     
+                      Gamma                   -.008 .030                         -.272            .786                     
+                      Spearman Correlation    -.005 .020                         -.272            .786(a)                  
+ Interval by Interval Pearson's R             -.005 .020                         -.228            .820(a)                  
+ Measure of Agreement Kappa                   .006  .011                         .565             .572                     
+ N of Valid Cases                             2500                                                                         
+a Based on normal approximation.
+b Using the asymptotic standard error assuming the null hypothesis.
+c Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                                                                          Value 
+ Odds Ratio for Highest educational attainment (Basic Secondary / Intermediate Secondary) (a)   
+a Risk Estimate statistics cannot be computed. They are only computed for a 2*2 table without empty cells.
+
+Employment status * Region (East/West)
+Crosstab
+
+                                                   Region (East/West) Total  
+                                                   East        West          
+ Employment Student    Count                       11          67     78     
+ status                Expected Count              15.1        62.9   78.0   
+                       % within Employment status  14.1%       85.9%  100.0% 
+                       % within Region (East/West) 2.3%        3.3%   3.1%   
+                       % of Total                  .4%         2.7%   3.1%   
+                       Residual                    -4.1        4.1           
+                       Standardized Residual       -1.1        .5            
+                       Adjusted Residual           -1.2        1.2           
+            Employed   Count                       311         1289   1600   
+                       Expected Count              310.4       1289.6 1600.0 
+                       % within Employment status  19.4%       80.6%  100.0% 
+                       % within Region (East/West) 64.1%       64.0%  64.0%  
+                       % of Total                  12.4%       51.6%  64.0%  
+                       Residual                    .6          -.6           
+                       Standardized Residual       .0          .0            
+                       Adjusted Residual           .1          -.1           
+            Unemployed Count                       31          151    182    
+                       Expected Count              35.3        146.7  182.0  
+                       % within Employment status  17.0%       83.0%  100.0% 
+                       % within Region (East/West) 6.4%        7.5%   7.3%   
+                       % of Total                  1.2%        6.0%   7.3%   
+                       Residual                    -4.3        4.3           
+                       Standardized Residual       -.7         .4            
+                       Adjusted Residual           -.8         .8            
+            Retired    Count                       111         414    525    
+                       Expected Count              101.9       423.2  525.0  
+                       % within Employment status  21.1%       78.9%  100.0% 
+                       % within Region (East/West) 22.9%       20.5%  21.0%  
+                       % of Total                  4.4%        16.6%  21.0%  
+                       Residual                    9.2         -9.2          
+                       Standardized Residual       .9          -.4           
+                       Adjusted Residual           1.1         -1.1          
+            Other      Count                       21          94     115    
+                       Expected Count              22.3        92.7   115.0  
+                       % within Employment status  18.3%       81.7%  100.0% 
+                       % within Region (East/West) 4.3%        4.7%   4.6%   
+                       % of Total                  .8%         3.8%   4.6%   
+                       Residual                    -1.3        1.3           
+                       Standardized Residual       -.3         .1            
+                       Adjusted Residual           -.3         .3            
+ Total                 Count                       485         2015   2500   
+                       Expected Count              485.0       2015.0 2500.0 
+                       % within Employment status  19.4%       80.6%  100.0% 
+                       % within Region (East/West) 100.0%      100.0% 100.0% 
+                       % of Total                  19.4%       80.6%  100.0% 
+
+Chi-Square Tests
+
+                              Value    df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           3.169(b) 4  .530                              
+ Likelihood Ratio             3.283    4  .512                              
+ Linear-by-Linear Association .516     1  .473                              
+ McNemar-Bowker Test          .        .  .(a)                              
+ N of Valid Cases             2500                                          
+a Computed only for a PxP table, where P must be greater than 1.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 15.13.
+
+Directional Measures
+
+                                                     Value Asymptotic Standard Error(e) Approximate T(d) Approximate Significance 
+ Nominal by Lambda      Symmetric                    .000  .000                         .(a)             .(a)                     
+ Nominal                Employment status Dependent  .000  .000                         .(a)             .(a)                     
+                        Region (East/West) Dependent .000  .000                         .(a)             .(a)                     
+            Goodman and Employment status Dependent  .000  .000                                          .679(b)                  
+            Kruskal tau Region (East/West) Dependent .001  .001                                          .530(b)                  
+            Uncertainty Symmetric                    .001  .001                         .924             .512(c)                  
+            Coefficient Employment status Dependent  .001  .001                         .924             .512(c)                  
+                        Region (East/West) Dependent .001  .001                         .924             .512(c)                  
+ Ordinal by Somers' d   Symmetric                    -.013 .018                         -.740            .460                     
+ Ordinal                Employment status Dependent  -.018 .025                         -.740            .460                     
+                        Region (East/West) Dependent -.011 .014                         -.740            .460                     
+ Nominal by Eta         Employment status Dependent  .014                                                                         
+ Interval               Region (East/West) Dependent .036                                                                         
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Likelihood ratio chi-square probability.
+d Using the asymptotic standard error assuming the null hypothesis.
+e Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                                              Value Asymptotic Standard Error(c) Approximate T(b) Approximate Significance 
+ Nominal by Nominal   Phi                     .036                                                .530                     
+                      Cramer's V              .036                                                .530                     
+                      Contingency Coefficient .036                                                .530                     
+ Ordinal by Ordinal   Kendall's tau-b         -.014 .019                         -.740            .460                     
+                      Kendall's tau-c         -.011 .016                         -.740            .460                     
+                      Gamma                   -.034 .046                         -.740            .460                     
+                      Spearman Correlation    -.015 .020                         -.736            .462(a)                  
+ Interval by Interval Pearson's R             -.014 .020                         -.718            .473(a)                  
+ Measure of Agreement Kappa                   -.004 .009                         -.437            .662                     
+ N of Valid Cases                             2500                                                                         
+a Based on normal approximation.
+b Using the asymptotic standard error assuming the null hypothesis.
+c Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                                       Value 
+ Odds Ratio for Employment status (Student / Employed) (a)   
+a Risk Estimate statistics cannot be computed. They are only computed for a 2*2 table without empty cells.
+
+female * east
+Crosstab
+
+                                     east          Total  
+                                     West   East          
+ female Male   Count                 956    238    1194   
+               Expected Count        962.4  231.6  1194.0 
+               % within female       80.1%  19.9%  100.0% 
+               % within east         47.4%  49.1%  47.8%  
+               % of Total            38.2%  9.5%   47.8%  
+               Residual              -6.4   6.4           
+               Standardized Residual -.2    .4            
+               Adjusted Residual     -.6    .6            
+        Female Count                 1059   247    1306   
+               Expected Count        1052.6 253.4  1306.0 
+               % within female       81.1%  18.9%  100.0% 
+               % within east         52.6%  50.9%  52.2%  
+               % of Total            42.4%  9.9%   52.2%  
+               Residual              6.4    -6.4          
+               Standardized Residual .2     -.4           
+               Adjusted Residual     .6     -.6           
+ Total         Count                 2015   485    2500   
+               Expected Count        2015.0 485.0  2500.0 
+               % within female       80.6%  19.4%  100.0% 
+               % within east         100.0% 100.0% 100.0% 
+               % of Total            80.6%  19.4%  100.0% 
+
+Chi-Square Tests
+
+                              Value   df Asymptotic Significance (2-sided) Exact Sig. (2-sided) Exact Sig. (1-sided) 
+ Pearson Chi-Square           .415(b) 1  .519                                                                        
+ Continuity Correction(c)     .353    1  .553                                                                        
+ Likelihood Ratio             .415    1  .519                                                                        
+ Fisher's Exact Test                                                       .544                 .276                 
+ Linear-by-Linear Association .415    1  .519                                                                        
+ McNemar Test                                                              .000(a)                                   
+ N of Valid Cases             2500                                                                                   
+a Binomial distribution used.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 231.64.
+c Computed only for a 2x2 table
+
+Directional Measures
+
+                                         Value Asymptotic Standard Error(e) Approximate T(d) Approximate Significance 
+ Nominal by Lambda      Symmetric        .000  .000                         .(a)             .(a)                     
+ Nominal                female Dependent .000  .000                         .(a)             .(a)                     
+                        east Dependent   .000  .000                         .(a)             .(a)                     
+            Goodman and female Dependent .000  .001                                          .519(b)                  
+            Kruskal tau east Dependent   .000  .001                                          .519(b)                  
+            Uncertainty Symmetric        .000  .000                         .322             .519(c)                  
+            Coefficient female Dependent .000  .000                         .322             .519(c)                  
+                        east Dependent   .000  .001                         .322             .519(c)                  
+ Ordinal by Somers' d   Symmetric        -.013 .019                         -.644            .520                     
+ Ordinal                female Dependent -.016 .025                         -.644            .520                     
+                        east Dependent   -.010 .016                         -.644            .520                     
+ Nominal by Eta         female Dependent .013                                                                         
+ Interval               east Dependent   .013                                                                         
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Likelihood ratio chi-square probability.
+d Using the asymptotic standard error assuming the null hypothesis.
+e Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                                              Value Asymptotic Standard Error(c) Approximate T(b) Approximate Significance 
+ Nominal by Nominal   Phi                     -.013                                               .519                     
+                      Cramer's V              .013                                                .519                     
+                      Contingency Coefficient .013                                                .519                     
+ Ordinal by Ordinal   Kendall's tau-b         -.013 .020                         -.644            .520                     
+                      Kendall's tau-c         -.010 .016                         -.644            .520                     
+                      Gamma                   -.033 .051                         -.644            .520                     
+                      Spearman Correlation    -.013 .020                         -.644            .520(a)                  
+ Interval by Interval Pearson's R             -.013 .020                         -.644            .520(a)                  
+ Measure of Agreement Kappa                   -.010 .015                         -.644            .519                     
+ N of Valid Cases                             2500                                                                         
+a Based on normal approximation.
+b Using the asymptotic standard error assuming the null hypothesis.
+c Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                       Value 95% Confidence Interval 
+                                             Lower             Upper 
+ Odds Ratio for female (Male / Female) .937  .768              1.142 
+ For cohort east = West                .987  .950              1.026 
+ For cohort east = East                1.054 .898              1.237 
+ N of Valid Cases                      2500                          
+
+Trust in government (1=none, 5=complete) * Trust in media (1=none, 5=complete)
+Crosstab
+
+                                                                 Trust in media (1=none, 5=complete) Total  
+                                                                 1       2      3      4      5             
+ Trust in    1 Count                                             125     136    124    74     15     474    
+ government    Expected Count                                    122.0   137.5  121.5  70.2   22.8   474.0  
+ (1=none,      % within Trust in government (1=none, 5=complete) 26.4%   28.7%  26.2%  15.6%  3.2%   100.0% 
+ 5=complete)   % within Trust in media (1=none, 5=complete)      21.8%   21.1%  21.7%  22.4%  14.0%  21.3%  
+               % of Total                                        5.6%    6.1%   5.6%   3.3%   .7%    21.3%  
+               Residual                                          3.0     -1.5   2.5    3.8    -7.8          
+               Standardized Residual                             .3      -.1    .2     .4     -1.6          
+               Adjusted Residual                                 .4      -.2    .3     .5     -1.9          
+             2 Count                                             149     160    153    73     28     563    
+               Expected Count                                    144.9   163.3  144.4  83.4   27.1   563.0  
+               % within Trust in government (1=none, 5=complete) 26.5%   28.4%  27.2%  13.0%  5.0%   100.0% 
+               % within Trust in media (1=none, 5=complete)      26.0%   24.8%  26.8%  22.1%  26.2%  25.3%  
+               % of Total                                        6.7%    7.2%   6.9%   3.3%   1.3%   25.3%  
+               Residual                                          4.1     -3.3   8.6    -10.4  .9            
+               Standardized Residual                             .3      -.3    .7     -1.1   .2            
+               Adjusted Residual                                 .5      -.4    1.0    -1.4   .2            
+             3 Count                                             162     175    158    105    43     643    
+               Expected Count                                    165.4   186.5  164.9  95.3   30.9   643.0  
+               % within Trust in government (1=none, 5=complete) 25.2%   27.2%  24.6%  16.3%  6.7%   100.0% 
+               % within Trust in media (1=none, 5=complete)      28.3%   27.1%  27.7%  31.8%  40.2%  28.9%  
+               % of Total                                        7.3%    7.9%   7.1%   4.7%   1.9%   28.9%  
+               Residual                                          -3.4    -11.5  -6.9   9.7    12.1          
+               Standardized Residual                             -.3     -.8    -.5    1.0    2.2           
+               Adjusted Residual                                 -.4     -1.2   -.7    1.3    2.6           
+             4 Count                                             113     141    110    57     19     440    
+               Expected Count                                    113.2   127.6  112.8  65.2   21.1   440.0  
+               % within Trust in government (1=none, 5=complete) 25.7%   32.0%  25.0%  13.0%  4.3%   100.0% 
+               % within Trust in media (1=none, 5=complete)      19.7%   21.8%  19.3%  17.3%  17.8%  19.8%  
+               % of Total                                        5.1%    6.3%   4.9%   2.6%   .9%    19.8%  
+               Residual                                          -.2     13.4   -2.8   -8.2   -2.1          
+               Standardized Residual                             .0      1.2    -.3    -1.0   -.5           
+               Adjusted Residual                                 .0      1.6    -.3    -1.2   -.5           
+             5 Count                                             24      34     26     21     2      107    
+               Expected Count                                    27.5    31.0   27.4   15.9   5.1    107.0  
+               % within Trust in government (1=none, 5=complete) 22.4%   31.8%  24.3%  19.6%  1.9%   100.0% 
+               % within Trust in media (1=none, 5=complete)      4.2%    5.3%   4.6%   6.4%   1.9%   4.8%   
+               % of Total                                        1.1%    1.5%   1.2%   .9%    .1%    4.8%   
+               Residual                                          -3.5    3.0    -1.4   5.1    -3.1          
+               Standardized Residual                             -.7     .5     -.3    1.3    -1.4          
+               Adjusted Residual                                 -.8     .6     -.3    1.4    -1.5          
+ Total         Count                                             573     646    571    330    107    2227   
+               Expected Count                                    573.0   646.0  571.0  330.0  107.0  2227.0 
+               % within Trust in government (1=none, 5=complete) 25.7%   29.0%  25.6%  14.8%  4.8%   100.0% 
+               % within Trust in media (1=none, 5=complete)      100.0%  100.0% 100.0% 100.0% 100.0% 100.0% 
+               % of Total                                        25.7%   29.0%  25.6%  14.8%  4.8%   100.0% 
+
+Chi-Square Tests
+
+                              Value     df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           18.959(a) 16 .271                              
+ Likelihood Ratio             19.287    16 .254                              
+ Linear-by-Linear Association .177      1  .674                              
+ McNemar-Bowker Test          43.921    10 .000                              
+ N of Valid Cases             2227                                           
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 5.14.
+
+Directional Measures
+
+                                                                           Value Asymptotic Standard Error(e) Approximate T(d) Approximate Significance 
+ Nominal by Lambda      Symmetric                                          .000  .000                         .(a)             .(a)                     
+ Nominal                Trust in government (1=none, 5=complete) Dependent .000  .000                         .(a)             .(a)                     
+                        Trust in media (1=none, 5=complete) Dependent      .000  .000                         .(a)             .(a)                     
+            Goodman and Trust in government (1=none, 5=complete) Dependent .002  .001                                          .212(b)                  
+            Kruskal tau Trust in media (1=none, 5=complete) Dependent      .001  .001                                          .703(b)                  
+            Uncertainty Symmetric                                          .003  .001                         2.231            .254(c)                  
+            Coefficient Trust in government (1=none, 5=complete) Dependent .003  .001                         2.231            .254(c)                  
+                        Trust in media (1=none, 5=complete) Dependent      .003  .001                         2.231            .254(c)                  
+ Ordinal by Somers' d   Symmetric                                          .006  .017                         .363             .716                     
+ Ordinal                Trust in government (1=none, 5=complete) Dependent .006  .017                         .363             .716                     
+                        Trust in media (1=none, 5=complete) Dependent      .006  .017                         .363             .716                     
+ Nominal by Eta         Trust in government (1=none, 5=complete) Dependent .030                                                                         
+ Interval               Trust in media (1=none, 5=complete) Dependent      .047                                                                         
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Likelihood ratio chi-square probability.
+d Using the asymptotic standard error assuming the null hypothesis.
+e Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                                              Value Asymptotic Standard Error(c) Approximate T(b) Approximate Significance 
+ Nominal by Nominal   Phi                     .092                                                .271                     
+                      Cramer's V              .046                                                .271                     
+                      Contingency Coefficient .092                                                .271                     
+ Ordinal by Ordinal   Kendall's tau-b         .006  .017                         .363             .716                     
+                      Kendall's tau-c         .006  .016                         .363             .716                     
+                      Gamma                   .008  .022                         .363             .716                     
+                      Spearman Correlation    .008  .021                         .355             .723(a)                  
+ Interval by Interval Pearson's R             .009  .021                         .421             .674(a)                  
+ Measure of Agreement Kappa                   -.011 .011                         -.944            .345                     
+ N of Valid Cases                             2227                                                                         
+a Based on normal approximation.
+b Using the asymptotic standard error assuming the null hypothesis.
+c Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                                                 Value 
+ Odds Ratio for Trust in government (1=none, 5=complete) (1 / 2) (a)   
+a Risk Estimate statistics cannot be computed. They are only computed for a 2*2 table without empty cells.
+
+Crosstabs
+Case Processing Summary
+
+                                         Cases                                
+                                         Valid        Missing    Total        
+                                         N    Percent N  Percent N    Percent 
+ female * zufrieden * Region (East/West) 2421 96.8%   79 3.2%    2500 100.0%  
+
+female * zufrieden * Region (East/West) Crosstabulation
+
+ Region                                    zufrieden                           Total  
+ (East/West)                               Not satisfied (1-3) Satisfied (4-5)        
+ East        female Male   Count           91                  137             228    
+                           % within female 39.9%               60.1%           100.0% 
+                    Female Count           103                 134             237    
+                           % within female 43.5%               56.5%           100.0% 
+             Total         Count           194                 271             465    
+                           % within female 41.7%               58.3%           100.0% 
+ West        female Male   Count           414                 507             921    
+                           % within female 45.0%               55.0%           100.0% 
+                    Female Count           416                 619             1035   
+                           % within female 40.2%               59.8%           100.0% 
+             Total         Count           830                 1126            1956   
+                           % within female 42.4%               57.6%           100.0% 
+ Total       female Male   Count           505                 644             1149   
+                           % within female 44.0%               56.0%           100.0% 
+                    Female Count           519                 753             1272   
+                           % within female 40.8%               59.2%           100.0% 
+             Total         Count           1024                1397            2421   
+                           % within female 42.3%               57.7%           100.0% 
+
+Chi-Square Tests
+
+ Region (East/West)                              Value    df Asymptotic Significance (2-sided) Exact Sig. (2-sided) Exact Sig. (1-sided) 
+ East               Pearson Chi-Square           .602(a)  1  .438                                                                        
+                    Continuity Correction(d)     .464     1  .496                                                                        
+                    Likelihood Ratio             .602     1  .438                                                                        
+                    Fisher's Exact Test                                                        .453                 .248                 
+                    Linear-by-Linear Association .600     1  .438                                                                        
+                    N of Valid Cases             465                                                                                     
+ West               Pearson Chi-Square           4.516(b) 1  .034                                                                        
+                    Continuity Correction(d)     4.324    1  .038                                                                        
+                    Likelihood Ratio             4.516    1  .034                                                                        
+                    Fisher's Exact Test                                                        .035                 .019                 
+                    Linear-by-Linear Association 4.514    1  .034                                                                        
+                    N of Valid Cases             1956                                                                                    
+ Total              Pearson Chi-Square           2.453(c) 1  .117                                                                        
+                    Continuity Correction(d)     2.326    1  .127                                                                        
+                    Likelihood Ratio             2.453    1  .117                                                                        
+                    Fisher's Exact Test                                                        .118                 .064                 
+                    Linear-by-Linear Association 2.452    1  .117                                                                        
+                    N of Valid Cases             2421                                                                                    
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 95.12.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 390.81.
+c 0 cells (.0%) have expected count less than 5. The minimum expected count is 485.99.
+d Computed only for a 2x2 table
+
+Risk Estimate
+
+ Region                                                 Value 95% Confidence Interval 
+ (East/West)                                                  Lower             Upper 
+ East        Odds Ratio for female (Male / Female)      .864  .597              1.250 
+             For cohort zufrieden = Not satisfied (1-3) .918  .740              1.139 
+             For cohort zufrieden = Satisfied (4-5)     1.063 .911              1.239 
+             N of Valid Cases                           465                           
+ West        Odds Ratio for female (Male / Female)      1.215 1.015             1.454 
+             For cohort zufrieden = Not satisfied (1-3) 1.118 1.009             1.240 
+             For cohort zufrieden = Satisfied (4-5)     .920  .852              .994  
+             N of Valid Cases                           1956                          
+ Total       Odds Ratio for female (Male / Female)      1.138 .968              1.337 
+             For cohort zufrieden = Not satisfied (1-3) 1.077 .982              1.182 
+             For cohort zufrieden = Satisfied (4-5)     .947  .884              1.014 
+             N of Valid Cases                           2421                          
+
+Tests of Homogeneity of the Odds Ratio
+
+             Chi-Squared df Asymptotic Significance (2-sided) 
+ Breslow-Day 2.651       1  .103                              
+ Tarone's    2.651       1  .103                              
+
+Tests of Conditional Independence
+
+                 Chi-Squared df Asymptotic Significance (2-sided) 
+ Cochran's       2.467       1  .116                              
+ Mantel-Haenszel 2.338       1  .126                              
+Under the conditional independence assumption, Cochran's statistic is asymptotically distributed as a 1 df chi-squared distribution, only if the number of strata is fixed, while the Mantel-Haenszel statistic is always asymptotically distributed as a 1 df chi-squared distribution. Note that the continuity correction is removed from the Mantel-Haenszel statistic when the sum of the differences between the observed and the expected is 0.
+
+Mantel-Haenszel Common Odds Ratio Estimate
+
+ Estimate                           1.138 
+ ln(Estimate)                       .129  
+ Standard Error of ln(Estimate)     .082  
+ Asymptotic Significance (2-sided)  .117  
+ Asymptotic Common Odds Lower Bound .968  
+ 95%        Ratio       Upper Bound 1.337 
+ Confidence ln(Common   Lower Bound -.032 
+ Interval   Odds Ratio) Upper Bound .291  
+The Mantel-Haenszel common odds ratio estimate is asymptotically normally distributed under the common odds ratio of 1.000 assumption. So is the natural log of the estimate.
+
+Crosstabs
+Case Processing Summary
+
+                             Cases                                 
+                             Valid        Missing     Total        
+                             N    Percent N   Percent N    Percent 
+ trust_gov_hi * trust_med_hi 2227 89.1%   273 10.9%   2500 100.0%  
+
+trust_gov_hi * trust_med_hi Crosstabulation
+
+                           trust_med_hi Total  
+                           0      1            
+ trust_gov_hi 0 Count      1342   338   1680   
+                % of Total 60.3%  15.2% 75.4%  
+              1 Count      448    99    547    
+                % of Total 20.1%  4.4%  24.6%  
+ Total          Count      1790   437   2227   
+                % of Total 80.4%  19.6% 100.0% 
+
+Chi-Square Tests
+
+                              Value    df Asymptotic Significance (2-sided) Exact Sig. (2-sided) Exact Sig. (1-sided) 
+ Pearson Chi-Square           1.068(b) 1  .301                                                                        
+ Continuity Correction(c)     .944     1  .331                                                                        
+ Likelihood Ratio             1.083    1  .298                                                                        
+ Fisher's Exact Test                                                        .322                 .166                 
+ Linear-by-Linear Association 1.067    1  .302                                                                        
+ McNemar Test                                                               .000(a)                                   
+ N of Valid Cases             2227                                                                                    
+a Binomial distribution used.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 107.34.
+c Computed only for a 2x2 table
+
+Symmetric Measures
+
+                            Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ Measure of Agreement Kappa -.022 .021                         -1.033           .301                     
+ N of Valid Cases           2227                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                     Value 95% Confidence Interval 
+                                           Lower             Upper 
+ Odds Ratio for trust_gov_hi (0 / 1) .877  .685              1.125 
+ For cohort trust_med_hi = 0         .975  .931              1.021 
+ For cohort trust_med_hi = 1         1.112 .908              1.361 
+ N of Valid Cases                    2227                          
+
+=== CROSSTABS WEIGHTED sampling_weight ===
+
+Crosstabs
+Case Processing Summary
+
+                                                                                Cases                                         
+                                                                                Valid        Missing         Total            
+                                                                                N    Percent N       Percent N        Percent 
+ Highest educational attainment * Gender                                        2517 100.0%  0       .0%     2516.092 100.0%  
+ Employment status * Region (East/West)                                         2515 100.0%  1.092   .0%     2516.092 100.0%  
+ female * east                                                                  2516 100.0%  .092    .0%     2516.092 100.0%  
+ Trust in government (1=none, 5=complete) * Trust in media (1=none, 5=complete) 2244 89.2%   272.092 10.8%   2516.092 100.0%  
+
+Highest educational attainment * Gender
+Crosstab
+
+                                                                  Gender        Total  
+                                                                  Male   Female        
+ Highest     Basic        Count                                   402    447    849    
+ educational Secondary    Expected Count                          403.1  445.9  849.0  
+ attainment               % within Highest educational attainment 47.3%  52.7%  100.0% 
+                          % within Gender                         33.6%  33.8%  33.7%  
+                          % of Total                              16.0%  17.8%  33.7%  
+                          Residual                                -1.1   1.1           
+                          Standardized Residual                   -.1    .1            
+                          Adjusted Residual                       -.1    .1            
+             Intermediate Count                                   291    350    641    
+             Secondary    Expected Count                          304.3  336.7  641.0  
+                          % within Highest educational attainment 45.4%  54.6%  100.0% 
+                          % within Gender                         24.4%  26.5%  25.5%  
+                          % of Total                              11.6%  13.9%  25.5%  
+                          Residual                                -13.3  13.3          
+                          Standardized Residual                   -.8    .7            
+                          Adjusted Residual                       -1.2   1.2           
+             Academic     Count                                   326    316    642    
+             Secondary    Expected Count                          304.8  337.2  642.0  
+                          % within Highest educational attainment 50.8%  49.2%  100.0% 
+                          % within Gender                         27.3%  23.9%  25.5%  
+                          % of Total                              13.0%  12.6%  25.5%  
+                          Residual                                21.2   -21.2         
+                          Standardized Residual                   1.2    -1.2          
+                          Adjusted Residual                       1.9    -1.9          
+             University   Count                                   176    209    385    
+                          Expected Count                          182.8  202.2  385.0  
+                          % within Highest educational attainment 45.7%  54.3%  100.0% 
+                          % within Gender                         14.7%  15.8%  15.3%  
+                          % of Total                              7.0%   8.3%   15.3%  
+                          Residual                                -6.8   6.8           
+                          Standardized Residual                   -.5    .5            
+                          Adjusted Residual                       -.8    .8            
+ Total                    Count                                   1195   1322   2517   
+                          Expected Count                          1195.0 1322.0 2517.0 
+                          % within Highest educational attainment 47.5%  52.5%  100.0% 
+                          % within Gender                         100.0% 100.0% 100.0% 
+                          % of Total                              47.5%  52.5%  100.0% 
+
+Chi-Square Tests
+
+                              Value    df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           4.403(b) 3  .221                              
+ Likelihood Ratio             4.402    3  .221                              
+ Linear-by-Linear Association .105     1  .746                              
+ McNemar-Bowker Test          .        .  .(a)                              
+ N of Valid Cases             2517                                          
+a Computed only for a PxP table, where P must be greater than 1.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 182.79.
+
+Directional Measures
+
+                                                                 Value Asymptotic Standard Error(e) Approximate T(d) Approximate Significance 
+ Nominal by Lambda      Symmetric                                .003  .009                         .395             .693                     
+ Nominal                Highest educational attainment Dependent .000  .000                         .(a)             .(a)                     
+                        Gender Dependent                         .008  .021                         .395             .693                     
+            Goodman and Highest educational attainment Dependent .001  .001                                          .222(b)                  
+            Kruskal tau Gender Dependent                         .002  .002                                          .221(b)                  
+            Uncertainty Symmetric                                .001  .001                         1.049            .221(c)                  
+            Coefficient Highest educational attainment Dependent .001  .001                         1.049            .221(c)                  
+                        Gender Dependent                         .001  .001                         1.049            .221(c)                  
+ Ordinal by Somers' d   Symmetric                                -.007 .018                         -.375            .708                     
+ Ordinal                Highest educational attainment Dependent -.008 .022                         -.375            .708                     
+                        Gender Dependent                         -.006 .015                         -.375            .708                     
+ Nominal by Eta         Highest educational attainment Dependent .006                                                                         
+ Interval               Gender Dependent                         .042                                                                         
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Likelihood ratio chi-square probability.
+d Using the asymptotic standard error assuming the null hypothesis.
+e Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                                              Value Asymptotic Standard Error(c) Approximate T(b) Approximate Significance 
+ Nominal by Nominal   Phi                     .042                                                .221                     
+                      Cramer's V              .042                                                .221                     
+                      Contingency Coefficient .042                                                .221                     
+ Ordinal by Ordinal   Kendall's tau-b         -.007 .018                         -.375            .708                     
+                      Kendall's tau-c         -.008 .022                         -.375            .708                     
+                      Gamma                   -.011 .030                         -.375            .708                     
+                      Spearman Correlation    -.007 .020                         -.375            .708(a)                  
+ Interval by Interval Pearson's R             -.006 .020                         -.323            .747(a)                  
+ Measure of Agreement Kappa                   .007  .011                         .639             .523                     
+ N of Valid Cases                             2517                                                                         
+a Based on normal approximation.
+b Using the asymptotic standard error assuming the null hypothesis.
+c Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                                                                          Value 
+ Odds Ratio for Highest educational attainment (Basic Secondary / Intermediate Secondary) (a)   
+a Risk Estimate statistics cannot be computed. They are only computed for a 2*2 table without empty cells.
+
+Employment status * Region (East/West)
+Crosstab
+
+                                                   Region (East/West) Total  
+                                                   East        West          
+ Employment Student    Count                       12          68     80     
+ status                Expected Count              16.2        63.8   80.0   
+                       % within Employment status  15.0%       85.0%  100.0% 
+                       % within Region (East/West) 2.4%        3.4%   3.2%   
+                       % of Total                  .5%         2.7%   3.2%   
+                       Residual                    -4.2        4.2           
+                       Standardized Residual       -1.0        .5            
+                       Adjusted Residual           -1.2        1.2           
+            Employed   Count                       320         1282   1602   
+                       Expected Count              324.2       1277.8 1602.0 
+                       % within Employment status  20.0%       80.0%  100.0% 
+                       % within Region (East/West) 62.9%       63.9%  63.7%  
+                       % of Total                  12.7%       51.0%  63.7%  
+                       Residual                    -4.2        4.2           
+                       Standardized Residual       -.2         .1            
+                       Adjusted Residual           -.4         .4            
+            Unemployed Count                       33          151    184    
+                       Expected Count              37.2        146.8  184.0  
+                       % within Employment status  17.9%       82.1%  100.0% 
+                       % within Region (East/West) 6.5%        7.5%   7.3%   
+                       % of Total                  1.3%        6.0%   7.3%   
+                       Residual                    -4.2        4.2           
+                       Standardized Residual       -.7         .3            
+                       Adjusted Residual           -.8         .8            
+            Retired    Count                       123         411    534    
+                       Expected Count              108.1       425.9  534.0  
+                       % within Employment status  23.0%       77.0%  100.0% 
+                       % within Region (East/West) 24.2%       20.5%  21.2%  
+                       % of Total                  4.9%        16.3%  21.2%  
+                       Residual                    14.9        -14.9         
+                       Standardized Residual       1.4         -.7           
+                       Adjusted Residual           1.8         -1.8          
+            Other      Count                       21          94     115    
+                       Expected Count              23.3        91.7   115.0  
+                       % within Employment status  18.3%       81.7%  100.0% 
+                       % within Region (East/West) 4.1%        4.7%   4.6%   
+                       % of Total                  .8%         3.7%   4.6%   
+                       Residual                    -2.3        2.3           
+                       Standardized Residual       -.5         .2            
+                       Adjusted Residual           -.5         .5            
+ Total                 Count                       509         2006   2515   
+                       Expected Count              509.0       2006.0 2515.0 
+                       % within Employment status  20.2%       79.8%  100.0% 
+                       % within Region (East/West) 100.0%      100.0% 100.0% 
+                       % of Total                  20.2%       79.8%  100.0% 
+
+Chi-Square Tests
+
+                              Value    df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           4.897(b) 4  .298                              
+ Likelihood Ratio             4.942    4  .293                              
+ Linear-by-Linear Association 1.298    1  .255                              
+ McNemar-Bowker Test          .        .  .(a)                              
+ N of Valid Cases             2515                                          
+a Computed only for a PxP table, where P must be greater than 1.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 16.19.
+
+Directional Measures
+
+                                                     Value Asymptotic Standard Error(e) Approximate T(d) Approximate Significance 
+ Nominal by Lambda      Symmetric                    .000  .000                         .(a)             .(a)                     
+ Nominal                Employment status Dependent  .000  .000                         .(a)             .(a)                     
+                        Region (East/West) Dependent .000  .000                         .(a)             .(a)                     
+            Goodman and Employment status Dependent  .001  .001                                          .275(b)                  
+            Kruskal tau Region (East/West) Dependent .002  .002                                          .298(b)                  
+            Uncertainty Symmetric                    .001  .001                         1.118            .293(c)                  
+            Coefficient Employment status Dependent  .001  .001                         1.118            .293(c)                  
+                        Region (East/West) Dependent .002  .002                         1.118            .293(c)                  
+ Ordinal by Somers' d   Symmetric                    -.022 .018                         -1.186           .236                     
+ Ordinal                Employment status Dependent  -.029 .024                         -1.186           .236                     
+                        Region (East/West) Dependent -.017 .015                         -1.186           .236                     
+ Nominal by Eta         Employment status Dependent  .023                                                                         
+ Interval               Region (East/West) Dependent .044                                                                         
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Likelihood ratio chi-square probability.
+d Using the asymptotic standard error assuming the null hypothesis.
+e Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                                              Value Asymptotic Standard Error(c) Approximate T(b) Approximate Significance 
+ Nominal by Nominal   Phi                     .044                                                .298                     
+                      Cramer's V              .044                                                .298                     
+                      Contingency Coefficient .044                                                .298                     
+ Ordinal by Ordinal   Kendall's tau-b         -.022 .019                         -1.186           .236                     
+                      Kendall's tau-c         -.019 .016                         -1.186           .236                     
+                      Gamma                   -.054 .045                         -1.186           .236                     
+                      Spearman Correlation    -.024 .020                         -1.186           .236(a)                  
+ Interval by Interval Pearson's R             -.023 .020                         -1.139           .255(a)                  
+ Measure of Agreement Kappa                   .000  .009                         .003             .998                     
+ N of Valid Cases                             2515                                                                         
+a Based on normal approximation.
+b Using the asymptotic standard error assuming the null hypothesis.
+c Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                                       Value 
+ Odds Ratio for Employment status (Student / Employed) (a)   
+a Risk Estimate statistics cannot be computed. They are only computed for a 2*2 table without empty cells.
+
+female * east
+Crosstab
+
+                                     east          Total  
+                                     West   East          
+ female Male   Count                 945    249    1194   
+               Expected Count        952.4  241.6  1194.0 
+               % within female       79.1%  20.9%  100.0% 
+               % within east         47.1%  48.9%  47.5%  
+               % of Total            37.6%  9.9%   47.5%  
+               Residual              -7.4   7.4           
+               Standardized Residual -.2    .5            
+               Adjusted Residual     -.7    .7            
+        Female Count                 1062   260    1322   
+               Expected Count        1054.6 267.4  1322.0 
+               % within female       80.3%  19.7%  100.0% 
+               % within east         52.9%  51.1%  52.5%  
+               % of Total            42.2%  10.3%  52.5%  
+               Residual              7.4    -7.4          
+               Standardized Residual .2     -.5           
+               Adjusted Residual     .7     -.7           
+ Total         Count                 2007   509    2516   
+               Expected Count        2007.0 509.0  2516.0 
+               % within female       79.8%  20.2%  100.0% 
+               % within east         100.0% 100.0% 100.0% 
+               % of Total            79.8%  20.2%  100.0% 
+
+Chi-Square Tests
+
+                              Value   df Asymptotic Significance (2-sided) Exact Sig. (2-sided) Exact Sig. (1-sided) 
+ Pearson Chi-Square           .548(b) 1  .459                                                                        
+ Continuity Correction(c)     .477    1  .490                                                                        
+ Likelihood Ratio             .548    1  .459                                                                        
+ Fisher's Exact Test                                                       .487                 .245                 
+ Linear-by-Linear Association .548    1  .459                                                                        
+ McNemar Test                                                              .000(a)                                   
+ N of Valid Cases             2516                                                                                   
+a Binomial distribution used.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 241.55.
+c Computed only for a 2x2 table
+
+Directional Measures
+
+                                         Value Asymptotic Standard Error(e) Approximate T(d) Approximate Significance 
+ Nominal by Lambda      Symmetric        .000  .000                         .(a)             .(a)                     
+ Nominal                female Dependent .000  .000                         .(a)             .(a)                     
+                        east Dependent   .000  .000                         .(a)             .(a)                     
+            Goodman and female Dependent .000  .001                                          .459(b)                  
+            Kruskal tau east Dependent   .000  .001                                          .459(b)                  
+            Uncertainty Symmetric        .000  .000                         .370             .459(c)                  
+            Coefficient female Dependent .000  .000                         .370             .459(c)                  
+                        east Dependent   .000  .001                         .370             .459(c)                  
+ Ordinal by Somers' d   Symmetric        -.014 .019                         -.739            .460                     
+ Ordinal                female Dependent -.018 .025                         -.739            .460                     
+                        east Dependent   -.012 .016                         -.739            .460                     
+ Nominal by Eta         female Dependent .015                                                                         
+ Interval               east Dependent   .015                                                                         
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Likelihood ratio chi-square probability.
+d Using the asymptotic standard error assuming the null hypothesis.
+e Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                                              Value Asymptotic Standard Error(c) Approximate T(b) Approximate Significance 
+ Nominal by Nominal   Phi                     -.015                                               .459                     
+                      Cramer's V              .015                                                .459                     
+                      Contingency Coefficient .015                                                .459                     
+ Ordinal by Ordinal   Kendall's tau-b         -.015 .020                         -.739            .460                     
+                      Kendall's tau-c         -.012 .016                         -.739            .460                     
+                      Gamma                   -.037 .050                         -.739            .460                     
+                      Spearman Correlation    -.015 .020                         -.740            .459(a)                  
+ Interval by Interval Pearson's R             -.015 .020                         -.740            .459(a)                  
+ Measure of Agreement Kappa                   -.011 .016                         -.740            .459                     
+ N of Valid Cases                             2516                                                                         
+a Based on normal approximation.
+b Using the asymptotic standard error assuming the null hypothesis.
+c Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                       Value 95% Confidence Interval 
+                                             Lower             Upper 
+ Odds Ratio for female (Male / Female) .929  .765              1.129 
+ For cohort east = West                .985  .947              1.025 
+ For cohort east = East                1.060 .908              1.238 
+ N of Valid Cases                      2516                          
+
+Trust in government (1=none, 5=complete) * Trust in media (1=none, 5=complete)
+Crosstab
+
+                                                                 Trust in media (1=none, 5=complete) Total  
+                                                                 1       2      3      4      5             
+ Trust in    1 Count                                             127     134    126    75     15     477    
+ government    Expected Count                                    122.9   137.7  122.0  71.2   23.2   477.0  
+ (1=none,      % within Trust in government (1=none, 5=complete) 26.6%   28.1%  26.4%  15.7%  3.1%   100.0% 
+ 5=complete)   % within Trust in media (1=none, 5=complete)      22.0%   20.7%  22.0%  22.4%  13.8%  21.3%  
+               % of Total                                        5.7%    6.0%   5.6%   3.3%   .7%    21.3%  
+               Residual                                          4.1     -3.7   4.0    3.8    -8.2          
+               Standardized Residual                             .4      -.3    .4     .4     -1.7          
+               Adjusted Residual                                 .5      -.4    .5     .5     -2.0          
+             2 Count                                             150     163    152    73     28     566    
+               Expected Count                                    145.8   163.4  144.8  84.5   27.5   566.0  
+               % within Trust in government (1=none, 5=complete) 26.5%   28.8%  26.9%  12.9%  4.9%   100.0% 
+               % within Trust in media (1=none, 5=complete)      26.0%   25.2%  26.5%  21.8%  25.7%  25.2%  
+               % of Total                                        6.7%    7.3%   6.8%   3.3%   1.2%   25.2%  
+               Residual                                          4.2     -.4    7.2    -11.5  .5            
+               Standardized Residual                             .3      .0     .6     -1.3   .1            
+               Adjusted Residual                                 .5      .0     .8     -1.6   .1            
+             3 Count                                             163     177    159    107    44     650    
+               Expected Count                                    167.4   187.7  166.3  97.0   31.6   650.0  
+               % within Trust in government (1=none, 5=complete) 25.1%   27.2%  24.5%  16.5%  6.8%   100.0% 
+               % within Trust in media (1=none, 5=complete)      28.2%   27.3%  27.7%  31.9%  40.4%  29.0%  
+               % of Total                                        7.3%    7.9%   7.1%   4.8%   2.0%   29.0%  
+               Residual                                          -4.4    -10.7  -7.3   10.0   12.4          
+               Standardized Residual                             -.3     -.8    -.6    1.0    2.2           
+               Adjusted Residual                                 -.5     -1.1   -.8    1.3    2.7           
+             4 Count                                             114     140    110    58     20     442    
+               Expected Count                                    113.8   127.6  113.1  66.0   21.5   442.0  
+               % within Trust in government (1=none, 5=complete) 25.8%   31.7%  24.9%  13.1%  4.5%   100.0% 
+               % within Trust in media (1=none, 5=complete)      19.7%   21.6%  19.2%  17.3%  18.3%  19.7%  
+               % of Total                                        5.1%    6.2%   4.9%   2.6%   .9%    19.7%  
+               Residual                                          .2      12.4   -3.1   -8.0   -1.5          
+               Standardized Residual                             .0      1.1    -.3    -1.0   -.3           
+               Adjusted Residual                                 .0      1.4    -.4    -1.2   -.4           
+             5 Count                                             24      34     27     22     2      109    
+               Expected Count                                    28.1    31.5   27.9   16.3   5.3    109.0  
+               % within Trust in government (1=none, 5=complete) 22.0%   31.2%  24.8%  20.2%  1.8%   100.0% 
+               % within Trust in media (1=none, 5=complete)      4.2%    5.2%   4.7%   6.6%   1.8%   4.9%   
+               % of Total                                        1.1%    1.5%   1.2%   1.0%   .1%    4.9%   
+               Residual                                          -4.1    2.5    -.9    5.7    -3.3          
+               Standardized Residual                             -.8     .4     -.2    1.4    -1.4          
+               Adjusted Residual                                 -.9     .5     -.2    1.6    -1.5          
+ Total         Count                                             578     648    574    335    109    2244   
+               Expected Count                                    578.0   648.0  574.0  335.0  109.0  2244.0 
+               % within Trust in government (1=none, 5=complete) 25.8%   28.9%  25.6%  14.9%  4.9%   100.0% 
+               % within Trust in media (1=none, 5=complete)      100.0%  100.0% 100.0% 100.0% 100.0% 100.0% 
+               % of Total                                        25.8%   28.9%  25.6%  14.9%  4.9%   100.0% 
+
+Chi-Square Tests
+
+                              Value     df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           19.705(a) 16 .234                              
+ Likelihood Ratio             20.105    16 .216                              
+ Linear-by-Linear Association .364      1  .546                              
+ McNemar-Bowker Test          43.526    10 .000                              
+ N of Valid Cases             2244                                           
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 5.29.
+
+Directional Measures
+
+                                                                           Value Asymptotic Standard Error(e) Approximate T(d) Approximate Significance 
+ Nominal by Lambda      Symmetric                                          .000  .000                         .(a)             .(a)                     
+ Nominal                Trust in government (1=none, 5=complete) Dependent .000  .000                         .(a)             .(a)                     
+                        Trust in media (1=none, 5=complete) Dependent      .000  .000                         .(a)             .(a)                     
+            Goodman and Trust in government (1=none, 5=complete) Dependent .002  .001                                          .190(b)                  
+            Kruskal tau Trust in media (1=none, 5=complete) Dependent      .001  .001                                          .685(b)                  
+            Uncertainty Symmetric                                          .003  .001                         2.283            .216(c)                  
+            Coefficient Trust in government (1=none, 5=complete) Dependent .003  .001                         2.283            .216(c)                  
+                        Trust in media (1=none, 5=complete) Dependent      .003  .001                         2.283            .216(c)                  
+ Ordinal by Somers' d   Symmetric                                          .009  .017                         .532             .595                     
+ Ordinal                Trust in government (1=none, 5=complete) Dependent .009  .017                         .532             .595                     
+                        Trust in media (1=none, 5=complete) Dependent      .009  .017                         .532             .595                     
+ Nominal by Eta         Trust in government (1=none, 5=complete) Dependent .032                                                                         
+ Interval               Trust in media (1=none, 5=complete) Dependent      .049                                                                         
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Likelihood ratio chi-square probability.
+d Using the asymptotic standard error assuming the null hypothesis.
+e Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                                              Value Asymptotic Standard Error(c) Approximate T(b) Approximate Significance 
+ Nominal by Nominal   Phi                     .094                                                .234                     
+                      Cramer's V              .047                                                .234                     
+                      Contingency Coefficient .093                                                .234                     
+ Ordinal by Ordinal   Kendall's tau-b         .009  .017                         .532             .595                     
+                      Kendall's tau-c         .009  .016                         .532             .595                     
+                      Gamma                   .012  .022                         .532             .595                     
+                      Spearman Correlation    .011  .021                         .522             .602(a)                  
+ Interval by Interval Pearson's R             .013  .021                         .603             .547(a)                  
+ Measure of Agreement Kappa                   -.009 .011                         -.756            .450                     
+ N of Valid Cases                             2244                                                                         
+a Based on normal approximation.
+b Using the asymptotic standard error assuming the null hypothesis.
+c Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                                                 Value 
+ Odds Ratio for Trust in government (1=none, 5=complete) (1 / 2) (a)   
+a Risk Estimate statistics cannot be computed. They are only computed for a 2*2 table without empty cells.
+
+Crosstabs
+Case Processing Summary
+
+                                         Cases                                        
+                                         Valid        Missing        Total            
+                                         N    Percent N      Percent N        Percent 
+ female * zufrieden * Region (East/West) 2436 96.8%   80.092 3.2%    2516.092 100.0%  
+
+female * zufrieden * Region (East/West) Crosstabulation
+
+ Region                                    zufrieden                           Total  
+ (East/West)                               Not satisfied (1-3) Satisfied (4-5)        
+ East        female Male   Count           94                  144             238    
+                           % within female 39.5%               60.5%           100.0% 
+                    Female Count           108                 141             249    
+                           % within female 43.4%               56.6%           100.0% 
+             Total         Count           202                 285             487    
+                           % within female 41.5%               58.5%           100.0% 
+ West        female Male   Count           412                 499             911    
+                           % within female 45.2%               54.8%           100.0% 
+                    Female Count           419                 619             1038   
+                           % within female 40.4%               59.6%           100.0% 
+             Total         Count           831                 1118            1949   
+                           % within female 42.6%               57.4%           100.0% 
+ Total       female Male   Count           506                 643             1149   
+                           % within female 44.0%               56.0%           100.0% 
+                    Female Count           527                 760             1287   
+                           % within female 40.9%               59.1%           100.0% 
+             Total         Count           1033                1403            2436   
+                           % within female 42.4%               57.6%           100.0% 
+
+Chi-Square Tests
+
+ Region (East/West)                              Value    df Asymptotic Significance (2-sided) Exact Sig. (2-sided) Exact Sig. (1-sided) 
+ East               Pearson Chi-Square           .754(a)  1  .385                                                                        
+                    Continuity Correction(d)     .603     1  .438                                                                        
+                    Likelihood Ratio             .754     1  .385                                                                        
+                    Fisher's Exact Test                                                        .408                 .219                 
+                    Linear-by-Linear Association .752     1  .386                                                                        
+                    N of Valid Cases             487                                                                                     
+ West               Pearson Chi-Square           4.683(b) 1  .030                                                                        
+                    Continuity Correction(d)     4.487    1  .034                                                                        
+                    Likelihood Ratio             4.683    1  .030                                                                        
+                    Fisher's Exact Test                                                        .031                 .017                 
+                    Linear-by-Linear Association 4.681    1  .030                                                                        
+                    N of Valid Cases             1949                                                                                    
+ Total              Pearson Chi-Square           2.374(c) 1  .123                                                                        
+                    Continuity Correction(d)     2.249    1  .134                                                                        
+                    Likelihood Ratio             2.373    1  .123                                                                        
+                    Fisher's Exact Test                                                        .129                 .067                 
+                    Linear-by-Linear Association 2.373    1  .123                                                                        
+                    N of Valid Cases             2436                                                                                    
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 98.72.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 388.43.
+c 0 cells (.0%) have expected count less than 5. The minimum expected count is 487.24.
+d Computed only for a 2x2 table
+
+Risk Estimate
+
+ Region                                                 Value 95% Confidence Interval 
+ (East/West)                                                  Lower             Upper 
+ East        Odds Ratio for female (Male / Female)      .852  .594              1.223 
+             For cohort zufrieden = Not satisfied (1-3) .911  .737              1.125 
+             For cohort zufrieden = Satisfied (4-5)     1.068 .920              1.241 
+             N of Valid Cases                           487                           
+ West        Odds Ratio for female (Male / Female)      1.220 1.019             1.460 
+             For cohort zufrieden = Not satisfied (1-3) 1.120 1.011             1.242 
+             For cohort zufrieden = Satisfied (4-5)     .919  .850              .992  
+             N of Valid Cases                           1949                          
+ Total       Odds Ratio for female (Male / Female)      1.135 .966              1.333 
+             For cohort zufrieden = Not satisfied (1-3) 1.075 .980              1.180 
+             For cohort zufrieden = Satisfied (4-5)     .948  .885              1.015 
+             N of Valid Cases                           2436                          
+
+Tests of Homogeneity of the Odds Ratio
+
+             Chi-Squared df Asymptotic Significance (2-sided) 
+ Breslow-Day 3.039       1  .081                              
+ Tarone's    3.039       1  .081                              
+
+Tests of Conditional Independence
+
+                 Chi-Squared df Asymptotic Significance (2-sided) 
+ Cochran's       2.399       1  .121                              
+ Mantel-Haenszel 2.272       1  .132                              
+Under the conditional independence assumption, Cochran's statistic is asymptotically distributed as a 1 df chi-squared distribution, only if the number of strata is fixed, while the Mantel-Haenszel statistic is always asymptotically distributed as a 1 df chi-squared distribution. Note that the continuity correction is removed from the Mantel-Haenszel statistic when the sum of the differences between the observed and the expected is 0.
+
+Mantel-Haenszel Common Odds Ratio Estimate
+
+ Estimate                           1.135 
+ ln(Estimate)                       .127  
+ Standard Error of ln(Estimate)     .082  
+ Asymptotic Significance (2-sided)  .122  
+ Asymptotic Common Odds Lower Bound .967  
+ 95%        Ratio       Upper Bound 1.334 
+ Confidence ln(Common   Lower Bound -.034 
+ Interval   Odds Ratio) Upper Bound .288  
+The Mantel-Haenszel common odds ratio estimate is asymptotically normally distributed under the common odds ratio of 1.000 assumption. So is the natural log of the estimate.
+
+Crosstabs
+Case Processing Summary
+
+                             Cases                                         
+                             Valid        Missing         Total            
+                             N    Percent N       Percent N        Percent 
+ trust_gov_hi * trust_med_hi 2244 89.2%   272.092 10.8%   2516.092 100.0%  
+
+trust_gov_hi * trust_med_hi Crosstabulation
+
+                           trust_med_hi Total  
+                           0      1            
+ trust_gov_hi 0 Count      1351   342   1693   
+                % of Total 60.2%  15.2% 75.4%  
+              1 Count      449    102   551    
+                % of Total 20.0%  4.5%  24.6%  
+ Total          Count      1800   444   2244   
+                % of Total 80.2%  19.8% 100.0% 
+
+Chi-Square Tests
+
+                              Value   df Asymptotic Significance (2-sided) Exact Sig. (2-sided) Exact Sig. (1-sided) 
+ Pearson Chi-Square           .747(b) 1  .387                                                                        
+ Continuity Correction(c)     .645    1  .422                                                                        
+ Likelihood Ratio             .756    1  .385                                                                        
+ Fisher's Exact Test                                                       .424                 .212                 
+ Linear-by-Linear Association .747    1  .387                                                                        
+ McNemar Test                                                              .000(a)                                   
+ N of Valid Cases             2244                                                                                   
+a Binomial distribution used.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 109.02.
+c Computed only for a 2x2 table
+
+Symmetric Measures
+
+                            Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ Measure of Agreement Kappa -.018 .021                         -.864            .387                     
+ N of Valid Cases           2244                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                     Value 95% Confidence Interval 
+                                           Lower             Upper 
+ Odds Ratio for trust_gov_hi (0 / 1) .897  .702              1.147 
+ For cohort trust_med_hi = 0         .979  .935              1.026 
+ For cohort trust_med_hi = 1         1.091 .894              1.332 
+ N of Valid Cases                    2244                          
+
+=== CROSSTABS WEIGHTED w_wide ===
+
+Crosstabs
+Case Processing Summary
+
+                                                                                Cases                                 
+                                                                                Valid        Missing     Total        
+                                                                                N    Percent N   Percent N    Percent 
+ Highest educational attainment * Gender                                        4250 100.0%  0   .0%     4250 100.0%  
+ Employment status * Region (East/West)                                         4250 100.0%  0   .0%     4250 100.0%  
+ female * east                                                                  4251 100.0%  0   .0%     4250 100.0%  
+ Trust in government (1=none, 5=complete) * Trust in media (1=none, 5=complete) 3777 88.9%   473 11.1%   4250 100.0%  
+
+Highest educational attainment * Gender
+Crosstab
+
+                                                                  Gender        Total  
+                                                                  Male   Female        
+ Highest     Basic        Count                                   694    764    1458   
+ educational Secondary    Expected Count                          699.8  758.2  1458.0 
+ attainment               % within Highest educational attainment 47.6%  52.4%  100.0% 
+                          % within Gender                         34.0%  34.6%  34.3%  
+                          % of Total                              16.3%  18.0%  34.3%  
+                          Residual                                -5.8   5.8           
+                          Standardized Residual                   -.2    .2            
+                          Adjusted Residual                       -.4    .4            
+             Intermediate Count                                   482    563    1045   
+             Secondary    Expected Count                          501.6  543.4  1045.0 
+                          % within Highest educational attainment 46.1%  53.9%  100.0% 
+                          % within Gender                         23.6%  25.5%  24.6%  
+                          % of Total                              11.3%  13.2%  24.6%  
+                          Residual                                -19.6  19.6          
+                          Standardized Residual                   -.9    .8            
+                          Adjusted Residual                       -1.4   1.4           
+             Academic     Count                                   546    529    1075   
+             Secondary    Expected Count                          516.0  559.0  1075.0 
+                          % within Highest educational attainment 50.8%  49.2%  100.0% 
+                          % within Gender                         26.8%  23.9%  25.3%  
+                          % of Total                              12.8%  12.4%  25.3%  
+                          Residual                                30.0   -30.0         
+                          Standardized Residual                   1.3    -1.3          
+                          Adjusted Residual                       2.1    -2.1          
+             University   Count                                   318    354    672    
+                          Expected Count                          322.6  349.4  672.0  
+                          % within Highest educational attainment 47.3%  52.7%  100.0% 
+                          % within Gender                         15.6%  16.0%  15.8%  
+                          % of Total                              7.5%   8.3%   15.8%  
+                          Residual                                -4.6   4.6           
+                          Standardized Residual                   -.3    .2            
+                          Adjusted Residual                       -.4    .4            
+ Total                    Count                                   2040   2210   4250   
+                          Expected Count                          2040.0 2210.0 4250.0 
+                          % within Highest educational attainment 48.0%  52.0%  100.0% 
+                          % within Gender                         100.0% 100.0% 100.0% 
+                          % of Total                              48.0%  52.0%  100.0% 
+
+Chi-Square Tests
+
+                              Value    df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           5.045(b) 3  .169                              
+ Likelihood Ratio             5.043    3  .169                              
+ Linear-by-Linear Association .572     1  .450                              
+ McNemar-Bowker Test          .        .  .(a)                              
+ N of Valid Cases             4250                                          
+a Computed only for a PxP table, where P must be greater than 1.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 322.56.
+
+Directional Measures
+
+                                                                 Value Asymptotic Standard Error(e) Approximate T(d) Approximate Significance 
+ Nominal by Lambda      Symmetric                                .004  .007                         .519             .604                     
+ Nominal                Highest educational attainment Dependent .000  .000                         .(a)             .(a)                     
+                        Gender Dependent                         .008  .016                         .519             .604                     
+            Goodman and Highest educational attainment Dependent .000  .000                                          .160(b)                  
+            Kruskal tau Gender Dependent                         .001  .001                                          .169(b)                  
+            Uncertainty Symmetric                                .001  .001                         1.123            .169(c)                  
+            Coefficient Highest educational attainment Dependent .000  .000                         1.123            .169(c)                  
+                        Gender Dependent                         .001  .001                         1.123            .169(c)                  
+ Ordinal by Somers' d   Symmetric                                -.011 .014                         -.788            .431                     
+ Ordinal                Highest educational attainment Dependent -.013 .017                         -.788            .431                     
+                        Gender Dependent                         -.009 .012                         -.788            .431                     
+ Nominal by Eta         Highest educational attainment Dependent .012                                                                         
+ Interval               Gender Dependent                         .034                                                                         
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Likelihood ratio chi-square probability.
+d Using the asymptotic standard error assuming the null hypothesis.
+e Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                                              Value Asymptotic Standard Error(c) Approximate T(b) Approximate Significance 
+ Nominal by Nominal   Phi                     .034                                                .169                     
+                      Cramer's V              .034                                                .169                     
+                      Contingency Coefficient .034                                                .169                     
+ Ordinal by Ordinal   Kendall's tau-b         -.011 .014                         -.788            .431                     
+                      Kendall's tau-c         -.013 .017                         -.788            .431                     
+                      Gamma                   -.018 .023                         -.788            .431                     
+                      Spearman Correlation    -.012 .015                         -.788            .431(a)                  
+ Interval by Interval Pearson's R             -.012 .015                         -.756            .450(a)                  
+ Measure of Agreement Kappa                   .005  .008                         .555             .579                     
+ N of Valid Cases                             4250                                                                         
+a Based on normal approximation.
+b Using the asymptotic standard error assuming the null hypothesis.
+c Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                                                                          Value 
+ Odds Ratio for Highest educational attainment (Basic Secondary / Intermediate Secondary) (a)   
+a Risk Estimate statistics cannot be computed. They are only computed for a 2*2 table without empty cells.
+
+Employment status * Region (East/West)
+Crosstab
+
+                                                   Region (East/West) Total  
+                                                   East        West          
+ Employment Student    Count                       23          119    142    
+ status                Expected Count              28.0        114.0  142.0  
+                       % within Employment status  16.2%       83.8%  100.0% 
+                       % within Region (East/West) 2.7%        3.5%   3.3%   
+                       % of Total                  .5%         2.8%   3.3%   
+                       Residual                    -5.0        5.0           
+                       Standardized Residual       -.9         .5            
+                       Adjusted Residual           -1.1        1.1           
+            Employed   Count                       537         2177   2714   
+                       Expected Count              535.1       2178.9 2714.0 
+                       % within Employment status  19.8%       80.2%  100.0% 
+                       % within Region (East/West) 64.1%       63.8%  63.9%  
+                       % of Total                  12.6%       51.2%  63.9%  
+                       Residual                    1.9         -1.9          
+                       Standardized Residual       .1          .0            
+                       Adjusted Residual           .1          -.1           
+            Unemployed Count                       55          245    300    
+                       Expected Count              59.2        240.8  300.0  
+                       % within Employment status  18.3%       81.7%  100.0% 
+                       % within Region (East/West) 6.6%        7.2%   7.1%   
+                       % of Total                  1.3%        5.8%   7.1%   
+                       Residual                    -4.2        4.2           
+                       Standardized Residual       -.5         .3            
+                       Adjusted Residual           -.6         .6            
+            Retired    Count                       185         709    894    
+                       Expected Count              176.3       717.7  894.0  
+                       % within Employment status  20.7%       79.3%  100.0% 
+                       % within Region (East/West) 22.1%       20.8%  21.0%  
+                       % of Total                  4.4%        16.7%  21.0%  
+                       Residual                    8.7         -8.7          
+                       Standardized Residual       .7          -.3           
+                       Adjusted Residual           .8          -.8           
+            Other      Count                       38          162    200    
+                       Expected Count              39.4        160.6  200.0  
+                       % within Employment status  19.0%       81.0%  100.0% 
+                       % within Region (East/West) 4.5%        4.7%   4.7%   
+                       % of Total                  .9%         3.8%   4.7%   
+                       Residual                    -1.4        1.4           
+                       Standardized Residual       -.2         .1            
+                       Adjusted Residual           -.3         .3            
+ Total                 Count                       838         3412   4250   
+                       Expected Count              838.0       3412.0 4250.0 
+                       % within Employment status  19.7%       80.3%  100.0% 
+                       % within Region (East/West) 100.0%      100.0% 100.0% 
+                       % of Total                  19.7%       80.3%  100.0% 
+
+Chi-Square Tests
+
+                              Value    df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           2.086(b) 4  .720                              
+ Likelihood Ratio             2.142    4  .710                              
+ Linear-by-Linear Association .288     1  .592                              
+ McNemar-Bowker Test          .        .  .(a)                              
+ N of Valid Cases             4250                                          
+a Computed only for a PxP table, where P must be greater than 1.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 28.00.
+
+Directional Measures
+
+                                                     Value Asymptotic Standard Error(e) Approximate T(d) Approximate Significance 
+ Nominal by Lambda      Symmetric                    .000  .000                         .(a)             .(a)                     
+ Nominal                Employment status Dependent  .000  .000                         .(a)             .(a)                     
+                        Region (East/West) Dependent .000  .000                         .(a)             .(a)                     
+            Goodman and Employment status Dependent  .000  .000                                          .850(b)                  
+            Kruskal tau Region (East/West) Dependent .000  .001                                          .720(b)                  
+            Uncertainty Symmetric                    .000  .000                         .742             .710(c)                  
+            Coefficient Employment status Dependent  .000  .000                         .742             .710(c)                  
+                        Region (East/West) Dependent .001  .001                         .742             .710(c)                  
+ Ordinal by Somers' d   Symmetric                    -.008 .014                         -.570            .569                     
+ Ordinal                Employment status Dependent  -.011 .019                         -.570            .569                     
+                        Region (East/West) Dependent -.006 .011                         -.570            .569                     
+ Nominal by Eta         Employment status Dependent  .008                                                                         
+ Interval               Region (East/West) Dependent .022                                                                         
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Likelihood ratio chi-square probability.
+d Using the asymptotic standard error assuming the null hypothesis.
+e Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                                              Value Asymptotic Standard Error(c) Approximate T(b) Approximate Significance 
+ Nominal by Nominal   Phi                     .022                                                .720                     
+                      Cramer's V              .022                                                .720                     
+                      Contingency Coefficient .022                                                .720                     
+ Ordinal by Ordinal   Kendall's tau-b         -.008 .015                         -.570            .569                     
+                      Kendall's tau-c         -.007 .012                         -.570            .569                     
+                      Gamma                   -.020 .035                         -.570            .569                     
+                      Spearman Correlation    -.009 .015                         -.568            .570(a)                  
+ Interval by Interval Pearson's R             -.008 .015                         -.537            .592(a)                  
+ Measure of Agreement Kappa                   -.003 .007                         -.478            .632                     
+ N of Valid Cases                             4250                                                                         
+a Based on normal approximation.
+b Using the asymptotic standard error assuming the null hypothesis.
+c Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                                       Value 
+ Odds Ratio for Employment status (Student / Employed) (a)   
+a Risk Estimate statistics cannot be computed. They are only computed for a 2*2 table without empty cells.
+
+female * east
+Crosstab
+
+                                     east          Total  
+                                     West   East          
+ female Male   Count                 1620   420    2040   
+               Expected Count        1637.9 402.1  2040.0 
+               % within female       79.4%  20.6%  100.0% 
+               % within east         47.5%  50.1%  48.0%  
+               % of Total            38.1%  9.9%   48.0%  
+               Residual              -17.9  17.9          
+               Standardized Residual -.4    .9            
+               Adjusted Residual     -1.4   1.4           
+        Female Count                 1793   418    2211   
+               Expected Count        1775.1 435.9  2211.0 
+               % within female       81.1%  18.9%  100.0% 
+               % within east         52.5%  49.9%  52.0%  
+               % of Total            42.2%  9.8%   52.0%  
+               Residual              17.9   -17.9         
+               Standardized Residual .4     -.9           
+               Adjusted Residual     1.4    -1.4          
+ Total         Count                 3413   838    4251   
+               Expected Count        3413.0 838.0  4251.0 
+               % within female       80.3%  19.7%  100.0% 
+               % within east         100.0% 100.0% 100.0% 
+               % of Total            80.3%  19.7%  100.0% 
+
+Chi-Square Tests
+
+                              Value    df Asymptotic Significance (2-sided) Exact Sig. (2-sided) Exact Sig. (1-sided) 
+ Pearson Chi-Square           1.898(b) 1  .168                                                                        
+ Continuity Correction(c)     1.794    1  .180                                                                        
+ Likelihood Ratio             1.897    1  .168                                                                        
+ Fisher's Exact Test                                                        .177                 .090                 
+ Linear-by-Linear Association 1.898    1  .168                                                                        
+ McNemar Test                                                               .000(a)                                   
+ N of Valid Cases             4251                                                                                    
+a Binomial distribution used.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 402.15.
+c Computed only for a 2x2 table
+
+Directional Measures
+
+                                         Value Asymptotic Standard Error(e) Approximate T(d) Approximate Significance 
+ Nominal by Lambda      Symmetric        .001  .010                         .069             .945                     
+ Nominal                female Dependent .001  .014                         .069             .945                     
+                        east Dependent   .000  .000                         .(a)             .(a)                     
+            Goodman and female Dependent .000  .001                                          .168(b)                  
+            Kruskal tau east Dependent   .000  .001                                          .168(b)                  
+            Uncertainty Symmetric        .000  .001                         .689             .168(c)                  
+            Coefficient female Dependent .000  .000                         .689             .168(c)                  
+                        east Dependent   .000  .001                         .689             .168(c)                  
+ Ordinal by Somers' d   Symmetric        -.021 .015                         -1.376           .169                     
+ Ordinal                female Dependent -.027 .019                         -1.376           .169                     
+                        east Dependent   -.017 .012                         -1.376           .169                     
+ Nominal by Eta         female Dependent .021                                                                         
+ Interval               east Dependent   .021                                                                         
+a Cannot be computed because the asymptotic standard error equals zero.
+b Based on chi-square approximation
+c Likelihood ratio chi-square probability.
+d Using the asymptotic standard error assuming the null hypothesis.
+e Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                                              Value Asymptotic Standard Error(c) Approximate T(b) Approximate Significance 
+ Nominal by Nominal   Phi                     -.021                                               .168                     
+                      Cramer's V              .021                                                .168                     
+                      Contingency Coefficient .021                                                .168                     
+ Ordinal by Ordinal   Kendall's tau-b         -.021 .015                         -1.376           .169                     
+                      Kendall's tau-c         -.017 .012                         -1.376           .169                     
+                      Gamma                   -.053 .038                         -1.376           .169                     
+                      Spearman Correlation    -.021 .015                         -1.378           .168(a)                  
+ Interval by Interval Pearson's R             -.021 .015                         -1.378           .168(a)                  
+ Measure of Agreement Kappa                   -.016 .012                         -1.378           .168                     
+ N of Valid Cases                             4251                                                                         
+a Based on normal approximation.
+b Using the asymptotic standard error assuming the null hypothesis.
+c Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                       Value 95% Confidence Interval 
+                                             Lower             Upper 
+ Odds Ratio for female (Male / Female) .899  .773              1.046 
+ For cohort east = West                .979  .950              1.009 
+ For cohort east = East                1.089 .965              1.229 
+ N of Valid Cases                      4251                          
+
+Trust in government (1=none, 5=complete) * Trust in media (1=none, 5=complete)
+Crosstab
+
+                                                                 Trust in media (1=none, 5=complete) Total  
+                                                                 1       2      3      4      5             
+ Trust in    1 Count                                             221     218    198    120    25     782    
+ government    Expected Count                                    202.1   224.0  203.9  115.5  36.4   782.0  
+ (1=none,      % within Trust in government (1=none, 5=complete) 28.3%   27.9%  25.3%  15.3%  3.2%   100.0% 
+ 5=complete)   % within Trust in media (1=none, 5=complete)      22.6%   20.1%  20.1%  21.5%  14.2%  20.7%  
+               % of Total                                        5.9%    5.8%   5.2%   3.2%   .7%    20.7%  
+               Residual                                          18.9    -6.0   -5.9   4.5    -11.4         
+               Standardized Residual                             1.3     -.4    -.4    .4     -1.9          
+               Adjusted Residual                                 1.7     -.5    -.5    .5     -2.2          
+             2 Count                                             250     270    278    126    42     966    
+               Expected Count                                    249.6   276.7  251.9  142.7  45.0   966.0  
+               % within Trust in government (1=none, 5=complete) 25.9%   28.0%  28.8%  13.0%  4.3%   100.0% 
+               % within Trust in media (1=none, 5=complete)      25.6%   25.0%  28.2%  22.6%  23.9%  25.6%  
+               % of Total                                        6.6%    7.1%   7.4%   3.3%   1.1%   25.6%  
+               Residual                                          .4      -6.7   26.1   -16.7  -3.0          
+               Standardized Residual                             .0      -.4    1.6    -1.4   -.4           
+               Adjusted Residual                                 .0      -.6    2.2    -1.8   -.5           
+             3 Count                                             263     293    272    189    70     1087   
+               Expected Count                                    280.9   311.4  283.5  160.6  50.7   1087.0 
+               % within Trust in government (1=none, 5=complete) 24.2%   27.0%  25.0%  17.4%  6.4%   100.0% 
+               % within Trust in media (1=none, 5=complete)      26.9%   27.1%  27.6%  33.9%  39.8%  28.8%  
+               % of Total                                        7.0%    7.8%   7.2%   5.0%   1.9%   28.8%  
+               Residual                                          -17.9   -18.4  -11.5  28.4   19.3          
+               Standardized Residual                             -1.1    -1.0   -.7    2.2    2.7           
+               Adjusted Residual                                 -1.5    -1.5   -.9    2.9    3.3           
+             4 Count                                             199     237    195    91     35     757    
+               Expected Count                                    195.6   216.9  197.4  111.8  35.3   757.0  
+               % within Trust in government (1=none, 5=complete) 26.3%   31.3%  25.8%  12.0%  4.6%   100.0% 
+               % within Trust in media (1=none, 5=complete)      20.4%   21.9%  19.8%  16.3%  19.9%  20.0%  
+               % of Total                                        5.3%    6.3%   5.2%   2.4%   .9%    20.0%  
+               Residual                                          3.4     20.1   -2.4   -20.8  -.3           
+               Standardized Residual                             .2      1.4    -.2    -2.0   .0            
+               Adjusted Residual                                 .3      1.8    -.2    -2.4   -.1           
+             5 Count                                             43      64     42     32     4      185    
+               Expected Count                                    47.8    53.0   48.2   27.3   8.6    185.0  
+               % within Trust in government (1=none, 5=complete) 23.2%   34.6%  22.7%  17.3%  2.2%   100.0% 
+               % within Trust in media (1=none, 5=complete)      4.4%    5.9%   4.3%   5.7%   2.3%   4.9%   
+               % of Total                                        1.1%    1.7%   1.1%   .8%    .1%    4.9%   
+               Residual                                          -4.8    11.0   -6.2   4.7    -4.6          
+               Standardized Residual                             -.7     1.5    -.9    .9     -1.6          
+               Adjusted Residual                                 -.8     1.8    -1.1   1.0    -1.7          
+ Total         Count                                             976     1082   985    558    176    3777   
+               Expected Count                                    976.0   1082.0 985.0  558.0  176.0  3777.0 
+               % within Trust in government (1=none, 5=complete) 25.8%   28.6%  26.1%  14.8%  4.7%   100.0% 
+               % within Trust in media (1=none, 5=complete)      100.0%  100.0% 100.0% 100.0% 100.0% 100.0% 
+               % of Total                                        25.8%   28.6%  26.1%  14.8%  4.7%   100.0% 
+
+Chi-Square Tests
+
+                              Value     df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           38.695(a) 16 .001                              
+ Likelihood Ratio             38.778    16 .001                              
+ Linear-by-Linear Association .479      1  .489                              
+ McNemar-Bowker Test          81.812    10 .000                              
+ N of Valid Cases             3777                                           
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 8.62.
+
+Directional Measures
+
+                                                                           Value Asymptotic Standard Error(d) Approximate T(c) Approximate Significance 
+ Nominal by Lambda      Symmetric                                          .003  .008                         .372             .710                     
+ Nominal                Trust in government (1=none, 5=complete) Dependent .002  .009                         .256             .798                     
+                        Trust in media (1=none, 5=complete) Dependent      .004  .012                         .350             .726                     
+            Goodman and Trust in government (1=none, 5=complete) Dependent .003  .001                                          .000(a)                  
+            Kruskal tau Trust in media (1=none, 5=complete) Dependent      .002  .001                                          .012(a)                  
+            Uncertainty Symmetric                                          .003  .001                         3.132            .001(b)                  
+            Coefficient Trust in government (1=none, 5=complete) Dependent .003  .001                         3.132            .001(b)                  
+                        Trust in media (1=none, 5=complete) Dependent      .003  .001                         3.132            .001(b)                  
+ Ordinal by Somers' d   Symmetric                                          .009  .013                         .682             .495                     
+ Ordinal                Trust in government (1=none, 5=complete) Dependent .009  .013                         .682             .495                     
+                        Trust in media (1=none, 5=complete) Dependent      .009  .013                         .682             .495                     
+ Nominal by Eta         Trust in government (1=none, 5=complete) Dependent .039                                                                         
+ Interval               Trust in media (1=none, 5=complete) Dependent      .063                                                                         
+a Based on chi-square approximation
+b Likelihood ratio chi-square probability.
+c Using the asymptotic standard error assuming the null hypothesis.
+d Not assuming the null hypothesis.
+
+Symmetric Measures
+
+                                              Value Asymptotic Standard Error(c) Approximate T(b) Approximate Significance 
+ Nominal by Nominal   Phi                     .101                                                .001                     
+                      Cramer's V              .051                                                .001                     
+                      Contingency Coefficient .101                                                .001                     
+ Ordinal by Ordinal   Kendall's tau-b         .009  .013                         .682             .495                     
+                      Kendall's tau-c         .009  .013                         .682             .495                     
+                      Gamma                   .012  .017                         .682             .495                     
+                      Spearman Correlation    .011  .016                         .668             .504(a)                  
+ Interval by Interval Pearson's R             .011  .016                         .692             .489(a)                  
+ Measure of Agreement Kappa                   -.009 .009                         -.971            .332                     
+ N of Valid Cases                             3777                                                                         
+a Based on normal approximation.
+b Using the asymptotic standard error assuming the null hypothesis.
+c Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                                                 Value 
+ Odds Ratio for Trust in government (1=none, 5=complete) (1 / 2) (a)   
+a Risk Estimate statistics cannot be computed. They are only computed for a 2*2 table without empty cells.
+
+Crosstabs
+Case Processing Summary
+
+                                         Cases                                 
+                                         Valid        Missing     Total        
+                                         N    Percent N   Percent N    Percent 
+ female * zufrieden * Region (East/West) 4113 96.8%   137 3.2%    4250 100.0%  
+
+female * zufrieden * Region (East/West) Crosstabulation
+
+ Region                                    zufrieden                           Total  
+ (East/West)                               Not satisfied (1-3) Satisfied (4-5)        
+ East        female Male   Count           162                 241             403    
+                           % within female 40.2%               59.8%           100.0% 
+                    Female Count           166                 227             393    
+                           % within female 42.2%               57.8%           100.0% 
+             Total         Count           328                 468             796    
+                           % within female 41.2%               58.8%           100.0% 
+ West        female Male   Count           707                 856             1563   
+                           % within female 45.2%               54.8%           100.0% 
+                    Female Count           722                 1032            1754   
+                           % within female 41.2%               58.8%           100.0% 
+             Total         Count           1429                1888            3317   
+                           % within female 43.1%               56.9%           100.0% 
+ Total       female Male   Count           869                 1097            1966   
+                           % within female 44.2%               55.8%           100.0% 
+                    Female Count           888                 1259            2147   
+                           % within female 41.4%               58.6%           100.0% 
+             Total         Count           1757                2356            4113   
+                           % within female 42.7%               57.3%           100.0% 
+
+Chi-Square Tests
+
+ Region (East/West)                              Value    df Asymptotic Significance (2-sided) Exact Sig. (2-sided) Exact Sig. (1-sided) 
+ East               Pearson Chi-Square           .342(a)  1  .559                                                                        
+                    Continuity Correction(d)     .263     1  .608                                                                        
+                    Likelihood Ratio             .342     1  .559                                                                        
+                    Fisher's Exact Test                                                        .565                 .304                 
+                    Linear-by-Linear Association .342     1  .559                                                                        
+                    N of Valid Cases             796                                                                                     
+ West               Pearson Chi-Square           5.585(b) 1  .018                                                                        
+                    Continuity Correction(d)     5.420    1  .020                                                                        
+                    Likelihood Ratio             5.584    1  .018                                                                        
+                    Fisher's Exact Test                                                        .019                 .010                 
+                    Linear-by-Linear Association 5.583    1  .018                                                                        
+                    N of Valid Cases             3317                                                                                    
+ Total              Pearson Chi-Square           3.386(c) 1  .066                                                                        
+                    Continuity Correction(d)     3.271    1  .071                                                                        
+                    Likelihood Ratio             3.386    1  .066                                                                        
+                    Fisher's Exact Test                                                        .067                 .035                 
+                    Linear-by-Linear Association 3.385    1  .066                                                                        
+                    N of Valid Cases             4113                                                                                    
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 161.94.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 673.36.
+c 0 cells (.0%) have expected count less than 5. The minimum expected count is 839.84.
+d Computed only for a 2x2 table
+
+Risk Estimate
+
+ Region                                                 Value 95% Confidence Interval 
+ (East/West)                                                  Lower             Upper 
+ East        Odds Ratio for female (Male / Female)      .919  .693              1.219 
+             For cohort zufrieden = Not satisfied (1-3) .952  .806              1.124 
+             For cohort zufrieden = Satisfied (4-5)     1.035 .922              1.163 
+             N of Valid Cases                           796                           
+ West        Odds Ratio for female (Male / Female)      1.181 1.029             1.355 
+             For cohort zufrieden = Not satisfied (1-3) 1.099 1.016             1.188 
+             For cohort zufrieden = Satisfied (4-5)     .931  .877              .988  
+             N of Valid Cases                           3317                          
+ Total       Odds Ratio for female (Male / Female)      1.123 .992              1.271 
+             For cohort zufrieden = Not satisfied (1-3) 1.069 .996              1.147 
+             For cohort zufrieden = Satisfied (4-5)     .952  .902              1.003 
+             N of Valid Cases                           4113                          
+
+Tests of Homogeneity of the Odds Ratio
+
+             Chi-Squared df Asymptotic Significance (2-sided) 
+ Breslow-Day 2.439       1  .118                              
+ Tarone's    2.439       1  .118                              
+
+Tests of Conditional Independence
+
+                 Chi-Squared df Asymptotic Significance (2-sided) 
+ Cochran's       3.488       1  .062                              
+ Mantel-Haenszel 3.370       1  .066                              
+Under the conditional independence assumption, Cochran's statistic is asymptotically distributed as a 1 df chi-squared distribution, only if the number of strata is fixed, while the Mantel-Haenszel statistic is always asymptotically distributed as a 1 df chi-squared distribution. Note that the continuity correction is removed from the Mantel-Haenszel statistic when the sum of the differences between the observed and the expected is 0.
+
+Mantel-Haenszel Common Odds Ratio Estimate
+
+ Estimate                           1.125 
+ ln(Estimate)                       .118  
+ Standard Error of ln(Estimate)     .063  
+ Asymptotic Significance (2-sided)  .062  
+ Asymptotic Common Odds Lower Bound .994  
+ 95%        Ratio       Upper Bound 1.273 
+ Confidence ln(Common   Lower Bound -.006 
+ Interval   Odds Ratio) Upper Bound .242  
+The Mantel-Haenszel common odds ratio estimate is asymptotically normally distributed under the common odds ratio of 1.000 assumption. So is the natural log of the estimate.
+
+Crosstabs
+Case Processing Summary
+
+                             Cases                                 
+                             Valid        Missing     Total        
+                             N    Percent N   Percent N    Percent 
+ trust_gov_hi * trust_med_hi 3776 88.8%   474 11.2%   4250 100.0%  
+
+trust_gov_hi * trust_med_hi Crosstabulation
+
+                           trust_med_hi Total  
+                           0      1            
+ trust_gov_hi 0 Count      2263   572   2835   
+                % of Total 59.9%  15.1% 75.1%  
+              1 Count      779    162   941    
+                % of Total 20.6%  4.3%  24.9%  
+ Total          Count      3042   734   3776   
+                % of Total 80.6%  19.4% 100.0% 
+
+Chi-Square Tests
+
+                              Value    df Asymptotic Significance (2-sided) Exact Sig. (2-sided) Exact Sig. (1-sided) 
+ Pearson Chi-Square           3.954(b) 1  .047                                                                        
+ Continuity Correction(c)     3.768    1  .052                                                                        
+ Likelihood Ratio             4.037    1  .045                                                                        
+ Fisher's Exact Test                                                        .051                 .025                 
+ Linear-by-Linear Association 3.953    1  .047                                                                        
+ McNemar Test                                                               .000(a)                                   
+ N of Valid Cases             3776                                                                                    
+a Binomial distribution used.
+b 0 cells (.0%) have expected count less than 5. The minimum expected count is 182.92.
+c Computed only for a 2x2 table
+
+Symmetric Measures
+
+                            Value Asymptotic Standard Error(b) Approximate T(a) Approximate Significance 
+ Measure of Agreement Kappa -.032 .016                         -1.989           .047                     
+ N of Valid Cases           3776                                                                         
+a Using the asymptotic standard error assuming the null hypothesis.
+b Not assuming the null hypothesis.
+
+Risk Estimate
+
+                                     Value 95% Confidence Interval 
+                                           Lower             Upper 
+ Odds Ratio for trust_gov_hi (0 / 1) .823  .679              .997  
+ For cohort trust_med_hi = 0         .964  .932              .998  
+ For cohort trust_med_hi = 1         1.172 1.001             1.373 
+ N of Valid Cases                    3776                          
+
+=== CROSSTABS other weight rounding: COUNT ASIS / ROUND CASE / TRUNCATE CELL (w_wide) ===
+
+Crosstabs
+Case Processing Summary
+
+                                         Cases                               
+                                         Valid        Missing   Total        
+                                         N    Percent N Percent N    Percent 
+ Highest educational attainment * Gender 4250 100.0%  0 .0%     4250 100.0%  
+
+Highest educational attainment * Gender Crosstabulation
+ Count 
+
+                                    Gender            Total    
+                                    Male     Female            
+ Highest     Basic Secondary        693.550  763.900  1457.450 
+ educational Intermediate Secondary 481.550  563.000  1044.550 
+ attainment  Academic Secondary     546.400  529.150  1075.550 
+             University             318.200  354.250  672.450  
+ Total                              2039.700 2210.300 4250.000 
+
+Chi-Square Tests
+
+                              Value    df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           5.116(a) 3  .163                              
+ Likelihood Ratio             5.115    3  .164                              
+ Linear-by-Linear Association .587     1  .444                              
+ N of Valid Cases             4250                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 322.73.
+
+Symmetric Measures
+
+                       Value Approximate Significance 
+ Nominal by Phi        .035  .163                     
+ Nominal    Cramer's V .035  .163                     
+ N of Valid Cases      4250                           
+
+Crosstabs
+Case Processing Summary
+
+                                         Cases                               
+                                         Valid        Missing   Total        
+                                         N    Percent N Percent N    Percent 
+ Highest educational attainment * Gender 4250 100.0%  0 .0%     4250 100.0%  
+
+Highest educational attainment * Gender Crosstabulation
+ Count 
+
+                                    Gender      Total 
+                                    Male Female       
+ Highest     Basic Secondary        697  762    1459  
+ educational Intermediate Secondary 479  559    1038  
+ attainment  Academic Secondary     554  530    1084  
+             University             317  352    669   
+ Total                              2047 2203   4250  
+
+Chi-Square Tests
+
+                              Value    df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           5.706(a) 3  .127                              
+ Likelihood Ratio             5.705    3  .127                              
+ Linear-by-Linear Association .591     1  .442                              
+ N of Valid Cases             4250                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 322.22.
+
+Symmetric Measures
+
+                       Value Approximate Significance 
+ Nominal by Phi        .037  .127                     
+ Nominal    Cramer's V .037  .127                     
+ N of Valid Cases      4250                           
+
+Crosstabs
+Case Processing Summary
+
+                                         Cases                               
+                                         Valid        Missing   Total        
+                                         N    Percent N Percent N    Percent 
+ Highest educational attainment * Gender 4247 99.9%   3 .1%     4250 100.0%  
+
+Highest educational attainment * Gender Crosstabulation
+ Count 
+
+                                    Gender      Total 
+                                    Male Female       
+ Highest     Basic Secondary        693  763    1456  
+ educational Intermediate Secondary 481  563    1044  
+ attainment  Academic Secondary     546  529    1075  
+             University             318  354    672   
+ Total                              2038 2209   4247  
+
+Chi-Square Tests
+
+                              Value    df Asymptotic Significance (2-sided) 
+ Pearson Chi-Square           5.127(a) 3  .163                              
+ Likelihood Ratio             5.125    3  .163                              
+ Linear-by-Linear Association .579     1  .447                              
+ N of Valid Cases             4247                                          
+a 0 cells (.0%) have expected count less than 5. The minimum expected count is 322.47.
+
+Symmetric Measures
+
+                       Value Approximate Significance 
+ Nominal by Phi        .035  .163                     
+ Nominal    Cramer's V .035  .163                     
+ N of Valid Cases      4247                           
+
