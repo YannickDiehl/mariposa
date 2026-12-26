@@ -21,6 +21,20 @@ In case of conflict about validation matters, the
 | MINOR (2nd) | Genuinely new capability: new statistical functions or feature sets (the 0.2.0-scale / 0.5.0-scale milestones of the version history) | 0.6.x → 0.7.0 |
 | MAJOR | 1.0.0 = API freeze + full SPSS validation coverage per Charter §9. After 1.0, breaking changes require a major bump and the PATCH position reverts to fixes only. | 0.x → 1.0.0 |
 
+### Maintainer rule (2026-12-26, takes precedence over the table below)
+
+Yannick decided how the version numbers move from 0.7.6 on:
+
+- **Revisions of existing functions stay in the version under development**,
+  however large: bug fixes, SPSS-parity corrections, breaking corrections of
+  wrong results, output and argument changes. All work of the night of
+  2026-12-25 (weights, ANOVA, regression, omega, data safety, input checks,
+  SPSS 32 references) therefore ships as 0.7.6.
+- **New exported functions** go to the next PATCH number (0.7.7, 0.7.8, ...).
+- **MINOR (0.8.0, 0.9.0, ...)** only for really large blocks, such as the
+  regression and graphics block or repeated measures planned in
+  `STRATEGIE-2027.md`.
+
 ## 3. Classification table
 
 | Change type | Bump | NEWS.md |
