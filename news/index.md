@@ -93,11 +93,16 @@
   the test table. With 3 + 3 cases the asymptotic p is .050, the exact
   one .100. \## Bug fixes
 
-- Weighted counts in the tables of
+- Weighted counts round half up, as SPSS displays them: a weighted N of
+  2.5 shows as 3, not 2, on every platform. This affects the tables of
   [`describe()`](https://YannickDiehl.github.io/mariposa/reference/describe.md),
   [`frequency()`](https://YannickDiehl.github.io/mariposa/reference/frequency.md)
-  and the `w_*` functions round half up, as SPSS displays them: a
-  weighted N of 2.5 shows as 3, not 2.
+  and the `w_*` functions and the N of
+  [`pearson_cor()`](https://YannickDiehl.github.io/mariposa/reference/pearson_cor.md),
+  [`partial_cor()`](https://YannickDiehl.github.io/mariposa/reference/partial_cor.md),
+  [`oneway_anova()`](https://YannickDiehl.github.io/mariposa/reference/oneway_anova.md)
+  and the descriptive statistics of
+  [`linear_regression()`](https://YannickDiehl.github.io/mariposa/reference/linear_regression.md).
 
 - [`tukey_test()`](https://YannickDiehl.github.io/mariposa/reference/tukey_test.md)
   and
