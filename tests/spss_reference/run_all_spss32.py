@@ -11,17 +11,22 @@ Usage (from any directory; see tests/spss_reference/README.md):
         tests/spss_reference/run_all_spss32.py [name ...]
 
     name    optional syntax file names (with or without .sps); default: all
+    --oxml  also write every table of each file in full precision as
+            oxml/<name>.xml.gz (OMS FORMAT=OXML, all tables except Notes)
 
 Each syntax file runs in its own SPSS session (a child process of this
 script). The syntax files use the maintainer's absolute repository path; the
 script replaces it with the path of the repository it lives in, so the run
 reads the data of, and writes the outputs into, this checkout. A session that
 crashes (the SPSS JVM occasionally aborts with "JVMDUMP039I ... abort" on a
-busy machine), hangs or leaves an output file unwritten is retried.
+busy machine and then hangs; the runner ends such a session as soon as the
+abort shows in its log), hangs or leaves an output file unwritten is retried.
 """
 
+import gzip
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -31,6 +36,7 @@ CANONICAL_ROOT = "/Users/yannickdiehl/Documents/SoftwareProjekte/RPakete/maripos
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(os.path.dirname(HERE))
 SYNTAX_DIR = os.path.join(HERE, "syntax")
+OXML_DIR = os.path.join(HERE, "oxml")
 OK_MARKER = "MARIPOSA-SPSS-RUN-OK"
 TIMEOUT_SECONDS = 900
 ATTEMPTS = 3
@@ -82,6 +88,37 @@ def canonicalise(path):
             f.write(text.replace(REPO_ROOT, CANONICAL_ROOT))
 
 
+def add_oxml(text, oxml_path):
+    """Capture every table of the run as OXML next to the file's own OMS.
+
+    The syntax files end their text OMS with a bare OMSEND, which would also
+    end the OXML request. Their untagged OMS commands therefore get the tag
+    'mariposa_text' and the bare OMSEND ends only that tag."""
+    lines = text.split("\n")
+    out, block = [], None
+    for line in lines:
+        if block is None and re.match(r"^OMS\b(?!END)", line, flags=re.I):
+            block = [line]
+        elif block is not None:
+            block.append(line)
+        else:
+            out.append(line)
+            continue
+        if block is not None and line.rstrip().endswith("."):
+            cmd = "\n".join(block)
+            if not re.search(r"/TAG\s*=", cmd, flags=re.I):
+                cmd = cmd.rstrip()[:-1] + "\n  /TAG='mariposa_text'."
+            out.append(cmd)
+            block = None
+    text = "\n".join(out)
+    text = re.sub(r"^OMSEND\s*\.", "OMSEND TAG=['mariposa_text'].", text,
+                  flags=re.I | re.M)
+    head = ("OMS /SELECT TABLES /EXCEPTIF SUBTYPES=['Notes']\n"
+            "  /DESTINATION FORMAT=OXML OUTFILE='%s'\n"
+            "  /TAG='mariposa_oxml'.\n" % oxml_path)
+    return head + text + "\nOMSEND TAG=['mariposa_oxml'].\n"
+
+
 def output_files(text):
     return re.findall(r"OUTFILE\s*=\s*'([^']+)'", text, flags=re.I)
 
@@ -92,12 +129,22 @@ def run_child(args, log_path):
             [sys.executable, "-I", os.path.abspath(__file__)] + args,
             stdout=log, stderr=subprocess.STDOUT,
             cwd=tempfile.gettempdir(), start_new_session=True)
-        try:
-            proc.wait(timeout=TIMEOUT_SECONDS)
-        except subprocess.TimeoutExpired:
-            os.killpg(proc.pid, 9)  # this session only: python + its SPSS backend
-            proc.wait()
-            return False, "timeout"
+        # A JVM abort ("JVMDUMP039I ... abort") leaves the session hanging
+        # without CPU use: watch the log and end the session at once instead
+        # of waiting for the timeout.
+        start = time.time()
+        while proc.poll() is None:
+            time.sleep(5)
+            aborted = False
+            try:
+                with open(log_path, encoding="utf-8", errors="replace") as f:
+                    aborted = "JVMDUMP039I" in f.read()
+            except OSError:
+                pass
+            if aborted or time.time() - start > TIMEOUT_SECONDS:
+                os.killpg(proc.pid, 9)  # this session only: python + its SPSS backend
+                proc.wait()
+                return False, "JVM abort" if aborted else "timeout"
     out = open(log_path, encoding="utf-8", errors="replace").read()
     if OK_MARKER not in out:
         return False, "session aborted (exit code %s)" % proc.returncode
@@ -112,7 +159,7 @@ def spss_version(log_dir):
     return m.group(1) if m else "unknown (see %s)" % os.path.join(log_dir, "version.log")
 
 
-def main(names):
+def main(names, oxml=False):
     files = sorted(f for f in os.listdir(SYNTAX_DIR) if f.endswith(".sps"))
     if names:
         wanted = [n if n.endswith(".sps") else n + ".sps" for n in names]
@@ -131,6 +178,12 @@ def main(names):
         text = open(os.path.join(SYNTAX_DIR, name), encoding="utf-8-sig").read()
         local = localise(text)
         outs = output_files(local)
+        oxml_path = None
+        if oxml:
+            os.makedirs(OXML_DIR, exist_ok=True)
+            oxml_path = os.path.join(log_dir, name[:-4] + ".xml")
+            local = add_oxml(local, oxml_path)
+            outs = outs + [oxml_path]
         tmp = os.path.join(log_dir, name)
         with open(tmp, "w", encoding="utf-8") as f:
             f.write(local)
@@ -142,6 +195,12 @@ def main(names):
             stale = [o for o in outs
                      if not os.path.exists(o) or os.path.getmtime(o) < start]
             if ok and not stale:
+                if oxml_path:
+                    gz = os.path.join(OXML_DIR, name[:-4] + ".xml.gz")
+                    with open(oxml_path, "rb") as src, \
+                            gzip.GzipFile(gz, "wb", mtime=0) as dst:
+                        shutil.copyfileobj(src, dst)
+                    outs = [o for o in outs if o != oxml_path]
                 for o in outs:
                     canonicalise(o)
                 errors = len(re.findall(r"^>?Error #", info, flags=re.M))
@@ -166,4 +225,5 @@ if __name__ == "__main__":
     elif len(sys.argv) >= 2 and sys.argv[1] == "--version":
         child(None, version_only=True)
     else:
-        main(sys.argv[1:])
+        args = sys.argv[1:]
+        main([a for a in args if a != "--oxml"], oxml="--oxml" in args)
