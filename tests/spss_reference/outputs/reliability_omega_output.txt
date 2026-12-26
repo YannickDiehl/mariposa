@@ -3,7 +3,7 @@
 Reliability
 Notes
 
- Output Created                               25-DEC-2026 21:34:51              
+ Output Created                               26-DEC-2026 10:32:06              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -13,10 +13,10 @@ Notes
                Weight                         <none>                            
                Split File                     <none>                            
                N of Rows in Working Data File 2500                              
-               Matrix Input                   /Users/yannickdiehl/Documents/Sof 
-                                              twareProjekte/RPakete/mariposa/.c 
-                                              laude/spss-syntax-0.7.4-reference 
-                                              s.sps                             
+               Matrix Input                   /var/folders/z_/ls6tht4n6dg0qklg6 
+                                              yxj6lqr0000gn/T/mariposa_spss32_t 
+                                              d6e3w3n/spss32_pending_references 
+                                              .sps                              
  Missing Value Definition of Missing          User-defined missing values are   
  Handling                                     treated as missing.               
                Cases Used                     Statistics are based on all cases 
@@ -84,7 +84,7 @@ a Omega cannot be estimated under item deletion because the number of items is l
 Reliability
 Notes
 
- Output Created                               25-DEC-2026 21:34:51              
+ Output Created                               26-DEC-2026 10:32:06              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -94,10 +94,10 @@ Notes
                Weight                         Weighting factor                  
                Split File                     <none>                            
                N of Rows in Working Data File 2500                              
-               Matrix Input                   /Users/yannickdiehl/Documents/Sof 
-                                              twareProjekte/RPakete/mariposa/.c 
-                                              laude/spss-syntax-0.7.4-reference 
-                                              s.sps                             
+               Matrix Input                   /var/folders/z_/ls6tht4n6dg0qklg6 
+                                              yxj6lqr0000gn/T/mariposa_spss32_t 
+                                              d6e3w3n/spss32_pending_references 
+                                              .sps                              
  Missing Value Definition of Missing          User-defined missing values are   
  Handling                                     treated as missing.               
                Cases Used                     Statistics are based on all cases 
@@ -115,7 +115,7 @@ Notes
                                                                                 
                                               /SUMMARY=TOTAL.                   
                                                                                 
- Resources     Processor Time                 00:00:00.01                       
+ Resources     Processor Time                 00:00:00.02                       
                Elapsed Time                   00:00:00.00                       
 
 Scale: trust3_w
@@ -167,7 +167,7 @@ a Omega cannot be estimated under item deletion because the number of items is l
 Reliability
 Notes
 
- Output Created                               25-DEC-2026 21:34:51              
+ Output Created                               26-DEC-2026 10:32:06              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -177,10 +177,10 @@ Notes
                Weight                         <none>                            
                Split File                     <none>                            
                N of Rows in Working Data File 2500                              
-               Matrix Input                   /Users/yannickdiehl/Documents/Sof 
-                                              twareProjekte/RPakete/mariposa/.c 
-                                              laude/spss-syntax-0.7.4-reference 
-                                              s.sps                             
+               Matrix Input                   /var/folders/z_/ls6tht4n6dg0qklg6 
+                                              yxj6lqr0000gn/T/mariposa_spss32_t 
+                                              d6e3w3n/spss32_pending_references 
+                                              .sps                              
  Missing Value Definition of Missing          User-defined missing values are   
  Handling                                     treated as missing.               
                Cases Used                     Statistics are based on all cases 
@@ -257,7 +257,7 @@ b The value is negative due to a negative average covariance among items. This v
 Reliability
 Notes
 
- Output Created                               25-DEC-2026 21:34:51              
+ Output Created                               26-DEC-2026 10:32:06              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -267,10 +267,10 @@ Notes
                Weight                         Weighting factor                  
                Split File                     <none>                            
                N of Rows in Working Data File 2500                              
-               Matrix Input                   /Users/yannickdiehl/Documents/Sof 
-                                              twareProjekte/RPakete/mariposa/.c 
-                                              laude/spss-syntax-0.7.4-reference 
-                                              s.sps                             
+               Matrix Input                   /var/folders/z_/ls6tht4n6dg0qklg6 
+                                              yxj6lqr0000gn/T/mariposa_spss32_t 
+                                              d6e3w3n/spss32_pending_references 
+                                              .sps                              
  Missing Value Definition of Missing          User-defined missing values are   
  Handling                                     treated as missing.               
                Cases Used                     Statistics are based on all cases 
@@ -289,7 +289,7 @@ Notes
                                                                                 
                                               /SUMMARY=TOTAL.                   
                                                                                 
- Resources     Processor Time                 00:00:00.01                       
+ Resources     Processor Time                 00:00:00.02                       
                Elapsed Time                   00:00:00.00                       
 
 Scale: mixed4_w

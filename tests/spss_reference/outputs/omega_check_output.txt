@@ -1,17 +1,18 @@
 ﻿Notes
 
- Output Created                               25-DEC-2026 21:36:32              
+ Output Created                               26-DEC-2026 10:30:42              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
-                                              sts/spss_reference/data/omega_che 
-                                              ck.sav                            
+                                              sts/testthat/fixtures/spss/omega_ 
+                                              check.sav                         
                Filter                         <none>                            
                Weight                         <none>                            
                Split File                     <none>                            
                N of Rows in Working Data File 500                               
-               Matrix Input                   /private/tmp/claude-501/s/5295992 
-                                              19239/spss/omega_check.sps        
+               Matrix Input                   /var/folders/z_/ls6tht4n6dg0qklg6 
+                                              yxj6lqr0000gn/T/mariposa_spss32_t 
+                                              d6e3w3n/reliability_omega.sps     
  Missing Value Definition of Missing          User-defined missing values are   
  Handling                                     treated as missing.               
                Cases Used                     Statistics are based on all cases 
@@ -72,18 +73,19 @@ Item-Total Statistics
 
 Notes
 
- Output Created                               25-DEC-2026 21:36:32              
+ Output Created                               26-DEC-2026 10:30:42              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
-                                              sts/spss_reference/data/omega_che 
-                                              ck.sav                            
+                                              sts/testthat/fixtures/spss/omega_ 
+                                              check.sav                         
                Filter                         <none>                            
                Weight                         <none>                            
                Split File                     <none>                            
                N of Rows in Working Data File 500                               
-               Matrix Input                   /private/tmp/claude-501/s/5295992 
-                                              19239/spss/omega_check.sps        
+               Matrix Input                   /var/folders/z_/ls6tht4n6dg0qklg6 
+                                              yxj6lqr0000gn/T/mariposa_spss32_t 
+                                              d6e3w3n/reliability_omega.sps     
  Missing Value Definition of Missing          User-defined missing values are   
  Handling                                     treated as missing.               
                Cases Used                     Statistics are based on all cases 
@@ -129,18 +131,19 @@ Item-Total Statistics
 
 Notes
 
- Output Created                               25-DEC-2026 21:36:32              
+ Output Created                               26-DEC-2026 10:30:42              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
-                                              sts/spss_reference/data/omega_che 
-                                              ck.sav                            
+                                              sts/testthat/fixtures/spss/omega_ 
+                                              check.sav                         
                Filter                         <none>                            
                Weight                         w                                 
                Split File                     <none>                            
                N of Rows in Working Data File 500                               
-               Matrix Input                   /private/tmp/claude-501/s/5295992 
-                                              19239/spss/omega_check.sps        
+               Matrix Input                   /var/folders/z_/ls6tht4n6dg0qklg6 
+                                              yxj6lqr0000gn/T/mariposa_spss32_t 
+                                              d6e3w3n/reliability_omega.sps     
  Missing Value Definition of Missing          User-defined missing values are   
  Handling                                     treated as missing.               
                Cases Used                     Statistics are based on all cases 
@@ -159,7 +162,7 @@ Notes
                                               /SUMMARY=TOTAL.                   
                                                                                 
                                                                                 
- Resources     Processor Time                 00:00:00.01                       
+ Resources     Processor Time                 00:00:00.02                       
                Elapsed Time                   00:00:00.00                       
 
 Case Processing Summary

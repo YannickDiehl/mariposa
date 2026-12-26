@@ -3,7 +3,7 @@
 Explore
 Notes
 
- Output Created                               25-DEC-2026 21:34:48              
+ Output Created                               26-DEC-2026 10:32:03              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -26,7 +26,7 @@ Notes
                                                /STATISTICS NONE                 
                                                /NOTOTAL.                        
                                                                                 
- Resources     Processor Time                 00:00:01.47                       
+ Resources     Processor Time                 00:00:01.25                       
                Elapsed Time                   00:00:01.00                       
 
 Case Processing Summary
@@ -54,7 +54,7 @@ a Lilliefors Significance Correction
 Explore
 Notes
 
- Output Created                               25-DEC-2026 21:34:49              
+ Output Created                               26-DEC-2026 10:32:04              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -78,7 +78,7 @@ Notes
                                                /NOTOTAL.                        
                                                                                 
                                                                                 
- Resources     Processor Time                 00:00:00.95                       
+ Resources     Processor Time                 00:00:00.79                       
                Elapsed Time                   00:00:01.00                       
 
 Gender

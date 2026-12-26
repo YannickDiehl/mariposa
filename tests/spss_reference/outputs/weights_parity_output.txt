@@ -3,7 +3,7 @@
 Descriptives
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:31:59              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -43,7 +43,7 @@ Descriptive Statistics
 Frequencies
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:31:59              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -86,7 +86,7 @@ Statistics
 Frequencies
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:31:59              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -127,7 +127,7 @@ Highest educational attainment
 Descriptives
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:31:59              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -172,7 +172,7 @@ Descriptive Statistics
 Crosstabs
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:31:59              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -266,7 +266,7 @@ b Not assuming the null hypothesis.
 Crosstabs
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:31:59              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -288,7 +288,7 @@ Notes
                                                /CELLS=COUNT ROW COLUMN TOTAL 
                                                /STATISTICS=CHISQ PHI  /COUNT ASIS. 
                                                                    
- Resources     Processor Time                 00:00:00.02                       
+ Resources     Processor Time                 00:00:00.03                       
                Elapsed Time                   00:00:00.00                       
                Dimensions Requested           2                                 
                Cells Available                524245                            
@@ -351,7 +351,7 @@ Symmetric Measures
 Crosstabs
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:31:59              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -432,7 +432,7 @@ Symmetric Measures
 Crosstabs
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:31:59              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -470,7 +470,7 @@ Notes
                                               ================================= 
                                               ===========.  
  Resources     Processor Time                 00:00:00.02                       
-               Elapsed Time                   00:00:00.00                       
+               Elapsed Time                   00:00:01.00                       
                Dimensions Requested           2                                 
                Cells Available                524245                            
 
@@ -522,7 +522,7 @@ Symmetric Measures
 NPar Tests
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -569,7 +569,7 @@ a Grouping Variable: Gender
 NPar Tests
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -619,7 +619,7 @@ b Grouping Variable: Highest educational attainment
 NPar Tests
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -672,7 +672,7 @@ b Based on positive ranks.
 NPar Tests
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -719,7 +719,7 @@ a Friedman Test
 NPar Tests
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -757,7 +757,7 @@ Binomial Test
 NPar Tests
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -807,7 +807,7 @@ a 0 cells (.0%) have expected frequencies less than 5. The minimum expected cell
 NPar Tests
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -869,7 +869,7 @@ b Continuity Corrected
 Oneway
 Notes
 
- Output Created                               25-DEC-2026 21:34:45              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -892,8 +892,8 @@ Notes
                                                /POSTHOC=TUKEY ALPHA(0.05)  
                                                                            
                                               /MISSING ANALYSIS.           
- Resources     Processor Time                 00:00:00.04                       
-               Elapsed Time                   00:00:01.00                       
+ Resources     Processor Time                 00:00:00.05                       
+               Elapsed Time                   00:00:00.00                       
 
 Descriptives
  Life satisfaction (1=dissatisfied, 5=satisfied) 
@@ -990,7 +990,7 @@ b The group sizes are unequal. The harmonic mean of the group sizes is used. Typ
 T-Test
 Notes
 
- Output Created                               25-DEC-2026 21:34:46              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -1067,7 +1067,7 @@ Homogeneity of Variance Test
 Univariate Analysis of Variance
 Notes
 
- Output Created                               25-DEC-2026 21:34:46              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -1148,7 +1148,7 @@ a R Squared = .001 (Adjusted R Squared = .000)
 Univariate Analysis of Variance
 Notes
 
- Output Created                               25-DEC-2026 21:34:46              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -1245,7 +1245,7 @@ a R Squared = .391 (Adjusted R Squared = .389)
 Univariate Analysis of Variance
 Notes
 
- Output Created                               25-DEC-2026 21:34:46              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -1268,7 +1268,7 @@ Notes
                                               WITH(age=MEAN)             
                                                /CRITERIA=ALPHA(.05)      
                                                /DESIGN=age education.    
- Resources     Processor Time                 00:00:00.04                       
+ Resources     Processor Time                 00:00:00.05                       
                Elapsed Time                   00:00:00.00                       
 
 Between-Subjects Factors
@@ -1351,7 +1351,7 @@ a Covariates appearing in the model are evaluated at the following values: Age i
 Univariate Analysis of Variance
 Notes
 
- Output Created                               25-DEC-2026 21:34:46              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -1375,7 +1375,7 @@ Notes
                                                /CRITERIA=ALPHA(.05)  
                                                /DESIGN=gender region 
                                               gender*region.         
- Resources     Processor Time                 00:00:00.03                       
+ Resources     Processor Time                 00:00:00.04                       
                Elapsed Time                   00:00:00.00                       
 
 Between-Subjects Factors
@@ -1433,7 +1433,7 @@ a R Squared = .000 (Adjusted R Squared = .000)
 Univariate Analysis of Variance
 Notes
 
- Output Created                               25-DEC-2026 21:34:46              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -1466,7 +1466,7 @@ Notes
                                               ================================= 
                                               ================================= 
                                               ===========.                   
- Resources     Processor Time                 00:00:00.04                       
+ Resources     Processor Time                 00:00:00.05                       
                Elapsed Time                   00:00:00.00                       
 
 Between-Subjects Factors
@@ -1549,7 +1549,7 @@ a Covariates appearing in the model are evaluated at the following values: Age i
 Regression
 Notes
 
- Output Created                                   25-DEC-2026 21:34:46          
+ Output Created                                   26-DEC-2026 10:32:00          
  Comments                                                                       
  Input         Data                               /Users/yannickdiehl/Documents 
                                                   /SoftwareProjekte/RPakete/mar 
@@ -1631,7 +1631,7 @@ a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
 Logistic Regression
 Notes
 
- Output Created                                      25-DEC-2026 21:34:46       
+ Output Created                                      26-DEC-2026 10:32:00       
  Comments                                                                       
  Input                  Data                         /Users/yannickdiehl/Docume 
                                                      nts/SoftwareProjekte/RPake 
@@ -1659,7 +1659,7 @@ Notes
                                                      POUT(.10) ITERATE(20)      
                                                      CUT(.5).                   
                                                                                 
- Resources              Processor Time               00:00:00.04                
+ Resources              Processor Time               00:00:00.05                
                         Elapsed Time                 00:00:00.00                
 
 Case Processing Summary
@@ -1765,7 +1765,7 @@ a Variable(s) entered on step 1: Age in years, Monthly household income (EUR).
 Logistic Regression
 Notes
 
- Output Created                                      25-DEC-2026 21:34:46       
+ Output Created                                      26-DEC-2026 10:32:00       
  Comments                                                                       
  Input                  Data                         /Users/yannickdiehl/Docume 
                                                      nts/SoftwareProjekte/RPake 
@@ -1792,7 +1792,7 @@ Notes
                                                      POUT(.10) ITERATE(20)      
                                                      CUT(.5).                   
                                                                                 
- Resources              Processor Time               00:00:00.04                
+ Resources              Processor Time               00:00:00.05                
                         Elapsed Time                 00:00:00.00                
 
 Case Processing Summary
@@ -1891,7 +1891,7 @@ a Variable(s) entered on step 1: Female (0=Male, 1=Female), east.
 Logistic Regression
 Notes
 
- Output Created                                      25-DEC-2026 21:34:46       
+ Output Created                                      26-DEC-2026 10:32:00       
  Comments                                                                       
  Input                  Data                         /Users/yannickdiehl/Docume 
                                                      nts/SoftwareProjekte/RPake 
@@ -1918,7 +1918,7 @@ Notes
                                                      POUT(.10) ITERATE(20)      
                                                      CUT(.5).                   
                                                                                 
- Resources              Processor Time               00:00:00.03                
+ Resources              Processor Time               00:00:00.05                
                         Elapsed Time                 00:00:00.00                
 
 Case Processing Summary
@@ -2017,7 +2017,7 @@ a Variable(s) entered on step 1: Female (0=Male, 1=Female), east.
 Correlations
 Notes
 
- Output Created                               25-DEC-2026 21:34:46              
+ Output Created                               26-DEC-2026 10:32:00              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -2069,7 +2069,7 @@ Correlations
 Nonparametric Correlations
 Notes
 
- Output Created                               25-DEC-2026 21:34:46              
+ Output Created                               26-DEC-2026 10:32:01              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -2101,7 +2101,7 @@ Notes
                                               ================================= 
                                               ================================= 
                                               ===========.         
- Resources     Processor Time                 00:00:00.21                       
+ Resources     Processor Time                 00:00:00.19                       
                Elapsed Time                   00:00:00.00                       
                Number of Cases Allowed        524288 cases(a)                   
 a Based on availability of workspace memory
@@ -2150,7 +2150,7 @@ Correlations
 Multiple Response
 Notes
 
- Output Created                               25-DEC-2026 21:34:46              
+ Output Created                               26-DEC-2026 10:32:01              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -2200,7 +2200,7 @@ a Dichotomy group tabulated at value 1.
 Reliability
 Notes
 
- Output Created                               25-DEC-2026 21:34:46              
+ Output Created                               26-DEC-2026 10:32:01              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -2211,10 +2211,10 @@ Notes
                                               (0.35-3.05)                       
                Split File                     <none>                            
                N of Rows in Working Data File 2500                              
-               Matrix Input                   /Users/yannickdiehl/Documents/Sof 
-                                              twareProjekte/RPakete/mariposa/.c 
-                                              laude/spss-syntax-0.7.4-reference 
-                                              s.sps                             
+               Matrix Input                   /var/folders/z_/ls6tht4n6dg0qklg6 
+                                              yxj6lqr0000gn/T/mariposa_spss32_t 
+                                              d6e3w3n/spss32_pending_references 
+                                              .sps                              
  Missing Value Definition of Missing          User-defined missing values are   
  Handling                                     treated as missing.               
                Cases Used                     Statistics are based on all cases 

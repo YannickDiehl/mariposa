@@ -1,11 +1,11 @@
 ﻿Notes
 
- Output Created                               25-DEC-2026 21:54:19              
+ Output Created                               26-DEC-2026 10:13:01              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
-                                              sts/spss_reference/data/audit/pct 
-                                              _agg.csv                          
+                                              sts/testthat/fixtures/spss/audit/ 
+                                              pct_agg.csv                       
                Filter                         <none>                            
                Weight                         w                                 
                Split File                     <none>                            
@@ -19,7 +19,7 @@
                                               50 75 /STATISTICS=MEDIAN.         
                                                                                 
  Resources     Processor Time                 00:00:00.01                       
-               Elapsed Time                   00:00:00.00                       
+               Elapsed Time                   00:00:01.00                       
 
 Statistics
  x 
@@ -33,12 +33,12 @@ Statistics
 
 Notes
 
- Output Created                               25-DEC-2026 21:54:19              
+ Output Created                               26-DEC-2026 10:13:02              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
-                                              sts/spss_reference/data/audit/pct 
-                                              _agg.csv                          
+                                              sts/testthat/fixtures/spss/audit/ 
+                                              pct_agg.csv                       
                Filter                         <none>                            
                Weight                         w                                 
                Split File                     <none>                            
@@ -73,12 +73,12 @@ Percentiles
 
 Notes
 
- Output Created                               25-DEC-2026 21:54:19              
+ Output Created                               26-DEC-2026 10:13:02              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
-                                              sts/spss_reference/data/audit/pct 
-                                              _two.csv                          
+                                              sts/testthat/fixtures/spss/audit/ 
+                                              pct_two.csv                       
                Filter                         <none>                            
                Weight                         w                                 
                Split File                     <none>                            
@@ -106,12 +106,12 @@ Statistics
 
 Notes
 
- Output Created                               25-DEC-2026 21:54:19              
+ Output Created                               26-DEC-2026 10:13:02              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
-                                              sts/spss_reference/data/audit/pct 
-                                              _mix.csv                          
+                                              sts/testthat/fixtures/spss/audit/ 
+                                              pct_mix.csv                       
                Filter                         <none>                            
                Weight                         w                                 
                Split File                     <none>                            
@@ -141,12 +141,12 @@ Statistics
 
 Notes
 
- Output Created                               25-DEC-2026 21:54:19              
+ Output Created                               26-DEC-2026 10:13:02              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
-                                              sts/spss_reference/data/audit/pct 
-                                              _mix.csv                          
+                                              sts/testthat/fixtures/spss/audit/ 
+                                              pct_mix.csv                       
                Filter                         <none>                            
                Weight                         wf                                
                Split File                     <none>                            
@@ -176,7 +176,7 @@ Statistics
 
 Notes
 
- Output Created                               25-DEC-2026 21:54:19              
+ Output Created                               26-DEC-2026 10:13:02              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -194,7 +194,7 @@ Notes
                                               /FORMAT=NOTABLE /PERCENTILES=25   
                                               50 75 /STATISTICS=MEDIAN.         
                                                                                 
- Resources     Processor Time                 00:00:00.01                       
+ Resources     Processor Time                 00:00:00.02                       
                Elapsed Time                   00:00:00.00                       
 
 Statistics
@@ -228,12 +228,12 @@ Statistics
 
 Notes
 
- Output Created                               25-DEC-2026 21:54:20              
+ Output Created                               26-DEC-2026 10:13:02              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
-                                              sts/spss_reference/data/audit/tuk 
-                                              ey2f.csv                          
+                                              sts/testthat/fixtures/spss/audit/ 
+                                              tukey2f.csv                       
                Filter                         <none>                            
                Weight                         <none>                            
                Split File                     <none>                            
@@ -248,7 +248,7 @@ Notes
                                               B(TUKEY) /DESIGN=A B A*B.         
                                                                                 
                                                                                 
- Resources     Processor Time                 00:00:00.03                       
+ Resources     Processor Time                 00:00:00.04                       
                Elapsed Time                   00:00:00.00                       
 
 Between-Subjects Factors
@@ -307,7 +307,7 @@ b Alpha = .050.
 
 Notes
 
- Output Created                               25-DEC-2026 21:54:20              
+ Output Created                               26-DEC-2026 10:13:02              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -330,7 +330,7 @@ Notes
                                               education*gender.                 
                                                                                 
                                                                                 
- Resources     Processor Time                 00:00:00.03                       
+ Resources     Processor Time                 00:00:00.05                       
                Elapsed Time                   00:00:00.00                       
 
 Between-Subjects Factors
@@ -408,12 +408,12 @@ c Alpha = .050.
 
 Notes
 
- Output Created                               25-DEC-2026 21:54:20              
+ Output Created                               26-DEC-2026 10:13:02              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
-                                              sts/spss_reference/data/audit/lev 
-                                              ene_med.csv                       
+                                              sts/testthat/fixtures/spss/audit/ 
+                                              levene_med.csv                    
                Filter                         <none>                            
                Weight                         w                                 
                Split File                     <none>                            
@@ -427,7 +427,7 @@ Notes
  Syntax                                       ONEWAY y BY g                     
                                               /STATISTICS=HOMOGENEITY.          
                                                                                 
- Resources     Processor Time                 00:00:00.01                       
+ Resources     Processor Time                 00:00:00.02                       
                Elapsed Time                   00:00:00.00                       
 
 Tests of Homogeneity of Variances
@@ -450,12 +450,12 @@ a Confidence Interval: 95%
 
 Notes
 
- Output Created                               25-DEC-2026 21:54:20              
+ Output Created                               26-DEC-2026 10:13:02              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
-                                              sts/spss_reference/data/audit/lev 
-                                              ene_med.csv                       
+                                              sts/testthat/fixtures/spss/audit/ 
+                                              levene_med.csv                    
                Filter                         <none>                            
                Weight                         w                                 
                Split File                     <none>                            
@@ -471,8 +471,8 @@ Notes
                                               /PLOT=SPREADLEVEL(1)              
                                               /STATISTICS=NONE.                 
                                                                                 
- Resources     Processor Time                 00:00:00.47                       
-               Elapsed Time                   00:00:00.00                       
+ Resources     Processor Time                 00:00:01.64                       
+               Elapsed Time                   00:00:01.00                       
 
 Test of Homogeneity of Variance
 
@@ -485,11 +485,11 @@ a Confidence Interval: 95%
 
 Notes
 
- Output Created                           25-DEC-2026 21:54:20                  
+ Output Created                           26-DEC-2026 10:13:03                  
  Comments                                                                       
  Input     Data                           /Users/yannickdiehl/Documents/Softwar 
-                                          eProjekte/RPakete/mariposa/tests/spss 
-                                          _reference/data/audit/mw_small.csv    
+                                          eProjekte/RPakete/mariposa/tests/test 
+                                          that/fixtures/spss/audit/mw_small.csv 
            Filter                         <none>                                
            Weight                         <none>                                
            Split File                     <none>                                
@@ -527,11 +527,12 @@ b Not corrected for ties.
 
 Notes
 
- Output Created                           25-DEC-2026 21:54:20                  
+ Output Created                           26-DEC-2026 10:13:03                  
  Comments                                                                       
  Input     Data                           /Users/yannickdiehl/Documents/Softwar 
-                                          eProjekte/RPakete/mariposa/tests/spss 
-                                          _reference/data/audit/wil_small.csv   
+                                          eProjekte/RPakete/mariposa/tests/test 
+                                          that/fixtures/spss/audit/wil_small.cs 
+                                          v                                     
            Filter                         <none>                                
            Weight                         <none>                                
            Split File                     <none>                                
@@ -540,10 +541,10 @@ Notes
                                           (PAIRED) /METHOD=EXACT TIMER(5).      
                                                                                 
                                                                                 
- Resources Processor Time                 00:00:00.01                           
+ Resources Processor Time                 00:00:00.02                           
            Elapsed Time                   00:00:00.00                           
            Number of Cases Allowed(a)     449389                                
-           Time for Exact Statistics      0:00:00.01                            
+           Time for Exact Statistics      0:00:00.00                            
 a Based on availability of workspace memory.
 
 Ranks
@@ -570,7 +571,7 @@ b Based on negative ranks.
 
 Notes
 
- Output Created                                   25-DEC-2026 21:54:20          
+ Output Created                                   26-DEC-2026 10:13:03          
  Comments                                                                       
  Input         Data                               /Users/yannickdiehl/Documents 
                                                   /SoftwareProjekte/RPakete/mar 
@@ -589,7 +590,7 @@ Notes
                                                   /DEPENDENT=life_satisfaction  
                                                   /METHOD=ENTER age income.     
                                                                                 
- Resources     Processor Time                     00:00:00.02                   
+ Resources     Processor Time                     00:00:00.03                   
                Elapsed Time                       00:00:00.00                   
                Memory Required                    3456 bytes                    
                Additional Memory Required for     0 bytes                       
@@ -635,7 +636,7 @@ b Linear Regression through the Origin
 
 Notes
 
- Output Created                                   25-DEC-2026 21:54:20          
+ Output Created                                   26-DEC-2026 10:13:03          
  Comments                                                                       
  Input         Data                               /Users/yannickdiehl/Documents 
                                                   /SoftwareProjekte/RPakete/mar 
@@ -700,7 +701,7 @@ b Linear Regression through the Origin
 
 Notes
 
- Output Created                                   25-DEC-2026 21:54:20          
+ Output Created                                   26-DEC-2026 10:13:03          
  Comments                                                                       
  Input         Data                               /Users/yannickdiehl/Documents 
                                                   /SoftwareProjekte/RPakete/mar 
@@ -766,7 +767,7 @@ b Linear Regression through the Origin
 
 Notes
 
- Output Created                           25-DEC-2026 21:54:20                  
+ Output Created                           26-DEC-2026 10:13:03                  
  Comments                                                                       
  Input     Data                           /Users/yannickdiehl/Documents/Softwar 
                                           eProjekte/RPakete/mariposa/tests/spss 
@@ -803,7 +804,7 @@ a 0 cells (.0%) have expected frequencies less than 5. The minimum expected cell
 
 Notes
 
- Output Created                           25-DEC-2026 21:54:20                  
+ Output Created                           26-DEC-2026 10:13:03                  
  Comments                                                                       
  Input     Data                           /Users/yannickdiehl/Documents/Softwar 
                                           eProjekte/RPakete/mariposa/tests/spss 
@@ -839,7 +840,7 @@ a 0 cells (.0%) have expected frequencies less than 5. The minimum expected cell
 
 Notes
 
- Output Created                               25-DEC-2026 21:54:21              
+ Output Created                               26-DEC-2026 10:13:03              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -908,7 +909,7 @@ a The denominator used in estimating the effect sizes. \nCohen's d uses the pool
 
 Notes
 
- Output Created                           25-DEC-2026 21:54:21         
+ Output Created                           26-DEC-2026 10:13:03         
  Comments                                                              
  Input     Filter                         <none>                       
            Weight                         w                            

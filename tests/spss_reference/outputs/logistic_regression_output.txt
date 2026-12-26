@@ -7,7 +7,7 @@ Logistic Regression: high_satisfaction ~ age (unweighted, ungrouped)
 Logistic Regression
 Notes
 
- Output Created                                      25-DEC-2026 21:34:47       
+ Output Created                                      26-DEC-2026 10:32:02       
  Comments                                                                       
  Input                  Data                         /Users/yannickdiehl/Docume 
                                                      nts/SoftwareProjekte/RPake 
@@ -35,7 +35,7 @@ Notes
                                                      CUT(.5).                   
                                                                                 
                                                                                 
- Resources              Processor Time               00:00:00.04                
+ Resources              Processor Time               00:00:00.05                
                         Elapsed Time                 00:00:00.00                
 
 Case Processing Summary
@@ -140,7 +140,7 @@ Logistic Regression: high_satisfaction ~ trust items (unweighted, ungrouped)
 Logistic Regression
 Notes
 
- Output Created                                      25-DEC-2026 21:34:47       
+ Output Created                                      26-DEC-2026 10:32:02       
  Comments                                                                       
  Input                  Data                         /Users/yannickdiehl/Docume 
                                                      nts/SoftwareProjekte/RPake 
@@ -170,7 +170,7 @@ Notes
                                                      CUT(.5).                   
                                                                                 
                                                                                 
- Resources              Processor Time               00:00:00.04                
+ Resources              Processor Time               00:00:00.05                
                         Elapsed Time                 00:00:00.00                
 
 Case Processing Summary
@@ -282,7 +282,7 @@ Logistic Regression: high_satisfaction ~ 4 predictors (unweighted, ungrouped)
 Logistic Regression
 Notes
 
- Output Created                                      25-DEC-2026 21:34:47       
+ Output Created                                      26-DEC-2026 10:32:02       
  Comments                                                                       
  Input                  Data                         /Users/yannickdiehl/Docume 
                                                      nts/SoftwareProjekte/RPake 
@@ -312,7 +312,7 @@ Notes
                                                      CUT(.5).                   
                                                                                 
                                                                                 
- Resources              Processor Time               00:00:00.05                
+ Resources              Processor Time               00:00:00.06                
                         Elapsed Time                 00:00:00.00                
 
 Case Processing Summary
@@ -428,7 +428,7 @@ Logistic Regression: female ~ age + income + education (unweighted, ungrouped)
 Logistic Regression
 Notes
 
- Output Created                                       25-DEC-2026 21:34:47      
+ Output Created                                       26-DEC-2026 10:32:02      
  Comments                                                                       
  Input                  Data                          /Users/yannickdiehl/Docum 
                                                       ents/SoftwareProjekte/RPa 
@@ -463,7 +463,7 @@ Notes
                                                       ========================= 
                                                       ========================= 
                                                       =.                      
- Resources              Processor Time                00:00:00.04               
+ Resources              Processor Time                00:00:00.05               
                         Elapsed Time                  00:00:00.00               
 
 Case Processing Summary
@@ -572,7 +572,7 @@ Logistic Regression: high_satisfaction ~ age (weighted, ungrouped)
 Logistic Regression
 Notes
 
- Output Created                                      25-DEC-2026 21:34:47       
+ Output Created                                      26-DEC-2026 10:32:02       
  Comments                                                                       
  Input                  Data                         /Users/yannickdiehl/Docume 
                                                      nts/SoftwareProjekte/RPake 
@@ -600,7 +600,7 @@ Notes
                                                      CUT(.5).                   
                                                                                 
                                                                                 
- Resources              Processor Time               00:00:00.04                
+ Resources              Processor Time               00:00:00.06                
                         Elapsed Time                 00:00:00.00                
 
 Case Processing Summary
@@ -705,7 +705,7 @@ Logistic Regression: high_satisfaction ~ trust items (weighted, ungrouped)
 Logistic Regression
 Notes
 
- Output Created                                      25-DEC-2026 21:34:48       
+ Output Created                                      26-DEC-2026 10:32:02       
  Comments                                                                       
  Input                  Data                         /Users/yannickdiehl/Docume 
                                                      nts/SoftwareProjekte/RPake 
@@ -735,7 +735,7 @@ Notes
                                                      CUT(.5).                   
                                                                                 
                                                                                 
- Resources              Processor Time               00:00:00.04                
+ Resources              Processor Time               00:00:00.06                
                         Elapsed Time                 00:00:00.00                
 
 Case Processing Summary
@@ -847,7 +847,7 @@ Logistic Regression: high_satisfaction ~ 4 predictors (weighted, ungrouped)
 Logistic Regression
 Notes
 
- Output Created                                      25-DEC-2026 21:34:48       
+ Output Created                                      26-DEC-2026 10:32:02       
  Comments                                                                       
  Input                  Data                         /Users/yannickdiehl/Docume 
                                                      nts/SoftwareProjekte/RPake 
@@ -877,7 +877,7 @@ Notes
                                                      CUT(.5).                   
                                                                                 
                                                                                 
- Resources              Processor Time               00:00:00.04                
+ Resources              Processor Time               00:00:00.06                
                         Elapsed Time                 00:00:00.00                
 
 Case Processing Summary
@@ -995,7 +995,7 @@ Logistic Regression: high_satisfaction ~ age (unweighted, grouped by region)
 Logistic Regression
 Notes
 
- Output Created                                      25-DEC-2026 21:34:48       
+ Output Created                                      26-DEC-2026 10:32:02       
  Comments                                                                       
  Input                  Data                         /Users/yannickdiehl/Docume 
                                                      nts/SoftwareProjekte/RPake 
@@ -1023,7 +1023,7 @@ Notes
                                                      CUT(.5).                   
                                                                                 
                                                                                 
- Resources              Processor Time               00:00:00.06                
+ Resources              Processor Time               00:00:00.08                
                         Elapsed Time                 00:00:00.00                
 
 Case Processing Summary
@@ -1165,7 +1165,7 @@ Logistic Regression: high_satisfaction ~ trust items (unweighted, grouped by reg
 Logistic Regression
 Notes
 
- Output Created                                       25-DEC-2026 21:34:48      
+ Output Created                                       26-DEC-2026 10:32:02      
  Comments                                                                       
  Input                  Data                          /Users/yannickdiehl/Docum 
                                                       ents/SoftwareProjekte/RPa 
@@ -1203,8 +1203,8 @@ Notes
                                                       ========================= 
                                                       ========================= 
                                                       =.                      
- Resources              Processor Time                00:00:00.06               
-                        Elapsed Time                  00:00:00.00               
+ Resources              Processor Time                00:00:00.09               
+                        Elapsed Time                  00:00:01.00               
 
 Case Processing Summary
 
@@ -1383,7 +1383,7 @@ Logistic Regression: high_satisfaction ~ age (weighted, grouped by region)
 Logistic Regression
 Notes
 
- Output Created                                      25-DEC-2026 21:34:48       
+ Output Created                                      26-DEC-2026 10:32:03       
  Comments                                                                       
  Input                  Data                         /Users/yannickdiehl/Docume 
                                                      nts/SoftwareProjekte/RPake 
@@ -1411,7 +1411,7 @@ Notes
                                                      CUT(.5).                   
                                                                                 
                                                                                 
- Resources              Processor Time               00:00:00.06                
+ Resources              Processor Time               00:00:00.08                
                         Elapsed Time                 00:00:00.00                
 
 Case Processing Summary
@@ -1553,7 +1553,7 @@ Logistic Regression: high_satisfaction ~ trust items (weighted, grouped by regio
 Logistic Regression
 Notes
 
- Output Created                                      25-DEC-2026 21:34:48       
+ Output Created                                      26-DEC-2026 10:32:03       
  Comments                                                                       
  Input                  Data                         /Users/yannickdiehl/Docume 
                                                      nts/SoftwareProjekte/RPake 
@@ -1583,7 +1583,7 @@ Notes
                                                      CUT(.5).                   
                                                                                 
                                                                                 
- Resources              Processor Time               00:00:00.06                
+ Resources              Processor Time               00:00:00.08                
                         Elapsed Time                 00:00:00.00                
 
 Case Processing Summary

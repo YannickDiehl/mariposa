@@ -3,7 +3,7 @@
 Multiple Response
 Notes
 
- Output Created                               25-DEC-2026 21:34:51              
+ Output Created                               26-DEC-2026 10:32:05              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -50,7 +50,7 @@ a Dichotomy group tabulated at value 1.
 Multiple Response
 Notes
 
- Output Created                               25-DEC-2026 21:34:51              
+ Output Created                               26-DEC-2026 10:32:05              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -105,7 +105,7 @@ a Dichotomy group tabulated at value 1.
 Multiple Response
 Notes
 
- Output Created                               25-DEC-2026 21:34:51              
+ Output Created                               26-DEC-2026 10:32:05              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -126,7 +126,7 @@ Notes
                                                                                 
                                               /FREQUENCIES=$trust.              
                                                                                 
- Resources     Processor Time                 00:00:00.02                       
+ Resources     Processor Time                 00:00:00.01                       
                Elapsed Time                   00:00:00.00                       
 
 Case Summary(a)

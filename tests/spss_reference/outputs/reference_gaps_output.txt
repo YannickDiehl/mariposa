@@ -3,7 +3,7 @@
 Oneway
 Notes
 
- Output Created                               25-DEC-2026 21:34:47              
+ Output Created                               26-DEC-2026 10:32:01              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -26,7 +26,7 @@ Notes
                                                                                 
                                               /MISSING ANALYSIS.                
                                                                                 
- Resources     Processor Time                 00:00:00.02                       
+ Resources     Processor Time                 00:00:00.03                       
                Elapsed Time                   00:00:00.00                       
 
 Descriptives
@@ -79,7 +79,7 @@ b Asymptotically F distributed.
 T-Test
 Notes
 
- Output Created                               25-DEC-2026 21:34:47              
+ Output Created                               26-DEC-2026 10:32:01              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -168,7 +168,7 @@ a The denominator used in estimating the effect sizes. \nCohen's d uses the pool
 Regression
 Notes
 
- Output Created                                   25-DEC-2026 21:34:47          
+ Output Created                                   26-DEC-2026 10:32:01          
  Comments                                                                       
  Input         Data                               /Users/yannickdiehl/Documents 
                                                   /SoftwareProjekte/RPakete/mar 
@@ -273,7 +273,7 @@ a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
 Crosstabs
 Notes
 
- Output Created                               25-DEC-2026 21:34:47              
+ Output Created                               26-DEC-2026 10:32:01              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -293,7 +293,7 @@ Notes
                                               region  
                                                /CELLS=COUNT EXPECTED ASRESID 
                                                /STATISTICS=CHISQ PHI.  
- Resources     Processor Time                 00:00:00.04                       
+ Resources     Processor Time                 00:00:00.02                       
                Elapsed Time                   00:00:00.00                       
                Dimensions Requested           2                                 
                Cells Available                524245                            
@@ -350,7 +350,7 @@ Symmetric Measures
 Frequencies
 Notes
 
- Output Created                               25-DEC-2026 21:34:47              
+ Output Created                               26-DEC-2026 10:32:01              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -368,7 +368,7 @@ Notes
                                               life_satisfaction.                
                                                                                 
                                                                                 
- Resources     Processor Time                 00:00:00.01                       
+ Resources     Processor Time                 00:00:00.02                       
                Elapsed Time                   00:00:00.00                       
 
 Statistics
@@ -406,7 +406,7 @@ Life satisfaction (1=dissatisfied, 5=satisfied)
 Crosstabs
 Notes
 
- Output Created                               25-DEC-2026 21:34:47              
+ Output Created                               26-DEC-2026 10:32:01              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -426,7 +426,7 @@ Notes
                                               region  
                                                /CELLS=COUNT EXPECTED ASRESID 
                                                /COUNT ROUND CELL.  
- Resources     Processor Time                 00:00:00.01                       
+ Resources     Processor Time                 00:00:00.02                       
                Elapsed Time                   00:00:00.00                       
                Dimensions Requested           2                                 
                Cells Available                524245                            
@@ -456,7 +456,7 @@ Gender * Region (East/West) Crosstabulation
 Regression
 Notes
 
- Output Created                                   25-DEC-2026 21:34:47          
+ Output Created                                   26-DEC-2026 10:32:01          
  Comments                                                                       
  Input         Data                               /Users/yannickdiehl/Documents 
                                                   /SoftwareProjekte/RPakete/mar 
@@ -542,7 +542,7 @@ a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
 Regression
 Notes
 
- Output Created                                   25-DEC-2026 21:34:47          
+ Output Created                                   26-DEC-2026 10:32:01          
  Comments                                                                       
  Input         Data                               /Users/yannickdiehl/Documents 
                                                   /SoftwareProjekte/RPakete/mar 
@@ -566,7 +566,7 @@ Notes
                                                   /METHOD=ENTER age income      
                                                   trust_government.             
                                                                                 
- Resources     Processor Time                     00:00:00.02                   
+ Resources     Processor Time                     00:00:00.03                   
                Elapsed Time                       00:00:00.00                   
                Memory Required                    4544 bytes                    
                Additional Memory Required for     0 bytes                       
@@ -643,7 +643,7 @@ a Dependent Variable: Life satisfaction (1=dissatisfied, 5=satisfied)
 Nonparametric Correlations
 Notes
 
- Output Created                               25-DEC-2026 21:34:47              
+ Output Created                               26-DEC-2026 10:32:01              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -698,7 +698,7 @@ Correlations
 NPar Tests
 Notes
 
- Output Created                               25-DEC-2026 21:34:47              
+ Output Created                               26-DEC-2026 10:32:01              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 

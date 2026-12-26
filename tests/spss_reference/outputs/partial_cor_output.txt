@@ -3,7 +3,7 @@
 Partial Corr
 Notes
 
- Output Created                               25-DEC-2026 21:34:50              
+ Output Created                               26-DEC-2026 10:32:05              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -70,7 +70,7 @@ a Cells contain zero-order (Pearson) correlations.
 Partial Corr
 Notes
 
- Output Created                               25-DEC-2026 21:34:50              
+ Output Created                               26-DEC-2026 10:32:05              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -97,7 +97,7 @@ Notes
                                               /MISSING=LISTWISE.                
                                                                                 
  Resources     Processor Time                 00:00:00.03                       
-               Elapsed Time                   00:00:01.00                       
+               Elapsed Time                   00:00:00.00                       
 
 Correlations
 
@@ -144,7 +144,7 @@ a Cells contain zero-order (Pearson) correlations.
 Partial Corr
 Notes
 
- Output Created                               25-DEC-2026 21:34:51              
+ Output Created                               26-DEC-2026 10:32:05              
  Comments                                                                       
  Input         Data                           /Users/yannickdiehl/Documents/Sof 
                                               twareProjekte/RPakete/mariposa/te 
@@ -167,7 +167,7 @@ Notes
                                                                                 
                                               /MISSING=LISTWISE.                
                                                                                 
- Resources     Processor Time                 00:00:00.01                       
+ Resources     Processor Time                 00:00:00.02                       
                Elapsed Time                   00:00:00.00                       
 
 Correlations
