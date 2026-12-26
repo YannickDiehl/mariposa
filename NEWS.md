@@ -69,6 +69,10 @@
   the asymptotic p is .050, the exact one .100.
 ## Bug fixes
 
+* Weighted counts in the tables of `describe()`, `frequency()` and the `w_*`
+  functions round half up, as SPSS displays them: a weighted N of 2.5 shows as
+  3, not 2.
+
 * `tukey_test()` and `scheffe_test()` after `factorial_anova()` use the error
   term of the full model, as SPSS UNIANOVA does: the Mean Square and degrees
   of freedom of Error. The unweighted Tukey test used a one-way ANOVA per

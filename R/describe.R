@@ -562,7 +562,7 @@ print.summary.describe <- function(x, ...) {
   cells <- lapply(names(df), function(nm) {
     v <- df[[nm]]
     if (nm %in% count_cols) {
-      ifelse(is.na(v), "", sprintf("%.0f", round(v)))
+      ifelse(is.na(v), "", sprintf("%.0f", floor(v + 0.5)))
     } else if (is.numeric(v)) {
       d <- if (!is.null(col_digits) && nm %in% names(col_digits)) col_digits[[nm]] else digits
       fmt_num(v, d)

@@ -144,3 +144,14 @@ test_that("Kruskal-Wallis, Dunn and pairwise Wilcoxon treat near-tied decimals a
   pw1 <- suppressWarnings(pairwise_wilcoxon(fr1))
   expect_equal(pw$results$z, pw1$results$z)
 })
+
+test_that("weighted counts in tables round half up, as SPSS displays them", {
+  d <- data.frame(x = c(1, 1, 2), w = c(1.25, 1.25, 2.5))
+  out <- capture.output(frequency(d, x, weights = w))
+  expect_true(any(grepl("^\\|\\s+1 \\| 3 \\|", out)))
+  expect_true(any(grepl("^\\|\\s+2 \\| 3 \\|", out)))
+
+  d2 <- data.frame(x = 1:10, w = rep(0.05, 10))
+  out2 <- capture.output(suppressWarnings(print(w_mean(d2, x, weights = w))))
+  expect_true(any(grepl("^\\s+x\\s+5\\.500\\s+1\\s+0", out2)))
+})
