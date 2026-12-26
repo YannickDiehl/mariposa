@@ -966,7 +966,7 @@ linear_regression <- function(data, formula = NULL,
       tibble::tibble(Variable = label,
                      Mean = .w_mean(x, weights_vec),
                      Std.Deviation = .w_sd(x, weights_vec),
-                     N = round(sum(weights_vec)))
+                     N = .round_count(sum(weights_vec)))
     } else {
       tibble::tibble(Variable = label, Mean = mean(x),
                      Std.Deviation = stats::sd(x), N = length(x))

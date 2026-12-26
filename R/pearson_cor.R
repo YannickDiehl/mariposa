@@ -242,7 +242,7 @@ pearson_cor <- function(data, ..., weights = NULL, conf.level = 0.95,
       correlation = NA_real_,
       p_value = NA_real_,
       conf_int = c(NA_real_, NA_real_),
-      n = if (!is.null(w)) round(n_eff) else n,
+      n = if (!is.null(w)) .round_count(n_eff) else n,
       df = NA_integer_
     ))
   }
@@ -291,7 +291,7 @@ pearson_cor <- function(data, ..., weights = NULL, conf.level = 0.95,
 
   # For weighted correlations, report sum of weights as N (SPSS compatibility)
   # For unweighted, report actual sample size
-  n_report <- if (!is.null(w)) round(n_eff) else n
+  n_report <- if (!is.null(w)) .round_count(n_eff) else n
 
   return(list(
     correlation = r,

@@ -155,3 +155,7 @@ test_that("weighted counts in tables round half up, as SPSS displays them", {
   out2 <- capture.output(suppressWarnings(print(w_mean(d2, x, weights = w))))
   expect_true(any(grepl("^\\s+x\\s+5\\.500\\s+1\\s+0", out2)))
 })
+
+test_that("a weighted N of exactly .5 rounds up on every platform", {
+  expect_equal(mariposa:::.round_count(c(3722.5, 3722.5 - 1e-12, 2.4, 0.5, 0)), c(3723, 3723, 2, 1, 0))
+})

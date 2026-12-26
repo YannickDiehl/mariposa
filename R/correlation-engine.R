@@ -173,7 +173,7 @@
         if (identical(d, "n")) {
           if (!is.null(weights_vec)) {
             valid_idx <- !is.na(group_data[[var_names[i]]]) & !is.na(weights_vec)
-            mats[[m]][i, i] <- round(sum(weights_vec[valid_idx]))
+            mats[[m]][i, i] <- .round_count(sum(weights_vec[valid_idx]))
           } else {
             mats[[m]][i, i] <- sum(!is.na(group_data[[var_names[i]]]))
           }

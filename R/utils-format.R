@@ -38,6 +38,20 @@ fmt_num <- function(x, digits = 3) {
   as.character(out)
 }
 
+#' Round a weighted count half up, as SPSS displays it
+#'
+#' R's round() rounds half to even and a sum of weights such as 3722.5 can
+#' land a hair below .5 on one platform and above it on another. SPSS shows
+#' a weighted N of 3722.5 as 3723; the small epsilon (as in fmt_num())
+#' removes the floating-point noise first.
+#'
+#' @param x Numeric vector of counts
+#' @return Numeric vector of whole numbers
+#' @noRd
+.round_count <- function(x) {
+  sign(x) * trunc(abs(x) + 0.5 + sqrt(.Machine$double.eps))
+}
+
 #' Width available for a printed table
 #'
 #' Tables print as one block like SPSS wherever that can be displayed:

@@ -1058,7 +1058,7 @@ print.summary.frequency <- function(x, ...) {
                              text_values = is_text,
                              width = .output_width()) {
   pct <- function(v) ifelse(is.na(v), "", formatC(v, format = "f", digits = digits))
-  cnt <- function(v) ifelse(is.na(v), "", sprintf("%.0f", floor(v + 0.5)))
+  cnt <- function(v) ifelse(is.na(v), "", sprintf("%.0f", .round_count(v)))
 
   # --- Split the rows: valid categories and missing categories -------------
   tagged <- "na_display_value" %in% names(results) &&

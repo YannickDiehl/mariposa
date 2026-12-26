@@ -750,7 +750,7 @@ print.oneway_anova <- function(x, digits = 3, ...) {
     stats <- results$group_stats[[i]]
     if (!is.null(stats)) {
       if (!is.null(stats[[1]]$weighted_n)) {
-        n_total <- round(sum(sapply(stats, function(s) s$weighted_n)))
+        n_total <- .round_count(sum(sapply(stats, function(s) s$weighted_n)))
       } else {
         n_total <- sum(sapply(stats, function(s) s$n))
       }

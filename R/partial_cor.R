@@ -217,7 +217,7 @@ partial_cor <- function(data, ..., controls, weights = NULL) {
 
   # Unrounded weighted N for df (Charter §5.1); rounded for display.
   n_eff <- if (!is.null(w)) sum(w) else nrow(data)
-  n_display <- if (!is.null(w)) round(n_eff) else nrow(data)
+  n_display <- if (!is.null(w)) .round_count(n_eff) else nrow(data)
 
   # Pearson correlation matrix over all variables, using the same pair
   # kernel as pearson_cor() (single home of the weighted formula).

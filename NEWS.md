@@ -69,9 +69,11 @@
   the asymptotic p is .050, the exact one .100.
 ## Bug fixes
 
-* Weighted counts in the tables of `describe()`, `frequency()` and the `w_*`
-  functions round half up, as SPSS displays them: a weighted N of 2.5 shows as
-  3, not 2.
+* Weighted counts round half up, as SPSS displays them: a weighted N of 2.5
+  shows as 3, not 2, on every platform. This affects the tables of
+  `describe()`, `frequency()` and the `w_*` functions and the N of
+  `pearson_cor()`, `partial_cor()`, `oneway_anova()` and the descriptive
+  statistics of `linear_regression()`.
 
 * `tukey_test()` and `scheffe_test()` after `factorial_anova()` use the error
   term of the full model, as SPSS UNIANOVA does: the Mean Square and degrees
