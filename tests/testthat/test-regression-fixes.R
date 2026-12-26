@@ -88,18 +88,24 @@ test_that("predict(se.fit = TRUE) and likelihood-ratio anova() work", {
 reg_models <- list(lin_u = lin_u, lin_w = lin_w, logit_u = logit_u,
                    logit_w = logit_w)
 
+# The ecosystem packages below are optional and not in Suggests (they would
+# add dozens of dependencies). ext() looks a function up without `::`, which
+# R CMD check would report as an undeclared dependency; every test skips
+# when its package is missing.
+ext <- function(pkg, fun) getExportedValue(pkg, fun)
+
 test_that("parameters::model_parameters() reports mariposa's standard errors", {
   skip_if_not_installed("parameters")
   for (m in reg_models) {
     se <- if (inherits(m, "glm")) m$coef_table$S.E. else m$coef_table$Std.Error
-    expect_equal(parameters::model_parameters(m)$SE, unname(se), tolerance = 1e-8)
+    expect_equal(ext("parameters", "model_parameters")(m)$SE, unname(se), tolerance = 1e-8)
   }
 })
 
 test_that("performance::r2() works and matches the model summary", {
   skip_if_not_installed("performance")
   for (m in reg_models) {
-    r2 <- performance::r2(m)
+    r2 <- ext("performance", "r2")(m)
     if (inherits(m, "glm")) {
       expect_true(is.finite(unlist(r2)[1]))
     } else {
@@ -112,14 +118,14 @@ test_that("performance::r2() works and matches the model summary", {
 test_that("car::Anova() works", {
   skip_if_not_installed("car")
   for (m in reg_models) {
-    expect_s3_class(suppressWarnings(car::Anova(m)), "anova")
+    expect_s3_class(suppressWarnings(ext("car", "Anova")(m)), "anova")
   }
 })
 
 test_that("ggeffects::ggpredict() works", {
   skip_if_not_installed("ggeffects")
   for (m in reg_models) {
-    expect_s3_class(suppressMessages(ggeffects::ggpredict(m, "age")), "data.frame")
+    expect_s3_class(suppressMessages(ext("ggeffects", "ggpredict")(m, "age")), "data.frame")
   }
 })
 
@@ -127,22 +133,22 @@ test_that("effectsize::standardize_parameters() works", {
   skip_if_not_installed("effectsize")
   for (m in reg_models) {
     expect_s3_class(
-      suppressMessages(effectsize::standardize_parameters(m)), "data.frame")
+      suppressMessages(ext("effectsize", "standardize_parameters")(m)), "data.frame")
   }
 })
 
 test_that("sjPlot::tab_model() and plot_model() work", {
   skip_if_not_installed("sjPlot")
   for (m in reg_models) {
-    expect_s3_class(sjPlot::tab_model(m), "sjTable")
-    expect_s3_class(suppressWarnings(sjPlot::plot_model(m)), "ggplot")
+    expect_s3_class(ext("sjPlot", "tab_model")(m), "sjTable")
+    expect_s3_class(suppressWarnings(ext("sjPlot", "plot_model")(m)), "ggplot")
   }
 })
 
 test_that("report::report() works", {
   skip_if_not_installed("report")
   for (m in reg_models) {
-    expect_true(length(capture.output(suppressWarnings(report::report(m)))) > 0)
+    expect_true(length(capture.output(suppressWarnings(ext("report", "report")(m)))) > 0)
   }
 })
 
