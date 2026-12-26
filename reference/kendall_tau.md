@@ -64,7 +64,8 @@ kendall_tau(
 
 - na.rm:
 
-  Deprecated. Use `use` instead.
+  Accepted as `TRUE` for consistency with the other functions: missing
+  values are always excluded, as `use` says. `FALSE` is an error.
 
 ## Value
 

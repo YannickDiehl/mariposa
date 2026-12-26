@@ -180,7 +180,6 @@ in government, media, and science).</p>
 <span><span class="co">#&gt;   Cronbach's Alpha:              0.047</span></span>
 <span><span class="co">#&gt;   Alpha (standardized):          0.048</span></span>
 <span><span class="co">#&gt;   McDonald's Omega:              0.047</span></span>
-<span><span class="co">#&gt;   Omega (standardized):          0.048</span></span>
 <span><span class="co">#&gt;   N of Items:                    3</span></span>
 <span><span class="co">#&gt;   N (listwise):                  2135</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -211,8 +210,7 @@ in government, media, and science).</p>
 <span><span class="co">#&gt;   trust_media            6.245       2.467       0.020     0.040          </span></span>
 <span><span class="co">#&gt;   trust_science          5.051       2.723       0.025     0.027          </span></span>
 <span><span class="co">#&gt;   ------------------------------------------------------------------------</span></span>
-<span><span class="co">#&gt; Note: Omega if item deleted requires at least 4 items</span></span>
-<span><span class="co">#&gt; (a one-factor model on the remaining 2 items is not identified).</span></span></code></pre></div>
+<span><span class="co">#&gt; Note: Omega if item deleted requires at least 4 items.</span></span></code></pre></div>
 <p>The detailed output shows item-total correlations,
 alpha-if-item-deleted, and inter-item correlations — matching SPSS
 RELIABILITY.</p>
@@ -240,15 +238,16 @@ the scale.</p>
 <p>Alongside alpha, <code><a href="../reference/reliability.html">reliability()</a></code> reports
 <strong>McDonald’s Omega</strong>, a factor-model-based reliability
 coefficient. Alpha assumes all items measure the construct equally well;
-omega fits a one-factor model and lets each item carry its own loading,
-which usually makes it the more accurate estimate when item loadings
-differ. The same thresholds as for alpha are commonly applied. Omega
-needs at least 3 items (with 2 items it is reported as <code>NA</code>),
-and <strong>Omega if Item Deleted</strong> appears in the item-total
-table for scales of 4 or more items.</p>
-<p>Note: omega is not compared with SPSS output; see
-<code><a href="../articles/spss-compatibility.html">vignette("spss-compatibility")</a></code> for the status of each
-statistic.</p>
+omega lets each item carry its own loading on a common factor, which
+usually makes it the more accurate estimate when item loadings differ.
+The same thresholds as for alpha are commonly applied. As in SPSS
+(<code>RELIABILITY /MODEL=OMEGA</code>), omega needs at least 3 items
+(with 2 items it is reported as <code>NA</code>), and <strong>Omega if
+Item Deleted</strong> appears in the item-total table for scales of 4 or
+more items. When some items have negative or zero covariances, usually
+because an item worded in the opposite direction has not been
+reverse-coded, omega is not computed and <code><a href="../reference/reliability.html">reliability()</a></code> says
+so.</p>
 </div>
 <div class="section level3">
 <h3 id="with-survey-weights">With Survey Weights<a class="anchor" aria-label="anchor" href="#with-survey-weights"></a>
@@ -614,7 +613,6 @@ functions. For details on <code><a href="../reference/row_means.html">row_means(
 <span><span class="co">#&gt;   Cronbach's Alpha:              0.047</span></span>
 <span><span class="co">#&gt;   Alpha (standardized):          0.048</span></span>
 <span><span class="co">#&gt;   McDonald's Omega:              0.047</span></span>
-<span><span class="co">#&gt;   Omega (standardized):          0.048</span></span>
 <span><span class="co">#&gt;   N of Items:                    3</span></span>
 <span><span class="co">#&gt;   N (listwise):                  2135</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -645,8 +643,7 @@ functions. For details on <code><a href="../reference/row_means.html">row_means(
 <span><span class="co">#&gt;   trust_media            6.245       2.467       0.020     0.040          </span></span>
 <span><span class="co">#&gt;   trust_science          5.051       2.723       0.025     0.027          </span></span>
 <span><span class="co">#&gt;   ------------------------------------------------------------------------</span></span>
-<span><span class="co">#&gt; Note: Omega if item deleted requires at least 4 items</span></span>
-<span><span class="co">#&gt; (a one-factor model on the remaining 2 items is not identified).</span></span>
+<span><span class="co">#&gt; Note: Omega if item deleted requires at least 4 items.</span></span>
 <span></span>
 <span><span class="co"># 2. Explore factor structure</span></span>
 <span><span class="va">efa_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/efa.html">efa</a></span><span class="op">(</span><span class="va">survey_data</span>, <span class="va">trust_government</span>, <span class="va">trust_media</span>, <span class="va">trust_science</span><span class="op">)</span></span>

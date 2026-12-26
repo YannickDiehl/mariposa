@@ -94,7 +94,7 @@ alternative to the paired t-test.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">wilcoxon_test</span><span class="op">(</span><span class="va">data</span>, <span class="va">x</span>, <span class="va">y</span>, weights <span class="op">=</span> <span class="cn">NULL</span>, conf.level <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">wilcoxon_test</span><span class="op">(</span><span class="va">data</span>, <span class="va">x</span>, <span class="va">y</span>, weights <span class="op">=</span> <span class="cn">NULL</span>, conf.level <span class="op">=</span> <span class="fl">0.95</span>, exact <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -126,11 +126,19 @@ vector with one weight per row.</p></dd>
 <dd><p>Not used. Rank tests report no confidence interval (SPSS
 <code>NPAR TESTS</code> neither); kept for backward compatibility.</p></dd>
 
+
+<dt id="arg-exact">exact<a class="anchor" aria-label="anchor" href="#arg-exact"></a></dt>
+<dd><p>Also compute the exact test (SPSS <code>/METHOD=EXACT</code>)?
+Adds <code>p_exact_2sided</code>, <code>p_exact_1sided</code> and <code>p_point</code>
+(Default: FALSE). See "Exact p-values".</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>Test results showing whether the two measurements differ, including:</p><ul><li><p>Z statistic (standardized test statistic, normal approximation)</p></li>
 <li><p>P-value (is there a significant difference?)</p></li>
+<li><p>With <code>exact = TRUE</code>: <code>p_exact_2sided</code>, <code>p_exact_1sided</code>
+and <code>p_point</code> (point probability)</p></li>
 <li><p>Effect size r (how strong is the difference?)</p></li>
 <li><p>Rank statistics (negative ranks, positive ranks, ties)</p></li>
 </ul></div>
@@ -156,6 +164,25 @@ vector with one weight per row.</p></dd>
 is never positive; <code>z_based_on</code> ("negative ranks" or "positive
 ranks") names that sum, like SPSS's footnote. "Based on negative ranks"
 means that increases (y &gt; x) dominate.</p>
+</div>
+
+<div class="section">
+<h3 id="exact-p-values">Exact p-values<a class="anchor" aria-label="anchor" href="#exact-p-values"></a></h3>
+
+
+<p>The p-value in <code>p_value</code> uses the normal approximation, as SPSS's
+"Asymp. Sig.". <code>exact = TRUE</code> adds the exact test of SPSS
+<code>/METHOD=EXACT</code>: under the null hypothesis each nonzero difference
+is positive or negative with probability 1/2, which gives the exact
+distribution of the sum of positive ranks. Tied differences keep their
+midranks, so the p-values are exact also with ties; zero differences
+are left out, as in the asymptotic test. As in SPSS, the two-sided
+p-value is the probability of a rank sum at least as far from its
+expected value as the observed one, the one-sided p-value the
+probability in the direction of the observed sum and the point
+probability that of the observed sum itself. For large samples the
+computation is skipped with a warning; the asymptotic p-value is then
+accurate.</p>
 </div>
 
 <div class="section">

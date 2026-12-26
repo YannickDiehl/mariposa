@@ -142,6 +142,16 @@ columns that carry a bare <code>"labels"</code> attribute (without the
 </div>
 
 <div class="section">
+<h3 id="dates-and-times">Dates and Times<a class="anchor" aria-label="anchor" href="#dates-and-times"></a></h3>
+
+
+<p>SPSS files store date-times without a time zone. A date-time is written
+as the clock time it shows in its own time zone (12:00 in Europe/Berlin
+becomes 12:00), with a message; <code><a href="read_spss.html">read_spss()</a></code> returns the same clock time in
+UTC.</p>
+</div>
+
+<div class="section">
 <h3 id="when-to-use-this">When to Use This<a class="anchor" aria-label="anchor" href="#when-to-use-this"></a></h3>
 
 
@@ -179,8 +189,8 @@ columns that carry a bare <code>"labels"</code> attribute (without the
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">tmp</span>, <span class="va">tmp_z</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Wrote 16 variables (2500 obs.) to <span style="color: #0000BB;">file1907c2b49a5.sav</span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Wrote 16 variables (2500 obs.) to <span style="color: #0000BB;">file1907345276d1.zsav</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Wrote 16 variables (2500 obs.) to <span style="color: #0000BB;">file18685a265aa3.sav</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Wrote 16 variables (2500 obs.) to <span style="color: #0000BB;">file186877f0f7ae.zsav</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

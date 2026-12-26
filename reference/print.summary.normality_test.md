@@ -43,12 +43,13 @@ summary(result)
 #> Normality Tests Results
 #> -----------------------
 #> - Variables: age, income
+#> - Missing values: excluded listwise (cases valid on all variables)
 #> 
 #> Tests of Normality
 #>   ------------------------------------------
 #>   Variable     KS    df   KS p      W    W p
 #>   ------------------------------------------
-#>   age       0.028  2500  <.001  0.990  <.001
+#>   age       0.028  2186  <.001  0.990  <.001
 #>   income    0.079  2186  <.001  0.963  <.001
 #>   ------------------------------------------
 #> 

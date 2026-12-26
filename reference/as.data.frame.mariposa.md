@@ -233,9 +233,9 @@ as.data.frame(tt)
 #>   Variable group1 group2     t_stat       df   p_value  mean_diff     cohens_d
 #> 1      age   Male Female -0.2290591 2468.094 0.8188420 -0.1558687 -0.009179957
 #> 2   income   Male Female  0.6898740 2169.337 0.4903472 42.3196136  0.029532725
-#>       hedges_g glass_delta conf_int_lower conf_int_upper   n1   n2      mean1
-#> 1 -0.009177201 -0.00908362      -1.490227        1.17849 1194 1306   50.46817
-#> 2  0.029522583  0.02959312     -77.979492      162.61872 1046 1140 3776.00382
+#>       hedges_g  glass_delta conf_int_lower conf_int_upper   n1   n2      mean1
+#> 1 -0.009177201 -0.009270762      -1.490227        1.17849 1194 1306   50.46817
+#> 2  0.029522582  0.029477643     -77.979492      162.61872 1046 1140 3776.00382
 #>        mean2        sd1        sd2 is_weighted note
 #> 1   50.62404   17.15931   16.81293       FALSE <NA>
 #> 2 3733.68421 1430.04925 1435.65121       FALSE <NA>

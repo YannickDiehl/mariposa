@@ -172,17 +172,20 @@ correction and Shapiro-Wilk:</p>
 <span>  <span class="fu"><a href="../reference/normality_test.html">normality_test</a></span><span class="op">(</span><span class="va">age</span>, <span class="va">income</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Normality Tests: age, income [Grouped: gender]</span></span>
 <span><span class="co">#&gt; [gender = Male]</span></span>
-<span><span class="co">#&gt;   age: KS = 0.029, p = 0.018; Shapiro-Wilk W = 0.989, p &lt; 0.001 (n = 1194)</span></span>
+<span><span class="co">#&gt;   age: KS = 0.029, p = 0.034; Shapiro-Wilk W = 0.989, p &lt; 0.001 (n = 1046)</span></span>
 <span><span class="co">#&gt;   income: KS = 0.080, p &lt; 0.001; Shapiro-Wilk W = 0.960, p &lt; 0.001 (n = 1046)</span></span>
 <span><span class="co">#&gt; [gender = Female]</span></span>
-<span><span class="co">#&gt;   age: KS = 0.030, p = 0.007; Shapiro-Wilk W = 0.990, p &lt; 0.001 (n = 1306)</span></span>
+<span><span class="co">#&gt;   age: KS = 0.035, p = 0.003; Shapiro-Wilk W = 0.990, p &lt; 0.001 (n = 1140)</span></span>
 <span><span class="co">#&gt;   income: KS = 0.081, p &lt; 0.001; Shapiro-Wilk W = 0.965, p &lt; 0.001 (n = 1140)</span></span>
 <span><span class="co">#&gt; Use summary() for detailed output.</span></span></code></pre></div>
 <p>Run it grouped (as above) when you are about to compare groups: the
 assumption that matters is normality <em>within</em> each group. With
 large samples these tests flag even trivial deviations, so combine them
 with the skewness and kurtosis from <code><a href="../reference/describe.html">describe()</a></code> before
-switching to a non-parametric alternative.</p>
+switching to a non-parametric alternative. As in SPSS, all variables are
+tested on the cases that are valid on every one of them;
+<code>missing = "pairwise"</code> tests each variable on all of its own
+valid values.</p>
 </div>
 </div>
 <div class="section level2">
@@ -239,7 +242,7 @@ confidence intervals:</p>
 <span><span class="co">#&gt;   -----------------------------------------------------------------</span></span>
 <span><span class="co">#&gt;   Variable           Cohen's d  Hedges' g  Glass' Delta   Magnitude</span></span>
 <span><span class="co">#&gt;   -----------------------------------------------------------------</span></span>
-<span><span class="co">#&gt;   life_satisfaction     -0.043     -0.043        -0.043  negligible</span></span>
+<span><span class="co">#&gt;   life_satisfaction     -0.043     -0.043        -0.044  negligible</span></span>
 <span><span class="co">#&gt;   -----------------------------------------------------------------</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05</span></span>
@@ -247,7 +250,7 @@ confidence intervals:</p>
 <span><span class="co">#&gt; Effect Size Interpretation:</span></span>
 <span><span class="co">#&gt; - Cohen's d: pooled standard deviation (classic)</span></span>
 <span><span class="co">#&gt; - Hedges' g: bias-corrected Cohen's d (preferred)</span></span>
-<span><span class="co">#&gt; - Glass' Delta: control group standard deviation only</span></span>
+<span><span class="co">#&gt; - Glass' Delta: standard deviation of the second (control) group only</span></span>
 <span><span class="co">#&gt; - Small effect: |effect| ~ 0.2</span></span>
 <span><span class="co">#&gt; - Medium effect: |effect| ~ 0.5</span></span>
 <span><span class="co">#&gt; - Large effect: |effect| ~ 0.8</span></span></code></pre></div>
@@ -361,28 +364,28 @@ the ANOVA output.</p>
 <p>Test the effects of two or more factors and their interactions:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/factorial_anova.html">factorial_anova</a></span><span class="op">(</span>dv <span class="op">=</span> <span class="va">income</span>, between <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">gender</span>, <span class="va">education</span><span class="op">)</span>,</span>
-<span>                  weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Factorial ANOVA (2-Way): income by gender, education [Weighted], N = 2186</span></span>
-<span><span class="co">#&gt;   gender:           F(1, 2178) = 0.115, p = 0.735, eta2p = 0.000</span></span>
-<span><span class="co">#&gt;   education:        F(3, 2178) = 455.835, p &lt; 0.001 ***, eta2p = 0.386</span></span>
-<span><span class="co">#&gt;   gender:education: F(3, 2178) = 0.300, p = 0.825, eta2p = 0.000</span></span>
+<span>  <span class="fu"><a href="../reference/factorial_anova.html">factorial_anova</a></span><span class="op">(</span>dv <span class="op">=</span> <span class="va">income</span>, between <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">gender</span>, <span class="va">education</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Factorial ANOVA (2-Way): income by gender, education, N = 2186</span></span>
+<span><span class="co">#&gt;   gender:           F(1, 2178) = 0.098, p = 0.755, eta2p = 0.000</span></span>
+<span><span class="co">#&gt;   education:        F(3, 2178) = 463.521, p &lt; 0.001 ***, eta2p = 0.390</span></span>
+<span><span class="co">#&gt;   gender:education: F(3, 2178) = 0.399, p = 0.754, eta2p = 0.001</span></span>
 <span><span class="co">#&gt; Use summary() for detailed output.</span></span></code></pre></div>
-<p>The output uses Type III sums of squares and reports partial <span class="math inline">\eta^2</span> for each effect. Weighted analysis
-uses WLS estimation, matching SPSS UNIANOVA.</p>
+<p>The output uses Type III sums of squares and reports partial <span class="math inline">\eta^2</span> for each effect. With
+<code>weights</code>, each case weight is rounded to a whole number and
+counted as a frequency, as SPSS UNIANOVA does under
+<code>WEIGHT BY</code>. Design weights close to 1 therefore give the
+unweighted result (see <code><a href="../articles/survey-weights.html">vignette("survey-weights")</a></code>).</p>
 <p>For the full output with descriptive statistics per cell:</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/factorial_anova.html">factorial_anova</a></span><span class="op">(</span>dv <span class="op">=</span> <span class="va">life_satisfaction</span>, between <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">gender</span>, <span class="va">region</span><span class="op">)</span>,</span>
-<span>                  weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/factorial_anova.html">factorial_anova</a></span><span class="op">(</span>dv <span class="op">=</span> <span class="va">life_satisfaction</span>, between <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">gender</span>, <span class="va">region</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Weighted Factorial ANOVA (2-Way ANOVA) Results</span></span>
-<span><span class="co">#&gt; ----------------------------------------------</span></span>
+<span><span class="co">#&gt; Factorial ANOVA (2-Way ANOVA) Results</span></span>
+<span><span class="co">#&gt; -------------------------------------</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; - Dependent variable: life_satisfaction</span></span>
 <span><span class="co">#&gt; - Factors: gender x region</span></span>
 <span><span class="co">#&gt; - Sum of squares: Type III</span></span>
-<span><span class="co">#&gt; - Weights variable: sampling_weight</span></span>
 <span><span class="co">#&gt; - N (complete cases): 2421</span></span>
 <span><span class="co">#&gt; - Missing: 79</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -390,14 +393,14 @@ uses WLS estimation, matching SPSS UNIANOVA.</p>
 <span><span class="co">#&gt;   -------------------------------------------------------------------------------------------------------</span></span>
 <span><span class="co">#&gt;   Source           Type III Sum of Squares    df  Mean Square          F    Sig  Partial Eta Squared     </span></span>
 <span><span class="co">#&gt;   -------------------------------------------------------------------------------------------------------</span></span>
-<span><span class="co">#&gt;   Corrected Model                    3.714     3        1.238      0.927   .427                0.001     </span></span>
-<span><span class="co">#&gt;   Intercept                      20468.612     1    20468.612  15319.285  &lt;.001                0.864  ***</span></span>
-<span><span class="co">#&gt;   gender                             0.010     1        0.010      0.008   .930                0.000     </span></span>
-<span><span class="co">#&gt;   region                             0.001     1        0.001      0.001   .979                0.000     </span></span>
-<span><span class="co">#&gt;   gender * region                    2.194     1        2.194      1.642   .200                0.001     </span></span>
-<span><span class="co">#&gt;   Error                           3229.435  2417        1.336                                            </span></span>
-<span><span class="co">#&gt;   Total                          35249.294  2421                                                         </span></span>
-<span><span class="co">#&gt;   Corrected Total                 3233.149  2420                                                         </span></span>
+<span><span class="co">#&gt;   Corrected Model                    3.311     3        1.104      0.830   .477                0.001     </span></span>
+<span><span class="co">#&gt;   Intercept                      19718.320     1    19718.320  14828.083  &lt;.001                0.860  ***</span></span>
+<span><span class="co">#&gt;   gender                             0.006     1        0.006      0.005   .946                0.000     </span></span>
+<span><span class="co">#&gt;   region                             0.025     1        0.025      0.019   .891                0.000     </span></span>
+<span><span class="co">#&gt;   gender * region                    1.893     1        1.893      1.424   .233                0.001     </span></span>
+<span><span class="co">#&gt;   Error                           3214.116  2417        1.330                                            </span></span>
+<span><span class="co">#&gt;   Total                          35088.000  2421                                                         </span></span>
+<span><span class="co">#&gt;   Corrected Total                 3217.428  2420                                                         </span></span>
 <span><span class="co">#&gt;   -------------------------------------------------------------------------------------------------------</span></span>
 <span><span class="co">#&gt; R Squared = 0.001 (Adjusted R Squared = 0.000)</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -405,15 +408,14 @@ uses WLS estimation, matching SPSS UNIANOVA.</p>
 <span><span class="co">#&gt;   -------------------------------------------</span></span>
 <span><span class="co">#&gt;   gender  region   Mean  Std. Deviation     N</span></span>
 <span><span class="co">#&gt;   -------------------------------------------</span></span>
-<span><span class="co">#&gt;   Male    East    3.659           1.238   228</span></span>
-<span><span class="co">#&gt;   Male    West    3.583           1.147   921</span></span>
-<span><span class="co">#&gt;   Female  East    3.589           1.230   237</span></span>
-<span><span class="co">#&gt;   Female  West    3.663           1.128  1035</span></span>
+<span><span class="co">#&gt;   Male    East    3.654           1.209   228</span></span>
+<span><span class="co">#&gt;   Male    West    3.591           1.154   921</span></span>
+<span><span class="co">#&gt;   Female  East    3.586           1.206   237</span></span>
+<span><span class="co">#&gt;   Female  West    3.666           1.127  1035</span></span>
 <span><span class="co">#&gt;   -------------------------------------------</span></span>
-<span><span class="co">#&gt; Note: Means and SDs are weighted (WLS)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Levene's Test of Equality of Error Variances</span></span>
-<span><span class="co">#&gt;   F(3, 2417) = 2.470, p = 0.060</span></span>
+<span><span class="co">#&gt;   F(3, 2417) = 1.586, p = 0.191</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05</span></span></code></pre></div>
 </div>
@@ -423,11 +425,10 @@ uses WLS estimation, matching SPSS UNIANOVA.</p>
 <p>Compare groups while controlling for a covariate:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/ancova.html">ancova</a></span><span class="op">(</span>dv <span class="op">=</span> <span class="va">income</span>, between <span class="op">=</span> <span class="va">education</span>, covariate <span class="op">=</span> <span class="va">age</span>,</span>
-<span>         weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span>
-<span><span class="co">#&gt; ANCOVA: income by education, covariate: age [Weighted], N = 2186</span></span>
-<span><span class="co">#&gt;   age (covariate): F(1, 2181) = 0.019, p = 0.889, eta2p = 0.000</span></span>
-<span><span class="co">#&gt;   education:       F(3, 2181) = 458.943, p &lt; 0.001 ***, eta2p = 0.387</span></span>
+<span>  <span class="fu"><a href="../reference/ancova.html">ancova</a></span><span class="op">(</span>dv <span class="op">=</span> <span class="va">income</span>, between <span class="op">=</span> <span class="va">education</span>, covariate <span class="op">=</span> <span class="va">age</span><span class="op">)</span></span>
+<span><span class="co">#&gt; ANCOVA: income by education, covariate: age, N = 2186</span></span>
+<span><span class="co">#&gt;   age (covariate): F(1, 2181) = 0.030, p = 0.862, eta2p = 0.000</span></span>
+<span><span class="co">#&gt;   education:       F(3, 2181) = 466.246, p &lt; 0.001 ***, eta2p = 0.391</span></span>
 <span><span class="co">#&gt; Use summary() for detailed output.</span></span></code></pre></div>
 <p>The output includes the covariate effect, the adjusted factor effect,
 and estimated marginal means (group means adjusted for the

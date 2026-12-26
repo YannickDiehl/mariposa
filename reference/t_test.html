@@ -166,7 +166,7 @@ Use <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">su
 <li><p>|d| &gt; 0.8: Large difference</p></li>
 </ul></li>
 <li><p><strong>Hedges' g</strong>: Corrected for small samples</p></li>
-<li><p><strong>Glass' Delta</strong>: Uses control group SD only</p></li>
+<li><p><strong>Glass' Delta</strong>: Uses the SD of the second (control) group only</p></li>
 </ul><p><strong>Confidence Interval</strong>: Range where the true difference likely falls</p><ul><li><p>If it includes 0, groups may not differ</p></li>
 <li><p>Width indicates precision (narrower = more precise)</p></li>
 </ul></div>
@@ -367,7 +367,7 @@ different population variances are involved. Biometrika, 34(1-2), 28-35.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Variable           Cohen's d  Hedges' g  Glass' Delta   Magnitude</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction     -0.041     -0.041        -0.041  negligible</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction     -0.041     -0.041        -0.042  negligible</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05</span>
@@ -375,7 +375,7 @@ different population variances are involved. Biometrika, 34(1-2), 28-35.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Effect Size Interpretation:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Cohen's d: pooled standard deviation (classic)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Hedges' g: bias-corrected Cohen's d (preferred)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> - Glass' Delta: control group standard deviation only</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> - Glass' Delta: standard deviation of the second (control) group only</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Small effect: |effect| ~ 0.2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Medium effect: |effect| ~ 0.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Large effect: |effect| ~ 0.8</span>

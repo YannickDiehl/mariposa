@@ -70,8 +70,8 @@ levene_test(x, ..., group, weights = NULL, center = c("mean", "median"))
 
 - center:
 
-  How to measure center: `"mean"` (default) or `"median"` (more robust).
-  For
+  How to measure center: `"mean"` (default) or `"median"` (more robust;
+  with weights, the weighted median of each group, as in SPSS). For
   [`ancova()`](https://YannickDiehl.github.io/mariposa/reference/ancova.md)
   results only `"mean"` is available: as in SPSS UNIANOVA, the test is
   computed on the absolute residuals of the ANCOVA model (covariates and

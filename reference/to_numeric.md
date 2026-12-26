@@ -66,7 +66,7 @@ returns a numeric vector.
 
 ## Details
 
-This function handles four input types:
+This function handles five input types:
 
 1.  **Factors from
     [`to_label()`](https://YannickDiehl.github.io/mariposa/reference/to_label.md)**:
@@ -84,7 +84,12 @@ This function handles four input types:
 
 4.  **haven_labelled**: Extracts the underlying numeric vector,
     stripping the labelled class. Missing-value types of imported data
-    (tagged NAs) become plain `NA`.
+    (tagged NAs) and SPSS user-missing codes of a `haven_labelled_spss`
+    vector become plain `NA`.
+
+5.  **Character**: numbers stored as text are converted. Text that is
+    not a number (e.g. `"1,5"` with a decimal comma) becomes `NA` with a
+    warning that names the values.
 
 ## See also
 

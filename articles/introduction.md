@@ -14,24 +14,26 @@ the entire workflow — from importing SPSS, Stata, SAS, and Excel files
 through label management, recoding, and standardization to statistical
 analysis with survey weights and publication-ready output.
 
-Statistical results are checked against reference output of SPSS v29, so
-researchers migrating from SPSS get the numbers they know;
+Statistical results are checked against reference output of IBM SPSS
+Statistics 32, so researchers migrating from SPSS get the numbers they
+know;
 [`vignette("spss-compatibility")`](https://YannickDiehl.github.io/mariposa/articles/spss-compatibility.md)
 shows the status of every function.
 
 ### Key Features
 
-- **76 functions** across 15 categories
+- **81 functions** across 15 categories
 - **Full data pipeline**: import → labels → transformation → analysis →
   export
-- **Survey weights** built into every function
+- **Survey weights** in every analysis function that SPSS can weight
 - **Tidyverse integration**: pipes (`%>%`),
   [`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html),
   tidyselect
 - **Two-level output**: compact
   [`print()`](https://rdrr.io/r/base/print.html) and detailed
   [`summary()`](https://rdrr.io/r/base/summary.html)
-- **SPSS-validated**: 4,986+ tests ensure results match SPSS v29
+- **SPSS-validated**: about 20,000 values compared with IBM SPSS
+  Statistics 32
 
 ## The Example Dataset
 
@@ -318,7 +320,7 @@ summary(result)
 #>   -----------------------------------------------------------------
 #>   Variable           Cohen's d  Hedges' g  Glass' Delta   Magnitude
 #>   -----------------------------------------------------------------
-#>   life_satisfaction     -0.043     -0.043        -0.043  negligible
+#>   life_satisfaction     -0.043     -0.043        -0.044  negligible
 #>   -----------------------------------------------------------------
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
@@ -326,7 +328,7 @@ summary(result)
 #> Effect Size Interpretation:
 #> - Cohen's d: pooled standard deviation (classic)
 #> - Hedges' g: bias-corrected Cohen's d (preferred)
-#> - Glass' Delta: control group standard deviation only
+#> - Glass' Delta: standard deviation of the second (control) group only
 #> - Small effect: |effect| ~ 0.2
 #> - Medium effect: |effect| ~ 0.5
 #> - Large effect: |effect| ~ 0.8

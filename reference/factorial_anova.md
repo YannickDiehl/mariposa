@@ -47,7 +47,9 @@ factorial_anova(data, dv, between, weights = NULL, ss_type = 3)
 
   Optional survey weights for population-representative results. Give a
   column name (unquoted or as a string), an expression such as
-  `sampling_weight * 2`, or a numeric vector with one weight per row.
+  `sampling_weight * 2`, or a numeric vector with one weight per row. As
+  in SPSS UNIANOVA under `WEIGHT BY`, each case weight is rounded to a
+  whole number and counted as a frequency (see Details).
 
 - ss_type:
 
@@ -64,7 +66,8 @@ An object of class `"factorial_anova"` containing:
 
 - descriptives:
 
-  Tibble with cell means, SDs, and Ns for each factor combination
+  Tibble with cell means, SDs, and Ns for each factor combination (with
+  weights: weighted means and SDs, N = sum of the rounded weights)
 
 - levene_test:
 
@@ -76,7 +79,8 @@ An object of class `"factorial_anova"` containing:
 
 - model:
 
-  The underlying model object for S3 dispatch
+  The underlying `lm` model (with weights: fitted with the rounded case
+  weights)
 
 - call_info:
 
@@ -124,6 +128,15 @@ another?
 
 - 0.14 or greater: Large
 
+### Weights
+
+SPSS UNIANOVA rounds each case weight to a whole number and counts the
+case that many times; `factorial_anova()` does the same. The sample size
+N is the sum of the rounded weights, the error degrees of freedom are N
+minus the number of model parameters, and cases whose weight rounds to 0
+are left out. Design weights close to 1 all round to 1 and then have no
+effect: the result is the unweighted one, and a warning says so.
+
 ### Type III Sum of Squares
 
 Type III SS tests each effect after adjusting for all other effects.
@@ -151,7 +164,8 @@ If the ANOVA is significant:
 
 2.  Use
     [`tukey_test()`](https://YannickDiehl.github.io/mariposa/reference/tukey_test.md)
-    for post-hoc comparisons on main effects
+    for post-hoc comparisons on main effects (factors with three or more
+    levels)
 
 3.  Examine cell means to interpret interaction patterns
 
@@ -214,15 +228,19 @@ survey_data %>%
 #>   gender:education: F(3, 2178) = 0.399, p = 0.754, eta2p = 0.001
 #> Use summary() for detailed output.
 
-# Two-way ANOVA with weights
+# Two-way ANOVA with weights (rounded to whole numbers as in SPSS;
+# sampling_weight rounds to 1, so a warning says they have no effect)
 survey_data %>%
   factorial_anova(dv = life_satisfaction, between = c(gender, region),
                   weights = sampling_weight)
-#> Factorial ANOVA (2-Way): life_satisfaction by gender, region [Weighted],
-#>   N = 2421
-#>   gender:        F(1, 2417) = 0.008, p = 0.930, eta2p = 0.000
-#>   region:        F(1, 2417) = 0.001, p = 0.979, eta2p = 0.000
-#>   gender:region: F(1, 2417) = 1.642, p = 0.200, eta2p = 0.001
+#> Warning: The weights have no effect: all weights of `sampling_weight` round to 1.
+#> ℹ As in SPSS, this procedure rounds each case weight to a whole number, so the
+#>   result is the unweighted one.
+#> Factorial ANOVA (2-Way): life_satisfaction by gender, region
+#>   [Unweighted: all weights round to 1], N = 2421
+#>   gender:        F(1, 2417) = 0.005, p = 0.946, eta2p = 0.000
+#>   region:        F(1, 2417) = 0.019, p = 0.891, eta2p = 0.000
+#>   gender:region: F(1, 2417) = 1.424, p = 0.233, eta2p = 0.001
 #> Use summary() for detailed output.
 
 # Separate ANOVA for each region
@@ -258,8 +276,9 @@ result <- survey_data %>%
   factorial_anova(dv = income, between = c(gender, education))
 result %>% tukey_test()
 #> Tukey HSD Post-Hoc Test by gender x education
-#>   gender: 1 comparison, 0 significant (p < .05)
 #>   education: 6 comparisons, 6 significant (p < .05)
+#>   No post-hoc test for gender: fewer than three groups
+#>     (the F test of the factor compares the two means).
 #> Use summary() for the full comparison table.
 result %>% levene_test()
 #> Levene's Test: income by gender * education

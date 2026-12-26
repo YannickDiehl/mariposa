@@ -76,18 +76,12 @@ summary(result)                          # all sections
 #> Note: Gamma is shown for two ordinal variables (ordered factor or numeric) only.
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
-summary(result, cross_tabulation = FALSE) # hide crosstab
+summary(result, observed = FALSE) # hide the observed counts
 #> 
 #> Chi-Squared Test of Independence
 #> --------------------------------
 #> 
 #> - Variables: gender x education
-#> 
-#> Observed Frequencies:
-#>         education
-#> gender   Basic Secondary Intermediate Secondary Academic Secondary University
-#>   Male               401                    289                320        184
-#>   Female             440                    340                311        215
 #> 
 #> Expected Frequencies:
 #>         education

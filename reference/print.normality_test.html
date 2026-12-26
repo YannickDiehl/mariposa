@@ -95,7 +95,7 @@ show these lines under a <code>[group]</code> line for every group.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="normality_test.html">normality_test</a></span><span class="op">(</span><span class="va">survey_data</span>, <span class="va">age</span>, <span class="va">income</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">result</span>              <span class="co"># compact overview</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Normality Tests: age, income</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age: KS = 0.028, p &lt; 0.001; Shapiro-Wilk W = 0.990, p &lt; 0.001 (n = 2500)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age: KS = 0.028, p &lt; 0.001; Shapiro-Wilk W = 0.990, p &lt; 0.001 (n = 2186)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   income: KS = 0.079, p &lt; 0.001; Shapiro-Wilk W = 0.963, p &lt; 0.001 (n = 2186)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span>     <span class="co"># full detailed output</span></span></span>
@@ -103,12 +103,13 @@ show these lines under a <code>[group]</code> line for every group.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Normality Tests Results</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -----------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Variables: age, income</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> - Missing values: excluded listwise (cases valid on all variables)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Tests of Normality</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Variable     KS    df   KS p      W    W p</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age       0.028  2500  &lt;.001  0.990  &lt;.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age       0.028  2186  &lt;.001  0.990  &lt;.001</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   income    0.079  2186  &lt;.001  0.963  &lt;.001</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>

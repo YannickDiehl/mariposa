@@ -81,8 +81,9 @@ data frame, the modified data frame (invisibly).
 - **mad**: Uses the Median Absolute Deviation instead of SD. Robust
   against outliers.
 
-- **gmd**: Uses Gini's Mean Difference — a robust spread measure based
-  on all pairwise absolute differences.
+- **gmd**: Uses Gini's Mean Difference — a robust spread measure: the
+  mean absolute difference between two different observations,
+  \\\sum\_{i \ne j} \|x_i - x_j\| / (n(n-1))\\.
 
 ### Weighted Standardization
 

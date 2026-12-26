@@ -154,10 +154,12 @@ percentiles, calculated using cumulative weights (see <code><a href="w_quantile.
 <h3 id="method">Method<a class="anchor" aria-label="anchor" href="#method"></a></h3>
 
 
-<p>Unweighted values use quantile Type 6 (SPSS HAVERAGE). Weighted values
-apply the HAVERAGE position to the cumulative weights with linear
-interpolation. Both reproduce SPSS FREQUENCIES (with and without
-<code>WEIGHT BY</code>); see <code><a href="../articles/spss-compatibility.html">vignette("spss-compatibility")</a></code>.</p>
+<p>Unweighted values use quantile Type 6 (SPSS HAVERAGE), except that, as
+in SPSS, a percentile whose position (n + 1) p reaches n has no value
+(<code>NA</code>). Weighted values
+use the SPSS rule for frequency weights (see <code><a href="w_quantile.html">w_quantile</a></code>).
+Both reproduce SPSS FREQUENCIES (with and without <code>WEIGHT BY</code>); see
+<code><a href="../articles/spss-compatibility.html">vignette("spss-compatibility")</a></code>.</p>
 </div>
 
 <p>Other weighted_statistics:

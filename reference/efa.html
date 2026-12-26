@@ -122,7 +122,9 @@ slightly from <code><a href="https://rdrr.io/r/stats/varimax.html" class="extern
 Component Analysis) or <code>"ml"</code> (Maximum Likelihood, enables
 goodness-of-fit testing, assumes multivariate normality). ML uses
 SPSS's starting values, bounds a Heywood variable's communality at
-.999 as SPSS does and keeps SPSS's factor order.</p></dd>
+.999 as SPSS does and keeps SPSS's factor order. A warning names the
+variables whose communality reached this bound (a Heywood case: the
+solution should be interpreted with caution).</p></dd>
 
 
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
@@ -133,8 +135,14 @@ as <code>sampling_weight * 2</code>, or a numeric vector with one weight per row
 
 <dt id="arg-use">use<a class="anchor" aria-label="anchor" href="#arg-use"></a></dt>
 <dd><p>How to handle missing data for correlation computation:
-<code>"pairwise"</code> (default, matches SPSS) or <code>"complete"</code> (listwise;
-<code>"listwise"</code> is accepted as an alias).</p></dd>
+<code>"pairwise"</code> (default; each correlation uses all cases valid on
+both items, SPSS <code>/MISSING PAIRWISE</code>) or <code>"complete"</code> (only
+cases valid on all items, SPSS <code>/MISSING LISTWISE</code>;
+<code>"listwise"</code> is accepted as an alias). Note that SPSS FACTOR
+excludes cases listwise unless <code>/MISSING PAIRWISE</code> is given: use
+<code>use = "complete"</code> to reproduce a FACTOR run without a
+<code>/MISSING</code> subcommand. Without missing values both give the same
+result.</p></dd>
 
 
 <dt id="arg-sort">sort<a class="anchor" aria-label="anchor" href="#arg-sort"></a></dt>

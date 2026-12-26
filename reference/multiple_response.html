@@ -147,15 +147,16 @@ combination) with:</p><dl><dt>Option</dt>
 <dd><p>Share of all mentions — sums to 100%</p></dd>
 
 <dt>pct_cases</dt>
-<dd><p>Share of valid cases mentioning the option — can
-sum above 100%</p></dd>
+<dd><p>Share of valid cases (respondents with at least one
+mention) mentioning the option — can sum above 100%</p></dd>
 
 
 </dl><p>With <code>by</code>, <code>$by_results</code> additionally holds the long-form
 crosstab (columns <code>by_level</code>, <code>Option</code>, <code>Label</code>,
 <code>n</code>, <code>pct_cases</code>). <code>$n_cases</code> is the number of valid
-cases (at least one non-missing indicator), <code>$n_responses</code> the
-total number of mentions.</p>
+cases (at least one mention), <code>$n_missing</code> the number of the
+other cases and <code>$n_responses</code> the total number of mentions
+(sums of weights when weighted).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -176,10 +177,11 @@ this option?" — usually the number reports need. It sums above
 
 
 <p>Following SPSS MULT RESPONSE, a case is <strong>valid</strong> if it has at
-least one non-missing indicator in the set; cases missing on
-<em>all</em> indicators are excluded and reported as missing. Within a
-valid case, missing indicators simply contribute no mention. With
-<code>by</code>, cases missing on the <code>by</code> variable are excluded too.</p>
+least one mention, i.e. at least one indicator equal to <code>counted</code>.
+Cases without any mention, including cases missing on all indicators,
+are reported as missing and are not part of the percent-of-cases base.
+With <code>by</code>, cases missing on the <code>by</code> variable are excluded
+too.</p>
 </div>
 
 <div class="section">
@@ -191,9 +193,8 @@ weights; displayed Ns are rounded. With
 <code>weights == 1</code> the weighted table reduces exactly to the
 unweighted one. Only dichotomy sets (indicator + <code>counted</code>
 value) are supported; SPSS's category-range sets are not.</p>
-<p>The counts and percentages are checked by direct computation from the
-indicator matrix and are not compared with SPSS output (see the
-SPSS compatibility vignette).</p>
+<p>Counts and percentages reproduce SPSS <code>MULT RESPONSE</code> output,
+weighted and unweighted (see the SPSS compatibility vignette).</p>
 </div>
 
     </div>
@@ -235,14 +236,14 @@ SPSS compatibility vignette).</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Option   Responses n  Responses %  % of Cases</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gov              583         23.0        23.3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   media            470         18.6        18.8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   science         1479         58.4        59.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gov              583         23.0        31.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   media            470         18.6        25.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   science         1479         58.4        79.2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Total           2532        100.0       101.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total           2532        100.0       135.6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Valid cases: 2500 | Total responses: 2532 | Excluded (all missing): 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   % of Cases can sum above 100% (multiple mentions per case).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Valid cases: 1867 | Missing: 633 | Total responses: 2532</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Valid cases have at least one mention; % of Cases can sum above 100%.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Crossed against gender, with weights</span></span></span>
 <span class="r-in"><span><span class="fu">multiple_response</span><span class="op">(</span><span class="va">trust</span>, <span class="va">gov</span>, <span class="va">media</span>, <span class="va">science</span>,</span></span>
@@ -259,24 +260,24 @@ SPSS compatibility vignette).</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Option   Responses n  Responses %  % of Cases</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gov              586         22.9        23.3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   media            477         18.7        18.9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   science         1490         58.4        59.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gov              586         22.9        31.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   media            477         18.7        25.4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   science         1490         58.4        79.3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Total           2553        100.0       101.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total           2553        100.0       135.9</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Valid cases: 2516 | Total responses: 2553 | Excluded (all missing): 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   % of Cases can sum above 100% (multiple mentions per case).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Valid cases: 1879 | Missing: 638 | Total responses: 2553</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Valid cases have at least one mention; % of Cases can sum above 100%.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Crosstab: set BY gender (% of cases per column)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Option                Male       Female         Total</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gov            280 (23.4%)  306 (23.2%)   586 (23.3%)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   media          214 (17.9%)  262 (19.8%)   477 (18.9%)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   science        694 (58.1%)  797 (60.3%)  1490 (59.2%)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gov            280 (32.0%)  306 (30.5%)   586 (31.2%)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   media          214 (24.5%)  262 (26.1%)   477 (25.4%)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   science        694 (79.4%)  797 (79.3%)  1490 (79.3%)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Total (cases)         1195         1321          2516</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total (cases)          874         1005          1879</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   -----------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Percentages and totals are based on cases (respondents).</span>
 <span class="r-in"><span></span></span>
@@ -293,14 +294,14 @@ SPSS compatibility vignette).</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Option   Responses n  Responses %  % of Cases</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gov              583         23.0        23.3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   media            470         18.6        18.8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   science         1479         58.4        59.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gov              583         23.0        31.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   media            470         18.6        25.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   science         1479         58.4        79.2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Total           2532        100.0       101.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total           2532        100.0       135.6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Valid cases: 2500 | Total responses: 2532 | Excluded (all missing): 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   % of Cases can sum above 100% (multiple mentions per case).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Valid cases: 1867 | Missing: 633 | Total responses: 2532</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Valid cases have at least one mention; % of Cases can sum above 100%.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span>     <span class="co"># same tables, with section toggles</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Multiple Response Results</span>
@@ -312,14 +313,14 @@ SPSS compatibility vignette).</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Option   Responses n  Responses %  % of Cases</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gov              583         23.0        23.3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   media            470         18.6        18.8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   science         1479         58.4        59.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gov              583         23.0        31.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   media            470         18.6        25.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   science         1479         58.4        79.2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Total           2532        100.0       101.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Total           2532        100.0       135.6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Valid cases: 2500 | Total responses: 2532 | Excluded (all missing): 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   % of Cases can sum above 100% (multiple mentions per case).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Valid cases: 1867 | Missing: 633 | Total responses: 2532</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Valid cases have at least one mention; % of Cases can sum above 100%.</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

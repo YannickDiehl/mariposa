@@ -88,6 +88,16 @@ the levels 1, 2, 3. The attribute survives dplyr verbs
 but, like the variable label, is dropped by base subsetting (`x[i]`) and
 no longer applies once the levels are renamed or extended.
 
+SPSS user-missing codes of a `haven_labelled_spss` vector (from
+`haven::read_sav(user_na = TRUE)`) are missing values, as in
+[`read_spss()`](https://YannickDiehl.github.io/mariposa/reference/read_spss.md):
+they become `NA`, or levels named by their label with `drop_na = FALSE`.
+
+String variables with value labels (SPSS string variables read with
+[`read_spss()`](https://YannickDiehl.github.io/mariposa/reference/read_spss.md))
+are converted the same way: their text codes are replaced by the labels
+and user-missing strings become `NA`.
+
 ### When to Use This
 
 Use `to_label()` when you:

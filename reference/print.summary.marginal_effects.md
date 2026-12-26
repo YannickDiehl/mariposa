@@ -51,7 +51,7 @@ summary(marginal_effects(model))
 #>   Term         AME        SE       z      p  95% CI Lower  95% CI Upper     
 #>   --------------------------------------------------------------------------
 #>   age     2.41e-04     0.001   0.417   .677        -0.001         0.001     
-#>   income  1.43e-04  6.51e-06  22.019  <.001      1.31e-04      1.56e-04  ***
+#>   income  1.43e-04  6.52e-06  22.016  <.001      1.31e-04      1.56e-04  ***
 #>   --------------------------------------------------------------------------
 #> 
 #> Factor rows show the average discrete change vs. the reference level.

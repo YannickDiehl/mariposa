@@ -2,6 +2,72 @@
 
 ## mariposa 0.7.6 (development)
 
+### Breaking changes
+
+- Weighted
+  [`mcnemar_test()`](https://YannickDiehl.github.io/mariposa/reference/mcnemar_test.md)
+  rounds each case weight to a whole number and counts the case that
+  many times, as SPSS `NPAR TESTS /MCNEMAR` does and as the other
+  non-parametric tests of mariposa already do. It rounded the weighted
+  cell totals instead (the rule of `CROSSTABS`), which gave different
+  counts and a different chi-square. Design weights close to 1 often all
+  round to 1. The result then equals the unweighted test, which a
+  warning and the output say:
+
+  ``` r
+
+  mcnemar_test(data, trust_gov_high, trust_media_high, weights = sampling_weight)
+  # 0.7.5: McNemar Test: trust_gov_high x trust_media_high [Weighted]
+  # 0.7.6: McNemar Test: trust_gov_high x trust_media_high
+  #        [Unweighted: all weights round to 1]
+  ```
+
+- [`reliability()`](https://YannickDiehl.github.io/mariposa/reference/reliability.md)
+  no longer returns `omega_std`, and
+  [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) and
+  [`write_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/write_xlsx.md)
+  no longer have the column `omega_standardized`. SPSS reports only one
+  McDonald’s omega, the one in `omega`.
+
+- [`normality_test()`](https://YannickDiehl.github.io/mariposa/reference/normality_test.md)
+  excludes cases with a missing value on any of the selected variables,
+  as SPSS `EXAMINE` does by default, so all variables are tested on the
+  same cases. The previous behaviour, each variable on all of its own
+  valid values, is `missing = "pairwise"`:
+
+  ``` r
+
+  normality_test(survey_data, age, income, life_satisfaction)
+  # 0.7.5: n = 2500, 2186 and 2421
+  # 0.7.6: n = 2115 for all three, as in SPSS
+  ```
+
+- Weighted
+  [`factorial_anova()`](https://YannickDiehl.github.io/mariposa/reference/factorial_anova.md)
+  and
+  [`ancova()`](https://YannickDiehl.github.io/mariposa/reference/ancova.md)
+  now follow SPSS UNIANOVA under `WEIGHT BY`: each case weight is
+  rounded to a whole number and counted as a frequency. N is the sum of
+  the rounded weights, the error degrees of freedom are N minus the
+  number of parameters, and cases whose weight rounds to 0 are left out.
+  Cell means, SDs and Ns, the Type III table, parameter estimates,
+  estimated marginal means and Levene’s test all use the rounded
+  weights; `levene_test(center = "median")` now also works for weighted
+  models. Before, the weights were regression weights (as with
+  `/REGWGT`): the error df stayed at the number of cases and N in the
+  cell table was the number of cases. Results agree with SPSS 32 to the
+  printed decimals. Weights close to 1 all round to 1; the result is
+  then the unweighted one, with a warning. For example, with
+  `w <- 0.35 + (id %% 10) * 0.30`:
+
+  ``` r
+
+  factorial_anova(d, life_satisfaction, between = c(gender, region),
+                  weights = w)
+  # before: Error df 2417, region F = 0.436, cell N Male/East 228
+  # now:    Error df 4112, region F = 0.575, cell N Male/East 406 (as SPSS)
+  ```
+
 ### New features
 
 - [`set_na()`](https://YannickDiehl.github.io/mariposa/reference/set_na.md)
@@ -14,7 +80,45 @@
   get the new one
   ([\#24](https://github.com/YannickDiehl/mariposa/issues/24)).
 
-### Bug fixes
+- [`mann_whitney()`](https://YannickDiehl.github.io/mariposa/reference/mann_whitney.md)
+  reports the exact p-value SPSS prints for small samples, “Exact Sig.
+  \[2\*(1-tailed Sig.)\]”, as `p_exact`. With `exact = TRUE`,
+  [`mann_whitney()`](https://YannickDiehl.github.io/mariposa/reference/mann_whitney.md)
+  and
+  [`wilcoxon_test()`](https://YannickDiehl.github.io/mariposa/reference/wilcoxon_test.md)
+  also compute the exact test of SPSS `/METHOD=EXACT`: exact two- and
+  one-tailed significance and the point probability (`p_exact_2sided`,
+  `p_exact_1sided`, `p_point`), exact also with ties.
+  [`summary()`](https://rdrr.io/r/base/summary.html) shows them below
+  the test table. With 3 + 3 cases the asymptotic p is .050, the exact
+  one .100. \## Bug fixes
+
+- Weighted counts in the tables of
+  [`describe()`](https://YannickDiehl.github.io/mariposa/reference/describe.md),
+  [`frequency()`](https://YannickDiehl.github.io/mariposa/reference/frequency.md)
+  and the `w_*` functions round half up, as SPSS displays them: a
+  weighted N of 2.5 shows as 3, not 2.
+
+- [`tukey_test()`](https://YannickDiehl.github.io/mariposa/reference/tukey_test.md)
+  and
+  [`scheffe_test()`](https://YannickDiehl.github.io/mariposa/reference/scheffe_test.md)
+  after
+  [`factorial_anova()`](https://YannickDiehl.github.io/mariposa/reference/factorial_anova.md)
+  use the error term of the full model, as SPSS UNIANOVA does: the Mean
+  Square and degrees of freedom of Error. The unweighted Tukey test used
+  a one-way ANOVA per factor instead, so its p-values and intervals were
+  wrong whenever the other factors explain variance (one example: p =
+  .088 instead of p \< .001). Factors with two levels get no post-hoc
+  test, as in SPSS; the output names them. The comparisons now also
+  report the standard error.
+
+- The Descriptives table that
+  [`write_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/write_xlsx.md)
+  exports for a weighted
+  [`oneway_anova()`](https://YannickDiehl.github.io/mariposa/reference/oneway_anova.md)
+  reports the weighted N per group, as
+  [`summary()`](https://rdrr.io/r/base/summary.html) and SPSS ONEWAY do.
+  It reported the number of cases.
 
 - Every argument that takes variables accepts the same forms as `...`: a
   name, a string, `all_of(v)` for names stored in a variable, or a
@@ -233,6 +337,476 @@
 - [`untag_na()`](https://YannickDiehl.github.io/mariposa/reference/untag_na.md)
   keeps the tags of missing types that have no original code when other
   types of the variable have one.
+
+- Weighted percentiles follow the SPSS rule for frequency weights
+  exactly. When a percentile falls between two values, mariposa spread
+  the step over the weight of the next value; SPSS interpolates by the
+  distance to the next case. Weighted medians, quartiles and other
+  percentiles of
+  [`describe()`](https://YannickDiehl.github.io/mariposa/reference/describe.md),
+  [`w_median()`](https://YannickDiehl.github.io/mariposa/reference/w_median.md),
+  [`w_quantile()`](https://YannickDiehl.github.io/mariposa/reference/w_quantile.md)
+  and
+  [`w_iqr()`](https://YannickDiehl.github.io/mariposa/reference/w_iqr.md)
+  therefore change where they lie between two values (an example from
+  the SPSS checks: 45.50 instead of 45.17). As in SPSS, a percentile
+  whose position (sum of weights + 1) \* p reaches the sum of the
+  weights has no value (`NA`). Cases with a weight of 0 are left out.
+
+- Unweighted percentiles follow the same SPSS rule: a percentile whose
+  position (n + 1) \* p reaches the number of cases has no value (`NA`),
+  as SPSS FREQUENCIES prints “.” there (for example the 75th and 90th
+  percentiles of three values). When all cases share one value, every
+  percentile is that value, weighted or not, as in SPSS. Weights of 1
+  now always give the unweighted result.
+
+- Case weights of exactly .5, 1.5, 2.5 and so on round up, as in SPSS
+  NPAR TESTS and NONPAR CORR.
+  [`binomial_test()`](https://YannickDiehl.github.io/mariposa/reference/binomial_test.md),
+  [`chisq_gof()`](https://YannickDiehl.github.io/mariposa/reference/chisq_gof.md),
+  [`mann_whitney()`](https://YannickDiehl.github.io/mariposa/reference/mann_whitney.md),
+  [`kruskal_wallis()`](https://YannickDiehl.github.io/mariposa/reference/kruskal_wallis.md),
+  [`dunn_test()`](https://YannickDiehl.github.io/mariposa/reference/dunn_test.md),
+  [`wilcoxon_test()`](https://YannickDiehl.github.io/mariposa/reference/wilcoxon_test.md),
+  [`friedman_test()`](https://YannickDiehl.github.io/mariposa/reference/friedman_test.md),
+  [`pairwise_wilcoxon()`](https://YannickDiehl.github.io/mariposa/reference/pairwise_wilcoxon.md),
+  [`spearman_rho()`](https://YannickDiehl.github.io/mariposa/reference/spearman_rho.md)
+  and
+  [`kendall_tau()`](https://YannickDiehl.github.io/mariposa/reference/kendall_tau.md)
+  rounded them to the even number, so a case with weight 0.5 or 2.5
+  counted 0 or 2 times instead of 1 or 3.
+
+- Weighted `levene_test(center = "median")` centres each group on its
+  weighted median, as SPSS does for “Based on Median”. It used the
+  unweighted median, so the statistic differed from SPSS (an example
+  from the SPSS checks: F = 12.938 instead of 13.399).
+
+- Infinite weights, for example from `1 / p` with p = 0, are an error
+  with an explanation. They gave `NaN` results or failed inside base R.
+
+- A warning points out weights that sum to far less than the number of
+  cases, such as weights normalised to sum to 1 or selection
+  probabilities. mariposa treats weights as SPSS frequency weights, so
+  their sum is the sample size behind standard errors, degrees of
+  freedom and p-values; the warning suggests rescaling them to the
+  number of cases. Results do not change. Design weights around 1,
+  filter weights of 0 and 1 and population weights give no warning.
+
+- A failed
+  [`write_spss()`](https://YannickDiehl.github.io/mariposa/reference/write_spss.md),
+  [`write_stata()`](https://YannickDiehl.github.io/mariposa/reference/write_stata.md),
+  [`write_xpt()`](https://YannickDiehl.github.io/mariposa/reference/write_xpt.md)
+  or
+  [`write_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/write_xlsx.md)
+  no longer destroys an existing file. The file is written to a
+  temporary file first and replaces the target only when complete; an
+  existing file was left empty. Before writing,
+  [`write_stata()`](https://YannickDiehl.github.io/mariposa/reference/write_stata.md)
+  checks the variable names against Stata’s rules (reserved words such
+  as `int`, `long` or `str12`, spaces, more than 32 characters) and
+  lists every invalid name. All three haven writers name list columns
+  instead of failing with “Columns of type list not supported yet”.
+
+- [`rec()`](https://YannickDiehl.github.io/mariposa/reference/rec.md)
+  stops with an error when a text variable contains values that are not
+  numbers, and names them. It turned them into `NA` and overwrote the
+  column without a word. Numbers stored as text (`"1"`, `"2"`) are
+  recoded as before. To recode text categories, turn them into codes
+  first, for example with
+  [`to_labelled()`](https://YannickDiehl.github.io/mariposa/reference/to_labelled.md).
+
+- [`to_numeric()`](https://YannickDiehl.github.io/mariposa/reference/to_numeric.md)
+  warns when text is not a number and names the values, with a hint for
+  a decimal comma such as `"1,5"`. They became `NA` silently.
+
+- Date-times keep their clock time in
+  [`write_spss()`](https://YannickDiehl.github.io/mariposa/reference/write_spss.md),
+  [`write_stata()`](https://YannickDiehl.github.io/mariposa/reference/write_stata.md),
+  [`write_xpt()`](https://YannickDiehl.github.io/mariposa/reference/write_xpt.md)
+  and
+  [`write_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/write_xlsx.md).
+  These files store no time zone, so a date-time is written as the clock
+  time it shows in its own time zone and read back as that clock time in
+  UTC; a message says so when the time zone is not UTC. Read back in the
+  original time zone, 12:00 in Europe/Berlin showed as 14:00 without a
+  word.
+
+- [`write_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/write_xlsx.md)
+  writes date columns with dates before 1 March 1900 as text
+  (`YYYY-MM-DD`) with a warning, and
+  [`read_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/read_xlsx.md)
+  turns them back into dates. Excel cannot store such dates correctly;
+  they came back one day early.
+
+- [`to_label()`](https://YannickDiehl.github.io/mariposa/reference/to_label.md),
+  [`to_character()`](https://YannickDiehl.github.io/mariposa/reference/to_character.md)
+  and
+  [`to_numeric()`](https://YannickDiehl.github.io/mariposa/reference/to_numeric.md)
+  treat the user-missing codes of SPSS data read with
+  `haven::read_sav(user_na = TRUE)` as missing, as
+  [`read_spss()`](https://YannickDiehl.github.io/mariposa/reference/read_spss.md)
+  does. A code such as 9 (“Refused”) became a category or stayed the
+  number 9.
+
+- SPSS string variables with value labels, as
+  [`read_spss()`](https://YannickDiehl.github.io/mariposa/reference/read_spss.md)
+  returns them, work in the label tools and exports:
+
+  - [`to_label()`](https://YannickDiehl.github.io/mariposa/reference/to_label.md)
+    and
+    [`to_character()`](https://YannickDiehl.github.io/mariposa/reference/to_character.md)
+    replace their codes by the labels. They returned only `NA`, with
+    localized warnings.
+    [`to_labelled()`](https://YannickDiehl.github.io/mariposa/reference/to_labelled.md)
+    and
+    [`write_spss()`](https://YannickDiehl.github.io/mariposa/reference/write_spss.md)
+    restore the string variable from the factor.
+  - [`to_numeric()`](https://YannickDiehl.github.io/mariposa/reference/to_numeric.md)
+    converts numeric text codes and keeps their labels with
+    `keep_labels = TRUE`.
+  - [`frequency()`](https://YannickDiehl.github.io/mariposa/reference/frequency.md)
+    shows the labels and lists user-missing strings as missing values.
+    It ignored the labels and counted the valid codes as missing.
+  - [`write_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/write_xlsx.md)
+    writes them; it failed.
+    [`read_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/read_xlsx.md)
+    restores labels and user-missing strings.
+  - [`write_stata()`](https://YannickDiehl.github.io/mariposa/reference/write_stata.md)
+    says that Stata stores value labels only for numbers and writes them
+    as plain text. The labels were dropped without a word.
+  - [`codebook()`](https://YannickDiehl.github.io/mariposa/reference/codebook.md)
+    lists their type as `lbl+chr`.
+
+- `std(method = "gmd")` divides by the unbiased Gini mean difference,
+  the mean absolute difference between two different observations
+  (denominator n(n - 1)). It divided by n² and so made the spread too
+  small by the factor (n - 1)/n; standardized values change slightly.
+  The computation no longer builds an n x n matrix and works for large
+  samples.
+
+- [`write_spss()`](https://YannickDiehl.github.io/mariposa/reference/write_spss.md),
+  [`write_stata()`](https://YannickDiehl.github.io/mariposa/reference/write_stata.md),
+  [`write_xpt()`](https://YannickDiehl.github.io/mariposa/reference/write_xpt.md)
+  and
+  [`write_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/write_xlsx.md)
+  say so when the directory cannot be written to, instead of failing on
+  a temporary file name.
+
+- [`logistic_regression()`](https://YannickDiehl.github.io/mariposa/reference/logistic_regression.md):
+  the Hosmer-Lemeshow test groups the cases as SPSS does and gives the
+  same chi-square, df and p-value. Cases with the same predicted
+  probability stay in one group and weighted data are grouped by the sum
+  of the weights. The test depended on the row order of the data (p =
+  .829 or p = .029 for the same model).
+  [`summary()`](https://rdrr.io/r/base/summary.html) now also prints the
+  contingency table of the test, which is stored in
+  `$hosmer_lemeshow$table`.
+
+- [`logistic_regression()`](https://YannickDiehl.github.io/mariposa/reference/logistic_regression.md)
+  with weights rounds each cell of the classification table on its own,
+  as SPSS does. The wrong-prediction cells were derived from rounded
+  totals and could be off by one.
+
+- [`logistic_regression()`](https://YannickDiehl.github.io/mariposa/reference/logistic_regression.md)
+  computes the standard errors at the final estimates, as SPSS does.
+  They came from the step before, which showed with wide-ranging weights
+  (Wald 453.721 instead of SPSS’s 453.616).
+  [`summary()`](https://rdrr.io/r/base/summary.html),
+  [`vcov()`](https://rdrr.io/r/stats/vcov.html),
+  [`confint()`](https://rdrr.io/r/stats/confint.html) and
+  `predict(se.fit = TRUE)` agree.
+  [`model.frame()`](https://rdrr.io/r/stats/model.frame.html) and
+  [`broom::augment()`](https://generics.r-lib.org/reference/augment.html)
+  no longer contain an internal `(mustart)` column.
+
+- [`summary()`](https://rdrr.io/r/base/summary.html) of
+  [`linear_regression()`](https://YannickDiehl.github.io/mariposa/reference/linear_regression.md)
+  and
+  [`logistic_regression()`](https://YannickDiehl.github.io/mariposa/reference/logistic_regression.md)
+  results also carries the fields of
+  [`summary.lm()`](https://rdrr.io/r/stats/summary.lm.html) and
+  [`summary.glm()`](https://rdrr.io/r/stats/summary.glm.html): the
+  coefficients matrix, R-squared, sigma, df, the F statistic and the
+  dispersion. Packages that read them now work with mariposa models,
+  among them parameters, performance, report, sjPlot (`tab_model()`,
+  `plot_model()`), effectsize, car (`Anova()`) and ggeffects.
+  Likelihood-ratio tests with `anova(model1, model2)` and
+  `predict(se.fit = TRUE)` for logistic models no longer fail. The
+  printed output is unchanged.
+
+- [`linear_regression()`](https://YannickDiehl.github.io/mariposa/reference/linear_regression.md)
+  without a constant (`y ~ 0 + x`, SPSS `REGRESSION /ORIGIN`) gives
+  SPSS’s results. With weights, R Square, adjusted R Square, the sums of
+  squares and F were computed about the mean instead of about zero (R
+  Square -0.04 instead of 0.906 with weights of 1). The standardized
+  coefficients (Beta) were also wrong without weights.
+  [`summary()`](https://rdrr.io/r/base/summary.html) notes that the
+  model has no constant. `use = "pairwise"` explains that it needs a
+  model with a constant; it silently added one.
+
+- [`broom::glance()`](https://generics.r-lib.org/reference/glance.html)
+  of a weighted
+  [`logistic_regression()`](https://YannickDiehl.github.io/mariposa/reference/logistic_regression.md)
+  counts the sum of the weights as the number of observations, as
+  `glance()` of a weighted
+  [`linear_regression()`](https://YannickDiehl.github.io/mariposa/reference/linear_regression.md)
+  does: `nobs`, `df.null`, `df.residual` and `BIC` used the number of
+  cases. `logLik` and `AIC` come from the -2 Log Likelihood of the
+  summary; glm’s own log-likelihood rounds fractional weights.
+
+- [`linear_regression()`](https://YannickDiehl.github.io/mariposa/reference/linear_regression.md)
+  refuses a factor without order (or a text variable) as dependent
+  variable with a clear message. It silently analysed the category codes
+  1, 2, … as measurements (`employment ~ age` gave R Square = .32). An
+  ordered factor still enters with its codes.
+
+- [`linear_regression()`](https://YannickDiehl.github.io/mariposa/reference/linear_regression.md)
+  and
+  [`logistic_regression()`](https://YannickDiehl.github.io/mariposa/reference/logistic_regression.md)
+  explain a model whose only predictor has the same value in every case.
+  The linear model failed inside
+  [`pf()`](https://rdrr.io/r/stats/Fdist.html) with “Non-numeric
+  argument” and the logistic one reported a significant chi-square with
+  0 df. A dependent variable without variation is also an error now (R
+  Square was .500). Next to other predictors a constant is excluded with
+  a message, as before and as in SPSS.
+
+- [`linear_regression()`](https://YannickDiehl.github.io/mariposa/reference/linear_regression.md)
+  and
+  [`logistic_regression()`](https://YannickDiehl.github.io/mariposa/reference/logistic_regression.md)
+  check `conf.level`: `conf.level = 95` gave confidence limits of NaN
+  with a warning.
+
+- McDonald’s omega in
+  [`reliability()`](https://YannickDiehl.github.io/mariposa/reference/reliability.md)
+  now matches SPSS `RELIABILITY /MODEL=OMEGA`, weighted and unweighted.
+  As SPSS does, the loadings come in closed form from the item
+  covariances and omega is divided by the variance of the sum score; it
+  was a one-factor maximum-likelihood estimate.
+
+  - Omega is not computed, with a warning, when items have negative or
+    zero covariances, usually an item that needs reverse-coding. It was
+    not computed for Heywood cases and singular item sets instead.
+  - Omega if Item Deleted is reported for scales of 4 or more items,
+    also when single cells cannot be computed.
+
+- [`multiple_response()`](https://YannickDiehl.github.io/mariposa/reference/multiple_response.md)
+  counts only cases with at least one mention as valid, as SPSS
+  `MULT RESPONSE` does. Percent of cases, the number of valid and
+  missing cases and the respondents per column of the `by` crosstab now
+  match SPSS; cases without a mention were counted as valid, so percent
+  of cases was too low (23.3% instead of 31.2% for `gov` in the help
+  example). With weights `$n_missing` is the sum of the weights of the
+  missing cases.
+
+- [`normality_test()`](https://YannickDiehl.github.io/mariposa/reference/normality_test.md)
+  shows a Lilliefors significance above .200 as .200, a lower bound of
+  the true significance, as SPSS does. The result keeps the computed
+  value. The new column `n_missing` gives the excluded cases of SPSS’s
+  Case Processing Summary.
+
+- [`t_test()`](https://YannickDiehl.github.io/mariposa/reference/t_test.md)
+  computes Glass’s delta with the standard deviation of the second
+  group, SPSS’s control group; it used the first group. Hedges’ g uses
+  the exact correction factor instead of its approximation, and with
+  weights the sum of the weights as the sample size, as the t-test
+  itself does; it used the effective sample size. Cohen’s d, Hedges’ g
+  and Glass’s delta now match SPSS `T-TEST /ES DISPLAY(TRUE)`, weighted
+  and unweighted.
+
+- Weighted
+  [`crosstab()`](https://YannickDiehl.github.io/mariposa/reference/crosstab.md)
+  reports the valid cases as the total of the rounded cells and the
+  missing cases as the rest of the sum of weights, as SPSS’s Case
+  Processing Summary does (valid 4251 of 4250, or valid 2516 and missing
+  0.092 of 2516.092). The valid N was the unrounded sum of weights,
+  which could differ from the table total. The new `$n_total` is the sum
+  of all weights.
+
+- Options that take one of several words (`method` in
+  [`std()`](https://YannickDiehl.github.io/mariposa/reference/std.md),
+  `suffix` in
+  [`to_dummy()`](https://YannickDiehl.github.io/mariposa/reference/to_dummy.md),
+  `search` in
+  [`find_var()`](https://YannickDiehl.github.io/mariposa/reference/find_var.md),
+  `compress` in
+  [`write_spss()`](https://YannickDiehl.github.io/mariposa/reference/write_spss.md),
+  `alternative`, `use`, `factors`, `sort_frq` and others) give a clear
+  error that names the argument, the allowed values and the value given,
+  with a suggestion for a near miss (`search = "labels"`: did you mean
+  `"label"`?). They gave base R’s terse, possibly translated “‘arg’
+  should be one of …”. Unambiguous abbreviations are accepted as before.
+
+- [`crosstab()`](https://YannickDiehl.github.io/mariposa/reference/crosstab.md)
+  accepts several kinds of percentages at once, e.g.
+  `percentages = c("row", "col")` as SPSS `/CELLS=COUNT ROW COLUMN`;
+  this gave base R’s cryptic “‘arg’ must be of length 1”. `na.rm` and
+  `digits` are checked (TRUE/FALSE; a whole number of 0 or more).
+
+- TRUE/FALSE arguments (`na.rm`, `var.equal`, `correct`, `exact`, the
+  `show_*` options of
+  [`frequency()`](https://YannickDiehl.github.io/mariposa/reference/frequency.md)
+  and
+  [`codebook()`](https://YannickDiehl.github.io/mariposa/reference/codebook.md),
+  `tag_na` and `verbose` of the read functions, …), confidence levels,
+  `probs`, `mu` and `B` are checked up front with an error that names
+  the argument and the value given. They failed with base R’s possibly
+  translated “missing value where TRUE/FALSE needed” or “‘probs’ outside
+  \[0, 1\]” from deep inside the function, or were silently accepted:
+  `conf.level = 95` in
+  [`binomial_test()`](https://YannickDiehl.github.io/mariposa/reference/binomial_test.md),
+  [`mann_whitney()`](https://YannickDiehl.github.io/mariposa/reference/mann_whitney.md),
+  [`kruskal_wallis()`](https://YannickDiehl.github.io/mariposa/reference/kruskal_wallis.md),
+  [`friedman_test()`](https://YannickDiehl.github.io/mariposa/reference/friedman_test.md)
+  and
+  [`wilcoxon_test()`](https://YannickDiehl.github.io/mariposa/reference/wilcoxon_test.md),
+  `probs = 1.5` in
+  [`describe()`](https://YannickDiehl.github.io/mariposa/reference/describe.md),
+  and `B = 0` in `fisher_test(simulate.p.value = TRUE)`, which reported
+  p = 1. The `conf.level` error of
+  [`tukey_test()`](https://YannickDiehl.github.io/mariposa/reference/tukey_test.md)
+  and
+  [`scheffe_test()`](https://YannickDiehl.github.io/mariposa/reference/scheffe_test.md)
+  names these functions instead of an internal helper.
+
+- [`summary()`](https://rdrr.io/r/base/summary.html) of every result
+  refuses misspelled or unknown arguments with an error that names the
+  argument, suggests the closest one and lists the arguments of the
+  method: `summary(result, resuts = FALSE)` showed all sections without
+  a word. The section toggles must be TRUE or FALSE and `digits` a whole
+  number of 0 or more. Regression summaries still accept the arguments
+  of [`summary.lm()`](https://rdrr.io/r/stats/summary.lm.html) and
+  [`summary.glm()`](https://rdrr.io/r/stats/summary.glm.html) that other
+  packages pass on (`correlation`, `dispersion`, …).
+
+- The post-hoc tests
+  ([`dunn_test()`](https://YannickDiehl.github.io/mariposa/reference/dunn_test.md),
+  [`pairwise_wilcoxon()`](https://YannickDiehl.github.io/mariposa/reference/pairwise_wilcoxon.md),
+  [`tukey_test()`](https://YannickDiehl.github.io/mariposa/reference/tukey_test.md),
+  [`scheffe_test()`](https://YannickDiehl.github.io/mariposa/reference/scheffe_test.md),
+  [`levene_test()`](https://YannickDiehl.github.io/mariposa/reference/levene_test.md)
+  on a result) and
+  [`write_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/write_xlsx.md)
+  refuse misspelled or unknown arguments with an error that suggests the
+  right name. They were silently ignored:
+  `dunn_test(result, p.adjust = "none")` kept the Bonferroni correction,
+  `write_xlsx(result, file, sheet_name = "x")` used the default sheet
+  name.
+  [`write_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/write_xlsx.md)
+  checks `labels`, `frequencies` and `overwrite` (TRUE or FALSE). Errors
+  raised in S3 methods name the function the user called
+  ([`dunn_test()`](https://YannickDiehl.github.io/mariposa/reference/dunn_test.md),
+  not `dunn_test.kruskal_wallis()`).
+
+- [`pearson_cor()`](https://YannickDiehl.github.io/mariposa/reference/pearson_cor.md),
+  [`spearman_rho()`](https://YannickDiehl.github.io/mariposa/reference/spearman_rho.md)
+  and
+  [`kendall_tau()`](https://YannickDiehl.github.io/mariposa/reference/kendall_tau.md)
+  accept `na.rm = TRUE` as the other functions do; missing values are
+  excluded as `use` says. It failed with “`use` must be one of …”.
+  `na.rm = FALSE` gives an error that explains the two `use` options.
+
+- `levene_test(data = df, age, group = g)` works like
+  `levene_test(df, age, group = g)`; it failed with “object ‘age’ not
+  found” because the first argument is called `x`.
+  [`dunn_test()`](https://YannickDiehl.github.io/mariposa/reference/dunn_test.md),
+  [`pairwise_wilcoxon()`](https://YannickDiehl.github.io/mariposa/reference/pairwise_wilcoxon.md),
+  [`tukey_test()`](https://YannickDiehl.github.io/mariposa/reference/tukey_test.md)
+  and
+  [`scheffe_test()`](https://YannickDiehl.github.io/mariposa/reference/scheffe_test.md)
+  with `data =` explain that they take the result of a test and show the
+  call to run first,
+  e.g. `kruskal_wallis(df, age, group = g) |> dunn_test()`.
+
+- [`friedman_test()`](https://YannickDiehl.github.io/mariposa/reference/friedman_test.md)
+  warns that the test is not computed when every case has the same value
+  on all variables (all ranks tied) and shows the reason in the output;
+  it reported a chi-square of NaN without a word.
+
+- [`mann_whitney()`](https://YannickDiehl.github.io/mariposa/reference/mann_whitney.md)
+  with a grouping variable of 3 or more groups stops with an error that
+  points to
+  [`kruskal_wallis()`](https://YannickDiehl.github.io/mariposa/reference/kruskal_wallis.md),
+  as
+  [`t_test()`](https://YannickDiehl.github.io/mariposa/reference/t_test.md)
+  does; it gave a warning and an empty result row per variable. With
+  [`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html)
+  each group may still compare its own pair of groups.
+
+- [`chisq_gof()`](https://YannickDiehl.github.io/mariposa/reference/chisq_gof.md)
+  counts unused levels of a factor as categories with 0 observations
+  when `expected` gives them a value (one value per level, or by name),
+  as SPSS `NPAR TESTS /CHISQUARE=var(1, 4) /EXPECTED=30 30 20 20` counts
+  an empty category of the range (596.388 with df = 3 in the SPSS 32
+  check). Such levels were dropped: the expected values no longer
+  matched the categories, or the declared empty category was silently
+  left out. Without `expected` the categories stay the observed values,
+  so a level left over by
+  [`filter()`](https://dplyr.tidyverse.org/reference/filter.html) still
+  does not count.
+
+- Errors raised in internal helpers name the function the user called,
+  e.g. “Error in
+  [`rec()`](https://YannickDiehl.github.io/mariposa/reference/rec.md)”
+  instead of “Error in `.parse_rec_rules()`”, also in
+  [`row_means()`](https://YannickDiehl.github.io/mariposa/reference/row_means.md),
+  [`row_sums()`](https://YannickDiehl.github.io/mariposa/reference/row_sums.md),
+  [`row_count()`](https://YannickDiehl.github.io/mariposa/reference/row_count.md),
+  [`std()`](https://YannickDiehl.github.io/mariposa/reference/std.md),
+  [`to_dummy()`](https://YannickDiehl.github.io/mariposa/reference/to_dummy.md),
+  [`set_na()`](https://YannickDiehl.github.io/mariposa/reference/set_na.md),
+  [`to_labelled()`](https://YannickDiehl.github.io/mariposa/reference/to_labelled.md),
+  the regressions,
+  [`marginal_effects()`](https://YannickDiehl.github.io/mariposa/reference/marginal_effects.md),
+  [`fisher_test()`](https://YannickDiehl.github.io/mariposa/reference/fisher_test.md),
+  [`read_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/read_xlsx.md),
+  [`write_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/write_xlsx.md)
+  and
+  [`write_spss()`](https://YannickDiehl.github.io/mariposa/reference/write_spss.md).
+
+- `efa(extraction = "ml")` warns about Heywood cases, naming the
+  variables whose communality reached the bound .999, as SPSS FACTOR
+  warns that communality estimates greater than 1 were encountered. The
+  help page no longer claims that pairwise deletion (`use = "pairwise"`,
+  the default of
+  [`efa()`](https://YannickDiehl.github.io/mariposa/reference/efa.md))
+  is SPSS’s default: FACTOR excludes cases listwise unless
+  `/MISSING PAIRWISE` is given, which `use = "complete"` reproduces.
+
+- The
+  [`chi_square()`](https://YannickDiehl.github.io/mariposa/reference/chi_square.md)
+  help examples hide tables with the real
+  [`summary()`](https://rdrr.io/r/base/summary.html) toggles
+  (`observed`, `expected`); they used `cross_tabulation = FALSE`, which
+  does not exist and was silently ignored.
+
+- [`mann_whitney()`](https://YannickDiehl.github.io/mariposa/reference/mann_whitney.md),
+  [`wilcoxon_test()`](https://YannickDiehl.github.io/mariposa/reference/wilcoxon_test.md),
+  [`kruskal_wallis()`](https://YannickDiehl.github.io/mariposa/reference/kruskal_wallis.md),
+  [`dunn_test()`](https://YannickDiehl.github.io/mariposa/reference/dunn_test.md)
+  and
+  [`pairwise_wilcoxon()`](https://YannickDiehl.github.io/mariposa/reference/pairwise_wilcoxon.md)
+  rank decimal values that are equal up to rounding noise (such as
+  `0.1 + 0.2` and `0.3`) as ties, the same way the tie correction and
+  the exact p-values group them. Before, the ranks treated them as
+  different values while the rest of the test treated them as tied,
+  which gave slightly wrong exact p-values and a different result for
+  weights of 1 than for no weights.
+
+- Writing to a symbolic link
+  ([`write_spss()`](https://YannickDiehl.github.io/mariposa/reference/write_spss.md),
+  [`write_stata()`](https://YannickDiehl.github.io/mariposa/reference/write_stata.md),
+  [`write_xpt()`](https://YannickDiehl.github.io/mariposa/reference/write_xpt.md),
+  [`write_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/write_xlsx.md))
+  updates the file the link points to and keeps the link; replacing an
+  existing file keeps its permissions.
+
+- For weighted models, the `summary.glm` fields of
+  [`summary()`](https://rdrr.io/r/base/summary.html) on a
+  [`logistic_regression()`](https://YannickDiehl.github.io/mariposa/reference/logistic_regression.md)
+  (AIC and residual degrees of freedom, read by packages such as
+  parameters or performance) follow the frequency-weight convention of
+  `glance()` and the printed output.
 
 ## mariposa 0.7.5
 

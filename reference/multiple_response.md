@@ -74,12 +74,14 @@ one row per answer option (and group combination) with:
 
 - pct_cases:
 
-  Share of valid cases mentioning the option — can sum above 100%
+  Share of valid cases (respondents with at least one mention)
+  mentioning the option — can sum above 100%
 
 With `by`, `$by_results` additionally holds the long-form crosstab
 (columns `by_level`, `Option`, `Label`, `n`, `pct_cases`). `$n_cases` is
-the number of valid cases (at least one non-missing indicator),
-`$n_responses` the total number of mentions.
+the number of valid cases (at least one mention), `$n_missing` the
+number of the other cases and `$n_responses` the total number of
+mentions (sums of weights when weighted).
 
 ## Details
 
@@ -97,10 +99,10 @@ The two percentage columns answer different questions:
 ### Case handling
 
 Following SPSS MULT RESPONSE, a case is **valid** if it has at least one
-non-missing indicator in the set; cases missing on *all* indicators are
-excluded and reported as missing. Within a valid case, missing
-indicators simply contribute no mention. With `by`, cases missing on the
-`by` variable are excluded too.
+mention, i.e. at least one indicator equal to `counted`. Cases without
+any mention, including cases missing on all indicators, are reported as
+missing and are not part of the percent-of-cases base. With `by`, cases
+missing on the `by` variable are excluded too.
 
 ### Technical Details
 
@@ -109,9 +111,8 @@ displayed Ns are rounded. With `weights == 1` the weighted table reduces
 exactly to the unweighted one. Only dichotomy sets (indicator +
 `counted` value) are supported; SPSS's category-range sets are not.
 
-The counts and percentages are checked by direct computation from the
-indicator matrix and are not compared with SPSS output (see the SPSS
-compatibility vignette).
+Counts and percentages reproduce SPSS `MULT RESPONSE` output, weighted
+and unweighted (see the SPSS compatibility vignette).
 
 ## See also
 
@@ -157,14 +158,14 @@ multiple_response(trust, gov, media, science)
 #>   ---------------------------------------------
 #>   Option   Responses n  Responses %  % of Cases
 #>   ---------------------------------------------
-#>   gov              583         23.0        23.3
-#>   media            470         18.6        18.8
-#>   science         1479         58.4        59.2
+#>   gov              583         23.0        31.2
+#>   media            470         18.6        25.2
+#>   science         1479         58.4        79.2
 #>   ---------------------------------------------
-#>   Total           2532        100.0       101.3
+#>   Total           2532        100.0       135.6
 #>   ---------------------------------------------
-#>   Valid cases: 2500 | Total responses: 2532 | Excluded (all missing): 0
-#>   % of Cases can sum above 100% (multiple mentions per case).
+#>   Valid cases: 1867 | Missing: 633 | Total responses: 2532
+#>   Valid cases have at least one mention; % of Cases can sum above 100%.
 
 # Crossed against gender, with weights
 multiple_response(trust, gov, media, science,
@@ -181,24 +182,24 @@ multiple_response(trust, gov, media, science,
 #>   ---------------------------------------------
 #>   Option   Responses n  Responses %  % of Cases
 #>   ---------------------------------------------
-#>   gov              586         22.9        23.3
-#>   media            477         18.7        18.9
-#>   science         1490         58.4        59.2
+#>   gov              586         22.9        31.2
+#>   media            477         18.7        25.4
+#>   science         1490         58.4        79.3
 #>   ---------------------------------------------
-#>   Total           2553        100.0       101.5
+#>   Total           2553        100.0       135.9
 #>   ---------------------------------------------
-#>   Valid cases: 2516 | Total responses: 2553 | Excluded (all missing): 0
-#>   % of Cases can sum above 100% (multiple mentions per case).
+#>   Valid cases: 1879 | Missing: 638 | Total responses: 2553
+#>   Valid cases have at least one mention; % of Cases can sum above 100%.
 #> 
 #> Crosstab: set BY gender (% of cases per column)
 #>   -----------------------------------------------------
 #>   Option                Male       Female         Total
 #>   -----------------------------------------------------
-#>   gov            280 (23.4%)  306 (23.2%)   586 (23.3%)
-#>   media          214 (17.9%)  262 (19.8%)   477 (18.9%)
-#>   science        694 (58.1%)  797 (60.3%)  1490 (59.2%)
+#>   gov            280 (32.0%)  306 (30.5%)   586 (31.2%)
+#>   media          214 (24.5%)  262 (26.1%)   477 (25.4%)
+#>   science        694 (79.4%)  797 (79.3%)  1490 (79.3%)
 #>   -----------------------------------------------------
-#>   Total (cases)         1195         1321          2516
+#>   Total (cases)          874         1005          1879
 #>   -----------------------------------------------------
 #>   Percentages and totals are based on cases (respondents).
 
@@ -215,14 +216,14 @@ result              # full tables
 #>   ---------------------------------------------
 #>   Option   Responses n  Responses %  % of Cases
 #>   ---------------------------------------------
-#>   gov              583         23.0        23.3
-#>   media            470         18.6        18.8
-#>   science         1479         58.4        59.2
+#>   gov              583         23.0        31.2
+#>   media            470         18.6        25.2
+#>   science         1479         58.4        79.2
 #>   ---------------------------------------------
-#>   Total           2532        100.0       101.3
+#>   Total           2532        100.0       135.6
 #>   ---------------------------------------------
-#>   Valid cases: 2500 | Total responses: 2532 | Excluded (all missing): 0
-#>   % of Cases can sum above 100% (multiple mentions per case).
+#>   Valid cases: 1867 | Missing: 633 | Total responses: 2532
+#>   Valid cases have at least one mention; % of Cases can sum above 100%.
 summary(result)     # same tables, with section toggles
 #> 
 #> Multiple Response Results
@@ -234,12 +235,12 @@ summary(result)     # same tables, with section toggles
 #>   ---------------------------------------------
 #>   Option   Responses n  Responses %  % of Cases
 #>   ---------------------------------------------
-#>   gov              583         23.0        23.3
-#>   media            470         18.6        18.8
-#>   science         1479         58.4        59.2
+#>   gov              583         23.0        31.2
+#>   media            470         18.6        25.2
+#>   science         1479         58.4        79.2
 #>   ---------------------------------------------
-#>   Total           2532        100.0       101.3
+#>   Total           2532        100.0       135.6
 #>   ---------------------------------------------
-#>   Valid cases: 2500 | Total responses: 2532 | Excluded (all missing): 0
-#>   % of Cases can sum above 100% (multiple mentions per case).
+#>   Valid cases: 1867 | Missing: 633 | Total responses: 2532
+#>   Valid cases have at least one mention; % of Cases can sum above 100%.
 ```

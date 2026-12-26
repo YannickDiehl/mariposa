@@ -62,6 +62,9 @@ crosstab(
 
   - `"none"`: Just counts, no percentages
 
+  Several types can be combined, e.g. `c("row", "col")` (SPSS
+  `/CELLS=COUNT ROW COLUMN`).
+
 - na.rm:
 
   Remove missing values before calculating? (Default: TRUE). With
@@ -111,9 +114,11 @@ The crosstab table shows:
 As SPSS CROSSTABS does by default (`/COUNT ROUND CELL`), each weighted
 cell count is rounded to a whole number first; the row and column totals
 are sums of the rounded cells and all percentages come from the rounded
-counts. The table total can therefore differ by a few cases from the
-rounded sum of weights shown as "N (valid)" (SPSS: 2518 vs. 2516 for
-education x employment in `survey_data`).
+counts. As in SPSS's Case Processing Summary, "N (valid)" is the total
+of the rounded cells and "Missing" includes what rounding leaves of the
+sum of weights (`$n_valid`, `$n_missing`; `$n_total` is the sum of all
+weights). The valid N can therefore exceed the sum of weights by a few
+cases.
 
 ### When to Use This
 
@@ -207,7 +212,7 @@ survey_data %>% crosstab(gender, education,
 #> - Column variable: education
 #> - Percentages: All percentages (row, col, total)
 #> - Weights variable: sampling_weight
-#> - N (valid): 2516 (weighted)
+#> - N (valid): 2517 (weighted)
 #> 
 #> +-----------+-----------+--------------+-----------+------------+--------+
 #> |           |               Highest educational attainment               |
@@ -298,6 +303,7 @@ survey_data %>%
 #> - Percentages: Row percentages
 #> - Weights variable: sampling_weight
 #> - N (valid): 184 (weighted)
+#> - Missing: 0.24 (weighted)
 #> 
 #> +---------+-------+-------+--------+
 #> |         |   Region (East/West)   |
@@ -322,7 +328,8 @@ survey_data %>%
 #> - Column variable: region
 #> - Percentages: Row percentages
 #> - Weights variable: sampling_weight
-#> - N (valid): 534 (weighted)
+#> - N (valid): 533 (weighted)
+#> - Missing: 0.571 (weighted)
 #> 
 #> +---------+-------+-------+--------+
 #> |         |   Region (East/West)   |
@@ -348,6 +355,7 @@ survey_data %>%
 #> - Percentages: Row percentages
 #> - Weights variable: sampling_weight
 #> - N (valid): 115 (weighted)
+#> - Missing: 0.366 (weighted)
 #> 
 #> +---------+-------+-------+--------+
 #> |         |   Region (East/West)   |

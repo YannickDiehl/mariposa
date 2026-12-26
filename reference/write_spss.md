@@ -80,6 +80,14 @@ return plain `NA` by design. Numeric columns that carry a bare
 `"labels"` attribute (without the `haven_labelled` class) are exported
 with their value labels.
 
+### Dates and Times
+
+SPSS files store date-times without a time zone. A date-time is written
+as the clock time it shows in its own time zone (12:00 in Europe/Berlin
+becomes 12:00), with a message;
+[`read_spss()`](https://YannickDiehl.github.io/mariposa/reference/read_spss.md)
+returns the same clock time in UTC.
+
 ### When to Use This
 
 Use `write_spss()` when you:
@@ -126,7 +134,7 @@ if (requireNamespace("haven", quietly = TRUE)) {
 
   unlink(c(tmp, tmp_z))
 }
-#> ✔ Wrote 16 variables (2500 obs.) to file1907c2b49a5.sav
-#> ✔ Wrote 16 variables (2500 obs.) to file1907345276d1.zsav
+#> ✔ Wrote 16 variables (2500 obs.) to file18685a265aa3.sav
+#> ✔ Wrote 16 variables (2500 obs.) to file186877f0f7ae.zsav
 # }
 ```

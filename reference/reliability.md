@@ -50,12 +50,8 @@ A reliability result object containing:
 
 - omega:
 
-  McDonald's Omega (raw/total, one-factor ML model; NA for fewer than 3
-  items)
-
-- omega_std:
-
-  Standardized Omega (correlation metric)
+  McDonald's Omega (NA for fewer than 3 items or when items have
+  negative or zero covariances)
 
 - n_items:
 
@@ -130,39 +126,34 @@ SPSS-style output with toggleable sections.
 
 **McDonald's Omega** (omega total) is a factor-model-based reliability
 coefficient. Where alpha assumes every item measures the construct
-equally well (tau-equivalence), omega fits a one-factor model and lets
-each item carry its own loading. The two agree when items are roughly
-tau-equivalent; omega is typically slightly higher (and the more
-accurate estimate) when loadings differ across items, which is the
-common case in survey scales (Hayes & Coutts, 2020).
+equally well (tau-equivalence), omega lets each item carry its own
+loading on a single common factor. The two agree when items are roughly
+tau-equivalent; omega is usually the more accurate estimate when
+loadings differ across items, which is the common case in survey scales
+(Hayes & Coutts, 2020).
 
-`reliability()` reports two variants, mirroring the two alpha variants:
-`omega` from the covariance metric (analogous to raw alpha) and
-`omega_std` from the correlation metric (analogous to standardized
-alpha). **Omega if Item Deleted** refits the one-factor model without
-each item, mirroring Alpha if Item Deleted.
+As SPSS `RELIABILITY /MODEL=OMEGA` does, the loadings are estimated in
+closed form from the item covariances: the squared loading of item \\i\\
+is the sum of the products \\s\_{ij} s\_{ik}\\ divided by the sum of the
+covariances \\s\_{jk}\\, both over all pairs of the other items. Omega
+is the squared sum of the loadings divided by the variance of the sum
+score. **Omega if Item Deleted** repeats the computation without each
+item, mirroring Alpha if Item Deleted.
 
-A one-factor model needs at least 3 items to be identified: with fewer
-than 3 items the omega fields are `NA` (alpha is still computed), and
-Omega if Item Deleted is `NA` whenever the reduced scale would fall
-below 3 items. Omega is also `NA`, with a warning, when the items'
-correlation matrix is singular or the one-factor solution is a Heywood
-case (an item's uniqueness at the lower bound, i.e. a loading of about
-1: the "factor" is then that single item, not the scale).
+Omega needs at least 3 items: with fewer the omega fields are `NA`
+(alpha is still computed). Omega if Item Deleted is reported for scales
+of 4 or more items. Omega is also `NA`, with a warning, when some items
+have negative or zero covariances, usually because an item worded in the
+opposite direction has not been reverse-coded.
 
 Items with zero variance are removed from the scale with a warning, as
 SPSS RELIABILITY does (`$removed_items`).
 
 ### Weighted analyses and SPSS comparison
 
-Cronbach's alpha and the item statistics reproduce SPSS v29
-`RELIABILITY` output, weighted and unweighted. McDonald's omega is
-computed from a one-factor maximum-likelihood solution (the estimator of
-[`efa`](https://YannickDiehl.github.io/mariposa/reference/efa.md) with
-ML extraction) and is not compared with SPSS output. The weighted omega
-uses the same weighted correlation and covariance matrices as the
-weighted alpha and equals the unweighted omega when all weights are 1;
-see
+Cronbach's alpha, McDonald's omega and the item statistics reproduce
+SPSS `RELIABILITY` output, weighted and unweighted. The weighted omega
+uses the same weighted covariance matrix as the weighted alpha; see
 [`vignette("spss-compatibility")`](https://YannickDiehl.github.io/mariposa/articles/spss-compatibility.md).
 
 ### When to Use This
@@ -234,12 +225,10 @@ reliability(survey_data, starts_with("trust"))
 survey_data %>%
   group_by(region) %>%
   reliability(trust_government, trust_media, trust_science)
-#> Warning: McDonald's omega is not computed (group region = East): the one-factor solution
-#> is a Heywood case.
-#> ℹ `trust_media` has a uniqueness at the lower bound (a loading of about 1), so
-#>   the factor reflects this item rather than the scale.
-#> ℹ This usually means the items share little common variance; Cronbach's alpha
-#>   is unaffected.
+#> Warning: McDonald's omega is not computed (group region = East): some items have
+#> negative or zero covariances.
+#> ℹ Items worded in the opposite direction may need to be reverse-coded.
+#> ℹ Cronbach's alpha is unaffected.
 #> [region = East]
 #> Reliability Analysis: 3 items
 #>   Cronbach's Alpha = 0.037 (Poor), McDonald's Omega = not computed, N = 422
@@ -269,7 +258,6 @@ summary(result)     # full detailed output with all sections
 #>   Cronbach's Alpha:              0.047
 #>   Alpha (standardized):          0.048
 #>   McDonald's Omega:              0.047
-#>   Omega (standardized):          0.048
 #>   N of Items:                    3
 #>   N (listwise):                  2135
 #> 
@@ -300,8 +288,7 @@ summary(result)     # full detailed output with all sections
 #>   trust_media            6.245       2.467       0.020     0.040          
 #>   trust_science          5.051       2.723       0.025     0.027          
 #>   ------------------------------------------------------------------------
-#> Note: Omega if item deleted requires at least 4 items
-#> (a one-factor model on the remaining 2 items is not identified).
+#> Note: Omega if item deleted requires at least 4 items.
 summary(result, inter_item_correlations = FALSE)  # hide correlations
 #> 
 #> Reliability Analysis Results
@@ -317,7 +304,6 @@ summary(result, inter_item_correlations = FALSE)  # hide correlations
 #>   Cronbach's Alpha:              0.047
 #>   Alpha (standardized):          0.048
 #>   McDonald's Omega:              0.047
-#>   Omega (standardized):          0.048
 #>   N of Items:                    3
 #>   N (listwise):                  2135
 #> 
@@ -339,6 +325,5 @@ summary(result, inter_item_correlations = FALSE)  # hide correlations
 #>   trust_media            6.245       2.467       0.020     0.040          
 #>   trust_science          5.051       2.723       0.025     0.027          
 #>   ------------------------------------------------------------------------
-#> Note: Omega if item deleted requires at least 4 items
-#> (a one-factor model on the remaining 2 items is not identified).
+#> Note: Omega if item deleted requires at least 4 items.
 ```

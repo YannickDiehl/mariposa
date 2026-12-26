@@ -24,7 +24,7 @@ The test tells you:
 ## Usage
 
 ``` r
-wilcoxon_test(data, x, y, weights = NULL, conf.level = 0.95)
+wilcoxon_test(data, x, y, weights = NULL, conf.level = 0.95, exact = FALSE)
 ```
 
 ## Arguments
@@ -55,6 +55,12 @@ wilcoxon_test(data, x, y, weights = NULL, conf.level = 0.95)
   Not used. Rank tests report no confidence interval (SPSS `NPAR TESTS`
   neither); kept for backward compatibility.
 
+- exact:
+
+  Also compute the exact test (SPSS `/METHOD=EXACT`)? Adds
+  `p_exact_2sided`, `p_exact_1sided` and `p_point` (Default: FALSE). See
+  "Exact p-values".
+
 ## Value
 
 Test results showing whether the two measurements differ, including:
@@ -62,6 +68,9 @@ Test results showing whether the two measurements differ, including:
 - Z statistic (standardized test statistic, normal approximation)
 
 - P-value (is there a significant difference?)
+
+- With `exact = TRUE`: `p_exact_2sided`, `p_exact_1sided` and `p_point`
+  (point probability)
 
 - Effect size r (how strong is the difference?)
 
@@ -104,6 +113,21 @@ different
 is never positive; `z_based_on` ("negative ranks" or "positive ranks")
 names that sum, like SPSS's footnote. "Based on negative ranks" means
 that increases (y \> x) dominate.
+
+### Exact p-values
+
+The p-value in `p_value` uses the normal approximation, as SPSS's
+"Asymp. Sig.". `exact = TRUE` adds the exact test of SPSS
+`/METHOD=EXACT`: under the null hypothesis each nonzero difference is
+positive or negative with probability 1/2, which gives the exact
+distribution of the sum of positive ranks. Tied differences keep their
+midranks, so the p-values are exact also with ties; zero differences are
+left out, as in the asymptotic test. As in SPSS, the two-sided p-value
+is the probability of a rank sum at least as far from its expected value
+as the observed one, the one-sided p-value the probability in the
+direction of the observed sum and the point probability that of the
+observed sum itself. For large samples the computation is skipped with a
+warning; the asymptotic p-value is then accurate.
 
 ### When to Use This
 

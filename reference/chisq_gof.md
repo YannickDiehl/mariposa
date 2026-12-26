@@ -35,7 +35,14 @@ chisq_gof(data, ..., expected = NULL, weights = NULL)
 
 - ...:
 
-  One or more categorical variables to test (tidyselect supported)
+  One or more categorical variables to test (tidyselect supported). The
+  categories are the observed values. Unused levels of a factor (e.g.
+  left over by
+  [`filter()`](https://dplyr.tidyverse.org/reference/filter.html)) are
+  no categories, unless `expected` gives them a value (one value per
+  level, or by name): then they count as categories with 0 observations,
+  as SPSS counts an empty category of the range in
+  `/CHISQUARE=var(1, 4) /EXPECTED=30 30 20 20`.
 
 - expected:
 

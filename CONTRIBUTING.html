@@ -94,7 +94,7 @@
 <h3 id="statistical-correctness-rules-load-bearing">Statistical Correctness Rules (load-bearing)<a class="anchor" aria-label="anchor" href="#statistical-correctness-rules-load-bearing"></a></h3>
 <p>mariposa’s core claim is SPSS-compatible, validated results. Contributions touching statistical code must follow these rules:</p>
 <ol style="list-style-type: decimal"><li>
-<strong>SPSS validation</strong>: New statistics need reference values from SPSS v29 and a validation test asserting them via <code>assert_spss()</code>. Tolerances come exclusively from the tier system in <code>tests/testthat/helper-validation-tolerances.R</code> — inline numeric tolerances are rejected by an automated discipline test.</li>
+<strong>SPSS validation</strong>: New statistics need reference values from IBM SPSS Statistics 32 and a validation test asserting them via <code>assert_spss()</code>. Tolerances come exclusively from the tier system in <code>tests/testthat/helper-validation-tolerances.R</code> — inline numeric tolerances are rejected by an automated discipline test.</li>
 <li>
 <strong>Weighted formulas live in one place</strong>: Any weighted formula belongs in <code>R/kernels-weighted.R</code>, never inline in a function file.</li>
 <li>

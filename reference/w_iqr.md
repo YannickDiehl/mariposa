@@ -104,10 +104,11 @@ for comprehensive descriptive statistics including IQR.
 
 ### Method
 
-Unweighted values use quantile Type 6 (SPSS HAVERAGE). Weighted values
-apply the HAVERAGE position to the cumulative weights with linear
-interpolation. Both reproduce SPSS FREQUENCIES (with and without
-`WEIGHT BY`); see
+Unweighted values use quantile Type 6 (SPSS HAVERAGE), except that, as
+in SPSS, a percentile whose position (n + 1) p reaches n has no value
+(`NA`). Weighted values use the SPSS rule for frequency weights (see
+[`w_quantile`](https://YannickDiehl.github.io/mariposa/reference/w_quantile.md)).
+Both reproduce SPSS FREQUENCIES (with and without `WEIGHT BY`); see
 [`vignette("spss-compatibility")`](https://YannickDiehl.github.io/mariposa/articles/spss-compatibility.md).
 
 Other weighted_statistics:

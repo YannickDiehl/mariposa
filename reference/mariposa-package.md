@@ -1,7 +1,7 @@
 # mariposa: 'SPSS'-Compatible Statistical Tools for Survey Data
 
 Statistical analysis of survey data with full support for survey
-weights, grouped operations, and 'tidyverse' integration. Provides 80
+weights, grouped operations, and 'tidyverse' integration. Provides 81
 functions for data import/export ('SPSS', 'Stata', 'SAS', 'Excel') with
 label roundtripping and tagged NA preservation, label management
 (variable labels, value labels, type conversions, missing value
@@ -12,7 +12,7 @@ comparisons, weighted statistics, scale analysis, regression,
 non-parametric tests, exact tests, factorial ANOVA, and ANCOVA. Every
 analysis offers compact print() and detailed summary() output with
 toggleable sections. Statistical results are checked against reference
-output of 'SPSS' version 29 (see the compatibility vignette for the
+output of 'SPSS' version 32 (see the compatibility vignette for the
 status of each function). Methods follow the published algorithms of IBM
 Corp. (2023, "IBM SPSS Statistics Algorithms"), the Lilliefors-corrected
 normality test of Dallal and Wilkinson (1986)

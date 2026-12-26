@@ -40,10 +40,10 @@ survey_data %>%
   normality_test(age, income)
 #> Normality Tests: age, income [Grouped: gender]
 #> [gender = Male]
-#>   age: KS = 0.029, p = 0.018; Shapiro-Wilk W = 0.989, p < 0.001 (n = 1194)
+#>   age: KS = 0.029, p = 0.034; Shapiro-Wilk W = 0.989, p < 0.001 (n = 1046)
 #>   income: KS = 0.080, p < 0.001; Shapiro-Wilk W = 0.960, p < 0.001 (n = 1046)
 #> [gender = Female]
-#>   age: KS = 0.030, p = 0.007; Shapiro-Wilk W = 0.990, p < 0.001 (n = 1306)
+#>   age: KS = 0.035, p = 0.003; Shapiro-Wilk W = 0.990, p < 0.001 (n = 1140)
 #>   income: KS = 0.081, p < 0.001; Shapiro-Wilk W = 0.965, p < 0.001 (n = 1140)
 #> Use summary() for detailed output.
 ```
@@ -53,7 +53,10 @@ assumption that matters is normality *within* each group. With large
 samples these tests flag even trivial deviations, so combine them with
 the skewness and kurtosis from
 [`describe()`](https://YannickDiehl.github.io/mariposa/reference/describe.md)
-before switching to a non-parametric alternative.
+before switching to a non-parametric alternative. As in SPSS, all
+variables are tested on the cases that are valid on every one of them;
+`missing = "pairwise"` tests each variable on all of its own valid
+values.
 
 ## t-Tests
 
@@ -114,7 +117,7 @@ survey_data %>%
 #>   -----------------------------------------------------------------
 #>   Variable           Cohen's d  Hedges' g  Glass' Delta   Magnitude
 #>   -----------------------------------------------------------------
-#>   life_satisfaction     -0.043     -0.043        -0.043  negligible
+#>   life_satisfaction     -0.043     -0.043        -0.044  negligible
 #>   -----------------------------------------------------------------
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
@@ -122,7 +125,7 @@ survey_data %>%
 #> Effect Size Interpretation:
 #> - Cohen's d: pooled standard deviation (classic)
 #> - Hedges' g: bias-corrected Cohen's d (preferred)
-#> - Glass' Delta: control group standard deviation only
+#> - Glass' Delta: standard deviation of the second (control) group only
 #> - Small effect: |effect| ~ 0.2
 #> - Medium effect: |effect| ~ 0.5
 #> - Large effect: |effect| ~ 0.8
@@ -242,34 +245,34 @@ Test the effects of two or more factors and their interactions:
 ``` r
 
 survey_data %>%
-  factorial_anova(dv = income, between = c(gender, education),
-                  weights = sampling_weight)
-#> Factorial ANOVA (2-Way): income by gender, education [Weighted], N = 2186
-#>   gender:           F(1, 2178) = 0.115, p = 0.735, eta2p = 0.000
-#>   education:        F(3, 2178) = 455.835, p < 0.001 ***, eta2p = 0.386
-#>   gender:education: F(3, 2178) = 0.300, p = 0.825, eta2p = 0.000
+  factorial_anova(dv = income, between = c(gender, education))
+#> Factorial ANOVA (2-Way): income by gender, education, N = 2186
+#>   gender:           F(1, 2178) = 0.098, p = 0.755, eta2p = 0.000
+#>   education:        F(3, 2178) = 463.521, p < 0.001 ***, eta2p = 0.390
+#>   gender:education: F(3, 2178) = 0.399, p = 0.754, eta2p = 0.001
 #> Use summary() for detailed output.
 ```
 
 The output uses Type III sums of squares and reports partial \eta^2 for
-each effect. Weighted analysis uses WLS estimation, matching SPSS
-UNIANOVA.
+each effect. With `weights`, each case weight is rounded to a whole
+number and counted as a frequency, as SPSS UNIANOVA does under
+`WEIGHT BY`. Design weights close to 1 therefore give the unweighted
+result (see
+[`vignette("survey-weights")`](https://YannickDiehl.github.io/mariposa/articles/survey-weights.md)).
 
 For the full output with descriptive statistics per cell:
 
 ``` r
 
 survey_data %>%
-  factorial_anova(dv = life_satisfaction, between = c(gender, region),
-                  weights = sampling_weight) %>%
+  factorial_anova(dv = life_satisfaction, between = c(gender, region)) %>%
   summary()
-#> Weighted Factorial ANOVA (2-Way ANOVA) Results
-#> ----------------------------------------------
+#> Factorial ANOVA (2-Way ANOVA) Results
+#> -------------------------------------
 #> 
 #> - Dependent variable: life_satisfaction
 #> - Factors: gender x region
 #> - Sum of squares: Type III
-#> - Weights variable: sampling_weight
 #> - N (complete cases): 2421
 #> - Missing: 79
 #> 
@@ -277,14 +280,14 @@ survey_data %>%
 #>   -------------------------------------------------------------------------------------------------------
 #>   Source           Type III Sum of Squares    df  Mean Square          F    Sig  Partial Eta Squared     
 #>   -------------------------------------------------------------------------------------------------------
-#>   Corrected Model                    3.714     3        1.238      0.927   .427                0.001     
-#>   Intercept                      20468.612     1    20468.612  15319.285  <.001                0.864  ***
-#>   gender                             0.010     1        0.010      0.008   .930                0.000     
-#>   region                             0.001     1        0.001      0.001   .979                0.000     
-#>   gender * region                    2.194     1        2.194      1.642   .200                0.001     
-#>   Error                           3229.435  2417        1.336                                            
-#>   Total                          35249.294  2421                                                         
-#>   Corrected Total                 3233.149  2420                                                         
+#>   Corrected Model                    3.311     3        1.104      0.830   .477                0.001     
+#>   Intercept                      19718.320     1    19718.320  14828.083  <.001                0.860  ***
+#>   gender                             0.006     1        0.006      0.005   .946                0.000     
+#>   region                             0.025     1        0.025      0.019   .891                0.000     
+#>   gender * region                    1.893     1        1.893      1.424   .233                0.001     
+#>   Error                           3214.116  2417        1.330                                            
+#>   Total                          35088.000  2421                                                         
+#>   Corrected Total                 3217.428  2420                                                         
 #>   -------------------------------------------------------------------------------------------------------
 #> R Squared = 0.001 (Adjusted R Squared = 0.000)
 #> 
@@ -292,15 +295,14 @@ survey_data %>%
 #>   -------------------------------------------
 #>   gender  region   Mean  Std. Deviation     N
 #>   -------------------------------------------
-#>   Male    East    3.659           1.238   228
-#>   Male    West    3.583           1.147   921
-#>   Female  East    3.589           1.230   237
-#>   Female  West    3.663           1.128  1035
+#>   Male    East    3.654           1.209   228
+#>   Male    West    3.591           1.154   921
+#>   Female  East    3.586           1.206   237
+#>   Female  West    3.666           1.127  1035
 #>   -------------------------------------------
-#> Note: Means and SDs are weighted (WLS)
 #> 
 #> Levene's Test of Equality of Error Variances
-#>   F(3, 2417) = 2.470, p = 0.060
+#>   F(3, 2417) = 1.586, p = 0.191
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
 ```
@@ -312,11 +314,10 @@ Compare groups while controlling for a covariate:
 ``` r
 
 survey_data %>%
-  ancova(dv = income, between = education, covariate = age,
-         weights = sampling_weight)
-#> ANCOVA: income by education, covariate: age [Weighted], N = 2186
-#>   age (covariate): F(1, 2181) = 0.019, p = 0.889, eta2p = 0.000
-#>   education:       F(3, 2181) = 458.943, p < 0.001 ***, eta2p = 0.387
+  ancova(dv = income, between = education, covariate = age)
+#> ANCOVA: income by education, covariate: age, N = 2186
+#>   age (covariate): F(1, 2181) = 0.030, p = 0.862, eta2p = 0.000
+#>   education:       F(3, 2181) = 466.246, p < 0.001 ***, eta2p = 0.391
 #> Use summary() for detailed output.
 ```
 

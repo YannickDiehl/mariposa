@@ -420,9 +420,10 @@ argument:</p>
 <div class="section level3">
 <h3 id="tests-that-round-the-weights">Tests That Round the Weights<a class="anchor" aria-label="anchor" href="#tests-that-round-the-weights"></a>
 </h3>
-<p>In its procedures <code>NPAR TESTS</code> and
-<code>NONPAR CORR</code>, SPSS rounds each case weight to a whole number
-and counts the case that many times. These functions do the same:</p>
+<p>In its procedures <code>NPAR TESTS</code>, <code>NONPAR CORR</code>
+and <code>UNIANOVA</code>, SPSS rounds each case weight to a whole
+number and counts the case that many times. These functions do the
+same:</p>
 <ul>
 <li>
 <code><a href="../reference/binomial_test.html">binomial_test()</a></code> and <code><a href="../reference/chisq_gof.html">chisq_gof()</a></code>
@@ -435,6 +436,12 @@ and counts the case that many times. These functions do the same:</p>
 <code><a href="../reference/wilcoxon_test.html">wilcoxon_test()</a></code> and <code><a href="../reference/friedman_test.html">friedman_test()</a></code>, with the
 post-hoc tests <code><a href="../reference/dunn_test.html">dunn_test()</a></code> and
 <code><a href="../reference/pairwise_wilcoxon.html">pairwise_wilcoxon()</a></code>
+</li>
+<li>
+<code><a href="../reference/factorial_anova.html">factorial_anova()</a></code> and <code><a href="../reference/ancova.html">ancova()</a></code>, as SPSS
+<code>UNIANOVA</code> does under <code>WEIGHT BY</code>, with their
+post-hoc tests <code><a href="../reference/tukey_test.html">tukey_test()</a></code> and
+<code><a href="../reference/scheffe_test.html">scheffe_test()</a></code>
 </li>
 </ul>
 <p>Design weights are often close to 1. If all of them round to 1, they

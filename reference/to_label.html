@@ -141,7 +141,14 @@ and <code><a href="to_labelled.html">to_labelled()</a></code> can restore the or
 instead of renumbering the levels 1, 2, 3. The attribute survives dplyr
 verbs (<code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange()</a></code>, ...) but, like the variable
 label, is dropped by base subsetting (<code>x[i]</code>) and no longer applies once
-the levels are renamed or extended.</p><div class="section">
+the levels are renamed or extended.</p>
+<p>SPSS user-missing codes of a <code>haven_labelled_spss</code> vector (from
+<code>haven::read_sav(user_na = TRUE)</code>) are missing values, as in
+<code><a href="read_spss.html">read_spss()</a></code>: they become <code>NA</code>, or levels named by their label with
+<code>drop_na = FALSE</code>.</p>
+<p>String variables with value labels (SPSS string variables read with
+<code><a href="read_spss.html">read_spss()</a></code>) are converted the same way: their text codes are replaced
+by the labels and user-missing strings become <code>NA</code>.</p><div class="section">
 <h3 id="when-to-use-this">When to Use This<a class="anchor" aria-label="anchor" href="#when-to-use-this"></a></h3>
 
 

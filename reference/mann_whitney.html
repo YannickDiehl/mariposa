@@ -101,7 +101,8 @@ go-to alternative when t-tests aren't appropriate.</p>
 <span>  weights <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  mu <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  alternative <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"two.sided"</span>, <span class="st">"less"</span>, <span class="st">"greater"</span><span class="op">)</span>,</span>
-<span>  conf.level <span class="op">=</span> <span class="fl">0.95</span></span>
+<span>  conf.level <span class="op">=</span> <span class="fl">0.95</span>,</span>
+<span>  exact <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -150,11 +151,22 @@ have higher values), so its sign matches the p-value.</p></dd>
 <dd><p>Not used. Rank tests report no confidence interval
 (SPSS <code>NPAR TESTS</code> neither); kept for backward compatibility.</p></dd>
 
+
+<dt id="arg-exact">exact<a class="anchor" aria-label="anchor" href="#arg-exact"></a></dt>
+<dd><p>Also compute the exact permutation test (SPSS
+<code>/METHOD=EXACT</code>)? Adds <code>p_exact_2sided</code>,
+<code>p_exact_1sided</code> and <code>p_point</code> (Default: FALSE). See
+"Exact p-values".</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>Test results showing whether groups differ, including:</p><ul><li><p>U and W statistics (test statistics)</p></li>
 <li><p>Z-score and p-value (are groups different?)</p></li>
+<li><p><code>p_exact</code>: for small samples the exact p-value SPSS always prints
+(<code>"Exact Sig. [2*(1-tailed Sig.)]"</code>), otherwise <code>NA</code></p></li>
+<li><p>With <code>exact = TRUE</code>: <code>p_exact_2sided</code>, <code>p_exact_1sided</code>
+and <code>p_point</code> (point probability)</p></li>
 <li><p>Effect size r (<code>r_effect</code>, how big is the difference?)</p></li>
 <li><p>Rank means for each group (which group is higher?)
 Use <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> for the full SPSS-style output with toggleable sections.</p></li>
@@ -209,6 +221,29 @@ Use <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">su
 <li><p>Consider plotting the data to see the pattern</p></li>
 <li><p>Use this for Likert scales and rating data</p></li>
 </ul></div>
+
+<div class="section">
+<h3 id="exact-p-values">Exact p-values<a class="anchor" aria-label="anchor" href="#exact-p-values"></a></h3>
+
+
+<p>The p-value in <code>p_value</code> uses the normal approximation, as SPSS's
+"Asymp. Sig.". For small samples (\(n_1 n_2 \le 400\) and
+\(n_1 n_2 / 2 + \min(n_1, n_2) \le 220\)) SPSS also prints the exact
+p-value <code>"Exact Sig. [2*(1-tailed Sig.)]"</code>: twice the probability of a U as
+small as the observed one, from the distribution of U without ties (SPSS
+notes "Not corrected for ties"). <code>mann_whitney()</code> reports it as
+<code>p_exact</code>; with a one-sided <code>alternative</code> it is the one tail.</p>
+<p><code>exact = TRUE</code> adds the exact permutation test of SPSS
+<code>/METHOD=EXACT</code>: the distribution of the rank sum over all ways to
+split the cases into the two groups. Tied values keep their midranks, so
+these p-values are exact also with ties. As in SPSS, the two-sided
+p-value is the probability of a rank sum at least as far from its
+expected value as the observed one, the one-sided p-value the
+probability in the direction of the observed rank sum and the point
+probability that of the observed rank sum itself. For large samples the
+computation is skipped with a warning; the asymptotic p-value is then
+accurate.</p>
+</div>
 
 <div class="section">
 <h3 id="weighted-analyses">Weighted analyses<a class="anchor" aria-label="anchor" href="#weighted-analyses"></a></h3>
@@ -318,6 +353,15 @@ Bulletin, 1(6), 80-83.</p>
 <span class="r-in"><span>  <span class="fu">mann_whitney</span><span class="op">(</span><span class="va">life_satisfaction</span>, group <span class="op">=</span> <span class="va">region</span>, alternative <span class="op">=</span> <span class="st">"greater"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Mann-Whitney U Test: life_satisfaction by region</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   U = 452568.5, Z = 0.168, p = 0.433, r = 0.003 (negligible), N = 2421</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Small sample: exact p-values (SPSS /METHOD=EXACT)</span></span></span>
+<span class="r-in"><span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">id</span> <span class="op">&lt;=</span> <span class="fl">16</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
+<span class="r-in"><span>  <span class="fu">mann_whitney</span><span class="op">(</span><span class="va">life_satisfaction</span>, group <span class="op">=</span> <span class="va">gender</span>, exact <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Mann-Whitney U Test: life_satisfaction by gender</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   U = 28.5, Z = -0.328, p = 0.743, r = 0.082 (negligible), N = 16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Exact (small sample): p = 0.758</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># --- Three-layer output ---</span></span></span>

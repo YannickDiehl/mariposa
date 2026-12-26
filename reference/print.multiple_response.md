@@ -52,11 +52,11 @@ multiple_response(d, gov, media)
 #>   --------------------------------------------
 #>   Option  Responses n  Responses %  % of Cases
 #>   --------------------------------------------
-#>   gov             583         55.4        23.4
-#>   media           470         44.6        18.8
+#>   gov             583         55.4        61.1
+#>   media           470         44.6        49.3
 #>   --------------------------------------------
-#>   Total          1053        100.0        42.2
+#>   Total          1053        100.0       110.4
 #>   --------------------------------------------
-#>   Valid cases: 2494 | Total responses: 1053 | Excluded (all missing): 6
-#>   % of Cases can sum above 100% (multiple mentions per case).
+#>   Valid cases: 954 | Missing: 1546 | Total responses: 1053
+#>   Valid cases have at least one mention; % of Cases can sum above 100%.
 ```

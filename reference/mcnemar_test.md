@@ -42,9 +42,10 @@ mcnemar_test(data, var1, var2, weights = NULL, correct = TRUE, ...)
 
 - weights:
 
-  Optional survey weights for population-representative results. Give a
-  column name (unquoted or as a string), an expression such as
-  `sampling_weight * 2`, or a numeric vector with one weight per row.
+  Optional survey weights, rounded to whole numbers as in SPSS (see
+  "Weighted analyses"). Give a column name (unquoted or as a string), an
+  expression such as `sampling_weight * 2`, or a numeric vector with one
+  weight per row.
 
 - correct:
 
@@ -121,9 +122,20 @@ The exact test uses a binomial test on the discordant pairs.
 - For paired data with more than 2 levels: Consider the Bowker test of
   symmetry
 
+### Weighted analyses
+
+As SPSS `NPAR TESTS /MCNEMAR` does, `mcnemar_test()` rounds each case
+weight to a whole number and counts the case that many times. A weight
+that rounds to 0 removes the case. Design weights close to 1 often all
+round to 1. The result then equals the unweighted test, which a warning
+and the output say.
+
 ### SPSS Equivalent
 
-SPSS: `CROSSTABS /STATISTICS=MCNEMAR`
+SPSS: `NPAR TESTS /MCNEMAR` (chi-square with continuity correction).
+`CROSSTABS /STATISTICS=MCNEMAR` gives the same exact p-value without
+weights; with weights it rounds the cell totals instead of the case
+weights.
 
 ## References
 

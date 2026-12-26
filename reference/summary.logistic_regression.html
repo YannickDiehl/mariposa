@@ -115,7 +115,11 @@ table, and coefficient table.</p>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <code>summary.logistic_regression</code> object.</p>
+    <p>A <code>summary.logistic_regression</code> object. For an ungrouped
+model it also inherits from <code>summary.glm</code> and carries its fields
+(<code>coefficients</code> matrix, <code>dispersion</code>, <code>df</code>,
+<code>cov.unscaled</code>, <code>deviance</code>, ...), so packages that read
+<code>summary(model)</code> work with it.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -161,8 +165,24 @@ table, and coefficient table.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      Chi-square  df   Sig.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         150.764   8  &lt;.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         153.390   8  &lt;.001</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Contingency Table for Hosmer and Lemeshow Test</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Group  0 Observed  0 Expected  1 Observed  1 Expected  Total</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1             196     154.405          16      57.595    212</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2             164     134.487          48      77.513    212</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3              81     121.624         131      90.376    212</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4              88     109.642         125     103.358    213</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5              91      98.007         122     114.993    213</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   6              87      85.511         126     127.489    213</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   7              52      71.908         160     140.092    212</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   8              49      56.069         163     155.931    212</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   9              37      39.300         175     172.700    212</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   10             43      17.048         161     186.952    204</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Classification Table (cutoff = 0.50; rows: observed, columns: predicted)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
@@ -177,9 +197,9 @@ table, and coefficient table.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Term              B      S.E.     Wald  df   Sig.       Exp(B)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)  -2.252     0.212  112.868   1  &lt;.001  ***   0.105</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)  -2.252     0.212  112.852   1  &lt;.001  ***   0.105</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   age           0.001     0.003    0.174   1   .677        1.001</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   income        0.001  4.26e-05  268.118   1  &lt;.001  ***  1.0007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income        0.001  4.26e-05  268.050   1  &lt;.001  ***  1.0007</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>
@@ -226,16 +246,32 @@ table, and coefficient table.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      Chi-square  df   Sig.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         150.764   8  &lt;.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         153.390   8  &lt;.001</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Contingency Table for Hosmer and Lemeshow Test</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Group  0 Observed  0 Expected  1 Observed  1 Expected  Total</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1             196     154.405          16      57.595    212</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2             164     134.487          48      77.513    212</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3              81     121.624         131      90.376    212</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4              88     109.642         125     103.358    213</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5              91      98.007         122     114.993    213</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   6              87      85.511         126     127.489    213</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   7              52      71.908         160     140.092    212</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   8              49      56.069         163     155.931    212</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   9              37      39.300         175     172.700    212</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   10             43      17.048         161     186.952    204</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Variables in the Equation</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Term              B      S.E.     Wald  df   Sig.       Exp(B)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)  -2.252     0.212  112.868   1  &lt;.001  ***   0.105</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (Intercept)  -2.252     0.212  112.852   1  &lt;.001  ***   0.105</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   age           0.001     0.003    0.174   1   .677        1.001</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   income        0.001  4.26e-05  268.118   1  &lt;.001  ***  1.0007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income        0.001  4.26e-05  268.050   1  &lt;.001  ***  1.0007</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   --------------------------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ---------------------------------------</span>

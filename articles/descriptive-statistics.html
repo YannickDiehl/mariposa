@@ -509,7 +509,7 @@ what proportion has each education level?”</p>
 <span><span class="co">#&gt; - Column variable: employment</span></span>
 <span><span class="co">#&gt; - Percentages: Row percentages</span></span>
 <span><span class="co">#&gt; - Weights variable: sampling_weight</span></span>
-<span><span class="co">#&gt; - N (valid): 2516 (weighted)</span></span>
+<span><span class="co">#&gt; - N (valid): 2518 (weighted)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; +--------------------------------+---------+----------+------------+---------+-------+--------+</span></span>
 <span><span class="co">#&gt; |                                |                     Employment status                      |</span></span>
@@ -551,7 +551,8 @@ what proportion has each education level?”</p>
 <span><span class="co">#&gt; - Column variable: employment</span></span>
 <span><span class="co">#&gt; - Percentages: Row percentages</span></span>
 <span><span class="co">#&gt; - Weights variable: sampling_weight</span></span>
-<span><span class="co">#&gt; - N (valid): 509 (weighted)</span></span>
+<span><span class="co">#&gt; - N (valid): 507 (weighted)</span></span>
+<span><span class="co">#&gt; - Missing: 2.032 (weighted)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; +--------------------------------+---------+----------+------------+---------+-------+--------+</span></span>
 <span><span class="co">#&gt; |                                |                     Employment status                      |</span></span>
@@ -582,7 +583,7 @@ what proportion has each education level?”</p>
 <span><span class="co">#&gt; - Column variable: employment</span></span>
 <span><span class="co">#&gt; - Percentages: Row percentages</span></span>
 <span><span class="co">#&gt; - Weights variable: sampling_weight</span></span>
-<span><span class="co">#&gt; - N (valid): 2007 (weighted)</span></span>
+<span><span class="co">#&gt; - N (valid): 2008 (weighted)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; +--------------------------------+---------+----------+------------+---------+-------+--------+</span></span>
 <span><span class="co">#&gt; |                                |                     Employment status                      |</span></span>
@@ -613,7 +614,8 @@ variables. <code><a href="../reference/multiple_response.html">multiple_response
 <code>MULT RESPONSE</code>) analyzes them as one set, with the two
 percentage bases SPSS users expect: <em>percent of responses</em> (sums
 to 100%) and <em>percent of cases</em> (can sum above 100%, because
-respondents tick several boxes):</p>
+respondents tick several boxes). As in SPSS, the cases are the
+respondents with at least one mention:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Example set: institutions a respondent trusts highly (rating 4-5)</span></span>
 <span><span class="va">trust_set</span> <span class="op">&lt;-</span> <span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
@@ -636,14 +638,14 @@ respondents tick several boxes):</p>
 <span><span class="co">#&gt;   ---------------------------------------------</span></span>
 <span><span class="co">#&gt;   Option   Responses n  Responses %  % of Cases</span></span>
 <span><span class="co">#&gt;   ---------------------------------------------</span></span>
-<span><span class="co">#&gt;   gov              586         22.9        23.3</span></span>
-<span><span class="co">#&gt;   media            477         18.7        18.9</span></span>
-<span><span class="co">#&gt;   science         1490         58.4        59.2</span></span>
+<span><span class="co">#&gt;   gov              586         22.9        31.2</span></span>
+<span><span class="co">#&gt;   media            477         18.7        25.4</span></span>
+<span><span class="co">#&gt;   science         1490         58.4        79.3</span></span>
 <span><span class="co">#&gt;   ---------------------------------------------</span></span>
-<span><span class="co">#&gt;   Total           2553        100.0       101.5</span></span>
+<span><span class="co">#&gt;   Total           2553        100.0       135.9</span></span>
 <span><span class="co">#&gt;   ---------------------------------------------</span></span>
-<span><span class="co">#&gt;   Valid cases: 2516 | Total responses: 2553 | Excluded (all missing): 0</span></span>
-<span><span class="co">#&gt;   % of Cases can sum above 100% (multiple mentions per case).</span></span></code></pre></div>
+<span><span class="co">#&gt;   Valid cases: 1879 | Missing: 638 | Total responses: 2553</span></span>
+<span><span class="co">#&gt;   Valid cases have at least one mention; % of Cases can sum above 100%.</span></span></code></pre></div>
 <p>Cross the set against a demographic with <code>by</code> — mentions
 and case-based column percentages per group:</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
@@ -662,24 +664,24 @@ and case-based column percentages per group:</p>
 <span><span class="co">#&gt;   ---------------------------------------------</span></span>
 <span><span class="co">#&gt;   Option   Responses n  Responses %  % of Cases</span></span>
 <span><span class="co">#&gt;   ---------------------------------------------</span></span>
-<span><span class="co">#&gt;   gov              586         22.9        23.3</span></span>
-<span><span class="co">#&gt;   media            477         18.7        18.9</span></span>
-<span><span class="co">#&gt;   science         1490         58.4        59.2</span></span>
+<span><span class="co">#&gt;   gov              586         22.9        31.2</span></span>
+<span><span class="co">#&gt;   media            477         18.7        25.4</span></span>
+<span><span class="co">#&gt;   science         1490         58.4        79.3</span></span>
 <span><span class="co">#&gt;   ---------------------------------------------</span></span>
-<span><span class="co">#&gt;   Total           2553        100.0       101.5</span></span>
+<span><span class="co">#&gt;   Total           2553        100.0       135.9</span></span>
 <span><span class="co">#&gt;   ---------------------------------------------</span></span>
-<span><span class="co">#&gt;   Valid cases: 2516 | Total responses: 2553 | Excluded (all missing): 0</span></span>
-<span><span class="co">#&gt;   % of Cases can sum above 100% (multiple mentions per case).</span></span>
+<span><span class="co">#&gt;   Valid cases: 1879 | Missing: 638 | Total responses: 2553</span></span>
+<span><span class="co">#&gt;   Valid cases have at least one mention; % of Cases can sum above 100%.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Crosstab: set BY gender (% of cases per column)</span></span>
 <span><span class="co">#&gt;   -----------------------------------------------------</span></span>
 <span><span class="co">#&gt;   Option                Male       Female         Total</span></span>
 <span><span class="co">#&gt;   -----------------------------------------------------</span></span>
-<span><span class="co">#&gt;   gov            280 (23.4%)  306 (23.2%)   586 (23.3%)</span></span>
-<span><span class="co">#&gt;   media          214 (17.9%)  262 (19.8%)   477 (18.9%)</span></span>
-<span><span class="co">#&gt;   science        694 (58.1%)  797 (60.3%)  1490 (59.2%)</span></span>
+<span><span class="co">#&gt;   gov            280 (32.0%)  306 (30.5%)   586 (31.2%)</span></span>
+<span><span class="co">#&gt;   media          214 (24.5%)  262 (26.1%)   477 (25.4%)</span></span>
+<span><span class="co">#&gt;   science        694 (79.4%)  797 (79.3%)  1490 (79.3%)</span></span>
 <span><span class="co">#&gt;   -----------------------------------------------------</span></span>
-<span><span class="co">#&gt;   Total (cases)         1195         1321          2516</span></span>
+<span><span class="co">#&gt;   Total (cases)          874         1005          1879</span></span>
 <span><span class="co">#&gt;   -----------------------------------------------------</span></span>
 <span><span class="co">#&gt;   Percentages and totals are based on cases (respondents).</span></span></code></pre></div>
 </div>
@@ -771,7 +773,7 @@ patterns. It is the fastest way to orient yourself in a new dataset.</p>
 <span><span class="co">#&gt; - Column variable: employment</span></span>
 <span><span class="co">#&gt; - Percentages: Row percentages</span></span>
 <span><span class="co">#&gt; - Weights variable: sampling_weight</span></span>
-<span><span class="co">#&gt; - N (valid): 2516 (weighted)</span></span>
+<span><span class="co">#&gt; - N (valid): 2518 (weighted)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; +--------------------------------+---------+----------+------------+---------+-------+--------+</span></span>
 <span><span class="co">#&gt; |                                |                     Employment status                      |</span></span>

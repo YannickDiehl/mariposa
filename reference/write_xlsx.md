@@ -92,6 +92,15 @@ value labels ("missing"), making it easy to filter in Excel.
 Data values are written as their underlying numeric or character codes
 (not as label text), preserving the original coding scheme.
 
+Date-times are written as the clock time they show in their own time
+zone (Excel has no time zones);
+[`read_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/read_xlsx.md)
+returns that clock time in UTC. Excel cannot store dates before 1 March
+1900 correctly, so a date column with such dates is written as text
+(`YYYY-MM-DD`) with a warning;
+[`read_xlsx()`](https://YannickDiehl.github.io/mariposa/reference/read_xlsx.md)
+turns it back into dates.
+
 ### Codebook Export
 
 The codebook export reproduces the HTML codebook layout: each variable

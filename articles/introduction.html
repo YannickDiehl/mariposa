@@ -98,21 +98,22 @@ analysis. It covers the entire workflow — from importing SPSS, Stata,
 SAS, and Excel files through label management, recoding, and
 standardization to statistical analysis with survey weights and
 publication-ready output.</p>
-<p>Statistical results are checked against reference output of SPSS v29,
-so researchers migrating from SPSS get the numbers they know;
-<code><a href="../articles/spss-compatibility.html">vignette("spss-compatibility")</a></code> shows the status of every
-function.</p>
+<p>Statistical results are checked against reference output of IBM SPSS
+Statistics 32, so researchers migrating from SPSS get the numbers they
+know; <code><a href="../articles/spss-compatibility.html">vignette("spss-compatibility")</a></code> shows the status of
+every function.</p>
 <div class="section level3">
 <h3 id="key-features">Key Features<a class="anchor" aria-label="anchor" href="#key-features"></a>
 </h3>
 <ul>
 <li>
-<strong>76 functions</strong> across 15 categories</li>
+<strong>81 functions</strong> across 15 categories</li>
 <li>
 <strong>Full data pipeline</strong>: import → labels →
 transformation → analysis → export</li>
 <li>
-<strong>Survey weights</strong> built into every function</li>
+<strong>Survey weights</strong> in every analysis function that SPSS
+can weight</li>
 <li>
 <strong>Tidyverse integration</strong>: pipes (<code>%&gt;%</code>),
 <code><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by()</a></code>, tidyselect</li>
@@ -121,8 +122,8 @@ transformation → analysis → export</li>
 detailed <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>
 </li>
 <li>
-<strong>SPSS-validated</strong>: 4,986+ tests ensure results match
-SPSS v29</li>
+<strong>SPSS-validated</strong>: about 20,000 values compared with
+IBM SPSS Statistics 32</li>
 </ul>
 </div>
 </div>
@@ -386,7 +387,7 @@ all details</li>
 <span><span class="co">#&gt;   -----------------------------------------------------------------</span></span>
 <span><span class="co">#&gt;   Variable           Cohen's d  Hedges' g  Glass' Delta   Magnitude</span></span>
 <span><span class="co">#&gt;   -----------------------------------------------------------------</span></span>
-<span><span class="co">#&gt;   life_satisfaction     -0.043     -0.043        -0.043  negligible</span></span>
+<span><span class="co">#&gt;   life_satisfaction     -0.043     -0.043        -0.044  negligible</span></span>
 <span><span class="co">#&gt;   -----------------------------------------------------------------</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05</span></span>
@@ -394,7 +395,7 @@ all details</li>
 <span><span class="co">#&gt; Effect Size Interpretation:</span></span>
 <span><span class="co">#&gt; - Cohen's d: pooled standard deviation (classic)</span></span>
 <span><span class="co">#&gt; - Hedges' g: bias-corrected Cohen's d (preferred)</span></span>
-<span><span class="co">#&gt; - Glass' Delta: control group standard deviation only</span></span>
+<span><span class="co">#&gt; - Glass' Delta: standard deviation of the second (control) group only</span></span>
 <span><span class="co">#&gt; - Small effect: |effect| ~ 0.2</span></span>
 <span><span class="co">#&gt; - Medium effect: |effect| ~ 0.5</span></span>
 <span><span class="co">#&gt; - Large effect: |effect| ~ 0.8</span></span>

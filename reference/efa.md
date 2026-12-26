@@ -61,7 +61,9 @@ efa(
   `"ml"` (Maximum Likelihood, enables goodness-of-fit testing, assumes
   multivariate normality). ML uses SPSS's starting values, bounds a
   Heywood variable's communality at .999 as SPSS does and keeps SPSS's
-  factor order.
+  factor order. A warning names the variables whose communality reached
+  this bound (a Heywood case: the solution should be interpreted with
+  caution).
 
 - weights:
 
@@ -72,8 +74,13 @@ efa(
 - use:
 
   How to handle missing data for correlation computation: `"pairwise"`
-  (default, matches SPSS) or `"complete"` (listwise; `"listwise"` is
-  accepted as an alias).
+  (default; each correlation uses all cases valid on both items, SPSS
+  `/MISSING PAIRWISE`) or `"complete"` (only cases valid on all items,
+  SPSS `/MISSING LISTWISE`; `"listwise"` is accepted as an alias). Note
+  that SPSS FACTOR excludes cases listwise unless `/MISSING PAIRWISE` is
+  given: use `use = "complete"` to reproduce a FACTOR run without a
+  `/MISSING` subcommand. Without missing values both give the same
+  result.
 
 - sort:
 

@@ -70,6 +70,14 @@ or
 instead, which preserve full label metadata. Variable labels are
 preserved.
 
+### Dates and Times
+
+SAS transport files store date-times without a time zone. A date-time is
+written as the clock time it shows in its own time zone (12:00 in
+Europe/Berlin becomes 12:00), with a message;
+[`read_xpt()`](https://YannickDiehl.github.io/mariposa/reference/read_xpt.md)
+returns the same clock time in UTC.
+
 ## See also
 
 [`read_xpt()`](https://YannickDiehl.github.io/mariposa/reference/read_xpt.md)
@@ -100,6 +108,6 @@ if (requireNamespace("haven", quietly = TRUE)) {
 
   unlink(tmp)
 }
-#> ✔ Wrote 16 variables (2500 obs.) to file19071595634c.xpt
+#> ✔ Wrote 16 variables (2500 obs.) to file18685c85b06f.xpt
 # }
 ```

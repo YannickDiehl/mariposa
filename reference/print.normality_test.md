@@ -36,7 +36,7 @@ Invisibly returns the input object `x`.
 result <- normality_test(survey_data, age, income)
 result              # compact overview
 #> Normality Tests: age, income
-#>   age: KS = 0.028, p < 0.001; Shapiro-Wilk W = 0.990, p < 0.001 (n = 2500)
+#>   age: KS = 0.028, p < 0.001; Shapiro-Wilk W = 0.990, p < 0.001 (n = 2186)
 #>   income: KS = 0.079, p < 0.001; Shapiro-Wilk W = 0.963, p < 0.001 (n = 2186)
 #> Use summary() for detailed output.
 summary(result)     # full detailed output
@@ -44,12 +44,13 @@ summary(result)     # full detailed output
 #> Normality Tests Results
 #> -----------------------
 #> - Variables: age, income
+#> - Missing values: excluded listwise (cases valid on all variables)
 #> 
 #> Tests of Normality
 #>   ------------------------------------------
 #>   Variable     KS    df   KS p      W    W p
 #>   ------------------------------------------
-#>   age       0.028  2500  <.001  0.990  <.001
+#>   age       0.028  2186  <.001  0.990  <.001
 #>   income    0.079  2186  <.001  0.963  <.001
 #>   ------------------------------------------
 #> 

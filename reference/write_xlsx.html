@@ -171,6 +171,11 @@ distinguishes between regular value labels ("valid") and tagged missing
 value labels ("missing"), making it easy to filter in Excel.</p>
 <p>Data values are written as their underlying numeric or character codes
 (not as label text), preserving the original coding scheme.</p>
+<p>Date-times are written as the clock time they show in their own time
+zone (Excel has no time zones); <code><a href="read_xlsx.html">read_xlsx()</a></code> returns that clock time in
+UTC. Excel cannot store dates before 1 March 1900 correctly, so a date
+column with such dates is written as text (<code>YYYY-MM-DD</code>) with a warning;
+<code><a href="read_xlsx.html">read_xlsx()</a></code> turns it back into dates.</p>
 </div>
 
 <div class="section">

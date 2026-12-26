@@ -61,6 +61,19 @@ Stata supports at most 27 distinct missing types per variable. SPSS data
 with more than 27 tagged NA types in a single variable may lose some
 distinctions (though this is extremely rare in practice).
 
+Variable names must follow Stata's rules (at most 32 characters,
+letters, digits and underscores, no reserved words such as `int` or
+`long`); `write_stata()` lists every invalid name before it writes
+anything.
+
+### Dates and Times
+
+Stata files store date-times without a time zone. A date-time is written
+as the clock time it shows in its own time zone (12:00 in Europe/Berlin
+becomes 12:00), with a message;
+[`read_stata()`](https://YannickDiehl.github.io/mariposa/reference/read_stata.md)
+returns the same clock time in UTC.
+
 ## See also
 
 [`read_stata()`](https://YannickDiehl.github.io/mariposa/reference/read_stata.md)
@@ -93,7 +106,7 @@ if (requireNamespace("haven", quietly = TRUE)) {
 
   unlink(c(tmp, tmp13))
 }
-#> ✔ Wrote 16 variables (2500 obs.) to file190774d53825.dta
-#> ✔ Wrote 16 variables (2500 obs.) to file190747633985.dta
+#> ✔ Wrote 16 variables (2500 obs.) to file18683c649288.dta
+#> ✔ Wrote 16 variables (2500 obs.) to file18684a4b06fc.dta
 # }
 ```

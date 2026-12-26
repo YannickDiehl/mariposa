@@ -121,7 +121,9 @@ between-subjects factors (2-3 factors). These must be categorical variables
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
 <dd><p>Optional survey weights for population-representative
 results. Give a column name (unquoted or as a string), an expression such
-as <code>sampling_weight * 2</code>, or a numeric vector with one weight per row.</p></dd>
+as <code>sampling_weight * 2</code>, or a numeric vector with one weight per row.
+As in SPSS UNIANOVA under <code>WEIGHT BY</code>, each case weight is rounded
+to a whole number and counted as a frequency (see Details).</p></dd>
 
 
 <dt id="arg-ss-type">ss_type<a class="anchor" aria-label="anchor" href="#arg-ss-type"></a></dt>
@@ -135,7 +137,9 @@ implemented. Passing 2 issues a warning and computes Type III.</p></dd>
 <dd><p>Tibble with Source, SS, df, MS, F, p, Partial Eta Squared</p></dd>
 
 <dt>descriptives</dt>
-<dd><p>Tibble with cell means, SDs, and Ns for each factor combination</p></dd>
+<dd><p>Tibble with cell means, SDs, and Ns for each factor
+combination (with weights: weighted means and SDs, N = sum of the
+rounded weights)</p></dd>
 
 <dt>levene_test</dt>
 <dd><p>Tibble with Levene's test results (F, df1, df2, p)</p></dd>
@@ -144,7 +148,8 @@ implemented. Passing 2 issues a warning and computes Type III.</p></dd>
 <dd><p>R-squared and Adjusted R-squared</p></dd>
 
 <dt>model</dt>
-<dd><p>The underlying model object for S3 dispatch</p></dd>
+<dd><p>The underlying <code>lm</code> model (with weights: fitted
+with the rounded case weights)</p></dd>
 
 <dt>call_info</dt>
 <dd><p>List with metadata (dv, factors, weighted, n_total, n_missing)</p></dd>
@@ -176,6 +181,18 @@ per group.</p>
 </ul></div>
 
 <div class="section">
+<h3 id="weights">Weights<a class="anchor" aria-label="anchor" href="#weights"></a></h3>
+
+
+<p>SPSS UNIANOVA rounds each case weight to a whole number and counts the
+case that many times; <code>factorial_anova()</code> does the same. The sample size N is
+the sum of the rounded weights, the error degrees of freedom are N minus
+the number of model parameters, and cases whose weight rounds to 0 are
+left out. Design weights close to 1 all round to 1 and then have no
+effect: the result is the unweighted one, and a warning says so.</p>
+</div>
+
+<div class="section">
 <h3 id="type-iii-sum-of-squares">Type III Sum of Squares<a class="anchor" aria-label="anchor" href="#type-iii-sum-of-squares"></a></h3>
 
 
@@ -199,7 +216,8 @@ sizes). It uses orthogonal contrasts (contr.sum) internally.</p>
 
 
 <p>If the ANOVA is significant:</p><ol><li><p>Check which effects are significant (main effects vs. interactions)</p></li>
-<li><p>Use <code><a href="tukey_test.html">tukey_test()</a></code> for post-hoc comparisons on main effects</p></li>
+<li><p>Use <code><a href="tukey_test.html">tukey_test()</a></code> for post-hoc comparisons on main effects
+(factors with three or more levels)</p></li>
 <li><p>Examine cell means to interpret interaction patterns</p></li>
 <li><p>Consider effect sizes for practical significance</p></li>
 </ol></div>
@@ -250,15 +268,19 @@ Analyzing Data (2nd ed.). Lawrence Erlbaum Associates.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   gender:education: F(3, 2178) = 0.399, p = 0.754, eta2p = 0.001</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Two-way ANOVA with weights</span></span></span>
+<span class="r-in"><span><span class="co"># Two-way ANOVA with weights (rounded to whole numbers as in SPSS;</span></span></span>
+<span class="r-in"><span><span class="co"># sampling_weight rounds to 1, so a warning says they have no effect)</span></span></span>
 <span class="r-in"><span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu">factorial_anova</span><span class="op">(</span>dv <span class="op">=</span> <span class="va">life_satisfaction</span>, between <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">gender</span>, <span class="va">region</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                  weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Factorial ANOVA (2-Way): life_satisfaction by gender, region [Weighted],</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   N = 2421</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gender:        F(1, 2417) = 0.008, p = 0.930, eta2p = 0.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   region:        F(1, 2417) = 0.001, p = 0.979, eta2p = 0.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gender:region: F(1, 2417) = 1.642, p = 0.200, eta2p = 0.001</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The weights have no effect: all weights of `sampling_weight` round to 1.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> As in SPSS, this procedure rounds each case weight to a whole number, so the</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span>   result is the unweighted one.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Factorial ANOVA (2-Way): life_satisfaction by gender, region</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [Unweighted: all weights round to 1], N = 2421</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gender:        F(1, 2417) = 0.005, p = 0.946, eta2p = 0.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   region:        F(1, 2417) = 0.019, p = 0.891, eta2p = 0.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gender:region: F(1, 2417) = 1.424, p = 0.233, eta2p = 0.001</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Separate ANOVA for each region</span></span></span>
@@ -294,8 +316,9 @@ Analyzing Data (2nd ed.). Lawrence Erlbaum Associates.</p>
 <span class="r-in"><span>  <span class="fu">factorial_anova</span><span class="op">(</span>dv <span class="op">=</span> <span class="va">income</span>, between <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">gender</span>, <span class="va">education</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">result</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="tukey_test.html">tukey_test</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Tukey HSD Post-Hoc Test by gender x education</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gender: 1 comparison, 0 significant (p &lt; .05)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   education: 6 comparisons, 6 significant (p &lt; .05)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   No post-hoc test for gender: fewer than three groups</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     (the F test of the factor compares the two means).</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for the full comparison table.</span>
 <span class="r-in"><span><span class="va">result</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="levene_test.html">levene_test</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Levene's Test: income by gender * education</span>

@@ -90,7 +90,7 @@ avoiding false positives.</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>ANOVA results from <code><a href="oneway_anova.html">oneway_anova()</a></code></p></dd>
+<dd><p>ANOVA results from <code><a href="oneway_anova.html">oneway_anova()</a></code> or <code><a href="factorial_anova.html">factorial_anova()</a></code></p></dd>
 
 
 <dt id="arg-conf-level">conf.level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a></dt>
@@ -151,6 +151,17 @@ intervals of the group means.</p></dd>
 <li><p>Protects only pairwise comparisons</p></li>
 <li><p>Narrower confidence intervals</p></li>
 </ul></div>
+
+<div class="section">
+<h3 id="after-factorial-anova-">After factorial_anova()<a class="anchor" aria-label="anchor" href="#after-factorial-anova-"></a></h3>
+
+
+<p>As SPSS UNIANOVA does, each factor with three or more levels is tested on
+its observed level means with the error term of the full model (its
+Mean Square and degrees of freedom of Error). A factor with two levels
+gets no post-hoc test: the F test of the factor already compares its two
+means. The output names such factors.</p>
+</div>
 
 <div class="section">
 <h3 id="reading-the-output">Reading the Output<a class="anchor" aria-label="anchor" href="#reading-the-output"></a></h3>

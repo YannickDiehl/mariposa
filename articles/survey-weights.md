@@ -364,9 +364,9 @@ survey_data %>%
 
 ### Tests That Round the Weights
 
-In its procedures `NPAR TESTS` and `NONPAR CORR`, SPSS rounds each case
-weight to a whole number and counts the case that many times. These
-functions do the same:
+In its procedures `NPAR TESTS`, `NONPAR CORR` and `UNIANOVA`, SPSS
+rounds each case weight to a whole number and counts the case that many
+times. These functions do the same:
 
 - [`binomial_test()`](https://YannickDiehl.github.io/mariposa/reference/binomial_test.md)
   and
@@ -383,6 +383,13 @@ functions do the same:
   [`dunn_test()`](https://YannickDiehl.github.io/mariposa/reference/dunn_test.md)
   and
   [`pairwise_wilcoxon()`](https://YannickDiehl.github.io/mariposa/reference/pairwise_wilcoxon.md)
+- [`factorial_anova()`](https://YannickDiehl.github.io/mariposa/reference/factorial_anova.md)
+  and
+  [`ancova()`](https://YannickDiehl.github.io/mariposa/reference/ancova.md),
+  as SPSS `UNIANOVA` does under `WEIGHT BY`, with their post-hoc tests
+  [`tukey_test()`](https://YannickDiehl.github.io/mariposa/reference/tukey_test.md)
+  and
+  [`scheffe_test()`](https://YannickDiehl.github.io/mariposa/reference/scheffe_test.md)
 
 Design weights are often close to 1. If all of them round to 1, they
 have no effect: the result is the unweighted one. mariposa then gives a

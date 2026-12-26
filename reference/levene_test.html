@@ -131,7 +131,8 @@ as <code>sampling_weight * 2</code>, or a numeric vector with one weight per row
 
 <dt id="arg-center">center<a class="anchor" aria-label="anchor" href="#arg-center"></a></dt>
 <dd><p>How to measure center: <code>"mean"</code> (default) or
-<code>"median"</code> (more robust). For <code><a href="ancova.html">ancova()</a></code> results only
+<code>"median"</code> (more robust; with weights, the weighted median of each
+group, as in SPSS). For <code><a href="ancova.html">ancova()</a></code> results only
 <code>"mean"</code> is available: as in SPSS UNIANOVA, the test is computed on
 the absolute residuals of the ANCOVA model (covariates and factors),
 compared across the cells of the design.</p></dd>

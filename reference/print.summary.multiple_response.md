@@ -51,22 +51,22 @@ summary(multiple_response(d, gov, media, by = gender))
 #>   --------------------------------------------
 #>   Option  Responses n  Responses %  % of Cases
 #>   --------------------------------------------
-#>   gov             583         55.4        23.4
-#>   media           470         44.6        18.8
+#>   gov             583         55.4        61.1
+#>   media           470         44.6        49.3
 #>   --------------------------------------------
-#>   Total          1053        100.0        42.2
+#>   Total          1053        100.0       110.4
 #>   --------------------------------------------
-#>   Valid cases: 2494 | Total responses: 1053 | Excluded (all missing): 6
-#>   % of Cases can sum above 100% (multiple mentions per case).
+#>   Valid cases: 954 | Missing: 1546 | Total responses: 1053
+#>   Valid cases have at least one mention; % of Cases can sum above 100%.
 #> 
 #> Crosstab: set BY gender (% of cases per column)
 #>   ----------------------------------------------------
 #>   Option                Male       Female        Total
 #>   ----------------------------------------------------
-#>   gov            280 (23.5%)  303 (23.3%)  583 (23.4%)
-#>   media          213 (17.9%)  257 (19.7%)  470 (18.8%)
+#>   gov            280 (63.1%)  303 (59.4%)  583 (61.1%)
+#>   media          213 (48.0%)  257 (50.4%)  470 (49.3%)
 #>   ----------------------------------------------------
-#>   Total (cases)         1191         1303         2494
+#>   Total (cases)          444          510          954
 #>   ----------------------------------------------------
 #>   Percentages and totals are based on cases (respondents).
 ```

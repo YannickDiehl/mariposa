@@ -48,7 +48,8 @@ linear_regression(
 - dependent:
 
   The dependent variable (unquoted). Used with `predictors` when no
-  formula is given.
+  formula is given. It must be numeric (or an ordered factor, which
+  enters with its codes); a factor without order is refused.
 
 - predictors:
 

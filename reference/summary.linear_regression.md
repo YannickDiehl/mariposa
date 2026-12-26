@@ -66,7 +66,12 @@ summary(
 
 ## Value
 
-A `summary.linear_regression` object.
+A `summary.linear_regression` object. For an ungrouped model it also
+inherits from `summary.lm` and carries its fields (`coefficients`
+matrix, `r.squared`, `adj.r.squared`, `sigma`, `df`, `fstatistic`,
+`cov.unscaled`), so packages that read `summary(model)` work with it.
+For weighted models these fields hold the values that
+[`summary()`](https://rdrr.io/r/base/summary.html) prints.
 
 ## See also
 

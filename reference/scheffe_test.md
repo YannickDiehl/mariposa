@@ -27,6 +27,8 @@ scheffe_test(x, conf.level = 0.95, ...)
 
   ANOVA results from
   [`oneway_anova()`](https://YannickDiehl.github.io/mariposa/reference/oneway_anova.md)
+  or
+  [`factorial_anova()`](https://YannickDiehl.github.io/mariposa/reference/factorial_anova.md)
 
 - conf.level:
 
@@ -109,6 +111,14 @@ Use Scheffe test when:
 - Protects only pairwise comparisons
 
 - Narrower confidence intervals
+
+### After factorial_anova()
+
+As SPSS UNIANOVA does, each factor with three or more levels is tested
+on its observed level means with the error term of the full model (its
+Mean Square and degrees of freedom of Error). A factor with two levels
+gets no post-hoc test: the F test of the factor already compares its two
+means. The output names such factors.
 
 ### Reading the Output
 

@@ -119,7 +119,8 @@ as <code>sampling_weight * 2</code>, or a numeric vector with one weight per row
 <li><p><code>"total"</code>: Percentage of the entire table</p></li>
 <li><p><code>"all"</code>: Show all three types</p></li>
 <li><p><code>"none"</code>: Just counts, no percentages</p></li>
-</ul></dd>
+</ul><p>Several types can be combined, e.g. <code>c("row", "col")</code> (SPSS
+<code>/CELLS=COUNT ROW COLUMN</code>).</p></dd>
 
 
 <dt id="arg-na-rm">na.rm<a class="anchor" aria-label="anchor" href="#arg-na-rm"></a></dt>
@@ -168,9 +169,11 @@ output.</p></li>
 <p>As SPSS CROSSTABS does by default (<code>/COUNT ROUND CELL</code>), each
 weighted cell count is rounded to a whole number first; the row and
 column totals are sums of the rounded cells and all percentages come
-from the rounded counts. The table total can therefore differ by a few
-cases from the rounded sum of weights shown as "N (valid)" (SPSS: 2518
-vs. 2516 for education x employment in <code>survey_data</code>).</p>
+from the rounded counts. As in SPSS's Case Processing Summary, "N
+(valid)" is the total of the rounded cells and "Missing" includes what
+rounding leaves of the sum of weights (<code>$n_valid</code>,
+<code>$n_missing</code>; <code>$n_total</code> is the sum of all weights). The
+valid N can therefore exceed the sum of weights by a few cases.</p>
 </div>
 
 <div class="section">
@@ -257,7 +260,7 @@ are related.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Column variable: education</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Percentages: All percentages (row, col, total)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Weights variable: sampling_weight</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> - N (valid): 2516 (weighted)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> - N (valid): 2517 (weighted)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> +-----------+-----------+--------------+-----------+------------+--------+</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> |           |               Highest educational attainment               |</span>
@@ -348,6 +351,7 @@ are related.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Percentages: Row percentages</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Weights variable: sampling_weight</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - N (valid): 184 (weighted)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> - Missing: 0.24 (weighted)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> +---------+-------+-------+--------+</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> |         |   Region (East/West)   |</span>
@@ -372,7 +376,8 @@ are related.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Column variable: region</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Percentages: Row percentages</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Weights variable: sampling_weight</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> - N (valid): 534 (weighted)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> - N (valid): 533 (weighted)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> - Missing: 0.571 (weighted)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> +---------+-------+-------+--------+</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> |         |   Region (East/West)   |</span>
@@ -398,6 +403,7 @@ are related.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Percentages: Row percentages</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Weights variable: sampling_weight</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - N (valid): 115 (weighted)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> - Missing: 0.366 (weighted)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> +---------+-------+-------+--------+</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> |         |   Region (East/West)   |</span>

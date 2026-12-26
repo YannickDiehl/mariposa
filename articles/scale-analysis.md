@@ -69,7 +69,6 @@ summary(rel)
 #>   Cronbach's Alpha:              0.047
 #>   Alpha (standardized):          0.048
 #>   McDonald's Omega:              0.047
-#>   Omega (standardized):          0.048
 #>   N of Items:                    3
 #>   N (listwise):                  2135
 #> 
@@ -100,8 +99,7 @@ summary(rel)
 #>   trust_media            6.245       2.467       0.020     0.040          
 #>   trust_science          5.051       2.723       0.025     0.027          
 #>   ------------------------------------------------------------------------
-#> Note: Omega if item deleted requires at least 4 items
-#> (a one-factor model on the remaining 2 items is not identified).
+#> Note: Omega if item deleted requires at least 4 items.
 ```
 
 The detailed output shows item-total correlations,
@@ -129,16 +127,16 @@ Alongside alpha,
 [`reliability()`](https://YannickDiehl.github.io/mariposa/reference/reliability.md)
 reports **McDonald’s Omega**, a factor-model-based reliability
 coefficient. Alpha assumes all items measure the construct equally well;
-omega fits a one-factor model and lets each item carry its own loading,
-which usually makes it the more accurate estimate when item loadings
-differ. The same thresholds as for alpha are commonly applied. Omega
-needs at least 3 items (with 2 items it is reported as `NA`), and
-**Omega if Item Deleted** appears in the item-total table for scales of
-4 or more items.
-
-Note: omega is not compared with SPSS output; see
-[`vignette("spss-compatibility")`](https://YannickDiehl.github.io/mariposa/articles/spss-compatibility.md)
-for the status of each statistic.
+omega lets each item carry its own loading on a common factor, which
+usually makes it the more accurate estimate when item loadings differ.
+The same thresholds as for alpha are commonly applied. As in SPSS
+(`RELIABILITY /MODEL=OMEGA`), omega needs at least 3 items (with 2 items
+it is reported as `NA`), and **Omega if Item Deleted** appears in the
+item-total table for scales of 4 or more items. When some items have
+negative or zero covariances, usually because an item worded in the
+opposite direction has not been reverse-coded, omega is not computed and
+[`reliability()`](https://YannickDiehl.github.io/mariposa/reference/reliability.md)
+says so.
 
 ### With Survey Weights
 
@@ -534,7 +532,6 @@ summary(rel)
 #>   Cronbach's Alpha:              0.047
 #>   Alpha (standardized):          0.048
 #>   McDonald's Omega:              0.047
-#>   Omega (standardized):          0.048
 #>   N of Items:                    3
 #>   N (listwise):                  2135
 #> 
@@ -565,8 +562,7 @@ summary(rel)
 #>   trust_media            6.245       2.467       0.020     0.040          
 #>   trust_science          5.051       2.723       0.025     0.027          
 #>   ------------------------------------------------------------------------
-#> Note: Omega if item deleted requires at least 4 items
-#> (a one-factor model on the remaining 2 items is not identified).
+#> Note: Omega if item deleted requires at least 4 items.
 
 # 2. Explore factor structure
 efa_result <- efa(survey_data, trust_government, trust_media, trust_science)

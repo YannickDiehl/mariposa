@@ -30,7 +30,8 @@ mann_whitney(
   weights = NULL,
   mu = 0,
   alternative = c("two.sided", "less", "greater"),
-  conf.level = 0.95
+  conf.level = 0.95,
+  exact = FALSE
 )
 ```
 
@@ -84,6 +85,12 @@ mann_whitney(
   Not used. Rank tests report no confidence interval (SPSS `NPAR TESTS`
   neither); kept for backward compatibility.
 
+- exact:
+
+  Also compute the exact permutation test (SPSS `/METHOD=EXACT`)? Adds
+  `p_exact_2sided`, `p_exact_1sided` and `p_point` (Default: FALSE). See
+  "Exact p-values".
+
 ## Value
 
 Test results showing whether groups differ, including:
@@ -91,6 +98,12 @@ Test results showing whether groups differ, including:
 - U and W statistics (test statistics)
 
 - Z-score and p-value (are groups different?)
+
+- `p_exact`: for small samples the exact p-value SPSS always prints
+  (`"Exact Sig. [2*(1-tailed Sig.)]"`), otherwise `NA`
+
+- With `exact = TRUE`: `p_exact_2sided`, `p_exact_1sided` and `p_point`
+  (point probability)
 
 - Effect size r (`r_effect`, how big is the difference?)
 
@@ -168,6 +181,26 @@ Use Mann-Whitney test when:
 - Consider plotting the data to see the pattern
 
 - Use this for Likert scales and rating data
+
+### Exact p-values
+
+The p-value in `p_value` uses the normal approximation, as SPSS's
+"Asymp. Sig.". For small samples (\\n_1 n_2 \le 400\\ and \\n_1 n_2 /
+2 + \min(n_1, n_2) \le 220\\) SPSS also prints the exact p-value
+`"Exact Sig. [2*(1-tailed Sig.)]"`: twice the probability of a U as
+small as the observed one, from the distribution of U without ties (SPSS
+notes "Not corrected for ties"). `mann_whitney()` reports it as
+`p_exact`; with a one-sided `alternative` it is the one tail.
+
+`exact = TRUE` adds the exact permutation test of SPSS `/METHOD=EXACT`:
+the distribution of the rank sum over all ways to split the cases into
+the two groups. Tied values keep their midranks, so these p-values are
+exact also with ties. As in SPSS, the two-sided p-value is the
+probability of a rank sum at least as far from its expected value as the
+observed one, the one-sided p-value the probability in the direction of
+the observed rank sum and the point probability that of the observed
+rank sum itself. For large samples the computation is skipped with a
+warning; the asymptotic p-value is then accurate.
 
 ### Weighted analyses
 
@@ -282,6 +315,15 @@ survey_data %>%
   mann_whitney(life_satisfaction, group = region, alternative = "greater")
 #> Mann-Whitney U Test: life_satisfaction by region
 #>   U = 452568.5, Z = 0.168, p = 0.433, r = 0.003 (negligible), N = 2421
+#> Use summary() for detailed output.
+
+# Small sample: exact p-values (SPSS /METHOD=EXACT)
+survey_data %>%
+  filter(id <= 16) %>%
+  mann_whitney(life_satisfaction, group = gender, exact = TRUE)
+#> Mann-Whitney U Test: life_satisfaction by gender
+#>   U = 28.5, Z = -0.328, p = 0.743, r = 0.082 (negligible), N = 16
+#>   Exact (small sample): p = 0.758
 #> Use summary() for detailed output.
 
 # --- Three-layer output ---

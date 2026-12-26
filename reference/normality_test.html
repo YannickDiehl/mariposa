@@ -88,7 +88,7 @@ equal-variances assumption.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">normality_test</span><span class="op">(</span><span class="va">data</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">normality_test</span><span class="op">(</span><span class="va">data</span>, <span class="va">...</span>, missing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"listwise"</span>, <span class="st">"pairwise"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -105,17 +105,32 @@ group — matching SPSS <code>EXAMINE ... BY factor</code>.</p></dd>
 <dd><p>Variables to test (unquoted, supports tidyselect). All
 selected variables must be numeric.</p></dd>
 
+
+<dt id="arg-missing">missing<a class="anchor" aria-label="anchor" href="#arg-missing"></a></dt>
+<dd><p>How to handle missing values. <code>"listwise"</code> (the
+default, as SPSS <code>EXAMINE</code>) tests every variable on the cases
+that have valid values on all selected variables. <code>"pairwise"</code>
+tests each variable on all of its own valid values (SPSS
+<code>/MISSING=PAIRWISE</code>).</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An object of class <code>"normality_test"</code> whose <code>$results</code>
 tibble holds one row per variable (and group combination) with:</p><dl><dt>n</dt>
-<dd><p>Number of valid (non-missing) cases</p></dd>
+<dd><p>Number of valid cases (with <code>missing = "listwise"</code>
+the cases valid on all selected variables)</p></dd>
+
+<dt>n_missing</dt>
+<dd><p>Number of excluded cases (SPSS Case Processing
+Summary)</p></dd>
 
 <dt>ks_statistic, ks_df, ks_p</dt>
 <dd><p>Kolmogorov-Smirnov statistic with
 Lilliefors-corrected p-value (Dallal-Wilkinson approximation);
-df equals n as in SPSS</p></dd>
+df equals n as in SPSS. Above .200 SPSS prints .200 as a lower
+bound of the true significance; <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>
+do the same, the result keeps the computed value</p></dd>
 
 <dt>shapiro_w, shapiro_p</dt>
 <dd><p>Shapiro-Wilk W and p-value
@@ -162,14 +177,18 @@ or <code><a href="spearman_rho.html">spearman_rho</a></code>.</p>
 approximation, the same correction SPSS applies in EXAMINE
 ("Lilliefors Significance Correction"). Shapiro-Wilk uses
 <code><a href="https://rdrr.io/r/stats/shapiro.test.html" class="external-link">stats::shapiro.test()</a></code> and is reported for 3 &lt;= n &lt;= 5000,
-as in SPSS. Cases with missing values are excluded per variable.</p>
+as in SPSS.</p>
+<p>As SPSS EXAMINE does by default, cases with a missing value on any of
+the selected variables are excluded from all tests (listwise), so every
+variable is tested on the same cases. Use <code>missing = "pairwise"</code>
+to test each variable on all of its own valid values. In grouped data
+the exclusion applies within each group.</p>
 <p><strong>Weights</strong>: <code>normality_test()</code> deliberately takes no
 <code>weights</code> argument. Normality checks are a diagnostic of the
 <em>sample</em> distribution, and neither Shapiro-Wilk nor the
 Lilliefors correction has a well-defined fractional-frequency-weight
 form. Run the test on the unweighted sample.</p>
-<p>The statistics are checked against independent R implementations of the
-same published formulas and are not compared with SPSS output (see
+<p>The results reproduce the SPSS EXAMINE "Tests of Normality" table (see
 the SPSS compatibility vignette).</p>
 </div>
 
@@ -203,8 +222,18 @@ distribution of Lilliefors's test statistic for normality.
 <span class="r-out co"><span class="r-pr">#&gt;</span>   age: KS = 0.028, p &lt; 0.001; Shapiro-Wilk W = 0.990, p &lt; 0.001 (n = 2500)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Several variables at once</span></span></span>
+<span class="r-in"><span><span class="co"># Several variables at once (cases valid on all three, as in SPSS)</span></span></span>
 <span class="r-in"><span><span class="fu">normality_test</span><span class="op">(</span><span class="va">survey_data</span>, <span class="va">age</span>, <span class="va">income</span>, <span class="va">life_satisfaction</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Normality Tests: age, income, life_satisfaction</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age: KS = 0.027, p = 0.001; Shapiro-Wilk W = 0.990, p &lt; 0.001 (n = 2115)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   income: KS = 0.079, p &lt; 0.001; Shapiro-Wilk W = 0.962, p &lt; 0.001 (n = 2115)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   life_satisfaction: KS = 0.204, p &lt; 0.001; Shapiro-Wilk W = 0.884, p &lt; 0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     (n = 2115)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Each variable on all of its own valid values</span></span></span>
+<span class="r-in"><span><span class="fu">normality_test</span><span class="op">(</span><span class="va">survey_data</span>, <span class="va">age</span>, <span class="va">income</span>, <span class="va">life_satisfaction</span>,</span></span>
+<span class="r-in"><span>               missing <span class="op">=</span> <span class="st">"pairwise"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Normality Tests: age, income, life_satisfaction</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   age: KS = 0.028, p &lt; 0.001; Shapiro-Wilk W = 0.990, p &lt; 0.001 (n = 2500)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   income: KS = 0.079, p &lt; 0.001; Shapiro-Wilk W = 0.963, p &lt; 0.001 (n = 2186)</span>
@@ -218,10 +247,10 @@ distribution of Lilliefors's test statistic for normality.
 <span class="r-in"><span>  <span class="fu">normality_test</span><span class="op">(</span><span class="va">age</span>, <span class="va">income</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Normality Tests: age, income [Grouped: gender]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [gender = Male]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age: KS = 0.029, p = 0.018; Shapiro-Wilk W = 0.989, p &lt; 0.001 (n = 1194)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age: KS = 0.029, p = 0.034; Shapiro-Wilk W = 0.989, p &lt; 0.001 (n = 1046)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   income: KS = 0.080, p &lt; 0.001; Shapiro-Wilk W = 0.960, p &lt; 0.001 (n = 1046)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [gender = Female]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age: KS = 0.030, p = 0.007; Shapiro-Wilk W = 0.990, p &lt; 0.001 (n = 1306)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age: KS = 0.035, p = 0.003; Shapiro-Wilk W = 0.990, p &lt; 0.001 (n = 1140)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   income: KS = 0.081, p &lt; 0.001; Shapiro-Wilk W = 0.965, p &lt; 0.001 (n = 1140)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
@@ -229,7 +258,7 @@ distribution of Lilliefors's test statistic for normality.
 <span class="r-in"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">normality_test</span><span class="op">(</span><span class="va">survey_data</span>, <span class="va">age</span>, <span class="va">income</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">result</span>              <span class="co"># compact overview</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Normality Tests: age, income</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age: KS = 0.028, p &lt; 0.001; Shapiro-Wilk W = 0.990, p &lt; 0.001 (n = 2500)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age: KS = 0.028, p &lt; 0.001; Shapiro-Wilk W = 0.990, p &lt; 0.001 (n = 2186)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   income: KS = 0.079, p &lt; 0.001; Shapiro-Wilk W = 0.963, p &lt; 0.001 (n = 2186)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span>     <span class="co"># full SPSS-style table</span></span></span>
@@ -237,12 +266,13 @@ distribution of Lilliefors's test statistic for normality.
 <span class="r-out co"><span class="r-pr">#&gt;</span> Normality Tests Results</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -----------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - Variables: age, income</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> - Missing values: excluded listwise (cases valid on all variables)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Tests of Normality</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Variable     KS    df   KS p      W    W p</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age       0.028  2500  &lt;.001  0.990  &lt;.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age       0.028  2186  &lt;.001  0.990  &lt;.001</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   income    0.079  2186  &lt;.001  0.963  &lt;.001</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ------------------------------------------</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>

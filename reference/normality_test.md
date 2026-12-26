@@ -18,7 +18,7 @@ for the equal-variances assumption.
 ## Usage
 
 ``` r
-normality_test(data, ...)
+normality_test(data, ..., missing = c("listwise", "pairwise"))
 ```
 
 ## Arguments
@@ -35,6 +35,13 @@ normality_test(data, ...)
   Variables to test (unquoted, supports tidyselect). All selected
   variables must be numeric.
 
+- missing:
+
+  How to handle missing values. `"listwise"` (the default, as SPSS
+  `EXAMINE`) tests every variable on the cases that have valid values on
+  all selected variables. `"pairwise"` tests each variable on all of its
+  own valid values (SPSS `/MISSING=PAIRWISE`).
+
 ## Value
 
 An object of class `"normality_test"` whose `$results` tibble holds one
@@ -42,12 +49,21 @@ row per variable (and group combination) with:
 
 - n:
 
-  Number of valid (non-missing) cases
+  Number of valid cases (with `missing = "listwise"` the cases valid on
+  all selected variables)
+
+- n_missing:
+
+  Number of excluded cases (SPSS Case Processing Summary)
 
 - ks_statistic, ks_df, ks_p:
 
   Kolmogorov-Smirnov statistic with Lilliefors-corrected p-value
-  (Dallal-Wilkinson approximation); df equals n as in SPSS
+  (Dallal-Wilkinson approximation); df equals n as in SPSS. Above .200
+  SPSS prints .200 as a lower bound of the true significance;
+  [`print()`](https://rdrr.io/r/base/print.html) and
+  [`summary()`](https://rdrr.io/r/base/summary.html) do the same, the
+  result keeps the computed value
 
 - shapiro_w, shapiro_p:
 
@@ -96,8 +112,13 @@ The Lilliefors-corrected p-value uses the Dallal-Wilkinson (1986)
 approximation, the same correction SPSS applies in EXAMINE ("Lilliefors
 Significance Correction"). Shapiro-Wilk uses
 [`stats::shapiro.test()`](https://rdrr.io/r/stats/shapiro.test.html) and
-is reported for 3 \<= n \<= 5000, as in SPSS. Cases with missing values
-are excluded per variable.
+is reported for 3 \<= n \<= 5000, as in SPSS.
+
+As SPSS EXAMINE does by default, cases with a missing value on any of
+the selected variables are excluded from all tests (listwise), so every
+variable is tested on the same cases. Use `missing = "pairwise"` to test
+each variable on all of its own valid values. In grouped data the
+exclusion applies within each group.
 
 **Weights**: `normality_test()` deliberately takes no `weights`
 argument. Normality checks are a diagnostic of the *sample*
@@ -105,9 +126,8 @@ distribution, and neither Shapiro-Wilk nor the Lilliefors correction has
 a well-defined fractional-frequency-weight form. Run the test on the
 unweighted sample.
 
-The statistics are checked against independent R implementations of the
-same published formulas and are not compared with SPSS output (see the
-SPSS compatibility vignette).
+The results reproduce the SPSS EXAMINE "Tests of Normality" table (see
+the SPSS compatibility vignette).
 
 ## References
 
@@ -144,8 +164,18 @@ normality_test(survey_data, age)
 #>   age: KS = 0.028, p < 0.001; Shapiro-Wilk W = 0.990, p < 0.001 (n = 2500)
 #> Use summary() for detailed output.
 
-# Several variables at once
+# Several variables at once (cases valid on all three, as in SPSS)
 normality_test(survey_data, age, income, life_satisfaction)
+#> Normality Tests: age, income, life_satisfaction
+#>   age: KS = 0.027, p = 0.001; Shapiro-Wilk W = 0.990, p < 0.001 (n = 2115)
+#>   income: KS = 0.079, p < 0.001; Shapiro-Wilk W = 0.962, p < 0.001 (n = 2115)
+#>   life_satisfaction: KS = 0.204, p < 0.001; Shapiro-Wilk W = 0.884, p < 0.001
+#>     (n = 2115)
+#> Use summary() for detailed output.
+
+# Each variable on all of its own valid values
+normality_test(survey_data, age, income, life_satisfaction,
+               missing = "pairwise")
 #> Normality Tests: age, income, life_satisfaction
 #>   age: KS = 0.028, p < 0.001; Shapiro-Wilk W = 0.990, p < 0.001 (n = 2500)
 #>   income: KS = 0.079, p < 0.001; Shapiro-Wilk W = 0.963, p < 0.001 (n = 2186)
@@ -159,10 +189,10 @@ survey_data %>%
   normality_test(age, income)
 #> Normality Tests: age, income [Grouped: gender]
 #> [gender = Male]
-#>   age: KS = 0.029, p = 0.018; Shapiro-Wilk W = 0.989, p < 0.001 (n = 1194)
+#>   age: KS = 0.029, p = 0.034; Shapiro-Wilk W = 0.989, p < 0.001 (n = 1046)
 #>   income: KS = 0.080, p < 0.001; Shapiro-Wilk W = 0.960, p < 0.001 (n = 1046)
 #> [gender = Female]
-#>   age: KS = 0.030, p = 0.007; Shapiro-Wilk W = 0.990, p < 0.001 (n = 1306)
+#>   age: KS = 0.035, p = 0.003; Shapiro-Wilk W = 0.990, p < 0.001 (n = 1140)
 #>   income: KS = 0.081, p < 0.001; Shapiro-Wilk W = 0.965, p < 0.001 (n = 1140)
 #> Use summary() for detailed output.
 
@@ -170,7 +200,7 @@ survey_data %>%
 result <- normality_test(survey_data, age, income)
 result              # compact overview
 #> Normality Tests: age, income
-#>   age: KS = 0.028, p < 0.001; Shapiro-Wilk W = 0.990, p < 0.001 (n = 2500)
+#>   age: KS = 0.028, p < 0.001; Shapiro-Wilk W = 0.990, p < 0.001 (n = 2186)
 #>   income: KS = 0.079, p < 0.001; Shapiro-Wilk W = 0.963, p < 0.001 (n = 2186)
 #> Use summary() for detailed output.
 summary(result)     # full SPSS-style table
@@ -178,12 +208,13 @@ summary(result)     # full SPSS-style table
 #> Normality Tests Results
 #> -----------------------
 #> - Variables: age, income
+#> - Missing values: excluded listwise (cases valid on all variables)
 #> 
 #> Tests of Normality
 #>   ------------------------------------------
 #>   Variable     KS    df   KS p      W    W p
 #>   ------------------------------------------
-#>   age       0.028  2500  <.001  0.990  <.001
+#>   age       0.028  2186  <.001  0.990  <.001
 #>   income    0.079  2186  <.001  0.963  <.001
 #>   ------------------------------------------
 #> 

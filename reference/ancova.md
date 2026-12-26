@@ -54,7 +54,9 @@ ancova(data, dv, between, covariate, weights = NULL, ss_type = 3)
 
   Optional survey weights for population-representative results. Give a
   column name (unquoted or as a string), an expression such as
-  `sampling_weight * 2`, or a numeric vector with one weight per row.
+  `sampling_weight * 2`, or a numeric vector with one weight per row. As
+  in SPSS UNIANOVA under `WEIGHT BY`, each case weight is rounded to a
+  whole number and counted as a frequency (see Details).
 
 - ss_type:
 
@@ -103,7 +105,8 @@ An object of class `"ancova"` containing:
 
 - model:
 
-  The underlying lm model object
+  The underlying `lm` model (with weights: fitted with the rounded case
+  weights)
 
 - call_info:
 
@@ -141,6 +144,15 @@ controlling for the covariate. This is the primary test of interest.
 - 0.06 to 0.14: Medium
 
 - 0.14 or greater: Large
+
+### Weights
+
+SPSS UNIANOVA rounds each case weight to a whole number and counts the
+case that many times; `ancova()` does the same. The sample size N is the
+sum of the rounded weights, the error degrees of freedom are N minus the
+number of model parameters, and cases whose weight rounds to 0 are left
+out. Design weights close to 1 all round to 1 and then have no effect:
+the result is the unweighted one, and a warning says so.
 
 ### When to Use This
 
@@ -214,15 +226,20 @@ survey_data %>%
 #>   education:       F(3, 2181) = 466.246, p < 0.001 ***, eta2p = 0.391
 #> Use summary() for detailed output.
 
-# Two-way ANCOVA with weights
+# Two-way ANCOVA with weights (rounded to whole numbers as in SPSS;
+# sampling_weight rounds to 1, so a warning says they have no effect)
 survey_data %>%
   ancova(dv = income, between = c(gender, education),
          covariate = c(age), weights = sampling_weight)
-#> ANCOVA: income by gender, education, covariate: age [Weighted], N = 2186
-#>   age (covariate):  F(1, 2177) = 0.013, p = 0.911, eta2p = 0.000
-#>   gender:           F(1, 2177) = 0.115, p = 0.735, eta2p = 0.000
-#>   education:        F(3, 2177) = 455.614, p < 0.001 ***, eta2p = 0.386
-#>   gender:education: F(3, 2177) = 0.298, p = 0.827, eta2p = 0.000
+#> Warning: The weights have no effect: all weights of `sampling_weight` round to 1.
+#> ℹ As in SPSS, this procedure rounds each case weight to a whole number, so the
+#>   result is the unweighted one.
+#> ANCOVA: income by gender, education, covariate: age
+#>   [Unweighted: all weights round to 1], N = 2186
+#>   age (covariate):  F(1, 2177) = 0.017, p = 0.895, eta2p = 0.000
+#>   gender:           F(1, 2177) = 0.097, p = 0.755, eta2p = 0.000
+#>   education:        F(3, 2177) = 463.283, p < 0.001 ***, eta2p = 0.390
+#>   gender:education: F(3, 2177) = 0.395, p = 0.757, eta2p = 0.001
 #> Use summary() for detailed output.
 
 # Multiple covariates

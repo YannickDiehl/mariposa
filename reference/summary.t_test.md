@@ -96,7 +96,7 @@ summary(result)
 #>   -----------------------------------------------------------------
 #>   Variable           Cohen's d  Hedges' g  Glass' Delta   Magnitude
 #>   -----------------------------------------------------------------
-#>   life_satisfaction     -0.041     -0.041        -0.041  negligible
+#>   life_satisfaction     -0.041     -0.041        -0.042  negligible
 #>   -----------------------------------------------------------------
 #> 
 #> Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05
@@ -104,7 +104,7 @@ summary(result)
 #> Effect Size Interpretation:
 #> - Cohen's d: pooled standard deviation (classic)
 #> - Hedges' g: bias-corrected Cohen's d (preferred)
-#> - Glass' Delta: control group standard deviation only
+#> - Glass' Delta: standard deviation of the second (control) group only
 #> - Small effect: |effect| ~ 0.2
 #> - Medium effect: |effect| ~ 0.5
 #> - Large effect: |effect| ~ 0.8

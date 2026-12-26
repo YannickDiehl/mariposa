@@ -176,6 +176,17 @@ recoded as valid values.</p>
 </div>
 
 <div class="section">
+<h3 id="text-variables">Text Variables<a class="anchor" aria-label="anchor" href="#text-variables"></a></h3>
+
+
+<p><code>rec()</code> recodes numbers. Numbers stored as text (<code>"1"</code>,
+<code>"2"</code>) are recoded as numbers; text that is not a number is an
+error, so a column is never overwritten with <code>NA</code>. Turn text
+categories into numeric codes first, for example with
+<code><a href="to_labelled.html">to_labelled()</a></code>, which keeps the text as value labels.</p>
+</div>
+
+<div class="section">
 <h3 id="decimal-values">Decimal Values<a class="anchor" aria-label="anchor" href="#decimal-values"></a></h3>
 
 

@@ -114,9 +114,10 @@ categorical outcomes.</p>
 
 
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
-<dd><p>Optional survey weights for population-representative
-results. Give a column name (unquoted or as a string), an expression such
-as <code>sampling_weight * 2</code>, or a numeric vector with one weight per row.</p></dd>
+<dd><p>Optional survey weights, rounded to whole numbers as in
+SPSS (see "Weighted analyses"). Give a column name (unquoted or as a
+string), an expression such as <code>sampling_weight * 2</code>, or a numeric
+vector with one weight per row.</p></dd>
 
 
 <dt id="arg-correct">correct<a class="anchor" aria-label="anchor" href="#arg-correct"></a></dt>
@@ -185,10 +186,24 @@ Consider the Bowker test of symmetry</p></li>
 </ul></div>
 
 <div class="section">
+<h3 id="weighted-analyses">Weighted analyses<a class="anchor" aria-label="anchor" href="#weighted-analyses"></a></h3>
+
+
+<p>As SPSS <code>NPAR TESTS /MCNEMAR</code> does, <code>mcnemar_test()</code> rounds each
+case weight to a whole number and counts the case that many times. A
+weight that rounds to 0 removes the case. Design weights close to 1 often
+all round to 1. The result then equals the unweighted test, which a
+warning and the output say.</p>
+</div>
+
+<div class="section">
 <h3 id="spss-equivalent">SPSS Equivalent<a class="anchor" aria-label="anchor" href="#spss-equivalent"></a></h3>
 
 
-<p>SPSS: <code>CROSSTABS /STATISTICS=MCNEMAR</code></p>
+<p>SPSS: <code>NPAR TESTS /MCNEMAR</code> (chi-square with continuity correction).
+<code>CROSSTABS /STATISTICS=MCNEMAR</code> gives the same exact p-value without
+weights; with weights it rounds the cell totals instead of the case
+weights.</p>
 </div>
 
     </div>

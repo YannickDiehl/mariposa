@@ -54,7 +54,6 @@ summary(result)                                  # all sections
 #>   Cronbach's Alpha:              0.047
 #>   Alpha (standardized):          0.048
 #>   McDonald's Omega:              0.047
-#>   Omega (standardized):          0.048
 #>   N of Items:                    3
 #>   N (listwise):                  2135
 #> 
@@ -85,8 +84,7 @@ summary(result)                                  # all sections
 #>   trust_media            6.245       2.467       0.020     0.040          
 #>   trust_science          5.051       2.723       0.025     0.027          
 #>   ------------------------------------------------------------------------
-#> Note: Omega if item deleted requires at least 4 items
-#> (a one-factor model on the remaining 2 items is not identified).
+#> Note: Omega if item deleted requires at least 4 items.
 summary(result, inter_item_correlations = FALSE)  # hide correlations
 #> 
 #> Reliability Analysis Results
@@ -102,7 +100,6 @@ summary(result, inter_item_correlations = FALSE)  # hide correlations
 #>   Cronbach's Alpha:              0.047
 #>   Alpha (standardized):          0.048
 #>   McDonald's Omega:              0.047
-#>   Omega (standardized):          0.048
 #>   N of Items:                    3
 #>   N (listwise):                  2135
 #> 
@@ -124,6 +121,5 @@ summary(result, inter_item_correlations = FALSE)  # hide correlations
 #>   trust_media            6.245       2.467       0.020     0.040          
 #>   trust_science          5.051       2.723       0.025     0.027          
 #>   ------------------------------------------------------------------------
-#> Note: Omega if item deleted requires at least 4 items
-#> (a one-factor model on the remaining 2 items is not identified).
+#> Note: Omega if item deleted requires at least 4 items.
 ```

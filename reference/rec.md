@@ -132,6 +132,15 @@ therefore still see them on the result. A `haven_labelled_spss` vector
 tagged-NA form, so its user-missing codes are neither reversed nor
 recoded as valid values.
 
+### Text Variables
+
+`rec()` recodes numbers. Numbers stored as text (`"1"`, `"2"`) are
+recoded as numbers; text that is not a number is an error, so a column
+is never overwritten with `NA`. Turn text categories into numeric codes
+first, for example with
+[`to_labelled()`](https://YannickDiehl.github.io/mariposa/reference/to_labelled.md),
+which keeps the text as value labels.
+
 ### Decimal Values
 
 Both single values and ranges accept decimals (e.g. `"3.6=2"` or

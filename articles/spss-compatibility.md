@@ -1,16 +1,16 @@
 # SPSS Compatibility
 
 The statistical functions of **mariposa** are checked against reference
-output of IBM SPSS Statistics 29. This article lists, for each function,
+output of IBM SPSS Statistics 32. This article lists, for each function,
 how many SPSS values its tests compare and which results are not
 compared with SPSS.
 
-*mariposa 0.7.6, status of 2026-12-21.*
+*mariposa 0.7.6, status of 2026-12-25.*
 
 ## Summary
 
 - **42** of 53 statistical functions are compared with SPSS output, with
-  **15,353** SPSS values in total.
+  **19,956** SPSS values in total.
 - **2** documented algorithmic differences (see below).
 
 ## How results are compared
@@ -46,38 +46,43 @@ round each case weight to a whole number, as SPSS documents it for
 `NPAR TESTS` and `NONPAR CORR`. The weights of the SPSS reference runs
 all round to 1; other weights are checked against the same analysis of
 replicated cases.
+[`factorial_anova()`](https://YannickDiehl.github.io/mariposa/reference/factorial_anova.md)
+and
+[`ancova()`](https://YannickDiehl.github.io/mariposa/reference/ancova.md)
+round the case weights as SPSS `UNIANOVA` does under `WEIGHT BY`; their
+weighted SPSS references include weights that round to 0, 1, 2 and 3.
 
 | Function | SPSS values | Exact | Printed precision | Documented difference | Not compared with SPSS |
 |----|---:|---:|---:|---:|----|
-| [`ancova()`](https://YannickDiehl.github.io/mariposa/reference/ancova.md) | 800 | 147 | 653 | 0 | — |
-| [`binomial_test()`](https://YannickDiehl.github.io/mariposa/reference/binomial_test.md) | 98 | 42 | 56 | 0 | — |
-| [`chi_square()`](https://YannickDiehl.github.io/mariposa/reference/chi_square.md) | 235 | 53 | 182 | 0 | — |
-| [`chisq_gof()`](https://YannickDiehl.github.io/mariposa/reference/chisq_gof.md) | 204 | 78 | 126 | 0 | — |
-| [`crosstab()`](https://YannickDiehl.github.io/mariposa/reference/crosstab.md) | 3,369 | 1,419 | 1,950 | 0 | adjusted standardized residuals |
-| [`describe()`](https://YannickDiehl.github.io/mariposa/reference/describe.md) | 288 | 18 | 270 | 0 | — |
+| [`ancova()`](https://YannickDiehl.github.io/mariposa/reference/ancova.md) | 924 | 149 | 775 | 0 | — |
+| [`binomial_test()`](https://YannickDiehl.github.io/mariposa/reference/binomial_test.md) | 106 | 42 | 64 | 0 | — |
+| [`chi_square()`](https://YannickDiehl.github.io/mariposa/reference/chi_square.md) | 414 | 141 | 273 | 0 | — |
+| [`chisq_gof()`](https://YannickDiehl.github.io/mariposa/reference/chisq_gof.md) | 220 | 78 | 142 | 0 | — |
+| [`crosstab()`](https://YannickDiehl.github.io/mariposa/reference/crosstab.md) | 4,015 | 1,478 | 2,537 | 0 | — |
+| [`describe()`](https://YannickDiehl.github.io/mariposa/reference/describe.md) | 310 | 18 | 292 | 0 | — |
 | [`dunn_test()`](https://YannickDiehl.github.io/mariposa/reference/dunn_test.md) | 6 | 0 | 6 | 0 | all results (checked against independent implementations) |
 | [`efa()`](https://YannickDiehl.github.io/mariposa/reference/efa.md) | 578 | 21 | 473 | 84 | — |
-| [`factorial_anova()`](https://YannickDiehl.github.io/mariposa/reference/factorial_anova.md) | 609 | 200 | 409 | 0 | — |
+| [`factorial_anova()`](https://YannickDiehl.github.io/mariposa/reference/factorial_anova.md) | 695 | 231 | 464 | 0 | — |
 | [`fisher_test()`](https://YannickDiehl.github.io/mariposa/reference/fisher_test.md) | 412 | 100 | 312 | 0 | — |
-| [`frequency()`](https://YannickDiehl.github.io/mariposa/reference/frequency.md) | 150 | 24 | 126 | 0 | — |
-| [`friedman_test()`](https://YannickDiehl.github.io/mariposa/reference/friedman_test.md) | 80 | 22 | 58 | 0 | — |
-| [`kendall_tau()`](https://YannickDiehl.github.io/mariposa/reference/kendall_tau.md) | 382 | 188 | 194 | 0 | — |
-| [`kruskal_wallis()`](https://YannickDiehl.github.io/mariposa/reference/kruskal_wallis.md) | 181 | 91 | 90 | 0 | — |
-| [`levene_test()`](https://YannickDiehl.github.io/mariposa/reference/levene_test.md) | 144 | 0 | 144 | 0 | — |
-| [`linear_regression()`](https://YannickDiehl.github.io/mariposa/reference/linear_regression.md) | 602 | 35 | 567 | 0 | — |
-| [`logistic_regression()`](https://YannickDiehl.github.io/mariposa/reference/logistic_regression.md) | 29 | 12 | 17 | 0 | all results (checked against the formulas of the SPSS algorithm) |
-| [`mann_whitney()`](https://YannickDiehl.github.io/mariposa/reference/mann_whitney.md) | 181 | 37 | 144 | 0 | — |
-| [`mcnemar_test()`](https://YannickDiehl.github.io/mariposa/reference/mcnemar_test.md) | 143 | 84 | 59 | 0 | — |
-| [`multiple_response()`](https://YannickDiehl.github.io/mariposa/reference/multiple_response.md) | 52 | 19 | 33 | 0 | all results (checked by direct computation) |
-| [`normality_test()`](https://YannickDiehl.github.io/mariposa/reference/normality_test.md) | 21 | 6 | 15 | 0 | all results (checked against independent implementations) |
-| [`oneway_anova()`](https://YannickDiehl.github.io/mariposa/reference/oneway_anova.md) | 1,443 | 234 | 1,209 | 0 | — |
+| [`frequency()`](https://YannickDiehl.github.io/mariposa/reference/frequency.md) | 222 | 24 | 198 | 0 | — |
+| [`friedman_test()`](https://YannickDiehl.github.io/mariposa/reference/friedman_test.md) | 87 | 22 | 65 | 0 | — |
+| [`kendall_tau()`](https://YannickDiehl.github.io/mariposa/reference/kendall_tau.md) | 406 | 188 | 218 | 0 | — |
+| [`kruskal_wallis()`](https://YannickDiehl.github.io/mariposa/reference/kruskal_wallis.md) | 193 | 91 | 102 | 0 | — |
+| [`levene_test()`](https://YannickDiehl.github.io/mariposa/reference/levene_test.md) | 152 | 4 | 148 | 0 | — |
+| [`linear_regression()`](https://YannickDiehl.github.io/mariposa/reference/linear_regression.md) | 862 | 35 | 827 | 0 | — |
+| [`logistic_regression()`](https://YannickDiehl.github.io/mariposa/reference/logistic_regression.md) | 1,728 | 242 | 1,486 | 0 | — |
+| [`mann_whitney()`](https://YannickDiehl.github.io/mariposa/reference/mann_whitney.md) | 229 | 43 | 186 | 0 | — |
+| [`mcnemar_test()`](https://YannickDiehl.github.io/mariposa/reference/mcnemar_test.md) | 186 | 137 | 49 | 0 | — |
+| [`multiple_response()`](https://YannickDiehl.github.io/mariposa/reference/multiple_response.md) | 95 | 6 | 89 | 0 | — |
+| [`normality_test()`](https://YannickDiehl.github.io/mariposa/reference/normality_test.md) | 98 | 41 | 57 | 0 | — |
+| [`oneway_anova()`](https://YannickDiehl.github.io/mariposa/reference/oneway_anova.md) | 1,640 | 247 | 1,393 | 0 | — |
 | [`pairwise_wilcoxon()`](https://YannickDiehl.github.io/mariposa/reference/pairwise_wilcoxon.md) | 285 | 123 | 162 | 0 | — |
-| [`partial_cor()`](https://YannickDiehl.github.io/mariposa/reference/partial_cor.md) | 20 | 4 | 16 | 0 | all results (checked against an equivalent regression computation) |
-| [`pearson_cor()`](https://YannickDiehl.github.io/mariposa/reference/pearson_cor.md) | 73 | 18 | 55 | 0 | — |
-| [`reliability()`](https://YannickDiehl.github.io/mariposa/reference/reliability.md) | 458 | 45 | 413 | 0 | McDonald’s omega |
+| [`partial_cor()`](https://YannickDiehl.github.io/mariposa/reference/partial_cor.md) | 78 | 21 | 57 | 0 | — |
+| [`pearson_cor()`](https://YannickDiehl.github.io/mariposa/reference/pearson_cor.md) | 85 | 18 | 67 | 0 | — |
+| [`reliability()`](https://YannickDiehl.github.io/mariposa/reference/reliability.md) | 715 | 46 | 669 | 0 | — |
 | [`scheffe_test()`](https://YannickDiehl.github.io/mariposa/reference/scheffe_test.md) | 1,422 | 0 | 1,422 | 0 | — |
-| [`spearman_rho()`](https://YannickDiehl.github.io/mariposa/reference/spearman_rho.md) | 382 | 188 | 194 | 0 | — |
-| [`t_test()`](https://YannickDiehl.github.io/mariposa/reference/t_test.md) | 673 | 9 | 664 | 0 | — |
+| [`spearman_rho()`](https://YannickDiehl.github.io/mariposa/reference/spearman_rho.md) | 394 | 188 | 206 | 0 | — |
+| [`t_test()`](https://YannickDiehl.github.io/mariposa/reference/t_test.md) | 1,035 | 47 | 988 | 0 | — |
 | [`tukey_test()`](https://YannickDiehl.github.io/mariposa/reference/tukey_test.md) | 1,418 | 0 | 1,418 | 0 | — |
 | [`w_iqr()`](https://YannickDiehl.github.io/mariposa/reference/w_iqr.md) | 444 | 132 | 312 | 0 | — |
 | [`w_kurtosis()`](https://YannickDiehl.github.io/mariposa/reference/w_kurtosis.md) | 444 | 132 | 312 | 0 | — |
@@ -90,7 +95,7 @@ replicated cases.
 | [`w_se()`](https://YannickDiehl.github.io/mariposa/reference/w_se.md) | 444 | 132 | 312 | 0 | — |
 | [`w_skew()`](https://YannickDiehl.github.io/mariposa/reference/w_skew.md) | 444 | 132 | 312 | 0 | — |
 | [`w_var()`](https://YannickDiehl.github.io/mariposa/reference/w_var.md) | 444 | 132 | 312 | 0 | — |
-| [`wilcoxon_test()`](https://YannickDiehl.github.io/mariposa/reference/wilcoxon_test.md) | 171 | 69 | 102 | 0 | — |
+| [`wilcoxon_test()`](https://YannickDiehl.github.io/mariposa/reference/wilcoxon_test.md) | 194 | 73 | 121 | 0 | — |
 
 ## Documented differences
 

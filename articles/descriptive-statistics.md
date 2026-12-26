@@ -389,7 +389,7 @@ survey_data %>%
 #> - Column variable: employment
 #> - Percentages: Row percentages
 #> - Weights variable: sampling_weight
-#> - N (valid): 2516 (weighted)
+#> - N (valid): 2518 (weighted)
 #> 
 #> +--------------------------------+---------+----------+------------+---------+-------+--------+
 #> |                                |                     Employment status                      |
@@ -432,7 +432,8 @@ survey_data %>%
 #> - Column variable: employment
 #> - Percentages: Row percentages
 #> - Weights variable: sampling_weight
-#> - N (valid): 509 (weighted)
+#> - N (valid): 507 (weighted)
+#> - Missing: 2.032 (weighted)
 #> 
 #> +--------------------------------+---------+----------+------------+---------+-------+--------+
 #> |                                |                     Employment status                      |
@@ -463,7 +464,7 @@ survey_data %>%
 #> - Column variable: employment
 #> - Percentages: Row percentages
 #> - Weights variable: sampling_weight
-#> - N (valid): 2007 (weighted)
+#> - N (valid): 2008 (weighted)
 #> 
 #> +--------------------------------+---------+----------+------------+---------+-------+--------+
 #> |                                |                     Employment status                      |
@@ -494,7 +495,8 @@ variables.
 (SPSS `MULT RESPONSE`) analyzes them as one set, with the two percentage
 bases SPSS users expect: *percent of responses* (sums to 100%) and
 *percent of cases* (can sum above 100%, because respondents tick several
-boxes):
+boxes). As in SPSS, the cases are the respondents with at least one
+mention:
 
 ``` r
 
@@ -519,14 +521,14 @@ trust_set %>%
 #>   ---------------------------------------------
 #>   Option   Responses n  Responses %  % of Cases
 #>   ---------------------------------------------
-#>   gov              586         22.9        23.3
-#>   media            477         18.7        18.9
-#>   science         1490         58.4        59.2
+#>   gov              586         22.9        31.2
+#>   media            477         18.7        25.4
+#>   science         1490         58.4        79.3
 #>   ---------------------------------------------
-#>   Total           2553        100.0       101.5
+#>   Total           2553        100.0       135.9
 #>   ---------------------------------------------
-#>   Valid cases: 2516 | Total responses: 2553 | Excluded (all missing): 0
-#>   % of Cases can sum above 100% (multiple mentions per case).
+#>   Valid cases: 1879 | Missing: 638 | Total responses: 2553
+#>   Valid cases have at least one mention; % of Cases can sum above 100%.
 ```
 
 Cross the set against a demographic with `by` — mentions and case-based
@@ -549,24 +551,24 @@ trust_set %>%
 #>   ---------------------------------------------
 #>   Option   Responses n  Responses %  % of Cases
 #>   ---------------------------------------------
-#>   gov              586         22.9        23.3
-#>   media            477         18.7        18.9
-#>   science         1490         58.4        59.2
+#>   gov              586         22.9        31.2
+#>   media            477         18.7        25.4
+#>   science         1490         58.4        79.3
 #>   ---------------------------------------------
-#>   Total           2553        100.0       101.5
+#>   Total           2553        100.0       135.9
 #>   ---------------------------------------------
-#>   Valid cases: 2516 | Total responses: 2553 | Excluded (all missing): 0
-#>   % of Cases can sum above 100% (multiple mentions per case).
+#>   Valid cases: 1879 | Missing: 638 | Total responses: 2553
+#>   Valid cases have at least one mention; % of Cases can sum above 100%.
 #> 
 #> Crosstab: set BY gender (% of cases per column)
 #>   -----------------------------------------------------
 #>   Option                Male       Female         Total
 #>   -----------------------------------------------------
-#>   gov            280 (23.4%)  306 (23.2%)   586 (23.3%)
-#>   media          214 (17.9%)  262 (19.8%)   477 (18.9%)
-#>   science        694 (58.1%)  797 (60.3%)  1490 (59.2%)
+#>   gov            280 (32.0%)  306 (30.5%)   586 (31.2%)
+#>   media          214 (24.5%)  262 (26.1%)   477 (25.4%)
+#>   science        694 (79.4%)  797 (79.3%)  1490 (79.3%)
 #>   -----------------------------------------------------
-#>   Total (cases)         1195         1321          2516
+#>   Total (cases)          874         1005          1879
 #>   -----------------------------------------------------
 #>   Percentages and totals are based on cases (respondents).
 ```
@@ -663,7 +665,7 @@ survey_data %>%
 #> - Column variable: employment
 #> - Percentages: Row percentages
 #> - Weights variable: sampling_weight
-#> - N (valid): 2516 (weighted)
+#> - N (valid): 2518 (weighted)
 #> 
 #> +--------------------------------+---------+----------+------------+---------+-------+--------+
 #> |                                |                     Employment status                      |

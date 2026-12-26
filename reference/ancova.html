@@ -126,7 +126,9 @@ for. Use <code>c(age, income)</code> for multiple covariates.</p></dd>
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
 <dd><p>Optional survey weights for population-representative
 results. Give a column name (unquoted or as a string), an expression such
-as <code>sampling_weight * 2</code>, or a numeric vector with one weight per row.</p></dd>
+as <code>sampling_weight * 2</code>, or a numeric vector with one weight per row.
+As in SPSS UNIANOVA under <code>WEIGHT BY</code>, each case weight is rounded
+to a whole number and counted as a frequency (see Details).</p></dd>
 
 
 <dt id="arg-ss-type">ss_type<a class="anchor" aria-label="anchor" href="#arg-ss-type"></a></dt>
@@ -166,7 +168,8 @@ design. Also available as <code>levene_test(result)</code>.</p></dd>
 <dd><p>R-squared and Adjusted R-squared</p></dd>
 
 <dt>model</dt>
-<dd><p>The underlying lm model object</p></dd>
+<dd><p>The underlying <code>lm</code> model (with weights: fitted
+with the rounded case weights)</p></dd>
 
 <dt>call_info</dt>
 <dd><p>List with metadata (dv, factors, covariates, weighted, etc.)</p></dd>
@@ -198,6 +201,18 @@ controlling for the covariate. This is the primary test of interest.</p>
 <li><p>0.06 to 0.14: Medium</p></li>
 <li><p>0.14 or greater: Large</p></li>
 </ul></div>
+
+<div class="section">
+<h3 id="weights">Weights<a class="anchor" aria-label="anchor" href="#weights"></a></h3>
+
+
+<p>SPSS UNIANOVA rounds each case weight to a whole number and counts the
+case that many times; <code>ancova()</code> does the same. The sample size N is
+the sum of the rounded weights, the error degrees of freedom are N minus
+the number of model parameters, and cases whose weight rounds to 0 are
+left out. Design weights close to 1 all round to 1 and then have no
+effect: the result is the unweighted one, and a warning says so.</p>
+</div>
 
 <div class="section">
 <h3 id="when-to-use-this">When to Use This<a class="anchor" aria-label="anchor" href="#when-to-use-this"></a></h3>
@@ -260,15 +275,20 @@ controlling for the covariate. This is the primary test of interest.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   education:       F(3, 2181) = 466.246, p &lt; 0.001 ***, eta2p = 0.391</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Two-way ANCOVA with weights</span></span></span>
+<span class="r-in"><span><span class="co"># Two-way ANCOVA with weights (rounded to whole numbers as in SPSS;</span></span></span>
+<span class="r-in"><span><span class="co"># sampling_weight rounds to 1, so a warning says they have no effect)</span></span></span>
 <span class="r-in"><span><span class="va">survey_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu">ancova</span><span class="op">(</span>dv <span class="op">=</span> <span class="va">income</span>, between <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">gender</span>, <span class="va">education</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>         covariate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>, weights <span class="op">=</span> <span class="va">sampling_weight</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ANCOVA: income by gender, education, covariate: age [Weighted], N = 2186</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   age (covariate):  F(1, 2177) = 0.013, p = 0.911, eta2p = 0.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gender:           F(1, 2177) = 0.115, p = 0.735, eta2p = 0.000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   education:        F(3, 2177) = 455.614, p &lt; 0.001 ***, eta2p = 0.386</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gender:education: F(3, 2177) = 0.298, p = 0.827, eta2p = 0.000</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The weights have no effect: all weights of `sampling_weight` round to 1.</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> As in SPSS, this procedure rounds each case weight to a whole number, so the</span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span>   result is the unweighted one.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ANCOVA: income by gender, education, covariate: age</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [Unweighted: all weights round to 1], N = 2186</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   age (covariate):  F(1, 2177) = 0.017, p = 0.895, eta2p = 0.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gender:           F(1, 2177) = 0.097, p = 0.755, eta2p = 0.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   education:        F(3, 2177) = 463.283, p &lt; 0.001 ***, eta2p = 0.390</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gender:education: F(3, 2177) = 0.395, p = 0.757, eta2p = 0.001</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use summary() for detailed output.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Multiple covariates</span></span></span>

@@ -126,7 +126,7 @@ input, returns a numeric vector.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>This function handles four input types:</p><ol><li><p><strong>Factors from <code><a href="to_label.html">to_label()</a></code></strong>: Restores the original codes
+    <p>This function handles five input types:</p><ol><li><p><strong>Factors from <code><a href="to_label.html">to_label()</a></code></strong>: Restores the original codes
 stored in the <code>"codes"</code> attribute, so a <code><a href="to_label.html">to_label()</a></code> /
 <code>to_numeric()</code> round trip returns the original values (6, 42, 90,
 ...) instead of 1, 2, 3.</p></li>
@@ -137,7 +137,11 @@ Converts to sequential integers (1, 2, 3, ... in level order). Use
 <code>use_labels = FALSE</code> to force this behavior for any factor.</p></li>
 <li><p><strong>haven_labelled</strong>: Extracts the underlying numeric vector,
 stripping the labelled class. Missing-value types of imported data
-(tagged NAs) become plain <code>NA</code>.</p></li>
+(tagged NAs) and SPSS user-missing codes of a <code>haven_labelled_spss</code>
+vector become plain <code>NA</code>.</p></li>
+<li><p><strong>Character</strong>: numbers stored as text are converted. Text that
+is not a number (e.g. <code>"1,5"</code> with a decimal comma) becomes <code>NA</code>
+with a warning that names the values.</p></li>
 </ol></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
